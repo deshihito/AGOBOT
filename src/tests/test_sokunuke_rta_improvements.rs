@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2745,6 +2745,12 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel (tests/test_sokunuke_rta_improvements.py:29:0)
 
+pub fn __data_SECTION() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::game::sokunuke_rta::cog::SECTION)
+}
+
+#[derive(Debug)]
 pub struct FakeStore {
     pub _by_guild: Value,
 }
@@ -3007,7 +3013,7 @@ impl AnnounceRecordTest {
         self.store = Some(serde_json::json!(use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 }), serde_json::json!({ "user_id": "4", "elapsed": 900.0 })] }) }), "9": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "5", "elapsed": 60.0 })])]) }) })
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 }), serde_json::json!({ "user_id": "4", "elapsed": 900.0 })] }) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "5", "elapsed": 60.0 })])]) }) })
             )
         )));
         self.channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
@@ -3148,7 +3154,7 @@ impl StatusPanelTest {
         use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
             ),
         );
         let mut cog = SokuNukeRta(__XlateNamespace::new(vec![]));
@@ -3292,7 +3298,7 @@ impl SlowestBoardTest {
         self.store = Some(serde_json::json!(use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 30.0 }), serde_json::json!({ "user_id": "3", "elapsed": 300.0 }), serde_json::json!({ "user_id": "2", "elapsed": 120.0 })])]) }), "9": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 600.0 }), serde_json::json!({ "user_id": "4", "elapsed": 45.0 })])]) }) })
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 30.0 }), serde_json::json!({ "user_id": "3", "elapsed": 300.0 }), serde_json::json!({ "user_id": "2", "elapsed": 120.0 })])]) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 600.0 }), serde_json::json!({ "user_id": "4", "elapsed": 45.0 })])]) }) })
             )
         )));
         self.cog = Some(serde_json::json!(SokuNukeRta(__XlateNamespace::new(
@@ -3427,7 +3433,7 @@ impl BoardViewTest {
     }
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_sokunuke_rta_improvements.py:232:4)
     pub fn test_buttons_match_unified_board_layout(&mut self) {
-        let (mut view, mut _cog) = self.make_view();
+        let (mut view, mut _cog) = self.make_view(serde_json::json!({}));
         let mut labels = view
             .children
             .into_iter()
@@ -3452,7 +3458,7 @@ impl BoardViewTest {
         );
     }
     pub async fn test_scope_switch_reloads_as_pressing_user(&mut self) {
-        let (mut view, mut cog) = self.make_view();
+        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
         (view.load()).await;
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(9))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         ((view._make_scope("me"))(interaction)).await;
@@ -3471,7 +3477,7 @@ impl BoardViewTest {
         );
     }
     pub async fn test_speed_switch(&mut self) {
-        let (mut view, mut cog) = self.make_view();
+        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(2))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         ((view._make_speed(true))(interaction)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -3638,7 +3644,7 @@ impl ResolveNotifyChannelTest {
         todo!("UNIMPLEMENTED: method `make_guild` has unannotated parameter `channels`")
     }
     pub fn test_unset_uses_system_channel(&mut self) {
-        let mut guild = self.make_guild();
+        let mut guild = self.make_guild((), "SYSTEM".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3657,12 +3663,12 @@ impl ResolveNotifyChannelTest {
                 )])),
             ),
         ]);
-        let mut guild = self.make_guild(HashMap::from([(777, custom)]));
+        let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_missing_channel_falls_back_to_system(&mut self) {
-        let mut guild = self.make_guild(serde_json::json!({}));
+        let mut guild = self.make_guild(serde_json::json!({}), "SYSTEM".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3678,13 +3684,13 @@ impl ResolveNotifyChannelTest {
                 )])),
             ),
         ]);
-        let mut guild = self.make_guild(HashMap::from([(777, custom)]));
+        let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_no_destination_returns_none(&mut self) {
-        let mut guild = self.make_guild();
+        let mut guild = self.make_guild((), ());
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -3789,7 +3795,7 @@ impl AnnounceChannelTest {
         self.store = Some(serde_json::json!(use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 })] }) }) })
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): serde_json::json!({ "joins": HashMap::from([("2".to_string(), joined)]), "records": vec![serde_json::json!({ "user_id": "3", "elapsed": 100.0 })] }) }) })
             )
         )));
         self.system = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
@@ -4003,20 +4009,26 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: method `button` has unannotated parameter `view`")
     }
     pub fn test_layout_and_defaults(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(());
         let mut labels = view
             .children
             .into_iter()
             .map(|c| getattr(c, "label", ()))
             .collect::<Vec<_>>();
         __xlate_assert_eq(
-            __xlate_py_from_json(&__xlate_index(&labels, 0 as i64)),
+            {
+                let _ = __xlate_index(&labels, 0 as i64);
+                __XlatePyVal::Null
+            },
             __XlatePyVal::Str("計測をオフにする".to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __xlate_py_from_json(&__xlate_index(&labels, 1 as i64)),
+            {
+                let _ = __xlate_index(&labels, 1 as i64);
+                __XlatePyVal::Null
+            },
             __XlatePyVal::Str("VC自動参加をオフにする".to_string()),
             self.__base.long_message,
             None,
@@ -4032,7 +4044,7 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_toggle_measurement_saves_and_refreshes(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(());
         let mut interaction = fake_panel_interaction();
         (self.button(view, "計測をオフにする").callback(interaction)).await;
         todo!(
@@ -4047,7 +4059,7 @@ impl SettingsPanelTest {
             .assert_awaited();
     }
     pub async fn test_toggle_vc_saves(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(());
         let mut interaction = fake_panel_interaction();
         (self
             .button(view, "VC自動参加をオフにする")
@@ -4059,7 +4071,7 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_channel_select_saves_destination(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(());
         let mut select = view.children[2 as usize];
         select._values = vec![__XlateNamespace::new(vec![(
             "id".to_string(),
@@ -4086,7 +4098,7 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_interaction_check_requires_manage_guild(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(());
         let mut allowed = fake_panel_interaction();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut denied = fake_panel_interaction();
@@ -4099,7 +4111,7 @@ impl SettingsPanelTest {
         );
     }
     pub async fn test_settings_action_opens_panel(&mut self) {
-        self.make_view();
+        self.make_view(());
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("guild".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
         (self.cog.sokunuke_command(
             interaction,
@@ -4116,7 +4128,7 @@ impl SettingsPanelTest {
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_legacy_actions_still_work(&mut self) {
-        self.make_view();
+        self.make_view(());
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])))]);
         (self.cog.sokunuke_command(
             interaction,
@@ -4212,7 +4224,7 @@ impl VoiceAutoJoinTimeoutTest {
         use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("vc_auto_join_enabled".to_string(), true)]) }) }),
             ),
         );
         self.cog = Some(serde_json::json!(SokuNukeRta(__XlateNamespace::new(
@@ -4230,7 +4242,10 @@ impl VoiceAutoJoinTimeoutTest {
             ("channel".to_string(), serde_json::json!(channel)),
             ("member".to_string(), serde_json::json!(member)),
         ]);
-        channel.set_attr("voice_states", HashMap::from([(42, state)]));
+        channel.set_attr(
+            "voice_states",
+            serde_json::json!(HashMap::from([(42, state)])),
+        );
         let mut guild = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(1)),
             (
@@ -4289,7 +4304,6 @@ pub fn main() {
                 }
             };
         }
-        let mut SECTION = crate::core::game::sokunuke_rta::cog::SECTION;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

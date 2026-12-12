@@ -2,7 +2,7 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/miq/miq_ui.py:5:0)
+pub use crate::core::general::common::*;
 
 pub use crate::core::general::miq::miq::_miq_available_fonts;
 pub use crate::core::general::miq::miq::MIQ_MAX_CHARS;

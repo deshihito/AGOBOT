@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2617,7 +2617,7 @@ impl AutoModSpamButton {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut FEATURE = Feature::new(KEY, "AutoMod", "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。", 70, "core.support.server_assist.features.automod".to_string());
+        let mut FEATURE = Feature::new(KEY.to_string(), "AutoMod".to_string(), "招待リンク・外部リンク・メンションスパム・大文字スパム・連投・チャンネル横断のコピペ荒らしを自動削除します。".to_string(), 70, "core.support.server_assist.features.automod".to_string());
         // UNIMPLEMENTED: annotated assignment `_spam_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:36:0)
         // UNIMPLEMENTED: annotated assignment `_cross_events` has an unsupported type annotation (core/support/server_assist/features/automod.py:46:0)
     })) {

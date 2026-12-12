@@ -28,7 +28,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2313,6 +2313,7 @@ pub use crate::core::channel_safety::HIDDEN_CHANNEL_NAME;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
+#[derive(Debug)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -2626,7 +2627,141 @@ impl UsableTextChannelsTest {
     }
 }
 
-// UNIMPLEMENTED: class ServerLogDisplayTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_hidden_channel_safety.py:125:0)
+pub struct ServerLogDisplayTest {
+    pub __base: __XlateTestCase,
+    pub db: FakeKVSupabase,
+    pub _orig_update: Option<Value>,
+    pub _orig_get: Option<Value>,
+    pub saved: Value,
+}
+impl ServerLogDisplayTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            db: crate::tests::fake_kv_supabase::FakeKVSupabase::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+            ),
+            _orig_update: None,
+            _orig_get: None,
+            saved: serde_json::Value::Null,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.asyncSetUp()).await;
+                            });
+                        }),
+                        "test_hidden_channel_name_is_not_shown_raw" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_hidden_channel_name_is_not_shown_raw()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "asyncSetUp" => {
+                            __xlate_catch_future(async {
+                                (self.asyncSetUp()).await;
+                            })
+                            .await
+                        }
+                        "test_hidden_channel_name_is_not_shown_raw" => {
+                            __xlate_catch_future(async {
+                                (self.test_hidden_channel_name_is_not_shown_raw()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn asyncSetUp(&mut self) {
+        self.db = FakeKVSupabase::new((), ());
+        self._orig_update = Some(serde_json::json!(serverlog.update_settings));
+        self._orig_get = Some(serde_json::json!(serverlog.get_settings));
+        self.saved = serde_json::json!({});
+        serverlog.update_settings = |gid, key| self.saved.update(kw);
+        serverlog.get_settings =
+            |gid, key| serde_json::to_value(&(self.saved)).unwrap_or(serde_json::Value::Null);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+    }
+    pub async fn test_hidden_channel_name_is_not_shown_raw(&mut self) {
+        serverlog.update_settings(
+            1,
+            crate::core::support::server_assist::features::serverlog::KEY,
+        );
+        let mut guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(1))]);
+        let mut log_channel = FakeChannel::new(
+            serde_json::json!(20),
+            serde_json::json!("server-log"),
+            0,
+            serde_json::Value::Null,
+            serde_json::Value::Null,
+        );
+        log_channel.guild = Some(serde_json::json!(guild));
+        guild.set_attr("get_channel", serde_json::json!(|cid| log_channel));
+        let mut hidden = FakeChannel::new(
+            serde_json::json!(30),
+            serde_json::json!(HIDDEN_CHANNEL_NAME),
+            0,
+            serde_json::Value::Null,
+            serde_json::Value::Null,
+        );
+        hidden.guild = Some(serde_json::json!(guild));
+        (serverlog.on_guild_channel_create((), hidden)).await;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut embed = log_channel.send.await_args.kwargs["embed"];
+        let mut name_field = embed
+            .fields
+            .into_iter()
+            .filter(|f| f.name == "名前")
+            .map(|f| f)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+    }
+}
 
 pub struct SyncCategoryPermsTest {
     pub __base: __XlateTestCase,
@@ -2870,6 +3005,10 @@ pub fn main() {
                         (
                             "UsableTextChannelsTest",
                             &["test_hidden_channel_is_not_usable"],
+                        ),
+                        (
+                            "ServerLogDisplayTest",
+                            &["test_hidden_channel_name_is_not_shown_raw"],
                         ),
                         (
                             "SyncCategoryPermsTest",
@@ -3157,6 +3296,110 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_reference_channel_skips_hidden (tests.test_hidden_channel_safety.MutedHideToggleTest.test_reference_channel_skips_hidden)", "tests.test_hidden_channel_safety.MutedHideToggleTest.test_reference_channel_skips_hidden", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_hidden_channel_safety",
+                "ServerLogDisplayTest",
+                "test_hidden_channel_name_is_not_shown_raw",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_hidden_channel_safety",
+                        "ServerLogDisplayTest",
+                        "test_hidden_channel_name_is_not_shown_raw",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_hidden_channel_name_is_not_shown_raw (tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_hidden_channel_name_is_not_shown_raw (tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw)", "tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = ServerLogDisplayTest::new();
+                        __ut_case.__base.test_id = "tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res =
+                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_hidden_channel_name_is_not_shown_raw(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_hidden_channel_name_is_not_shown_raw (tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw)", "tests.test_hidden_channel_safety.ServerLogDisplayTest.test_hidden_channel_name_is_not_shown_raw", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

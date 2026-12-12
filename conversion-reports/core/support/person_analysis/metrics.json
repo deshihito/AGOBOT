@@ -3,26 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 608,
- "full": 544,
+ "full": 549,
  "partial": 42,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/metrics.py:82:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromkeys` has no rule"
-  },
   {
    "src": "core/support/person_analysis/metrics.py:83:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:84:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromkeys` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:85:8",
@@ -47,24 +35,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:97:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromkeys` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:118:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:119:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:129:22",

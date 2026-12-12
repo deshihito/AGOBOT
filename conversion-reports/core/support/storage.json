@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 98,
- "full": 78,
- "partial": 9,
+ "full": 77,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/storage.py:41:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/storage.py:42:0",
@@ -121,6 +115,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/storage.py:41:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MISSING` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/storage.py:41:11",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "core/support/storage.py:602:13",

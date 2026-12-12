@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1885,12 +1885,13 @@ fn __xlate_assert_count_eq(
     }
 }
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (tests/test_action_usage.py:6:0)
+// import copy (mapped)
 
 // import unittest (mapped)
 
 // project import `core.general` resolved via crate::
 
+#[derive(Debug)]
 pub struct MemoryStore {
     pub data: Value,
 }
@@ -2079,13 +2080,22 @@ impl RecordTest {
             .into_iter()
             .map(|spec| spec.id)
             .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(((general_ids).len() as i64) as i128),
+            __XlatePyVal::Int((crate::core::general::action_usage::MAX_RECENT + 2) as i128),
+            "greater_equal",
+            self.__base.long_message,
+            None,
+        );
         for action_id in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") {
             (action_usage.record(self.store, GUILD, USER, action_id)).await;
         }
         let mut recent = action_usage.recent_for(self.store, GUILD, USER);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((recent).len() as i64) as i128),
+            __XlatePyVal::Int((crate::core::general::action_usage::MAX_RECENT) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2348,7 +2358,10 @@ impl PanelHistorySelectTest {
     }
     pub fn test_general_panel_with_history_shows_star_select_on_top(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralHistorySelect, GeneralPanel (tests/test_action_usage.py:143:8)
-        let mut specs = self._specs("general:status", "general:pay");
+        let mut specs = self._specs(vec![
+            serde_json::json!("general:status"),
+            serde_json::json!("general:pay"),
+        ]);
         let mut panel = GeneralPanel(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -2366,7 +2379,7 @@ impl PanelHistorySelectTest {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportGenreSelect, SupportHistorySelect, SupportPanelView (tests/test_action_usage.py:154:8)
         let mut panel = SupportPanelView(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut specs = self._specs("support:muted");
+        let mut specs = self._specs(vec![serde_json::json!("support:muted")]);
         panel = SupportPanelView(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

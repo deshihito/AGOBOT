@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 3324,
  "full": 2933,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "core/general/miq/miq_cards.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/miq/miq_cards.py:6:0",
    "node": "Import",
@@ -2294,6 +2288,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq_cards.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/general/miq/miq_cards.py:144:4",
    "node": "For",

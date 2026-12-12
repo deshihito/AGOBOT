@@ -2,9 +2,9 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 1017,
- "full": 807,
- "partial": 46,
+ "total": 1194,
+ "full": 986,
+ "partial": 48,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:16:0",
@@ -181,10 +181,88 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:105:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_nurupo_rta.py:107:23",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:111:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:111:51",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `timedelta` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:112:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:117:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:119:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:126:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:129:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:138:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:141:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:146:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:147:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:153:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nurupo_rta.py:168:15",
@@ -397,46 +475,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:288:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:288:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:289:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:294:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:294:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:295:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:295:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
   },
   {
    "src": "tests/test_nurupo_rta.py:296:8",
@@ -445,76 +487,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:299:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:299:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:300:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:300:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:301:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nurupo_rta.py:304:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:304:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:305:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:305:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:306:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:308:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:308:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
   },
   {
    "src": "tests/test_nurupo_rta.py:310:8",
@@ -527,12 +509,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `on_message` has no rule"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:315:44",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "tests/test_nurupo_rta.py:316:14",
@@ -1021,6 +997,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECTION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_nurupo_rta.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `BASE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_nurupo_rta.py:38:0",

@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3693,7 +3693,9 @@ impl LocalizationTest {
         );
     }
     pub fn test_all_supported_locales_have_flag_and_label(&mut self) {
-        for locale in crate::core::support::localization::localization::SUPPORTED_LOCALES {
+        for locale in
+            crate::core::support::localization::localization::SUPPORTED_LOCALES.into_iter()
+        {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );

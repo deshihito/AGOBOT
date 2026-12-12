@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -96,6 +96,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1890,27 +1898,35 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_doubt_buttons.py:6:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_doubt_buttons.py:8:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, choose, real_sleep (tests/test_doubt_buttons.py:8:0)
 
 // project import `core.game.doubt.cog` resolved via crate::
 
 pub struct DoubtButtonTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub players: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub players: Vec<FakeMember>,
     pub cog: Option<Value>,
-    pub _recorded: Value,
+    pub _recorded: Vec<String>,
 }
 impl DoubtButtonTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            players: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            players: Vec::new(),
             cog: None,
-            _recorded: serde_json::Value::Null,
+            _recorded: Vec::new(),
         };
         __this
     }
@@ -2072,12 +2088,12 @@ impl DoubtButtonTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(100, self.guild)));
-        self.players = Some(serde_json::json!((1, 2, 3)
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(100, self.guild, "game".to_string());
+        self.players = (1, 2, 3)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(doubt.Doubt(FakeBot(self.channel))));
     }
     pub fn ctx<__T0>(&mut self, __arg0: __T0) {
@@ -2113,7 +2129,8 @@ impl DoubtButtonTest {
             vec!["[D-4]".to_string()],
         ]);
         let mut panel = doubt.GameControlView(game, self.cog);
-        let mut inter = FakeInteraction(self.players[1 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 1 as i64), self.channel, (), ());
         (press(panel, "doubt", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -2124,7 +2141,8 @@ impl DoubtButtonTest {
             vec!["[D-4]".to_string()],
         ]);
         let mut panel = doubt.GameControlView(game, self.cog);
-        let mut inter = FakeInteraction(self.players[0 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (press(panel, "pass_turn", inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2140,7 +2158,8 @@ impl DoubtButtonTest {
             vec!["[D-4]".to_string()],
         ]);
         let mut panel = doubt.GameControlView(game, self.cog);
-        let mut inter = FakeInteraction(self.players[1 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 1 as i64), self.channel, (), ());
         (press(panel, "pass_turn", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(

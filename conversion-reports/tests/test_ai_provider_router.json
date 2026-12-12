@@ -2,8 +2,8 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 402,
- "full": 323,
+ "total": 406,
+ "full": 328,
  "partial": 7,
  "unsupported": [
   {
@@ -362,12 +362,6 @@
   },
   {
    "src": "tests/test_ai_provider_router.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:207:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

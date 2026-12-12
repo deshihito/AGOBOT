@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 362,
  "full": 343,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/liequiz/liequiz.py:12:0",
@@ -43,12 +43,6 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/game/liequiz/liequiz.py:97:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "core/game/liequiz/liequiz.py:135:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -73,6 +67,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:97:26",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   },
   {
    "src": "core/game/liequiz/liequiz.py:99:38",

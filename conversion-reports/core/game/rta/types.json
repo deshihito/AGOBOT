@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 36,
  "full": 18,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/rta/types.py:4:0",
@@ -55,22 +55,10 @@
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
   },
   {
-   "src": "core/game/rta/types.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/game/rta/types.py:27:4",
    "node": "AnnAssign",
    "rule": "py-dataclass-field",
    "reason": "dataclass field with non-literal default or unsupported annotation"
-  },
-  {
-   "src": "core/game/rta/types.py:33:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -115,6 +103,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/types.py:17:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/game/rta/types.py:33:8",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   }
  ],
  "llm_filled": 0,

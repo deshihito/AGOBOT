@@ -2,8 +2,8 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 301,
- "full": 266,
+ "total": 307,
+ "full": 276,
  "partial": 9,
  "unsupported": [
   {
@@ -55,19 +55,7 @@
    "reason": "method `strip` has no rule"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:56:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
-  },
-  {
    "src": "core/support/globalchat/globalchat_moderation.py:57:26",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:58:11",
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
@@ -121,12 +109,6 @@
    "reason": "function save: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/globalchat/globalchat_moderation.py:105:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/support/globalchat/globalchat_moderation.py:107:39",
    "node": "Call",
    "rule": null,
@@ -155,12 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:129:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
   }
  ],
  "partial_notes": [

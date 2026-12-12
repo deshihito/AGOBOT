@@ -10,7 +10,7 @@
    "src": "core/game/onenight/onenight.py:33:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_deck` has unannotated parameter(s): rng"
+   "reason": "function build_deck: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/onenight/onenight.py:41:0",
@@ -35,5 +35,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

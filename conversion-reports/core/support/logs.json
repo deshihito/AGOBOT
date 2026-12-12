@@ -2,16 +2,10 @@
  "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 38,
- "partial": 1,
+ "total": 64,
+ "full": 34,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/support/logs.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/logs.py:11:0",
    "node": "Class",
@@ -21,8 +15,20 @@
   {
    "src": "core/support/logs.py:55:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .parent_view attribute is unsupported"
+  },
+  {
+   "src": "core/support/logs.py:55:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .action attribute is unsupported"
+  },
+  {
+   "src": "core/support/logs.py:55:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .action_label attribute is unsupported"
   },
   {
    "src": "core/support/logs.py:56:31",
@@ -175,6 +181,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/logs.py:7:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   }
  ],
  "llm_filled": 0,

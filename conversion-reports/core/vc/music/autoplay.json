@@ -2,9 +2,9 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 383,
- "full": 288,
- "partial": 22,
+ "total": 391,
+ "full": 300,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/vc/music/autoplay.py:1:0",
@@ -109,12 +109,6 @@
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "core/vc/music/autoplay.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/music/autoplay.py:60:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -181,28 +175,16 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "core/vc/music/autoplay.py:141:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `we` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/music/autoplay.py:150:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `AutoplayHistoryView` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/autoplay.py:151:14",
+   "src": "core/vc/music/autoplay.py:151:26",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:151:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
+   "reason": "unknown function `wrap_panel_view` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/autoplay.py:153:4",
@@ -517,6 +499,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/autoplay.py:35:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/music/autoplay.py:38:0",

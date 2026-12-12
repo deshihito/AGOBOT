@@ -17,6 +17,21 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -31,7 +46,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -134,6 +149,620 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+struct __XlateMt19937 {
+    mt: [u32; 624],
+    index: usize,
+}
+impl __XlateMt19937 {
+    fn from_seed_words(key: &[u32]) -> Self {
+        let mut mt = [0u32; 624];
+        mt[0] = 19650218u32;
+        for i in 1..624 {
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
+        }
+        let mut i: usize = 1;
+        let mut j: usize = 0;
+        let k = if 624 > key.len() { 624 } else { key.len() };
+        for _ in 0..k {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
+        }
+        for _ in 0..623 {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
+                .wrapping_sub(i as u32);
+            i += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+        }
+        mt[0] = 0x80000000u32;
+        Self { mt, index: 624 }
+    }
+    fn from_u128(mut v: u128) -> Self {
+        let mut key = Vec::new();
+        while v > 0 {
+            key.push((v & 0xffffffff) as u32);
+            v >>= 32;
+        }
+        if key.is_empty() {
+            key.push(0);
+        }
+        Self::from_seed_words(&key)
+    }
+    fn from_i64(seed: i64) -> Self {
+        Self::from_u128(seed.unsigned_abs() as u128)
+    }
+    fn genrand_u32(&mut self) -> u32 {
+        const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
+        if self.index >= 624 {
+            for kk in 0..227 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk + 397] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            for kk in 227..623 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk - 227] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            let y = (self.mt[623] & 0x80000000u32) | (self.mt[0] & 0x7fffffffu32);
+            self.mt[623] = self.mt[396] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            self.index = 0;
+        }
+        let mut y = self.mt[self.index];
+        self.index += 1;
+        y ^= y >> 11;
+        y ^= (y << 7) & 0x9d2c5680u32;
+        y ^= (y << 15) & 0xefc60000u32;
+        y ^= y >> 18;
+        y
+    }
+    fn genrand_res53(&mut self) -> f64 {
+        let a = (self.genrand_u32() >> 5) as f64;
+        let b = (self.genrand_u32() >> 6) as f64;
+        (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
+    }
+    fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
+        if k == 0 {
+            return 0;
+        }
+        let mut res: u128 = 0;
+        let mut shift: u32 = 0;
+        while k > 32 {
+            res |= (self.genrand_u32() as u128) << shift;
+            shift += 32;
+            k -= 32;
+        }
+        res |= ((self.genrand_u32() >> (32 - k)) as u128) << shift;
+        res
+    }
+    fn randbelow_u128(&mut self, n: u128) -> u128 {
+        if n <= 1 {
+            return 0;
+        }
+        let k = 128 - n.leading_zeros();
+        loop {
+            let r = self.getrandbits_u128(k);
+            if r < n {
+                return r;
+            }
+        }
+    }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        self.randbelow_u128(n as u128) as u64
+    }
+}
+fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
+    static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
+    RNG.get_or_init(|| {
+        let ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as i64)
+            .unwrap_or(0);
+        std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
+    })
+}
+fn __xlate_rand_seed(seed: i64) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
+}
+fn __xlate_rand_seed_u128(seed: u128) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
+}
+fn __xlate_rand_random() -> f64 {
+    __xlate_rng().lock().unwrap().genrand_res53()
+}
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
+    a + (b - a) * __xlate_rand_random()
+}
+fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
+    if a > b {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    }
+    let span: u128 = (b as i128 - a as i128 + 1) as u128;
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
+    (a as i128 + r as i128) as i64
+}
+fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
+    if step == 0 {
+        __xlate_raise("ValueError", "zero step for randrange()".to_string());
+    }
+    let width = stop as i128 - start as i128;
+    let n = if step > 0 && width > 0 {
+        (width + step as i128 - 1) / step as i128
+    } else if step < 0 && width < 0 {
+        (width + step as i128 + 1) / step as i128
+    } else {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    };
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
+    (start as i128 + (step as i128) * (r as i128)) as i64
+}
+fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
+    if xs.is_empty() {
+        __xlate_raise(
+            "IndexError",
+            "Cannot choose from an empty sequence".to_string(),
+        );
+    }
+    let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
+    xs[idx].clone()
+}
+fn __xlate_rand_shuffle<T>(xs: &mut [T]) {
+    let mut rng = __xlate_rng().lock().unwrap();
+    for i in (1..xs.len()).rev() {
+        let j = rng.randbelow((i + 1) as u64) as usize;
+        xs.swap(i, j);
+    }
+}
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateRandom {
+    mt: std::rc::Rc<std::cell::RefCell<__XlateMt19937>>,
+    gauss_next: std::rc::Rc<std::cell::RefCell<Option<f64>>>,
+}
+impl std::fmt::Debug for __XlateRandom {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<random.Random object>")
+    }
+}
+impl __XlateRandom {
+    fn new_seeded(__seed: i64) -> Self {
+        Self {
+            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
+            gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
+        }
+    }
+    fn new_unseeded() -> Self {
+        let __ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|__d| __d.as_nanos() as i64)
+            .unwrap_or(0);
+        Self::new_seeded(__ns ^ ((std::process::id() as i64) << 32))
+    }
+    fn reseed_unseeded(&self) {
+        let __fresh = Self::new_unseeded();
+        *self.mt.borrow_mut() =
+            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
+        *self.gauss_next.borrow_mut() = None;
+    }
+    fn seed(&self, __seed: i64) {
+        *self.mt.borrow_mut() = __XlateMt19937::from_i64(__seed);
+        *self.gauss_next.borrow_mut() = None;
+    }
+    fn random(&self) -> f64 {
+        self.mt.borrow_mut().genrand_res53()
+    }
+    fn getrandbits(&self, __k: i64) -> i64 {
+        if __k < 0 {
+            __xlate_raise(
+                "ValueError",
+                "number of bits must be non-negative".to_string(),
+            );
+        }
+        if __k == 0 {
+            return 0;
+        }
+        self.mt.borrow_mut().getrandbits_u128(__k as u32) as i64
+    }
+    fn randbytes(&self, __n: i64) -> Vec<u8> {
+        if __n < 0 {
+            __xlate_raise("ValueError", "negative argument not allowed".to_string());
+        }
+        let __bits = self.getrandbits(__n * 8);
+        let mut __out = Vec::with_capacity(__n as usize);
+        let mut __v = __bits as u64;
+        for _ in 0..__n {
+            __out.push((__v & 0xff) as u8);
+            __v >>= 8;
+        }
+        __out
+    }
+    fn randbelow(&self, __n: u64) -> u64 {
+        self.mt.borrow_mut().randbelow(__n)
+    }
+    fn randint(&self, __a: i64, __b: i64) -> i64 {
+        if __a > __b {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+        }
+        let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
+        let __r = self.mt.borrow_mut().randbelow_u128(__span);
+        (__a as i128 + __r as i128) as i64
+    }
+    fn randrange(&self, __start: i64, __stop: i64, __step: i64) -> i64 {
+        if __step == 0 {
+            __xlate_raise("ValueError", "zero step for randrange()".to_string());
+        }
+        let __width = __stop as i128 - __start as i128;
+        let __n = if __step > 0 && __width > 0 {
+            (__width + __step as i128 - 1) / __step as i128
+        } else if __step < 0 && __width < 0 {
+            (__width + __step as i128 + 1) / __step as i128
+        } else {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+        };
+        let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
+        (__start as i128 + (__step as i128) * (__r as i128)) as i64
+    }
+    fn uniform(&self, __a: f64, __b: f64) -> f64 {
+        __a + (__b - __a) * self.random()
+    }
+    fn choice<T: Clone>(&self, __xs: &[T]) -> T {
+        if __xs.is_empty() {
+            __xlate_raise(
+                "IndexError",
+                "Cannot choose from an empty sequence".to_string(),
+            );
+        }
+        let __idx = self.randbelow(__xs.len() as u64) as usize;
+        __xs[__idx].clone()
+    }
+    fn shuffle<T>(&self, __xs: &mut [T]) {
+        for __i in (1..__xs.len()).rev() {
+            let __j = self.randbelow((__i + 1) as u64) as usize;
+            __xs.swap(__i, __j);
+        }
+    }
+    fn sample<T: Clone>(&self, __pop: &[T], __k: i64) -> Vec<T> {
+        let __n = __pop.len() as i64;
+        if __k < 0 || __k > __n {
+            __xlate_raise(
+                "ValueError",
+                "Sample larger than population or is negative".to_string(),
+            );
+        }
+        let __k = __k as usize;
+        let __n = __n as usize;
+        let mut __result: Vec<T> = Vec::with_capacity(__k);
+        // CPython setsize threshold: pool method for small n,
+        // selected-set method otherwise. The randbelow call
+        // sequence differs between the two, so the switch point
+        // must match CPython exactly.
+        let mut __setsize: usize = 21;
+        if __k > 5 {
+            __setsize += 4usize.pow(((__k * 3) as f64).log(4.0).ceil() as u32);
+        }
+        if __n <= __setsize {
+            let mut __pool: Vec<T> = __pop.to_vec();
+            for __i in 0..__k {
+                let __j = self.randbelow((__n - __i) as u64) as usize;
+                __result.push(__pool[__j].clone());
+                __pool[__j] = __pool[__n - __i - 1].clone();
+            }
+        } else {
+            let mut __selected = std::collections::HashSet::new();
+            for _ in 0..__k {
+                let mut __j = self.randbelow(__n as u64) as usize;
+                while __selected.contains(&__j) {
+                    __j = self.randbelow(__n as u64) as usize;
+                }
+                __selected.insert(__j);
+                __result.push(__pop[__j].clone());
+            }
+        }
+        __result
+    }
+    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+        if __counts.len() != __pop.len() {
+            __xlate_raise(
+                "ValueError",
+                "The number of counts does not match the population".to_string(),
+            );
+        }
+        let mut __cum: Vec<i64> = Vec::with_capacity(__counts.len());
+        let mut __acc: i64 = 0;
+        for __c in __counts {
+            __acc += *__c;
+            __cum.push(__acc);
+        }
+        let __total = __cum.pop().unwrap_or(0);
+        if __total <= 0 {
+            __xlate_raise(
+                "ValueError",
+                "Total of counts must be greater than zero".to_string(),
+            );
+        }
+        let __range: Vec<i64> = (0..__total).collect();
+        let __selections = self.sample(&__range, __k);
+        __selections
+            .iter()
+            .map(|__s| {
+                let __idx = __cum.partition_point(|__c| __c <= __s);
+                __pop[__idx].clone()
+            })
+            .collect()
+    }
+    fn choices<T: Clone>(
+        &self,
+        __pop: &[T],
+        __weights: Option<&[f64]>,
+        __cum_weights: Option<&[f64]>,
+        __k: i64,
+    ) -> Vec<T> {
+        if __k < 0 {
+            // CPython: repeat(None, negative) is empty.
+            return Vec::new();
+        }
+        let __n = __pop.len();
+        if __weights.is_none() && __cum_weights.is_none() {
+            let __nf = __n as f64;
+            return (0..__k)
+                .map(|_| {
+                    let __idx = (self.random() * __nf).floor() as usize;
+                    __pop[__idx.min(__n - 1)].clone()
+                })
+                .collect();
+        }
+        if __weights.is_some() && __cum_weights.is_some() {
+            __xlate_raise(
+                "TypeError",
+                "Cannot specify both weights and cumulative weights".to_string(),
+            );
+        }
+        let __cum: Vec<f64> = match (__weights, __cum_weights) {
+            (Some(__w), None) => {
+                let mut __acc = 0.0f64;
+                __w.iter()
+                    .map(|__x| {
+                        __acc += *__x;
+                        __acc
+                    })
+                    .collect()
+            }
+            (None, Some(__c)) => __c.to_vec(),
+            _ => unreachable!(),
+        };
+        if __cum.len() != __n {
+            __xlate_raise(
+                "ValueError",
+                "The number of weights does not match the population".to_string(),
+            );
+        }
+        let __total = __cum.last().copied().unwrap_or(0.0) + 0.0;
+        if __total <= 0.0 {
+            __xlate_raise(
+                "ValueError",
+                "Total of weights must be greater than zero".to_string(),
+            );
+        }
+        if !__total.is_finite() {
+            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
+        }
+        (0..__k)
+            .map(|_| {
+                let __x = self.random() * __total;
+                // bisect_right(cum, x, 0, n-1)
+                let __idx = __cum[..__n - 1].partition_point(|__c| *__c <= __x);
+                __pop[__idx].clone()
+            })
+            .collect()
+    }
+    fn gauss(&self, __mu: f64, __sigma: f64) -> f64 {
+        let __z = {
+            let mut __next = self.gauss_next.borrow_mut();
+            match __next.take() {
+                Some(__v) => __v,
+                None => {
+                    let __x2pi = self.random() * std::f64::consts::TAU;
+                    let __g2rad = (-2.0 * (1.0 - self.random()).ln()).sqrt();
+                    *__next = Some(__x2pi.sin() * __g2rad);
+                    __x2pi.cos() * __g2rad
+                }
+            }
+        };
+        __mu + __z * __sigma
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateSystemRandom;
+impl __XlateSystemRandom {
+    fn new() -> Self {
+        Self
+    }
+    fn urandom_u64(&self) -> u64 {
+        use std::io::Read;
+        let mut __buf = [0u8; 8];
+        std::fs::File::open("/dev/urandom")
+            .and_then(|mut __f| __f.read_exact(&mut __buf))
+            .expect("failed to read /dev/urandom");
+        u64::from_le_bytes(__buf)
+    }
+    fn random(&self) -> f64 {
+        // 53-bit like CPython's SystemRandom.random (getrandbits(53) / 2**53
+        // is not what CPython does; it uses (urandom >> ) -- the exact
+        // construction is unobservable for an unseeded source.
+        (self.urandom_u64() >> 11) as f64 * (1.0 / 9007199254740992.0)
+    }
+    fn randbelow(&self, __n: u64) -> u64 {
+        if __n <= 1 {
+            return 0;
+        }
+        let __k = 64 - (__n - 1).leading_zeros();
+        loop {
+            let __r = if __k >= 64 {
+                self.urandom_u64()
+            } else {
+                self.urandom_u64() >> (64 - __k)
+            };
+            if __r < __n {
+                return __r;
+            }
+        }
+    }
+    fn randint(&self, __a: i64, __b: i64) -> i64 {
+        if __a > __b {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+        }
+        let __span = (__b as i128 - __a as i128 + 1) as u64;
+        __a + self.randbelow(__span) as i64
+    }
+    fn randrange(&self, __start: i64, __stop: i64, __step: i64) -> i64 {
+        if __step == 0 {
+            __xlate_raise("ValueError", "zero step for randrange()".to_string());
+        }
+        let __width = __stop as i128 - __start as i128;
+        let __n = if __step > 0 && __width > 0 {
+            (__width + __step as i128 - 1) / __step as i128
+        } else if __step < 0 && __width < 0 {
+            (__width + __step as i128 + 1) / __step as i128
+        } else {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+        };
+        __start + __step * self.randbelow(__n as u64) as i64
+    }
+    fn uniform(&self, __a: f64, __b: f64) -> f64 {
+        __a + (__b - __a) * self.random()
+    }
+    fn choice<T: Clone>(&self, __xs: &[T]) -> T {
+        if __xs.is_empty() {
+            __xlate_raise(
+                "IndexError",
+                "Cannot choose from an empty sequence".to_string(),
+            );
+        }
+        __xs[self.randbelow(__xs.len() as u64) as usize].clone()
+    }
+    fn shuffle<T>(&self, __xs: &mut [T]) {
+        for __i in (1..__xs.len()).rev() {
+            let __j = self.randbelow((__i + 1) as u64) as usize;
+            __xs.swap(__i, __j);
+        }
+    }
+    fn seed(&self, __seed: i64) {
+        let _ = __seed;
+    }
+    fn getrandbits(&self, __k: i64) -> i64 {
+        if __k < 0 {
+            __xlate_raise(
+                "ValueError",
+                "number of bits must be non-negative".to_string(),
+            );
+        }
+        if __k == 0 {
+            return 0;
+        }
+        if __k >= 64 {
+            return self.urandom_u64() as i64;
+        }
+        (self.urandom_u64() >> (64 - __k)) as i64
+    }
+}
+#[allow(dead_code)]
+fn __xlate_with_global_random<R>(__f: impl FnOnce(&__XlateRandom) -> R) -> R {
+    // Run an instance method against the module-global MT state
+    // by swapping it into a temporary instance and back, so the
+    // randbelow/random call sequence is exactly CPython's
+    // module-level one.
+    let mut __guard = __xlate_rng().lock().unwrap();
+    let mut __tmp = __XlateMt19937::from_i64(0);
+    std::mem::swap(&mut *__guard, &mut __tmp);
+    let __inst = __XlateRandom {
+        mt: std::rc::Rc::new(std::cell::RefCell::new(__tmp)),
+        gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
+    };
+    let __out = __f(&__inst);
+    let __back = std::rc::Rc::try_unwrap(__inst.mt)
+        .map(|__c| __c.into_inner())
+        .unwrap_or_else(|_| __XlateMt19937::from_i64(0));
+    *__guard = __back;
+    __out
+}
+#[allow(dead_code)]
+fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.sample(__pop, __k))
+}
+#[allow(dead_code)]
+fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
+}
+#[allow(dead_code)]
+fn __xlate_rand_choices<T: Clone>(
+    __pop: &[T],
+    __weights: Option<&[f64]>,
+    __cum_weights: Option<&[f64]>,
+    __k: i64,
+) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.choices(__pop, __weights, __cum_weights, __k))
+}
+#[allow(dead_code)]
+fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
+    static __NEXT: std::sync::Mutex<Option<f64>> = std::sync::Mutex::new(None);
+    let __z = {
+        let mut __next = __NEXT.lock().unwrap();
+        match __next.take() {
+            Some(__v) => __v,
+            None => {
+                let __x2pi = __xlate_rand_random() * std::f64::consts::TAU;
+                let __g2rad = (-2.0 * (1.0 - __xlate_rand_random()).ln()).sqrt();
+                *__next = Some(__x2pi.sin() * __g2rad);
+                __x2pi.cos() * __g2rad
+            }
+        }
+    };
+    __mu + __z * __sigma
+}
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -246,6 +875,473 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+
+#[allow(dead_code)]
+type __XlateTempFileText = __XlateTempFile;
+#[allow(dead_code)]
+type __XlateTempFileBin = __XlateTempFile;
+#[allow(dead_code)]
+fn __xlate_temp_candidate(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> std::path::PathBuf {
+    static __SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let __base = match __dir {
+        Some(__d) => std::path::PathBuf::from(__d),
+        None => std::env::temp_dir(),
+    };
+    let __prefix = __prefix.unwrap_or("tmp");
+    let __suffix = __suffix.unwrap_or("");
+    // CPython draws 8 chars from "abcdefghijklmnopqrstuvwxyz0123456789_"
+    // via Random; the exact sequence is not part of the contract.
+    let __n = __SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let __ns = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|__d| __d.as_nanos())
+        .unwrap_or(0);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
+    let mut __rand = String::with_capacity(8);
+    for _ in 0..8 {
+        // xorshift64*
+        __x ^= __x >> 12;
+        __x ^= __x << 25;
+        __x ^= __x >> 27;
+        let __v = __x.wrapping_mul(0x2545f4914f6cdd1d);
+        __rand.push(__CHARS[((__v >> 59) as usize) % __CHARS.len()] as char);
+    }
+    __base.join(format!("{}{}{}", __prefix, __rand, __suffix))
+}
+#[allow(dead_code)]
+fn __xlate_os_error(__e: &std::io::Error, __path: &std::path::Path) -> ! {
+    let __kind = match __e.kind() {
+        std::io::ErrorKind::NotFound => "FileNotFoundError",
+        std::io::ErrorKind::PermissionDenied => "PermissionError",
+        std::io::ErrorKind::AlreadyExists => "FileExistsError",
+        _ => "OSError",
+    };
+    let __errno = __e.raw_os_error().unwrap_or(0);
+    __xlate_raise(
+        __kind,
+        format!(
+            "[Errno {}] {}: '{}'",
+            __errno,
+            __e.to_string().split(" (os error").next().unwrap_or(""),
+            __path.display()
+        ),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp_args(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> String {
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        match std::fs::create_dir(&__p) {
+            Ok(()) => return __p.to_string_lossy().into_owned(),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary directory name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp() -> String {
+    __xlate_mkdtemp_args(None, None, None)
+}
+#[allow(dead_code)]
+fn __xlate_mkstemp(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+    __text: bool,
+) -> (i64, String) {
+    let _ = __text;
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::io::IntoRawFd;
+                    return (__f.into_raw_fd() as i64, __p.to_string_lossy().into_owned());
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = __f;
+                    return (0, __p.to_string_lossy().into_owned());
+                }
+            }
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary file name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+struct __XlateTempDirInner {
+    name: String,
+    ignore_cleanup_errors: bool,
+    delete: bool,
+    cleaned: bool,
+}
+impl __XlateTempDirInner {
+    fn cleanup(&mut self) {
+        if self.cleaned {
+            return;
+        }
+        self.cleaned = true;
+        match std::fs::remove_dir_all(&self.name) {
+            Ok(()) => {}
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(__e) => {
+                if !self.ignore_cleanup_errors {
+                    let __p = std::path::PathBuf::from(&self.name);
+                    __xlate_os_error(&__e, &__p);
+                }
+            }
+        }
+    }
+}
+impl Drop for __XlateTempDirInner {
+    fn drop(&mut self) {
+        if self.delete {
+            // Finalizer: CPython warns on failure; never raise here.
+            let __ignore = self.ignore_cleanup_errors;
+            self.ignore_cleanup_errors = true;
+            let _ = __ignore;
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempDir {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempDirInner>>,
+}
+impl std::fmt::Debug for __XlateTempDir {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TemporaryDirectory '{}'>", self.inner.borrow().name)
+    }
+}
+impl __XlateTempDir {
+    fn new(
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __ignore_cleanup_errors: bool,
+        __delete: bool,
+    ) -> Self {
+        let __name = __xlate_mkdtemp_args(__suffix, __prefix, __dir);
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempDirInner {
+                name: __name,
+                ignore_cleanup_errors: __ignore_cleanup_errors,
+                delete: __delete,
+                cleaned: false,
+            })),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn cleanup(&self) {
+        self.inner.borrow_mut().cleanup();
+    }
+    fn enter(&self) -> String {
+        self.name()
+    }
+    fn exit(&self) {
+        if self.inner.borrow().delete {
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+struct __XlateTempFileInner {
+    name: String,
+    file: Option<std::fs::File>,
+    delete: bool,
+    delete_on_close: bool,
+    closed: bool,
+    text: bool,
+}
+impl __XlateTempFileInner {
+    fn close(&mut self) {
+        if self.closed {
+            return;
+        }
+        self.closed = true;
+        self.file = None;
+        if self.delete && self.delete_on_close && !self.name.is_empty() {
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+    fn check_open(&self) {
+        if self.closed {
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
+        }
+    }
+}
+impl Drop for __XlateTempFileInner {
+    fn drop(&mut self) {
+        let __was_closed = self.closed;
+        self.file = None;
+        if self.delete && !self.name.is_empty() {
+            // delete=True unlinks at finalization even when
+            // delete_on_close=False kept it past close().
+            let _ = __was_closed;
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempFile {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempFileInner>>,
+}
+impl std::fmt::Debug for __XlateTempFile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __b = self.inner.borrow();
+        if __b.name.is_empty() {
+            write!(__f, "<_io.BufferedRandom>")
+        } else {
+            write!(__f, "<_io.TextIOWrapper name='{}'>", __b.name)
+        }
+    }
+}
+impl __XlateTempFile {
+    fn named(
+        __mode: &str,
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __delete: bool,
+        __delete_on_close: bool,
+    ) -> Self {
+        let __text = !__mode.contains('b');
+        for _ in 0..128 {
+            let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+            let mut __opts = std::fs::OpenOptions::new();
+            __opts.read(true).write(true).create_new(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                __opts.mode(0o600);
+            }
+            match __opts.open(&__p) {
+                Ok(__f) => {
+                    return Self {
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
+                    };
+                }
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(__e) => __xlate_os_error(&__e, &__p),
+            }
+        }
+        __xlate_raise(
+            "FileExistsError",
+            "No usable temporary file name found".to_string(),
+        )
+    }
+    fn anonymous(__mode: &str) -> Self {
+        // TemporaryFile: unlinked immediately on POSIX.
+        let __text = !__mode.contains('b');
+        let __p = __xlate_temp_candidate(None, None, None);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.read(true).write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                let _ = std::fs::remove_file(&__p);
+                Self {
+                    inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                        name: String::new(),
+                        file: Some(__f),
+                        delete: false,
+                        delete_on_close: true,
+                        closed: false,
+                        text: __text,
+                    })),
+                }
+            }
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn closed(&self) -> bool {
+        self.inner.borrow().closed
+    }
+    fn close(&self) {
+        self.inner.borrow_mut().close();
+    }
+    fn write_text(&self, __s: &str) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__s.as_bytes()) {
+            Ok(()) => __s.chars().count() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn write_bytes(&self, __data: &[u8]) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__data) {
+            Ok(()) => __data.len() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_bytes(&self, __n: i64) -> Vec<u8> {
+        use std::io::Read;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let mut __buf = Vec::new();
+        let __res = if __n < 0 {
+            __f.read_to_end(&mut __buf)
+        } else {
+            __f.take(__n as u64).read_to_end(&mut __buf)
+        };
+        match __res {
+            Ok(_) => __buf,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_text(&self, __n: i64) -> String {
+        // Character-count read for text mode; partial for
+        // newline translation (universal newlines not modelled).
+        let __bytes = if __n < 0 {
+            self.read_bytes(-1)
+        } else {
+            let __pos = self.tell();
+            let __all = self.read_bytes(-1);
+            let __s = String::from_utf8_lossy(&__all).into_owned();
+            let __taken: String = __s.chars().take(__n as usize).collect();
+            let __adv = __taken.len() as i64;
+            self.seek(__pos + __adv, 0);
+            return __taken;
+        };
+        String::from_utf8_lossy(&__bytes).into_owned()
+    }
+    fn seek(&self, __pos: i64, __whence: i64) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let __from = match __whence {
+            0 => SeekFrom::Start(if __pos < 0 {
+                __xlate_raise("ValueError", "negative seek position".to_string())
+            } else {
+                __pos as u64
+            }),
+            1 => SeekFrom::Current(__pos),
+            2 => SeekFrom::End(__pos),
+            _ => __xlate_raise("ValueError", "invalid whence".to_string()),
+        };
+        match __f.seek(__from) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn tell(&self) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        match __b.file.as_mut().unwrap().seek(SeekFrom::Current(0)) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn flush(&self) {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let _ = __b.file.as_mut().unwrap().flush();
+    }
+    fn fileno(&self) -> i64 {
+        let __b = self.inner.borrow();
+        __b.check_open();
+        #[cfg(unix)]
+        {
+            use std::os::unix::io::AsRawFd;
+            __b.file.as_ref().unwrap().as_raw_fd() as i64
+        }
+        #[cfg(not(unix))]
+        {
+            0
+        }
+    }
+    fn truncate(&self, __size: Option<i64>) -> i64 {
+        let __target = match __size {
+            Some(__s) => {
+                if __s < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                __s
+            }
+            None => self.tell(),
+        };
+        let __b = self.inner.borrow();
+        __b.check_open();
+        match __b.file.as_ref().unwrap().set_len(__target as u64) {
+            Ok(()) => __target,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct __XlateTimedelta {
     total_us: i128,
@@ -2369,15 +3465,23 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `core.general.workshop` resolved via crate::
 
+pub fn __data_T0() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST)))
+}
+
 // UNIMPLEMENTED: class _ScriptedRandom: inheritance from random.Random is not supported in v1 (tests/test_fine_fixes.py:49:0)
 
+#[derive(Debug)]
 pub struct _FakeWallet {
-    pub balances: Option<Value>,
+    pub balances: HashMap<String, i64>,
 }
 impl _FakeWallet {
     pub fn new(balances: HashMap<String, i64>) -> Self {
-        let mut __this = Self { balances: None };
-        __this.balances = Some(serde_json::json!(balances.clone()));
+        let mut __this = Self {
+            balances: std::collections::HashMap::new(),
+        };
+        __this.balances = balances.clone();
         __this
     }
     pub async fn _change_balance<__T0, __T1, __T2, __T3>(
@@ -2391,6 +3495,7 @@ impl _FakeWallet {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeBot {
     pub _cogs: Option<Value>,
 }
@@ -2451,13 +3556,46 @@ impl PanelComponentsTest {
         __errs
     }
     pub fn test_steal_view_has_target_select(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:106:8)
+        let __td_0 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_0.name();
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        let mut view = StealView(cog, 1);
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                view.children.into_iter().any(|c| {
+                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+                }),
+            ),
+            self.__base.long_message,
+            Some(format!(
+                "{}",
+                "StealView に対象選択 UserSelect が無い（steal ができない）"
+            )),
+        );
+        __td_0.exit();
     }
     pub fn test_buy_lottery_view_has_count_select(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:114:8)
+        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_1.name();
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        let mut view = BuyLotteryView(cog, 1);
+        let mut selects = view
+            .children
+            .into_iter()
+            .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|c| c)
+            .collect::<Vec<_>>();
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((selects).len() as i64) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __td_1.exit();
     }
     pub fn test_buy_machine_view_has_tier_buttons(&mut self) {
-        let mut view = BuyMachineView(object(), 1);
+        let mut view = BuyMachineView(__XlateObject::new(), 1);
         let mut buttons = view
             .children
             .into_iter()
@@ -2472,7 +3610,31 @@ impl PanelComponentsTest {
         );
     }
     pub fn test_craft_view_has_two_selects(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:127:8)
+        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_2.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        store.add("1", "scrap", 3);
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        let mut view = CraftView(cog, 1);
+        let mut selects = view
+            .children
+            .into_iter()
+            .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|c| c)
+            .collect::<Vec<_>>();
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((selects).len() as i64) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        __td_2.exit();
     }
 }
 
@@ -2520,16 +3682,86 @@ impl PrisonStoreTest {
         __errs
     }
     pub fn test_imprison_and_lazy_expiry(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:144:8)
+        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_3.name();
+        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
+        store.imprison("1");
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_3.exit();
     }
     pub fn test_persistence_round_trip(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:153:8)
+        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_4.name();
+        let mut path = std::path::PathBuf::from(tmp).join("prison.json");
+        let mut store = prison_core.PrisonStore(path);
+        store.imprison("1");
+        store.flush();
+        let mut reloaded = prison_core.PrisonStore(path);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __td_4.exit();
     }
     pub fn test_imprison_never_shortens(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:163:8)
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
+        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
+        store.imprison("1");
+        store.imprison("1");
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __td_5.exit();
     }
     pub fn test_block_message(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:171:8)
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
+        let mut store = prison_core.PrisonStore(std::path::PathBuf::from(tmp).join("prison.json"));
+        {
+            let __v = match &crate::core::game::hub::prison::block_message(
+                "1".to_string(),
+                __data_T0(),
+                store,
+            ) {
+                Some(__pyv_8) => __XlatePyVal::Str(__pyv_8.to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        store.imprison("1");
+        let mut message =
+            crate::core::game::hub::prison::block_message("1".to_string(), __data_T0(), store);
+        __xlate_assert_in(
+            __XlatePyVal::Str("逮捕中".to_string()),
+            match &message {
+                Some(__pyv_10) => __XlatePyVal::Str(__pyv_10.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str("あと約5分".to_string()),
+            match &message {
+                Some(__pyv_12) => __XlatePyVal::Str(__pyv_12.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __td_6.exit();
     }
 }
 
@@ -2592,44 +3824,291 @@ impl StealItemsTest {
         __errs
     }
     pub fn test_dai_baton_repels_and_imprisons(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:186:8)
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                wallet
+                    .balances
+                    .iter()
+                    .map(|(__pyk_16, __pyv_17)| {
+                        (
+                            __XlatePyVal::Str(__pyk_16.to_string()),
+                            __XlatePyVal::Int((*__pyv_17) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int(
+                        (1000 - crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
+                    ),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int(
+                        (10000 + crate::core::general::circulation::steal::FINE_AMOUNT) as i128,
+                    ),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        let mut remaining = cog.prison_store.remaining_seconds("1", __data_T0());
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_13.exit();
     }
     pub fn test_baton_repels_at_scripted_roll(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:204:8)
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        cog._rng = _ScriptedRandom::new(vec![0.0]);
+        store.add("2", crate::core::general::items::items::BATON_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __td_18.exit();
     }
     pub fn test_baton_not_consumed_when_repel_roll_misses(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:216:8)
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        cog._rng = _ScriptedRandom::new(vec![0.99]);
+        store.add("2", crate::core::general::items::items::BATON_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __td_19.exit();
     }
     pub fn test_charm_takes_precedence_over_baton(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:227:8)
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        store.add("2", "steal_charm", 1);
+        store.use_item("2", "steal_charm");
+        store.add("2", crate::core::general::items::items::DAI_BATON_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __td_20.exit();
     }
     pub fn test_mud_hat_bonus_on_success_and_consumed(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:241:8)
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        cog._rng = _ScriptedRandom::new(vec![0.5]);
+        store.add("1", crate::core::general::items::items::MUD_HAT_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                wallet
+                    .balances
+                    .iter()
+                    .map(|(__pyk_24, __pyv_25)| {
+                        (
+                            __XlatePyVal::Str(__pyk_24.to_string()),
+                            __XlatePyVal::Int((*__pyv_25) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((7000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((4000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __td_21.exit();
     }
     pub fn test_mud_hat_failure_imprisons_thirty_minutes(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:255:8)
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
+        store.add("1", crate::core::general::items::items::MUD_HAT_ITEM, 1);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __td_26.exit();
     }
     pub fn test_dai_mud_hat_failure_imprisons_sixty_minutes(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:267:8)
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.99]));
+        store.add("1", crate::core::general::items::items::DAI_MUD_HAT_ITEM, 1);
+        __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __td_27.exit();
     }
     pub fn test_master_thief_effect_boosts_rate_and_amount(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:276:8)
+        let __td_28 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_28.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.5]));
+        store.add(
+            "1",
+            crate::core::general::items::items::MASTER_THIEF_ITEM,
+            1,
+        );
+        store.use_item("1", crate::core::general::items::items::MASTER_THIEF_ITEM);
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                wallet
+                    .balances
+                    .iter()
+                    .map(|(__pyk_31, __pyv_32)| {
+                        (
+                            __XlatePyVal::Str(__pyk_31.to_string()),
+                            __XlatePyVal::Int((*__pyv_32) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((2000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((9000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __td_28.exit();
     }
     pub fn test_imprisoned_actor_cannot_steal(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:288:8)
+        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_33.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([
+            ("1".to_string(), 1000),
+            ("2".to_string(), 10000),
+        ]));
+        let (mut cog, mut _store) = _circulation(tmp, wallet, _ScriptedRandom::new(vec![0.0]));
+        cog.prison_store.imprison("1");
+        let mut message = __xlate_block_on(cog.execute_steal(1, 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                wallet
+                    .balances
+                    .iter()
+                    .map(|(__pyk_36, __pyv_37)| {
+                        (
+                            __XlatePyVal::Str(__pyk_36.to_string()),
+                            __XlatePyVal::Int((*__pyv_37) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((10000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_33.exit();
     }
 }
 
 pub struct PrisonBlockTest {
     pub __base: __XlateTestCase,
-    pub _tmp: Option<Value>,
+    pub _tmp: __XlateTempDir,
     pub _old_shared: Option<Value>,
 }
 impl PrisonBlockTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            _tmp: None,
+            _tmp: __XlateTempDir::new(None, None, None, true, true),
             _old_shared: None,
         };
         __this
@@ -2683,10 +4162,10 @@ impl PrisonBlockTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self._tmp = Some(serde_json::json!(tempfile.TemporaryDirectory()));
+        self._tmp = __XlateTempDir::new(None, None, None, false, true);
         self._old_shared = Some(serde_json::json!(prison_core._shared_store));
         prison_core._shared_store =
-            prison_core.PrisonStore(std::path::PathBuf::from(self._tmp.name).join("prison.json"));
+            prison_core.PrisonStore(std::path::PathBuf::from(self._tmp.name()).join("prison.json"));
         crate::core::game::hub::prison::shared_store().imprison("1");
     }
     pub fn tearDown(&mut self) {
@@ -2739,19 +4218,116 @@ impl PrisonBlockTest {
         }
     }
     pub fn test_market_trade_blocked(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:332:8)
+        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_38.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
+        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut message = __xlate_block_on(cog.execute_buy(1, 1000));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        message = __xlate_block_on(cog.execute_sell(1, 1.0));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_38.exit();
     }
     pub fn test_items_blocked(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:343:8)
+        let __td_39 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_39.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        store.add("1", "scrap", 2);
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_39.exit();
     }
     pub fn test_gambling_blocked(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:356:8)
+        let __td_40 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_40.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
+        let mut cog = GamblingCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        __td_40.exit();
     }
     pub fn test_workshop_blocked(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:374:8)
+        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_41.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_41.exit();
     }
     pub fn test_mining_and_lottery_blocked(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:385:8)
+        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_42.name();
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
+        let (mut cog, mut _store) = _circulation(tmp, wallet, ());
+        cog.prison_store.imprison("1");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((10000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_42.exit();
     }
     pub fn test_money_panel_status_shows_prison(&mut self) {
         let mut embed = status_embed(HashMap::from([
@@ -2844,13 +4420,67 @@ impl SellUnificationTest {
         }
     }
     pub fn test_sell_material_conservation(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:426:8)
+        let __td_43 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_43.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        store.add("1", "circuit_piece", 3);
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece", 2));
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((2 * __floordiv(1200, 2)) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_43.exit();
     }
     pub fn test_sell_more_than_held_changes_nothing(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:437:8)
+        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_44.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        store.add("1", "scrap", 1);
+        let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
+        let mut cog = ItemsCog(_FakeBot::new(serde_json::json!({ "WalletCog": wallet })));
+        let mut message = __xlate_block_on(cog.execute_sell(1, "scrap", 5));
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (wallet
+                    .balances
+                    .get("1")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "1")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_44.exit();
     }
     pub fn test_box_value_stays_below_price(&mut self) {
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Float(crate::core::general::items::items::box_expected_value()),
+            __XlatePyVal::Int((crate::core::general::items::items::BOX_PRICE) as i128),
+            "less",
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2918,10 +4548,46 @@ impl MarketChartTest {
         );
     }
     pub fn test_market_embed_hides_pool_and_embeds_chart(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:480:8)
+        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_45.name();
+        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut plain = _market_embed(store, 1);
+        let mut names = plain
+            .fields
+            .into_iter()
+            .map(|field| field.name)
+            .collect::<Vec<_>>();
+        __xlate_assert_false(
+            __XlatePyVal::Bool(names.into_iter().any(|name| *name.contains(&"プール"))),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        let mut with_chart = _market_embed(store, 1);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_45.exit();
     }
     pub fn test_market_view_has_no_chart_button(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:492:8)
+        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_46.name();
+        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({})));
+        let mut view = MarketView(cog, 1);
+        let mut labels = view
+            .children
+            .into_iter()
+            .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            .map(|c| c.label)
+            .collect::<Vec<_>>();
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_46.exit();
     }
 }
 
@@ -2975,16 +4641,40 @@ impl PanelV2Test {
         todo!("UNIMPLEMENTED: method `_assert_wrappable` has unannotated parameter `view`")
     }
     pub fn test_circulation_views_wrap(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:515:8)
+        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_47.name();
+        let (mut cog, mut _store) = _circulation(tmp, _FakeWallet::new(HashMap::new()), ());
+        self._assert_wrappable(StealView(cog, 1));
+        self._assert_wrappable(BuyLotteryView(cog, 1));
+        self._assert_wrappable(MiningView(cog, 1));
+        __td_47.exit();
     }
     pub fn test_workshop_views_wrap(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:522:8)
+        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_48.name();
+        let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
+        store.add("1", "scrap", 2);
+        let mut cog = WorkshopCog(_FakeBot::new(serde_json::json!({})));
+        self._assert_wrappable(BuyMachineView(cog, 1));
+        self._assert_wrappable(CraftView(cog, 1));
+        __td_48.exit();
     }
     pub fn test_market_view_wraps(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:530:8)
+        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_49.name();
+        let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
+        let mut cog = MarketCog(_FakeBot::new(serde_json::json!({})));
+        self._assert_wrappable(MarketView(cog, 1));
+        __td_49.exit();
     }
     pub fn test_gambling_view_wraps(&mut self) {
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_fine_fixes.py:537:8)
+        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_50.name();
+        let mut cog = GamblingCog(_FakeBot::new(serde_json::json!({})));
+        let mut view = SlotView(cog, 1);
+        view._last_balance = 0;
+        self._assert_wrappable(view);
+        __td_50.exit();
     }
 }
 
@@ -3004,7 +4694,6 @@ pub fn main() {
                 .to_string_lossy()
                 .into_owned();
         };
-        let mut T0 = __XlateDatetime::new(2026, 1, 1, 9, 0, 0, 0, Some(items.JST));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

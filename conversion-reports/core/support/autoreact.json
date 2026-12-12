@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 9,
  "full": 3,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/autoreact.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/autoreact.py:6:0",
    "node": "Import",
@@ -43,7 +37,14 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/autoreact.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

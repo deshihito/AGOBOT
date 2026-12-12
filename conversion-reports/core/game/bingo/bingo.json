@@ -2,8 +2,8 @@
  "source": "core/game/bingo/bingo.py",
  "from": "python",
  "to": "rust",
- "total": 165,
- "full": 155,
+ "total": 164,
+ "full": 154,
  "partial": 3,
  "unsupported": [
   {
@@ -15,8 +15,8 @@
   {
    "src": "core/game/bingo/bingo.py:22:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `generate` has unannotated parameter `rng`"
+   "rule": "py-fn-def",
+   "reason": "return type of `generate` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/bingo/bingo.py:36:20",

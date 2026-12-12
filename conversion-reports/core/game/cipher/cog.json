@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 97,
- "full": 82,
+ "full": 83,
  "partial": 6,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/cipher/cog.py:37:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hints_by_slot` has no rule"
   },
   {
    "src": "core/game/cipher/cog.py:45:0",

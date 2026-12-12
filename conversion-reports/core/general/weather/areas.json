@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 332,
- "full": 323,
+ "full": 324,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/weather/areas.py:77:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
   {
    "src": "core/general/weather/areas.py:96:11",
    "node": "MethodCall",

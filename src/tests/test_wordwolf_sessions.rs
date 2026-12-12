@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1969,7 +1969,11 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_wordwolf_sessions.py:20:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): fast_time, press, real_sleep (tests/test_wordwolf_sessions.py:20:0)
 
 // project import `core.game.wordwolf.cog` resolved via crate::
 
@@ -1978,11 +1982,11 @@ fn __xlate_assert_count_eq(
 pub struct WordWolfSessionsTest {
     pub __base: __XlateTestCase,
     pub saved: Option<Value>,
-    pub guild: Option<Value>,
-    pub channel_a: Option<Value>,
-    pub channel_b: Option<Value>,
-    pub members_a: Option<Value>,
-    pub members_b: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel_a: FakeChannel,
+    pub channel_b: FakeChannel,
+    pub members_a: Vec<FakeMember>,
+    pub members_b: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl WordWolfSessionsTest {
@@ -1990,11 +1994,19 @@ impl WordWolfSessionsTest {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             saved: None,
-            guild: None,
-            channel_a: None,
-            channel_b: None,
-            members_a: None,
-            members_b: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel_a: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            channel_b: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            members_a: Vec::new(),
+            members_b: Vec::new(),
             cog: None,
         };
         __this
@@ -2110,17 +2122,17 @@ impl WordWolfSessionsTest {
     pub async fn asyncSetUp(&mut self) {
         self.saved = Some(serde_json::json!(party_ranking._shared));
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        self.guild = Some(serde_json::json!(FakeGuild(7)));
-        self.channel_a = Some(serde_json::json!(FakeChannel(301, self.guild)));
-        self.channel_b = Some(serde_json::json!(FakeChannel(302, self.guild)));
-        self.members_a = Some(serde_json::json!((11, 12, 13)
+        self.guild = FakeGuild::new(7);
+        self.channel_a = FakeChannel::new(301, self.guild, "game".to_string());
+        self.channel_b = FakeChannel::new(302, self.guild, "game".to_string());
+        self.members_a = (11, 12, 13)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
-        self.members_b = Some(serde_json::json!((21, 22, 23)
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
+        self.members_b = (21, 22, 23)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(
             wordwolf.CustomWordWolf(__XlateNamespace::new(vec![]))
         ));

@@ -32,7 +32,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3814,7 +3814,7 @@ impl PanelLayoutViewOnErrorTest {
     }
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         for done in (true, false).into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:69:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_panel_ack_race.py:69:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
@@ -3912,7 +3912,7 @@ impl ReportCallbackErrorTest {
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:95:8)
         for done in (true, false).into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
         }
     }
     pub async fn test_normal_error_still_notifies(&mut self) {
@@ -4231,6 +4231,7 @@ impl LotteryAckOrderTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub _holder: Option<Value>,
     pub done: bool,
@@ -4272,6 +4273,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeFollowup {
     pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
 }
@@ -4453,8 +4455,11 @@ impl RecoveryWaitTest {
     }
     pub fn test_wait_seconds_covers_api_round_trip(&mut self) {
         // project import `cogs.support` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(crate::cogs::support::RECOVERY_WAIT_SECONDS),
+            __XlatePyVal::Float(1.5),
+            self.__base.long_message,
+            None,
         );
     }
 }

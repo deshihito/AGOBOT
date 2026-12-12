@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 172,
  "full": 144,
- "partial": 17,
+ "partial": 21,
  "unsupported": [
-  {
-   "src": "core/ads.py:34:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `itertools` has no Rust mapping"
-  },
   {
    "src": "core/ads.py:89:0",
    "node": "Function",
@@ -53,24 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `create_task` has no rule"
-  },
-  {
-   "src": "core/ads.py:76:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
-  },
-  {
-   "src": "core/ads.py:77:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
-  },
-  {
-   "src": "core/ads.py:78:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
   }
  ],
  "partial_notes": [
@@ -79,6 +55,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/ads.py:34:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `itertools` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/ads.py:35:0",
@@ -105,6 +87,42 @@
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/ads.py:76:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_slot_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/ads.py:76:16",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
+  },
+  {
+   "src": "core/ads.py:77:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_house_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/ads.py:77:17",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
+  },
+  {
+   "src": "core/ads.py:78:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_partner_counter` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/ads.py:78:19",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
+  },
+  {
    "src": "core/ads.py:81:0",
    "node": "AnnAssign",
    "rule": "py-global",
@@ -127,24 +145,6 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
-  },
-  {
-   "src": "core/ads.py:192:21",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "core/ads.py:206:15",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "core/ads.py:208:28",
-   "node": "Call",
-   "rule": "py-builtin-next",
-   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

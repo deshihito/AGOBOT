@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_v2.py",
  "from": "python",
  "to": "rust",
- "total": 231,
- "full": 169,
+ "total": 237,
+ "full": 180,
  "partial": 13,
  "unsupported": [
   {
@@ -19,16 +19,10 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
-   "src": "tests/test_jinrou_v2.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
    "src": "tests/test_jinrou_v2.py:23:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time"
   },
   {
    "src": "tests/test_jinrou_v2.py:26:0",
@@ -59,18 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_game` has unannotated parameter(s): guild, channel, n"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:58:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:59:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_v2.py:68:12",
@@ -257,18 +239,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:125:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_v2.py:126:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_v2.py:128:14",

@@ -2,8 +2,8 @@
  "source": "tests/test_bot_status_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 251,
- "full": 186,
+ "total": 255,
+ "full": 193,
  "partial": 18,
  "unsupported": [
   {
@@ -67,18 +67,6 @@
    "reason": "unknown function `build_history` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_bot_status_snapshot.py:53:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:53:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `snapshot` has no rule"
-  },
-  {
    "src": "tests/test_bot_status_snapshot.py:55:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -95,12 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_status_snapshot.py:64:17",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "tests/test_bot_status_snapshot.py:65:18",
@@ -354,7 +336,7 @@
    "src": "tests/test_bot_status_snapshot.py:64:16",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_bot_status_snapshot.py:130:12",

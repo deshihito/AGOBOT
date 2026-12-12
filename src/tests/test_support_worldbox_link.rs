@@ -36,7 +36,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2408,26 +2408,53 @@ impl StatusFieldsTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `fields` cannot be determined uniquely from its return statements (tests/test_support_worldbox_link.py:122:4)
+    pub fn fields(&mut self, overrides: HashMap<String, Value>) -> HashMap<String, String> {
+        let mut base = serde_json::Value::Object(
+            vec![
+                ("mode".to_string(), serde_json::json!("none")),
+                ("channel_id".to_string(), serde_json::json!(())),
+                ("channel_name".to_string(), serde_json::json!(())),
+                ("global_channel_name".to_string(), serde_json::json!(())),
+                ("has_nation".to_string(), serde_json::json!(true)),
+                (
+                    "missing_bot_permissions".to_string(),
+                    serde_json::json!(vec![]),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        base.update(overrides);
+        todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").into_iter().collect::<std::collections::HashMap<_, _>>()
+    }
     pub fn test_none_state(&mut self) {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_channel_state_with_name(&mut self) {
-        let mut fields = self.fields();
+        let mut fields = self.fields(HashMap::from([
+            ("mode".to_string(), "channel"),
+            ("channel_id".to_string(), CID),
+            ("channel_name".to_string(), "わーるど"),
+        ]));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_channel_state_missing_channel(&mut self) {
-        let mut fields = self.fields();
+        let mut fields = self.fields(
+            serde_json::json!({ "mode": "channel", "channel_id": CID, "channel_name": () }),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_global_state(&mut self) {
-        let mut fields = self.fields();
+        let mut fields = self.fields(HashMap::from([
+            ("mode".to_string(), "global"),
+            ("global_channel_name".to_string(), "ぐろーばる"),
+        ]));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        fields = self.fields();
+        fields = self.fields(serde_json::json!({ "mode": "global", "global_channel_name": () }));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_no_nation_note(&mut self) {
@@ -2437,28 +2464,31 @@ impl StatusFieldsTest {
         );
     }
     pub fn test_missing_permissions_field(&mut self) {
-        let mut fields = self.fields();
+        let mut fields = self.fields(serde_json::json!({ "mode": "channel", "channel_id": CID, "channel_name": "x", "missing_bot_permissions": vec!["メッセージを送信".to_string()] }));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub records: Option<Value>,
 }
 impl FakeKV {
     pub fn new(records: Value) -> Self {
         let mut __this = Self { records: None };
-        __this.records = Some(serde_json::json!(
-            ({
-                let __v = (records).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.records = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (records).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this
     }
     pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
@@ -2619,7 +2649,7 @@ impl ViewTest {
             &serde_json::json!({ "mode": "channel", "channelId": CID, "updatedAt": 1 }),
         )
         .unwrap();
-        let (mut view, mut _store, mut _guild_obj) = self._view();
+        let (mut view, mut _store, mut _guild_obj) = self._view(HashMap::from([(GID.to_string(), record)]), HashMap::from([("nations".to_string(), serde_json::to_string(&serde_json::json!({ "nations": serde_json::json!({ GID: serde_json::json!({  }) }) })).unwrap())]), ());
         (view.load_state()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2644,7 +2674,7 @@ impl ViewTest {
         );
     }
     pub async fn test_channel_select_saves_channel_record(&mut self) {
-        let (mut view, mut store, mut guild) = self._view();
+        let (mut view, mut store, mut guild) = self._view((), (), ());
         (view.load_state()).await;
         let mut select = view
             .children
@@ -2665,7 +2695,7 @@ impl ViewTest {
         );
     }
     pub async fn test_use_global_saves_global_record(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view();
+        let (mut view, mut store, mut _guild_obj) = self._view((), (), (444444444444444444,));
         (view.load_state()).await;
         (view.on_use_global(_interaction(true))).await;
         todo!(
@@ -2673,12 +2703,12 @@ impl ViewTest {
         );
     }
     pub async fn test_use_global_unavailable_without_globalchat_channel(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view();
+        let (mut view, mut store, mut _guild_obj) = self._view((), (), ());
         (view.load_state()).await;
         let mut button = view
             .children
             .into_iter()
-            .filter(|item| getattr(item, "label", "").as_str() == Some("グローバルチャットを流用"))
+            .filter(|item| getattr(item, "label", "") == "グローバルチャットを流用")
             .map(|item| item)
             .into_iter()
             .next()
@@ -2696,7 +2726,8 @@ impl ViewTest {
             &serde_json::json!({ "mode": "channel", "channelId": CID, "updatedAt": 1 }),
         )
         .unwrap();
-        let (mut view, mut store, mut _guild_obj) = self._view();
+        let (mut view, mut store, mut _guild_obj) =
+            self._view(HashMap::from([(GID.to_string(), record)]), (), ());
         (view.load_state()).await;
         (view.on_unlink(_interaction(true))).await;
         todo!(
@@ -2704,7 +2735,7 @@ impl ViewTest {
         );
     }
     pub async fn test_save_requires_manage_permission(&mut self) {
-        let (mut view, mut store, mut _guild_obj) = self._view();
+        let (mut view, mut store, mut _guild_obj) = self._view((), (), ());
         (view.load_state()).await;
         let mut interaction = _interaction(false);
         (view.save_link(interaction, "none", (), "notice")).await;

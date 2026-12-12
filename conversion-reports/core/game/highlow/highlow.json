@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 142,
  "full": 134,
- "partial": 3,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/highlow/highlow.py:22:0",
@@ -16,13 +16,7 @@
    "src": "core/game/highlow/highlow.py:27:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `new_deck` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/game/highlow/highlow.py:37:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
+   "reason": "function new_deck: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/highlow/highlow.py:39:23",
@@ -55,6 +49,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/highlow/highlow.py:37:26",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   }
  ],
  "llm_filled": 0,

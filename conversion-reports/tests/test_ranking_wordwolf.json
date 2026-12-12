@@ -2,34 +2,10 @@
  "source": "tests/test_ranking_wordwolf.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 73,
+ "total": 87,
+ "full": 79,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_wordwolf.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ranking_wordwolf.py:13:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_wordwolf.py:14:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_wordwolf.py:15:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_ranking_wordwolf.py:16:19",
    "node": "Call",

@@ -7,16 +7,6 @@ use serde_json::Value;
 fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
     v.get(k).cloned().unwrap_or(default)
 }
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -31,7 +21,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2146,7 +2136,7 @@ impl GameHubOneStepTest {
         let mut ids = view
             .children
             .into_iter()
-            .filter(|c| __truthy(&getattr(c, "custom_id", ())))
+            .filter(|c| getattr(c, "custom_id", ()))
             .map(|c| c.custom_id)
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2154,6 +2144,7 @@ impl GameHubOneStepTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub edits: Vec<HashMap<String, Value>>,
 }
@@ -2418,7 +2409,7 @@ impl GameHubPagerTest {
         let mut back_button = detail
             .children
             .into_iter()
-            .filter(|c| getattr(c, "custom_id", ()).as_str() == Some("panel:game:back"))
+            .filter(|c| getattr(c, "custom_id", ()) == "panel:game:back")
             .map(|c| c)
             .into_iter()
             .next()

@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3882,7 +3882,14 @@ impl GamePanelV2Test {
     }
     pub fn test_button_limits(&mut self) {
         let mut panel = GamePanelView("t", "b");
-        let mut buttons = (0..5).collect::<Vec<i64>>().into_iter().map(|i| { let __ui_0 = Some(format!("{}", todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))); __XlateButton::new(2i64, __ui_0, false, None, None, None, None, None, None) }).collect::<Vec<_>>();
+        let mut buttons = (0..5)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                let __ui_0 = Some(format!("{}", __xlate_pyformat_i64(*i, "02d")));
+                __XlateButton::new(2i64, __ui_0, false, None, None, None, None, None, None)
+            })
+            .collect::<Vec<_>>();
         panel.add_row(todo!(
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
         ));
@@ -3892,7 +3899,11 @@ impl GamePanelV2Test {
         assert_within_limits(panel);
     }
     pub fn test_uniform_zero_padded_labels(&mut self) {
-        let mut labels = (0..11).collect::<Vec<i64>>().into_iter().map(|pos| format!("{}", todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))).collect::<Vec<_>>();
+        let mut labels = (0..11)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|pos| format!("{}", __xlate_pyformat_i64(*pos, "02d")))
+            .collect::<Vec<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(labels.iter().all(|x| ((*x).chars().count() as i64) == 2)),
             self.__base.long_message,

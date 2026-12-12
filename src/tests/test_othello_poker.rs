@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1965,7 +1965,7 @@ fn __xlate_assert_count_eq(
 
 // import types (SimpleNamespace mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_othello_poker.py:10:0)
+// project import `game_fakes` resolved via crate::
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): OthelloGame, OthelloMoveView, labelled_moves, play_move (tests/test_othello_poker.py:11:0)
 
@@ -2153,6 +2153,7 @@ impl OthelloSelectTest {
         game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
         game.phase = "playing";
         let mut moves = legal_moves(game.board, BLACK);
+        #[derive(Debug)]
         pub struct Response {}
         impl Response {
             pub async fn defer(&self) {}

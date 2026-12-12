@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -654,7 +654,7 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/detect.py:15:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/detect.py:17:0)
+pub use crate::core::game::rta::common::*;
 
 pub use crate::core::game::rta::common::DCAFE_BOT_ID;
 pub use crate::core::game::rta::common::DICOALL_BOT_ID;
@@ -674,6 +674,13 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
 }
 
+pub fn __data__JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 // UNIMPLEMENTED: function `_next_time_from_text` has unannotated parameter(s): text, event_at (core/game/rta/detect.py:27:0)
 
 // UNIMPLEMENTED: function `_sabacha_next_time` has unannotated parameter(s): embeds, event_at (core/game/rta/detect.py:59:0)
@@ -682,20 +689,4 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 // UNIMPLEMENTED: function `detect_event` has unannotated parameter(s): message (core/game/rta/detect.py:82:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

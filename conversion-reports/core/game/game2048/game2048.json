@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 264,
- "full": 241,
- "partial": 10,
+ "full": 242,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/game2048/game2048.py:16:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_merge_line` has unannotated parameter(s): line"
-  },
-  {
-   "src": "core/game/game2048/game2048.py:37:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "core/game/game2048/game2048.py:47:16",
@@ -29,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "core/game/game2048/game2048.py:51:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `random` has no rule"
   },
   {
    "src": "core/game/game2048/game2048.py:51:8",
@@ -97,6 +85,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/game2048/game2048.py:37:26",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   },
   {
    "src": "core/game/game2048/game2048.py:38:21",

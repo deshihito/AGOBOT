@@ -2,16 +2,10 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 421,
- "full": 339,
- "partial": 7,
+ "total": 427,
+ "full": 347,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_action_usage.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "tests/test_action_usage.py:16:4",
    "node": "Function",
@@ -97,12 +91,6 @@
    "reason": "method `by_root` has no rule"
   },
   {
-   "src": "tests/test_action_usage.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_action_usage.py:55:25",
    "node": "Slice",
    "rule": "py-slice",
@@ -119,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `recent_for` has no rule"
-  },
-  {
-   "src": "tests/test_action_usage.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_action_usage.py:59:8",
@@ -458,6 +440,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_action_usage.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "tests/test_action_usage.py:22:4",
    "node": "Function",

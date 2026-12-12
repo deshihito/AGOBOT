@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -98,6 +98,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1890,24 +1898,32 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_uno_flow.py:6:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_uno_flow.py:8:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, press, real_sleep (tests/test_uno_flow.py:8:0)
 
 // project import `core.game.uno.cog` resolved via crate::
 
 pub struct UnoFlowTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub players: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub players: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl UnoFlowTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            players: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            players: Vec::new(),
             cog: None,
         };
         __this
@@ -2125,12 +2141,12 @@ impl UnoFlowTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(200, self.guild)));
-        self.players = Some(serde_json::json!((1, 2, 3)
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(200, self.guild, "game".to_string());
+        self.players = (1, 2, 3)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(uno.Uno(FakeBot(self.channel))));
     }
     pub fn new_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2143,17 +2159,20 @@ impl UnoFlowTest {
         todo!("UNIMPLEMENTED: method `current` has unannotated parameter `game`")
     }
     pub async fn test_wild_color_survives_draw_and_pass(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["Wild".to_string(), "赤の1".to_string(), "赤の2".to_string()],
-            vec!["赤の3".to_string(), "緑の4".to_string()],
-            vec!["青の1".to_string(), "緑の7".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["Wild".to_string(), "赤の1".to_string(), "赤の2".to_string()],
+                vec!["赤の3".to_string(), "緑の4".to_string()],
+                vec!["青の1".to_string(), "緑の7".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
-        (self.select(game, self.players[0 as usize], "Wild")).await;
+        (self.select(game, __xlate_index(&self.players, 0 as i64), "Wild")).await;
         (press(
             game.active_view,
             "blue",
-            FakeInteraction(self.players[0 as usize], self.channel),
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ()),
         ))
         .await;
         todo!(
@@ -2162,7 +2181,7 @@ impl UnoFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.select(game, self.players[1 as usize], "DRAW_PASS")).await;
+        (self.select(game, __xlate_index(&self.players, 1 as i64), "DRAW_PASS")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2176,18 +2195,21 @@ impl UnoFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_wild_color_timeout_picks_a_color(&mut self) {
-        let mut game = self.new_game(vec![
+        let mut game = self.new_game(
             vec![
-                "Wild".to_string(),
-                "緑の1".to_string(),
-                "緑の2".to_string(),
-                "赤の8".to_string(),
+                vec![
+                    "Wild".to_string(),
+                    "緑の1".to_string(),
+                    "緑の2".to_string(),
+                    "赤の8".to_string(),
+                ],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
             ],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
-        (self.select(game, self.players[0 as usize], "Wild")).await;
+        (self.select(game, __xlate_index(&self.players, 0 as i64), "Wild")).await;
         let mut wild_view = game.active_view;
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2202,7 +2224,8 @@ impl UnoFlowTest {
         );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut inter = FakeInteraction(self.players[0 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (press(wild_view, "red", inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2212,11 +2235,14 @@ impl UnoFlowTest {
         );
     }
     pub async fn test_turn_timeout_draws_and_passes_then_ends_idle_game(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string()],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string()],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
         let mut first = game.active_view;
         todo!(
@@ -2245,12 +2271,16 @@ impl UnoFlowTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_turn_timeout_takes_pending_draws(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string()],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_uno_flow.py:94:8)
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string()],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の+2".to_string(),
+        );
+        game.pending_draw_count = 4;
+        game.active_plus_type = "+2";
         (self.cog.send_game_panel(self.channel, game)).await;
         (game.active_view.on_timeout()).await;
         __xlate_assert_eq(
@@ -2264,36 +2294,42 @@ impl UnoFlowTest {
         );
     }
     pub async fn test_manual_move_resets_idle_counter(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string(), "赤の2".to_string()],
-            vec!["赤の3".to_string(), "赤の4".to_string()],
-            vec!["赤の6".to_string(), "赤の7".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string(), "赤の2".to_string()],
+                vec!["赤の3".to_string(), "赤の4".to_string()],
+                vec!["赤の6".to_string(), "赤の7".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
         (game.active_view.on_timeout()).await;
         (game.active_view.on_timeout()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.select(game, self.players[2 as usize], "赤の6")).await;
+        (self.select(game, __xlate_index(&self.players, 2 as i64), "赤の6")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_uno_end_permissions(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string()],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string()],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
-        let mut stranger = FakeMember(99, self.guild);
-        let mut inter = FakeInteraction(stranger, self.channel);
+        let mut stranger = FakeMember::new(99, self.guild, ());
+        let mut inter = FakeInteraction::new(stranger, self.channel, (), ());
         (self.cog.force_end(inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        inter = FakeInteraction(self.players[2 as usize], self.channel);
+        inter = FakeInteraction::new(__xlate_index(&self.players, 2 as i64), self.channel, (), ());
         (self.cog.force_end(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2302,32 +2338,38 @@ impl UnoFlowTest {
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        inter = FakeInteraction(self.players[0 as usize], self.channel);
+        inter = FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (self.cog.force_end(inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_uno_end_by_admin(&mut self) {
-        self.new_game(vec![
-            vec!["赤の1".to_string()],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
-        let mut admin = FakeMember(98, self.guild);
+        self.new_game(
+            vec![
+                vec!["赤の1".to_string()],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
+        let mut admin = FakeMember::new(98, self.guild, ());
         admin.guild_permissions = discord.Permissions();
-        (self.cog.force_end(FakeInteraction(admin, self.channel))).await;
+        (self
+            .cog
+            .force_end(FakeInteraction::new(admin, self.channel, (), ())))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_cancelled_recruit_does_not_start(&mut self) {
-        let mut host = self.players[0 as usize];
+        let mut host = __xlate_index(&self.players, 0 as i64);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_uno_flow.py:138:8)
     }
     pub async fn test_many_playable_cards_fit_in_selects(&mut self) {
         let mut many =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         many += vec!["Wild".to_string(), "Wild+4".to_string()];
-        let mut game = self.new_game(vec![many + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), vec!["赤の3".to_string()], vec!["青の1".to_string()]]);
+        let mut game = self.new_game(vec![many + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), vec!["赤の3".to_string()], vec!["青の1".to_string()]], "赤の5".to_string());
         let mut view = uno.GameControlView(game, many + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), self.cog);
         let mut selects = view
             .walk_children()
@@ -2344,8 +2386,8 @@ impl UnoFlowTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(selects.into_iter().all(|s| {
-                let __cmp_0 = (((*s).options).len() as i64);
-                (1 <= __cmp_0) && (__cmp_0 <= 25)
+                let __cmp_12 = (((*s).options).len() as i64);
+                (1 <= __cmp_12) && (__cmp_12 <= 25)
             })),
             self.__base.long_message,
             None,
@@ -2382,11 +2424,14 @@ impl UnoFlowTest {
         );
     }
     pub async fn test_duplicate_cards_are_merged(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string()] * 30,
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string()] * 30,
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         (self.cog.send_game_panel(self.channel, game)).await;
         let mut selects = game
             .active_view
@@ -2398,7 +2443,7 @@ impl UnoFlowTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.select(game, self.players[0 as usize], "赤の1")).await;
+        (self.select(game, __xlate_index(&self.players, 0 as i64), "赤の1")).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((game.hands[1 as usize]).len() as i64) as i128),
             __XlatePyVal::Int((29) as i128),
@@ -2407,11 +2452,14 @@ impl UnoFlowTest {
         );
     }
     pub async fn test_stale_card_selection_is_rejected(&mut self) {
-        let mut game = self.new_game(vec![
-            vec!["赤の1".to_string(), "青の2".to_string()],
-            vec!["赤の3".to_string()],
-            vec!["青の1".to_string()],
-        ]);
+        let mut game = self.new_game(
+            vec![
+                vec!["赤の1".to_string(), "青の2".to_string()],
+                vec!["赤の3".to_string()],
+                vec!["青の1".to_string()],
+            ],
+            "赤の5".to_string(),
+        );
         let mut view = uno.GameControlView(
             game,
             vec!["赤の1".to_string(), "青の2".to_string()],
@@ -2425,7 +2473,8 @@ impl UnoFlowTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let mut inter = FakeInteraction(self.players[0 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (choose(select, "青の2", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(

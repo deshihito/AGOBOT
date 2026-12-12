@@ -2,34 +2,10 @@
  "source": "tests/test_hoshi.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 243,
- "partial": 8,
+ "total": 382,
+ "full": 360,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_hoshi.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame"
-  },
-  {
-   "src": "tests/test_hoshi.py:12:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `place` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:17:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:17:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_hoshi.py:18:8",
    "node": "Call",
@@ -37,70 +13,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hoshi.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:24:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:24:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_hoshi.py:27:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:28:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:30:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:31:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:32:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:33:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
   },
   {
    "src": "tests/test_hoshi.py:34:8",
@@ -115,12 +31,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hoshi.py:36:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
-  },
-  {
    "src": "tests/test_hoshi.py:37:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -131,60 +41,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:43:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:43:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hoshi.py:45:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `challenge` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:47:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:48:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:49:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
   },
   {
    "src": "tests/test_hoshi.py:50:8",
@@ -199,100 +55,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hoshi.py:52:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:56:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:56:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hoshi.py:58:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `challenge` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:59:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_hoshi.py:64:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:67:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:67:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hoshi.py:70:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `challenge` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:71:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:72:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:73:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
   },
   {
    "src": "tests/test_hoshi.py:74:12",
@@ -301,91 +67,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hoshi.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:79:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:79:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hoshi.py:81:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `challenge` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:82:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:83:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_bid` has no rule"
-  },
-  {
    "src": "tests/test_hoshi.py:84:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hoshi.py:87:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_hoshi.py:87:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hoshi.py:89:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_hoshi.py:95:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
-  },
-  {
-   "src": "tests/test_hoshi.py:96:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flip` has no rule"
-  },
-  {
    "src": "tests/test_hoshi.py:97:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hoshi.py:98:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -417,6 +105,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_hoshi.py:52:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_hoshi.py:57:21",
    "node": "DictLit",
    "rule": "py-dict",
@@ -436,6 +130,12 @@
   },
   {
    "src": "tests/test_hoshi.py:89:22",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_hoshi.py:90:19",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

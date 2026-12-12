@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2157,7 +2157,9 @@ impl TranslationTest {
         client.get_attr("translate").assert_not_awaited();
     }
     pub fn test_supported_locales_are_valid_translation_targets(&mut self) {
-        for locale in crate::core::support::localization::localization::SUPPORTED_LOCALES {
+        for locale in
+            crate::core::support::localization::localization::SUPPORTED_LOCALES.into_iter()
+        {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }

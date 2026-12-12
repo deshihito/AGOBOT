@@ -4,6 +4,8 @@
 //! WSOLA ピッチシフターの入出力形状、待機バッファの状態遷移、
 //! バッファ設定の検証ロジック、_changer_impl の振り分け。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -31,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -142,6 +144,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2307,6 +2339,7 @@ impl ResolveBufferTests {
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voicechanger.py:143:0)
 
+#[derive(Debug)]
 pub struct _FakeResponder {
     pub guild: __XlateNamespace,
     pub user: __XlateNamespace,
@@ -2475,8 +2508,9 @@ impl ChangerImplDispatchTests {
         );
     }
     pub async fn test_start_while_running_without_options_warns(&mut self) {
-        let mut cog =
-            _cog(serde_json::json!({ 1: serde_json::json!({ "sink": object(), "vc": object() }) }));
+        let mut cog = _cog(
+            serde_json::json!({ 1: HashMap::from([("sink".to_string(), __XlateObject::new()), ("vc".to_string(), __XlateObject::new())]) }),
+        );
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "start")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2499,8 +2533,9 @@ impl ChangerImplDispatchTests {
             ("audio_source".to_string(), serde_json::json!(src)),
             ("set_semitones".to_string(), serde_json::json!(|v| ())),
         ]);
-        let mut cog =
-            _cog(serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": object() }) }));
+        let mut cog = _cog(
+            serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": __XlateObject::new() }) }),
+        );
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "status")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2515,8 +2550,9 @@ impl ChangerImplDispatchTests {
                 serde_json::json!(applied.append),
             ),
         ]);
-        let mut cog =
-            _cog(serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": object() }) }));
+        let mut cog = _cog(
+            serde_json::json!({ 1: serde_json::json!({ "sink": sink, "vc": __XlateObject::new() }) }),
+        );
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "status")).await;
         todo!(

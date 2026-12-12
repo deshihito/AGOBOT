@@ -2,16 +2,10 @@
  "source": "core/general/exp/exp.py",
  "from": "python",
  "to": "rust",
- "total": 145,
- "full": 117,
- "partial": 8,
+ "total": 144,
+ "full": 118,
+ "partial": 10,
  "unsupported": [
-  {
-   "src": "core/general/exp/exp.py:7:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/exp/exp.py:34:0",
    "node": "Function",
@@ -47,24 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _read_exp_file: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/general/exp/exp.py:146:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/exp/exp.py:146:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "core/general/exp/exp.py:147:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_name` has no rule"
   },
   {
    "src": "core/general/exp/exp.py:148:4",
@@ -128,6 +104,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/exp/exp.py:7:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/general/exp/exp.py:77:0",
    "node": "AnnAssign",

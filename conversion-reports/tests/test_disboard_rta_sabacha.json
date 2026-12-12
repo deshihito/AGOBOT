@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_sabacha.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 97,
- "partial": 9,
+ "total": 134,
+ "full": 100,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_sabacha.py:5:0",
@@ -61,22 +61,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_sabacha.py:54:14",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
    "src": "tests/test_disboard_rta_sabacha.py:55:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_sabacha.py:57:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `timestamp` has no rule"
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:59:8",
@@ -169,6 +157,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:8:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `EVENT_AT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_disboard_rta_sabacha.py:57:41",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
   },
   {
    "src": "tests/test_disboard_rta_sabacha.py:62:18",

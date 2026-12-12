@@ -5,6 +5,8 @@
 //! 読み込みに失敗した場合は None を返し、呼び出し側が簡易モデルへ
 //! フォールバックする（このモジュールは numpy 以外に依存しない）。
 
+use std::collections::HashMap;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -133,9 +135,9 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
-pub fn __data__ELEVATION_TO_Y() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ -30: -4.0, 0: 0.0, 30: 4.0 }))
+pub fn __data__ELEVATION_TO_Y() -> &'static HashMap<i64, f64> {
+    static DATA: std::sync::OnceLock<HashMap<i64, f64>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| HashMap::from([(-30, -4.0), (0, 0.0), (30, 4.0)]))
 }
 
 pub fn __global__cache() -> &'static std::sync::Mutex<()> {

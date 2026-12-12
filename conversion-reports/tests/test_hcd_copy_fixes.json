@@ -2,8 +2,8 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 216,
- "full": 169,
+ "total": 221,
+ "full": 174,
  "partial": 20,
  "unsupported": [
   {

@@ -34,7 +34,7 @@
    "src": "cogs/vc.py:42:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voice_entry` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VOICE_GENRES, TTSCog, VoiceHub, VoicePanelView, VoiceTriggerCog"
+   "reason": "project import `core.vc.voice_entry` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, TTSCog, VoiceHub, VoicePanelView, VoiceTriggerCog"
   },
   {
    "src": "cogs/vc.py:55:0",

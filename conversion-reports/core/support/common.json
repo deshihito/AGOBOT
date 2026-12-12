@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 547,
- "full": 502,
+ "full": 503,
  "partial": 14,
  "unsupported": [
   {
@@ -61,16 +61,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/support/common.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): MAX_CLEAR"
-  },
-  {
    "src": "core/support/common.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): get_intro_webhook, sanitize_webhook_name, role_failure_reason"
+   "reason": "project import `cogs.support` has unresolved symbol(s): get_intro_webhook, role_failure_reason"
   },
   {
    "src": "core/support/common.py:31:0",

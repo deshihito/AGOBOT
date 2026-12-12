@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -12,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -92,6 +94,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1958,20 +1968,37 @@ impl MendouGameTest {
     pub fn test_deck_composition_and_deal(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut total = Vec::<(String, i64)>::new();
-        for hand in game.hands.values() {
+        for hand in game.hands.values().cloned().collect::<Vec<_>>() {
             total.update(hand);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Int((hand.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
+                __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
+                self.__base.long_message,
+                None,
+            );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((total.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
+            __XlatePyVal::Int((DEAL_PER_PLAYER * 3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &game.dealt_total {
+                Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((DEAL_PER_PLAYER * 3) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.excluded_total) as i128),
+            __XlatePyVal::Int((__data_DECK_SIZE() - DEAL_PER_PLAYER * 3) as i128),
+            self.__base.long_message,
+            None,
         );
-        for kind in KINDS {
+        for kind in KINDS.into_iter() {
             todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -1980,23 +2007,51 @@ impl MendouGameTest {
             let mut game = MendouGame::new(
                 (1..n + 1)
                     .collect::<Vec<i64>>()
-                    .into_iter()
+                    .iter()
+                    .cloned()
                     .collect::<Vec<_>>(),
                 (),
             );
-            for hand in game.hands.values() {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            for hand in game.hands.values().cloned().collect::<Vec<_>>() {
+                __xlate_assert_eq(
+                    __XlatePyVal::Int((hand.iter().map(|(_, __n)| *__n).sum::<i64>()) as i128),
+                    __XlatePyVal::Int((DEAL_PER_PLAYER) as i128),
+                    self.__base.long_message,
+                    None,
+                );
             }
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                match &game.dealt_total {
+                    Some(__pyv_3) => __xlate_py_from_json(__pyv_3),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Int((DEAL_PER_PLAYER * n) as i128),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_last_result_recorded_on_accept(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &game.last_result {
+                Some(__pyv_5) => __xlate_py_from_json(__pyv_5),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2012,10 +2067,12 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -2027,7 +2084,11 @@ impl MendouGameTest {
     pub fn test_chain_start_and_peek(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2043,31 +2104,69 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.start_chain(starter, kind, target, "宿題".to_string())),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &game.holder {
+                Some(__pyv_9) => __XlatePyVal::Int((*__pyv_9) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((target) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &game.peek(starter) {
+                Some(__pyv_13) => __XlatePyVal::Str(__pyv_13.to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.hand_size(starter)) as i128),
+            __XlatePyVal::Int(
+                (game
+                    .hands
+                    .get(&starter)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+                    .clone()
+                    .iter()
+                    .map(|(_, __n)| *__n)
+                    .sum::<i64>()) as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_pass_on_excludes_visited(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2083,27 +2182,55 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        game.start_chain(starter, kind, target, "宿題");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        game.start_chain(starter, kind, target, "宿題".to_string());
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((starter) as i128),
+            __XlatePyVal::List(
+                game.pass_targets(target)
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Int((*__pyv_15) as i128))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        let mut third = game.pass_targets(target)[0 as usize];
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut third = __xlate_index(&game.pass_targets(target), 0 as i64);
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.pass_on(target, third, "残業".to_string())),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            match &game.holder {
+                Some(__pyv_17) => __XlatePyVal::Int((*__pyv_17) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((third) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.must_accept()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_accept_truth_correct_guess_passer_takes(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2119,10 +2246,12 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -2135,14 +2264,21 @@ impl MendouGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.starter) as i128),
+            __XlatePyVal::Int((starter) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_accept_lie_caught_passer_takes(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2160,15 +2296,18 @@ impl MendouGameTest {
             .into_iter()
             .filter(|k| k != kind)
             .map(|k| k)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, other);
@@ -2183,14 +2322,21 @@ impl MendouGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.starter) as i128),
+            __XlatePyVal::Int((starter) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_accept_wrong_guess_holder_takes(&mut self) {
         let mut game = MendouGame::new(vec![1, 2, 3], ());
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2206,10 +2352,12 @@ impl MendouGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);
@@ -2221,17 +2369,43 @@ impl MendouGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.starter) as i128),
+            __XlatePyVal::Int((target) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_four_of_a_kind_loses(&mut self) {
         // import collections (mapped)
         let mut game = MendouGame::new(vec![1, 2], ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_mendou.py:109:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_mendou.py:110:8)
+        {
+            let __k = "宿題".to_string();
+            if let Some(__e) = game
+                .fronts
+                .get(&1)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                .clone()
+                .iter_mut()
+                .find(|(__ck, _)| *__ck == __k)
+            {
+                __e.1 = 3;
+            } else {
+                game.fronts
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone()
+                    .push((__k, 3));
+            }
+        }
+        game.hands
+            .insert(1, _Counter(HashMap::from([("宿題".to_string(), 1)])));
         game.starter = 1;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.start_chain(1, "宿題".to_string(), 2, "宿題".to_string())),
+            self.__base.long_message,
+            None,
+        );
         let mut result = game.accept(2, true);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2239,8 +2413,14 @@ impl MendouGameTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &game.loser {
+                Some(__pyv_19) => __XlatePyVal::Int((*__pyv_19) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2250,12 +2430,20 @@ impl MendouGameTest {
     pub fn test_starter_without_cards_loses(&mut self) {
         let mut game = MendouGame::new(vec![1, 2], ());
         game.starter = 1;
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_mendou.py:123:8)
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        game.hands.insert(1, Vec::<(String, i64)>::new());
+        __xlate_assert_false(
+            __XlatePyVal::Bool(game.check_starter_can_play()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &game.loser {
+                Some(__pyv_21) => __XlatePyVal::Int((*__pyv_21) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2336,7 +2524,11 @@ impl MendouPanelTest {
         channel.id = 99;
         channel.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut starter = game.starter;
-        let mut kind = game.hands[starter]
+        let mut kind = game
+            .hands
+            .get(&starter)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", starter)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2352,10 +2544,12 @@ impl MendouPanelTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut target = game
             .players
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|u| u != starter)
             .map(|u| u)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.start_chain(starter, kind, target, kind);

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 73,
- "full": 47,
- "partial": 3,
+ "full": 46,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:16:0",
@@ -163,6 +163,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:111:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `WELCOME_RESEND_GUARD` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

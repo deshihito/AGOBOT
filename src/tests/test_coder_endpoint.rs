@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -115,6 +115,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1896,7 +1926,10 @@ pub use crate::core::general::ai::coder_service::CoderReply;
 
 pub struct ReadyBot {}
 impl ReadyBot {
-    // UNIMPLEMENTED: class variable `coder_loop` has no determinable type (tests/test_coder_endpoint.py:13:4)
+    fn __classvar_coder_loop() -> __XlateObject {
+        static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| __XlateObject::new()).clone()
+    }
     pub fn is_ready(&self) -> bool {
         true
     }

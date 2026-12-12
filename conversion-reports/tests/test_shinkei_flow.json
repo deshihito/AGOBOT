@@ -2,8 +2,8 @@
  "source": "tests/test_shinkei_flow.py",
  "from": "python",
  "to": "rust",
- "total": 324,
- "full": 245,
+ "total": 332,
+ "full": 263,
  "partial": 12,
  "unsupported": [
   {
@@ -21,20 +21,14 @@
   {
    "src": "tests/test_shinkei_flow.py:11:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, real_sleep"
   },
   {
    "src": "tests/test_shinkei_flow.py:20:16",
    "node": "Call",
    "rule": null,
    "reason": "module function `s.deal` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:20:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_shinkei_flow.py:25:12",
@@ -157,42 +151,6 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_shinkei_flow.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:72:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:73:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:74:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:74:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:74:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_shinkei_flow.py:75:19",
    "node": "Call",
    "rule": null,
@@ -301,12 +259,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_shinkei_flow.py:145:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_shinkei_flow.py:148:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -323,18 +275,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:160:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:160:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_shinkei_flow.py:166:8",

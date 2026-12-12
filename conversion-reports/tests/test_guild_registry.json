@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 289,
- "full": 256,
+ "full": 262,
  "partial": 15,
  "unsupported": [
   {
@@ -37,12 +37,6 @@
    "reason": "function `rich_guild` has unannotated parameter(s): guild_id"
   },
   {
-   "src": "tests/test_guild_registry.py:62:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_guild_registry.py:65:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -73,40 +67,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_guild_registry.py:74:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_guild_registry.py:84:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_registry.py:91:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_guild_registry.py:101:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `remove` has no rule"
-  },
-  {
-   "src": "tests/test_guild_registry.py:108:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sync_all` has no rule"
-  },
-  {
-   "src": "tests/test_guild_registry.py:116:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sync_all` has no rule"
   },
   {
    "src": "tests/test_guild_registry.py:121:8",

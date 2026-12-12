@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -465,21 +465,29 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
         &"*.ts",
         false,
     ) {
-        expected.update(ns_def_re.findall(&std::fs::read_to_string(&p).unwrap()));
+        expected.extend(
+            ns_def_re
+                .findall(&std::fs::read_to_string(&p).unwrap())
+                .iter()
+                .cloned(),
+        );
     }
-    expected.update(
-        ns_def_re.findall(
-            &std::fs::read_to_string(
-                &__data_ROOT()
-                    .join("web")
-                    .join("app")
-                    .join("api")
-                    .join("worldbox")
-                    .join("plaza")
-                    .join("route.ts"),
+    expected.extend(
+        ns_def_re
+            .findall(
+                &std::fs::read_to_string(
+                    &__data_ROOT()
+                        .join("web")
+                        .join("app")
+                        .join("api")
+                        .join("worldbox")
+                        .join("plaza")
+                        .join("route.ts"),
+                )
+                .unwrap(),
             )
-            .unwrap(),
-        ),
+            .iter()
+            .cloned(),
     );
     let mut missing = {
         let mut __v = expected
@@ -494,7 +502,7 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
         }
         __v
     };
-    if !(!(missing)) {
+    if !(!(!(missing).is_empty())) {
         __xlate_raise(
             "AssertionError",
             format!(

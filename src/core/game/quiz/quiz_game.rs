@@ -37,6 +37,7 @@ pub fn points_for(is_correct: bool, remaining_ratio: f64, streak_after: i64) -> 
     BASE_POINTS + speed + streak_bonus
 }
 
+#[derive(Debug)]
 pub struct QuizSession {
     pub questions: Option<Value>,
     pub players: Value,

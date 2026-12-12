@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2537,6 +2537,18 @@ pub fn _store() -> KVStore {
 
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/events.py:78:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
+pub fn __data_SCHEDULED_DEFAULT_DURATION() -> &'static __XlateTimedelta {
+    static DATA: std::sync::OnceLock<__XlateTimedelta> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))
+}
+
 pub fn __data__FULL_DATE_RE() -> &'static __XlatePattern {
     static DATA: std::sync::OnceLock<__XlatePattern> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
@@ -2681,16 +2693,13 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FEATURE = Feature::new(
-            KEY,
-            "イベント",
-            "日時と場所を添えて、参加・不参加・未定を受け付けます。",
+            KEY.to_string(),
+            "イベント".to_string(),
+            "日時と場所を添えて、参加・不参加・未定を受け付けます。".to_string(),
             120,
             "core.support.server_assist.features.events".to_string(),
         );
         // UNIMPLEMENTED: annotated assignment `_locks` has an unsupported type annotation (core/support/server_assist/features/events.py:38:0)
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
-        let mut SCHEDULED_DEFAULT_DURATION = __XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

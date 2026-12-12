@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -119,6 +119,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1951,7 +1981,10 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_shortcuts.py:3:0)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES, GeneralPanel, GeneralCog, ShortcutManagerView, ShortcutRootPanel, ShortcutMessageInteraction (tests/test_shortcuts.py:4:0)
+pub use crate::core::general::common::GENERAL_ACTIONS;
+pub use crate::core::general::common::GENERAL_GENRES;
+pub use crate::core::general::shortcuts::ShortcutManagerView;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, GeneralCog, ShortcutRootPanel, ShortcutMessageInteraction (tests/test_shortcuts.py:4:0)
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView (tests/test_shortcuts.py:7:0)
 
@@ -1959,6 +1992,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
+#[derive(Debug)]
 pub struct MemoryStore {
     pub data: Value,
 }
@@ -2164,8 +2198,43 @@ impl ShortcutTest {
     }
     pub async fn test_custom_genre_and_two_step_builder(&mut self) {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "custom")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
+                    .to_string(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("ショートカットを管理".to_string()),
+                    __XlatePyVal::Str("shortcut_manage".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("チャットAIモデルを設定".to_string()),
+                    __XlatePyVal::Str("ai_default".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("AI思考強度を設定".to_string()),
+                    __XlatePyVal::Str("reasoning_default".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("自動翻訳を設定".to_string()),
+                    __XlatePyVal::Str("translation_settings".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("オプトアウト設定".to_string()),
+                    __XlatePyVal::Str("optout_settings".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("AIチャット（!ai）".to_string()),
+                    __XlatePyVal::Str("ai_chat".to_string()),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut view = ShortcutRootPanel();
         __xlate_assert_eq(
@@ -2205,7 +2274,7 @@ impl ShortcutTest {
         );
     }
     pub async fn test_shortcut_manager_register_button_opens_v2_root_panel(&mut self) {
-        let mut manager = ShortcutManagerView((), 1, 2);
+        let mut manager = ShortcutManagerView::new((), 1, 2);
         let mut wrapper = as_panel_v2(manager);
         let mut register = wrapper.children[0 as usize].children[1 as usize].children[0 as usize];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| false))])))]);
@@ -2436,7 +2505,7 @@ impl ShortcutTest {
                 "voice".to_string(),
                 serde_json::json!(__XlateNamespace::new(vec![(
                     "channel".to_string(),
-                    serde_json::json!(object())
+                    serde_json::json!(__XlateObject::new())
                 )])),
             ),
         ]);
@@ -2448,7 +2517,10 @@ impl ShortcutTest {
         )]);
         let mut message = __XlateNamespace::new(vec![
             ("author".to_string(), serde_json::json!(member)),
-            ("channel".to_string(), serde_json::json!(object())),
+            (
+                "channel".to_string(),
+                serde_json::json!(__XlateObject::new()),
+            ),
             (
                 "guild".to_string(),
                 serde_json::json!(__XlateNamespace::new(vec![(

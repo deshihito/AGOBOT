@@ -2,8 +2,8 @@
  "source": "core/game/mendou/mendou.py",
  "from": "python",
  "to": "rust",
- "total": 336,
- "full": 316,
+ "total": 326,
+ "full": 308,
  "partial": 12,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "core/game/mendou/mendou.py:69:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "core/game/mendou/mendou.py:92:11",
    "node": "MethodCall",
    "rule": null,
@@ -41,12 +35,6 @@
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "core/game/mendou/mendou.py:121:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "core/game/mendou/mendou.py:127:4",

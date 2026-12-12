@@ -2,8 +2,8 @@
  "source": "core/game/yotsuba/yotsuba.py",
  "from": "python",
  "to": "rust",
- "total": 476,
- "full": 460,
+ "total": 464,
+ "full": 448,
  "partial": 12,
  "unsupported": [
   {

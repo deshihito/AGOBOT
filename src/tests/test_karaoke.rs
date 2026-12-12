@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1966,7 +1966,9 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `numpy` has no Rust mapping (tests/test_karaoke.py:12:0)
 
-// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): KaraokeCog, clean_text, resample_48k_to_16k (tests/test_karaoke.py:14:0)
+pub use crate::core::vc::karaoke::dsp::clean_text;
+pub use crate::core::vc::karaoke::dsp::resample_48k_to_16k;
+// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): KaraokeCog (tests/test_karaoke.py:14:0)
 
 pub struct ResampleTests {
     pub __base: __XlateTestCase,
@@ -2009,8 +2011,11 @@ impl ResampleTests {
         __errs
     }
     pub fn test_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes(resample_48k_to_16k(Vec::<u8>::new()).clone()),
+            __XlatePyVal::Bytes(Vec::<u8>::new().clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_downsample_ratio_and_mono_mix(&mut self) {
@@ -2082,32 +2087,48 @@ impl CleanTextTests {
         __errs
     }
     pub fn test_removes_spaces_and_punctuation(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(clean_text(" あ い、う。え!お? ".to_string()).to_string()),
+            __XlatePyVal::Str("あいうえお".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_keeps_alnum_and_cjk(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(clean_text("abc 123 歌詞テスト".to_string()).to_string()),
+            __XlatePyVal::Str("abc123歌詞テスト".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_removes_emoji_and_symbols(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(clean_text("🎤カラオケ♪最高".to_string()).to_string()),
+            __XlatePyVal::Str("カラオケ最高".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(clean_text("".to_string()).to_string()),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(clean_text("！？…".to_string()).to_string()),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_karaoke.py:51:0)
 
+#[derive(Debug)]
 pub struct _FakeResponder {
     pub guild: __XlateNamespace,
     pub user: __XlateNamespace,

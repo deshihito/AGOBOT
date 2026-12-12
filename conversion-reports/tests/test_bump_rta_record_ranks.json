@@ -2,9 +2,9 @@
  "source": "tests/test_bump_rta_record_ranks.py",
  "from": "python",
  "to": "rust",
- "total": 1195,
- "full": 1083,
- "partial": 18,
+ "total": 1231,
+ "full": 1175,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_record_ranks.py:20:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.rta.helpers` has unresolved symbol(s): _rank_line"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:35:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:47:4",
@@ -73,12 +67,6 @@
    "reason": "return type of `execute` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:81:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:83:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -115,18 +103,6 @@
    "reason": "method `record` has unannotated parameter `cog`"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:265:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:265:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:276:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -151,66 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:286:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:288:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:292:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:294:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:299:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:301:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:303:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:305:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:309:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:309:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:317:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -223,162 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:325:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:329:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:333:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:335:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:338:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:338:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:353:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:355:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:359:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:361:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:365:74",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:367:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:369:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:371:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:375:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:375:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:390:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:392:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:396:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:398:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:402:74",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:404:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:406:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:408:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:411:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:411:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:420:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -389,18 +149,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:430:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:430:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:435:8",
@@ -421,66 +169,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:445:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:447:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:451:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:453:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:457:74",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:459:75",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:461:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:463:76",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:466:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:466:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:472:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -491,18 +179,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:478:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:478:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:483:8",
@@ -517,28 +193,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:492:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:492:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `record` has no rule"
-  },
-  {
    "src": "tests/test_bump_rta_record_ranks.py:494:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:498:41",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:497:14",
@@ -583,6 +241,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_bump_rta_record_ranks.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:28:0",

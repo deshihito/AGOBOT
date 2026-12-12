@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -966,6 +966,13 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH (core/game/seizon/analysis.py:25:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 pub const ANALYSIS_WINDOW_DAYS: i64 = 30;
 
 pub const ANALYSIS_MIN_DAYS: i64 = 3;
@@ -985,7 +992,7 @@ pub const _BAR_PEAK: (i64, i64, i64) = (241, 196, 15);
 // UNIMPLEMENTED: function `_record_dt` has unannotated parameter(s): record (core/game/seizon/analysis.py:42:0)
 
 pub fn analysis_window(now: __XlateDatetime) -> (__XlateDate, __XlateDate) {
-    let mut today = now.astimezone(JST).date();
+    let mut today = now.astimezone(__data_JST()).date();
     let mut end = ((today) - (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)));
     let mut start =
         ((end) - (__XlateTimedelta::from_parts(ANALYSIS_WINDOW_DAYS - 1, 0, 0, 0, 0, 0, 0)));
@@ -1150,8 +1157,6 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _FONT_PATH = DEFAULT_FONT_PATH;
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

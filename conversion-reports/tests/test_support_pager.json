@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 109,
- "full": 87,
- "partial": 7,
+ "full": 86,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_support_pager.py:13:0",
@@ -130,6 +130,12 @@
   },
   {
    "src": "tests/test_support_pager.py:174:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_pager.py:176:16",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

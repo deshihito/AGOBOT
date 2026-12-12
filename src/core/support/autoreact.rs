@@ -2,7 +2,7 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/autoreact.py:5:0)
+pub use crate::core::support::common::*;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup (core/support/autoreact.py:6:0)
 

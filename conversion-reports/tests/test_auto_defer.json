@@ -2,8 +2,8 @@
  "source": "tests/test_auto_defer.py",
  "from": "python",
  "to": "rust",
- "total": 349,
- "full": 285,
+ "total": 354,
+ "full": 292,
  "partial": 14,
  "unsupported": [
   {
@@ -125,18 +125,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fast` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "tests/test_auto_defer.py:153:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_auto_defer.py:153:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_auto_defer.py:154:8",
@@ -286,7 +274,7 @@
    "src": "tests/test_auto_defer.py:255:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
   },
   {
    "src": "tests/test_auto_defer.py:265:22",

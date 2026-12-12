@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 254,
+ "full": 255,
  "partial": 11,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `build_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ruins.py:10:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_ruins.py:19:8",

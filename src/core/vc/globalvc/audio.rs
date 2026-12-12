@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -369,7 +369,7 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/audio.py:22:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/audio.py:28:0)
+pub use crate::core::vc::globalvc::common::*;
 
 pub use crate::core::vc::globalvc::common::JITTER_PREFILL_FRAMES;
 pub use crate::core::vc::globalvc::common::MAX_BUFFER_FRAMES;
@@ -449,6 +449,7 @@ pub fn mix_pcm_frames(frames: Vec<Vec<u8>>) -> Vec<u8> {
     mixed.tobytes()
 }
 
+#[derive(Debug)]
 pub struct _Track {
     pub buf: Option<Value>,
     pub started: bool,

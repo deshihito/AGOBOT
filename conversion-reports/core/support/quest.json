@@ -3,32 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 923,
- "full": 801,
- "partial": 24,
+ "full": 803,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "core/support/quest.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/quest.py:6:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `common` has unresolved symbol(s): _support_int"
-  },
-  {
-   "src": "core/support/quest.py:51:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:51:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/quest.py:56:4",
@@ -337,12 +319,6 @@
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/quest.py:334:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/support/quest.py:347:8",
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
@@ -597,6 +573,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/support/quest.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
    "src": "core/support/quest.py:19:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -673,6 +655,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/support/quest.py:262:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/quest.py:286:18",

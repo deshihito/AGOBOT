@@ -2,8 +2,8 @@
  "source": "tests/test_voice_session.py",
  "from": "python",
  "to": "rust",
- "total": 1804,
- "full": 1528,
+ "total": 1815,
+ "full": 1545,
  "partial": 29,
  "unsupported": [
   {
@@ -31,28 +31,10 @@
    "reason": "function `_view_text` has unannotated parameter(s): view"
   },
   {
-   "src": "tests/test_voice_session.py:65:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_voice_session.py:69:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_voice_session.py:92:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_voice_session.py:93:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_voice_session.py:103:11",
@@ -79,22 +61,10 @@
    "reason": "method `play` has unannotated parameter `source`"
   },
   {
-   "src": "tests/test_voice_session.py:136:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_voice_session.py:140:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `connect` has unannotated parameter `cls`"
-  },
-  {
-   "src": "tests/test_voice_session.py:149:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_voice_session.py:154:4",
@@ -881,12 +851,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_voice_session.py:432:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `RoomConfig` has no rule"
   },
   {
    "src": "tests/test_voice_session.py:432:8",

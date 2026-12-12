@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -255,8 +255,9 @@ impl __XlateLogger {
 // project import `core.support.emojis` resolved via crate::
 
 pub use crate::core::vc::transcription::buffer::UserAudioBuffer;
-// UNIMPLEMENTED: project import `core.vc.transcription.buffer` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger (core/vc/transcription/entry.py:29:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.buffer` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger (core/vc/transcription/entry.py:29:0)
 
+pub use crate::core::support::embeds::we as _shared_we;
 pub use crate::core::vc::transcription::common::CHANNELS;
 pub use crate::core::vc::transcription::common::CONFIRM_FRAMES;
 pub use crate::core::vc::transcription::common::DISCORD_SAMPLE_RATE;
@@ -282,19 +283,27 @@ pub use crate::core::vc::transcription::common::TRANSCRIPTION_SAMPLE_RATE;
 pub use crate::core::vc::transcription::common::VAD_AGGRESSIVENESS;
 pub use crate::core::vc::transcription::common::VOICE_BAND_HZ;
 pub use crate::core::vc::transcription::common::VOICE_SNR_RATIO;
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, _partial, _shared_we, we (core/vc/transcription/entry.py:30:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, _partial, we (core/vc/transcription/entry.py:30:0)
 
 pub use crate::core::vc::transcription::dsp::_frame_features;
 pub use crate::core::vc::transcription::dsp::resample_48k_to_16k;
-// UNIMPLEMENTED: project import `core.vc.transcription.dsp` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, _lowpass_taps, _LPF_TAPS, _spectrum_masks, _highpass (core/vc/transcription/entry.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.dsp` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, _lowpass_taps, _LPF_TAPS, _spectrum_masks, _highpass (core/vc/transcription/entry.py:31:0)
 
 pub use crate::core::vc::transcription::restore::RestoreMixin;
-// UNIMPLEMENTED: project import `core.vc.transcription.restore` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger (core/vc/transcription/entry.py:32:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.restore` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger (core/vc/transcription/entry.py:32:0)
 
 pub use crate::core::vc::transcription::session::SessionMixin;
-// UNIMPLEMENTED: project import `core.vc.transcription.session` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger (core/vc/transcription/entry.py:33:0)
+// UNIMPLEMENTED: project import `core.vc.transcription.session` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger (core/vc/transcription/entry.py:33:0)
 
-// UNIMPLEMENTED: project import `core.vc.transcription.sink` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, TranscriptionSink (core/vc/transcription/entry.py:34:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::LOADING;
+pub use crate::core::support::emojis::LOUPE;
+pub use crate::core::support::emojis::PAUSE;
+pub use crate::core::support::legacy::Responder;
+pub use crate::core::vc::transcription::speech_vad::SpeechDetector;
+pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
+pub use crate::core::vc::voice_session::VoiceBusy;
+// UNIMPLEMENTED: project import `core.vc.transcription.sink` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, TranscriptionSink (core/vc/transcription/entry.py:34:0)
 
 // UNIMPLEMENTED: class TranscriptionCog: inheritance from SessionMixin, RestoreMixin, commands.Cog is not supported in v1 (core/vc/transcription/entry.py:39:0)
 

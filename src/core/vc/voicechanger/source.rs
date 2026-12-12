@@ -146,7 +146,7 @@ pub use crate::core::support::emojis::THU;
 
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/source.py:15:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): * (core/vc/voicechanger/source.py:17:0)
+pub use crate::core::vc::voicechanger::common::*;
 
 pub use crate::core::vc::voicechanger::common::CHANNELS;
 pub use crate::core::vc::voicechanger::common::DEFAULT_FADE_MS;

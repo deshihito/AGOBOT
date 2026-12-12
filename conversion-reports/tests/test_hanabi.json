@@ -2,45 +2,15 @@
  "source": "tests/test_hanabi.py",
  "from": "python",
  "to": "rust",
- "total": 214,
- "full": 174,
+ "total": 211,
+ "full": 176,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_hanabi.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hanabi.hanabi` has unresolved symbol(s): build_deck"
-  },
-  {
-   "src": "tests/test_hanabi.py:10:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hanabi.py:10:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
   {
    "src": "tests/test_hanabi.py:14:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanabi.py:17:52",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_hanabi.py:18:58",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanabi.py:21:0",

@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 265,
  "full": 221,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/general/bg_cutout.py:25:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/general/bg_cutout.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
   },
   {
    "src": "core/general/bg_cutout.py:28:0",
@@ -217,6 +211,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/bg_cutout.py:27:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/general/bg_cutout.py:30:0",

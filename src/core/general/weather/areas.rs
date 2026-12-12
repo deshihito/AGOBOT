@@ -162,7 +162,9 @@ pub fn office_name(code: Option<String>) -> Option<String> {
     if !((code).is_some()) {
         return None;
     }
-    Some(OFFICE_NAMES.get(code.as_deref().unwrap_or("None").to_string()))
+    OFFICE_NAMES
+        .get(&code.as_deref().unwrap_or("None").to_string())
+        .cloned()
 }
 
 pub fn resolve_area(query: Option<String>) -> Option<String> {
@@ -175,7 +177,7 @@ pub fn resolve_area(query: Option<String>) -> Option<String> {
         .to_string()
         .trim()
         .to_string();
-    if OFFICE_NAMES.contains(&text) {
+    if OFFICE_NAMES.contains_key(&text) {
         return Some(text);
     }
     for (code, name) in OFFICE_NAMES.iter() {

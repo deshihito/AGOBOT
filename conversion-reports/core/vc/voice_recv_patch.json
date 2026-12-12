@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 50,
- "full": 35,
- "partial": 3,
+ "full": 33,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/vc/voice_recv_patch.py:28:0",
@@ -67,12 +67,6 @@
    "reason": "import `davey` has no Rust mapping"
   },
   {
-   "src": "core/vc/voice_recv_patch.py:37:9",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/voice_recv_patch.py:84:0",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
@@ -97,6 +91,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/voice_recv_patch.py:37:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_UNSET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/voice_recv_patch.py:37:9",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "core/vc/voice_recv_patch.py:38:0",
+   "node": "AnnAssign",
+   "rule": "py-global",
+   "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   }
  ],
  "llm_filled": 0,

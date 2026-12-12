@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -138,6 +138,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2634,6 +2664,7 @@ impl BotClientKwargsTest {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeGuild {
     pub members: Option<Value>,
     pub member_count: Option<Value>,
@@ -3050,7 +3081,10 @@ impl SnapshotMemoryFieldsTest {
         let mut bot = __XlateNamespace::new(vec![
             ("guilds".to_string(), serde_json::json!(vec![guild])),
             ("latency".to_string(), serde_json::json!(0.01)),
-            ("users".to_string(), serde_json::json!(vec![object()] * 5)),
+            (
+                "users".to_string(),
+                serde_json::json!(vec![__XlateObject::new()] * 5),
+            ),
         ]);
         let mut snap = status_snapshot.collect_snapshot(bot);
         todo!(

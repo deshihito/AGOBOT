@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2093,9 +2093,9 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FEATURE = Feature::new(
-            KEY,
-            "自動ロール",
-            "メンバーが参加したときに、指定したロールを自動で付与します。",
+            KEY.to_string(),
+            "自動ロール".to_string(),
+            "メンバーが参加したときに、指定したロールを自動で付与します。".to_string(),
             20,
             "core.support.server_assist.features.autorole".to_string(),
         );

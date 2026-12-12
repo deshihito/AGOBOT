@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2403,7 +2403,18 @@ impl SnsMetricsTextTest {
         __errs
     }
     pub fn test_full_metrics_line(&mut self) {
-        let mut item = SnsItem::new("1", "t", "u", "", (), (), false, 131668, 333, 32);
+        let mut item = SnsItem::new(
+            "1".to_string(),
+            "t".to_string(),
+            "u".to_string(),
+            "".to_string(),
+            None,
+            None,
+            false,
+            131668,
+            333,
+            32,
+        );
         __xlate_assert_eq(
             match &sns_metrics_text(item) {
                 Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
@@ -2415,7 +2426,18 @@ impl SnsMetricsTextTest {
         );
     }
     pub fn test_partial_metrics_show_zeroes_of_known_values(&mut self) {
-        let mut item = SnsItem::new("1", "t", "u", "", (), (), false, 5, 0, 0);
+        let mut item = SnsItem::new(
+            "1".to_string(),
+            "t".to_string(),
+            "u".to_string(),
+            "".to_string(),
+            None,
+            None,
+            false,
+            5,
+            0,
+            0,
+        );
         __xlate_assert_eq(
             match &sns_metrics_text(item) {
                 Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
@@ -2427,7 +2449,18 @@ impl SnsMetricsTextTest {
         );
     }
     pub fn test_missing_metric_is_omitted(&mut self) {
-        let mut item = SnsItem::new("1", "t", "u", "", (), (), false, 12, (), ());
+        let mut item = SnsItem::new(
+            "1".to_string(),
+            "t".to_string(),
+            "u".to_string(),
+            "".to_string(),
+            None,
+            None,
+            false,
+            12,
+            None,
+            None,
+        );
         __xlate_assert_eq(
             match &sns_metrics_text(item) {
                 Some(__pyv_9) => __XlatePyVal::Str(__pyv_9.to_string()),
@@ -2440,12 +2473,21 @@ impl SnsMetricsTextTest {
     }
     pub fn test_no_metrics_no_line(&mut self) {
         {
-            let __v =
-                match &sns_metrics_text(SnsItem::new("1", "t", "u", "", (), (), false, (), (), ()))
-                {
-                    Some(__pyv_11) => __XlatePyVal::Str(__pyv_11.to_string()),
-                    None => __XlatePyVal::Null,
-                };
+            let __v = match &sns_metrics_text(SnsItem::new(
+                "1".to_string(),
+                "t".to_string(),
+                "u".to_string(),
+                "".to_string(),
+                None,
+                None,
+                false,
+                None,
+                None,
+                None,
+            )) {
+                Some(__pyv_11) => __XlatePyVal::Str(__pyv_11.to_string()),
+                None => __XlatePyVal::Null,
+            };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -2456,7 +2498,18 @@ impl SnsMetricsTextTest {
         };
     }
     pub fn test_all_zero_metrics_no_line(&mut self) {
-        let mut item = SnsItem::new("1", "t", "u", "", (), (), false, 0, 0, 0);
+        let mut item = SnsItem::new(
+            "1".to_string(),
+            "t".to_string(),
+            "u".to_string(),
+            "".to_string(),
+            None,
+            None,
+            false,
+            0,
+            0,
+            0,
+        );
         {
             let __v = match &sns_metrics_text(item) {
                 Some(__pyv_13) => __XlatePyVal::Str(__pyv_13.to_string()),
@@ -2561,16 +2614,16 @@ impl XNotifyMessageTest {
     }
     pub fn test_plain_message_unchanged(&mut self) {
         let mut item = SnsItem::new(
-            "1",
-            "plain post",
-            "https://x.com/jack/status/1",
-            "",
-            (),
-            (),
+            "1".to_string(),
+            "plain post".to_string(),
+            "https://x.com/jack/status/1".to_string(),
+            "".to_string(),
+            None,
+            None,
             false,
-            (),
-            (),
-            (),
+            None,
+            None,
+            None,
         );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
         todo!(
@@ -2682,6 +2735,7 @@ impl ParseFxProfileTest {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeResp {
     pub status: Option<Value>,
     pub _body: Option<Value>,
@@ -2707,6 +2761,7 @@ impl _FakeResp {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeSession {
     pub routes: Option<Value>,
 }
@@ -2833,7 +2888,7 @@ impl FxFetcherTest {
             ("/statuses", 200, STATUSES_PAYLOAD),
             ("/2/profile/", 200, PROFILE_PAYLOAD)
         ])));
-        let mut found = (fetcher.lookup("x", "@Jack")).await;
+        let mut found = (fetcher.lookup("x".to_string(), "@Jack".to_string())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2850,7 +2905,7 @@ impl FxFetcherTest {
     pub async fn test_lookup_unknown_user_raises(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(serde_json::json!(vec![])));
         let __ut_res_17 = __xlate_catch_future(async {
-            (fetcher.lookup("x", "@nope_nope")).await;
+            (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
@@ -2873,9 +2928,19 @@ impl FxFetcherTest {
             ("key".to_string(), "jack"),
         ])))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &uid {
+                Some(__pyv_19) => __XlatePyVal::Str(__pyv_19.to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2886,12 +2951,12 @@ impl FxFetcherTest {
             429,
             serde_json::json!({ "code": 429, "message": "Rate limited" })
         )])));
-        let __ut_res_18 = __xlate_catch_future(async {
-            (fetcher.x_fx_posts("jack")).await;
+        let __ut_res_20 = __xlate_catch_future(async {
+            (fetcher.x_fx_posts("jack".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_18,
+            __ut_res_20,
             "SnsError",
             "SnsError",
             None,
@@ -2911,12 +2976,12 @@ impl FxFetcherTest {
             200,
             serde_json::json!({ "code": 404, "message": "User not found" })
         )])));
-        let __ut_res_19 = __xlate_catch_future(async {
-            (fetcher.x_fx_lookup_user("jack")).await;
+        let __ut_res_21 = __xlate_catch_future(async {
+            (fetcher.x_fx_lookup_user("jack".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_19,
+            __ut_res_21,
             "SnsError",
             "SnsError",
             None,
@@ -2974,9 +3039,9 @@ impl FxBaseTest {
         };
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_21: Option<()> = None;
-            let mut __try_pend_22: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_20 =
+            let mut __try_ret_23: Option<()> = None;
+            let mut __try_pend_24: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_22 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
                         __XlatePyVal::Str(_sns_fx_base().to_string()),
@@ -2993,15 +3058,15 @@ impl FxBaseTest {
                     );
                     None
                 }));
-            match __try_res_20 {
+            match __try_res_22 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_21 = __r;
+                        __try_ret_23 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_22 = Some(__payload);
+                    __try_pend_24 = Some(__payload);
                 }
             }
             if old.is_none() {
@@ -3019,10 +3084,10 @@ impl FxBaseTest {
             } else {
                 // UNIMPLEMENTED: assignment target is unsupported (tests/test_sns_fxtwitter.py:396:16)
             }
-            if let Some(__p) = __try_pend_22 {
+            if let Some(__p) = __try_pend_24 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_21 {
+            if let Some(__v) = __try_ret_23 {
                 return;
             }
         }

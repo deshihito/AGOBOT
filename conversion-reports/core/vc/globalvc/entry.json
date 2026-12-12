@@ -82,7 +82,7 @@
    "src": "core/vc/globalvc/entry.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.manage` has unresolved symbol(s): logger, Responder"
+   "reason": "project import `core.vc.globalvc.manage` has unresolved symbol(s): logger"
   },
   {
    "src": "core/vc/globalvc/entry.py:32:0",

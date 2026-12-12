@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3043,9 +3043,10 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         // UNIMPLEMENTED: except handler for unmodeled exception `ZoneInfoNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/timed.py:32:0)
         let mut FEATURE = Feature::new(
-            KEY,
-            "タイマー告知",
-            "毎日決まった時刻の告知と、「10分後」などの一回限りのリマインダーを投稿します。",
+            KEY.to_string(),
+            "タイマー告知".to_string(),
+            "毎日決まった時刻の告知と、「10分後」などの一回限りのリマインダーを投稿します。"
+                .to_string(),
             100,
             "core.support.server_assist.features.timed".to_string(),
         );

@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -694,6 +694,11 @@ pub use crate::core::leaderboard_image::MUTE;
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _font, _text_w (core/general/weather/render.py:32:0)
 
+pub fn __data_ACCENT() -> &'static (i64, i64, i64) {
+    static DATA: std::sync::OnceLock<(i64, i64, i64)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| DEFAULT_ACCENT)
+}
+
 pub const TEMP_MAX_COLOR: (i64, i64, i64) = (211, 47, 47);
 
 pub const TEMP_MIN_COLOR: (i64, i64, i64) = (41, 101, 185);
@@ -858,19 +863,4 @@ pub const CARD_W: i64 = 1000;
 
 // UNIMPLEMENTED: function `_draw_national` has unannotated parameter(s): entries (core/general/weather/render.py:305:0)
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ACCENT = DEFAULT_ACCENT;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -237,7 +237,7 @@ impl __XlateLogger {
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/game/zeta/store.py:14:0)
 
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): * (core/game/zeta/store.py:16:0)
+pub use crate::core::game::zeta::common::*;
 
 pub use crate::core::game::zeta::common::BotPersona;
 pub use crate::core::game::zeta::common::DEFAULT_ICON_URL;

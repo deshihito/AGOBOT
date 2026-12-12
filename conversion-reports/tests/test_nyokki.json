@@ -2,8 +2,8 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1130,
- "full": 920,
+ "total": 1155,
+ "full": 980,
  "partial": 23,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_nyokki.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
    "src": "tests/test_nyokki.py:16:0",
@@ -697,66 +691,6 @@
    "reason": "method `cpu_number` has no rule"
   },
   {
-   "src": "tests/test_nyokki.py:262:60",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:264:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:269:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:271:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `due_cpu` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:272:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cpu_number` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:272:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `declare` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:273:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tick` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:275:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nyokki.py:276:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nyokki.py:278:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nyokki.py:285:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -769,46 +703,10 @@
    "reason": "function `sleep` has unannotated parameter(s): delay"
   },
   {
-   "src": "tests/test_nyokki.py:308:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:309:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:310:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:311:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nyokki.py:312:19",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:315:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:316:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
   },
   {
    "src": "tests/test_nyokki.py:318:21",
@@ -853,12 +751,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:337:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nyokki.py:339:14",
    "node": "MethodCall",
    "rule": null,
@@ -871,18 +763,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:341:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nyokki.py:341:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `say` has no rule"
-  },
-  {
    "src": "tests/test_nyokki.py:342:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -893,12 +773,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nyokki.py:346:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nyokki.py:349:14",
@@ -931,18 +805,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:358:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:358:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_nyokki.py:364:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -961,28 +823,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:371:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:372:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nyokki.py:373:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:378:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_nyokki.py:379:16",
@@ -1009,52 +853,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nyokki.py:383:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nyokki.py:384:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:390:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:391:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:392:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:393:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nyokki.py:394:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Nyokki` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nyokki.py:399:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nyokki.py:400:14",
@@ -1115,18 +917,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nyokki.py:418:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_nyokki.py:418:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   }
  ],
  "partial_notes": [

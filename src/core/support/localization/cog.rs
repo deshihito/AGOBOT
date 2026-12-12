@@ -1,15 +1,5 @@
 //! Per-guild language selection and the onboarding language reaction panel.
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -166,16 +156,9 @@ pub fn install_discord_localization() {
     );
     for (cls, method_name) in targets {
         let mut original = getattr(cls, method_name, ());
-        if {
-            let __v = (original.is_none()).clone();
-            if __v {
-                __v
-            } else {
-                original
-                    .get("_agobot_localized")
-                    .cloned()
-                    .unwrap_or(serde_json::json!(false))
-            }
+        if original.is_none() || {
+            let _ = &original;
+            false
         } {
             continue;
         }

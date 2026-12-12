@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2002,30 +2002,80 @@ impl EconomyGenreSplitTest {
     }
     pub fn test_genre_counts(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int(((GENERAL_ACTIONS["money"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "money")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "money"))))
+                .chars()
+                .count() as i64) as i128,
+            ),
             __XlatePyVal::Int((10) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((GENERAL_ACTIONS["trade_craft"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "trade_craft")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft"))))
+                .chars()
+                .count() as i64) as i128,
+            ),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((GENERAL_ACTIONS["play"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "play")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "play"))))
+                .chars()
+                .count() as i64) as i128,
+            ),
             __XlatePyVal::Int((11) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_genre_labels_and_empty_descriptions(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "trade_craft")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "trade_craft")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str("取引・生産".to_string()),
+                __XlatePyVal::Str("".to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "play")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "play")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str("あそぶ".to_string()),
+                __XlatePyVal::Str("".to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_split_preserves_all_actions_exactly_once(&mut self) {

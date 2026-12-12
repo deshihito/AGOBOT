@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+use std::path::PathBuf;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -19,7 +21,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -232,6 +234,891 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+
+#[allow(dead_code)]
+type __XlateTempFileText = __XlateTempFile;
+#[allow(dead_code)]
+type __XlateTempFileBin = __XlateTempFile;
+#[allow(dead_code)]
+fn __xlate_temp_candidate(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> std::path::PathBuf {
+    static __SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let __base = match __dir {
+        Some(__d) => std::path::PathBuf::from(__d),
+        None => std::env::temp_dir(),
+    };
+    let __prefix = __prefix.unwrap_or("tmp");
+    let __suffix = __suffix.unwrap_or("");
+    // CPython draws 8 chars from "abcdefghijklmnopqrstuvwxyz0123456789_"
+    // via Random; the exact sequence is not part of the contract.
+    let __n = __SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let __ns = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|__d| __d.as_nanos())
+        .unwrap_or(0);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
+    let mut __rand = String::with_capacity(8);
+    for _ in 0..8 {
+        // xorshift64*
+        __x ^= __x >> 12;
+        __x ^= __x << 25;
+        __x ^= __x >> 27;
+        let __v = __x.wrapping_mul(0x2545f4914f6cdd1d);
+        __rand.push(__CHARS[((__v >> 59) as usize) % __CHARS.len()] as char);
+    }
+    __base.join(format!("{}{}{}", __prefix, __rand, __suffix))
+}
+#[allow(dead_code)]
+fn __xlate_os_error(__e: &std::io::Error, __path: &std::path::Path) -> ! {
+    let __kind = match __e.kind() {
+        std::io::ErrorKind::NotFound => "FileNotFoundError",
+        std::io::ErrorKind::PermissionDenied => "PermissionError",
+        std::io::ErrorKind::AlreadyExists => "FileExistsError",
+        _ => "OSError",
+    };
+    let __errno = __e.raw_os_error().unwrap_or(0);
+    __xlate_raise(
+        __kind,
+        format!(
+            "[Errno {}] {}: '{}'",
+            __errno,
+            __e.to_string().split(" (os error").next().unwrap_or(""),
+            __path.display()
+        ),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp_args(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> String {
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        match std::fs::create_dir(&__p) {
+            Ok(()) => return __p.to_string_lossy().into_owned(),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary directory name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp() -> String {
+    __xlate_mkdtemp_args(None, None, None)
+}
+#[allow(dead_code)]
+fn __xlate_mkstemp(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+    __text: bool,
+) -> (i64, String) {
+    let _ = __text;
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::io::IntoRawFd;
+                    return (__f.into_raw_fd() as i64, __p.to_string_lossy().into_owned());
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = __f;
+                    return (0, __p.to_string_lossy().into_owned());
+                }
+            }
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary file name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+struct __XlateTempDirInner {
+    name: String,
+    ignore_cleanup_errors: bool,
+    delete: bool,
+    cleaned: bool,
+}
+impl __XlateTempDirInner {
+    fn cleanup(&mut self) {
+        if self.cleaned {
+            return;
+        }
+        self.cleaned = true;
+        match std::fs::remove_dir_all(&self.name) {
+            Ok(()) => {}
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(__e) => {
+                if !self.ignore_cleanup_errors {
+                    let __p = std::path::PathBuf::from(&self.name);
+                    __xlate_os_error(&__e, &__p);
+                }
+            }
+        }
+    }
+}
+impl Drop for __XlateTempDirInner {
+    fn drop(&mut self) {
+        if self.delete {
+            // Finalizer: CPython warns on failure; never raise here.
+            let __ignore = self.ignore_cleanup_errors;
+            self.ignore_cleanup_errors = true;
+            let _ = __ignore;
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempDir {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempDirInner>>,
+}
+impl std::fmt::Debug for __XlateTempDir {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TemporaryDirectory '{}'>", self.inner.borrow().name)
+    }
+}
+impl __XlateTempDir {
+    fn new(
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __ignore_cleanup_errors: bool,
+        __delete: bool,
+    ) -> Self {
+        let __name = __xlate_mkdtemp_args(__suffix, __prefix, __dir);
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempDirInner {
+                name: __name,
+                ignore_cleanup_errors: __ignore_cleanup_errors,
+                delete: __delete,
+                cleaned: false,
+            })),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn cleanup(&self) {
+        self.inner.borrow_mut().cleanup();
+    }
+    fn enter(&self) -> String {
+        self.name()
+    }
+    fn exit(&self) {
+        if self.inner.borrow().delete {
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+struct __XlateTempFileInner {
+    name: String,
+    file: Option<std::fs::File>,
+    delete: bool,
+    delete_on_close: bool,
+    closed: bool,
+    text: bool,
+}
+impl __XlateTempFileInner {
+    fn close(&mut self) {
+        if self.closed {
+            return;
+        }
+        self.closed = true;
+        self.file = None;
+        if self.delete && self.delete_on_close && !self.name.is_empty() {
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+    fn check_open(&self) {
+        if self.closed {
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
+        }
+    }
+}
+impl Drop for __XlateTempFileInner {
+    fn drop(&mut self) {
+        let __was_closed = self.closed;
+        self.file = None;
+        if self.delete && !self.name.is_empty() {
+            // delete=True unlinks at finalization even when
+            // delete_on_close=False kept it past close().
+            let _ = __was_closed;
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempFile {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempFileInner>>,
+}
+impl std::fmt::Debug for __XlateTempFile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __b = self.inner.borrow();
+        if __b.name.is_empty() {
+            write!(__f, "<_io.BufferedRandom>")
+        } else {
+            write!(__f, "<_io.TextIOWrapper name='{}'>", __b.name)
+        }
+    }
+}
+impl __XlateTempFile {
+    fn named(
+        __mode: &str,
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __delete: bool,
+        __delete_on_close: bool,
+    ) -> Self {
+        let __text = !__mode.contains('b');
+        for _ in 0..128 {
+            let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+            let mut __opts = std::fs::OpenOptions::new();
+            __opts.read(true).write(true).create_new(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                __opts.mode(0o600);
+            }
+            match __opts.open(&__p) {
+                Ok(__f) => {
+                    return Self {
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
+                    };
+                }
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(__e) => __xlate_os_error(&__e, &__p),
+            }
+        }
+        __xlate_raise(
+            "FileExistsError",
+            "No usable temporary file name found".to_string(),
+        )
+    }
+    fn anonymous(__mode: &str) -> Self {
+        // TemporaryFile: unlinked immediately on POSIX.
+        let __text = !__mode.contains('b');
+        let __p = __xlate_temp_candidate(None, None, None);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.read(true).write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                let _ = std::fs::remove_file(&__p);
+                Self {
+                    inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                        name: String::new(),
+                        file: Some(__f),
+                        delete: false,
+                        delete_on_close: true,
+                        closed: false,
+                        text: __text,
+                    })),
+                }
+            }
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn closed(&self) -> bool {
+        self.inner.borrow().closed
+    }
+    fn close(&self) {
+        self.inner.borrow_mut().close();
+    }
+    fn write_text(&self, __s: &str) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__s.as_bytes()) {
+            Ok(()) => __s.chars().count() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn write_bytes(&self, __data: &[u8]) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__data) {
+            Ok(()) => __data.len() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_bytes(&self, __n: i64) -> Vec<u8> {
+        use std::io::Read;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let mut __buf = Vec::new();
+        let __res = if __n < 0 {
+            __f.read_to_end(&mut __buf)
+        } else {
+            __f.take(__n as u64).read_to_end(&mut __buf)
+        };
+        match __res {
+            Ok(_) => __buf,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_text(&self, __n: i64) -> String {
+        // Character-count read for text mode; partial for
+        // newline translation (universal newlines not modelled).
+        let __bytes = if __n < 0 {
+            self.read_bytes(-1)
+        } else {
+            let __pos = self.tell();
+            let __all = self.read_bytes(-1);
+            let __s = String::from_utf8_lossy(&__all).into_owned();
+            let __taken: String = __s.chars().take(__n as usize).collect();
+            let __adv = __taken.len() as i64;
+            self.seek(__pos + __adv, 0);
+            return __taken;
+        };
+        String::from_utf8_lossy(&__bytes).into_owned()
+    }
+    fn seek(&self, __pos: i64, __whence: i64) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let __from = match __whence {
+            0 => SeekFrom::Start(if __pos < 0 {
+                __xlate_raise("ValueError", "negative seek position".to_string())
+            } else {
+                __pos as u64
+            }),
+            1 => SeekFrom::Current(__pos),
+            2 => SeekFrom::End(__pos),
+            _ => __xlate_raise("ValueError", "invalid whence".to_string()),
+        };
+        match __f.seek(__from) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn tell(&self) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        match __b.file.as_mut().unwrap().seek(SeekFrom::Current(0)) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn flush(&self) {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let _ = __b.file.as_mut().unwrap().flush();
+    }
+    fn fileno(&self) -> i64 {
+        let __b = self.inner.borrow();
+        __b.check_open();
+        #[cfg(unix)]
+        {
+            use std::os::unix::io::AsRawFd;
+            __b.file.as_ref().unwrap().as_raw_fd() as i64
+        }
+        #[cfg(not(unix))]
+        {
+            0
+        }
+    }
+    fn truncate(&self, __size: Option<i64>) -> i64 {
+        let __target = match __size {
+            Some(__s) => {
+                if __s < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                __s
+            }
+            None => self.tell(),
+        };
+        let __b = self.inner.borrow();
+        __b.check_open();
+        match __b.file.as_ref().unwrap().set_len(__target as u64) {
+            Ok(()) => __target,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimezone {
+    offset_min: i64,
+}
+impl __XlateTimezone {
+    fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
+    fn from_timedelta(td: __XlateTimedelta) -> Self {
+        let mins = (td.total_us / 60_000_000) as i64;
+        if mins <= -1440 || mins >= 1440 {
+            __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
+        }
+        Self { offset_min: mins }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDatetime {
+    date: __XlateDate,
+    hour: i64,
+    minute: i64,
+    second: i64,
+    microsecond: i64,
+    offset_min: Option<i64>,
+}
+impl __XlateDatetime {
+    fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
+            __xlate_raise("ValueError", "datetime component out of range".to_string());
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn isoformat(&self) -> String {
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
+        let base = if self.microsecond != 0 {
+            format!("{}.{:06}", base, self.microsecond)
+        } else {
+            base
+        };
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+                let a = off.abs();
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+            None => base,
+        }
+    }
+    fn date(&self) -> __XlateDate {
+        self.date
+    }
+    fn timestamp(&self) -> f64 {
+        let days = self.date.to_ordinal() - 719163;
+        let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
+        let off = self.offset_min.unwrap_or(0) * 60;
+        (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
+    }
+    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+        let off = tz.map(|t| t.offset_min).unwrap_or(0);
+        let total = ts + (off * 60) as f64;
+        let days = total.div_euclid(86400.0) as i64;
+        let rem = total.rem_euclid(86400.0);
+        let date = __XlateDate::from_ordinal(days + 719163);
+        let hour = (rem / 3600.0) as i64;
+        let minute = ((rem % 3600.0) / 60.0) as i64;
+        let second = (rem % 60.0) as i64;
+        let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn now(tz: Option<__XlateTimezone>) -> Self {
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs_f64())
+            .unwrap_or(0.0);
+        Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
+    }
+    fn fromisoformat(s: &str) -> Self {
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let t = s.trim();
+        let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
+            Some((d, r)) => (d, Some(r)),
+            None => (t, None),
+        };
+        let dp: Vec<&str> = date_part.split('-').collect();
+        if dp.len() != 3 {
+            bad();
+        }
+        let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
+        let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
+        let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
+        let (mut hour, mut minute, mut second, mut microsecond) = (0i64, 0i64, 0i64, 0i64);
+        let mut offset_min: Option<i64> = None;
+        if let Some(rest) = rest {
+            let mut time_part = rest;
+            if let Some(stripped) = time_part.strip_suffix('Z') {
+                offset_min = Some(0);
+                time_part = stripped;
+            } else if let Some(pos) = time_part.rfind(|c| c == '+' || c == '-') {
+                if pos > 0 {
+                    let (tp, off) = time_part.split_at(pos);
+                    let sign = if off.starts_with('-') { -1 } else { 1 };
+                    let off = &off[1..];
+                    let parts: Vec<&str> = off.split(':').collect();
+                    let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
+                    offset_min = Some(sign * (oh * 60 + om));
+                    time_part = tp;
+                }
+            }
+            let tp: Vec<&str> = time_part.split(':').collect();
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
+            hour = tp[0].parse().unwrap_or_else(|_| bad());
+            minute = tp[1].parse().unwrap_or_else(|_| bad());
+            if tp.len() == 3 {
+                let (sec, frac) = match tp[2].split_once('.') {
+                    Some((a, b)) => (a, Some(b)),
+                    None => (tp[2], None),
+                };
+                second = sec.parse().unwrap_or_else(|_| bad());
+                if let Some(frac) = frac {
+                    let mut f = frac.to_string();
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
+                    microsecond = f[..6].parse().unwrap_or_else(|_| bad());
+                }
+            }
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
+        }
+    }
+    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+        let mut out = *self;
+        out.offset_min = tz.map(|t| t.offset_min);
+        out
+    }
+    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+        let ts = self.timestamp();
+        Self::from_timestamp(ts, Some(tz))
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        let mut out = String::new();
+        let mut chars = fmt.chars();
+        while let Some(c) = chars.next() {
+            if c != '%' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('Y') => out.push_str(&format!("{:04}", self.date.year)),
+                Some('m') => out.push_str(&format!("{:02}", self.date.month)),
+                Some('d') => out.push_str(&format!("{:02}", self.date.day)),
+                Some('H') => out.push_str(&format!("{:02}", self.hour)),
+                Some('M') => out.push_str(&format!("{:02}", self.minute)),
+                Some('S') => out.push_str(&format!("{:02}", self.second)),
+                Some('f') => out.push_str(&format!("{:06}", self.microsecond)),
+                Some('z') => {
+                    if let Some(off) = self.offset_min {
+                        let sign = if off < 0 { '-' } else { '+' };
+                        let a = off.abs();
+                        out.push_str(&format!("{}{:02}{:02}", sign, a / 60, a % 60));
+                    }
+                }
+                Some('%') => out.push('%'),
+                Some(other) => {
+                    out.push('%');
+                    out.push(other);
+                }
+                None => out.push('%'),
+            }
+        }
+        out
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn add(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() + rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn sub(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() - rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
+        __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::fmt::Display for __XlateDatetime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
 
@@ -1960,27 +2847,190 @@ impl UsageStatsStoreTest {
     }
     pub fn test_record_command_and_action_counts(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:28:8)
+        let __td_0 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_0.name();
+        let mut store = make_store(tmp, HashMap::new());
+        store.record_command("!logs");
+        store.record_command("!logs");
+        store.record_command("/vc");
+        store.record_action("general:miq");
+        let mut data = store.snapshot();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut today = __XlateDatetime::now(Some(usage_stats.JST))
+            .date()
+            .isoformat();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __td_0.exit();
     }
     pub fn test_daily_rotation_keeps_last_7_days(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:44:8)
+        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_1.name();
+        let mut store = make_store(tmp, HashMap::new());
+        let mut base = __XlateDatetime::new(2026, 11, 1, 12, 0, 0, 0, Some(usage_stats.JST));
+        for offset in 0..10 {
+            store.record_command("!logs");
+        }
+        let mut daily = store.snapshot()["daily"];
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((daily).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (crate::core::support::usage_stats::usage_stats::DAILY_KEEP_DAYS) as i128,
+            ),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_1.exit();
     }
     pub fn test_hourly_buckets_and_rotation(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:59:8)
+        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_2.name();
+        let mut store = make_store(tmp, HashMap::new());
+        let mut base = __XlateDatetime::new(2026, 11, 1, 12, 30, 0, 0, Some(usage_stats.JST));
+        store.record_command("!logs");
+        store.record_command("!logs");
+        store.record_action("general:miq");
+        let mut hourly = store.snapshot()["hourly"];
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        store.record_command("!logs");
+        hourly = store.snapshot()["hourly"];
+        todo!(
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __td_2.exit();
     }
     pub fn test_flush_writes_only_at_threshold_and_roundtrips(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:77:8)
+        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_3.name();
+        let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
+        let mut store = usage_stats.UsageStatsStore(path);
+        store.record_command("!logs");
+        store.record_command("!logs");
+        __xlate_assert_false(
+            __XlatePyVal::Bool(path.exists()),
+            self.__base.long_message,
+            Some(format!("{}", "閾値未満ではファイルに書かない")),
+        );
+        store.record_command("!logs");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(path.exists()),
+            self.__base.long_message,
+            Some(format!("{}", "閾値到達でフラッシュする")),
+        );
+        let mut on_disk =
+            serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap())
+                .unwrap();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &on_disk
+                    .get("commands")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "commands")))
+                    .clone(),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str("!logs".to_string()),
+                __XlatePyVal::Int((3) as i128),
+            )]),
+            self.__base.long_message,
+            None,
+        );
+        let mut loaded = usage_stats.UsageStatsStore(path);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_3.exit();
     }
     pub fn test_explicit_flush_and_reset(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:95:8)
+        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_4.name();
+        let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
+        let mut store = usage_stats.UsageStatsStore(path);
+        store.record_action("vc:music_panel");
+        store.flush();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &serde_json::from_str::<serde_json::Value>(
+                    &std::fs::read_to_string(&path).unwrap(),
+                )
+                .unwrap()
+                .get("actions")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                .clone(),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str("vc:music_panel".to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
+        );
+        let mut later = __XlateDatetime::new(2026, 12, 24, 0, 0, 0, 0, Some(usage_stats.JST));
+        store.reset();
+        let mut data = store.snapshot();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        let mut on_disk =
+            serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap())
+                .unwrap();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &on_disk
+                    .get("actions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                    .clone(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __td_4.exit();
     }
     pub fn test_broken_file_falls_back_to_empty(&mut self) {
         // import tempfile (mapped)
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_usage_stats.py:116:8)
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
+        let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
+        std::fs::write(&path, &"{not json").unwrap();
+        let mut store = usage_stats.UsageStatsStore(path);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __td_5.exit();
     }
 }
 
@@ -2035,11 +3085,11 @@ impl UsageStatsHelpersTest {
             __XlatePyVal::List(
                 crate::core::support::usage_stats::usage_stats::top_items(counts, 3)
                     .iter()
-                    .map(|__pyv_2| {
-                        let __pyt_3 = __pyv_2;
+                    .map(|__pyv_8| {
+                        let __pyt_9 = __pyv_8;
                         __XlatePyVal::Tuple(vec![
-                            __XlatePyVal::Str(&__pyt_3.0.to_string()),
-                            __XlatePyVal::Int((*&__pyt_3.1) as i128),
+                            __XlatePyVal::Str(&__pyt_9.0.to_string()),
+                            __XlatePyVal::Int((*&__pyt_9.1) as i128),
                         ])
                     })
                     .collect(),
@@ -2064,13 +3114,11 @@ impl UsageStatsHelpersTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((crate::core::support::usage_stats::usage_stats::top_items(
-                    serde_json::Value::Object(
-                        (0..20)
-                            .collect::<Vec<i64>>()
-                            .into_iter()
-                            .map(|i| (format!("{}", i), serde_json::json!(i)))
-                            .collect::<serde_json::Map<_, _>>(),
-                    ),
+                    (0..20)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|i| (format!("{}", *i), *i))
+                        .collect::<std::collections::HashMap<_, _>>(),
                     10,
                 ))
                 .len() as i64) as i128,

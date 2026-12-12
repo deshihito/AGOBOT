@@ -57,7 +57,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2010,6 +2010,7 @@ fn __xlate_assert_count_eq(
 
 pub const CHUNK: i64 = 3840;
 
+#[derive(Debug)]
 pub struct FakeVC {
     pub _playing: bool,
     pub fail_play: bool,
@@ -2041,6 +2042,7 @@ impl FakeVC {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeBot {
     pub r#loop: Option<Value>,
 }
@@ -2546,9 +2548,10 @@ impl ShifterTest {
     pub fn test_pitch_shift_preserves_frame_length(&mut self) {
         let mut pcm = (0..__floordiv(CHUNK, 2))
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .map(|i| {
-                (10000 * (__truediv((__pymod(i, 48) as f64), 48.0) - 0.5) as i64)
+                (10000.0 * (__truediv((__pymod(i, 48) as f64), 48.0) - 0.5) as i64)
                     .to_bytes(2, "little")
             })
             .join(&Vec::<u8>::new());

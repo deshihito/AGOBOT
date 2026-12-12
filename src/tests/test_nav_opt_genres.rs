@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1923,15 +1923,21 @@ impl GenreAbsorptionTest {
         __errs
     }
     pub fn test_general_translation_absorbed_into_custom(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES (tests/test_nav_opt_genres.py:8:8)
+        use crate::core::general::common::GENERAL_ACTIONS;
+        use crate::core::general::common::GENERAL_GENRES;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut values = GENERAL_ACTIONS["custom"]
-            .into_iter()
+        let mut values = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "custom")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, value) = __comp_item.clone();
                 Some(value)
@@ -1939,7 +1945,9 @@ impl GenreAbsorptionTest {
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut total = GENERAL_ACTIONS
-            .values()
+            .iter()
+            .map(|(_, __v)| *__v)
+            .collect::<Vec<_>>()
             .into_iter()
             .map(|items| ((items).len() as i64))
             .sum::<i64>();
@@ -1951,7 +1959,8 @@ impl GenreAbsorptionTest {
         );
     }
     pub fn test_support_single_action_genres_absorbed(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES (tests/test_nav_opt_genres.py:18:8)
+        use crate::core::support::common::SUPPORT_GENRES;
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:18:8)
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2003,28 +2012,98 @@ impl GenreAbsorptionTest {
         );
     }
     pub fn test_genre_aliases_cover_absorbed_genres(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_GENRE_ALIASES (tests/test_nav_opt_genres.py:42:8)
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRE_ALIASES (tests/test_nav_opt_genres.py:43:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::general::common::GENERAL_GENRE_ALIASES;
+        use crate::core::support::common::SUPPORT_GENRE_ALIASES;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "translation")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "translation")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("custom".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "language")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "language")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("automation".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "event")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "event")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("moderation".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "assist")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "assist")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("automation".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "rta")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("boardnotify".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "bumprta")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "bumprta")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("boardnotify".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "sokunuke")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sokunuke")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("boardnotify".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2065,7 +2144,8 @@ impl VoiceTriggerLabelTest {
     }
     pub fn test_label_matches_panel(&mut self) {
         // UNIMPLEMENTED: project import `core.general.action_registry` has unresolved symbol(s): build_support_actions (tests/test_nav_opt_genres.py:59:8)
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES (tests/test_nav_opt_genres.py:60:8)
+        use crate::core::support::common::SUPPORT_GENRES;
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_genres.py:60:8)
         let mut specs =
             build_support_actions(SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES);
         let mut spec = specs

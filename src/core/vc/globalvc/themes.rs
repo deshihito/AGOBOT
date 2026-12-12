@@ -25,7 +25,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1155,17 +1155,17 @@ pub fn __data_JST() -> &'static __XlateTimezone {
 }
 
 pub fn pool_for(lang: Option<String>) -> Vec<String> {
-    THEME_POOLS.get(
-        {
+    THEME_POOLS
+        .get(&{
             let __v = (lang).clone();
             if __v.is_some() {
                 __v
             } else {
                 "ja"
             }
-        },
-        __data_THEME_POOL(),
-    )
+        })
+        .cloned()
+        .unwrap_or(__data_THEME_POOL())
 }
 
 // UNIMPLEMENTED: function `theme_day` has unannotated parameter(s): now (core/vc/globalvc/themes.py:369:0)

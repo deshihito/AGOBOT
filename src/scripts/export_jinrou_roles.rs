@@ -10,12 +10,6 @@
 
 use std::path::PathBuf;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -30,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -210,13 +204,33 @@ fn __xlate_slice_str(
 
 // import json (mapped)
 
-// UNIMPLEMENTED: import `shutil` has no Rust mapping (scripts/export_jinrou_roles.py:15:0)
+// import shutil (mapped)
 
 // import sys (mapped)
 
 // import pathlib (mapped)
 
 // project import `core.game.jinrou` resolved via crate::
+
+pub fn __data_ASSETS() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ROOT.join("Assets"))
+}
+
+pub fn __data_OUT_TS() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        ROOT.join("web")
+            .join("lib")
+            .join("games")
+            .join("jinrou-roles.ts")
+    })
+}
+
+pub fn __data_IMG_DIR() -> &'static PathBuf {
+    static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| ROOT.join("web").join("public").join("img").join("jinrou"))
+}
 
 pub const TEAMS: &[(&str, &str)] = &[
     ("村人陣営", "village"),
@@ -250,8 +264,8 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
     let mut roles = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut ts = render_ts(roles);
     if argv.contains(&"--check") {
-        let mut current = if OUT_TS.exists() {
-            OUT_TS.read_text()
+        let mut current = if __data_OUT_TS().exists() {
+            std::fs::read_to_string(&__data_OUT_TS()).unwrap()
         } else {
             ""
         };
@@ -261,22 +275,37 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         }
         return 0;
     }
-    IMG_DIR.mkdir();
+    {
+        match std::fs::create_dir_all(&__data_IMG_DIR()) {
+            Ok(()) => (),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
     for r in roles {
         if r["image"] {
-            shutil.copyfile(
-                r["_src"],
-                __truediv(
-                    (IMG_DIR as f64),
-                    (std::path::PathBuf::from(r["image"])
+            {
+                std::fs::copy(
+                    &r["_src"],
+                    &__data_IMG_DIR().join(
+                        &std::path::PathBuf::from(r["image"])
+                            .file_name()
+                            .map(|__s| __s.to_string_lossy().into_owned())
+                            .unwrap_or_default(),
+                    ),
+                )
+                .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
+                (__data_IMG_DIR().join(
+                    &std::path::PathBuf::from(r["image"])
                         .file_name()
                         .map(|__s| __s.to_string_lossy().into_owned())
-                        .unwrap_or_default() as f64),
-                ),
-            );
+                        .unwrap_or_default(),
+                ))
+                .to_string()
+            };
         }
     }
-    OUT_TS.write_text(ts);
+    std::fs::write(&__data_OUT_TS(), &ts).unwrap();
     let mut missing = roles
         .into_iter()
         .filter(|r| !(r["image"]))
@@ -319,13 +348,6 @@ pub fn main() {
             .join("game")
             .join("jinrou")
             .join("common.py");
-        let mut ASSETS = ROOT.join("Assets");
-        let mut OUT_TS = ROOT
-            .join("web")
-            .join("lib")
-            .join("games")
-            .join("jinrou-roles.ts");
-        let mut IMG_DIR = ROOT.join("web").join("public").join("img").join("jinrou");
         let mut USE_SLUG = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         std::process::exit(__py_main(__xlate_slice_vec(
             &std::env::args().collect::<Vec<String>>(),

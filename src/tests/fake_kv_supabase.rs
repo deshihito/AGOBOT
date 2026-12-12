@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -125,6 +125,7 @@ impl std::fmt::Display for APIError {
     }
 }
 
+#[derive(Debug)]
 pub struct _Result {
     pub data: Option<Value>,
 }
@@ -136,6 +137,7 @@ impl _Result {
     }
 }
 
+#[derive(Debug)]
 pub struct _Query {
     pub contains_filters: Vec<Value>,
     pub op: String,
@@ -148,7 +150,12 @@ impl _Query {
             op: String::new(),
             window: None,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/fake_kv_supabase.py:19:8)
+        __this.db = db;
+        __this.table = table;
+        __this.op = "select".to_string();
+        __this.payload = ();
+        __this.filters = vec![];
+        __this.window = None;
         __this.contains_filters = vec![];
         __this
     }
@@ -231,6 +238,7 @@ impl _Query {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeKVSupabase {
     pub rows: Option<Value>,
     pub error: Option<Value>,
@@ -282,7 +290,7 @@ impl FakeKVSupabase {
         self.gate_started = Some(serde_json::json!(threading.Event()));
     }
     pub fn block_next_write(&mut self) {
-        self.block_next("write");
+        self.block_next("write".to_string());
     }
     pub fn release(&mut self) {
         if self.gate.is_some() {

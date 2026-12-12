@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1765,7 +1765,7 @@ impl std::fmt::Display for __XlateModal {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/ai_ui.py:5:0)
+pub use crate::core::general::common::*;
 
 pub const MODEL_PAGE_SIZE: i64 = 25;
 
@@ -1780,7 +1780,8 @@ impl AIDefaultPageButton {
         let __base: __XlateButton =
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/ai_ui.py:54:8)
+        // UNIMPLEMENTED: assignment to discord UI .owner_view attribute is unsupported (core/general/ai_ui.py:54:8)
+        // UNIMPLEMENTED: assignment to discord UI .direction attribute is unsupported (core/general/ai_ui.py:54:8)
         let mut label = if direction < 0 {
             "前のページ"
         } else {
@@ -1876,13 +1877,15 @@ impl ReasoningView {
             let __ui_3 = Some(300 as f64);
             __XlateView::new(__ui_3)
         };
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/ai_ui.py:196:8)
+        // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/ai_ui.py:196:8)
+        // UNIMPLEMENTED: assignment to discord UI .model_id attribute is unsupported (core/general/ai_ui.py:196:8)
+        // UNIMPLEMENTED: assignment to discord UI .efforts attribute is unsupported (core/general/ai_ui.py:196:8)
         __this.clone().add_item(
             ReasoningSelect::new(
                 user_id,
                 model_id,
                 efforts,
-                ai_preferences.get_reasoning_effort(user_id),
+                crate::core::general::ai::ai_preferences::get_reasoning_effort(user_id),
             )
             .into_item(),
         );
@@ -1927,8 +1930,16 @@ impl ReasoningView {
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/ai_ui.py:201:4)
     // UNIMPLEMENTED: return type of `create` cannot be determined uniquely from its return statements (core/general/ai_ui.py:205:4)
     pub fn embed(&self) -> __XlateEmbed {
-        let mut current =
-            ai_preferences.get_reasoning_effort(self.user_id) || !("モデルの既定値").is_empty();
+        let mut current = {
+            let __v =
+                (crate::core::general::ai::ai_preferences::get_reasoning_effort(self.user_id))
+                    .clone();
+            if __v.is_some() {
+                __v
+            } else {
+                "モデルの既定値"
+            }
+        };
         __XlateEmbed::new(
             Some("思考強度設定".to_string()),
             Some(format!(

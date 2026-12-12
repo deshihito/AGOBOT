@@ -2,8 +2,8 @@
  "source": "tests/test_loop_silent_death.py",
  "from": "python",
  "to": "rust",
- "total": 212,
- "full": 162,
+ "total": 215,
+ "full": 167,
  "partial": 11,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "tests/test_loop_silent_death.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_radio` has unresolved symbol(s): FakeGuild, use_temp_settings"
+   "reason": "project import `tests.test_radio` has unresolved symbol(s): use_temp_settings"
   },
   {
    "src": "tests/test_loop_silent_death.py:32:0",
@@ -155,18 +155,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:110:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_loop_silent_death.py:110:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_loop_silent_death.py:112:18",

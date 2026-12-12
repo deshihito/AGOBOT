@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -369,9 +369,17 @@ pub fn betweenness(
             .map(|w| (*w, vec![]))
             .collect::<std::collections::HashMap<_, _>>(
         );
-        let mut sigma = dict.fromkeys(nodes, 0);
+        let mut sigma = nodes
+            .iter()
+            .cloned()
+            .map(|__k| (__k.clone(), (0).clone()))
+            .collect::<std::collections::HashMap<i64, i64>>();
         // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:83:8)
-        let mut dist = dict.fromkeys(nodes, -1);
+        let mut dist = nodes
+            .iter()
+            .cloned()
+            .map(|__k| (__k.clone(), (-1).clone()))
+            .collect::<std::collections::HashMap<i64, i64>>();
         // UNIMPLEMENTED: assignment target is unsupported (core/support/person_analysis/metrics.py:85:8)
         let mut queue = deque(vec![s]);
         while queue {
@@ -392,7 +400,11 @@ pub fn betweenness(
                 }
             }
         }
-        let mut delta = dict.fromkeys(nodes, 0.0);
+        let mut delta = nodes
+            .iter()
+            .cloned()
+            .map(|__k| (__k.clone(), (0.0).clone()))
+            .collect::<std::collections::HashMap<i64, f64>>();
         while !(stack).is_empty() {
             let mut w = stack.pop().unwrap();
             for v in predecessors
@@ -400,8 +412,9 @@ pub fn betweenness(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
                 .clone()
             {
-                delta[v] += __truediv((sigma[v] as f64), (sigma[w as usize] as f64))
-                    * (1.0 + delta[w as usize]);
+                delta[v as usize] +=
+                    __truediv((sigma[v as usize] as f64), (sigma[w as usize] as f64))
+                        * (1.0 + delta[w as usize]);
             }
             if w != s {
                 centrality
@@ -440,16 +453,20 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
                 .entry(dst)
                 .or_insert(std::collections::HashSet::new())
                 .clone();
-            undirected
-                .get(&src)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src)))
-                .clone()
-                .add(dst);
-            undirected
-                .get(&dst)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst)))
-                .clone()
-                .add(src);
+            {
+                undirected
+                    .get(&src)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", src)))
+                    .clone()
+                    .insert(dst);
+            };
+            {
+                undirected
+                    .get(&dst)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", dst)))
+                    .clone()
+                    .insert(src);
+            };
         }
     }
     let mut seen: HashSet<i64> = std::collections::HashSet::new();
@@ -481,6 +498,8 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
                 .get(&current)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", current)))
                 .clone()
+                .iter()
+                .cloned()
             {
                 if !seen.contains(&neighbor) {
                     {

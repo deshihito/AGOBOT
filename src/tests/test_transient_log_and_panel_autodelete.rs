@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3749,8 +3749,11 @@ impl TransientLogDeleteAfterTest {
         __errs
     }
     pub async fn test_tts_start_stop_say_use_delete_after_15(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((TRANSIENT_LOG_DELETE_AFTER_SECONDS) as i128),
+            __XlatePyVal::Int((15) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut cog = _tts_cog();
         let mut ctx = _ctx((), HashMap::new());
@@ -3809,7 +3812,7 @@ impl TransientLogDeleteAfterTest {
     }
     pub async fn test_responder_passes_delete_after_to_ctx(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        (Responder::new(source).send("ログ")).await;
+        (Responder::new(source).send("ログ", (), (), (), false, false, false, 15)).await;
         source.get_attr("send").assert_awaited_once_with();
     }
     pub async fn test_responder_passes_delete_after_to_followup(&mut self) {
@@ -3827,7 +3830,7 @@ impl TransientLogDeleteAfterTest {
     }
     pub async fn test_responder_omits_delete_after_by_default(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        (Responder::new(source).send("通常")).await;
+        (Responder::new(source).send("通常", (), (), (), false, false, false, ())).await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }
@@ -4322,7 +4325,7 @@ impl RootPanelTimeoutDeleteTest {
             CommandView,
         ) {
             __xlate_assert_true(
-                __xlate_py_from_json(&getattr(
+                __XlatePyVal::Bool(getattr(
                     RootPanelTimeoutDeleteTest,
                     "delete_message_on_timeout",
                     false,

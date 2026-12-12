@@ -2,16 +2,10 @@
  "source": "tests/test_board_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 229,
- "full": 188,
+ "total": 226,
+ "full": 190,
  "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_board_ranking.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
   {
    "src": "tests/test_board_ranking.py:27:0",
    "node": "Function",
@@ -59,18 +53,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:61:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ranking.py:61:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_game` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:64:14",
@@ -131,18 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ranking.py:103:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_ranking.py:103:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_game` has no rule"
   },
   {
    "src": "tests/test_board_ranking.py:105:14",

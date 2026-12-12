@@ -18,9 +18,6 @@
 
 use std::collections::HashMap;
 
-fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
-    v.get(k).cloned().unwrap_or(default)
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -56,7 +53,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -409,11 +406,11 @@ pub fn render_gauge(
             let mut color = (70, 76, 90);
         } else {
             let mut d = (pos - center).abs();
-            let mut color = __get_or(
-                &HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))]),
-                d,
-                serde_json::json!((70, 76, 90)),
-            );
+            let mut color =
+                HashMap::from([(0, (255, 193, 7)), (1, (255, 152, 0)), (2, (255, 213, 79))])
+                    .get(&d)
+                    .cloned()
+                    .unwrap_or((70, 76, 90));
         }
         draw.rounded_rectangle(vec![x + 2, y0, x + cell - 2, y1]);
         let mut label = format!("{}", pos);

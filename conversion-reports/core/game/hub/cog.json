@@ -2,8 +2,8 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 593,
- "full": 539,
+ "total": 590,
+ "full": 536,
  "partial": 17,
  "unsupported": [
   {

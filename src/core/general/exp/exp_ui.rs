@@ -127,7 +127,7 @@ impl __XlateLogger {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/exp/exp_ui.py:16:0)
+pub use crate::core::general::common::*;
 
 pub use crate::core::general::exp::exp::general_level;
 pub use crate::core::general::exp::exp::level_from_exp;

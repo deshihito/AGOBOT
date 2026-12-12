@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -94,6 +94,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1988,8 +1997,21 @@ impl RankingsBundleTest {
     pub fn test_rankings_action_registered_in_rta_genre(&mut self) {
         // project import `core.general` resolved via crate::
         use crate::core::general::common::GENERAL_GENRES;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "rta")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta"))),
+                    0 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("ランキング".to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut spec =
             crate::core::general::action_registry::default_registry().get("general:rankings");

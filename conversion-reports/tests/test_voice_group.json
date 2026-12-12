@@ -34,7 +34,7 @@
    "src": "tests/test_voice_group.py:50:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_music_group` has unresolved symbol(s): FakeInteraction, choice"
+   "reason": "project import `tests.test_music_group` has unresolved symbol(s): choice"
   },
   {
    "src": "tests/test_voice_group.py:51:0",

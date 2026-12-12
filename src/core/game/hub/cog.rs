@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2033,11 +2033,7 @@ pub fn detail_embed(game_id: String) -> __XlateEmbed {
         None,
     );
     if is_preview_game(game_id) {
-        embed.add_field(
-            format!("⚠ {}", PREVIEW_LABEL),
-            format!("{}", PREVIEW_NOTICE),
-            false,
-        );
+        embed.add_field(format!("⚠ {}", PREVIEW_LABEL), PREVIEW_NOTICE, false);
     }
     embed.add_field(
         "人数の目安".to_string(),
@@ -3384,14 +3380,14 @@ impl ChessDifficultySelect {
         let mut __this = Self { __base };
         let mut options = (1..11)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|level| {
                 __XlateSelectOption::new(
-                    format!("CPU難易度 {}/10", level),
-                    format!("{}", level),
+                    format!("CPU難易度 {}/10", *level),
+                    format!("{}", *level),
                     None,
                     None,
-                    level == selected,
+                    *level == selected,
                 )
             })
             .collect::<Vec<_>>();

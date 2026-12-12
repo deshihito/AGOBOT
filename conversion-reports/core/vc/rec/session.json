@@ -2,9 +2,9 @@
  "source": "core/vc/rec/session.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 69,
- "partial": 11,
+ "total": 110,
+ "full": 79,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/vc/rec/session.py:9:0",
@@ -67,12 +67,6 @@
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
   },
   {
-   "src": "core/vc/rec/session.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/rec/session.py:27:0",
    "node": "Import",
    "rule": "project-import",
@@ -125,18 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `format_time` has no rule"
-  },
-  {
-   "src": "core/vc/rec/session.py:205:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/rec/session.py:205:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -193,6 +175,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/session.py:26:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/rec/session.py:31:0",

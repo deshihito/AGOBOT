@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1768,7 +1768,7 @@ impl std::fmt::Display for __XlateModal {
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/binjou.py:6:0)
+pub use crate::core::support::common::*;
 
 // UNIMPLEMENTED: function `get_binjou_settings` has unannotated parameter(s): store (core/support/binjou.py:9:0)
 

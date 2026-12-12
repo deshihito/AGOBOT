@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2099,9 +2099,9 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.support.server_assist.features.applications");
         let mut FEATURE = Feature::new(
-            KEY,
-            "応募フォーム",
-            "スタッフ応募を受け付け、レビュー担当が承認・不承認を選べます。",
+            KEY.to_string(),
+            "応募フォーム".to_string(),
+            "スタッフ応募を受け付け、レビュー担当が承認・不承認を選べます。".to_string(),
             150,
             "core.support.server_assist.features.applications".to_string(),
         );

@@ -2,8 +2,8 @@
  "source": "tests/test_commentgacha.py",
  "from": "python",
  "to": "rust",
- "total": 817,
- "full": 731,
+ "total": 820,
+ "full": 736,
  "partial": 14,
  "unsupported": [
   {
@@ -215,18 +215,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha.py:180:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_commentgacha.py:180:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_cog` has no rule"
   },
   {
    "src": "tests/test_commentgacha.py:181:14",

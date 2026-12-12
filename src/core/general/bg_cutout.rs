@@ -45,7 +45,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2547,7 +2547,7 @@ impl std::fmt::Display for __XlateModal {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/general/bg_cutout.py:25:0)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/bg_cutout.py:27:0)
+pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/bg_cutout.py:28:0)
 

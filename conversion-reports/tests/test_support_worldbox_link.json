@@ -2,9 +2,9 @@
  "source": "tests/test_support_worldbox_link.py",
  "from": "python",
  "to": "rust",
- "total": 548,
- "full": 423,
- "partial": 28,
+ "total": 619,
+ "full": 501,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_link.py:14:0",
@@ -205,28 +205,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:122:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `fields` cannot be determined uniquely from its return statements"
+   "src": "tests/test_support_worldbox_link.py:126:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:127:20",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_support_worldbox_link.py:130:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:133:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:133:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fields` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:134:8",
@@ -241,34 +235,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:138:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:138:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fields` has no rule"
-  },
-  {
    "src": "tests/test_support_worldbox_link.py:139:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:142:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:142:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fields` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:143:8",
@@ -281,18 +251,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:145:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:145:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fields` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:146:8",
@@ -311,18 +269,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:153:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:153:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fields` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:155:8",
@@ -365,18 +311,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_view` has unannotated parameter `settings`"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:211:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:211:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:214:14",
@@ -445,18 +379,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:233:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:233:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
-  },
-  {
    "src": "tests/test_support_worldbox_link.py:234:14",
    "node": "MethodCall",
    "rule": null,
@@ -509,18 +431,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:251:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:251:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:252:14",
@@ -645,10 +555,46 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_support_worldbox_link.py:122:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `fields` inferred as `HashMap<String, String>`"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:123:15",
+   "node": "Call",
+   "rule": "py-builtin-dict",
+   "reason": "dict(**kwargs) modelled as serde_json::Value object"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_support_worldbox_link.py:158:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:212:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:213:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_support_worldbox_link.py:217:17",
@@ -667,6 +613,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_support_worldbox_link.py:251:54",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_support_worldbox_link.py:268:18",

@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_language.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 104,
- "partial": 20,
+ "total": 197,
+ "full": 158,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:37:4",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_gvc_language.py:59:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
    "src": "tests/test_gvc_language.py:60:21",
@@ -55,12 +49,6 @@
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_gvc_language.py:67:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
-  },
-  {
    "src": "tests/test_gvc_language.py:70:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -79,10 +67,16 @@
    "reason": "method `update` has unannotated parameter `guild_id`"
   },
   {
-   "src": "tests/test_gvc_language.py:111:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_gvc_language.py:127:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_gvc_language.py:131:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_gvc_language.py:138:0",
@@ -177,10 +171,28 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_gvc_language.py:59:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_gvc_language.py:92:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gvc_language.py:127:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gvc_language.py:131:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_language.py:19:20",

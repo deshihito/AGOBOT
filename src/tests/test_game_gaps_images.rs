@@ -31,7 +31,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1912,8 +1912,8 @@ fn __xlate_assert_count_eq(
 pub fn _words() -> Vec<String> {
     (0..25)
         .collect::<Vec<i64>>()
-        .into_iter()
-        .map(|i| format!("word{}", i))
+        .iter()
+        .map(|i| format!("word{}", *i))
         .collect::<Vec<_>>()
 }
 
@@ -2000,8 +2000,8 @@ impl TestCodenamesPrivacy {
             _key(),
             (0..25)
                 .collect::<Vec<i64>>()
-                .into_iter()
-                .map(|i| __pymod(i, 3) == 0)
+                .iter()
+                .map(|i| __pymod(*i, 3) == 0)
                 .collect::<Vec<_>>(),
         );
         let mut a = bi.render_codenames_board(_words(), cells);
@@ -2131,11 +2131,21 @@ impl TestHoshiBoardPrivacy {
             serde_json::json!({ "label": "プレイヤー1", "stack": 3, "flipped": vec!["star".to_string()], "active": true }),
         ];
         let mut a = bi.render_hoshi_board(rows);
-        let mut b = bi.render_hoshi_board(vec![__xlate_index(&rows, 0 as i64).clone()]);
+        let mut b = bi.render_hoshi_board(vec![serde_json::to_value(
+            &(__xlate_index(&rows, 0 as i64)),
+        )
+        .unwrap_or(serde_json::Value::Null)]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut rows2 = vec![dict(__xlate_index(&rows, 0 as i64))];
+        let mut rows2 = vec![{
+            let mut __d = serde_json::to_value(&(__xlate_index(&rows, 0 as i64)))
+                .unwrap_or(serde_json::Value::Null);
+            if let serde_json::Value::Object(__m) = &mut __d {
+                __m.insert("stack".to_string(), serde_json::json!(4));
+            }
+            __d
+        }];
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
 }

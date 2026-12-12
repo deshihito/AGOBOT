@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 152,
  "full": 117,
- "partial": 11,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/vc/rec/deliver.py:9:0",
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED, voice_connection_failed"
-  },
-  {
-   "src": "core/vc/rec/deliver.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.rec.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/rec/deliver.py:27:0",
@@ -205,6 +199,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/rec/deliver.py:26:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/rec/deliver.py:31:0",

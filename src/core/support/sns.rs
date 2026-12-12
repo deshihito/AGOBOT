@@ -1,5 +1,7 @@
 //! SNS新着通知 (X / YouTube / GitHub / 汎用RSS) の取得・UI。元 cogs/support.py から分割。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -16,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -621,7 +623,7 @@ impl __XlatePattern {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/sns.py:5:0)
+pub use crate::core::support::common::*;
 
 // UNIMPLEMENTED: project import `common` has unresolved symbol(s): _html, _support_int (core/support/sns.py:6:0)
 
@@ -1250,6 +1252,7 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
 
 // UNIMPLEMENTED: function `parse_fx_statuses` has unannotated parameter(s): payload (core/support/sns.py:435:0)
 
+#[derive(Debug)]
 pub struct SnsFetcher {
     pub session: Option<Value>,
 }
@@ -1339,7 +1342,15 @@ impl SnsFetcher {
             }
             let mut page_url = format!("https://www.youtube.com/@{}", quote(handle));
         }
-        let (mut status, mut body) = (self._get(page_url)).await;
+        let (mut status, mut body) = (self._get(
+            page_url,
+            (),
+            HashMap::from([
+                ("Accept-Language".to_string(), "ja,en;q=0.8"),
+                ("Cookie".to_string(), "CONSENT=YES+1; SOCS=CAI"),
+            ]),
+        ))
+        .await;
         if status == 404 {
             __xlate_raise(
                 "SnsError|Exception|Exception",
@@ -1371,7 +1382,12 @@ impl SnsFetcher {
         );
     }
     pub async fn youtube_feed(&mut self, channel_id: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get("https://www.youtube.com/feeds/videos.xml")).await;
+        let (mut status, mut body) = (self._get(
+            "https://www.youtube.com/feeds/videos.xml".to_string(),
+            HashMap::from([("channel_id".to_string(), channel_id)]),
+            (),
+        ))
+        .await;
         if status == 404 {
             __xlate_raise(
                 "SnsError|Exception|Exception",
@@ -1411,7 +1427,7 @@ impl SnsFetcher {
     }
     pub async fn resolve_github(&mut self, raw: String) -> String {
         let mut full_name = parse_github_repo(raw);
-        let mut data = (self._github_json(format!("/repos/{}", full_name))).await;
+        let mut data = (self._github_json(format!("/repos/{}", full_name), ())).await;
         let mut canonical =
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 data.get("full_name")
@@ -1428,7 +1444,7 @@ impl SnsFetcher {
         todo!("UNIMPLEMENTED: method `github_items` has unannotated parameter `options`")
     }
     pub async fn rss_items(&mut self, url: String) -> (String, Vec<SnsItem>) {
-        let (mut status, mut body) = (self._get(url)).await;
+        let (mut status, mut body) = (self._get(url, (), ())).await;
         if status != 200 {
             __xlate_raise(
                 "SnsError|Exception|Exception",
@@ -1539,7 +1555,7 @@ impl SnsSupportMixin {
     }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default (core/support/sns.py:1286:4)
     pub async fn sns_poll(&self) {
-        let mut store = guild_settings.get_store();
+        let mut store = crate::core::support::guild_settings::get_store();
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/sns.py:1288:8)
         // UNIMPLEMENTED: annotated assignment `cache` has an unsupported type annotation (core/support/sns.py:1295:8)
         for guild in self.bot.guilds.into_iter().collect::<Vec<_>>() {

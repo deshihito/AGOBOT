@@ -2,9 +2,9 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 474,
- "full": 389,
- "partial": 18,
+ "total": 479,
+ "full": 410,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_bingo.py:5:0",
@@ -19,12 +19,6 @@
    "reason": "project import `core.game.bingo.bingo` has unresolved symbol(s): BingoSession"
   },
   {
-   "src": "tests/test_bingo.py:12:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_bingo.py:12:15",
    "node": "MethodCall",
    "rule": null,
@@ -35,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:22:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "tests/test_bingo.py:24:8",
@@ -55,46 +43,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_bingo.py:32:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark` has no rule"
-  },
-  {
-   "src": "tests/test_bingo.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bingo.py:37:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_bingo.py:40:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark` has no rule"
-  },
-  {
-   "src": "tests/test_bingo.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:45:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_bingo.py:45:15",
@@ -107,36 +59,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_bingo.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:57:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark` has no rule"
-  },
-  {
-   "src": "tests/test_bingo.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:59:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mark` has no rule"
-  },
-  {
-   "src": "tests/test_bingo.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bingo.py:65:18",
@@ -215,18 +137,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): Bingo"
-  },
-  {
-   "src": "tests/test_bingo.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bingo.py:119:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bingo.py:121:14",

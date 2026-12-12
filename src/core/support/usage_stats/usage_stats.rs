@@ -40,7 +40,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -746,7 +746,7 @@ impl std::fmt::Display for __XlateDatetime {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/usage_stats/usage_stats.py:21:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -771,6 +771,13 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.support.usage_stats.usage_stats"))
 }
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 pub const DAILY_KEEP_DAYS: i64 = 7;
 
 pub const HOURLY_KEEP_HOURS: i64 = 48;
@@ -784,7 +791,7 @@ pub fn default_path() -> PathBuf {
 }
 
 pub fn _today_key(now: __XlateDatetime) -> String {
-    now.astimezone(JST).date().isoformat()
+    now.astimezone(__data_JST()).date().isoformat()
 }
 
 // UNIMPLEMENTED: function _empty_data: return type annotation has no Rust equivalent in v1 (core/support/usage_stats/usage_stats.py:56:0)
@@ -851,7 +858,7 @@ pub fn record_command_safely(name: String) {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().record_command(name);
+                get_store().record_command(name, ());
                 None
             }));
         match __try_res_0 {
@@ -906,7 +913,7 @@ pub fn record_action_safely(action_id: String) {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().record_action(action_id);
+                get_store().record_action(action_id, ());
                 None
             }));
         match __try_res_4 {
@@ -1013,7 +1020,7 @@ pub fn reset_safely() {
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                get_store().reset();
+                get_store().reset(());
                 None
             }));
         match __try_res_12 {
@@ -1061,8 +1068,6 @@ pub fn reset_safely() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("usage_stats.json".to_string());
         let mut _STRAY_PATH = data_paths.stray_path(

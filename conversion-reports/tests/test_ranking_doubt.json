@@ -2,39 +2,15 @@
  "source": "tests/test_ranking_doubt.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 45,
- "partial": 2,
+ "total": 57,
+ "full": 49,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_doubt.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ranking_doubt.py:18:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_doubt.py:19:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
   {
    "src": "tests/test_ranking_doubt.py:20:14",
    "node": "Call",
    "rule": null,
    "reason": "module function `doubt.Doubt` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_doubt.py:21:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ranking_doubt.py:22:8",
@@ -73,6 +49,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_ranking_doubt.py:21:15",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   }
  ],
  "llm_filled": 0,

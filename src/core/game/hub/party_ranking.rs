@@ -11,6 +11,8 @@
 //! - 自前API クライアントの取り出しは ``_default_client`` の 1 か所だけ。
 //!   共通の接続モジュール core/support/api_client.py（#59）があればそれを、無ければ config.db_api を使う。
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -27,7 +29,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -124,6 +126,36 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -744,8 +776,14 @@ pub const KNOWN_GAMES: (
     "mendou",
 );
 
+pub fn __data__MISSING() -> &'static __XlateObject {
+    static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateObject::new())
+}
+
 // UNIMPLEMENTED: return type of `_default_client` cannot be determined uniquely from its return statements (core/game/hub/party_ranking.py:35:0)
 
+#[derive(Debug)]
 pub struct PartyRanking {
     pub client: Option<Value>,
     pub timeout: f64,
@@ -768,7 +806,7 @@ impl PartyRanking {
             _warned: false,
             _monthly_warned: false,
         };
-        __this.client = Some(serde_json::json!(if client == _MISSING {
+        __this.client = Some(serde_json::json!(if client == __data__MISSING() {
             _default_client()
         } else {
             client
@@ -824,12 +862,19 @@ impl PartyRanking {
     }
 }
 
+pub fn __data_REGISTERED_GAMES() -> &'static HashSet<Value> {
+    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::new())
+}
+
 pub fn register(game: String) {
-    REGISTERED_GAMES.add(game);
+    {
+        __data_REGISTERED_GAMES().insert(game);
+    };
 }
 
 pub fn is_ranked(game: String) -> bool {
-    REGISTERED_GAMES.contains(&game)
+    __data_REGISTERED_GAMES().contains(&game)
 }
 
 pub fn __global__shared() -> &'static std::sync::Mutex<()> {
@@ -839,25 +884,10 @@ pub fn __global__shared() -> &'static std::sync::Mutex<()> {
 
 pub fn shared() -> PartyRanking {
     if __global__shared().lock().unwrap().clone().is_none() {
-        *__global__shared().lock().unwrap() = PartyRanking::new(serde_json::json!(_MISSING), 5.0);
+        *__global__shared().lock().unwrap() =
+            PartyRanking::new(serde_json::json!(__data__MISSING()), 5.0);
     }
     __global__shared().lock().unwrap().clone()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _MISSING = object();
-        // UNIMPLEMENTED: annotated assignment `REGISTERED_GAMES` has an unsupported type annotation (core/game/hub/party_ranking.py:168:0)
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

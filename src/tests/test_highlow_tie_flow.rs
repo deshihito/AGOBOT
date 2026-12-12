@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1949,7 +1949,11 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_highlow_tie_flow.py:6:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+pub use crate::tests::game_fakes::FakeMessage;
 
 pub use crate::core::game::highlow::highlow::HighLowGame;
 
@@ -1959,18 +1963,26 @@ pub use crate::core::game::highlow::highlow::HighLowGame;
 
 pub struct HighLowTieFlowTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub owner: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub owner: FakeMember,
     pub cog: Option<Value>,
 }
 impl HighLowTieFlowTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            owner: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            owner: crate::tests::game_fakes::FakeMember::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+            ),
             cog: None,
         };
         __this
@@ -2084,9 +2096,9 @@ impl HighLowTieFlowTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild(77)));
-        self.channel = Some(serde_json::json!(FakeChannel(770, self.guild)));
-        self.owner = Some(serde_json::json!(FakeMember(1, self.guild)));
+        self.guild = FakeGuild::new(77);
+        self.channel = FakeChannel::new(770, self.guild, "game".to_string());
+        self.owner = FakeMember::new(1, self.guild, ());
         self.cog = Some(serde_json::json!(HighLow(__XlateNamespace::new(vec![]))));
     }
     // UNIMPLEMENTED: return type of `_tie_panel` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:30:4)
@@ -2112,12 +2124,12 @@ impl HighLowTieFlowTest {
     }
     pub async fn test_tie_continue_resumes_play(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        let mut inter = FakeInteraction(self.owner, self.channel);
+        let mut inter = FakeInteraction::new(self.owner, self.channel, message, ());
         (tie_panel.keep_going.callback(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut inter2 = FakeInteraction(self.owner, self.channel);
+        let mut inter2 = FakeInteraction::new(self.owner, self.channel, message, ());
         (message.view.high.callback(inter2)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2125,7 +2137,7 @@ impl HighLowTieFlowTest {
     }
     pub async fn test_tie_stop_here_finishes(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        let mut inter = FakeInteraction(self.owner, self.channel);
+        let mut inter = FakeInteraction::new(self.owner, self.channel, message, ());
         (tie_panel.stop_here.callback(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

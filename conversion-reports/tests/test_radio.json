@@ -2,9 +2,9 @@
  "source": "tests/test_radio.py",
  "from": "python",
  "to": "rust",
- "total": 379,
- "full": 287,
- "partial": 16,
+ "total": 389,
+ "full": 296,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_radio.py:14:0",
@@ -217,10 +217,10 @@
    "reason": "method `move_to` has unannotated parameter `channel`"
   },
   {
-   "src": "tests/test_radio.py:134:0",
-   "node": "Class",
+   "src": "tests/test_radio.py:140:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `voice_client` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_radio.py:151:4",
@@ -529,6 +529,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_playing` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_radio.py:134:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "tests/test_radio.py:220:16",

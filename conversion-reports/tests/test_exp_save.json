@@ -2,9 +2,9 @@
  "source": "tests/test_exp_save.py",
  "from": "python",
  "to": "rust",
- "total": 397,
- "full": 315,
- "partial": 28,
+ "total": 450,
+ "full": 361,
+ "partial": 45,
  "unsupported": [
   {
    "src": "tests/test_exp_save.py:14:0",
@@ -49,12 +49,6 @@
    "reason": "method `_run_tick` has unannotated parameter `data`"
   },
   {
-   "src": "tests/test_exp_save.py:72:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_exp_save.py:76:8",
    "node": "MethodCall",
    "rule": null,
@@ -71,12 +65,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:86:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_exp_save.py:90:8",
@@ -115,18 +103,6 @@
    "reason": "method `_run_update` has unannotated parameter `data`"
   },
   {
-   "src": "tests/test_exp_save.py:134:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_exp_save.py:134:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_run_update` has no rule"
-  },
-  {
    "src": "tests/test_exp_save.py:136:8",
    "node": "MethodCall",
    "rule": null,
@@ -137,18 +113,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:144:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_exp_save.py:144:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_run_update` has no rule"
   },
   {
    "src": "tests/test_exp_save.py:146:8",
@@ -169,18 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_save.py:155:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_exp_save.py:155:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_run_update` has no rule"
-  },
-  {
    "src": "tests/test_exp_save.py:158:8",
    "node": "MethodCall",
    "rule": null,
@@ -197,18 +149,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_exp_save.py:168:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_exp_save.py:168:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_run_update` has no rule"
   },
   {
    "src": "tests/test_exp_save.py:170:8",
@@ -307,7 +247,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_save.py:262:8",
+   "src": "tests/test_exp_save.py:275:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -387,10 +327,22 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_exp_save.py:72:49",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_save.py:86:49",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": ":0:0",
@@ -411,10 +363,10 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_exp_save.py:134:53",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": ":0:0",
@@ -423,10 +375,34 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_exp_save.py:144:54",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_save.py:155:54",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_save.py:168:54",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_exp_save.py:191:30",
@@ -469,6 +445,36 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_exp_save.py:262:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_exp_save.py:262:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

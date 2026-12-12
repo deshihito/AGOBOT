@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -129,6 +129,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1898,7 +1928,7 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_daifugo.py:9:0)
+// project import `game_fakes` resolved via crate::
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): DaifugoGame, label (tests/test_daifugo.py:10:0)
 
@@ -1943,7 +1973,11 @@ impl DaifugoRulesTest {
     }
     pub fn test_eight_cut_clears_table_and_lead_returns_to_player(&mut self) {
         let mut game = DaifugoGame(10, 20, 1);
-        game.players = serde_json::json!({ 1: object(), 2: object(), 3: object() });
+        game.players = HashMap::from([
+            (1, __XlateObject::new()),
+            (2, __XlateObject::new()),
+            (3, __XlateObject::new()),
+        ]);
         game.hands = HashMap::from([
             (1, vec!["S5".to_string()]),
             (2, vec!["H8".to_string(), "C3".to_string()]),
@@ -2023,11 +2057,14 @@ impl DaifugoAutoEndTest {
         todo!("UNIMPLEMENTED: method `game` has unannotated parameter `hands`")
     }
     pub fn test_all_humans_pass_twice_auto_ends(&mut self) {
-        let mut g = self.game(HashMap::from([
-            (1, vec!["S3".to_string(), "S4".to_string()]),
-            (-1, vec!["H2".to_string(), "C5".to_string()]),
-            (-2, vec!["D6".to_string(), "S7".to_string()]),
-        ]));
+        let mut g = self.game(
+            HashMap::from([
+                (1, vec!["S3".to_string(), "S4".to_string()]),
+                (-1, vec!["H2".to_string(), "C5".to_string()]),
+                (-2, vec!["D6".to_string(), "S7".to_string()]),
+            ]),
+            1,
+        );
         g.table = ("S9",);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2054,11 +2091,14 @@ impl DaifugoAutoEndTest {
         );
     }
     pub fn test_human_play_resets_own_streak(&mut self) {
-        let mut g = self.game(HashMap::from([
-            (1, vec!["S3".to_string(), "SK".to_string()]),
-            (-1, vec!["H2".to_string(), "C5".to_string()]),
-            (-2, vec!["D6".to_string(), "S7".to_string()]),
-        ]));
+        let mut g = self.game(
+            HashMap::from([
+                (1, vec!["S3".to_string(), "SK".to_string()]),
+                (-1, vec!["H2".to_string(), "C5".to_string()]),
+                (-2, vec!["D6".to_string(), "S7".to_string()]),
+            ]),
+            1,
+        );
         g.table = ("S3",);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2080,11 +2120,14 @@ impl DaifugoAutoEndTest {
         );
     }
     pub fn test_single_pass_does_not_end(&mut self) {
-        let mut g = self.game(HashMap::from([
-            (1, vec!["S3".to_string()]),
-            (2, vec!["S4".to_string()]),
-            (-1, vec!["H2".to_string(), "C5".to_string()]),
-        ]));
+        let mut g = self.game(
+            HashMap::from([
+                (1, vec!["S3".to_string()]),
+                (2, vec!["S4".to_string()]),
+                (-1, vec!["H2".to_string(), "C5".to_string()]),
+            ]),
+            1,
+        );
         g.table = ("S9",);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2097,11 +2140,14 @@ impl DaifugoAutoEndTest {
         );
     }
     pub fn test_eight_cut_when_player_goes_out_passes_lead_on(&mut self) {
-        let mut g = self.game(HashMap::from([
-            (1, vec!["S5".to_string()]),
-            (2, vec!["H8".to_string()]),
-            (3, vec!["D4".to_string(), "C6".to_string()]),
-        ]));
+        let mut g = self.game(
+            HashMap::from([
+                (1, vec!["S5".to_string()]),
+                (2, vec!["H8".to_string()]),
+                (3, vec!["D4".to_string(), "C6".to_string()]),
+            ]),
+            2,
+        );
         g.table = ("S5",);
         g.last_player = 1;
         todo!(

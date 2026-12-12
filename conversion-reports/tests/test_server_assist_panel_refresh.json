@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_panel_refresh.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 18,
- "partial": 9,
+ "total": 118,
+ "full": 96,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_server_assist_panel_refresh.py:9:0",
@@ -37,10 +37,22 @@
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_panel_refresh.py:80:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_panel_refresh.py:102:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `normal` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:108:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_role` has unannotated parameter `role_id`"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:111:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:115:0",
@@ -73,6 +85,30 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:80:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:86:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:89:30",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:100:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:12:15",

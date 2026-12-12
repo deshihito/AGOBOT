@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1892,6 +1892,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `api.app` has unresolved symbol(s): app (tests/test_api_server.py:7:0)
 
+#[derive(Debug)]
 pub struct _FakeCursor {
     pub connection: Option<Value>,
     pub rows: Vec<Value>,
@@ -1925,6 +1926,7 @@ impl _FakeCursor {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
     fn __classvar_last_statement() -> () {
@@ -1945,6 +1947,7 @@ impl _FakeConnection {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakePool {
     pub opened: bool,
 }

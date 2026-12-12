@@ -27,7 +27,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -641,7 +641,7 @@ impl std::fmt::Display for __XlateDatetime {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/person_analysis/store.py:17:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -666,6 +666,13 @@ pub use crate::core::store_flush::DirtyFlushMixin;
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
     DATA.get_or_init(|| __XlateLogger::new("core.support.person_analysis.store"))
+}
+
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
 }
 
 pub const FLUSH_EVERY_EVENTS: i64 = 100;
@@ -765,8 +772,6 @@ pub fn flush_safely() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut _DEFAULT_PATH =
             crate::core::support::data_paths::data_path("person_analysis.json".to_string());
     })) {

@@ -2,28 +2,10 @@
  "source": "tools/pr_overwrite_guard.py",
  "from": "python",
  "to": "rust",
- "total": 595,
- "full": 533,
+ "total": 591,
+ "full": 532,
  "partial": 34,
  "unsupported": [
-  {
-   "src": "tools/pr_overwrite_guard.py:64:16",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:63:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:63:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `subprocess.run` has no rule"
-  },
   {
    "src": "tools/pr_overwrite_guard.py:64:16",
    "node": "Starred",

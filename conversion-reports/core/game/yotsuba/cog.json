@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 39,
- "full": 24,
+ "full": 25,
  "partial": 5,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.yotsuba.yotsuba` has unresolved symbol(s): placed_words"
-  },
-  {
-   "src": "core/game/yotsuba/cog.py:33:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `index` has no rule"
   },
   {
    "src": "core/game/yotsuba/cog.py:36:0",

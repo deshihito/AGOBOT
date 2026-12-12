@@ -29,7 +29,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -596,7 +596,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): * (core/vc/rec/session.py:26:0)
+pub use crate::core::vc::rec::common::*;
 
 // UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): RECORD_LIMIT_SECONDS (core/vc/rec/session.py:27:0)
 
@@ -643,14 +643,14 @@ impl SessionMixin {
             );
         } else {
             let mut embed = __XlateEmbed::new(
-                Some(format!("{}", PAUSE + " 待機中")),
+                Some(format!("{}{}", PAUSE, " 待機中")),
                 Some("現在このサーバーで録音は行われていません。".to_string()),
                 None,
                 Some(9807270),
                 None,
             );
         }
-        (r.send()).await;
+        (r.send((), (), as_embed_v2(embed), (), false, false, false, ())).await;
     }
 }
 

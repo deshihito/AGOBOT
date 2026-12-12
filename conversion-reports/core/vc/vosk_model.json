@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 22,
- "full": 17,
- "partial": 4,
+ "full": 14,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/vc/vosk_model.py:21:0",
@@ -37,6 +37,24 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/vosk_model.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MODEL_MISSING_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/vosk_model.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `VOSK_MISSING_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/vosk_model.py:18:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MODEL_LOAD_FAILED_MESSAGE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -598,6 +598,7 @@ fn __xlate_uuid4() -> String {
 
 pub const SCHEMA: &str = "\nCREATE TABLE IF NOT EXISTS users (\n    id INTEGER PRIMARY KEY,\n    discord_id TEXT UNIQUE NOT NULL,\n    username TEXT NOT NULL,\n    avatar TEXT,\n    created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS sessions (\n    token TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    expires_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS github_connections (\n    user_id INTEGER PRIMARY KEY,\n    access_token TEXT NOT NULL,\n    github_login TEXT,\n    connected_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS projects (\n    id TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    name TEXT NOT NULL,\n    source TEXT NOT NULL,\n    github_full_name TEXT,\n    workspace TEXT NOT NULL,\n    created_at INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS jobs (\n    id TEXT PRIMARY KEY,\n    user_id INTEGER NOT NULL,\n    project_id TEXT NOT NULL,\n    task TEXT NOT NULL,\n    profile TEXT NOT NULL,\n    mode TEXT NOT NULL,\n    status TEXT NOT NULL,\n    branch TEXT,\n    run_dir TEXT,\n    diff_stat TEXT,\n    final_text TEXT,\n    pr_url TEXT,\n    error TEXT,\n    created_at INTEGER NOT NULL,\n    updated_at INTEGER NOT NULL\n);\n";
 
+#[derive(Debug)]
 pub struct Store {
     pub db_path: PathBuf,
     pub _lock: Option<Value>,
@@ -720,7 +721,7 @@ impl Store {
                 .trim_end_matches('=')
                 .to_string();
         self._exec(
-            "INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)",
+            "INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)".to_string(),
             (
                 token,
                 user_id,
@@ -737,16 +738,19 @@ impl Store {
         todo!("UNIMPLEMENTED: method `user_for_session` return type annotation has no Rust equivalent")
     }
     pub fn drop_session(&mut self, token: String) {
-        self._exec("DELETE FROM sessions WHERE token=?", (token,));
+        self._exec("DELETE FROM sessions WHERE token=?".to_string(), (token,));
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at", (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at".to_string(), (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
     pub fn github<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `github` return type annotation has no Rust equivalent")
     }
     pub fn drop_github(&mut self, user_id: i64) {
-        self._exec("DELETE FROM github_connections WHERE user_id=?", (user_id,));
+        self._exec(
+            "DELETE FROM github_connections WHERE user_id=?".to_string(),
+            (user_id,),
+        );
     }
     pub fn create_project<__T0, __T1, __T2, __T3, __T4, __T5>(
         &mut self,
@@ -793,7 +797,7 @@ impl Store {
     }
     pub fn count_user_jobs_since(&mut self, user_id: i64, since_ts: i64) -> i64 {
         let mut row = self._one(
-            "SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?",
+            "SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?".to_string(),
             (user_id, since_ts),
         );
         if row {

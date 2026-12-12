@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 101,
- "full": 79,
- "partial": 5,
+ "full": 78,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/weather/render.py:21:0",
@@ -133,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/weather/render.py:34:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ACCENT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   }
  ],
  "llm_filled": 0,

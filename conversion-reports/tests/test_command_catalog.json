@@ -2,9 +2,9 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1217,
- "full": 987,
- "partial": 66,
+ "total": 1231,
+ "full": 1002,
+ "partial": 70,
  "unsupported": [
   {
    "src": "tests/test_command_catalog.py:11:0",
@@ -487,19 +487,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:265:8",
+   "src": "tests/test_command_catalog.py:267:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   },
   {
    "src": "tests/test_command_catalog.py:271:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_catalog.py:273:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -571,12 +565,6 @@
    "reason": "method `assertIn` has no rule"
   },
   {
-   "src": "tests/test_command_catalog.py:300:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guide_embed` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:309:38",
    "node": "MethodCall",
    "rule": null,
@@ -589,12 +577,6 @@
    "reason": "method `CommandView` has no rule"
   },
   {
-   "src": "tests/test_command_catalog.py:312:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guide_embed` has no rule"
-  },
-  {
    "src": "tests/test_command_catalog.py:317:16",
    "node": "Call",
    "rule": null,
@@ -605,12 +587,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `find_command` has no rule"
-  },
-  {
-   "src": "tests/test_command_catalog.py:318:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guide_embed` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:320:8",
@@ -943,12 +919,6 @@
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_command_catalog.py:430:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_command_catalog.py:432:23",
    "node": "MethodCall",
    "rule": null,
@@ -1255,6 +1225,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_command_catalog.py:265:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_command_catalog.py:265:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_command_catalog.py:290:12",

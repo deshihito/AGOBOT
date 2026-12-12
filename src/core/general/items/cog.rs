@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2335,9 +2335,9 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
         let mut sub = format!("売却 {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
         if definition["kind"] == "consumable" {
             sub.push_str(&format!("／{}", definition["desc"]));
-            consumables.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, ()));
+            consumables.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, None));
         } else {
-            plain.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, ()));
+            plain.push(PanelRow::new(definition["name"], format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, None));
         }
     }
     (plain, consumables)

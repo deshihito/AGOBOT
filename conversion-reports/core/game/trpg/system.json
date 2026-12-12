@@ -2,27 +2,21 @@
  "source": "core/game/trpg/system.py",
  "from": "python",
  "to": "rust",
- "total": 196,
- "full": 185,
- "partial": 3,
+ "total": 231,
+ "full": 220,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "core/game/trpg/system.py:60:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `roll_d100` has unannotated parameter(s): rng"
+   "src": "core/game/trpg/system.py:61:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randint` has no rule"
   },
   {
-   "src": "core/game/trpg/system.py:64:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `roll_dice` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/game/trpg/system.py:90:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `roll_abilities` has unannotated parameter(s): rng"
+   "src": "core/game/trpg/system.py:66:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `randint` has no rule"
   },
   {
    "src": "core/game/trpg/system.py:104:0",
@@ -34,7 +28,7 @@
    "src": "core/game/trpg/system.py:114:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `create_character` has unannotated parameter(s): pack, interest_skills, rng"
+   "reason": "function `create_character` has unannotated parameter(s): pack, interest_skills"
   },
   {
    "src": "core/game/trpg/system.py:155:0",
@@ -73,6 +67,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/trpg/system.py:93:11",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

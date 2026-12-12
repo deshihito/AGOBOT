@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -230,10 +230,11 @@ impl __XlateLogger {
 
 pub use crate::core::game::hub::board_image::render_tiles;
 
+pub use crate::core::game::hub::game_guides::preview_notice_line;
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line (core/game/hanabi/cog.py:19:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/hanabi/cog.py:19:0)
 
 pub use crate::core::game::hanabi::hanabi::HanabiGame;
 pub use crate::core::game::hanabi::hanabi::COLORS;
@@ -269,8 +270,20 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
         .into_iter()
         .map(|c| {
             (
-                if game.piles[c] {
-                    format!("{}", game.piles[c])
+                if (game
+                    .piles
+                    .get(&c)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
+                    .clone()
+                    != 0)
+                {
+                    format!(
+                        "{}",
+                        game.piles
+                            .get(&c)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
+                            .clone()
+                    )
                 } else {
                     "―"
                 },
@@ -284,8 +297,11 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
         .collect::<Vec<_>>()];
     for uid in game.players {
         rows.push(
-            game.hands[uid]
-                .into_iter()
+            game.hands
+                .get(&uid)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                .clone()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (color, num) = __comp_item.clone();
                     Some((
@@ -306,15 +322,46 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
 pub fn board_text(game: HanabiGame) -> String {
     let mut piles = COLORS
         .into_iter()
-        .map(|c| format!("{}{}", COLOR_EMOJI[c], game.piles[c] || !("―").is_empty()))
+        .map(|c| {
+            format!(
+                "{}{}",
+                COLOR_EMOJI
+                    .iter()
+                    .find(|(__k, _)| *__k == c)
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
+                {
+                    let __v = (game
+                        .piles
+                        .get(&c)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c)))
+                        .clone())
+                    .clone();
+                    if (__v != 0) {
+                        __v
+                    } else {
+                        "―"
+                    }
+                }
+            )
+        })
         .join(" ");
     let mut discards = {
         let __v = (game
             .discards
-            .into_iter()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (c, n) = __comp_item.clone();
-                Some(format!("{}{}", COLOR_EMOJI[c], n))
+                Some(format!(
+                    "{}{}",
+                    COLOR_EMOJI
+                        .iter()
+                        .find(|(__k, _)| *__k == c)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
+                    n
+                ))
             })
             .join(" "))
         .clone();

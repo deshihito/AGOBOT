@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2304,9 +2304,9 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         // UNIMPLEMENTED: annotated assignment `_webhook_cache` has an unsupported type annotation (core/support/server_assist/features/webhookbuilder.py:24:0)
         let mut FEATURE = Feature::new(
-            KEY,
-            "Webhookビルダー",
-            "Webhookを使って、名前とアイコンを変えたメッセージを投稿します。",
+            KEY.to_string(),
+            "Webhookビルダー".to_string(),
+            "Webhookを使って、名前とアイコンを変えたメッセージを投稿します。".to_string(),
             95,
             "core.support.server_assist.features.webhookbuilder".to_string(),
         );

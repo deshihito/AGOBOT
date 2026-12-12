@@ -2,7 +2,7 @@
  "source": "tests/test_highlow.py",
  "from": "python",
  "to": "rust",
- "total": 157,
+ "total": 156,
  "full": 120,
  "partial": 2,
  "unsupported": [
@@ -17,12 +17,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `new_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_highlow.py:11:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_highlow.py:18:8",

@@ -2,16 +2,10 @@
  "source": "core/support/sns.py",
  "from": "python",
  "to": "rust",
- "total": 1078,
- "full": 901,
- "partial": 34,
+ "total": 1088,
+ "full": 914,
+ "partial": 37,
  "unsupported": [
-  {
-   "src": "core/support/sns.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/sns.py:6:0",
    "node": "Import",
@@ -601,18 +595,6 @@
    "reason": "unknown function `quote` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/sns.py:528:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/sns.py:528:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_get` has no rule"
-  },
-  {
    "src": "core/support/sns.py:537:15",
    "node": "Call",
    "rule": null,
@@ -623,18 +605,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "core/support/sns.py:549:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/sns.py:549:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_get` has no rule"
   },
   {
    "src": "core/support/sns.py:560:4",
@@ -805,12 +775,6 @@
    "reason": "decorator `@tasks.loop(seconds=SNS_POLL_SECONDS)` is unsupported by default"
   },
   {
-   "src": "core/support/sns.py:1287:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
    "src": "core/support/sns.py:1288:8",
    "node": "Try",
    "rule": "py-try-await",
@@ -866,6 +830,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/sns.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/support/sns.py:43:0",
    "node": "AnnAssign",
@@ -993,6 +963,12 @@
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
   },
   {
+   "src": "core/support/sns.py:530:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/support/sns.py:538:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -1003,6 +979,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "core/support/sns.py:551:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/sns.py:1297:8",

@@ -10,7 +10,7 @@
    "src": "core/game/quiz/quiz_bank.py:65:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `get_questions` has unannotated parameter(s): rng"
+   "reason": "function get_questions: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/quiz/quiz_bank.py:69:0",
@@ -35,5 +35,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

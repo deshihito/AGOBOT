@@ -146,7 +146,7 @@ pub use crate::core::support::emojis::THU;
 
 // UNIMPLEMENTED: import `functools` has no Rust mapping (core/vc/voicechanger/restore.py:15:0)
 
-// UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): * (core/vc/voicechanger/restore.py:17:0)
+pub use crate::core::vc::voicechanger::common::*;
 
 pub use crate::core::vc::voicechanger::common::DEFAULT_TARGET_BUFFER_MS;
 // UNIMPLEMENTED: project import `core.vc.voicechanger.common` has unresolved symbol(s): we (core/vc/voicechanger/restore.py:18:0)

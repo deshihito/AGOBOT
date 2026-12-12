@@ -2,9 +2,9 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 193,
- "full": 137,
- "partial": 16,
+ "total": 607,
+ "full": 474,
+ "partial": 51,
  "unsupported": [
   {
    "src": "tests/test_money_panel.py:20:0",
@@ -109,16 +109,148 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_money_panel.py:172:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:176:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_status` has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:197:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:177:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:178:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:179:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:180:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:181:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:182:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:183:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:184:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:185:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:186:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:188:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:189:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:191:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:192:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:193:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:194:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:201:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_status` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:202:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_money_panel.py:204:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:205:26",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `,.2f` on a value whose type is not statically known is unsupported"
+  },
+  {
+   "src": "tests/test_money_panel.py:205:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:206:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:207:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_money_panel.py:211:20",
@@ -157,16 +289,52 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_money_panel.py:220:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:222:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_money_panel.py:239:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:225:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:231:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:234:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_money_panel.py:241:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_money_panel.py:248:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_money_panel.py:249:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:252:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_money_panel.py:258:4",
@@ -175,40 +343,124 @@
    "reason": "return type of `_view` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_money_panel.py:266:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:269:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:274:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:270:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:285:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:271:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_money_panel.py:293:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:279:28",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:306:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:280:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_money_panel.py:325:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_money_panel.py:288:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:289:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:290:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:296:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:300:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:301:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:309:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:310:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_money_panel.py:313:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:317:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:319:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:321:33",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `collect_status` has no rule"
+  },
+  {
+   "src": "tests/test_money_panel.py:322:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_money_panel.py:327:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_money_panel.py:330:24",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_money_panel.py:338:15",
@@ -319,6 +571,216 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_money_panel.py:172:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:172:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:173:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:197:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:197:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:198:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:203:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_money_panel.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:220:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:221:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:223:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_money_panel.py:227:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:228:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_money_panel.py:230:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_money_panel.py:232:26",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_money_panel.py:239:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:239:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:240:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:243:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:246:25",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_money_panel.py:266:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:266:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:274:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:274:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:277:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_money_panel.py:285:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:285:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:293:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:293:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:306:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:306:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:307:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_money_panel.py:325:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_money_panel.py:325:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_money_panel.py:326:42",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_money_panel.py:22:0",

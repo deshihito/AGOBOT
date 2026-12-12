@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 134,
- "full": 111,
+ "full": 112,
  "partial": 8,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (level, role_id) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/server_assist/features/leveling.py:117:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/leveling.py:124:4",

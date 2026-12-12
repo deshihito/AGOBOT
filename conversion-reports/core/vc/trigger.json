@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 166,
  "full": 114,
- "partial": 18,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/vc/trigger.py:7:0",
@@ -59,12 +59,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/vc/trigger.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/trigger.py:58:16",
@@ -271,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/trigger.py:26:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/trigger.py:28:0",

@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -672,7 +672,7 @@ pub use crate::core::support::api_client::is_connection_error;
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/worker.py:16:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/worker.py:18:0)
+pub use crate::core::game::rta::common::*;
 
 // UNIMPLEMENTED: project import `core.game.rta.clock` has unresolved symbol(s): _query_ntp_offset (core/game/rta/worker.py:19:0)
 

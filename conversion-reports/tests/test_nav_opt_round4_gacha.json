@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_round4_gacha.py",
  "from": "python",
  "to": "rust",
- "total": 14,
- "full": 8,
- "partial": 3,
+ "total": 76,
+ "full": 58,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_round4_gacha.py:17:8",
@@ -19,10 +19,46 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): PartyView"
   },
   {
-   "src": "tests/test_nav_opt_round4_gacha.py:21:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_nav_opt_round4_gacha.py:22:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:22:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GachaStore` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:26:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:29:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_party` has no rule"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:31:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PartyView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:33:44",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:35:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -43,6 +79,42 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:21:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:21:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:23:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:25:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:30:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_nav_opt_round4_gacha.py:32:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

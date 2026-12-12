@@ -2,7 +2,7 @@
  "source": "tests/test_playing_cards.py",
  "from": "python",
  "to": "rust",
- "total": 352,
+ "total": 351,
  "full": 259,
  "partial": 11,
  "unsupported": [
@@ -365,12 +365,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `new_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_playing_cards.py:121:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_playing_cards.py:122:17",

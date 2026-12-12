@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -685,7 +685,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/exp/levelup.py:5:0)
+pub use crate::core::general::common::*;
 
 pub use crate::core::general::exp::exp::level_from_exp;
 // UNIMPLEMENTED: project import `exp` has unresolved symbol(s): _REPO_ROOT (core/general/exp/levelup.py:6:0)
@@ -733,7 +733,7 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
             pick = (path, cjk);
             break;
         }
-        if (pick).0 {
+        if ((pick).0).is_some() {
             break;
         }
     }
@@ -1089,8 +1089,9 @@ pub fn render_levelup_card(
         let (mut bar_y0, mut bar_y1) = (px(228.0), px(244.0));
         let mut track = (0..3)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| (BG[i] * 0.35 + LINE[i] * 0.65 as i64))
+            .iter()
+            .cloned()
+            .map(|i| (BG[i as usize] * 0.35 + LINE[i as usize] * 0.65 as i64))
             .iter()
             .cloned()
             .collect::<Vec<_>>()

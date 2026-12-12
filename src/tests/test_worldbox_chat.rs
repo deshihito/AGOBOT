@@ -28,7 +28,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -138,6 +138,7 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
 
 // project import `core.general.circulation` resolved via crate::
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub records: Option<Value>,
     pub deleted: Vec<Value>,
@@ -150,7 +151,7 @@ impl FakeKV {
             deleted: Vec::new(),
             set_calls: Vec::new(),
         };
-        __this.records = Some(serde_json::json!(records.clone()));
+        __this.records = Some(serde_json::to_value(&(records)).unwrap_or(serde_json::Value::Null));
         __this.deleted = vec![];
         __this.set_calls = vec![];
         __this

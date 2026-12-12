@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1955,6 +1955,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): FAILURE_MESSAGE, MODEL, ImakitaSummaryCog (tests/test_imakita.py:7:0)
 
+#[derive(Debug)]
 pub struct FakeChannel {
     pub id: i64,
     pub messages: Option<Value>,
@@ -2111,6 +2112,7 @@ impl ImakitaSummaryTest {
         trigger.channel = channel;
         let (mut client, mut create) = self.make_client(
             self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。"),
+            (),
         );
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
@@ -2145,7 +2147,7 @@ impl ImakitaSummaryTest {
             trigger,
             FakeMessage::new(1, "最近の会話", "user".to_string(), false)
         ]));
-        let (mut client, _) = self.make_client();
+        let (mut client, _) = self.make_client((), RuntimeError("HTTP 429 rate limit details"));
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
             serde_json::json!("!"),
@@ -2171,13 +2173,13 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (trigger, cog, response, _, error, client) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, cog, _, client, trigger, response) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
         let mut message = FakeMessage::new(5, "普通のメッセージ", "user".to_string(), false);
         message.channel = FakeChannel::new(serde_json::json!(vec![]));
-        let (mut client, mut create) = self.make_client(self.completion("unused"));
+        let (mut client, mut create) = self.make_client(self.completion("unused"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
             serde_json::json!("!"),
@@ -2204,7 +2206,7 @@ impl ImakitaSummaryTest {
             FakeMessage::new(1, "recent English chat", "user".to_string(), false)
         ]));
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(99))]);
-        let (mut client, mut create) = self.make_client(self.completion("should not be used"));
+        let (mut client, mut create) = self.make_client(self.completion("should not be used"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
             serde_json::json!("!"),
@@ -2220,7 +2222,7 @@ impl ImakitaSummaryTest {
             FakeMessage::new(1, "最近の会話", "user".to_string(), false)
         ]));
         trigger.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(99))]);
-        let (mut client, mut create) = self.make_client(self.completion("要約"));
+        let (mut client, mut create) = self.make_client(self.completion("要約"), ());
         let mut cog = ImakitaSummaryCog(__XlateNamespace::new(vec![(
             "command_prefix".to_string(),
             serde_json::json!("!"),

@@ -2,8 +2,8 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 511,
- "full": 404,
+ "total": 534,
+ "full": 443,
  "partial": 17,
  "unsupported": [
   {
@@ -21,8 +21,8 @@
   {
    "src": "tests/test_game_preview.py:15:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, real_sleep"
   },
   {
    "src": "tests/test_game_preview.py:20:0",
@@ -73,34 +73,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:50:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:51:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_preview.py:60:19",
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_game_preview.py:62:12",
+   "src": "tests/test_game_preview.py:67:45",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:67:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_game_preview.py:70:8",
@@ -223,12 +205,6 @@
    "reason": "unknown function `LobbyView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_game_preview.py:145:8",
    "node": "Import",
    "rule": "project-import",
@@ -319,24 +295,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): WireCut"
   },
   {
-   "src": "tests/test_game_preview.py:169:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:170:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:171:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:172:14",
    "node": "Call",
    "rule": null,
@@ -347,12 +305,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:173:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:174:8",
@@ -367,18 +319,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): Ito"
   },
   {
-   "src": "tests/test_game_preview.py:183:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:184:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:185:14",
    "node": "Call",
    "rule": null,
@@ -389,12 +329,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:187:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `next_round` has no rule"
   },
   {
    "src": "tests/test_game_preview.py:188:14",
@@ -409,24 +343,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): Hoshi"
   },
   {
-   "src": "tests/test_game_preview.py:193:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame"
-  },
-  {
-   "src": "tests/test_game_preview.py:194:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:195:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_game_preview.py:196:14",
    "node": "Call",
    "rule": null,
@@ -437,18 +353,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:197:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:197:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HoshiGame` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_preview.py:198:14",

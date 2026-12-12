@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 223,
- "full": 182,
- "partial": 14,
+ "full": 183,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "tests/test_gvc_official_rooms.py:31:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
   {
    "src": "tests/test_gvc_official_rooms.py:32:8",
    "node": "MethodCall",
@@ -29,12 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_official_rooms.py:37:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_gvc_official_rooms.py:40:8",
@@ -193,6 +181,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_gvc_official_rooms.py:31:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_gvc_official_rooms.py:46:8",

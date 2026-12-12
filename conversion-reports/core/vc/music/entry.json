@@ -112,7 +112,7 @@
    "src": "core/vc/music/entry.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, build_ffmpeg_headers, FFmpegPCMAudioDiagnostics, decode_full_id, we"
+   "reason": "project import `core.vc.music.common` has unresolved symbol(s): logger, YTDL_COOKIE_FILE, BASE62, SPOTIFY_PLAYLIST_RE, SOUNDCLOUD_URL_RE, NICOVIDEO_URL_RE, LOOP_CHOICES, PLAYLIST_ACTION_CHOICES, PLAYLIST_SCOPE_CHOICES, SAFE_CUSTOM_AUDIO_FILTERS, EQ_SETTINGS, FFMPEG_REALTIME_PRESETS, build_ffmpeg_headers, FFmpegPCMAudioDiagnostics, decode_full_id"
   },
   {
    "src": "core/vc/music/entry.py:35:0",

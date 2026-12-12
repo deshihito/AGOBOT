@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2733,6 +2733,19 @@ fn __xlate_assert_count_eq(
 pub use crate::core::game::nurupo_rta::cog::PendingNurupo;
 // UNIMPLEMENTED: project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, NurupoRta, _fmt_time, _global_pair_records, _pair_records, _rank_of, is_ga, is_nurupo (tests/test_nurupo_rta.py:29:0)
 
+pub fn __data_SECTION() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::game::nurupo_rta::cog::SECTION)
+}
+
+pub fn __data_BASE() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(2026, 11, 10, 12, 0, 0, 0, Some(__XlateTimezone::utc()))
+    })
+}
+
+#[derive(Debug)]
 pub struct FakeStore {
     pub _by_guild: Value,
 }
@@ -2896,7 +2909,140 @@ impl DetectionTest {
     }
 }
 
-// UNIMPLEMENTED: class PairingTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_nurupo_rta.py:105:0)
+pub struct PairingTest {
+    pub __base: __XlateTestCase,
+    pub pending: PendingNurupo,
+}
+impl PairingTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            pending: crate::core::game::nurupo_rta::cog::PendingNurupo::new(0.0f64),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_basic_pair_elapsed_ms" => __xlate_catch(|| {
+                            self.test_basic_pair_elapsed_ms();
+                        }),
+                        "test_fifo_oldest_first" => __xlate_catch(|| {
+                            self.test_fifo_oldest_first();
+                        }),
+                        "test_self_ga_skips_own_nurupo" => __xlate_catch(|| {
+                            self.test_self_ga_skips_own_nurupo();
+                        }),
+                        "test_self_only_never_pairs" => __xlate_catch(|| {
+                            self.test_self_only_never_pairs();
+                        }),
+                        "test_window_boundary" => __xlate_catch(|| {
+                            self.test_window_boundary();
+                        }),
+                        "test_channels_are_separate" => __xlate_catch(|| {
+                            self.test_channels_are_separate();
+                        }),
+                        "test_matched_nurupo_is_consumed" => __xlate_catch(|| {
+                            self.test_matched_nurupo_is_consumed();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.pending = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+    }
+    pub fn test_basic_pair_elapsed_ms(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        let mut matched = self
+            .pending
+            .r#match(10, 3, ((__data_BASE()) + (timedelta())));
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_fifo_oldest_first(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        self.pending.add(
+            10,
+            3,
+            ((__data_BASE()) + (__XlateTimedelta::from_parts(0, 1, 0, 0, 0, 0, 0))),
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_self_ga_skips_own_nurupo(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        self.pending.add(
+            10,
+            3,
+            ((__data_BASE()) + (__XlateTimedelta::from_parts(0, 1, 0, 0, 0, 0, 0))),
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_self_only_never_pairs(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_window_boundary(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        self.pending.add(10, 2, __data_BASE());
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_channels_are_separate(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_matched_nurupo_is_consumed(&mut self) {
+        self.pending.add(10, 2, __data_BASE());
+        self.pending.r#match(
+            10,
+            3,
+            ((__data_BASE()) + (__XlateTimedelta::from_parts(0, 1, 0, 0, 0, 0, 0))),
+        );
+        todo!(
+            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        );
+    }
+}
 
 pub struct PairAggregationTest {
     pub __base: __XlateTestCase,
@@ -3213,8 +3359,8 @@ impl OnMessageTest {
     }
     // UNIMPLEMENTED: return type of `records` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:232:4)
     pub async fn test_record_and_announce(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ｶﾞｯ", 1.5)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ｶﾞｯ", 1.5, serde_json::json!({}))).await;
         let mut records = self.records();
         __xlate_assert_eq(
             __XlatePyVal::Int(((records).len() as i64) as i128),
@@ -3246,13 +3392,13 @@ impl OnMessageTest {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_self_ga_does_not_record(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(2, "ガッ", 1)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(2, "ガッ", 1, serde_json::json!({}))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         self.channel.send.assert_not_awaited();
-        (self.say(3, "ガッ", 2)).await;
+        (self.say(3, "ガッ", 2, serde_json::json!({}))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3264,19 +3410,19 @@ impl OnMessageTest {
         );
     }
     pub async fn test_expired_nurupo_does_not_record(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ガッ", 61)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ガッ", 61, serde_json::json!({}))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_six_char_ga_does_not_trigger(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ガガガガガガ", 1)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ガガガガガガ", 1, serde_json::json!({}))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.say(3, "ガッ", 2)).await;
+        (self.say(3, "ガッ", 2, serde_json::json!({}))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3285,10 +3431,10 @@ impl OnMessageTest {
         );
     }
     pub async fn test_fifo_through_messages(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ぬるぽ", 1)).await;
-        (self.say(4, "ガッ", 2)).await;
-        (self.say(4, "ガッ", 3)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ぬるぽ", 1, serde_json::json!({}))).await;
+        (self.say(4, "ガッ", 2, serde_json::json!({}))).await;
+        (self.say(4, "ガッ", 3, serde_json::json!({}))).await;
         let mut records = self.records();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3296,32 +3442,50 @@ impl OnMessageTest {
     }
     pub async fn test_other_channel_does_not_pair(&mut self) {
         let mut other = make_channel(20);
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ガッ", 1)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ガッ", 1, serde_json::json!({ "channel": other }))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_bot_and_webhook_ignored(&mut self) {
         let mut ch_a = make_channel(20);
-        (self.say(9, "ぬるぽ", 0)).await;
-        (self.say(3, "ガッ", 1)).await;
+        (self.say(
+            9,
+            "ぬるぽ",
+            0,
+            serde_json::json!({ "bot": true, "channel": ch_a }),
+        ))
+        .await;
+        (self.say(3, "ガッ", 1, serde_json::json!({ "channel": ch_a }))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut ch_b = make_channel(30);
-        (self.say(2, "ぬるぽ", 10)).await;
-        (self.say(9, "ガッ", 11)).await;
+        (self.say(2, "ぬるぽ", 10, serde_json::json!({ "channel": ch_b }))).await;
+        (self.say(
+            9,
+            "ガッ",
+            11,
+            serde_json::json!({ "bot": true, "channel": ch_b }),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut ch_c = make_channel(40);
-        (self.say(2, "ぬるぽ", 20)).await;
-        (self.say(3, "ガッ", 21)).await;
+        (self.say(
+            2,
+            "ぬるぽ",
+            20,
+            serde_json::json!({ "webhook_id": 999, "channel": ch_c }),
+        ))
+        .await;
+        (self.say(3, "ガッ", 21, serde_json::json!({ "channel": ch_c }))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (self.say(3, "ガッ", 12)).await;
+        (self.say(3, "ガッ", 12, serde_json::json!({ "channel": ch_b }))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.records()).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3333,9 +3497,17 @@ impl OnMessageTest {
         );
     }
     pub async fn test_dm_ignored(&mut self) {
-        let mut message = make_message(2, "ぬるぽ", BASE, (), (), false, ());
+        let mut message = make_message(2, "ぬるぽ", __data_BASE(), (), (), false, ());
         (self.cog.on_message(message)).await;
-        message = make_message(3, "ガッ", todo!("UNIMPLEMENTED: binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"), (), (), false, ());
+        message = make_message(
+            3,
+            "ガッ",
+            ((__data_BASE()) + (__XlateTimedelta::from_parts(0, 1, 0, 0, 0, 0, 0))),
+            (),
+            (),
+            false,
+            (),
+        );
         (self.cog.on_message(message)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3348,12 +3520,12 @@ impl OnMessageTest {
         );
     }
     pub async fn test_new_record_flag_only_when_beating_pair_best(&mut self) {
-        (self.say(2, "ぬるぽ", 0)).await;
-        (self.say(3, "ガッ", 3)).await;
-        (self.say(2, "ぬるぽ", 10)).await;
-        (self.say(3, "ガッ", 11)).await;
-        (self.say(2, "ぬるぽ", 20)).await;
-        (self.say(3, "ガッ", 22)).await;
+        (self.say(2, "ぬるぽ", 0, serde_json::json!({}))).await;
+        (self.say(3, "ガッ", 3, serde_json::json!({}))).await;
+        (self.say(2, "ぬるぽ", 10, serde_json::json!({}))).await;
+        (self.say(3, "ガッ", 11, serde_json::json!({}))).await;
+        (self.say(2, "ぬるぽ", 20, serde_json::json!({}))).await;
+        (self.say(3, "ガッ", 22, serde_json::json!({}))).await;
         let mut descriptions = self
             .channel
             .send
@@ -3522,7 +3694,7 @@ impl BoardTest {
         self.store = Some(serde_json::json!(use_store(
             self,
             FakeStore::new(
-                serde_json::json!({ "1": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1500 }), serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 9000 }), serde_json::json!({ "nurupo_user_id": "3", "ga_user_id": "2", "elapsed_ms": 2000 }), serde_json::json!({ "nurupo_user_id": "4", "ga_user_id": "5", "elapsed_ms": 500 })])]) }), "9": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1200 }), serde_json::json!({ "nurupo_user_id": "6", "ga_user_id": "7", "elapsed_ms": 800 })])]) }) })
+                serde_json::json!({ "1": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1500 }), serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 9000 }), serde_json::json!({ "nurupo_user_id": "3", "ga_user_id": "2", "elapsed_ms": 2000 }), serde_json::json!({ "nurupo_user_id": "4", "ga_user_id": "5", "elapsed_ms": 500 })])]) }), "9": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![serde_json::json!({ "nurupo_user_id": "2", "ga_user_id": "3", "elapsed_ms": 1200 }), serde_json::json!({ "nurupo_user_id": "6", "ga_user_id": "7", "elapsed_ms": 800 })])]) }) })
             )
         )));
         self.cog = Some(serde_json::json!(NurupoRta(__XlateNamespace::new(vec![]))));
@@ -3678,7 +3850,7 @@ impl BoardViewTest {
     }
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_nurupo_rta.py:405:4)
     pub fn test_buttons_match_sokunuke_board_layout(&mut self) {
-        let (mut view, mut _cog) = self.make_view();
+        let (mut view, mut _cog) = self.make_view(serde_json::json!({}));
         let mut labels = view
             .children
             .into_iter()
@@ -3703,7 +3875,7 @@ impl BoardViewTest {
         );
     }
     pub async fn test_scope_switch_reloads_as_pressing_user(&mut self) {
-        let (mut view, mut cog) = self.make_view();
+        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
         (view.load()).await;
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(9))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         ((view._make_scope("me"))(interaction)).await;
@@ -3722,7 +3894,7 @@ impl BoardViewTest {
         );
     }
     pub async fn test_speed_switch(&mut self) {
-        let (mut view, mut cog) = self.make_view();
+        let (mut view, mut cog) = self.make_view(serde_json::json!({}));
         let mut interaction = __XlateNamespace::new(vec![("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("id".to_string(), serde_json::json!(2))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::json!(|| true))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         ((view._make_speed(true))(interaction)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -3935,9 +4107,6 @@ pub fn main() {
                 }
             };
         }
-        let mut SECTION = crate::core::game::nurupo_rta::cog::SECTION;
-        let mut BASE =
-            __XlateDatetime::new(2026, 11, 10, 12, 0, 0, 0, Some(__XlateTimezone::utc()));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);
@@ -3955,6 +4124,18 @@ pub fn main() {
                                 "test_ga_requires_ga_char",
                                 "test_ga_variants",
                                 "test_nurupo_variants",
+                            ],
+                        ),
+                        (
+                            "PairingTest",
+                            &[
+                                "test_basic_pair_elapsed_ms",
+                                "test_channels_are_separate",
+                                "test_fifo_oldest_first",
+                                "test_matched_nurupo_is_consumed",
+                                "test_self_ga_skips_own_nurupo",
+                                "test_self_only_never_pairs",
+                                "test_window_boundary",
                             ],
                         ),
                         (
@@ -6970,6 +7151,716 @@ pub fn main() {
                             &__ut_sub,
                             &__ut_extra,
                         );
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_basic_pair_elapsed_ms",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_channels_are_separate",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_fifo_oldest_first",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_matched_nurupo_is_consumed",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_self_ga_skips_own_nurupo",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_self_only_never_pairs",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_nurupo_rta",
+                "PairingTest",
+                "test_window_boundary",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_basic_pair_elapsed_ms",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_basic_pair_elapsed_ms (tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_basic_pair_elapsed_ms (tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms)", "tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_basic_pair_elapsed_ms();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_basic_pair_elapsed_ms (tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms)", "tests.test_nurupo_rta.PairingTest.test_basic_pair_elapsed_ms", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_channels_are_separate",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_channels_are_separate (tests.test_nurupo_rta.PairingTest.test_channels_are_separate)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_channels_are_separate (tests.test_nurupo_rta.PairingTest.test_channels_are_separate)", "tests.test_nurupo_rta.PairingTest.test_channels_are_separate", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_channels_are_separate"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_channels_are_separate();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_channels_are_separate (tests.test_nurupo_rta.PairingTest.test_channels_are_separate)", "tests.test_nurupo_rta.PairingTest.test_channels_are_separate", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_fifo_oldest_first",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_fifo_oldest_first (tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_fifo_oldest_first (tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first)", "tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_fifo_oldest_first();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_fifo_oldest_first (tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first)", "tests.test_nurupo_rta.PairingTest.test_fifo_oldest_first", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_matched_nurupo_is_consumed",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_matched_nurupo_is_consumed (tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_matched_nurupo_is_consumed (tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed)", "tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_matched_nurupo_is_consumed();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_matched_nurupo_is_consumed (tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed)", "tests.test_nurupo_rta.PairingTest.test_matched_nurupo_is_consumed", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_self_ga_skips_own_nurupo",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_self_ga_skips_own_nurupo (tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_self_ga_skips_own_nurupo (tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo)", "tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_self_ga_skips_own_nurupo();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_self_ga_skips_own_nurupo (tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo)", "tests.test_nurupo_rta.PairingTest.test_self_ga_skips_own_nurupo", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_self_only_never_pairs",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_self_only_never_pairs (tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_self_only_never_pairs (tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs)", "tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_self_only_never_pairs();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_self_only_never_pairs (tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs)", "tests.test_nurupo_rta.PairingTest.test_self_only_never_pairs", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_nurupo_rta",
+                        "PairingTest",
+                        "test_window_boundary",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_window_boundary (tests.test_nurupo_rta.PairingTest.test_window_boundary)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_window_boundary (tests.test_nurupo_rta.PairingTest.test_window_boundary)", "tests.test_nurupo_rta.PairingTest.test_window_boundary", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = PairingTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_nurupo_rta.PairingTest.test_window_boundary".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_window_boundary();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_window_boundary (tests.test_nurupo_rta.PairingTest.test_window_boundary)", "tests.test_nurupo_rta.PairingTest.test_window_boundary", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

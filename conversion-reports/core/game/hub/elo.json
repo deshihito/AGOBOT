@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 77,
  "full": 54,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/game/hub/elo.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/hub/elo.py:48:0",
    "node": "Function",
@@ -68,6 +62,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/hub/elo.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/hub/elo.py:19:0",
    "node": "Import",

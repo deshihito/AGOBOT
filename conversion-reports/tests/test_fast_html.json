@@ -2,9 +2,9 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 226,
- "full": 168,
- "partial": 21,
+ "total": 269,
+ "full": 204,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_fast_html.py:17:0",
@@ -133,16 +133,34 @@
    "reason": "inheritance from _PinnedKey, unittest.TestCase is not supported in v1"
   },
   {
-   "src": "tests/test_fast_html.py:179:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `author` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_fast_html.py:185:22",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_fast_html.py:192:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_fast_html.py:187:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `reply` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_fast_html.py:196:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_fast_html.py:197:37",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_fast_html.py:198:38",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:201:0",
@@ -163,10 +181,22 @@
    "reason": "function `_find_button` has unannotated parameter(s): view, name"
   },
   {
-   "src": "tests/test_fast_html.py:315:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `user` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_fast_html.py:318:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_fast_html.py:319:37",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_fast_html.py:320:37",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_fast_html.py:323:0",
@@ -179,12 +209,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_fast_html.py:372:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
   },
   {
    "src": "tests/test_fast_html.py:374:8",
@@ -334,6 +358,24 @@
   },
   {
    "src": "tests/test_fast_html.py:174:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_fast_html.py:179:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_fast_html.py:192:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_fast_html.py:315:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

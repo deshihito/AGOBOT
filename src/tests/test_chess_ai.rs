@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -117,6 +117,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1963,7 +1993,18 @@ pub use crate::core::game::chess::cog::PAGE_PREV_VALUE;
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ChessDifficultySelect, ChessModeSelect, GameDetailView (tests/test_chess_ai.py:11:0)
 
-// UNIMPLEMENTED: return type of `empty_board` cannot be determined uniquely from its return statements (tests/test_chess_ai.py:14:0)
+pub fn empty_board() -> Vec<Vec<String>> {
+    (0..8)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|_| {
+            "........"
+                .chars()
+                .map(|__c| __c.to_string())
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>()
+}
 
 pub struct ChessAiTest {
     pub __base: __XlateTestCase,
@@ -2012,7 +2053,7 @@ impl ChessAiTest {
     }
     pub fn test_each_difficulty_returns_a_legal_move(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope (tests/test_chess_ai.py:21:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope (tests/test_chess_ai.py:21:12)
         }
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {
@@ -2030,8 +2071,29 @@ impl ChessAiTest {
     }
     pub fn test_difficulty_selector_has_values_one_to_ten(&mut self) {
         let mut selector = ChessDifficultySelect(5);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                selector
+                    .options
+                    .into_iter()
+                    .map(|option| (option.value as i64))
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Int((*__pyv_1) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(
+                (1..11)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Int((*__pyv_3) as i128))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2303,10 +2365,10 @@ impl ChessEnPassantTest {
     }
     pub fn test_en_passant_is_offered_and_applied(&mut self) {
         let mut board = empty_board();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:126:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:127:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:128:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:129:8)
+        board[7 as usize][4 as usize] = "K";
+        board[0 as usize][4 as usize] = "k";
+        board[3 as usize][4 as usize] = "P";
+        board[3 as usize][3 as usize] = "p";
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2324,11 +2386,11 @@ impl ChessEnPassantTest {
     }
     pub fn test_double_push_sets_en_passant_square(&mut self) {
         let mut board = empty_board();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:139:8)
+        board[1 as usize][3 as usize] = "p";
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:141:8)
+        board[6 as usize][4 as usize] = "P";
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2406,9 +2468,9 @@ impl ChessEndgameTest {
     }
     pub fn test_stalemate_position_has_no_legal_moves_without_check(&mut self) {
         let mut board = empty_board();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:162:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:163:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_chess_ai.py:164:8)
+        board[0 as usize][0 as usize] = "k";
+        board[2 as usize][1 as usize] = "Q";
+        board[7 as usize][2 as usize] = "K";
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2508,7 +2570,8 @@ impl ChessPaginationTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         for page_index in 0..total {
-            let mut select = ChessMoveSelect((), object(), labels, "destination", page_index);
+            let mut select =
+                ChessMoveSelect((), __XlateObject::new(), labels, "destination", page_index);
             __xlate_assert_cmp(
                 __XlatePyVal::Int(((select.options).len() as i64) as i128),
                 __XlatePyVal::Int((25) as i128),
@@ -2532,10 +2595,10 @@ impl ChessPaginationTest {
     pub fn test_single_page_has_no_navigation_options(&mut self) {
         let mut labels = (0..10)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| (move_label(i), (0, i)))
+            .iter()
+            .map(|i| (move_label(*i), (0, *i)))
             .collect::<Vec<_>>();
-        let mut select = ChessMoveSelect((), object(), labels, "source", 0);
+        let mut select = ChessMoveSelect((), __XlateObject::new(), labels, "source", 0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

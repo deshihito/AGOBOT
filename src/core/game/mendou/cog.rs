@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -255,7 +255,7 @@ pub const MAX_PLAYERS: i64 = 6;
 
 pub fn labels(game: MendouGame) -> HashMap<i64, String> {
     game.players
-        .into_iter()
+        .iter()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
         .collect::<Vec<_>>()
@@ -271,7 +271,14 @@ pub fn status_text(game: MendouGame) -> String {
     let mut names = labels(game);
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
-        let mut front_total = game.fronts[uid].values().into_iter().sum::<i64>();
+        let mut front_total = game
+            .fronts
+            .get(&uid)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+            .clone()
+            .iter()
+            .map(|(_, __n)| *__n)
+            .sum::<i64>();
         lines.push(format!(
             "{} <@{}>: 手札{}枚／場{}枚",
             names
@@ -337,7 +344,11 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
     let mut names = labels(game);
     let mut rows = vec![];
     for uid in game.players {
-        let mut kinds = game.fronts[uid]
+        let mut kinds = game
+            .fronts
+            .get(&uid)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+            .clone()
             .items()
             .into_iter()
             .filter_map(|__comp_item| {
@@ -380,7 +391,11 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
 }
 
 pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
-    let mut kinds = game.hands[uid as usize]
+    let mut kinds = game
+        .hands
+        .get(&uid)
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+        .clone()
         .items()
         .into_iter()
         .filter_map(|__comp_item| {

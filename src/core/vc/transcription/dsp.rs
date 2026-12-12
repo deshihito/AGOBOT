@@ -29,7 +29,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -275,7 +275,7 @@ pub use crate::core::support::emojis::LOADING;
 pub use crate::core::support::emojis::LOUPE;
 pub use crate::core::support::emojis::PAUSE;
 
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): * (core/vc/transcription/dsp.py:30:0)
+pub use crate::core::vc::transcription::common::*;
 
 pub use crate::core::vc::transcription::common::CHANNELS;
 pub use crate::core::vc::transcription::common::DISCORD_SAMPLE_RATE;
@@ -328,7 +328,7 @@ pub fn resample_48k_to_16k(pcm_data: Vec<u8>) -> Vec<u8> {
         0.0
     };
     if peak > 0.0 {
-        let mut gain = std::cmp::min(MAX_GAIN, __truediv((TARGET_PEAK * 32767.0 as f64), peak));
+        let mut gain = (MAX_GAIN).min(__truediv(TARGET_PEAK * 32767.0, peak));
         if gain > 1.0 {
             audio_16k = audio_16k * gain;
         }

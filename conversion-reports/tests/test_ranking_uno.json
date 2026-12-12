@@ -2,33 +2,15 @@
  "source": "tests/test_ranking_uno.py",
  "from": "python",
  "to": "rust",
- "total": 91,
- "full": 79,
+ "total": 93,
+ "full": 84,
  "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_ranking_uno.py:5:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:12:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:13:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:14:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot"
   },
   {
    "src": "tests/test_ranking_uno.py:15:19",

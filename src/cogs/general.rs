@@ -69,7 +69,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -293,6 +293,58 @@ fn __xlate_repr_vec_str(__xs: &[String]) -> String {
     let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
     format!("[{}]", __parts.join(", "))
 }
+fn __xlate_py_repr_debug(__s: &str) -> String {
+    // Rust Debug of a container -> Python repr shape: single
+    // quotes, True/False/None. Partial for strings containing
+    // escaped quotes.
+    let mut __out = String::new();
+    let mut __chars = __s.chars().peekable();
+    let mut __in_str = false;
+    while let Some(__c) = __chars.next() {
+        if __in_str {
+            if __c == '\\' {
+                if let Some(__n) = __chars.next() {
+                    if __n == '"' {
+                        __out.push('"');
+                    } else {
+                        __out.push('\\');
+                        __out.push(__n);
+                    }
+                }
+            } else if __c == '"' {
+                __out.push('\'');
+                __in_str = false;
+            } else if __c == '\'' {
+                __out.push_str("\\'");
+            } else {
+                __out.push(__c);
+            }
+        } else if __c == '"' {
+            __out.push('\'');
+            __in_str = true;
+        } else if __c.is_alphabetic() {
+            let mut __word = String::new();
+            __word.push(__c);
+            while let Some(&__n) = __chars.peek() {
+                if __n.is_alphanumeric() || __n == '_' {
+                    __word.push(__chars.next().unwrap());
+                } else {
+                    break;
+                }
+            }
+            match __word.as_str() {
+                "true" => __out.push_str("True"),
+                "false" => __out.push_str("False"),
+                "None" => __out.push_str("None"),
+                "Some" => {}
+                _ => __out.push_str(&__word),
+            }
+        } else {
+            __out.push(__c);
+        }
+    }
+    __out
+}
 fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
     let __parts: Vec<&str> = __xs
         .iter()
@@ -326,7 +378,7 @@ pub use crate::core::general::wallet::cog::COIN_SETTER_USER_ID;
 pub use crate::core::general::wallet::cog::NEW_USER_BALANCE;
 // UNIMPLEMENTED: project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, coin_embed, WalletCog (cogs/general.py:72:0)
 
-// UNIMPLEMENTED: project import `core.general.entry` has unresolved symbol(s): * (cogs/general.py:89:0)
+pub use crate::core::general::entry::*;
 
 pub const _FEATURE_MODULES: (
     (&str, &str),

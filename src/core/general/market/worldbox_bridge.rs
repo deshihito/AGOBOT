@@ -29,7 +29,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -807,6 +807,13 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.general.market.worldbox_bridge"))
 }
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 pub const NAMESPACE: &str = "worldbox_market";
 
 pub const SNAPSHOT_KEY: &str = "snapshot";
@@ -861,8 +868,6 @@ pub fn _now_ms() -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut BuyFn = Callable[(vec![int, int], Awaitable[dict[(str, Any)]])];
         let mut SellFn = Callable[(vec![int, float], Awaitable[dict[(str, Any)]])];
         let mut ConvertFn = Callable[(vec![int, int], Awaitable[dict[(str, Any)]])];

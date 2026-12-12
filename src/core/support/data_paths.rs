@@ -46,7 +46,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -279,7 +279,9 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
     if _warned_strays.contains(&key) {
         return;
     }
-    _warned_strays.add(key);
+    {
+        _warned_strays.insert(key);
+    };
     __data_logger().warning(&format!("data_paths: 旧保存先 {} にデータが残っていますが、正規保存先 {} が存在するため無視します (stray は正規ファイルが無い場合の初回移行にだけ使います)。旧ファイルは退避・削除できます", stray, canonical));
 }
 

@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_miq.py",
  "from": "python",
  "to": "rust",
- "total": 69,
- "full": 50,
+ "total": 73,
+ "full": 57,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_miq.py:8:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
-  },
   {
    "src": "tests/test_nav_opt_miq.py:11:8",
    "node": "Call",
@@ -50,18 +44,6 @@
   },
   {
    "src": "tests/test_nav_opt_miq.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_miq.py:24:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_GENRE_ALIASES"
-  },
-  {
-   "src": "tests/test_nav_opt_miq.py:26:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

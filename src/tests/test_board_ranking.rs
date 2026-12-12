@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1967,7 +1967,7 @@ fn __xlate_assert_count_eq(
 
 // import types (SimpleNamespace mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_board_ranking.py:15:0)
+// project import `game_fakes` resolved via crate::
 
 // project import `core.game.hub` resolved via crate::
 
@@ -2136,10 +2136,10 @@ impl OthelloRecordTest {
     }
     // UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_board_ranking.py:42:4)
     pub async fn test_human_win_recorded(&mut self) {
-        let mut g = self.make_game();
+        let mut g = self.make_game("human".to_string());
         g.board = (0..8)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ranking.py:50:8)
@@ -2149,10 +2149,10 @@ impl OthelloRecordTest {
         );
     }
     pub async fn test_draw_not_recorded(&mut self) {
-        let mut g = self.make_game();
+        let mut g = self.make_game("human".to_string());
         g.board = (0..8)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| vec![othello.BLACK] * 4 + vec![othello.WHITE] * 4)
             .collect::<Vec<_>>();
         (othello.record_result(g)).await;
@@ -2161,11 +2161,11 @@ impl OthelloRecordTest {
         );
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
-        let mut g = self.make_game();
+        let mut g = self.make_game("cpu".to_string());
         g.players = serde_json::json!({ othello.BLACK: user(1), othello.WHITE: () });
         g.board = (0..8)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
         (othello.record_result(g)).await;
@@ -2405,14 +2405,14 @@ impl ChessRecordTest {
         ])
     }
     pub async fn test_checkmate_or_timeout_win_recorded(&mut self) {
-        let mut g = self.make_game();
+        let mut g = self.make_game("human".to_string());
         (chess.record_win(g, "black")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
-        let mut g = self.make_game();
+        let mut g = self.make_game("cpu".to_string());
         g.players = serde_json::json!({ "white": user(3) });
         (chess.record_win(g, "white")).await;
         todo!(

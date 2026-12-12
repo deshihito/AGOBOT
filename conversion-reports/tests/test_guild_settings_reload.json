@@ -2,8 +2,8 @@
  "source": "tests/test_guild_settings_reload.py",
  "from": "python",
  "to": "rust",
- "total": 161,
- "full": 124,
+ "total": 162,
+ "full": 125,
  "partial": 15,
  "unsupported": [
   {

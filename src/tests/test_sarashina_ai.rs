@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1901,6 +1901,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_sarashina_ai.py:19:0)
 
+#[derive(Debug)]
 pub struct FakeSession {
     pub http: Option<Value>,
 }
@@ -1928,6 +1929,7 @@ impl FakeSession {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeHttp {
     pub responses: Option<Value>,
     pub requests: Vec<Value>,
@@ -1959,6 +1961,7 @@ impl FakeHttp {
 
 // UNIMPLEMENTED: function `form_fields` has unannotated parameter(s): form (tests/test_sarashina_ai.py:82:0)
 
+#[derive(Debug)]
 pub struct SarashinaTestCase {}
 impl SarashinaTestCase {
     pub fn setUp(&self) {
@@ -2100,8 +2103,8 @@ pub fn main() {
             "SARASHINA_BASE_URL".to_string(),
         ] + (2..11)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| format!("SARASHINA_API_KEY_{}", i))
+            .iter()
+            .map(|i| format!("SARASHINA_API_KEY_{}", *i))
             .collect::<Vec<_>>()
             .iter()
             .cloned()

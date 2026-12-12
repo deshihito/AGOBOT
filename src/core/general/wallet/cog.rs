@@ -1,5 +1,34 @@
 use std::path::PathBuf;
 
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -257,6 +286,11 @@ pub const NEW_USER_BALANCE: i64 = 10000;
 
 pub const BALANCE_UPDATE_ATTEMPTS: i64 = 5;
 
+pub fn __data_INSUFFICIENT() -> &'static __XlateObject {
+    static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateObject::new())
+}
+
 pub const COIN_FILENAME: &str = "coin.png";
 
 pub const COIN_COLOR: i64 = 15844367;
@@ -274,7 +308,6 @@ pub const COIN_COLOR: i64 = 15844367;
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/general/wallet/cog.py:466:0)
 
 pub fn main() {
-    let mut INSUFFICIENT = object();
     let mut COIN_PATH = std::path::PathBuf::from(
         &std::path::Path::new(
             &std::path::Path::new(

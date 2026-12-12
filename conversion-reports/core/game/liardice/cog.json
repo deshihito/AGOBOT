@@ -22,7 +22,7 @@
    "src": "core/game/liardice/cog.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/liardice/cog.py:49:0",

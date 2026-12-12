@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -222,10 +222,11 @@ impl __XlateLogger {
 
 // project import `core.game.hub` resolved via crate::
 
+pub use crate::core::game::hub::game_guides::preview_notice_line;
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line (core/game/liardice/cog.py:15:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/liardice/cog.py:15:0)
 
 pub use crate::core::game::liardice::liardice::is_legal_raise;
 pub use crate::core::game::liardice::liardice::LiarDiceGame;
@@ -273,7 +274,11 @@ pub fn dice_text(dice: Vec<i64>) -> String {
 pub fn status_text(game: LiarDiceGame) -> String {
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
-        let mut count = game.dice_count[uid];
+        let mut count = game
+            .dice_count
+            .get(&uid)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+            .clone();
         let mut mark = if count <= 0 {
             "💀脱落"
         } else {

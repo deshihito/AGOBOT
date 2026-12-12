@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1861,7 +1861,7 @@ impl std::fmt::Display for __XlateModal {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/shortcuts.py:5:0)
+pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: project import `miq.miq` has unresolved symbol(s): is_miq_trigger (core/general/shortcuts.py:6:0)
 
@@ -2080,9 +2080,13 @@ impl ShortcutManageSelect {
             None,
         );
         let mut __this = Self { __base };
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/shortcuts.py:336:8)
-        let mut rows =
-            shortcuts.for_user(guild_settings.get_store(), parent.guild_id, parent.user_id);
+        // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/general/shortcuts.py:336:8)
+        // UNIMPLEMENTED: assignment to discord UI .mode attribute is unsupported (core/general/shortcuts.py:336:8)
+        let mut rows = shortcuts.for_user(
+            crate::core::support::guild_settings::get_store(),
+            parent.guild_id,
+            parent.user_id,
+        );
         let mut options = __xlate_slice_vec(
             &rows
                 .into_iter()
@@ -2278,7 +2282,9 @@ impl ShortcutManagerView {
             __item_delete.clone().into_item(),
             __item_refresh_list.clone().into_item(),
         ]);
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/shortcuts.py:368:8)
+        // UNIMPLEMENTED: assignment to discord UI .cog attribute is unsupported (core/general/shortcuts.py:368:8)
+        // UNIMPLEMENTED: assignment to discord UI .guild_id attribute is unsupported (core/general/shortcuts.py:368:8)
+        // UNIMPLEMENTED: assignment to discord UI .user_id attribute is unsupported (core/general/shortcuts.py:368:8)
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -2319,7 +2325,11 @@ impl ShortcutManagerView {
     }
     // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/general/shortcuts.py:370:4)
     pub fn embed(&self, notice: Option<String>) -> __XlateEmbed {
-        let mut rows = shortcuts.for_user(guild_settings.get_store(), self.guild_id, self.user_id);
+        let mut rows = shortcuts.for_user(
+            crate::core::support::guild_settings::get_store(),
+            self.guild_id,
+            self.user_id,
+        );
         let mut lines = rows
             .into_iter()
             .map(|x| {
@@ -2346,7 +2356,7 @@ impl ShortcutManagerView {
         description += format!(
             "\n\n登録数: {}/{}",
             ((rows).len() as i64),
-            shortcuts.MAX_SHORTCUTS
+            crate::core::general::shortcut_settings::MAX_SHORTCUTS
         );
         __XlateEmbed::new(
             Some("ショートカット管理".to_string()),
@@ -2362,13 +2372,15 @@ impl ShortcutManagerView {
     // UNIMPLEMENTED: function `refresh_list` has unannotated parameter(s): interaction (core/general/shortcuts.py:399:4)
 }
 
+#[derive(Debug)]
 pub struct _MessageResponse {
     pub done: bool,
 }
 impl _MessageResponse {
     pub fn new(source: Value) -> Self {
         let mut __this = Self { done: false };
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/shortcuts.py:405:8)
+        __this.source = source;
+        __this.done = false;
         __this
     }
     pub fn is_done(&mut self) -> bool {
@@ -2385,6 +2397,7 @@ impl _MessageResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct _MessageFollowup {
     pub source: Option<Value>,
 }

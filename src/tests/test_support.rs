@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1961,8 +1961,15 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_support.py:4:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AUTO_REACT_SECTION, AutoReactSettingsView, BINJOU_SECTION, EmojiBinjouView, MESSAGE_LOG_SECTION, MODERATION_LOG_SECTION, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, THINKING_SECTION, VC_LOG_SECTION, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
+pub use crate::core::support::common::AUTO_REACT_SECTION;
+pub use crate::core::support::common::BINJOU_SECTION;
+pub use crate::core::support::common::MESSAGE_LOG_SECTION;
+pub use crate::core::support::common::MODERATION_LOG_SECTION;
+pub use crate::core::support::common::THINKING_SECTION;
+pub use crate::core::support::common::VC_LOG_SECTION;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
 
+#[derive(Debug)]
 pub struct FakeRole {
     pub id: i64,
     pub mention: String,
@@ -2474,8 +2481,11 @@ impl SupportThinkingReactionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(BINJOU_SECTION.to_string()),
+            __XlatePyVal::Str("binjou".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_custom_rule_adds_configured_reaction(&mut self) {
@@ -2744,7 +2754,7 @@ impl SupportVCLogTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_join_and_leave_send_embeds_when_enabled(&mut self) {
-        let (mut cog, mut store, mut member, mut target) = self.make_event();
+        let (mut cog, mut store, mut member, mut target) = self.make_event(true, 90);
         let mut voice = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(20)),
             ("name".to_string(), serde_json::json!("ゲームVC")),
@@ -2768,7 +2778,7 @@ impl SupportVCLogTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_switching_voice_channels_sends_exit_then_join(&mut self) {
-        let (mut cog, mut store, mut member, mut target) = self.make_event();
+        let (mut cog, mut store, mut member, mut target) = self.make_event(true, 90);
         let mut before = __XlateNamespace::new(vec![(
             "channel".to_string(),
             serde_json::json!(__XlateNamespace::new(vec![
@@ -2795,7 +2805,7 @@ impl SupportVCLogTest {
         );
     }
     pub async fn test_disabled_vc_log_sends_nothing(&mut self) {
-        let (mut cog, mut store, mut member, mut target) = self.make_event();
+        let (mut cog, mut store, mut member, mut target) = self.make_event(false, 90);
         let mut voice = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(20)),
             ("name".to_string(), serde_json::json!("ゲームVC")),
@@ -2981,7 +2991,7 @@ impl SupportActivityLogTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_message_edit_sends_before_and_after_in_embed(&mut self) {
-        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MESSAGE_LOG_SECTION);
+        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MESSAGE_LOG_SECTION, true);
         let mut author = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(5)),
             ("bot".to_string(), serde_json::json!(false)),
@@ -3025,7 +3035,8 @@ impl SupportActivityLogTest {
         );
     }
     pub async fn test_timeout_sends_executor_target_and_reason(&mut self) {
-        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MODERATION_LOG_SECTION);
+        let (mut cog, mut store, mut guild, mut target) =
+            self.make_cog(MODERATION_LOG_SECTION, true);
         let mut target_member = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(5)),
             ("mention".to_string(), serde_json::json!("<@5>")),
@@ -3081,13 +3092,17 @@ impl SupportActivityLogTest {
         );
     }
     pub async fn test_timeout_uses_discord_py_timed_out_until_and_logs_release(&mut self) {
-        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MODERATION_LOG_SECTION);
+        let (mut cog, mut store, mut guild, mut target) =
+            self.make_cog(MODERATION_LOG_SECTION, true);
         let mut executor = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(7)),
             ("mention".to_string(), serde_json::json!("<@7>")),
             ("display_name".to_string(), serde_json::json!("管理者")),
         ]);
-        guild.audit_logs = || SupportActivityLogTest::_audit_entry(executor);
+        guild.audit_logs = || {
+            let _ = &self;
+            SupportActivityLogTest::_audit_entry(executor)
+        };
         let mut before = __XlateNamespace::new(vec![
             ("guild".to_string(), serde_json::json!(guild)),
             ("id".to_string(), serde_json::json!(5)),
@@ -3109,7 +3124,8 @@ impl SupportActivityLogTest {
     }
     // UNIMPLEMENTED: function `_audit_entry` has unannotated parameter(s): executor (tests/test_support.py:426:4)
     pub async fn test_kick_and_ban_are_logged(&mut self) {
-        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MODERATION_LOG_SECTION);
+        let (mut cog, mut store, mut guild, mut target) =
+            self.make_cog(MODERATION_LOG_SECTION, true);
         let mut user = __XlateNamespace::new(vec![
             ("id".to_string(), serde_json::json!(5)),
             ("mention".to_string(), serde_json::json!("<@5>")),
@@ -3142,7 +3158,8 @@ impl SupportActivityLogTest {
         );
     }
     pub async fn test_disabled_kick_is_not_sent(&mut self) {
-        let (mut cog, mut store, mut guild, mut target) = self.make_cog(MODERATION_LOG_SECTION);
+        let (mut cog, mut store, mut guild, mut target) =
+            self.make_cog(MODERATION_LOG_SECTION, true);
         store.get = |_guild_id, section| {
             if section == MODERATION_LOG_SECTION {
                 serde_json::json!({ "enabled": true, "channel_id": 90, "kick_enabled": false })

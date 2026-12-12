@@ -2,9 +2,9 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 568,
- "full": 463,
- "partial": 23,
+ "total": 559,
+ "full": 459,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_hanafuda_image.py:12:0",
@@ -319,12 +319,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hanafuda_image.py:143:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:144:15",
    "node": "MethodCall",
    "rule": null,
@@ -353,12 +347,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:154:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:155:8",
@@ -403,22 +391,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hanafuda_image.py:163:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:166:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:169:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:170:12",
@@ -437,12 +413,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:175:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:179:15",
@@ -473,12 +443,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:189:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_hanafuda_image.py:190:12",
@@ -582,7 +546,13 @@
    "src": "tests/test_hanafuda_image.py:137:0",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `_members` inferred as `Value`"
+   "reason": "return type of `_members` inferred as `HashMap<i64, _Member>`"
+  },
+  {
+   "src": "tests/test_hanafuda_image.py:138:11",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_hanafuda_image.py:146:17",

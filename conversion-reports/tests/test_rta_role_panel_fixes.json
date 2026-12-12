@@ -2,8 +2,8 @@
  "source": "tests/test_rta_role_panel_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 213,
- "full": 160,
+ "total": 209,
+ "full": 156,
  "partial": 24,
  "unsupported": [
   {

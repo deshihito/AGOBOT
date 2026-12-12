@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_embed.py",
  "from": "python",
  "to": "rust",
- "total": 60,
- "full": 42,
- "partial": 11,
+ "total": 75,
+ "full": 55,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_server_assist_embed.py:9:0",
@@ -37,10 +37,10 @@
    "reason": "method `permissions_for` has unannotated parameter `member`"
   },
   {
-   "src": "tests/test_server_assist_embed.py:48:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_embed.py:55:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist_embed.py:59:0",
@@ -85,6 +85,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_embed.py:48:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_embed.py:51:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_embed.py:12:15",

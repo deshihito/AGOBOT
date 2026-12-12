@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 170,
  "full": 115,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/vc/globalvc/audio.py:2:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/audio.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/globalvc/audio.py:29:0",
@@ -295,6 +289,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/globalvc/audio.py:28:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/globalvc/audio.py:33:0",

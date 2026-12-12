@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 68,
  "full": 51,
- "partial": 11,
+ "partial": 12,
  "unsupported": [
-  {
-   "src": "core/game/mining.py:31:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/mining.py:44:0",
    "node": "Import",
@@ -44,6 +38,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/mining.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/mining.py:32:0",
    "node": "Import",

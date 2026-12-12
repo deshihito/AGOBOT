@@ -140,7 +140,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::core::support::emojis::SUCCESS;
 
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): * (core/game/zeta/custom_ui.py:16:0)
+pub use crate::core::game::zeta::common::*;
 
 pub use crate::core::game::zeta::common::_clip;
 pub use crate::core::game::zeta::common::MAX_CUSTOM_PER_USER;

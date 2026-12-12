@@ -127,7 +127,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/money_panel/starter.py:16:0)
+// import copy (mapped)
 
 // import json (mapped)
 

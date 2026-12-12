@@ -25,7 +25,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1921,7 +1921,8 @@ pub use crate::core::support::sns::SnsSupportMixin;
 
 // project import `core.vc.globalvc` resolved via crate::
 
-// UNIMPLEMENTED: project import `tests.test_radio` has unresolved symbol(s): FakeGuild, use_temp_settings (tests/test_loop_silent_death.py:31:0)
+pub use crate::tests::test_radio::FakeGuild;
+// UNIMPLEMENTED: project import `tests.test_radio` has unresolved symbol(s): use_temp_settings (tests/test_loop_silent_death.py:31:0)
 
 // UNIMPLEMENTED: project import `tests.test_voice_session` has unresolved symbol(s): make_bot (tests/test_loop_silent_death.py:32:0)
 
@@ -2304,8 +2305,8 @@ impl RadioSupervisorSurvivalTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_loop_silent_death.py:106:8)
     }
     pub async fn test_supervisor_skips_failing_guild_and_continues(&mut self) {
-        let (mut guild1, mut guild2) = (FakeGuild(1), FakeGuild(2));
-        for guild in (guild1, guild2) {
+        let (mut guild1, mut guild2) = (FakeGuild::new(1), FakeGuild::new(2));
+        for guild in (guild1, guild2).into_iter() {
             (save_radio_settings(guild.id)).await;
         }
         let mut cog = self.make_cog(vec![guild1, guild2]);

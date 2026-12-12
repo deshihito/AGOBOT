@@ -2,9 +2,9 @@
  "source": "tests/test_market.py",
  "from": "python",
  "to": "rust",
- "total": 172,
- "full": 134,
- "partial": 11,
+ "total": 598,
+ "full": 482,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_market.py:21:0",
@@ -19,10 +19,34 @@
    "reason": "function `_store` has unannotated parameter(s): rng"
   },
   {
-   "src": "tests/test_market.py:43:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:48:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:52:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:53:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:54:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:55:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_market.py:58:8",
@@ -31,64 +55,376 @@
    "reason": "inheritance from _QuietRandom is not supported in v1"
   },
   {
-   "src": "tests/test_market.py:62:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:63:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `LoudRandom` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_market.py:71:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:64:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rate` has no rule"
   },
   {
-   "src": "tests/test_market.py:80:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:65:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
   },
   {
-   "src": "tests/test_market.py:91:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:68:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_market.py:110:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:73:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_market.py:122:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:74:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_market.py:133:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:75:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
   },
   {
-   "src": "tests/test_market.py:160:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:76:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_market.py:170:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:77:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_market.py:179:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_market.py:82:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:83:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rate` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:84:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `token_balance` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:85:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:86:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:87:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:94:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:98:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:99:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:100:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:101:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `halt_status` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:102:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:103:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:105:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:112:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quote_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:113:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:114:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:115:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:116:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quote_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:117:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:118:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:119:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:125:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:126:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `trade_cap_aga` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:127:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:128:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:130:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:141:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:142:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:145:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `token_balance` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:148:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `uniform` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:149:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:150:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:152:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:153:53",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:154:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:156:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:163:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:164:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:165:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:167:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_sell` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:172:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:173:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:174:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:175:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_market.py:176:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:181:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `apply_buy` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:182:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `tick` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:183:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:185:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:186:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_market.py:187:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_market.py:188:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_market.py:201:18",
@@ -119,12 +455,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_market.py:213:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
   },
   {
    "src": "tests/test_market.py:215:16",
@@ -199,6 +529,144 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_market.py:43:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:43:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:62:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:62:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:67:12",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_market.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:71:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:80:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:80:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:91:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:91:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:110:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:110:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:122:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:133:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:133:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:160:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:160:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:170:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:170:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_market.py:179:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_market.py:179:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_market.py:216:16",

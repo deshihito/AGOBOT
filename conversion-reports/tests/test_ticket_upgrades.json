@@ -2,8 +2,8 @@
  "source": "tests/test_ticket_upgrades.py",
  "from": "python",
  "to": "rust",
- "total": 252,
- "full": 198,
+ "total": 257,
+ "full": 211,
  "partial": 9,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_ticket_upgrades.py:10:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, TicketRoomView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types"
+   "reason": "project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types"
   },
   {
    "src": "tests/test_ticket_upgrades.py:25:4",
@@ -181,58 +181,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ticket_upgrades.py:100:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:100:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:100:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:100:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ticket_upgrades.py:101:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:105:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:105:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:105:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:105:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ticket_upgrades.py:106:8",

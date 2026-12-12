@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2187,9 +2187,10 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FEATURE = Feature::new(
-            KEY,
-            "一時VC",
-            "参加すると専用のボイスチャンネルを自動作成し、名前変更やロックができます。",
+            KEY.to_string(),
+            "一時VC".to_string(),
+            "参加すると専用のボイスチャンネルを自動作成し、名前変更やロックができます。"
+                .to_string(),
             50,
             "core.support.server_assist.features.tempvoice".to_string(),
         );

@@ -2,8 +2,8 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 452,
- "full": 380,
+ "total": 454,
+ "full": 385,
  "partial": 54,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "method `with_suffix` has no rule"
   },
   {
-   "src": "scripts/sync_locales.py:54:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
    "src": "scripts/sync_locales.py:54:4",
    "node": "Call",
    "rule": null,
@@ -71,18 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:69:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:69:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `translate` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:79:0",

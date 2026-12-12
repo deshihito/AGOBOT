@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -134,6 +134,591 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+struct __XlateMt19937 {
+    mt: [u32; 624],
+    index: usize,
+}
+impl __XlateMt19937 {
+    fn from_seed_words(key: &[u32]) -> Self {
+        let mut mt = [0u32; 624];
+        mt[0] = 19650218u32;
+        for i in 1..624 {
+            mt[i] = 1812433253u32
+                .wrapping_mul(mt[i - 1] ^ (mt[i - 1] >> 30))
+                .wrapping_add(i as u32);
+        }
+        let mut i: usize = 1;
+        let mut j: usize = 0;
+        let k = if 624 > key.len() { 624 } else { key.len() };
+        for _ in 0..k {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1664525u32)))
+                .wrapping_add(key[j])
+                .wrapping_add(j as u32);
+            i += 1;
+            j += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+            if j >= key.len() {
+                j = 0;
+            }
+        }
+        for _ in 0..623 {
+            mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)).wrapping_mul(1566083941u32)))
+                .wrapping_sub(i as u32);
+            i += 1;
+            if i >= 624 {
+                mt[0] = mt[623];
+                i = 1;
+            }
+        }
+        mt[0] = 0x80000000u32;
+        Self { mt, index: 624 }
+    }
+    fn from_u128(mut v: u128) -> Self {
+        let mut key = Vec::new();
+        while v > 0 {
+            key.push((v & 0xffffffff) as u32);
+            v >>= 32;
+        }
+        if key.is_empty() {
+            key.push(0);
+        }
+        Self::from_seed_words(&key)
+    }
+    fn from_i64(seed: i64) -> Self {
+        Self::from_u128(seed.unsigned_abs() as u128)
+    }
+    fn genrand_u32(&mut self) -> u32 {
+        const MAG01: [u32; 2] = [0u32, 0x9908b0dfu32];
+        if self.index >= 624 {
+            for kk in 0..227 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk + 397] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            for kk in 227..623 {
+                let y = (self.mt[kk] & 0x80000000u32) | (self.mt[kk + 1] & 0x7fffffffu32);
+                self.mt[kk] = self.mt[kk - 227] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            }
+            let y = (self.mt[623] & 0x80000000u32) | (self.mt[0] & 0x7fffffffu32);
+            self.mt[623] = self.mt[396] ^ (y >> 1) ^ MAG01[(y & 1) as usize];
+            self.index = 0;
+        }
+        let mut y = self.mt[self.index];
+        self.index += 1;
+        y ^= y >> 11;
+        y ^= (y << 7) & 0x9d2c5680u32;
+        y ^= (y << 15) & 0xefc60000u32;
+        y ^= y >> 18;
+        y
+    }
+    fn genrand_res53(&mut self) -> f64 {
+        let a = (self.genrand_u32() >> 5) as f64;
+        let b = (self.genrand_u32() >> 6) as f64;
+        (a * 67108864.0 + b) * (1.0 / 9007199254740992.0)
+    }
+    fn getrandbits_u128(&mut self, mut k: u32) -> u128 {
+        if k == 0 {
+            return 0;
+        }
+        let mut res: u128 = 0;
+        let mut shift: u32 = 0;
+        while k > 32 {
+            res |= (self.genrand_u32() as u128) << shift;
+            shift += 32;
+            k -= 32;
+        }
+        res |= ((self.genrand_u32() >> (32 - k)) as u128) << shift;
+        res
+    }
+    fn randbelow_u128(&mut self, n: u128) -> u128 {
+        if n <= 1 {
+            return 0;
+        }
+        let k = 128 - n.leading_zeros();
+        loop {
+            let r = self.getrandbits_u128(k);
+            if r < n {
+                return r;
+            }
+        }
+    }
+    fn randbelow(&mut self, n: u64) -> u64 {
+        self.randbelow_u128(n as u128) as u64
+    }
+}
+fn __xlate_rng() -> &'static std::sync::Mutex<__XlateMt19937> {
+    static RNG: std::sync::OnceLock<std::sync::Mutex<__XlateMt19937>> = std::sync::OnceLock::new();
+    RNG.get_or_init(|| {
+        let ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as i64)
+            .unwrap_or(0);
+        std::sync::Mutex::new(__XlateMt19937::from_i64(ns))
+    })
+}
+fn __xlate_rand_seed(seed: i64) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_i64(seed);
+}
+fn __xlate_rand_seed_u128(seed: u128) {
+    *__xlate_rng().lock().unwrap() = __XlateMt19937::from_u128(seed);
+}
+fn __xlate_rand_random() -> f64 {
+    __xlate_rng().lock().unwrap().genrand_res53()
+}
+fn __xlate_rand_uniform(a: f64, b: f64) -> f64 {
+    a + (b - a) * __xlate_rand_random()
+}
+fn __xlate_rand_randint(a: i64, b: i64) -> i64 {
+    if a > b {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    }
+    let span: u128 = (b as i128 - a as i128 + 1) as u128;
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(span);
+    (a as i128 + r as i128) as i64
+}
+fn __xlate_rand_randrange(start: i64, stop: i64, step: i64) -> i64 {
+    if step == 0 {
+        __xlate_raise("ValueError", "zero step for randrange()".to_string());
+    }
+    let width = stop as i128 - start as i128;
+    let n = if step > 0 && width > 0 {
+        (width + step as i128 - 1) / step as i128
+    } else if step < 0 && width < 0 {
+        (width + step as i128 + 1) / step as i128
+    } else {
+        __xlate_raise("ValueError", "empty range for randrange()".to_string());
+    };
+    let r = __xlate_rng().lock().unwrap().randbelow_u128(n as u128);
+    (start as i128 + (step as i128) * (r as i128)) as i64
+}
+fn __xlate_rand_choice<T: Clone>(xs: &[T]) -> T {
+    if xs.is_empty() {
+        __xlate_raise(
+            "IndexError",
+            "Cannot choose from an empty sequence".to_string(),
+        );
+    }
+    let idx = __xlate_rng().lock().unwrap().randbelow(xs.len() as u64) as usize;
+    xs[idx].clone()
+}
+fn __xlate_rand_shuffle<T>(xs: &mut [T]) {
+    let mut rng = __xlate_rng().lock().unwrap();
+    for i in (1..xs.len()).rev() {
+        let j = rng.randbelow((i + 1) as u64) as usize;
+        xs.swap(i, j);
+    }
+}
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateRandom {
+    mt: std::rc::Rc<std::cell::RefCell<__XlateMt19937>>,
+    gauss_next: std::rc::Rc<std::cell::RefCell<Option<f64>>>,
+}
+impl std::fmt::Debug for __XlateRandom {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<random.Random object>")
+    }
+}
+impl __XlateRandom {
+    fn new_seeded(__seed: i64) -> Self {
+        Self {
+            mt: std::rc::Rc::new(std::cell::RefCell::new(__XlateMt19937::from_i64(__seed))),
+            gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
+        }
+    }
+    fn new_unseeded() -> Self {
+        let __ns = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|__d| __d.as_nanos() as i64)
+            .unwrap_or(0);
+        Self::new_seeded(__ns ^ ((std::process::id() as i64) << 32))
+    }
+    fn reseed_unseeded(&self) {
+        let __fresh = Self::new_unseeded();
+        *self.mt.borrow_mut() =
+            std::mem::replace(&mut *__fresh.mt.borrow_mut(), __XlateMt19937::from_i64(0));
+        *self.gauss_next.borrow_mut() = None;
+    }
+    fn seed(&self, __seed: i64) {
+        *self.mt.borrow_mut() = __XlateMt19937::from_i64(__seed);
+        *self.gauss_next.borrow_mut() = None;
+    }
+    fn random(&self) -> f64 {
+        self.mt.borrow_mut().genrand_res53()
+    }
+    fn getrandbits(&self, __k: i64) -> i64 {
+        if __k < 0 {
+            __xlate_raise(
+                "ValueError",
+                "number of bits must be non-negative".to_string(),
+            );
+        }
+        if __k == 0 {
+            return 0;
+        }
+        self.mt.borrow_mut().getrandbits_u128(__k as u32) as i64
+    }
+    fn randbytes(&self, __n: i64) -> Vec<u8> {
+        if __n < 0 {
+            __xlate_raise("ValueError", "negative argument not allowed".to_string());
+        }
+        let __bits = self.getrandbits(__n * 8);
+        let mut __out = Vec::with_capacity(__n as usize);
+        let mut __v = __bits as u64;
+        for _ in 0..__n {
+            __out.push((__v & 0xff) as u8);
+            __v >>= 8;
+        }
+        __out
+    }
+    fn randbelow(&self, __n: u64) -> u64 {
+        self.mt.borrow_mut().randbelow(__n)
+    }
+    fn randint(&self, __a: i64, __b: i64) -> i64 {
+        if __a > __b {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+        }
+        let __span: u128 = (__b as i128 - __a as i128 + 1) as u128;
+        let __r = self.mt.borrow_mut().randbelow_u128(__span);
+        (__a as i128 + __r as i128) as i64
+    }
+    fn randrange(&self, __start: i64, __stop: i64, __step: i64) -> i64 {
+        if __step == 0 {
+            __xlate_raise("ValueError", "zero step for randrange()".to_string());
+        }
+        let __width = __stop as i128 - __start as i128;
+        let __n = if __step > 0 && __width > 0 {
+            (__width + __step as i128 - 1) / __step as i128
+        } else if __step < 0 && __width < 0 {
+            (__width + __step as i128 + 1) / __step as i128
+        } else {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+        };
+        let __r = self.mt.borrow_mut().randbelow_u128(__n as u128);
+        (__start as i128 + (__step as i128) * (__r as i128)) as i64
+    }
+    fn uniform(&self, __a: f64, __b: f64) -> f64 {
+        __a + (__b - __a) * self.random()
+    }
+    fn choice<T: Clone>(&self, __xs: &[T]) -> T {
+        if __xs.is_empty() {
+            __xlate_raise(
+                "IndexError",
+                "Cannot choose from an empty sequence".to_string(),
+            );
+        }
+        let __idx = self.randbelow(__xs.len() as u64) as usize;
+        __xs[__idx].clone()
+    }
+    fn shuffle<T>(&self, __xs: &mut [T]) {
+        for __i in (1..__xs.len()).rev() {
+            let __j = self.randbelow((__i + 1) as u64) as usize;
+            __xs.swap(__i, __j);
+        }
+    }
+    fn sample<T: Clone>(&self, __pop: &[T], __k: i64) -> Vec<T> {
+        let __n = __pop.len() as i64;
+        if __k < 0 || __k > __n {
+            __xlate_raise(
+                "ValueError",
+                "Sample larger than population or is negative".to_string(),
+            );
+        }
+        let __k = __k as usize;
+        let __n = __n as usize;
+        let mut __result: Vec<T> = Vec::with_capacity(__k);
+        // CPython setsize threshold: pool method for small n,
+        // selected-set method otherwise. The randbelow call
+        // sequence differs between the two, so the switch point
+        // must match CPython exactly.
+        let mut __setsize: usize = 21;
+        if __k > 5 {
+            __setsize += 4usize.pow(((__k * 3) as f64).log(4.0).ceil() as u32);
+        }
+        if __n <= __setsize {
+            let mut __pool: Vec<T> = __pop.to_vec();
+            for __i in 0..__k {
+                let __j = self.randbelow((__n - __i) as u64) as usize;
+                __result.push(__pool[__j].clone());
+                __pool[__j] = __pool[__n - __i - 1].clone();
+            }
+        } else {
+            let mut __selected = std::collections::HashSet::new();
+            for _ in 0..__k {
+                let mut __j = self.randbelow(__n as u64) as usize;
+                while __selected.contains(&__j) {
+                    __j = self.randbelow(__n as u64) as usize;
+                }
+                __selected.insert(__j);
+                __result.push(__pop[__j].clone());
+            }
+        }
+        __result
+    }
+    fn sample_counts<T: Clone>(&self, __pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+        if __counts.len() != __pop.len() {
+            __xlate_raise(
+                "ValueError",
+                "The number of counts does not match the population".to_string(),
+            );
+        }
+        let mut __cum: Vec<i64> = Vec::with_capacity(__counts.len());
+        let mut __acc: i64 = 0;
+        for __c in __counts {
+            __acc += *__c;
+            __cum.push(__acc);
+        }
+        let __total = __cum.pop().unwrap_or(0);
+        if __total <= 0 {
+            __xlate_raise(
+                "ValueError",
+                "Total of counts must be greater than zero".to_string(),
+            );
+        }
+        let __range: Vec<i64> = (0..__total).collect();
+        let __selections = self.sample(&__range, __k);
+        __selections
+            .iter()
+            .map(|__s| {
+                let __idx = __cum.partition_point(|__c| __c <= __s);
+                __pop[__idx].clone()
+            })
+            .collect()
+    }
+    fn choices<T: Clone>(
+        &self,
+        __pop: &[T],
+        __weights: Option<&[f64]>,
+        __cum_weights: Option<&[f64]>,
+        __k: i64,
+    ) -> Vec<T> {
+        if __k < 0 {
+            // CPython: repeat(None, negative) is empty.
+            return Vec::new();
+        }
+        let __n = __pop.len();
+        if __weights.is_none() && __cum_weights.is_none() {
+            let __nf = __n as f64;
+            return (0..__k)
+                .map(|_| {
+                    let __idx = (self.random() * __nf).floor() as usize;
+                    __pop[__idx.min(__n - 1)].clone()
+                })
+                .collect();
+        }
+        if __weights.is_some() && __cum_weights.is_some() {
+            __xlate_raise(
+                "TypeError",
+                "Cannot specify both weights and cumulative weights".to_string(),
+            );
+        }
+        let __cum: Vec<f64> = match (__weights, __cum_weights) {
+            (Some(__w), None) => {
+                let mut __acc = 0.0f64;
+                __w.iter()
+                    .map(|__x| {
+                        __acc += *__x;
+                        __acc
+                    })
+                    .collect()
+            }
+            (None, Some(__c)) => __c.to_vec(),
+            _ => unreachable!(),
+        };
+        if __cum.len() != __n {
+            __xlate_raise(
+                "ValueError",
+                "The number of weights does not match the population".to_string(),
+            );
+        }
+        let __total = __cum.last().copied().unwrap_or(0.0) + 0.0;
+        if __total <= 0.0 {
+            __xlate_raise(
+                "ValueError",
+                "Total of weights must be greater than zero".to_string(),
+            );
+        }
+        if !__total.is_finite() {
+            __xlate_raise("ValueError", "Total of weights must be finite".to_string());
+        }
+        (0..__k)
+            .map(|_| {
+                let __x = self.random() * __total;
+                // bisect_right(cum, x, 0, n-1)
+                let __idx = __cum[..__n - 1].partition_point(|__c| *__c <= __x);
+                __pop[__idx].clone()
+            })
+            .collect()
+    }
+    fn gauss(&self, __mu: f64, __sigma: f64) -> f64 {
+        let __z = {
+            let mut __next = self.gauss_next.borrow_mut();
+            match __next.take() {
+                Some(__v) => __v,
+                None => {
+                    let __x2pi = self.random() * std::f64::consts::TAU;
+                    let __g2rad = (-2.0 * (1.0 - self.random()).ln()).sqrt();
+                    *__next = Some(__x2pi.sin() * __g2rad);
+                    __x2pi.cos() * __g2rad
+                }
+            }
+        };
+        __mu + __z * __sigma
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateSystemRandom;
+impl __XlateSystemRandom {
+    fn new() -> Self {
+        Self
+    }
+    fn urandom_u64(&self) -> u64 {
+        use std::io::Read;
+        let mut __buf = [0u8; 8];
+        std::fs::File::open("/dev/urandom")
+            .and_then(|mut __f| __f.read_exact(&mut __buf))
+            .expect("failed to read /dev/urandom");
+        u64::from_le_bytes(__buf)
+    }
+    fn random(&self) -> f64 {
+        // 53-bit like CPython's SystemRandom.random (getrandbits(53) / 2**53
+        // is not what CPython does; it uses (urandom >> ) -- the exact
+        // construction is unobservable for an unseeded source.
+        (self.urandom_u64() >> 11) as f64 * (1.0 / 9007199254740992.0)
+    }
+    fn randbelow(&self, __n: u64) -> u64 {
+        if __n <= 1 {
+            return 0;
+        }
+        let __k = 64 - (__n - 1).leading_zeros();
+        loop {
+            let __r = if __k >= 64 {
+                self.urandom_u64()
+            } else {
+                self.urandom_u64() >> (64 - __k)
+            };
+            if __r < __n {
+                return __r;
+            }
+        }
+    }
+    fn randint(&self, __a: i64, __b: i64) -> i64 {
+        if __a > __b {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string());
+        }
+        let __span = (__b as i128 - __a as i128 + 1) as u64;
+        __a + self.randbelow(__span) as i64
+    }
+    fn randrange(&self, __start: i64, __stop: i64, __step: i64) -> i64 {
+        if __step == 0 {
+            __xlate_raise("ValueError", "zero step for randrange()".to_string());
+        }
+        let __width = __stop as i128 - __start as i128;
+        let __n = if __step > 0 && __width > 0 {
+            (__width + __step as i128 - 1) / __step as i128
+        } else if __step < 0 && __width < 0 {
+            (__width + __step as i128 + 1) / __step as i128
+        } else {
+            __xlate_raise("ValueError", "empty range for randrange()".to_string())
+        };
+        __start + __step * self.randbelow(__n as u64) as i64
+    }
+    fn uniform(&self, __a: f64, __b: f64) -> f64 {
+        __a + (__b - __a) * self.random()
+    }
+    fn choice<T: Clone>(&self, __xs: &[T]) -> T {
+        if __xs.is_empty() {
+            __xlate_raise(
+                "IndexError",
+                "Cannot choose from an empty sequence".to_string(),
+            );
+        }
+        __xs[self.randbelow(__xs.len() as u64) as usize].clone()
+    }
+    fn shuffle<T>(&self, __xs: &mut [T]) {
+        for __i in (1..__xs.len()).rev() {
+            let __j = self.randbelow((__i + 1) as u64) as usize;
+            __xs.swap(__i, __j);
+        }
+    }
+    fn seed(&self, __seed: i64) {
+        let _ = __seed;
+    }
+    fn getrandbits(&self, __k: i64) -> i64 {
+        if __k < 0 {
+            __xlate_raise(
+                "ValueError",
+                "number of bits must be non-negative".to_string(),
+            );
+        }
+        if __k == 0 {
+            return 0;
+        }
+        if __k >= 64 {
+            return self.urandom_u64() as i64;
+        }
+        (self.urandom_u64() >> (64 - __k)) as i64
+    }
+}
+#[allow(dead_code)]
+fn __xlate_with_global_random<R>(__f: impl FnOnce(&__XlateRandom) -> R) -> R {
+    // Run an instance method against the module-global MT state
+    // by swapping it into a temporary instance and back, so the
+    // randbelow/random call sequence is exactly CPython's
+    // module-level one.
+    let mut __guard = __xlate_rng().lock().unwrap();
+    let mut __tmp = __XlateMt19937::from_i64(0);
+    std::mem::swap(&mut *__guard, &mut __tmp);
+    let __inst = __XlateRandom {
+        mt: std::rc::Rc::new(std::cell::RefCell::new(__tmp)),
+        gauss_next: std::rc::Rc::new(std::cell::RefCell::new(None)),
+    };
+    let __out = __f(&__inst);
+    let __back = std::rc::Rc::try_unwrap(__inst.mt)
+        .map(|__c| __c.into_inner())
+        .unwrap_or_else(|_| __XlateMt19937::from_i64(0));
+    *__guard = __back;
+    __out
+}
+#[allow(dead_code)]
+fn __xlate_rand_sample<T: Clone>(__pop: &[T], __k: i64) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.sample(__pop, __k))
+}
+#[allow(dead_code)]
+fn __xlate_rand_sample_counts<T: Clone>(__pop: &[T], __k: i64, __counts: &[i64]) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.sample_counts(__pop, __k, __counts))
+}
+#[allow(dead_code)]
+fn __xlate_rand_choices<T: Clone>(
+    __pop: &[T],
+    __weights: Option<&[f64]>,
+    __cum_weights: Option<&[f64]>,
+    __k: i64,
+) -> Vec<T> {
+    __xlate_with_global_random(|__r| __r.choices(__pop, __weights, __cum_weights, __k))
+}
+#[allow(dead_code)]
+fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
+    static __NEXT: std::sync::Mutex<Option<f64>> = std::sync::Mutex::new(None);
+    let __z = {
+        let mut __next = __NEXT.lock().unwrap();
+        match __next.take() {
+            Some(__v) => __v,
+            None => {
+                let __x2pi = __xlate_rand_random() * std::f64::consts::TAU;
+                let __g2rad = (-2.0 * (1.0 - __xlate_rand_random()).ln()).sqrt();
+                *__next = Some(__x2pi.sin() * __g2rad);
+                __x2pi.cos() * __g2rad
+            }
+        }
+    };
+    __mu + __z * __sigma
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1970,7 +2555,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_nyokki.py:12:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_nyokki.py:14:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeChatMessage;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
 
 pub use crate::core::game::nyokki::nyokki::NyokkiSession;
 pub use crate::core::game::nyokki::nyokki::GRACE_SECONDS;
@@ -2213,7 +2802,7 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut events = s.tick(WINDOW_SECONDS * 2);
+        let mut events = s.tick(WINDOW_SECONDS * 2.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2225,9 +2814,9 @@ impl SessionResolutionTest {
     }
     pub fn test_extension_resets_for_next_target(&mut self) {
         let mut s = make_session((1, 2, 3), (), 1, 0.0);
-        s.declare(1, 1, WINDOW_SECONDS - 1);
-        s.tick(WINDOW_SECONDS - 1 + GRACE_SECONDS);
-        let mut events = s.tick(WINDOW_SECONDS - 1 + GRACE_SECONDS + WINDOW_SECONDS);
+        s.declare(1, 1, WINDOW_SECONDS - 1.0);
+        s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS);
+        let mut events = s.tick(WINDOW_SECONDS - 1.0 + GRACE_SECONDS + WINDOW_SECONDS);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2246,7 +2835,7 @@ impl SessionResolutionTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        s.tick(3.5 + WINDOW_SECONDS * 2);
+        s.tick(3.5 + WINDOW_SECONDS * 2.0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2476,7 +3065,7 @@ impl CpuTest {
         let mut s = make_session((1, 2, 3), std::collections::HashSet::from([1]), 42, 0.0);
         let mut wrong = (0..200)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .filter(|_| s.cpu_number(1) != s.target)
             .count() as i64;
         __xlate_assert_cmp(
@@ -2491,7 +3080,7 @@ impl CpuTest {
         let mut s = NyokkiSession::new(
             vec![1, 2, 3],
             std::collections::HashSet::from([1, 2, 3]),
-            random.Random(3),
+            __XlateRandom::new_seeded(3),
         );
         let mut t = 0.0;
         s.start_round(t);
@@ -2509,10 +3098,27 @@ impl CpuTest {
             s.tick(t);
             t += 0.5;
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(s.finished),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Int((s.round_no) as i128),
+            __XlatePyVal::Int((MAX_ROUNDS) as i128),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
         if !(s.draw) {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                match &s.champions {
+                    Some(__pyv_1) => __xlate_py_from_json(__pyv_1),
+                    None => __XlatePyVal::Null,
+                },
+                self.__base.long_message,
+                None,
+            );
             __xlate_assert_true(
                 __XlatePyVal::Bool(
                     s.champions
@@ -2530,6 +3136,7 @@ impl CpuTest {
 
 // UNIMPLEMENTED: class ReactableMessage: inheritance from FakeChatMessage is not supported in v1 (tests/test_nyokki.py:285:0)
 
+#[derive(Debug)]
 pub struct VirtualClock {
     pub t: f64,
 }
@@ -2545,9 +3152,9 @@ impl VirtualClock {
 
 pub struct CogMessageTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub other_channel: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub other_channel: FakeChannel,
     pub members: Option<Value>,
     pub cog: Option<Value>,
     pub clock: Vec<f64>,
@@ -2558,9 +3165,17 @@ impl CogMessageTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            other_channel: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            other_channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
             members: None,
             cog: None,
             clock: Vec::new(),
@@ -2710,17 +3325,17 @@ impl CogMessageTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(400, self.guild)));
-        self.other_channel = Some(serde_json::json!(FakeChannel(401, self.guild)));
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(400, self.guild, "game".to_string());
+        self.other_channel = FakeChannel::new(401, self.guild, "game".to_string());
         self.members = Some(serde_json::json!((1, 2, 3)
             .into_iter()
-            .map(|uid| (uid, FakeMember(uid, self.guild)))
+            .map(|uid| (uid, FakeMember::new(uid, self.guild, ())))
             .collect::<std::collections::HashMap<_, _>>()));
         self.cog = Some(serde_json::json!(Nyokki(__XlateNamespace::new(vec![]))));
         self.clock = vec![0.0];
         self.cog._now = || __xlate_index(&self.clock, 0 as i64);
-        let mut session = NyokkiSession::new(vec![1, 2, 3], (), random.Random(1));
+        let mut session = NyokkiSession::new(vec![1, 2, 3], (), __XlateRandom::new_seeded(1));
         session.start_round(0.0);
         self.session = Some(serde_json::json!(session));
         self.r#match = Some(serde_json::json!(_Match(self.channel, session)));
@@ -2730,14 +3345,14 @@ impl CogMessageTest {
         todo!("UNIMPLEMENTED: method `say` has unannotated parameter `uid`")
     }
     pub async fn test_first_declaration_reacts_sprout(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！")).await;
+        let mut message = (self.say(1, "1ニョッキ！", ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chat_text_is_not_a_declaration(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！って言えばいいの？")).await;
+        let mut message = (self.say(1, "1ニョッキ！って言えばいいの？", ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2746,7 +3361,7 @@ impl CogMessageTest {
         );
     }
     pub async fn test_non_participant_and_other_channel_ignored(&mut self) {
-        let mut outsider = FakeMember(99, self.guild);
+        let mut outsider = FakeMember::new(99, self.guild, ());
         let mut message = ReactableMessage::new(
             vec![
                 serde_json::json!(outsider),
@@ -2759,7 +3374,7 @@ impl CogMessageTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        message = (self.say(1, "1ニョッキ！")).await;
+        message = (self.say(1, "1ニョッキ！", self.other_channel)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2768,7 +3383,7 @@ impl CogMessageTest {
         );
     }
     pub async fn test_bot_author_ignored(&mut self) {
-        let mut bot_member = FakeMember(50, self.guild);
+        let mut bot_member = FakeMember::new(50, self.guild, ());
         bot_member.bot = true;
         let mut message = ReactableMessage::new(
             vec![
@@ -2784,8 +3399,8 @@ impl CogMessageTest {
         );
     }
     pub async fn test_collision_reactions_and_announcement(&mut self) {
-        let mut first = (self.say(1, "1ニョッキ！")).await;
-        let mut second = (self.say(2, "1ニョッキ！")).await;
+        let mut first = (self.say(1, "1ニョッキ！", ())).await;
+        let mut second = (self.say(2, "1ニョッキ！", ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2805,9 +3420,9 @@ impl CogMessageTest {
         );
     }
     pub async fn test_late_same_number_is_wrong_number(&mut self) {
-        (self.say(1, "1ニョッキ！")).await;
+        (self.say(1, "1ニョッキ！", ())).await;
         self.clock[0 as usize] = GRACE_SECONDS + 0.5;
-        let mut message = (self.say(2, "1ニョッキ！")).await;
+        let mut message = (self.say(2, "1ニョッキ！", ())).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2893,8 +3508,8 @@ impl CogMatchFlowTest {
         __errs
     }
     pub async fn test_match_with_cpus_runs_to_final_result(&mut self) {
-        let mut guild = FakeGuild();
-        let mut channel = FakeChannel(400, guild);
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(400, guild, "game".to_string());
         let mut cog = Nyokki(__XlateNamespace::new(vec![]));
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
@@ -2902,13 +3517,17 @@ impl CogMatchFlowTest {
         let mut session = NyokkiSession::new(
             vec![1, -1001, -1002],
             std::collections::HashSet::from([-1001, -1002]),
-            random.Random(7),
+            __XlateRandom::new_seeded(7),
         );
         let mut r#match = _Match(channel, session);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_nyokki.py:380:8)
         (cog._run_match(r#match)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(session.finished),
+            self.__base.long_message,
+            None,
+        );
         let mut texts = channel.texts();
         __xlate_assert_true(
             __XlatePyVal::Bool(texts.into_iter().any(|t| *t.contains(&"最終結果"))),
@@ -2919,7 +3538,7 @@ impl CogMatchFlowTest {
             __XlatePyVal::Bool(
                 channel
                     .sent
-                    .into_iter()
+                    .iter()
                     .any(|m| (*m).content || !("").is_empty().contains(&"ニョッキ！")),
             ),
             self.__base.long_message,
@@ -2927,15 +3546,15 @@ impl CogMatchFlowTest {
         );
     }
     pub async fn test_lobby_to_match_end_to_end(&mut self) {
-        let mut guild = FakeGuild();
-        let mut channel = FakeChannel(400, guild);
-        let mut host = FakeMember(1, guild);
-        let mut guest = FakeMember(2, guild);
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(400, guild, "game".to_string());
+        let mut host = FakeMember::new(1, guild, ());
+        let mut guest = FakeMember::new(2, guild, ());
         let mut cog = Nyokki(__XlateNamespace::new(vec![]));
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
         cog._sleep = clock.sleep;
-        let mut inter = FakeInteraction(host, channel);
+        let mut inter = FakeInteraction::new(host, channel, (), ());
         (cog.start_recruit(inter)).await;
         let mut panel = inter.response.sent[0 as usize].view;
         let mut buttons = panel

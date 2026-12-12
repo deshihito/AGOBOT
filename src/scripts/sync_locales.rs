@@ -27,7 +27,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3556,18 +3556,22 @@ pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
     let mut temporary = path.with_suffix(path.suffix + ".tmp");
     temporary.write_text(format!(
         "{}{}",
-        serde_json::to_string(&dict({
-            let mut __v = data
-                .iter()
-                .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                .collect::<Vec<_>>()
-                .clone();
-            __v.sort();
-            if false {
-                __v.reverse();
+        serde_json::to_string(
+            &{
+                let mut __v = data
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<_>>()
+                    .clone();
+                __v.sort();
+                if false {
+                    __v.reverse();
+                }
+                __v
             }
-            __v
-        }))
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>()
+        )
         .unwrap(),
         "\n"
     ));
@@ -3613,7 +3617,7 @@ pub async fn sync_target(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", key)))
                 .clone(),
         );
-        let mut translated = (client.translate(protected)).await;
+        let mut translated = (client.translate(protected, "ja", target, "text".to_string())).await;
         translated = restore(translated, tokens).trim().to_string();
         if !(!(translated).is_empty()) {
             __xlate_raise(

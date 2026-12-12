@@ -2,16 +2,10 @@
  "source": "core/game/clan/clan.py",
  "from": "python",
  "to": "rust",
- "total": 201,
- "full": 167,
- "partial": 22,
+ "total": 208,
+ "full": 172,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "core/game/clan/clan.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/clan/clan.py:30:0",
    "node": "Import",
@@ -73,13 +67,19 @@
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "core/game/clan/clan.py:578:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/game/clan/clan.py:580:32",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/clan/clan.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/clan/clan.py:24:0",
    "node": "Import",
@@ -181,6 +181,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_shared_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/clan/clan.py:578:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "core/game/clan/clan.py:590:8",

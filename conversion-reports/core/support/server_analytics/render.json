@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/render.py",
  "from": "python",
  "to": "rust",
- "total": 670,
- "full": 592,
- "partial": 25,
+ "total": 668,
+ "full": 589,
+ "partial": 26,
  "unsupported": [
   {
    "src": "core/support/server_analytics/render.py:19:0",
@@ -343,6 +343,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/server_analytics/render.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ACCENT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_analytics/render.py:43:0",

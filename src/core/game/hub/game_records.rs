@@ -393,7 +393,7 @@ fn __xlate_pyformat_str(__v: &str, __spec: &str) -> String {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/game_records.py:16:0)
+// import copy (mapped)
 
 // import json (mapped)
 

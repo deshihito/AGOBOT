@@ -3,32 +3,26 @@
  "from": "python",
  "to": "rust",
  "total": 313,
- "full": 287,
- "partial": 15,
+ "full": 286,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "core/game/gacha/gacha.py:24:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/gacha/gacha.py:152:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_roll_one` has unannotated parameter(s): rng"
+   "reason": "function _roll_one: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gacha/gacha.py:159:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `roll_characters` has unannotated parameter(s): rng"
+   "reason": "function roll_characters: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gacha/gacha.py:169:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `roll_pulls` has unannotated parameter(s): rng"
+   "reason": "function roll_pulls: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/game/gacha/gacha.py:202:20",
@@ -74,6 +68,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/gacha/gacha.py:24:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/gacha/gacha.py:25:0",
    "node": "Import",
@@ -139,6 +139,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "core/game/gacha/gacha.py:81:15",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/gacha/gacha.py:145:18",

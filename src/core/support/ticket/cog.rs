@@ -1,5 +1,7 @@
 //! /support から利用するチケットパネルとチケットルーム管理。
 
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -14,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1920,9 +1922,17 @@ pub fn __data_TICKET_DELETE_OPTIONS() -> &'static (i64, i64, i64, i64, i64) {
     DATA.get_or_init(|| (0, 3600, 86400, 3 * 86400, 7 * 86400))
 }
 
-pub fn __data_TICKET_DELETE_LABELS() -> &'static Value {
-    static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::json!({ 0: "無効", 3600: "1時間", 86400: "1日", 3 * 86400: "3日", 7 * 86400: "7日" }))
+pub fn __data_TICKET_DELETE_LABELS() -> &'static HashMap<i64, String> {
+    static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        HashMap::from([
+            (0, "無効"),
+            (3600, "1時間"),
+            (86400, "1日"),
+            (3 * 86400, "3日"),
+            (7 * 86400, "7日"),
+        ])
+    })
 }
 
 pub const MAX_TICKET_TYPES: i64 = 5;

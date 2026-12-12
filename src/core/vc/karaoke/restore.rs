@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -252,7 +252,7 @@ pub use crate::core::vc::voice_recv_patch::patch_voice_recv_client;
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 
-// UNIMPLEMENTED: project import `core.vc.karaoke.common` has unresolved symbol(s): * (core/vc/karaoke/restore.py:29:0)
+pub use crate::core::vc::karaoke::common::*;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

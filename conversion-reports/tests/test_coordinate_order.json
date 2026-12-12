@@ -2,7 +2,7 @@
  "source": "tests/test_coordinate_order.py",
  "from": "python",
  "to": "rust",
- "total": 314,
+ "total": 313,
  "full": 256,
  "partial": 7,
  "unsupported": [
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `generate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:66:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_coordinate_order.py:67:15",

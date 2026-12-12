@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2073,6 +2073,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::guild_registry::GuildRegistry;
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub rows: Option<Value>,
     pub set_calls: Vec<Value>,
@@ -2085,17 +2086,19 @@ impl FakeKV {
             set_calls: Vec::new(),
             delete_calls: Vec::new(),
         };
-        __this.rows = Some(serde_json::json!(
-            ({
-                let __v = (rows).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.rows = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this.set_calls = vec![];
         __this.delete_calls = vec![];
         __this
@@ -2111,6 +2114,7 @@ impl FakeKV {
 
 // UNIMPLEMENTED: function `fake_guild` has unannotated parameter(s): guild_id, name, member_count (tests/test_guild_registry.py:34:0)
 
+#[derive(Debug)]
 pub struct _ChannelType {
     pub value: Option<Value>,
 }
@@ -2244,7 +2248,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_writes_summary(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.record(fake_guild(123, "テスト鯖", 7))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((kv.set_calls).len() as i64) as i128),
@@ -2269,7 +2273,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_includes_structure_snapshot(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.record(rich_guild(123))).await;
         let mut value = __xlate_index(&kv.set_calls, 0 as i64)
             .get(1 as usize)
@@ -2369,7 +2373,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_without_structure_attributes_is_safe(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.record(fake_guild(456, "サーバー", 42))).await;
         let mut value = __xlate_index(&kv.set_calls, 0 as i64)
             .get(1 as usize)
@@ -2427,7 +2431,7 @@ impl GuildRegistryTest {
     pub async fn test_remove_deletes_key(&mut self) {
         let mut kv =
             FakeKV::new(serde_json::json!({ "123": HashMap::from([("name".to_string(), "x")]) }));
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.remove(123)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2454,7 +2458,7 @@ impl GuildRegistryTest {
         let mut kv = FakeKV::new(
             serde_json::json!({ "999": HashMap::from([("name".to_string(), "抜けた鯖")]) }),
         );
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.sync_all(vec![
             fake_guild(111, "サーバー", 42),
             fake_guild(222, "サーバー", 42),
@@ -2490,7 +2494,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_sync_all_skips_invalid_ids(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, ());
+        let mut registry = GuildRegistry::new(kv, None);
         (registry.sync_all(vec![
             __XlateNamespace::new(vec![
                 ("id".to_string(), serde_json::json!(true)),

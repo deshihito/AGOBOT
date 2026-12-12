@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2053,6 +2053,7 @@ pub use crate::core::general::ai::ai_input::AttachmentInputError;
 
 // UNIMPLEMENTED: project import `core.general.ai.ai_provider_router` has unresolved symbol(s): supports_images (tests/test_ai_input.py:6:0)
 
+#[derive(Debug)]
 pub struct FakeAttachment {
     pub filename: Option<Value>,
     pub content_type: Option<Value>,

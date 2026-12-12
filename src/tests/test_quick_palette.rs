@@ -21,7 +21,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2483,7 +2483,7 @@ impl QuickCommandFlowTest {
         todo!("UNIMPLEMENTED: method `run_quick` has unannotated parameter `cog`")
     }
     pub async fn test_unknown_action_replies_error(&mut self) {
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(serde_json::json!({}));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:no_such_action")).await;
         interaction
@@ -2494,14 +2494,14 @@ impl QuickCommandFlowTest {
     }
     pub async fn test_simple_action_dispatches_directly(&mut self) {
         let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(HashMap::from([("GeneralCog".to_string(), general)]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "general:status")).await;
         general.get_attr("dispatch_general").assert_awaited_once();
     }
     pub async fn test_required_param_action_enters_completion_flow(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut interaction = fake_interaction(42);
         (self.run_quick(cog, interaction, "vc:karaoke_start")).await;
         hub.get_attr("dispatch_voice_action").assert_not_awaited();
@@ -2535,7 +2535,7 @@ impl QuickCommandFlowTest {
     }
     pub async fn test_param_modal_submit_validates_and_dispatches(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut spec = registry().by_id("vc:karaoke_start");
         let mut missing = quick.missing_required_params(spec);
         let mut modal = quick.QuickParamModal(cog, spec, missing);
@@ -2549,7 +2549,7 @@ impl QuickCommandFlowTest {
         );
     }
     pub async fn test_autocomplete_callback_returns_choices(&mut self) {
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(serde_json::json!({}));
         let mut choices = (cog.quick_action_autocomplete(fake_interaction(42), "翻訳")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

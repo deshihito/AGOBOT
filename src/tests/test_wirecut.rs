@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2041,10 +2041,12 @@ impl WireCutGameTest {
         let mut real = game.rack(target2)[pos2];
         let mut wrong = (1..13)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|n| n != real)
             .map(|n| n)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut result2 = game.declare(actor2, target2, pos2, wrong);
@@ -2178,10 +2180,12 @@ impl WireCutGameTest {
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         let mut wrong = (1..13)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
+            .cloned()
             .filter(|n| n != game.rack(target)[pos])
             .map(|n| n)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         game.declare(actor, target, pos, wrong);

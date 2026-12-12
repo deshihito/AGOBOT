@@ -2,9 +2,9 @@
  "source": "tests/test_music_panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 409,
- "full": 322,
- "partial": 20,
+ "total": 407,
+ "full": 320,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_music_panel_v2.py:8:0",
@@ -187,12 +187,6 @@
    "reason": "return type of `_panel_state` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_music_panel_v2.py:114:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_music_panel_v2.py:130:8",
    "node": "Class",
    "rule": "py-class-data",
@@ -281,12 +275,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_spatial_panel` has no rule"
-  },
-  {
-   "src": "tests/test_music_panel_v2.py:184:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_music_panel_v2.py:201:8",
@@ -439,6 +427,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_panel_v2.py:114:22",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_music_panel_v2.py:116:23",

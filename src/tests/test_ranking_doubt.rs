@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -119,6 +119,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1949,7 +1979,8 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_ranking_doubt.py:6:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
 
 // project import `core.game.doubt.cog` resolved via crate::
 
@@ -2050,10 +2081,10 @@ impl DoubtRankingTest {
         party_ranking._shared = self.saved;
     }
     pub async fn test_winner_recorded_once(&mut self) {
-        let mut guild = FakeGuild(6);
-        let mut channel = FakeChannel(220, guild);
+        let mut guild = FakeGuild::new(6);
+        let mut channel = FakeChannel::new(220, guild, "game".to_string());
         let mut cog = doubt.Doubt(__XlateNamespace::new(vec![]));
-        let mut game = object();
+        let mut game = __XlateObject::new();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_ranking_doubt.py:22:8)
         (cog.declare_winner(channel, game, 3)).await;
         (cog.declare_winner(channel, game, 3)).await;

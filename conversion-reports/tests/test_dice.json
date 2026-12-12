@@ -2,7 +2,7 @@
  "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total": 317,
+ "total": 316,
  "full": 258,
  "partial": 3,
  "unsupported": [
@@ -83,12 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_dice.py:31:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_dice.py:33:21",

@@ -2,8 +2,8 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 905,
- "full": 781,
+ "total": 896,
+ "full": 774,
  "partial": 56,
  "unsupported": [
   {
@@ -47,18 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isabs` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:87:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/tools.py:87:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `subprocess.run` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:104:48",

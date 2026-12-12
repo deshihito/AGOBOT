@@ -166,9 +166,9 @@ pub const KEY: &str = "serverlog";
 
 pub fn main() {
     let mut FEATURE = Feature::new(
-        KEY,
-        "サーバーログ",
-        "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。",
+        KEY.to_string(),
+        "サーバーログ".to_string(),
+        "参加・退出、メッセージ削除、ロール/チャンネルの作成削除を記録します。".to_string(),
         80,
         "core.support.server_assist.features.serverlog".to_string(),
     );

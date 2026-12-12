@@ -2,8 +2,8 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 632,
- "full": 522,
+ "total": 629,
+ "full": 520,
  "partial": 18,
  "unsupported": [
   {
@@ -50,12 +50,6 @@
   },
   {
    "src": "tests/test_spatial_measured.py:50:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:51:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

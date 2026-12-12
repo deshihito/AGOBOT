@@ -2,8 +2,8 @@
  "source": "tests/test_koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 587,
- "full": 516,
+ "total": 591,
+ "full": 532,
  "partial": 12,
  "unsupported": [
   {
@@ -235,28 +235,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_koikoi.py:97:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:102:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_round` has no rule"
-  },
-  {
    "src": "tests/test_koikoi.py:104:51",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `cpu_choose_play` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:104:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_hand` has no rule"
   },
   {
    "src": "tests/test_koikoi.py:107:41",
@@ -265,64 +247,16 @@
    "reason": "unknown function `cpu_choose_capture` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:106:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choose_capture` has no rule"
-  },
-  {
    "src": "tests/test_koikoi.py:109:48",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `cpu_decide` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:109:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decide` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:110:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_koikoi.py:111:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_koikoi.py:114:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_koikoi.py:117:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:120:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_hand` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:123:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_hand` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:126:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_koikoi.py:130:40",
@@ -335,12 +269,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_koikoi.py:140:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play_hand` has no rule"
   },
   {
    "src": "tests/test_koikoi.py:141:8",

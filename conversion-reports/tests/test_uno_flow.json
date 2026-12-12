@@ -2,8 +2,8 @@
  "source": "tests/test_uno_flow.py",
  "from": "python",
  "to": "rust",
- "total": 624,
- "full": 517,
+ "total": 672,
+ "full": 580,
  "partial": 7,
  "unsupported": [
   {
@@ -15,26 +15,8 @@
   {
    "src": "tests/test_uno_flow.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_uno_flow.py:14:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_uno_flow.py:15:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_uno_flow.py:16:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_uno_flow.py:17:19",
@@ -77,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_uno_flow.py:46:46",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_uno_flow.py:47:8",
@@ -175,12 +151,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_uno_flow.py:70:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_uno_flow.py:71:14",
    "node": "Call",
    "rule": null,
@@ -265,24 +235,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_uno_flow.py:93:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_uno_flow.py:93:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new_game` has no rule"
-  },
-  {
-   "src": "tests/test_uno_flow.py:94:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_uno_flow.py:95:14",
    "node": "MethodCall",
    "rule": null,
@@ -343,18 +295,6 @@
    "reason": "method `send_game_panel` has no rule"
   },
   {
-   "src": "tests/test_uno_flow.py:113:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_uno_flow.py:114:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_uno_flow.py:115:14",
    "node": "MethodCall",
    "rule": null,
@@ -371,12 +311,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_uno_flow.py:119:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_uno_flow.py:120:14",
@@ -403,12 +337,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_uno_flow.py:125:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_uno_flow.py:126:14",
    "node": "MethodCall",
    "rule": null,
@@ -421,12 +349,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_uno_flow.py:131:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_uno_flow.py:132:34",
    "node": "Call",
    "rule": null,
@@ -437,12 +359,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.Permissions` has no rule"
-  },
-  {
-   "src": "tests/test_uno_flow.py:133:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_uno_flow.py:133:14",
@@ -581,12 +497,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_uno_flow.py:187:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_uno_flow.py:188:14",

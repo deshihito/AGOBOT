@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 30,
- "partial": 10,
+ "total": 87,
+ "full": 65,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_server_assist_tempvoice.py:9:0",
@@ -43,10 +43,16 @@
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_tempvoice.py:60:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_tempvoice.py:70:36",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_tempvoice.py:72:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `default_role` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist_tempvoice.py:76:0",
@@ -91,6 +97,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_tempvoice.py:60:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_tempvoice.py:64:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_tempvoice.py:12:15",

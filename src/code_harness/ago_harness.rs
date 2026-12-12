@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -196,7 +196,7 @@ fn __xlate_expandvars(__p: &str) -> String {
 
 // import sys (mapped)
 
-// UNIMPLEMENTED: import `harness.cli` has no Rust mapping (code-harness/ago_harness.py:8:0)
+// UNIMPLEMENTED: project import `harness.cli` has unresolved symbol(s): main (code-harness/ago_harness.py:8:0)
 
 pub fn main() {
     __xlate_install_exc_hook();

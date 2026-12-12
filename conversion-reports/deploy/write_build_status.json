@@ -2,28 +2,10 @@
  "source": "deploy/write_build_status.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 149,
+ "total": 177,
+ "full": 147,
  "partial": 19,
  "unsupported": [
-  {
-   "src": "deploy/write_build_status.py:33:28",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "deploy/write_build_status.py:32:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "deploy/write_build_status.py:32:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `subprocess.run` has no rule"
-  },
   {
    "src": "deploy/write_build_status.py:33:28",
    "node": "Starred",

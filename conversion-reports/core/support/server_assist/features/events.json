@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 125,
- "full": 68,
- "partial": 26,
+ "full": 66,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -283,6 +283,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:87:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:88:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SCHEDULED_DEFAULT_DURATION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/server_assist/features/events.py:89:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta_new_services.py",
  "from": "python",
  "to": "rust",
- "total": 270,
- "full": 201,
- "partial": 5,
+ "total": 273,
+ "full": 204,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta_new_services.py:5:0",
@@ -49,22 +49,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_disboard_rta_new_services.py:64:14",
-   "node": "BinOp",
-   "rule": "py-stdlib-datetime",
-   "reason": "binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
-  },
-  {
    "src": "tests/test_disboard_rta_new_services.py:65:16",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `detect_event` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_disboard_rta_new_services.py:69:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `timestamp` has no rule"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:73:8",
@@ -403,6 +391,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_disboard_rta_new_services.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `EVENT_AT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_disboard_rta_new_services.py:69:63",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive timestamp modelled in UTC"
   },
   {
    "src": "tests/test_disboard_rta_new_services.py:80:18",

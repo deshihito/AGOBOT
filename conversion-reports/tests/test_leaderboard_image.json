@@ -2,8 +2,8 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 214,
+ "total": 293,
+ "full": 212,
  "partial": 11,
  "unsupported": [
   {

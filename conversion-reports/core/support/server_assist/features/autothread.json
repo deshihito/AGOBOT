@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/autothread.py",
  "from": "python",
  "to": "rust",
- "total": 81,
+ "total": 82,
  "full": 56,
- "partial": 6,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/autothread.py:9:0",
@@ -113,12 +113,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `build_view` has unannotated parameter(s): cog"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:31:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_tasks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -157,6 +151,18 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "collections.OrderedDict lowered to Vec<(K, V)>"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:31:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_tasks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/server_assist/features/autothread.py:31:28",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

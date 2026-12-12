@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2043,9 +2043,9 @@ impl MajorityFinalResultTest {
         for uid in (1, 2, 3).into_iter() {
             session.add_player(uid);
         }
-        session.submit(1, "りんご");
-        session.submit(2, "りんご");
-        session.submit(3, "みかん");
+        session.submit(1, "りんご".to_string());
+        session.submit(2, "りんご".to_string());
+        session.submit(3, "みかん".to_string());
         let mut names = HashMap::from([(1, "Alice"), (2, "Bob"), (3, "Carol")]);
         let mut sent = vec![];
         async fn fake_send(kwargs: HashMap<String, Value>) {

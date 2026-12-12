@@ -2,21 +2,15 @@
  "source": "tests/test_giveaway.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 34,
- "partial": 14,
+ "total": 112,
+ "full": 79,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_giveaway.py:10:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_giveaway.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
   },
   {
    "src": "tests/test_giveaway.py:19:0",
@@ -43,10 +37,34 @@
    "reason": "function `member` has unannotated parameter(s): uid, roles, manage"
   },
   {
-   "src": "tests/test_giveaway.py:44:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_giveaway.py:47:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_giveaway.py:50:57",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:51:112",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_giveaway.py:58:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `new_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_giveaway.py:63:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `start` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_giveaway.py:69:0",
@@ -121,6 +139,30 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_giveaway.py:46:14",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_giveaway.py:50:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_giveaway.py:51:77",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_giveaway.py:54:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_giveaway.py:13:0",

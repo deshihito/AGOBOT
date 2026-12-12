@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 74,
- "full": 59,
- "partial": 5,
+ "full": 60,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/hoshi/cog.py:13:0",
@@ -28,19 +28,7 @@
    "src": "core/game/hoshi/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
-  },
-  {
-   "src": "core/game/hoshi/cog.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame"
-  },
-  {
-   "src": "core/game/hoshi/cog.py:35:99",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/hoshi/cog.py:40:0",
@@ -97,6 +85,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:35:99",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   }
  ],
  "llm_filled": 0,

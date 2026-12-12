@@ -2,16 +2,10 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 136,
- "full": 92,
- "partial": 24,
+ "total": 130,
+ "full": 89,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "code-harness/harness/web/app.py:28:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/web/app.py:33:0",
    "node": "Import",
@@ -53,24 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_http_json` has unannotated parameter(s): data, form"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:107:50",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:107:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/web/app.py:107:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `subprocess.run` has no rule"
   },
   {
    "src": "code-harness/harness/web/app.py:107:50",
@@ -151,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:28:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
   },
   {
    "src": "code-harness/harness/web/app.py:29:0",

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 60,
  "full": 25,
- "partial": 9,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/rta/settings.py:5:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.api_retry` has unresolved symbol(s): run_with_retry"
-  },
-  {
-   "src": "core/game/rta/settings.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.rta.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/game/rta/settings.py:19:0",
@@ -211,6 +205,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/rta/settings.py:18:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/game/rta/settings.py:27:0",

@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1767,7 +1767,7 @@ impl std::fmt::Display for __XlateModal {
 
 // import datetime (mapped)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/logs.py:7:0)
+pub use crate::core::support::common::*;
 
 pub use crate::core::support::messages::DESTINATION_UPDATE_FAILED;
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
@@ -1784,7 +1784,9 @@ impl ModerationActionToggle {
         let __base: __XlateButton =
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/logs.py:55:8)
+        // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/support/logs.py:55:8)
+        // UNIMPLEMENTED: assignment to discord UI .action attribute is unsupported (core/support/logs.py:55:8)
+        // UNIMPLEMENTED: assignment to discord UI .action_label attribute is unsupported (core/support/logs.py:55:8)
         __this.__base = {
             let __ui_0 = Some(todo!(
                 "UNIMPLEMENTED: discord UI method button_label has no rule"

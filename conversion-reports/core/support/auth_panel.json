@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 33,
  "full": 11,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/auth_panel.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/auth_panel.py:8:0",
    "node": "Class",
@@ -139,7 +133,14 @@
    "reason": "function `finish_auth_form` has unannotated parameter(s): interaction, answers"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/auth_panel.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

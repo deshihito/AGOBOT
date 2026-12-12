@@ -2,8 +2,8 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 173,
- "full": 143,
+ "total": 168,
+ "full": 139,
  "partial": 9,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/game/wirecut/cog.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/wirecut/cog.py:24:0",
@@ -83,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `remaining_numbers` has no rule"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:76:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rack` has no rule"
   },
   {
    "src": "core/game/wirecut/cog.py:76:45",

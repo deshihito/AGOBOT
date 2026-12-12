@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -117,6 +117,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1890,6 +1920,7 @@ pub use crate::core::vc::voice_media::FRAME_BYTES;
 
 // UNIMPLEMENTED: class FakeSource: field `frames` has no usable type annotation (from the __init__ parameter) (tests/test_voice_media.py:10:0)
 
+#[derive(Debug)]
 pub struct FakeVoiceClient {
     pub source: Option<Value>,
     pub play_calls: i64,
@@ -1915,6 +1946,7 @@ impl FakeVoiceClient {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeReceiveSink {
     pub packets: Vec<Value>,
     pub cleaned: bool,
@@ -2124,14 +2156,37 @@ impl SharedAudioSourceTest {
         let (mut gvc, mut transcription) = (FakeReceiveSink::new(), FakeReceiveSink::new());
         mux.add("gvc", gvc);
         mux.add("transcribe", transcription);
-        let mut packet = object();
-        let mut user = object();
+        let mut packet = __XlateObject::new();
+        let mut user = __XlateObject::new();
         mux.write(user, packet);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                gvc.packets
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Repr(format!("{:?}", user), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", packet), "object".to_string()),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                transcription
+                    .packets
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json(__pyv_5))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Repr(format!("{:?}", user), "object".to_string()),
+                __XlatePyVal::Repr(format!("{:?}", packet), "object".to_string()),
+            ])]),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(

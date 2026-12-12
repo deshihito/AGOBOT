@@ -2,8 +2,8 @@
  "source": "tests/test_seizon.py",
  "from": "python",
  "to": "rust",
- "total": 1195,
- "full": 1018,
+ "total": 1171,
+ "full": 994,
  "partial": 40,
  "unsupported": [
   {

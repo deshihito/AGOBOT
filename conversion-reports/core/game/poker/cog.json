@@ -2,9 +2,9 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 276,
- "full": 199,
- "partial": 37,
+ "total": 280,
+ "full": 203,
+ "partial": 39,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -22,7 +22,7 @@
    "src": "core/game/poker/cog.py:38:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, NEW_USER_BALANCE"
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "core/game/poker/cog.py:41:0",
@@ -169,12 +169,6 @@
    "reason": "return type of `entries` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/poker/cog.py:341:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "core/game/poker/cog.py:356:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -239,12 +233,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `setup` has unannotated parameter(s): bot"
-  },
-  {
-   "src": "core/game/poker/cog.py:49:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.SystemRandom` has no rule"
   }
  ],
  "partial_notes": [
@@ -301,6 +289,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:49:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_SHUFFLE_RNG` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/poker/cog.py:49:15",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "SystemRandom draws from /dev/urandom per call"
   },
   {
    "src": "core/game/poker/cog.py:150:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_weather.py",
  "from": "python",
  "to": "rust",
- "total": 631,
- "full": 523,
- "partial": 19,
+ "total": 665,
+ "full": 553,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_weather.py:14:0",
@@ -349,12 +349,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_weather.py:188:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_weather.py:203:19",
    "node": "MethodCall",
    "rule": null,
@@ -585,6 +579,18 @@
    "reason": "module-level data `FIXTURES` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tests/test_weather.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_weather.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `FETCHED` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_weather.py:28:0",
    "node": "Function",
    "rule": "return-type-inference",
@@ -619,6 +625,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_weather.py:188:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_weather.py:188:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_weather.py:228:8",

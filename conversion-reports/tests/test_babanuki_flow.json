@@ -2,8 +2,8 @@
  "source": "tests/test_babanuki_flow.py",
  "from": "python",
  "to": "rust",
- "total": 347,
- "full": 269,
+ "total": 350,
+ "full": 286,
  "partial": 14,
  "unsupported": [
   {
@@ -15,8 +15,8 @@
   {
    "src": "tests/test_babanuki_flow.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, real_sleep"
   },
   {
    "src": "tests/test_babanuki_flow.py:19:15",
@@ -67,12 +67,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:37:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:37:12",
    "node": "MethodCall",
    "rule": null,
@@ -115,12 +109,6 @@
    "reason": "method `index` has no rule"
   },
   {
-   "src": "tests/test_babanuki_flow.py:50:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:50:22",
    "node": "MethodCall",
    "rule": null,
@@ -151,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:55:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:55:8",
    "node": "MethodCall",
    "rule": null,
@@ -175,12 +157,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:64:8",
    "node": "Import",
    "rule": "project-import",
@@ -193,36 +169,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:70:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:71:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:72:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:72:54",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:72:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:73:19",
    "node": "Call",
    "rule": null,
@@ -233,18 +179,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `start` has unannotated parameter `joiners`"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:85:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:85:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:86:8",
@@ -269,12 +203,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:117:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:118:8",
@@ -343,12 +271,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_babanuki_flow.py:138:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_babanuki_flow.py:140:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -365,12 +287,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_babanuki_flow.py:148:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_babanuki_flow.py:150:8",

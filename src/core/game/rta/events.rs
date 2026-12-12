@@ -143,7 +143,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/events.py:16:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/events.py:18:0)
+pub use crate::core::game::rta::common::*;
 
 pub use crate::core::game::rta::common::DISBOARD_BOT_ID;
 pub use crate::core::game::rta::common::DISOKU_BOT_ID;

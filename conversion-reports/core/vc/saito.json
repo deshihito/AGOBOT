@@ -2,8 +2,8 @@
  "source": "core/vc/saito.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 19,
+ "total": 35,
+ "full": 15,
  "partial": 4,
  "unsupported": [
   {
@@ -69,8 +69,20 @@
   {
    "src": "core/vc/saito.py:91:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/vc/saito.py:91:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .guild_a attribute is unsupported"
+  },
+  {
+   "src": "core/vc/saito.py:91:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .guild_b attribute is unsupported"
   },
   {
    "src": "core/vc/saito.py:94:4",

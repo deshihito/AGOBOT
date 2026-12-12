@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1954,6 +1954,7 @@ pub const BOT_ID: i64 = 1;
 
 // UNIMPLEMENTED: function `_view_text` has unannotated parameter(s): view (tests/test_voice_session.py:47:0)
 
+#[derive(Debug)]
 pub struct FakeTextChannel {
     pub mention: String,
     pub plain_contents: Vec<Value>,
@@ -1964,7 +1965,9 @@ impl FakeTextChannel {
             mention: String::new(),
             plain_contents: Vec::new(),
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:65:8)
+        __this.id = channel_id;
+        __this.guild = guild;
+        __this.sent = vec![];
         __this.mention = format!("<#{}>", channel_id);
         __this.plain_contents = vec![];
         __this
@@ -1980,6 +1983,7 @@ impl FakeTextChannel {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeVC {
     pub disconnect_calls: i64,
     pub mode: String,
@@ -2000,8 +2004,11 @@ impl FakeVC {
             sink: None,
             playing: false,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:92:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:93:8)
+        __this.channel = Some(channel);
+        __this.guild = channel.guild;
+        __this.connected = true;
+        __this.listening = false;
+        __this.playing = false;
         __this.disconnect_calls = 0;
         __this.mode = "test".to_string();
         __this
@@ -2059,6 +2066,7 @@ impl FakeVC {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeVoiceChannel {
     pub members: Option<Value>,
     pub connect_calls: i64,
@@ -2069,7 +2077,9 @@ impl FakeVoiceChannel {
             members: None,
             connect_calls: 0i64,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:136:8)
+        __this.id = channel_id;
+        __this.guild = guild;
+        __this.name = format!("vc{}", __str_of(&channel_id));
         __this.members = Some(serde_json::json!(members
             .as_array()
             .into_iter()
@@ -2089,6 +2099,7 @@ impl FakeVoiceChannel {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeGuild {
     pub voice_client: Option<Value>,
     pub channels: Value,
@@ -2101,7 +2112,8 @@ impl FakeGuild {
             channels: serde_json::Value::Null,
             filesize_limit: 0i64,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_voice_session.py:149:8)
+        __this.id = guild_id;
+        __this.name = format!("guild{}", guild_id);
         __this.voice_client = None;
         __this.channels = serde_json::json!({});
         __this.filesize_limit = 8 * 1024 * 1024;
@@ -2120,6 +2132,7 @@ impl FakeGuild {
 
 // UNIMPLEMENTED: function `state` has unannotated parameter(s): channel (tests/test_voice_session.py:189:0)
 
+#[derive(Debug)]
 pub struct Recorder {
     pub reasons: Vec<Value>,
 }

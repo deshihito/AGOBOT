@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 197,
- "full": 152,
+ "full": 153,
  "partial": 10,
  "unsupported": [
   {
@@ -131,12 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:89:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
   },
   {
    "src": "tests/test_api_fast_html.py:93:18",

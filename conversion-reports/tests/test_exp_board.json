@@ -2,9 +2,9 @@
  "source": "tests/test_exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 519,
- "full": 410,
- "partial": 17,
+ "total": 518,
+ "full": 409,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_exp_board.py:11:0",
@@ -403,12 +403,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_exp_board.py:158:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_exp_board.py:158:14",
    "node": "MethodCall",
    "rule": null,
@@ -631,6 +625,12 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "tests/test_exp_board.py:122:21",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_exp_board.py:136:27",

@@ -157,6 +157,7 @@ pub fn _now_iso() -> String {
 
 // UNIMPLEMENTED: function `_guild_value` has unannotated parameter(s): guild (core/support/guild_registry.py:115:0)
 
+#[derive(Debug)]
 pub struct GuildRegistry {
     pub kv: Option<Value>,
     pub history_kv: Option<Value>,

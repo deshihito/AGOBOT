@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 13,
  "full": 4,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/levelup.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/levelup.py:9:0",
    "node": "Class",
@@ -61,7 +55,14 @@
    "reason": "function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/levelup.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

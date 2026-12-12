@@ -46,7 +46,7 @@
    "src": "core/game/jinrou/ai_fill.py:128:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fill_seats` has unannotated parameter(s): game, rng"
+   "reason": "function `fill_seats` has unannotated parameter(s): game"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:162:0",
@@ -130,7 +130,7 @@
    "src": "core/game/jinrou/ai_fill.py:409:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fallback_speech` has unannotated parameter(s): game, player_id, rng"
+   "reason": "function `fallback_speech` has unannotated parameter(s): game, player_id"
   },
   {
    "src": "core/game/jinrou/ai_fill.py:417:0",

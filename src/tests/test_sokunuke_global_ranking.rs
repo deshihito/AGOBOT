@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -245,6 +245,69 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -1918,6 +1981,11 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
+pub fn __data_SECTION() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::game::sokunuke_rta::cog::SECTION)
+}
+
 pub struct GlobalBestRecordsTest {
     pub __base: __XlateTestCase,
 }
@@ -2014,14 +2082,15 @@ impl AllSectionsTest {
         __errs
     }
     pub fn test_returns_only_matching_dict_sections_as_copies(&mut self) {
+        #[derive(Debug)]
         pub struct StubKV {}
         impl StubKV {
             pub fn load_local(&self) -> Value {
-                serde_json::json!({ "10": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![1])]), "other": HashMap::from([("x".to_string(), 1)]) }), "20": serde_json::json!({ SECTION: HashMap::from([("records".to_string(), vec![2])]) }), "30": serde_json::json!({ "other": serde_json::json!({  }) }), "40": HashMap::from([(SECTION, "not-a-dict")]) })
+                serde_json::json!({ "10": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![1])]), "other": HashMap::from([("x".to_string(), 1)]) }), "20": serde_json::json!({ __data_SECTION(): HashMap::from([("records".to_string(), vec![2])]) }), "30": serde_json::json!({ "other": serde_json::json!({  }) }), "40": HashMap::from([((__data_SECTION()).clone(), "not-a-dict")]) })
             }
         }
         let mut store = GuildSettings::new(StubKV());
-        let mut result = store.all_sections(SECTION);
+        let mut result = store.all_sections(__data_SECTION());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2032,6 +2101,7 @@ impl AllSectionsTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeStore {
     pub _by_guild: Option<Value>,
 }
@@ -2052,7 +2122,150 @@ impl FakeStore {
     }
 }
 
-// UNIMPLEMENTED: class GlobalLeaderboardTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_sokunuke_global_ranking.py:96:0)
+pub struct GlobalLeaderboardTest {
+    pub __base: __XlateTestCase,
+    pub store: FakeStore,
+}
+impl GlobalLeaderboardTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            store: FakeStore::new(serde_json::Value::Null),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_global_board_uses_all_guilds" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_global_board_uses_all_guilds()).await;
+                            });
+                        }),
+                        "test_global_board_empty" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_global_board_empty()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_global_board_uses_all_guilds" => {
+                            __xlate_catch_future(async {
+                                (self.test_global_board_uses_all_guilds()).await;
+                            })
+                            .await
+                        }
+                        "test_global_board_empty" => {
+                            __xlate_catch_future(async {
+                                (self.test_global_board_empty()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.store = FakeStore::new(
+            serde_json::json!({ "1": HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 30.0 })])]), "9": HashMap::from([("records".to_string(), vec![serde_json::json!({ "user_id": "2", "elapsed": 5.0 }), serde_json::json!({ "user_id": "3", "elapsed": 12.0 })])]) }),
+        );
+        let mut old = crate::core::support::guild_settings::get_store;
+        sokunuke_mod.guild_settings.get_store = || self.store;
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+    }
+    pub async fn test_global_board_uses_all_guilds(&mut self) {
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![
+            ("guild_id".to_string(), serde_json::json!(1)),
+            (
+                "user".to_string(),
+                serde_json::json!(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::json!(2)
+                )])),
+            ),
+            ("followup".to_string(), serde_json::json!(followup)),
+        ]);
+        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        let mut kwargs = followup.get_attr("send").await_args.kwargs;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut embed = kwargs["view"].panel.embed();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_global_board_empty(&mut self) {
+        self.store = FakeStore::new(
+            serde_json::json!({ "1": HashMap::from([("records".to_string(), vec![])]) }),
+        );
+        let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
+        let mut interaction = __XlateNamespace::new(vec![
+            ("guild_id".to_string(), serde_json::json!(1)),
+            (
+                "user".to_string(),
+                serde_json::json!(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::json!(2)
+                )])),
+            ),
+            ("followup".to_string(), serde_json::json!(followup)),
+        ]);
+        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        let mut kwargs = followup.get_attr("send").await_args.kwargs;
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut embed = kwargs["view"].panel.embed();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2092,7 +2305,6 @@ pub fn main() {
                 }
             };
         }
-        let mut SECTION = crate::core::game::sokunuke_rta::cog::SECTION;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);
@@ -2112,6 +2324,13 @@ pub fn main() {
                         (
                             "AllSectionsTest",
                             &["test_returns_only_matching_dict_sections_as_copies"],
+                        ),
+                        (
+                            "GlobalLeaderboardTest",
+                            &[
+                                "test_global_board_empty",
+                                "test_global_board_uses_all_guilds",
+                            ],
                         ),
                     ],
                 ) {
@@ -2386,6 +2605,211 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_broken_rows_are_skipped (tests.test_sokunuke_global_ranking.GlobalBestRecordsTest.test_broken_rows_are_skipped)", "tests.test_sokunuke_global_ranking.GlobalBestRecordsTest.test_broken_rows_are_skipped", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sokunuke_global_ranking",
+                "GlobalLeaderboardTest",
+                "test_global_board_empty",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_sokunuke_global_ranking",
+                "GlobalLeaderboardTest",
+                "test_global_board_uses_all_guilds",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sokunuke_global_ranking",
+                        "GlobalLeaderboardTest",
+                        "test_global_board_empty",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_global_board_empty (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_global_board_empty (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty)", "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GlobalLeaderboardTest::new();
+                        __ut_case.__base.test_id = "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_global_board_empty(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_global_board_empty (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty)", "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_empty", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_sokunuke_global_ranking",
+                        "GlobalLeaderboardTest",
+                        "test_global_board_uses_all_guilds",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_global_board_uses_all_guilds (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_global_board_uses_all_guilds (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds)", "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GlobalLeaderboardTest::new();
+                        __ut_case.__base.test_id = "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_global_board_uses_all_guilds(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_global_board_uses_all_guilds (tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds)", "tests.test_sokunuke_global_ranking.GlobalLeaderboardTest.test_global_board_uses_all_guilds", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2156,7 +2156,7 @@ impl AggregationTest {
         );
     }
     pub fn test_progress_within_unit_interval(&mut self) {
-        for axis in crate::core::general::exp::exp_board::AXES {
+        for axis in crate::core::general::exp::exp_board::AXES.into_iter() {
             for row in board.build_rows(sample_data(), axis, 100) {
                 todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
                 todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -2211,7 +2211,7 @@ impl PaginateTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        let mut data = serde_json::json!({ "1": serde_json::Value::Object((0..25).collect::<Vec<i64>>().into_iter().map(|i| (format!("{}", i), HashMap::from([("chat_exp".to_string(), 1000 - i), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) });
+        let mut data = serde_json::json!({ "1": serde_json::Value::Object((0..25).collect::<Vec<i64>>().iter().map(|i| (format!("{}", *i), HashMap::from([("chat_exp".to_string(), 1000 - *i), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) });
         self.rows = Some(serde_json::json!(board.build_rows(data, "chat", 1)));
     }
     pub fn test_pages_of_ten(&mut self) {
@@ -2343,14 +2343,14 @@ impl RivalTest {
 pub struct RenderTest {
     pub __base: __XlateTestCase,
     pub rows: Option<Value>,
-    pub names: Value,
+    pub names: HashMap<i64, String>,
 }
 impl RenderTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             rows: None,
-            names: serde_json::Value::Null,
+            names: std::collections::HashMap::new(),
         };
         __this
     }
@@ -2399,7 +2399,7 @@ impl RenderTest {
             "general",
             100
         )));
-        self.names = serde_json::json!({ 1: "さくら", 2: "たろう", 3: "さん" });
+        self.names = HashMap::from([(1, "さくら"), (2, "たろう"), (3, "さん")]);
     }
     pub fn test_board_first_page_has_podium_layout(&mut self) {
         let mut png = board.render_board_png(self.rows);
@@ -2415,7 +2415,7 @@ impl RenderTest {
         );
     }
     pub fn test_board_later_page_and_missing_avatars(&mut self) {
-        let mut rows = board.build_rows(serde_json::json!({ "1": serde_json::Value::Object((0..15).collect::<Vec<i64>>().into_iter().map(|i| (format!("{}", i), HashMap::from([("chat_exp".to_string(), 5000 - i * 10), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) }), "chat", 1);
+        let mut rows = board.build_rows(serde_json::json!({ "1": serde_json::Value::Object((0..15).collect::<Vec<i64>>().iter().map(|i| (format!("{}", *i), HashMap::from([("chat_exp".to_string(), 5000 - *i * 10), ("vc_exp".to_string(), 0)]))).collect::<serde_json::Map<_, _>>()) }), "chat", 1);
         let (mut page_rows, mut total, _) = board.paginate(rows, 1);
         let mut png = board.render_board_png(page_rows);
         let mut img = Image.open(io.BytesIO(png));
@@ -2443,7 +2443,7 @@ impl RenderTest {
             2,
             None,
         );
-        let mut img = Image.open(io.BytesIO(png));
+        let mut img = Image.open(__XlateBytesIO::new(png));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

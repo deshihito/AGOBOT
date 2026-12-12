@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1890,7 +1890,10 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_review.py:6:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_review.py:8:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot (tests/test_jinrou_review.py:8:0)
 
 // project import `core.game.jinrou.entry` resolved via crate::
 
@@ -1900,18 +1903,22 @@ fn __xlate_assert_count_eq(
 
 pub struct JinrouReviewTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub players: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub players: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl JinrouReviewTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            players: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            players: Vec::new(),
             cog: None,
         };
         __this
@@ -2022,13 +2029,13 @@ impl JinrouReviewTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(310, self.guild)));
-        self.players = Some(serde_json::json!((1..6)
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(310, self.guild, "game".to_string());
+        self.players = (1..6)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .iter()
+            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(jinrou.JinrouCog(FakeBot(self.channel))));
         let mut sb = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
         sb.start();
@@ -2205,7 +2212,7 @@ impl JinrouReviewTest {
             "村人".to_string(),
             "村人".to_string(),
         ]);
-        let mut other = FakeMember(99, FakeGuild(2));
+        let mut other = FakeMember::new(99, FakeGuild::new(2), "よそのサーバー");
         g.players.push(other);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_review.py:98:8)
         todo!(

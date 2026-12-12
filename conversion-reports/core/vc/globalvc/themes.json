@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 374,
- "full": 365,
+ "full": 366,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "core/vc/globalvc/themes.py:366:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
   {
    "src": "core/vc/globalvc/themes.py:369:0",
    "node": "Function",

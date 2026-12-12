@@ -2,9 +2,9 @@
  "source": "core/support/legacy.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 88,
- "partial": 7,
+ "total": 124,
+ "full": 101,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/support/legacy.py:18:0",
@@ -55,10 +55,10 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/legacy.py:70:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `voice_client` cannot be determined uniquely from its return statements"
+   "src": "core/support/legacy.py:72:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/legacy.py:75:4",
@@ -126,19 +126,25 @@
    "src": "core/support/legacy.py:53:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `guild` inferred as `Value`"
+   "reason": "return type of `guild` inferred as `()`"
   },
   {
    "src": "core/support/legacy.py:62:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `user` inferred as `Value`"
+   "reason": "return type of `user` inferred as `()`"
   },
   {
    "src": "core/support/legacy.py:66:4",
    "node": "Function",
    "rule": "return-type-inference",
-   "reason": "return type of `channel` inferred as `Value`"
+   "reason": "return type of `channel` inferred as `()`"
+  },
+  {
+   "src": "core/support/legacy.py:70:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `voice_client` inferred as `()`"
   }
  ],
  "llm_filled": 0,

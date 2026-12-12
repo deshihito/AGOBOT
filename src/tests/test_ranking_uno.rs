@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1886,7 +1886,10 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_ranking_uno.py:5:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot (tests/test_ranking_uno.py:5:0)
 
 // project import `core.game.uno.cog` resolved via crate::
 
@@ -1895,9 +1898,9 @@ fn __xlate_assert_count_eq(
 pub struct UnoRankingTest {
     pub __base: __XlateTestCase,
     pub saved: Option<Value>,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub players: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub players: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl UnoRankingTest {
@@ -1905,9 +1908,13 @@ impl UnoRankingTest {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             saved: None,
-            guild: None,
-            channel: None,
-            players: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            players: Vec::new(),
             cog: None,
         };
         __this
@@ -1990,12 +1997,12 @@ impl UnoRankingTest {
     pub async fn asyncSetUp(&mut self) {
         self.saved = Some(serde_json::json!(party_ranking._shared));
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        self.guild = Some(serde_json::json!(FakeGuild(5)));
-        self.channel = Some(serde_json::json!(FakeChannel(210, self.guild)));
-        self.players = Some(serde_json::json!((1, 2)
+        self.guild = FakeGuild::new(5);
+        self.channel = FakeChannel::new(210, self.guild, "game".to_string());
+        self.players = (1, 2)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(uno.Uno(FakeBot(self.channel))));
     }
     pub async fn asyncTearDown(&mut self) {

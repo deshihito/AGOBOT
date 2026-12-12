@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 332,
- "full": 285,
+ "full": 291,
  "partial": 7,
  "unsupported": [
   {
@@ -21,32 +21,14 @@
   {
    "src": "tests/test_jinrou_review.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot"
   },
   {
    "src": "tests/test_jinrou_review.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `view_text` has unannotated parameter(s): view"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:19:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:20:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:21:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_review.py:22:19",
@@ -215,24 +197,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:96:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:96:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_review.py:96:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_review.py:98:8",

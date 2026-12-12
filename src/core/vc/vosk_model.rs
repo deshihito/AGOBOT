@@ -130,11 +130,32 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.vc.vosk_model"))
 }
 
+pub fn __data_MODEL_MISSING_MESSAGE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| format!("{}{}", FAILED, " 音声認識モデルが入っていません。Bot のフォルダに Vosk の日本語モデル（`model` フォルダ）を置いてから、もう一度試してください。"))
+}
+
+pub fn __data_VOSK_MISSING_MESSAGE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        format!(
+            "{}{}",
+            FAILED, " 音声認識ライブラリ（vosk）が入っていません。"
+        )
+    })
+}
+
+pub fn __data_MODEL_LOAD_FAILED_MESSAGE() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        format!(
+            "{}{}",
+            FAILED,
+            " 音声認識モデルを読み込めませんでした。`model` フォルダの中身を確認してください。"
+        )
+    })
+}
+
 // UNIMPLEMENTED: function `ensure_model` has unannotated parameter(s): holder, model_cls (core/vc/vosk_model.py:21:0)
 
-pub fn main() {
-    let mut MODEL_MISSING_MESSAGE = FAILED + " 音声認識モデルが入っていません。Bot のフォルダに Vosk の日本語モデル（`model` フォルダ）を置いてから、もう一度試してください。";
-    let mut VOSK_MISSING_MESSAGE = FAILED + " 音声認識ライブラリ（vosk）が入っていません。";
-    let mut MODEL_LOAD_FAILED_MESSAGE = FAILED
-        + " 音声認識モデルを読み込めませんでした。`model` フォルダの中身を確認してください。";
-}
+fn main() {}

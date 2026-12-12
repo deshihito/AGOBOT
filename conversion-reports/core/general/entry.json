@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 111,
  "full": 57,
- "partial": 17,
+ "partial": 33,
  "unsupported": [
   {
    "src": "core/general/entry.py:25:0",
@@ -61,106 +61,10 @@
    "reason": "project import `core.general.optout_ui` has unresolved symbol(s): OptOutSettingsView"
   },
   {
-   "src": "core/general/entry.py:49:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.common` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:50:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.exp.exp` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:51:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.exp.levelup` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:52:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:53:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_styles` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:54:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_cards` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:55:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_line` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:56:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.meme` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:57:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.fast_html` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:58:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.story54` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:59:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.miq.miq_ui` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:64:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.shortcuts` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:65:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.panel` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:66:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.translation` has unresolved symbol(s): *"
-  },
-  {
-   "src": "core/general/entry.py:67:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.exp.exp_ui` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/general/entry.py:68:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.server_ranking.ui` has unresolved symbol(s): ServerRankingView"
-  },
-  {
-   "src": "core/general/entry.py:69:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.ai_ui` has unresolved symbol(s): *"
   },
   {
    "src": "core/general/entry.py:70:0",
@@ -307,6 +211,102 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/entry.py:49:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:50:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:51:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:52:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:53:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:54:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:55:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:56:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:57:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:58:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:59:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:64:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:65:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:66:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:67:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/entry.py:69:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/general/entry.py:97:31",

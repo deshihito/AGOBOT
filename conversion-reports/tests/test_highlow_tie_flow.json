@@ -2,16 +2,10 @@
  "source": "tests/test_highlow_tie_flow.py",
  "from": "python",
  "to": "rust",
- "total": 130,
- "full": 97,
+ "total": 135,
+ "full": 112,
  "partial": 2,
  "unsupported": [
-  {
-   "src": "tests/test_highlow_tie_flow.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
   {
    "src": "tests/test_highlow_tie_flow.py:8:0",
    "node": "Import",
@@ -23,24 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:25:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:26:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:27:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:28:19",
@@ -85,18 +61,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_highlow_tie_flow.py:52:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:52:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_highlow_tie_flow.py:53:14",
    "node": "MethodCall",
    "rule": null,
@@ -109,18 +73,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_highlow_tie_flow.py:56:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:56:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_highlow_tie_flow.py:57:14",
    "node": "MethodCall",
    "rule": null,
@@ -131,18 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:62:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:62:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:63:14",

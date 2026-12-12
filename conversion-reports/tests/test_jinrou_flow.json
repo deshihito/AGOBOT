@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_flow.py",
  "from": "python",
  "to": "rust",
- "total": 343,
- "full": 267,
- "partial": 7,
+ "total": 357,
+ "full": 298,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_jinrou_flow.py:8:0",
@@ -15,26 +15,8 @@
   {
    "src": "tests/test_jinrou_flow.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:17:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:18:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:19:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_jinrou_flow.py:20:19",
@@ -85,34 +67,10 @@
    "reason": "method `say` has unannotated parameter `member`"
   },
   {
-   "src": "tests/test_jinrou_flow.py:44:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:44:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `started_game` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:46:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:56:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:56:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `started_game` has no rule"
   },
   {
    "src": "tests/test_jinrou_flow.py:57:8",
@@ -127,18 +85,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_jinrou_flow.py:67:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:67:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `started_game` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:68:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -149,24 +95,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:72:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:72:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `started_game` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:73:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_flow.py:74:8",
@@ -211,40 +139,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_flow.py:97:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:97:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:100:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:100:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `started_game` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:106:35",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:111:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_flow.py:112:14",
@@ -257,12 +155,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:115:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.JinrouGame` has no rule"
   },
   {
    "src": "tests/test_jinrou_flow.py:116:27",
@@ -307,12 +199,6 @@
    "reason": "module function `jinrou.ReplayView` has no rule"
   },
   {
-   "src": "tests/test_jinrou_flow.py:135:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:136:14",
    "node": "Call",
    "rule": null,
@@ -323,12 +209,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:139:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_flow.py:140:14",
@@ -379,22 +259,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_jinrou_flow.py:153:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `jinrou.JinrouGame` has no rule"
-  },
-  {
    "src": "tests/test_jinrou_flow.py:155:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_jinrou_flow.py:156:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_jinrou_flow.py:157:14",
@@ -435,7 +303,37 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_jinrou_flow.py:44:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "tests/test_jinrou_flow.py:45:32",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_flow.py:56:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_flow.py:67:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_flow.py:72:38",
+   "node": "SetLit",
+   "rule": "py-set",
+   "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_jinrou_flow.py:100:38",
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"

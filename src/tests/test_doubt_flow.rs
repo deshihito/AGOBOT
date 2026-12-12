@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -96,6 +96,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1888,24 +1896,33 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_doubt_flow.py:7:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeChatMessage;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, choose, real_sleep (tests/test_doubt_flow.py:7:0)
 
 // project import `core.game.doubt.cog` resolved via crate::
 
 pub struct DoubtFlowTest {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub players: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub players: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl DoubtFlowTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
-            players: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            players: Vec::new(),
             cog: None,
         };
         __this
@@ -2097,12 +2114,12 @@ impl DoubtFlowTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(100, self.guild)));
-        self.players = Some(serde_json::json!((1, 2, 3)
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(100, self.guild, "game".to_string());
+        self.players = (1, 2, 3)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(doubt.Doubt(FakeBot(self.channel))));
     }
     pub fn ctx<__T0>(&mut self, __arg0: __T0) {
@@ -2134,7 +2151,7 @@ impl DoubtFlowTest {
         (self
             .cog
             .start_game
-            .callback(self.cog, self.ctx(self.players[1 as usize])))
+            .callback(self.cog, self.ctx(__xlate_index(&self.players, 1 as i64))))
         .await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2222,7 +2239,8 @@ impl DoubtFlowTest {
             vec!["[H-2]".to_string()],
             vec!["[D-4]".to_string()],
         ]);
-        let mut inter = FakeInteraction(self.players[0 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (press(doubt.GameControlView(game, self.cog), "play", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2238,7 +2256,8 @@ impl DoubtFlowTest {
             vec!["[D-1]".to_string()],
             vec!["[D-2]".to_string()],
         ]);
-        let mut inter = FakeInteraction(self.players[0 as usize], self.channel);
+        let mut inter =
+            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
         (press(doubt.GameControlView(game, self.cog), "play", inter)).await;
         let mut view = inter.response.sent[0 as usize].view;
         let mut values =
@@ -2248,8 +2267,8 @@ impl DoubtFlowTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(view.children.into_iter().all(|s| {
-                let __cmp_0 = (((*s).options).len() as i64);
-                (1 <= __cmp_0) && (__cmp_0 <= 25)
+                let __cmp_6 = (((*s).options).len() as i64);
+                (1 <= __cmp_6) && (__cmp_6 <= 25)
             })),
             self.__base.long_message,
             None,
@@ -2282,7 +2301,7 @@ impl DoubtFlowTest {
             __xlate_assert_eq(
                 __XlatePyVal::List(
                     hand.iter()
-                        .map(|__pyv_2| __XlatePyVal::Str(__pyv_2.to_string()))
+                        .map(|__pyv_8| __XlatePyVal::Str(__pyv_8.to_string()))
                         .collect(),
                 ),
                 __XlatePyVal::List(
@@ -2300,7 +2319,7 @@ impl DoubtFlowTest {
                         __v
                     }
                     .iter()
-                    .map(|__pyv_4| __XlatePyVal::Str(__pyv_4.to_string()))
+                    .map(|__pyv_10| __XlatePyVal::Str(__pyv_10.to_string()))
                     .collect(),
                 ),
                 self.__base.long_message,

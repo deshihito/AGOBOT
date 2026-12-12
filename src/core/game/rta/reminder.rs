@@ -141,7 +141,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/reminder.py:15:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/reminder.py:17:0)
+pub use crate::core::game::rta::common::*;
 
 pub use crate::core::game::rta::common::DEFAULT_SEND_LEAD;
 pub use crate::core::game::rta::common::MAX_SEND_ATTEMPTS;

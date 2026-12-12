@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2469,7 +2469,7 @@ impl GvcDeleteTest {
     }
     // UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): ctx (tests/test_pay_gvc.py:298:4)
     pub fn make_room(&mut self) {
-        let mut owner = self.ctx(1, 100);
+        let mut owner = self.ctx(1, 100, false);
         __xlate_block_on(
             self.cog
                 ._room_create_impl(Responder::new(owner), "lobby", 0, "", ""),
@@ -2484,30 +2484,30 @@ impl GvcDeleteTest {
     }
     pub fn test_admin_of_another_server_is_refused(&mut self) {
         self.make_room();
-        let mut other_admin = self.ctx(2, 200);
-        self.delete(other_admin);
+        let mut other_admin = self.ctx(2, 200, true);
+        self.delete(other_admin, "lobby".to_string());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_member_of_owner_server_without_permission_is_refused(&mut self) {
         self.make_room();
-        let mut member = self.ctx(3, 100);
-        self.delete(member);
+        let mut member = self.ctx(3, 100, false);
+        self.delete(member, "lobby".to_string());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_owner_can_delete_even_from_another_server(&mut self) {
         self.make_room();
-        let mut owner = self.ctx(1, 200);
-        self.delete(owner);
+        let mut owner = self.ctx(1, 200, false);
+        self.delete(owner, "lobby".to_string());
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_admin_of_owner_server_can_delete(&mut self) {
         self.make_room();
-        let mut admin = self.ctx(4, 100);
-        self.delete(admin);
+        let mut admin = self.ctx(4, 100, true);
+        self.delete(admin, "lobby".to_string());
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

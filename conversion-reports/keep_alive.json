@@ -2,21 +2,15 @@
  "source": "keep_alive.py",
  "from": "python",
  "to": "rust",
- "total": 465,
- "full": 359,
- "partial": 35,
+ "total": 463,
+ "full": 360,
+ "partial": 40,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `concurrent.futures` has no Rust mapping"
-  },
-  {
-   "src": "keep_alive.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
   },
   {
    "src": "keep_alive.py:22:0",
@@ -253,18 +247,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "keep_alive.py:336:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "keep_alive.py:336:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
    "src": "keep_alive.py:340:4",
    "node": "With",
    "rule": "py-with",
@@ -313,40 +295,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "keep_alive.py:549:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "keep_alive.py:550:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
-   "src": "keep_alive.py:551:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
    "src": "keep_alive.py:553:33",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stat` has no rule"
-  },
-  {
-   "src": "keep_alive.py:554:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "keep_alive.py:554:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.rmtree` has no rule"
   },
   {
    "src": "keep_alive.py:560:4",
@@ -489,6 +441,12 @@
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "keep_alive.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "keep_alive.py:15:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -607,6 +565,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "keep_alive.py:550:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
    "src": "keep_alive.py:550:12",

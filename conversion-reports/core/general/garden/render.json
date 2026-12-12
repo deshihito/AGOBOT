@@ -34,25 +34,25 @@
    "src": "core/general/garden/render.py:89:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_sprout` has unannotated parameter(s): draw, rng"
+   "reason": "function `_draw_sprout` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/garden/render.py:97:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_grass` has unannotated parameter(s): draw, rng"
+   "reason": "function `_draw_grass` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/garden/render.py:115:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_tree` has unannotated parameter(s): draw, rng"
+   "reason": "function `_draw_tree` has unannotated parameter(s): draw"
   },
   {
    "src": "core/general/garden/render.py:167:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw, rng, plant"
+   "reason": "function `_draw_bonsai` has unannotated parameter(s): draw, plant"
   },
   {
    "src": "core/general/garden/render.py:205:0",

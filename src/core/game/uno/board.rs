@@ -38,7 +38,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -460,7 +460,14 @@ pub fn board_height(player_count: i64) -> i64 {
 // UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img, players (core/game/uno/board.py:327:0)
 
 pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
-    playable = (playable).is_some() || std::collections::HashSet::new();
+    playable = {
+        let __v = (playable).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            std::collections::HashSet::new()
+        }
+    };
     let mut per_row = 8;
     let (mut card_w, mut card_h, mut gap) = (118, 165, 10);
     let mut pad = 20;

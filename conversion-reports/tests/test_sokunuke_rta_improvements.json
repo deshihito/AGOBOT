@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 1153,
- "full": 869,
- "partial": 116,
+ "total": 1169,
+ "full": 886,
+ "partial": 117,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -667,18 +667,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:352:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:352:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_guild` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:353:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1045,6 +1033,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:35:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECTION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:38:0",

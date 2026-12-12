@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2138,7 +2138,7 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
             format!("{}", format!("レベル報酬は最大{}件です。", MAX_REWARDS)),
         );
     }
-    dict({
+    {
         let mut __v = rewards
             .iter()
             .map(|(__k, __v)| (__k.clone(), __v.clone()))
@@ -2154,7 +2154,9 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
             __v.reverse();
         }
         __v
-    })
+    }
+    .into_iter()
+    .collect::<std::collections::HashMap<_, _>>()
 }
 
 #[derive(Clone)]
@@ -2252,9 +2254,9 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FEATURE = Feature::new(
-            KEY,
-            "レベル報酬",
-            "既存EXPのレベルに応じて、ロールを自動付与します。",
+            KEY.to_string(),
+            "レベル報酬".to_string(),
+            "既存EXPのレベルに応じて、ロールを自動付与します。".to_string(),
             40,
             "core.support.server_assist.features.leveling".to_string(),
         );

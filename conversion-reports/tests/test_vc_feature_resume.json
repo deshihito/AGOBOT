@@ -2,9 +2,9 @@
  "source": "tests/test_vc_feature_resume.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 127,
- "partial": 23,
+ "total": 187,
+ "full": 141,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:21:0",
@@ -25,22 +25,10 @@
    "reason": "field `guild_permissions` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:51:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_vc_feature_resume.py:61:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:71:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_vc_feature_resume.py:82:4",
@@ -67,22 +55,10 @@
    "reason": "method `move_to` has unannotated parameter `channel`"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:105:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_vc_feature_resume.py:109:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `connect` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:118:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_vc_feature_resume.py:123:4",
@@ -103,12 +79,6 @@
    "reason": "function `make_bot` has unannotated parameter(s): guilds, channels"
   },
   {
-   "src": "tests/test_vc_feature_resume.py:142:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
-  {
    "src": "tests/test_vc_feature_resume.py:144:21",
    "node": "MethodCall",
    "rule": null,
@@ -119,12 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:148:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_vc_feature_resume.py:151:0",
@@ -265,6 +229,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_vc_feature_resume.py:142:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_vc_feature_resume.py:24:20",

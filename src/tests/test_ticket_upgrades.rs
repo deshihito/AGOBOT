@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1894,8 +1894,10 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_ticket_upgrades.py:8:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, TicketRoomView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types (tests/test_ticket_upgrades.py:10:0)
+pub use crate::core::support::ticket::cog::TicketRoomView;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TicketCog, TicketPanelView, build_transcript, format_ticket_types, get_ticket_settings, parse_ticket_types (tests/test_ticket_upgrades.py:10:0)
 
+#[derive(Debug)]
 pub struct _FakeStore {
     pub raw: Option<Value>,
 }
@@ -2079,7 +2081,7 @@ impl TranscriptTests {
     pub fn test_build_transcript_lines(&mut self) {
         let mut text = build_transcript(
             vec![
-                self._message("あおい", "助けてください"),
+                self._message("あおい", "助けてください", ()),
                 self._message(
                     "運営",
                     "確認します",
@@ -2146,7 +2148,7 @@ impl UpgradeViewShapeTests {
         );
     }
     pub fn test_room_view_assignable(&mut self) {
-        let mut ids = TicketRoomView(42)
+        let mut ids = TicketRoomView::new(42, false, true)
             .children
             .into_iter()
             .map(|child| child.custom_id)
@@ -2154,7 +2156,7 @@ impl UpgradeViewShapeTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut closed_ids = TicketRoomView(42)
+        let mut closed_ids = TicketRoomView::new(42, true, true)
             .children
             .into_iter()
             .map(|child| child.custom_id)

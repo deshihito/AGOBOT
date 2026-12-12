@@ -9,16 +9,6 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -33,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2143,7 +2133,7 @@ impl SupportPanelPagingTest {
         let mut ids = view
             .children
             .into_iter()
-            .filter(|item| __truthy(&getattr(item, "custom_id", ())))
+            .filter(|item| getattr(item, "custom_id", ()))
             .map(|item| item.custom_id)
             .collect::<std::collections::HashSet<_>>();
         todo!(

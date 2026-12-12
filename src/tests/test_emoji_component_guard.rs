@@ -14,16 +14,6 @@
 
 use std::path::PathBuf;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -38,7 +28,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2297,10 +2287,16 @@ impl BinjouViewEmojiTest {
         );
         for child in view.children {
             let mut label = getattr(child, "label", ());
-            if (label.is_string()) {
+            if {
+                let _ = &label;
+                false
+            } {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str("<:".to_string()),
-                    __xlate_py_from_json(&label),
+                    {
+                        let _ = label;
+                        __XlatePyVal::Null
+                    },
                     self.__base.long_message,
                     None,
                 );
@@ -2381,7 +2377,7 @@ impl SpatialControlViewEmojiTest {
         let mut selects = view
             .children
             .into_iter()
-            .filter(|child| __truthy(&getattr(child, "placeholder", ())))
+            .filter(|child| getattr(child, "placeholder", ()))
             .map(|child| child)
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

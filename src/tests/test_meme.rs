@@ -25,7 +25,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -105,6 +105,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2223,16 +2315,21 @@ impl RenderMemeTest {
     }
     pub fn test_returns_png_and_draws_text(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
-        let mut data = g.render_meme_png(base, "上テキスト", "下テキスト");
-        let mut img = Image.open(io.BytesIO(data));
+        let mut data = crate::core::general::meme::render_meme_png(
+            base,
+            "上テキスト".to_string(),
+            "下テキスト".to_string(),
+            self.font_path,
+        );
+        let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut rendered = Image.open(io.BytesIO(data)).convert("RGB");
-        let mut base_img = Image.open(io.BytesIO(base)).convert("RGB");
+        let mut rendered = Image.open(__XlateBytesIO::new(data)).convert("RGB");
+        let mut base_img = Image.open(__XlateBytesIO::new(base)).convert("RGB");
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         let mut px = rendered.load();
         let mut whites =
@@ -2250,14 +2347,20 @@ impl RenderMemeTest {
     pub fn test_top_only_and_bottom_only(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         for (top, bottom) in (("上だけ", ""), ("", "下だけ")).into_iter() {
-            let mut data = g.render_meme_png(base, top, bottom);
+            let mut data =
+                crate::core::general::meme::render_meme_png(base, top, bottom, self.font_path);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_both_texts_empty_raise(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let __ut_res_0 = __xlate_catch(|| {
-            g.render_meme_png(base, "", "");
+            crate::core::general::meme::render_meme_png(
+                base,
+                "".to_string(),
+                "".to_string(),
+                self.font_path,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_0,
@@ -2268,7 +2371,7 @@ impl RenderMemeTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            g.render_meme_png(base, "  ", ());
+            crate::core::general::meme::render_meme_png(base, "  ".to_string(), (), self.font_path);
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2281,12 +2384,13 @@ impl RenderMemeTest {
     }
     pub fn test_invalid_image_raises(&mut self) {
         let __ut_res_2 = __xlate_catch(|| {
-            g.render_meme_png(
+            crate::core::general::meme::render_meme_png(
                 vec![
                     110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8,
                 ],
-                "上",
-                "",
+                "上".to_string(),
+                "".to_string(),
+                self.font_path,
             );
         });
         let _ = __xlate_check_raises(
@@ -2298,7 +2402,12 @@ impl RenderMemeTest {
             None,
         );
         let __ut_res_3 = __xlate_catch(|| {
-            g.render_meme_png((), "上", "");
+            crate::core::general::meme::render_meme_png(
+                None,
+                "上".to_string(),
+                "".to_string(),
+                self.font_path,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_3,
@@ -2311,8 +2420,13 @@ impl RenderMemeTest {
     }
     pub fn test_large_image_is_scaled_down(&mut self) {
         let mut base = _image_bytes((2400, 1800), (70, 130, 200));
-        let mut data = g.render_meme_png(base, "大きい画像", "縮小される");
-        let mut img = Image.open(io.BytesIO(data));
+        let mut data = crate::core::general::meme::render_meme_png(
+            base,
+            "大きい画像".to_string(),
+            "縮小される".to_string(),
+            self.font_path,
+        );
+        let mut img = Image.open(__XlateBytesIO::new(data));
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2321,8 +2435,13 @@ impl RenderMemeTest {
     }
     pub fn test_small_image_is_upscaled_at_most_double(&mut self) {
         let mut base = _image_bytes((100, 80), (70, 130, 200));
-        let mut data = g.render_meme_png(base, "小さい", "");
-        let mut img = Image.open(io.BytesIO(data));
+        let mut data = crate::core::general::meme::render_meme_png(
+            base,
+            "小さい".to_string(),
+            "".to_string(),
+            self.font_path,
+        );
+        let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2331,8 +2450,13 @@ impl RenderMemeTest {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let mut long_top = "これはとても長いテキストです" * 20;
         let mut long_bottom = "abcdefghijklmnopqrstuvwxyz" * 20;
-        let mut data = g.render_meme_png(base, long_top, long_bottom);
-        let mut img = Image.open(io.BytesIO(data));
+        let mut data = crate::core::general::meme::render_meme_png(
+            base,
+            long_top.to_string(),
+            long_bottom.to_string(),
+            self.font_path,
+        );
+        let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2341,9 +2465,25 @@ impl RenderMemeTest {
         );
     }
     pub fn test_text_is_truncated_to_limit(&mut self) {
-        let mut cleaned = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-        let mut data = g.render_meme_png(_image_bytes((800, 600), (70, 130, 200)), "あ" * 300, "");
+        let mut cleaned = __xlate_slice_str(
+            &crate::core::general::miq::miq::_miq_clean_text("あ" * 300),
+            None,
+            Some(crate::core::general::meme::MEME_MAX_TEXT as i64),
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(((cleaned).chars().count() as i64) as i128),
+            __XlatePyVal::Int((crate::core::general::meme::MEME_MAX_TEXT) as i128),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
+        let mut data = crate::core::general::meme::render_meme_png(
+            _image_bytes((800, 600), (70, 130, 200)),
+            "あ" * 300.to_string(),
+            "".to_string(),
+            self.font_path,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2353,8 +2493,13 @@ impl RenderMemeTest {
         let mut frame2 = Image.new("RGB", (200, 150), (60, 60, 200));
         let mut buf = __XlateBytesIO::new(Vec::new());
         frame1.save(buf, "GIF");
-        let mut data = g.render_meme_png(buf.getvalue(), "GIF", "");
-        let mut img = Image.open(io.BytesIO(data));
+        let mut data = crate::core::general::meme::render_meme_png(
+            buf.getvalue(),
+            "GIF".to_string(),
+            "".to_string(),
+            self.font_path,
+        );
+        let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2403,8 +2548,20 @@ impl MemeFontTest {
         __errs
     }
     pub fn test_meme_font_path_found(&mut self) {
-        let mut path = g._meme_font_path();
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        let mut path = crate::core::general::meme::_meme_font_path();
+        {
+            let __v = match &path {
+                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         __xlate_assert_true(
             __XlatePyVal::Bool(std::path::Path::new(&path).exists()),
             self.__base.long_message,
@@ -2524,8 +2681,13 @@ impl MemeRegistryTest {
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut values = g.GENERAL_ACTIONS["make_image"]
-            .into_iter()
+        let mut values = crate::core::general::common::GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "make_image")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, value) = __comp_item.clone();
                 Some(value)

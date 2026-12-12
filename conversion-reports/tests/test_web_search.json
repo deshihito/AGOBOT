@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 325,
- "full": 286,
- "partial": 8,
+ "full": 285,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_web_search.py:3:0",
@@ -185,15 +185,21 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `close` has no rule"
+  }
+ ],
+ "partial_notes": [
+  {
+   "src": "tests/test_web_search.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_UNSET` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "tests/test_web_search.py:14:9",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  }
- ],
- "partial_notes": [
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
   {
    "src": "tests/test_web_search.py:32:0",
    "node": "Class",

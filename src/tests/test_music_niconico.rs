@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1988,7 +1988,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): niconico_url_kind (tests/test_music_niconico.py:17:0)
+pub use crate::core::vc::music::common::niconico_url_kind;
 
 pub struct NiconicoUrlKindTest {
     pub __base: __XlateTestCase,
@@ -2040,15 +2040,35 @@ impl NiconicoUrlKindTest {
         )
             .into_iter()
         {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                match &niconico_url_kind(url) {
+                    Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Str("track".to_string()),
+                self.__base.long_message,
+                Some(format!("{}", url)),
+            );
         }
     }
     pub fn test_short_urls(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &niconico_url_kind("https://nico.ms/sm9".to_string()) {
+                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str("track".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &niconico_url_kind("https://nico.ms/sm12345678?ref=top".to_string()) {
+                Some(__pyv_5) => __XlatePyVal::Str(__pyv_5.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str("track".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_niconico(&mut self) {
@@ -2063,7 +2083,19 @@ impl NiconicoUrlKindTest {
         )
             .into_iter()
         {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &niconico_url_kind(url) {
+                    Some(__pyv_7) => __XlatePyVal::Str(__pyv_7.to_string()),
+                    None => __XlatePyVal::Null,
+                };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        Some(format!("{}", url)),
+                    );
+                }
+            };
         }
     }
 }

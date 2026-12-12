@@ -2,8 +2,8 @@
  "source": "tests/test_pay_gvc.py",
  "from": "python",
  "to": "rust",
- "total": 667,
- "full": 552,
+ "total": 678,
+ "full": 575,
  "partial": 17,
  "unsupported": [
   {
@@ -349,54 +349,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_pay_gvc.py:242:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:242:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:243:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:243:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:244:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:244:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:245:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:245:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pay` has no rule"
-  },
-  {
    "src": "tests/test_pay_gvc.py:241:18",
    "node": "Call",
    "rule": "py-asyncio-runtime",
@@ -535,18 +487,6 @@
    "reason": "method `delete` has unannotated parameter `ctx`"
   },
   {
-   "src": "tests/test_pay_gvc.py:318:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:318:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ctx` has no rule"
-  },
-  {
    "src": "tests/test_pay_gvc.py:320:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -575,18 +515,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:338:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_pay_gvc.py:338:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ctx` has no rule"
   },
   {
    "src": "tests/test_pay_gvc.py:340:8",

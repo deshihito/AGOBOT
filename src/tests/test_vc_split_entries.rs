@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -141,6 +141,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2083,7 +2113,11 @@ impl GenreListTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let (mut title, mut fields) = GVC_ROOM_FORMS["gvc_auto_connect"];
+        let (mut title, mut fields) = GVC_ROOM_FORMS
+            .iter()
+            .find(|(__k, _)| *__k == "gvc_auto_connect")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_auto_connect")));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2093,6 +2127,7 @@ impl GenreListTest {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeResponse {
     pub done: bool,
     pub modal: Option<Value>,
@@ -2124,6 +2159,7 @@ impl _FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeInteraction {
     pub guild: __XlateNamespace,
     pub guild_id: i64,
@@ -2304,7 +2340,13 @@ impl DispatchTest {
             .join(", ");
             let __ut_res_0 = __xlate_catch_future(async {
                 r#impl.reset_mock();
-                (self._dispatch(hub, _FakeInteraction::new(1, 10), value)).await;
+                (self._dispatch(
+                    hub,
+                    _FakeInteraction::new(1, 10),
+                    value,
+                    serde_json::json!({}),
+                ))
+                .await;
                 r#impl.assert_awaited_once();
             })
             .await;
@@ -2321,14 +2363,14 @@ impl DispatchTest {
         let mut music = _fake_music_cog();
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
         let mut interaction = _FakeInteraction::new(1, 10);
-        (self._dispatch(hub, interaction, "music_queue")).await;
+        (self._dispatch(hub, interaction, "music_queue", serde_json::json!({}))).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_music_search_opens_selective_search_modal(&mut self) {
         let mut music = _fake_music_cog();
         let mut hub = _hub(HashMap::from([("VoiceCog".to_string(), music)]));
         let mut interaction = _FakeInteraction::new(1, 10);
-        (self._dispatch(hub, interaction, "music_search")).await;
+        (self._dispatch(hub, interaction, "music_search", serde_json::json!({}))).await;
         let mut modal = interaction.response.modal;
         __xlate_assert_is_instance(
             match &modal {
@@ -2352,7 +2394,13 @@ impl DispatchTest {
     pub async fn test_gvc_auto_connect_routes_with_room_name(&mut self) {
         let mut global_cog = __XlateNamespace::new(vec![("_text_chat_toggle_impl".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         let mut hub = _hub(HashMap::from([("GlobalVCCog".to_string(), global_cog)]));
-        (self._dispatch(hub, _FakeInteraction::new(1, 10), "gvc_auto_connect")).await;
+        (self._dispatch(
+            hub,
+            _FakeInteraction::new(1, 10),
+            "gvc_auto_connect",
+            HashMap::from([("name".to_string(), "room1")]),
+        ))
+        .await;
         global_cog
             .get_attr("_text_chat_toggle_impl")
             .assert_awaited_once();
@@ -2366,20 +2414,21 @@ impl DispatchTest {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeResponder {
     pub guild: __XlateNamespace,
-    pub source: Option<Value>,
+    pub source: __XlateObject,
     pub sent: Vec<Value>,
 }
 impl _FakeResponder {
     pub fn new(guild_id: i64) -> Self {
         let mut __this = Self {
             guild: __XlateNamespace::new(),
-            source: None,
+            source: __XlateObject::new(),
             sent: Vec::new(),
         };
         __this.guild = __XlateNamespace::new(vec![("id".to_string(), serde_json::json!(guild_id))]);
-        __this.source = Some(serde_json::json!(object()));
+        __this.source = __XlateObject::new();
         __this.sent = vec![];
         __this
     }

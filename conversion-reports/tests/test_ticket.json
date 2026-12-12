@@ -2,8 +2,8 @@
  "source": "tests/test_ticket.py",
  "from": "python",
  "to": "rust",
- "total": 357,
- "full": 265,
+ "total": 376,
+ "full": 296,
  "partial": 9,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_ticket.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, TicketPanelView, TicketRoomView, _int_list, _ticket_embed, get_ticket_settings"
+   "reason": "project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, TicketPanelView, _int_list, _ticket_embed, get_ticket_settings"
   },
   {
    "src": "tests/test_ticket.py:28:4",
@@ -283,18 +283,6 @@
    "reason": "return type of `_settings` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_ticket.py:150:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket.py:150:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:150:19",
    "node": "MethodCall",
    "rule": null,
@@ -319,18 +307,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ticket.py:159:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket.py:159:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_interaction` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:159:19",
    "node": "MethodCall",
    "rule": null,
@@ -341,18 +317,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:164:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket.py:164:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_interaction` has no rule"
   },
   {
    "src": "tests/test_ticket.py:165:8",
@@ -379,46 +343,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ticket.py:176:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket.py:176:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ticket.py:177:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:178:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket.py:178:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ticket.py:178:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ticket.py:178:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `TicketRoomView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ticket.py:179:8",

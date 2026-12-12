@@ -6,7 +6,7 @@
 
 // typing import (List, Optional, Tuple, Dict) (erased)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/shogi/shogi_engine.py:7:0)
+// import copy (mapped)
 
 // UNIMPLEMENTED: import `enum` has no Rust mapping (core/game/shogi/shogi_engine.py:8:0)
 

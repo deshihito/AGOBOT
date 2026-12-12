@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 104,
  "full": 84,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/general/circulation/steal.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/circulation/steal.py:37:0",
    "node": "Import",
@@ -38,6 +32,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/circulation/steal.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/circulation/steal.py:27:0",
    "node": "Import",

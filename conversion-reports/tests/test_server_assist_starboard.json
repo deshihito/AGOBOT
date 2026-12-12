@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_starboard.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 60,
- "partial": 16,
+ "total": 117,
+ "full": 89,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_server_assist_starboard.py:11:0",
@@ -43,10 +43,10 @@
    "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_starboard.py:73:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_starboard.py:82:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `source` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist_starboard.py:90:4",
@@ -127,6 +127,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:73:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_starboard.py:76:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_starboard.py:86:0",

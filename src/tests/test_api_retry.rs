@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1953,17 +1953,21 @@ impl APIRetryTest {
         );
     }
     pub fn test_reraises_after_retry_budget(&mut self) {
-        let mut error = APIError::new("pool busy", "API_UNAVAILABLE", 503);
+        let mut error = APIError::new("pool busy".to_string(), "API_UNAVAILABLE", 503);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_api_retry.py:26:8)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_does_not_retry_ambiguous_transport_or_other_errors(&mut self) {
-        let mut error = APIError::new("connection timed out", "API_CONNECTION_ERROR", ());
+        let mut error = APIError::new(
+            "connection timed out".to_string(),
+            "API_CONNECTION_ERROR",
+            (),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_api_retry.py:33:8)
         sleep.assert_not_called();
         __xlate_assert_true(
             __XlatePyVal::Bool(is_transient_error(APIError::new(
-                "pool busy",
+                "pool busy".to_string(),
                 "API_UNAVAILABLE",
                 (),
             ))),

@@ -137,31 +137,31 @@ pub use crate::core::support::panel_v2::as_embed_v2;
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_from_interaction (core/support/entry.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): * (core/support/entry.py:20:0)
+pub use crate::core::support::common::*;
 
-// UNIMPLEMENTED: project import `core.support.auth_panel` has unresolved symbol(s): * (core/support/entry.py:21:0)
+pub use crate::core::support::auth_panel::*;
 
-// UNIMPLEMENTED: project import `core.support.roles` has unresolved symbol(s): * (core/support/entry.py:22:0)
+pub use crate::core::support::roles::*;
 
-// UNIMPLEMENTED: project import `core.support.logs` has unresolved symbol(s): * (core/support/entry.py:23:0)
+pub use crate::core::support::logs::*;
 
-// UNIMPLEMENTED: project import `core.support.sticky` has unresolved symbol(s): * (core/support/entry.py:24:0)
+pub use crate::core::support::sticky::*;
 
-// UNIMPLEMENTED: project import `core.support.honeypot` has unresolved symbol(s): * (core/support/entry.py:25:0)
+pub use crate::core::support::honeypot::*;
 
-// UNIMPLEMENTED: project import `core.support.binjou` has unresolved symbol(s): * (core/support/entry.py:26:0)
+pub use crate::core::support::binjou::*;
 
-// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): * (core/support/entry.py:27:0)
+pub use crate::core::support::panel::*;
 
-// UNIMPLEMENTED: project import `core.support.autoreact` has unresolved symbol(s): * (core/support/entry.py:28:0)
+pub use crate::core::support::autoreact::*;
 
-// UNIMPLEMENTED: project import `core.support.voice_trigger` has unresolved symbol(s): * (core/support/entry.py:29:0)
+pub use crate::core::support::voice_trigger::*;
 
-// UNIMPLEMENTED: project import `core.support.sns` has unresolved symbol(s): * (core/support/entry.py:30:0)
+pub use crate::core::support::sns::*;
 
-// UNIMPLEMENTED: project import `core.support.quest` has unresolved symbol(s): * (core/support/entry.py:31:0)
+pub use crate::core::support::quest::*;
 
-// UNIMPLEMENTED: project import `core.support.levelup` has unresolved symbol(s): * (core/support/entry.py:32:0)
+pub use crate::core::support::levelup::*;
 
 pub use crate::core::support::auth_panel::AuthSupportMixin;
 
@@ -181,7 +181,7 @@ pub use crate::core::support::quest::QuestSupportMixin;
 
 pub use crate::core::support::levelup::LevelUpSupportMixin;
 
-// UNIMPLEMENTED: project import `core.support.vc_auto_start` has unresolved symbol(s): * (core/support/entry.py:42:0)
+pub use crate::core::support::vc_auto_start::*;
 
 pub use crate::core::support::vc_auto_start::VcAutoStartSupportMixin;
 

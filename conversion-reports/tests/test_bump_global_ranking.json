@@ -2,8 +2,8 @@
  "source": "tests/test_bump_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 220,
- "full": 180,
+ "total": 236,
+ "full": 198,
  "partial": 17,
  "unsupported": [
   {
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_bump_global_ranking.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bump_global_ranking.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bump_global_ranking.py:49:21",

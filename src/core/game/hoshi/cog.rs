@@ -5,6 +5,101 @@
 //! めくれ結果だけ で、中身は最後まで共有面に出ない（秘匿の構造担保）。
 //! 操作フェーズごとにパネルを差し替える（配置/競り/めくり）。
 
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -132,14 +227,15 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_hoshi_board (core/game/hoshi/cog.py:17:0)
 
+pub use crate::core::game::hub::game_guides::preview_notice_line;
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line (core/game/hoshi/cog.py:18:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/hoshi/cog.py:18:0)
 
+pub use crate::core::game::hoshi::hoshi::HoshiGame;
 pub use crate::core::game::hoshi::hoshi::BOMB;
 pub use crate::core::game::hoshi::hoshi::FLOWER;
-// UNIMPLEMENTED: project import `core.game.hoshi.hoshi` has unresolved symbol(s): HoshiGame (core/game/hoshi/cog.py:19:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -164,15 +260,37 @@ pub fn status_text(game: HoshiGame) -> String {
         } else {
             format!(
                 "成功{}/2・残り{}枚",
-                game.wins[uid],
-                game.owned[uid].values().into_iter().sum::<i64>()
-                    + ((game.stacks[uid]).len() as i64)
+                game.wins
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone(),
+                game.owned
+                    .get(&uid)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                    .clone()
+                    .values()
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .iter()
+                    .cloned()
+                    .sum::<i64>()
+                    + ((game
+                        .stacks
+                        .get(&uid)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                        .clone())
+                    .len() as i64)
             )
         };
         lines.push(format!(
             "<@{}>: 伏せ{}枚（{}）",
             uid,
-            ((game.stacks[uid]).len() as i64),
+            ((game
+                .stacks
+                .get(&uid)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
+                .clone())
+            .len() as i64),
             mark
         ));
     }
@@ -188,5 +306,18 @@ pub fn status_text(game: HoshiGame) -> String {
 // UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/hoshi/cog.py:282:0)
 
 pub fn main() {
-    crate::core::game::hub::party_ranking::register("hoshi".to_string());
+    __xlate_install_exc_hook();
+    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        crate::core::game::hub::party_ranking::register("hoshi".to_string());
+    })) {
+        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
+            if __e.msg.is_empty() {
+                eprintln!("{}", __e.kind);
+            } else {
+                eprintln!("{}: {}", __e.kind, __e.msg);
+            }
+            std::process::exit(1);
+        }
+        std::panic::resume_unwind(__payload);
+    }
 }

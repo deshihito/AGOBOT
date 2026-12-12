@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2015,7 +2015,7 @@ impl ResponderTest {
     pub async fn test_send_can_skip_automatic_localization(&mut self) {
         let mut source = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         let mut responder = Responder::new(source);
-        (responder.send("ユーザー入力")).await;
+        (responder.send("ユーザー入力", (), (), (), false, false, true, ())).await;
         source.get_attr("send").assert_awaited_once_with();
     }
 }

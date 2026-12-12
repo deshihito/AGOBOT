@@ -6,12 +6,17 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/commentgacha.py:10:0)
+pub use crate::core::support::common::*;
 
 // project import `core.general.commentgacha` resolved via crate::
 
 pub use crate::core::support::messages::MANAGE_GUILD_REQUIRED;
 pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
+
+pub fn __data_SECTION() -> &'static String {
+    static DATA: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::general::commentgacha::settings::SECTION)
+}
 
 // UNIMPLEMENTED: function `_channel_mentions` has unannotated parameter(s): channel_ids (core/support/commentgacha.py:17:0)
 
@@ -28,6 +33,4 @@ impl CommentGachaSupportMixin {
     // UNIMPLEMENTED: function `show_commentgacha_settings` has unannotated parameter(s): interaction (core/support/commentgacha.py:174:4)
 }
 
-pub fn main() {
-    let mut SECTION = crate::core::general::commentgacha::settings::SECTION;
-}
+fn main() {}

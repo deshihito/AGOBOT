@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -234,10 +234,11 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_wirecut_board (core/game/wirecut/cog.py:22:0)
 
+pub use crate::core::game::hub::game_guides::preview_notice_line;
 pub use crate::core::game::hub::game_v2::lobby_auto_start_text;
 pub use crate::core::game::hub::game_v2::lobby_not_enough_text;
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, preview_notice_line (core/game/wirecut/cog.py:23:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/wirecut/cog.py:23:0)
 
 pub use crate::core::game::wirecut::wirecut::MAX_MISS;
 // UNIMPLEMENTED: project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame (core/game/wirecut/cog.py:24:0)
@@ -318,8 +319,8 @@ pub fn status_text(game: WireCutGame) -> String {
     for uid in game.players {
         let mut cut_count = (0..((game.rack(uid)).len() as i64))
             .collect::<Vec<i64>>()
-            .into_iter()
-            .filter(|i| game.is_cut(uid, i))
+            .iter()
+            .filter(|i| game.is_cut(uid, **i))
             .count() as i64;
         lines.push(format!(
             "{} <@{}>（情報 {}／カット済み {}枚）",

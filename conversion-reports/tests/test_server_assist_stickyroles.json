@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 34,
- "partial": 10,
+ "total": 80,
+ "full": 61,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_server_assist_stickyroles.py:9:0",
@@ -37,10 +37,10 @@
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
-   "src": "tests/test_server_assist_stickyroles.py:48:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_stickyroles.py:56:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `normal` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_role` has unannotated parameter `role_id`"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:60:0",
@@ -79,6 +79,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_default` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_server_assist_stickyroles.py:48:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_stickyroles.py:51:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_stickyroles.py:12:15",

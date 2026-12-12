@@ -44,7 +44,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1449,7 +1449,7 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
     let mut font = ImageFont.truetype(font_path, 18);
     let mut rows = images
         .iter()
-        .map(|img| Image.open(io.BytesIO((*img).data)).convert("RGB"))
+        .map(|img| Image.open(__XlateBytesIO::new((*img).data)).convert("RGB"))
         .collect::<Vec<_>>();
     let mut labels = images
         .iter()

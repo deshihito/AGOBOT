@@ -193,9 +193,9 @@ pub fn _key(guild_id: i64, user_id: i64) -> String {
 
 pub fn main() {
     let mut FEATURE = Feature::new(
-        KEY,
-        "ロール復元",
-        "退出したメンバーのロールを保存し、再参加時に戻します。",
+        KEY.to_string(),
+        "ロール復元".to_string(),
+        "退出したメンバーのロールを保存し、再参加時に戻します。".to_string(),
         130,
         "core.support.server_assist.features.stickyroles".to_string(),
     );

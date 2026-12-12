@@ -50,7 +50,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1184,7 +1184,7 @@ fn __xlate_uuid4() -> String {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/miq/miq_styles.py:5:0)
+pub use crate::core::general::common::*;
 
 pub use crate::core::general::miq::miq::_miq_display_text;
 pub use crate::core::general::miq::miq::_miq_emoji_font_path;
@@ -1226,18 +1226,32 @@ pub fn render_miq_gif(
             as i64),
     );
     let mut picked = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
-    let mut picked_durs = range(0, ((raw).len() as i64), stride)
-        .into_iter()
-        .map(|i| {
-            std::cmp::max(
-                20,
-                __xlate_slice_vec(&durs, Some(i as i64), Some(i + stride as i64), None)
-                    .iter()
-                    .cloned()
-                    .sum::<i64>(),
-            )
-        })
-        .collect::<Vec<_>>();
+    let mut picked_durs = {
+        let __start = 0;
+        let __stop = ((raw).len() as i64);
+        let __step = stride;
+        if __step == 0 {
+            __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+        }
+        let mut __v = Vec::new();
+        let mut __i = __start;
+        while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+            __v.push(__i);
+            __i += __step;
+        }
+        __v
+    }
+    .iter()
+    .map(|i| {
+        std::cmp::max(
+            20,
+            __xlate_slice_vec(&durs, Some(*i as i64), Some(*i + stride as i64), None)
+                .iter()
+                .cloned()
+                .sum::<i64>(),
+        )
+    })
+    .collect::<Vec<_>>();
     let mut frames = render_miq_frames(picked, text, name, username);
     let mut data = Vec::<u8>::new();
     for width in (800, 600, 420).into_iter() {
@@ -1727,10 +1741,15 @@ pub fn render_miq_xpost_png(
     .hexdigest();
     let mut nums = (0..4)
         .collect::<Vec<i64>>()
-        .into_iter()
+        .iter()
         .map(|i| {
             int(
-                __xlate_slice_str(&digest, Some(i * 4 as i64), Some((i + 1) * 4 as i64), None),
+                __xlate_slice_str(
+                    &digest,
+                    Some(*i * 4 as i64),
+                    Some((*i + 1) * 4 as i64),
+                    None,
+                ),
                 16,
             )
         })

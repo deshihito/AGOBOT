@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 14,
- "full": 7,
- "partial": 0,
+ "full": 6,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/support/commentgacha.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/commentgacha.py:17:0",
    "node": "Function",
@@ -49,7 +43,20 @@
    "reason": "function `show_commentgacha_settings` has unannotated parameter(s): interaction"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/commentgacha.py:10:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/commentgacha.py:14:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `SECTION` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": []

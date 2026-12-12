@@ -2,8 +2,8 @@
  "source": "tests/test_translation.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 95,
+ "total": 125,
+ "full": 96,
  "partial": 15,
  "unsupported": [
   {

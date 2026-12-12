@@ -2,16 +2,10 @@
  "source": "core/game/cipher/cipher.py",
  "from": "python",
  "to": "rust",
- "total": 568,
- "full": 546,
- "partial": 15,
+ "total": 563,
+ "full": 540,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/game/cipher/cipher.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `itertools` has no Rust mapping"
-  },
   {
    "src": "core/game/cipher/cipher.py:42:0",
    "node": "Function",
@@ -41,15 +35,15 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `resolve_round` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/cipher/cipher.py:39:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.permutations` has no rule"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/cipher/cipher.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `itertools` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/cipher/cipher.py:15:0",
    "node": "Import",
@@ -76,6 +70,12 @@
   },
   {
    "src": "core/game/cipher/cipher.py:57:43",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:62:46",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -139,6 +139,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cipher.py:39:17",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "combinatoric iterator materialised as Vec<Vec<T>>"
   }
  ],
  "llm_filled": 0,

@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2513,7 +2513,10 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 labels
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| {
+                        let _ = __pyv_1;
+                        __XlatePyVal::Null
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -2524,7 +2527,10 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 labels
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json(__pyv_3))
+                    .map(|__pyv_3| {
+                        let _ = __pyv_3;
+                        __XlatePyVal::Null
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -2583,7 +2589,10 @@ impl EconomyPanelTrimTest {
             __XlatePyVal::List(
                 labels
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json(__pyv_9))
+                    .map(|__pyv_9| {
+                        let _ = __pyv_9;
+                        __XlatePyVal::Null
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -2604,7 +2613,10 @@ impl EconomyPanelTrimTest {
                 __XlatePyVal::List(
                     labels
                         .iter()
-                        .map(|__pyv_11| __xlate_py_from_json(__pyv_11))
+                        .map(|__pyv_11| {
+                            let _ = __pyv_11;
+                            __XlatePyVal::Null
+                        })
                         .collect(),
                 ),
                 self.__base.long_message,

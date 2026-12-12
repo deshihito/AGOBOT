@@ -2,9 +2,9 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 813,
- "full": 660,
- "partial": 14,
+ "total": 853,
+ "full": 712,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_news_notify.py:18:0",
@@ -31,12 +31,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:60:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -56,12 +50,6 @@
   },
   {
    "src": "tests/test_news_notify.py:70:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:71:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -151,12 +139,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:123:8",
    "node": "AnnAssign",
    "rule": "py-ann-assign",
@@ -205,18 +187,6 @@
    "reason": "method `_enable` has unannotated parameter `seen`"
   },
   {
-   "src": "tests/test_news_notify.py:158:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:158:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_enable` has no rule"
-  },
-  {
    "src": "tests/test_news_notify.py:159:23",
    "node": "MethodCall",
    "rule": null,
@@ -245,18 +215,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:166:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:166:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_enable` has no rule"
   },
   {
    "src": "tests/test_news_notify.py:169:23",
@@ -331,18 +289,6 @@
    "reason": "return type of `_interaction` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_news_notify.py:220:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:220:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_interaction` has no rule"
-  },
-  {
    "src": "tests/test_news_notify.py:221:14",
    "node": "MethodCall",
    "rule": null,
@@ -353,18 +299,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:226:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:226:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_interaction` has no rule"
   },
   {
    "src": "tests/test_news_notify.py:227:14",
@@ -481,12 +415,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:331:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:334:16",
    "node": "Call",
    "rule": "py-call-default",
@@ -494,12 +422,6 @@
   },
   {
    "src": "tests/test_news_notify.py:335:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:337:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -763,18 +685,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:476:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:476:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
-  },
-  {
    "src": "tests/test_news_notify.py:478:14",
    "node": "MethodCall",
    "rule": null,
@@ -803,18 +713,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect"
-  },
-  {
-   "src": "tests/test_news_notify.py:486:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_news_notify.py:486:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
   },
   {
    "src": "tests/test_news_notify.py:489:17",
@@ -907,6 +805,36 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_news_notify.py:476:35",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_news_notify.py:477:29",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_news_notify.py:486:35",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_news_notify.py:487:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_news_notify.py:488:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_news_notify.py:15:0",

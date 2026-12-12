@@ -2,9 +2,9 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 698,
- "full": 518,
- "partial": 30,
+ "total": 2094,
+ "full": 1573,
+ "partial": 135,
  "unsupported": [
   {
    "src": "tests/test_next_impl.py:42:0",
@@ -199,52 +199,280 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:157:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
    "src": "tests/test_next_impl.py:173:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_store` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:177:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:179:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:185:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:180:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:200:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:181:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:212:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:182:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:228:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:187:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:239:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:188:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:189:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:190:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:191:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:192:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:193:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:195:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:197:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:202:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:203:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:204:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:206:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:208:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:214:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:215:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:216:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:218:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:219:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:220:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `lottery_boost_amount` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:221:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:222:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:223:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:224:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:225:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:229:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:229:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `LotteryStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:231:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:231:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_to_pool` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:232:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:233:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `current_round` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:234:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:235:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:236:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:242:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:243:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:244:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:244:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `settle_lottery` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:246:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `current_round` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:247:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:248:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:268:4",
@@ -253,52 +481,544 @@
    "reason": "method `_store` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:272:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:274:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_next_impl.py:288:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:274:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:297:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:275:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_next_impl.py:307:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:275:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:323:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:276:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_points` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:338:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:277:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:356:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:278:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:369:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:279:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:280:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:281:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:281:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `leave` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:282:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:284:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:285:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:290:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:290:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:292:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:292:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:294:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:294:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:299:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:299:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:300:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:301:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_points` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:302:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:303:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mark_level_announced` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:304:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:309:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:309:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:311:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:312:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:312:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_by_code` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:313:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:315:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:315:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_by_code` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:316:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `regenerate_invite_code` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:317:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:319:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:319:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_by_code` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:320:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:320:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_by_code` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:325:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:325:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:326:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:326:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:327:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:327:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:329:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rename` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:331:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rename` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:332:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rename` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:333:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:334:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rename` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:335:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:340:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:340:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:341:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:341:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:342:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:342:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:343:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:343:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:345:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:345:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `kick` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:347:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:347:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:348:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:348:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:350:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:350:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `leave` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:352:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:352:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:353:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:353:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:358:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:359:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:360:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:362:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `unclaim_bonus` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:363:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:370:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ClanStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:371:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:371:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:372:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ItemStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:374:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:374:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ClanCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:375:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_clan_bonus` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:376:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:377:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:378:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_clan_bonus` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:379:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:380:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:391:51",
@@ -319,22 +1039,112 @@
    "reason": "method `_gacha_store` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:412:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:420:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:429:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:421:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_next_impl.py:447:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:421:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:422:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:424:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:426:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:434:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:435:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:435:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:436:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:437:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:449:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:450:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:451:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:452:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:453:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:454:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `unclaim` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:455:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:457:4",
@@ -343,16 +1153,88 @@
    "reason": "method `_panel_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:474:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:478:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_daily_bonus` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:488:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:479:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:480:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:481:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:482:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:483:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_daily_bonus` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:484:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:485:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:490:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PrisonStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:491:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:491:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `imprison` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:494:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_daily_bonus` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:495:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:496:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:509:4",
@@ -421,16 +1303,58 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:536:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:538:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GachaStore` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:545:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:539:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_pity` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:540:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:541:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GachaStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:542:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:546:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GachaStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:547:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set_pity` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:549:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `collection_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:550:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:558:4",
@@ -439,34 +1363,178 @@
    "reason": "method `_store` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:563:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:566:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:572:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:567:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:585:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:569:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_duel` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:596:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:576:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:607:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:577:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:578:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:579:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:580:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:581:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:582:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:588:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:589:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:590:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `duel_hit` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:591:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:592:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:593:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:599:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:600:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:601:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:602:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:603:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:604:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:610:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:611:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:612:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:614:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:615:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `join_duel` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:616:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `orphaned_refunds` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:618:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:623:0",
@@ -481,22 +1549,136 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_next_impl.py:646:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:649:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_create` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:663:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:650:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:675:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:651:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:652:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:653:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:654:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:655:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:656:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:657:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:659:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:660:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:666:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:667:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_join` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:668:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:669:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_stand` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:670:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:671:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:672:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:678:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_duel_create` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:679:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel_duel_for` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:680:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:681:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:693:12",
@@ -517,40 +1699,370 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:699:8",
+   "src": "tests/test_next_impl.py:712:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:712:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GamblingStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:714:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:715:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:715:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:716:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_next_impl.py:711:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:720:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_next_impl.py:719:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:720:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MiningStore` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:735:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:723:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_next_impl.py:751:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:723:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_session` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:774:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_next_impl.py:724:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:724:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dig` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:725:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:726:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:726:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MiningStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:729:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:729:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_session` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:730:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:730:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dig` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:731:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:732:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:736:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:736:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MiningStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:740:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:740:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_session` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:741:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:742:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:742:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dig` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:743:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:744:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:746:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:747:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:747:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `dig` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:748:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:753:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `PrisonStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:754:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:754:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `imprison` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:755:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ItemStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:760:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:762:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:762:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:763:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:765:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:766:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:766:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:767:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:768:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:770:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:770:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:771:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:776:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ItemStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:777:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:778:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `EconomyPoolStore` has no rule"
+  },
+  {
+   "src": "tests/test_next_impl.py:780:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_next_impl.py:782:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_next_impl.py:782:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_next_impl.py:788:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:790:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:792:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:794:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_next_impl.py:795:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_next_impl.py:803:4",
@@ -583,18 +2095,6 @@
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_next_impl.py:816:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:816:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
-  },
-  {
    "src": "tests/test_next_impl.py:819:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -625,18 +2125,6 @@
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_next_impl.py:824:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:824:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
-  },
-  {
    "src": "tests/test_next_impl.py:827:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -647,18 +2135,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_next_impl.py:828:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:828:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
   },
   {
    "src": "tests/test_next_impl.py:830:8",
@@ -673,18 +2149,6 @@
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_next_impl.py:831:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:831:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
-  },
-  {
    "src": "tests/test_next_impl.py:833:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -695,18 +2159,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_next_impl.py:834:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:834:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
   },
   {
    "src": "tests/test_next_impl.py:836:8",
@@ -721,18 +2173,6 @@
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_next_impl.py:837:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:837:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
-  },
-  {
    "src": "tests/test_next_impl.py:839:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -743,18 +2183,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_next_impl.py:842:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:842:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
   },
   {
    "src": "tests/test_next_impl.py:846:8",
@@ -779,18 +2207,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `status_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_next_impl.py:851:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_next_impl.py:851:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_status` has no rule"
   },
   {
    "src": "tests/test_next_impl.py:853:8",
@@ -957,6 +2373,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_next_impl.py:51:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_next_impl.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -975,6 +2397,198 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_next_impl.py:157:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:157:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:177:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:185:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:200:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:200:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:212:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:212:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:228:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:228:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:239:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:239:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:272:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:272:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:288:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:288:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:297:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:297:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:307:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:307:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:323:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:323:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:338:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:338:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:356:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:356:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:369:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:369:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:373:40",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_next_impl.py:389:14",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -985,6 +2599,222 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:412:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:412:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:415:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:415:36",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:429:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:429:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:447:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:447:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:474:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:474:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:488:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:488:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:536:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:536:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:545:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:545:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:548:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_next_impl.py:563:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:563:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:572:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:572:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:585:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:585:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:596:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:596:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:607:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:607:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:617:27",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_next_impl.py:646:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:646:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:663:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:663:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:675:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:675:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_next_impl.py:690:8",
@@ -999,6 +2829,72 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_next_impl.py:711:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:711:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:719:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:719:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:735:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:735:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:751:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:751:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_next_impl.py:774:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_next_impl.py:774:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
    "src": "tests/test_next_impl.py:820:17",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -1011,10 +2907,46 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_next_impl.py:845:17",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_next_impl.py:852:17",
@@ -1038,7 +2970,7 @@
    "src": "tests/test_next_impl.py:873:12",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_next_impl.py:885:23",

@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_rating.py",
  "from": "python",
  "to": "rust",
- "total": 421,
- "full": 337,
+ "total": 428,
+ "full": 346,
  "partial": 31,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_rating.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_jinrou_rating.py:19:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_jinrou_rating.py:24:4",

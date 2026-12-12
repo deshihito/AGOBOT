@@ -2,15 +2,15 @@
  "source": "tests/test_janken_flow.py",
  "from": "python",
  "to": "rust",
- "total": 150,
- "full": 111,
+ "total": 153,
+ "full": 121,
  "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_janken_flow.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_janken_flow.py:13:8",
@@ -53,30 +53,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_flow.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_flow.py:34:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_janken_flow.py:35:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_janken_flow.py:36:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_janken_flow.py:37:19",
@@ -127,12 +103,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_janken_flow.py:90:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_janken_flow.py:92:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -155,18 +125,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_janken_flow.py:104:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_janken_flow.py:104:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_janken_flow.py:105:8",

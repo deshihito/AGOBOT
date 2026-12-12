@@ -2,8 +2,8 @@
  "source": "tests/test_speech_vad.py",
  "from": "python",
  "to": "rust",
- "total": 156,
- "full": 126,
+ "total": 214,
+ "full": 202,
  "partial": 0,
  "unsupported": [
   {
@@ -67,115 +67,7 @@
    "reason": "method `tobytes` has no rule"
   },
   {
-   "src": "tests/test_speech_vad.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:20:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
-  },
-  {
-   "src": "tests/test_speech_vad.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:25:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_speech_vad.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:31:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:32:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:38:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reset` has no rule"
-  },
-  {
-   "src": "tests/test_speech_vad.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:42:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.vc` has unresolved symbol(s): UserAudioBuffer"
-  },
-  {
-   "src": "tests/test_speech_vad.py:44:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `UserAudioBuffer` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_speech_vad.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:52:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.vc` has unresolved symbol(s): UserAudioBuffer"
-  },
-  {
-   "src": "tests/test_speech_vad.py:54:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `UserAudioBuffer` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_speech_vad.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_speech_vad.py:59:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop_audio` has no rule"
-  },
-  {
-   "src": "tests/test_speech_vad.py:60:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

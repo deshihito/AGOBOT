@@ -46,7 +46,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -876,6 +876,11 @@ pub use crate::core::leaderboard_image::MUTE;
 
 pub use crate::core::support::server_analytics::metrics::Overview;
 
+pub fn __data_ACCENT() -> &'static (i64, i64, i64) {
+    static DATA: std::sync::OnceLock<(i64, i64, i64)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| DEFAULT_ACCENT)
+}
+
 pub const MARGIN: i64 = 28;
 
 pub const WEEKDAY_LABELS: &[&str] = &["月", "火", "水", "木", "金", "土", "日"];
@@ -1066,11 +1071,11 @@ pub fn _overview_version(data: OverviewImage) -> String {
                 ov.voice_seconds,
                 ov.new_members,
                 ov.recorded_days,
-                ov.daily.into_iter().collect::<Vec<_>>(),
-                ov.top_users.into_iter().collect::<Vec<_>>(),
-                ov.top_emojis.into_iter().collect::<Vec<_>>(),
-                ov.top_reacted.into_iter().collect::<Vec<_>>(),
-                ov.top_mentioned.into_iter().collect::<Vec<_>>(),
+                ov.daily.iter().cloned().collect::<Vec<_>>(),
+                ov.top_users.iter().cloned().collect::<Vec<_>>(),
+                ov.top_emojis.iter().cloned().collect::<Vec<_>>(),
+                ov.top_reacted.iter().cloned().collect::<Vec<_>>(),
+                ov.top_mentioned.iter().cloned().collect::<Vec<_>>(),
                 {
                     let mut __v = data
                         .top_user_names
@@ -1225,7 +1230,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     let mut matrix = !(data.matrix).is_empty()
         || (0..7)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| vec![0] * 24)
             .collect::<Vec<_>>();
     let mut peak = max(matrix.into_iter().map(|row| if row { max(row) } else { 0 })) || (0 != 0);
@@ -1287,19 +1292,4 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     buf.getvalue()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ACCENT = DEFAULT_ACCENT;
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

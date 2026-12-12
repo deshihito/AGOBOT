@@ -51,7 +51,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -154,6 +154,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
     value: i64,
@@ -4103,6 +4133,7 @@ pub const BOT_IDS: &[(&str, i64)] = &[
 
 // UNIMPLEMENTED: function `_service_message` has unannotated parameter(s): kind, at, channel (tests/test_disboard_rta_notify_flow.py:55:0)
 
+#[derive(Debug)]
 pub struct FakeTable {
     pub _db: Option<Value>,
     pub _name: Option<Value>,
@@ -4241,6 +4272,7 @@ impl FakeTable {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeDB {
     pub tables: Value,
     pub rpc_calls: Vec<Value>,
@@ -4263,6 +4295,7 @@ impl FakeDB {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub r#type: Option<Value>,
@@ -4689,7 +4722,10 @@ impl SendFailureVisibilityTest {
         let mut db = FakeDB::new();
         let mut channel = ForbiddenChannel::new();
         let mut bot = __XlateNamespace::new(vec![
-            ("db_api".to_string(), serde_json::json!(object())),
+            (
+                "db_api".to_string(),
+                serde_json::json!(__XlateObject::new()),
+            ),
             ("get_channel".to_string(), serde_json::json!(|cid| channel)),
         ]);
         let mut cog = BumpRta(bot);
@@ -4734,7 +4770,10 @@ impl SendFailureVisibilityTest {
         let mut channel = FakeChannel::new(serde_json::json!(CHANNEL_ID));
         // UNIMPLEMENTED: function `fetch_channel` has unannotated parameter(s): cid (tests/test_disboard_rta_notify_flow.py:410:8)
         let mut bot = __XlateNamespace::new(vec![
-            ("db_api".to_string(), serde_json::json!(object())),
+            (
+                "db_api".to_string(),
+                serde_json::json!(__XlateObject::new()),
+            ),
             ("get_channel".to_string(), serde_json::json!(|cid| ())),
             (
                 "fetch_channel".to_string(),
@@ -4808,7 +4847,10 @@ impl SendFailureVisibilityTest {
         let mut db = FakeDB::new();
         let mut channel = ForbiddenChannel::new();
         let mut bot = __XlateNamespace::new(vec![
-            ("db_api".to_string(), serde_json::json!(object())),
+            (
+                "db_api".to_string(),
+                serde_json::json!(__XlateObject::new()),
+            ),
             ("get_channel".to_string(), serde_json::json!(|cid| channel)),
         ]);
         let mut cog = BumpRta(bot);

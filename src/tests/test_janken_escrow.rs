@@ -4,6 +4,10 @@
 //! 精算前にプロセスが再起動したら起動時返金 (_refund_orphaned) で全額戻る。
 //! 再起動は「新しい cog インスタンス + ディスクから読み直した台帳」で模擬する。
 
+use std::collections::HashMap;
+
+use std::path::PathBuf;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -20,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -233,6 +237,536 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+
+#[allow(dead_code)]
+type __XlateTempFileText = __XlateTempFile;
+#[allow(dead_code)]
+type __XlateTempFileBin = __XlateTempFile;
+#[allow(dead_code)]
+fn __xlate_temp_candidate(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> std::path::PathBuf {
+    static __SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let __base = match __dir {
+        Some(__d) => std::path::PathBuf::from(__d),
+        None => std::env::temp_dir(),
+    };
+    let __prefix = __prefix.unwrap_or("tmp");
+    let __suffix = __suffix.unwrap_or("");
+    // CPython draws 8 chars from "abcdefghijklmnopqrstuvwxyz0123456789_"
+    // via Random; the exact sequence is not part of the contract.
+    let __n = __SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let __ns = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|__d| __d.as_nanos())
+        .unwrap_or(0);
+    let mut __x =
+        (__ns as u64) ^ ((std::process::id() as u64) << 32) ^ __n.wrapping_mul(0x9e3779b97f4a7c15);
+    const __CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789_";
+    let mut __rand = String::with_capacity(8);
+    for _ in 0..8 {
+        // xorshift64*
+        __x ^= __x >> 12;
+        __x ^= __x << 25;
+        __x ^= __x >> 27;
+        let __v = __x.wrapping_mul(0x2545f4914f6cdd1d);
+        __rand.push(__CHARS[((__v >> 59) as usize) % __CHARS.len()] as char);
+    }
+    __base.join(format!("{}{}{}", __prefix, __rand, __suffix))
+}
+#[allow(dead_code)]
+fn __xlate_os_error(__e: &std::io::Error, __path: &std::path::Path) -> ! {
+    let __kind = match __e.kind() {
+        std::io::ErrorKind::NotFound => "FileNotFoundError",
+        std::io::ErrorKind::PermissionDenied => "PermissionError",
+        std::io::ErrorKind::AlreadyExists => "FileExistsError",
+        _ => "OSError",
+    };
+    let __errno = __e.raw_os_error().unwrap_or(0);
+    __xlate_raise(
+        __kind,
+        format!(
+            "[Errno {}] {}: '{}'",
+            __errno,
+            __e.to_string().split(" (os error").next().unwrap_or(""),
+            __path.display()
+        ),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp_args(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+) -> String {
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        match std::fs::create_dir(&__p) {
+            Ok(()) => return __p.to_string_lossy().into_owned(),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary directory name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+fn __xlate_mkdtemp() -> String {
+    __xlate_mkdtemp_args(None, None, None)
+}
+#[allow(dead_code)]
+fn __xlate_mkstemp(
+    __suffix: Option<&str>,
+    __prefix: Option<&str>,
+    __dir: Option<&str>,
+    __text: bool,
+) -> (i64, String) {
+    let _ = __text;
+    for _ in 0..128 {
+        let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::io::IntoRawFd;
+                    return (__f.into_raw_fd() as i64, __p.to_string_lossy().into_owned());
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = __f;
+                    return (0, __p.to_string_lossy().into_owned());
+                }
+            }
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    __xlate_raise(
+        "FileExistsError",
+        "No usable temporary file name found".to_string(),
+    )
+}
+#[allow(dead_code)]
+struct __XlateTempDirInner {
+    name: String,
+    ignore_cleanup_errors: bool,
+    delete: bool,
+    cleaned: bool,
+}
+impl __XlateTempDirInner {
+    fn cleanup(&mut self) {
+        if self.cleaned {
+            return;
+        }
+        self.cleaned = true;
+        match std::fs::remove_dir_all(&self.name) {
+            Ok(()) => {}
+            Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(__e) => {
+                if !self.ignore_cleanup_errors {
+                    let __p = std::path::PathBuf::from(&self.name);
+                    __xlate_os_error(&__e, &__p);
+                }
+            }
+        }
+    }
+}
+impl Drop for __XlateTempDirInner {
+    fn drop(&mut self) {
+        if self.delete {
+            // Finalizer: CPython warns on failure; never raise here.
+            let __ignore = self.ignore_cleanup_errors;
+            self.ignore_cleanup_errors = true;
+            let _ = __ignore;
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempDir {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempDirInner>>,
+}
+impl std::fmt::Debug for __XlateTempDir {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TemporaryDirectory '{}'>", self.inner.borrow().name)
+    }
+}
+impl __XlateTempDir {
+    fn new(
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __ignore_cleanup_errors: bool,
+        __delete: bool,
+    ) -> Self {
+        let __name = __xlate_mkdtemp_args(__suffix, __prefix, __dir);
+        Self {
+            inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempDirInner {
+                name: __name,
+                ignore_cleanup_errors: __ignore_cleanup_errors,
+                delete: __delete,
+                cleaned: false,
+            })),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn cleanup(&self) {
+        self.inner.borrow_mut().cleanup();
+    }
+    fn enter(&self) -> String {
+        self.name()
+    }
+    fn exit(&self) {
+        if self.inner.borrow().delete {
+            self.cleanup();
+        }
+    }
+}
+#[allow(dead_code)]
+struct __XlateTempFileInner {
+    name: String,
+    file: Option<std::fs::File>,
+    delete: bool,
+    delete_on_close: bool,
+    closed: bool,
+    text: bool,
+}
+impl __XlateTempFileInner {
+    fn close(&mut self) {
+        if self.closed {
+            return;
+        }
+        self.closed = true;
+        self.file = None;
+        if self.delete && self.delete_on_close && !self.name.is_empty() {
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+    fn check_open(&self) {
+        if self.closed {
+            __xlate_raise("ValueError", "I/O operation on closed file.".to_string());
+        }
+    }
+}
+impl Drop for __XlateTempFileInner {
+    fn drop(&mut self) {
+        let __was_closed = self.closed;
+        self.file = None;
+        if self.delete && !self.name.is_empty() {
+            // delete=True unlinks at finalization even when
+            // delete_on_close=False kept it past close().
+            let _ = __was_closed;
+            let _ = std::fs::remove_file(&self.name);
+        }
+    }
+}
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateTempFile {
+    inner: std::rc::Rc<std::cell::RefCell<__XlateTempFileInner>>,
+}
+impl std::fmt::Debug for __XlateTempFile {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __b = self.inner.borrow();
+        if __b.name.is_empty() {
+            write!(__f, "<_io.BufferedRandom>")
+        } else {
+            write!(__f, "<_io.TextIOWrapper name='{}'>", __b.name)
+        }
+    }
+}
+impl __XlateTempFile {
+    fn named(
+        __mode: &str,
+        __suffix: Option<&str>,
+        __prefix: Option<&str>,
+        __dir: Option<&str>,
+        __delete: bool,
+        __delete_on_close: bool,
+    ) -> Self {
+        let __text = !__mode.contains('b');
+        for _ in 0..128 {
+            let __p = __xlate_temp_candidate(__suffix, __prefix, __dir);
+            let mut __opts = std::fs::OpenOptions::new();
+            __opts.read(true).write(true).create_new(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                __opts.mode(0o600);
+            }
+            match __opts.open(&__p) {
+                Ok(__f) => {
+                    return Self {
+                        inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                            name: __p.to_string_lossy().into_owned(),
+                            file: Some(__f),
+                            delete: __delete,
+                            delete_on_close: __delete_on_close,
+                            closed: false,
+                            text: __text,
+                        })),
+                    };
+                }
+                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(__e) => __xlate_os_error(&__e, &__p),
+            }
+        }
+        __xlate_raise(
+            "FileExistsError",
+            "No usable temporary file name found".to_string(),
+        )
+    }
+    fn anonymous(__mode: &str) -> Self {
+        // TemporaryFile: unlinked immediately on POSIX.
+        let __text = !__mode.contains('b');
+        let __p = __xlate_temp_candidate(None, None, None);
+        let mut __opts = std::fs::OpenOptions::new();
+        __opts.read(true).write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            __opts.mode(0o600);
+        }
+        match __opts.open(&__p) {
+            Ok(__f) => {
+                let _ = std::fs::remove_file(&__p);
+                Self {
+                    inner: std::rc::Rc::new(std::cell::RefCell::new(__XlateTempFileInner {
+                        name: String::new(),
+                        file: Some(__f),
+                        delete: false,
+                        delete_on_close: true,
+                        closed: false,
+                        text: __text,
+                    })),
+                }
+            }
+            Err(__e) => __xlate_os_error(&__e, &__p),
+        }
+    }
+    fn name(&self) -> String {
+        self.inner.borrow().name.clone()
+    }
+    fn closed(&self) -> bool {
+        self.inner.borrow().closed
+    }
+    fn close(&self) {
+        self.inner.borrow_mut().close();
+    }
+    fn write_text(&self, __s: &str) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__s.as_bytes()) {
+            Ok(()) => __s.chars().count() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn write_bytes(&self, __data: &[u8]) -> i64 {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        match __f.write_all(__data) {
+            Ok(()) => __data.len() as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_bytes(&self, __n: i64) -> Vec<u8> {
+        use std::io::Read;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let mut __buf = Vec::new();
+        let __res = if __n < 0 {
+            __f.read_to_end(&mut __buf)
+        } else {
+            __f.take(__n as u64).read_to_end(&mut __buf)
+        };
+        match __res {
+            Ok(_) => __buf,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn read_text(&self, __n: i64) -> String {
+        // Character-count read for text mode; partial for
+        // newline translation (universal newlines not modelled).
+        let __bytes = if __n < 0 {
+            self.read_bytes(-1)
+        } else {
+            let __pos = self.tell();
+            let __all = self.read_bytes(-1);
+            let __s = String::from_utf8_lossy(&__all).into_owned();
+            let __taken: String = __s.chars().take(__n as usize).collect();
+            let __adv = __taken.len() as i64;
+            self.seek(__pos + __adv, 0);
+            return __taken;
+        };
+        String::from_utf8_lossy(&__bytes).into_owned()
+    }
+    fn seek(&self, __pos: i64, __whence: i64) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let __f = __b.file.as_mut().unwrap();
+        let __from = match __whence {
+            0 => SeekFrom::Start(if __pos < 0 {
+                __xlate_raise("ValueError", "negative seek position".to_string())
+            } else {
+                __pos as u64
+            }),
+            1 => SeekFrom::Current(__pos),
+            2 => SeekFrom::End(__pos),
+            _ => __xlate_raise("ValueError", "invalid whence".to_string()),
+        };
+        match __f.seek(__from) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn tell(&self) -> i64 {
+        use std::io::{Seek, SeekFrom};
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        match __b.file.as_mut().unwrap().seek(SeekFrom::Current(0)) {
+            Ok(__p) => __p as i64,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+    fn flush(&self) {
+        use std::io::Write;
+        let mut __b = self.inner.borrow_mut();
+        __b.check_open();
+        let _ = __b.file.as_mut().unwrap().flush();
+    }
+    fn fileno(&self) -> i64 {
+        let __b = self.inner.borrow();
+        __b.check_open();
+        #[cfg(unix)]
+        {
+            use std::os::unix::io::AsRawFd;
+            __b.file.as_ref().unwrap().as_raw_fd() as i64
+        }
+        #[cfg(not(unix))]
+        {
+            0
+        }
+    }
+    fn truncate(&self, __size: Option<i64>) -> i64 {
+        let __target = match __size {
+            Some(__s) => {
+                if __s < 0 {
+                    __xlate_raise("ValueError", "negative size value".to_string());
+                }
+                __s
+            }
+            None => self.tell(),
+        };
+        let __b = self.inner.borrow();
+        __b.check_open();
+        match __b.file.as_ref().unwrap().set_len(__target as u64) {
+            Ok(()) => __target,
+            Err(__e) => {
+                let __p = std::path::PathBuf::from(__b.name.clone());
+                __xlate_os_error(&__e, &__p)
+            }
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -1894,12 +2428,16 @@ fn __xlate_assert_count_eq(
 
 // import tempfile (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_janken_escrow.py:13:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): fast_time (tests/test_janken_escrow.py:13:0)
 
 // project import `core.game.janken.cog` resolved via crate::
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (tests/test_janken_escrow.py:15:0)
 
+#[derive(Debug)]
 pub struct FakeWallet {
     pub balances: Value,
     pub fail_credit: bool,
@@ -1936,7 +2474,441 @@ impl FakeWallet {
     }
 }
 
-// UNIMPLEMENTED: class JankenEscrowTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_janken_escrow.py:42:0)
+pub struct JankenEscrowTest {
+    pub __base: __XlateTestCase,
+    pub tmp: __XlateTempDir,
+    pub path: PathBuf,
+    pub wallet: FakeWallet,
+    pub bot: __XlateNamespace,
+}
+impl JankenEscrowTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            tmp: __XlateTempDir::new(None, None, None, true, true),
+            path: std::path::PathBuf::new(),
+            wallet: FakeWallet::new(serde_json::Value::Null),
+            bot: __XlateNamespace::new(),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "make_cog" => __xlate_catch(|| {
+                            self.make_cog();
+                        }),
+                        "make_game" => __xlate_catch(|| {
+                            self.make_game(
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                            );
+                        }),
+                        "reload_entries" => __xlate_catch(|| {
+                            self.reload_entries();
+                        }),
+                        "test_collect_records_then_restart_refunds_all" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_collect_records_then_restart_refunds_all()).await;
+                            });
+                        }),
+                        "test_normal_payout_clears_ledger_no_double_refund" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_normal_payout_clears_ledger_no_double_refund())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_refund_failure_keeps_entry_for_next_startup" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_refund_failure_keeps_entry_for_next_startup()).await;
+                            });
+                        }),
+                        "test_collect_failure_rolls_back_and_ledger_matches" => {
+                            __xlate_catch(|| {
+                                __xlate_block_on(async {
+                                    (self.test_collect_failure_rolls_back_and_ledger_matches())
+                                        .await;
+                                });
+                            })
+                        }
+                        "test_no_wager_game_writes_nothing" => __xlate_catch(|| {
+                            __xlate_block_on(async {
+                                (self.test_no_wager_game_writes_nothing()).await;
+                            });
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "make_cog" => __xlate_catch(|| {
+                            self.make_cog();
+                        }),
+                        "make_game" => __xlate_catch(|| {
+                            self.make_game(
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                            );
+                        }),
+                        "reload_entries" => __xlate_catch(|| {
+                            self.reload_entries();
+                        }),
+                        "test_collect_records_then_restart_refunds_all" => {
+                            __xlate_catch_future(async {
+                                (self.test_collect_records_then_restart_refunds_all()).await;
+                            })
+                            .await
+                        }
+                        "test_normal_payout_clears_ledger_no_double_refund" => {
+                            __xlate_catch_future(async {
+                                (self.test_normal_payout_clears_ledger_no_double_refund()).await;
+                            })
+                            .await
+                        }
+                        "test_refund_failure_keeps_entry_for_next_startup" => {
+                            __xlate_catch_future(async {
+                                (self.test_refund_failure_keeps_entry_for_next_startup()).await;
+                            })
+                            .await
+                        }
+                        "test_collect_failure_rolls_back_and_ledger_matches" => {
+                            __xlate_catch_future(async {
+                                (self.test_collect_failure_rolls_back_and_ledger_matches()).await;
+                            })
+                            .await
+                        }
+                        "test_no_wager_game_writes_nothing" => {
+                            __xlate_catch_future(async {
+                                (self.test_no_wager_game_writes_nothing()).await;
+                            })
+                            .await
+                        }
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.tmp = __XlateTempDir::new(None, None, None, false, true);
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.path = std::path::PathBuf::from(self.tmp.name()).join("janken_escrow.json");
+        self.wallet = FakeWallet::new(serde_json::json!(
+            serde_json::json!({ 1: 1000, 2: 1000, 3: 1000 })
+        ));
+        self.bot = __XlateNamespace::new(vec![(
+            "get_cog".to_string(),
+            serde_json::json!(|name| if name == "WalletCog" { self.wallet } else { () }),
+        )]);
+    }
+    // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_janken_escrow.py:51:4)
+    pub fn make_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `players`")
+    }
+    // UNIMPLEMENTED: return type of `reload_entries` cannot be determined uniquely from its return statements (tests/test_janken_escrow.py:62:4)
+    pub async fn test_collect_records_then_restart_refunds_all(&mut self) {
+        let mut cog = self.make_cog();
+        let mut game = self.make_game(100, (1, 2, 3));
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut cog2 = self.make_cog();
+        (cog2._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        (cog2._refund_orphaned()).await;
+        let mut cog3 = self.make_cog();
+        (cog3._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_normal_payout_clears_ledger_no_double_refund(&mut self) {
+        let mut cog = self.make_cog();
+        let mut game = self.make_game(100, (1, 2, 3));
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        (cog._pay_winners(game, vec![1])).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1200) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut cog2 = self.make_cog();
+        (cog2._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1200) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_refund_failure_keeps_entry_for_next_startup(&mut self) {
+        let mut cog = self.make_cog();
+        let mut game = self.make_game(100, (1, 2, 3));
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        self.wallet.fail_credit = true;
+        let mut cog2 = self.make_cog();
+        (cog2._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((900) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        self.wallet.fail_credit = false;
+        let mut cog3 = self.make_cog();
+        (cog3._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub async fn test_collect_failure_rolls_back_and_ledger_matches(&mut self) {
+        self.wallet.balances["3"] = serde_json::json!(50);
+        let mut cog = self.make_cog();
+        let mut game = self.make_game(100, (1, 2, 3));
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((50) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        let mut cog2 = self.make_cog();
+        (cog2._refund_orphaned()).await;
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((50) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+    pub async fn test_no_wager_game_writes_nothing(&mut self) {
+        let mut guild = FakeGuild::new(77);
+        let mut channel = FakeChannel::new(700, guild, "game".to_string());
+        let mut cog = self.make_cog();
+        let mut game = self.make_game(0, (1,));
+        game.players = HashMap::from([(1, FakeMember::new(1, guild, ()))]);
+        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_janken_escrow.py:141:8)
+        __xlate_assert_false(
+            __XlatePyVal::Bool(self.path.exists()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&self.wallet.balances),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str("1".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("2".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str("3".to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -1945,9 +2917,527 @@ pub fn main() {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);
             for __ut_name in __ut_opts.names.clone() {
-                if !__xlate_test_name_known(&__ut_opts, &__ut_name, "tests.test_janken_escrow", &[])
-                {
+                if !__xlate_test_name_known(
+                    &__ut_opts,
+                    &__ut_name,
+                    "tests.test_janken_escrow",
+                    &[(
+                        "JankenEscrowTest",
+                        &[
+                            "test_collect_failure_rolls_back_and_ledger_matches",
+                            "test_collect_records_then_restart_refunds_all",
+                            "test_no_wager_game_writes_nothing",
+                            "test_normal_payout_clears_ledger_no_double_refund",
+                            "test_refund_failure_keeps_entry_for_next_startup",
+                        ],
+                    )],
+                ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_janken_escrow");
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_janken_escrow",
+                "JankenEscrowTest",
+                "test_collect_failure_rolls_back_and_ledger_matches",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_janken_escrow",
+                "JankenEscrowTest",
+                "test_collect_records_then_restart_refunds_all",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_janken_escrow",
+                "JankenEscrowTest",
+                "test_no_wager_game_writes_nothing",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_janken_escrow",
+                "JankenEscrowTest",
+                "test_normal_payout_clears_ledger_no_double_refund",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_janken_escrow",
+                "JankenEscrowTest",
+                "test_refund_failure_keeps_entry_for_next_startup",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_janken_escrow",
+                        "JankenEscrowTest",
+                        "test_collect_failure_rolls_back_and_ledger_matches",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_collect_failure_rolls_back_and_ledger_matches (tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_collect_failure_rolls_back_and_ledger_matches (tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches)", "tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = JankenEscrowTest::new();
+                        __ut_case.__base.test_id = "tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_collect_failure_rolls_back_and_ledger_matches(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_collect_failure_rolls_back_and_ledger_matches (tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches)", "tests.test_janken_escrow.JankenEscrowTest.test_collect_failure_rolls_back_and_ledger_matches", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_janken_escrow",
+                        "JankenEscrowTest",
+                        "test_collect_records_then_restart_refunds_all",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_collect_records_then_restart_refunds_all (tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_collect_records_then_restart_refunds_all (tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all)", "tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = JankenEscrowTest::new();
+                        __ut_case.__base.test_id = "tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_collect_records_then_restart_refunds_all(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_collect_records_then_restart_refunds_all (tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all)", "tests.test_janken_escrow.JankenEscrowTest.test_collect_records_then_restart_refunds_all", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_janken_escrow",
+                        "JankenEscrowTest",
+                        "test_no_wager_game_writes_nothing",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_no_wager_game_writes_nothing (tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_no_wager_game_writes_nothing (tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing)", "tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = JankenEscrowTest::new();
+                        __ut_case.__base.test_id = "tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_no_wager_game_writes_nothing(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_no_wager_game_writes_nothing (tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing)", "tests.test_janken_escrow.JankenEscrowTest.test_no_wager_game_writes_nothing", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_janken_escrow",
+                        "JankenEscrowTest",
+                        "test_normal_payout_clears_ledger_no_double_refund",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_normal_payout_clears_ledger_no_double_refund (tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_normal_payout_clears_ledger_no_double_refund (tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund)", "tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = JankenEscrowTest::new();
+                        __ut_case.__base.test_id = "tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_normal_payout_clears_ledger_no_double_refund(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_normal_payout_clears_ledger_no_double_refund (tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund)", "tests.test_janken_escrow.JankenEscrowTest.test_normal_payout_clears_ledger_no_double_refund", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_janken_escrow",
+                        "JankenEscrowTest",
+                        "test_refund_failure_keeps_entry_for_next_startup",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_refund_failure_keeps_entry_for_next_startup (tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_refund_failure_keeps_entry_for_next_startup (tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup)", "tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = JankenEscrowTest::new();
+                        __ut_case.__base.test_id = "tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_block_on(__xlate_catch_future(
+                                __ut_case.test_refund_failure_keeps_entry_for_next_startup(),
+                            ));
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs =
+                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_refund_failure_keeps_entry_for_next_startup (tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup)", "tests.test_janken_escrow.JankenEscrowTest.test_refund_failure_keeps_entry_for_next_startup", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
                 }
             }
             let __ut_success = __ut_result.summary();

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 42,
  "full": 15,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/karaoke/session.py:9:0",
@@ -65,12 +65,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.messages` has unresolved symbol(s): VOICE_NOT_JOINED"
-  },
-  {
-   "src": "core/vc/karaoke/session.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.karaoke.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/karaoke/session.py:30:0",
@@ -163,6 +157,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/karaoke/session.py:29:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/karaoke/session.py:35:0",

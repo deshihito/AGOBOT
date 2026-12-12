@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 158,
  "full": 129,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "core/support/guild_settings.py:20:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/support/guild_settings.py:25:0",
    "node": "Import",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/guild_settings.py:20:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/guild_settings.py:21:0",

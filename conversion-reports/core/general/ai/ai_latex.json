@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1148,
- "full": 1013,
+ "total": 1146,
+ "full": 1012,
  "partial": 80,
  "unsupported": [
   {
@@ -221,12 +221,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `truetype` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:350:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "core/general/ai/ai_latex.py:350:12",

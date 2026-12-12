@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1906,6 +1906,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `api.app` has unresolved symbol(s): app (tests/test_api_fast_html.py:18:0)
 
+#[derive(Debug)]
 pub struct _FakeCursor {
     pub connection: Option<Value>,
     pub rows: Vec<Value>,
@@ -1934,6 +1935,7 @@ impl _FakeCursor {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
     // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_fast_html.py:41:4)
@@ -1946,6 +1948,7 @@ impl _FakeConnection {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakePool {
     pub opened: bool,
 }
@@ -2037,10 +2040,10 @@ impl FastHtmlEndpointsRemovedTest {
         let mut paths = app
             .routes
             .into_iter()
-            .map(|route| getattr(route, "path", ""))
+            .map(|route| getattr(route, "path", "").to_string())
             .collect::<std::collections::HashSet<_>>();
         __xlate_assert_false(
-            __XlatePyVal::Bool(paths.iter().any(|p| *p.startswith("/v1/fast"))),
+            __XlatePyVal::Bool(paths.iter().any(|p| *p.starts_with(&"/v1/fast"))),
             self.__base.long_message,
             Some(format!("{}", paths)),
         );

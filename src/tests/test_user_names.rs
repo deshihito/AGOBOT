@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1900,6 +1900,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.general.user_names` has unresolved symbol(s): cached_display_name, display_name, fallback_name, resolve_display_names (tests/test_user_names.py:7:0)
 
+#[derive(Debug)]
 pub struct FakeBot {
     pub _cached: Option<Value>,
     pub _fetched: Option<Value>,
@@ -2062,8 +2063,8 @@ impl UserNamesTest {
     }
     pub async fn test_resolve_prefers_stored_then_cache_then_fetch(&mut self) {
         let mut bot = FakeBot::new(
-            serde_json::json!({ 2: "キャッシュ太郎" }),
-            serde_json::json!({ 3: "取得花子" }),
+            serde_json::json!(serde_json::json!({ 2: "キャッシュ太郎" })),
+            serde_json::json!(serde_json::json!({ 3: "取得花子" })),
         );
         let mut names = (resolve_display_names(bot, vec![1, 2, 3, 4])).await;
         todo!(
@@ -2088,7 +2089,7 @@ impl UserNamesTest {
     pub async fn test_resolve_uses_module_cache_without_refetch(&mut self) {
         let mut bot = FakeBot::new(
             serde_json::Value::Null,
-            serde_json::json!({ 9: "一度だけ" }),
+            serde_json::json!(serde_json::json!({ 9: "一度だけ" })),
         );
         (resolve_display_names(bot, vec![9])).await;
         let mut bot2 = FakeBot::new(serde_json::Value::Null, serde_json::Value::Null);
@@ -2109,7 +2110,10 @@ impl UserNamesTest {
         );
     }
     pub async fn test_display_name_single(&mut self) {
-        let mut bot = FakeBot::new(serde_json::Value::Null, serde_json::json!({ 5: "単独" }));
+        let mut bot = FakeBot::new(
+            serde_json::Value::Null,
+            serde_json::json!(serde_json::json!({ 5: "単独" })),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2118,7 +2122,10 @@ impl UserNamesTest {
         );
     }
     pub fn test_cached_display_name_sync(&mut self) {
-        let mut bot = FakeBot::new(serde_json::json!({ 7: "同期" }), serde_json::Value::Null);
+        let mut bot = FakeBot::new(
+            serde_json::json!(serde_json::json!({ 7: "同期" })),
+            serde_json::Value::Null,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

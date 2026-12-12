@@ -3,26 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 209,
- "full": 158,
- "partial": 4,
+ "full": 159,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_game_records_round3.py:10:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
   {
    "src": "tests/test_game_records_round3.py:11:21",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `GameRecordsStore` has no rule"
-  },
-  {
-   "src": "tests/test_game_records_round3.py:14:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_game_records_round3.py:17:12",
@@ -301,6 +289,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_records_round3.py:10:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   }
  ],
  "llm_filled": 0,

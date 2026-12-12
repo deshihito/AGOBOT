@@ -2,22 +2,10 @@
  "source": "tests/test_party_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 255,
- "full": 209,
+ "total": 260,
+ "full": 220,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_party_ranking.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_party_ranking.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
   {
    "src": "tests/test_party_ranking.py:24:4",
    "node": "Function",
@@ -211,34 +199,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_party_ranking.py:133:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_party_ranking.py:134:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_party_ranking.py:135:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_party_ranking.py:136:15",
    "node": "Call",
    "rule": null,
    "reason": "module function `game.GameDetailView` has no rule"
-  },
-  {
-   "src": "tests/test_party_ranking.py:137:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_party_ranking.py:138:14",

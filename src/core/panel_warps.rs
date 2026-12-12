@@ -100,9 +100,11 @@ impl PanelWarp {
 
 pub fn warps_from(root: String, genre: Option<String>, scope: String) -> Vec<PanelWarp> {
     PANEL_WARPS
-        .into_iter()
-        .filter(|warp| warp.from_root == root && warp.from_genre == genre && warp.scope == scope)
-        .map(|warp| warp)
+        .iter()
+        .filter(|warp| {
+            (**warp).from_root == root && (**warp).from_genre == genre && (**warp).scope == scope
+        })
+        .map(|warp| *warp)
         .collect::<Vec<_>>()
 }
 

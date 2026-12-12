@@ -2,9 +2,9 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 563,
- "full": 505,
- "partial": 24,
+ "total": 562,
+ "full": 503,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_blackjack_image.py:18:0",
@@ -25,12 +25,6 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "tests/test_blackjack_image.py:86:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_blackjack_image.py:86:14",
    "node": "MethodCall",
    "rule": null,
@@ -49,10 +43,10 @@
    "reason": "method `session` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_blackjack_image.py:127:0",
-   "node": "Class",
+   "src": "tests/test_blackjack_image.py:134:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `store` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `blackjack_final_state` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_blackjack_image.py:138:0",
@@ -331,6 +325,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:127:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:128:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
    "src": "tests/test_blackjack_image.py:201:26",

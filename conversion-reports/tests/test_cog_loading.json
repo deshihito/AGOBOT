@@ -2,8 +2,8 @@
  "source": "tests/test_cog_loading.py",
  "from": "python",
  "to": "rust",
- "total": 160,
- "full": 120,
+ "total": 161,
+ "full": 119,
  "partial": 20,
  "unsupported": [
   {
@@ -33,8 +33,20 @@
   {
    "src": "tests/test_cog_loading.py:48:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to undeclared class attribute `cls.failures` is unsupported"
+  },
+  {
+   "src": "tests/test_cog_loading.py:48:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to undeclared class attribute `cls.skipped` is unsupported"
+  },
+  {
+   "src": "tests/test_cog_loading.py:48:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to undeclared class attribute `cls.slash_names` is unsupported"
   },
   {
    "src": "tests/test_cog_loading.py:51:18",

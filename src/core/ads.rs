@@ -53,7 +53,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -158,6 +158,111 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateCount {
+    cur: std::rc::Rc<std::cell::Cell<i64>>,
+    step: i64,
+}
+impl __XlateCount {
+    fn new(__start: i64, __step: i64) -> Self {
+        Self {
+            cur: std::rc::Rc::new(std::cell::Cell::new(__start)),
+            step: __step,
+        }
+    }
+    fn next_val(&self) -> i64 {
+        let __v = self.cur.get();
+        self.cur.set(__v + self.step);
+        __v
+    }
+}
+#[allow(dead_code)]
+fn __xlate_permutations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    if __r > __pop.len() {
+        return Vec::new();
+    }
+    // CPython itertools.permutations order: lexicographic by index.
+    let __n = __pop.len();
+    let mut __indices: Vec<usize> = (0..__n).collect();
+    let mut __cycles: Vec<usize> = (__n - __r + 1..=__n).rev().collect();
+    let mut __out = vec![__indices[..__r]
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    if __r == 0 {
+        return __out;
+    }
+    loop {
+        let mut __advanced = false;
+        for __i in (0..__r).rev() {
+            __cycles[__i] -= 1;
+            if __cycles[__i] == 0 {
+                let __tmp = __indices[__i];
+                __indices.remove(__i);
+                __indices.push(__tmp);
+                __cycles[__i] = __n - __i;
+            } else {
+                let __j = __cycles[__i];
+                __indices.swap(__i, __n - __j);
+                __out.push(
+                    __indices[..__r]
+                        .iter()
+                        .map(|__x| __pop[*__x].clone())
+                        .collect(),
+                );
+                __advanced = true;
+                break;
+            }
+        }
+        if !__advanced {
+            break;
+        }
+    }
+    __out
+}
+#[allow(dead_code)]
+fn __xlate_combinations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    let __n = __pop.len();
+    if __r > __n {
+        return Vec::new();
+    }
+    if __r == 0 {
+        return vec![Vec::new()];
+    }
+    let mut __indices: Vec<usize> = (0..__r).collect();
+    let mut __out = vec![__indices
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    loop {
+        let mut __i = __r;
+        loop {
+            if __i == 0 {
+                return __out;
+            }
+            __i -= 1;
+            if __indices[__i] != __i + __n - __r {
+                break;
+            }
+        }
+        __indices[__i] += 1;
+        for __j in __i + 1..__r {
+            __indices[__j] = __indices[__j - 1] + 1;
+        }
+        __out.push(__indices.iter().map(|__x| __pop[*__x].clone()).collect());
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -275,7 +380,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `itertools` has no Rust mapping (core/ads.py:34:0)
+// import itertools (mapped)
 
 // import logging (mapped)
 
@@ -333,6 +438,21 @@ impl Creative {
     pub fn new(name: String, text: String, url: String) -> Self {
         Self { name, text, url }
     }
+}
+
+pub fn __data__slot_counter() -> &'static __XlateCount {
+    static DATA: std::sync::OnceLock<__XlateCount> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateCount::new(0, 1))
+}
+
+pub fn __data__house_counter() -> &'static __XlateCount {
+    static DATA: std::sync::OnceLock<__XlateCount> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateCount::new(0, 1))
+}
+
+pub fn __data__partner_counter() -> &'static __XlateCount {
+    static DATA: std::sync::OnceLock<__XlateCount> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateCount::new(0, 1))
 }
 
 pub fn __global__partner_creatives() -> &'static std::sync::Mutex<Vec<Creative>> {
@@ -415,36 +535,28 @@ pub fn _schedule_refresh() {
 }
 
 pub fn _pick_house() -> Option<Creative> {
-    if !(CREATIVES) {
+    if !(!(CREATIVES).is_empty()) {
         return None;
     }
-    Some(
-        CREATIVES[__pymod(
-            _house_counter
-                .into_iter()
-                .next()
-                .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+    Some(__xlate_index(
+        &CREATIVES,
+        __pymod(
+            __data__house_counter().next_val(),
             ((CREATIVES).len() as i64),
-        )],
-    )
+        ) as i64,
+    ))
 }
 
 pub fn pick_creative() -> Option<Creative> {
     _schedule_refresh();
     let mut partners = __global__partner_creatives().lock().unwrap().clone();
     if !(partners).is_empty() {
-        let mut slot = _slot_counter
-            .into_iter()
-            .next()
-            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut slot = __data__slot_counter().next_val();
         if __pymod(slot, HOUSE_SLOT_INTERVAL) != 0 {
             return Some(__xlate_index(
                 &partners,
                 __pymod(
-                    _partner_counter
-                        .into_iter()
-                        .next()
-                        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+                    __data__partner_counter().next_val(),
                     ((partners).len() as i64),
                 ) as i64,
             ));
@@ -479,9 +591,6 @@ pub fn main() {
                 "https://agobot.app".to_string(),
             ),
         ];
-        let mut _slot_counter = itertools.count();
-        let mut _house_counter = itertools.count();
-        let mut _partner_counter = itertools.count();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

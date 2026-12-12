@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -276,8 +276,9 @@ pub use crate::core::vc::globalvc::common::TRACK_IDLE_SECONDS;
 pub use crate::core::vc::globalvc::connect::ConnectMixin;
 // UNIMPLEMENTED: project import `core.vc.globalvc.connect` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:30:0)
 
+pub use crate::core::support::legacy::Responder;
 pub use crate::core::vc::globalvc::manage::ManageMixin;
-// UNIMPLEMENTED: project import `core.vc.globalvc.manage` has unresolved symbol(s): logger, Responder (core/vc/globalvc/entry.py:31:0)
+// UNIMPLEMENTED: project import `core.vc.globalvc.manage` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:31:0)
 
 pub use crate::core::vc::globalvc::restore::RestoreMixin;
 // UNIMPLEMENTED: project import `core.vc.globalvc.restore` has unresolved symbol(s): logger (core/vc/globalvc/entry.py:32:0)

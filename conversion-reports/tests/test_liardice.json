@@ -2,16 +2,10 @@
  "source": "tests/test_liardice.py",
  "from": "python",
  "to": "rust",
- "total": 336,
+ "total": 335,
  "full": 306,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_liardice.py:40:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
   {
    "src": "tests/test_liardice.py:47:8",
    "node": "Call",

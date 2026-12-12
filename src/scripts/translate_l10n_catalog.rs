@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -300,10 +300,24 @@ pub fn main() {
         {
             item["id"] = serde_json::json!(index);
         }
-        let mut batches = range(0, __len(&items), BATCH_SIZE)
-            .into_iter()
-            .map(|i| __xlate_slice_value(&items, Some(i as i64), Some(i + BATCH_SIZE as i64), None))
-            .collect::<Vec<_>>();
+        let mut batches = {
+            let __start = 0;
+            let __stop = __len(&items);
+            let __step = BATCH_SIZE;
+            if __step == 0 {
+                __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+            }
+            let mut __v = Vec::new();
+            let mut __i = __start;
+            while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+                __v.push(__i);
+                __i += __step;
+            }
+            __v
+        }
+        .iter()
+        .map(|i| __xlate_slice_value(&items, Some(*i as i64), Some(*i + BATCH_SIZE as i64), None))
+        .collect::<Vec<_>>();
         let mut merged = serde_json::json!({});
         // UNIMPLEMENTED: `with` context manager is unsupported (scripts/translate_l10n_catalog.py:79:0)
         let mut catalog = items

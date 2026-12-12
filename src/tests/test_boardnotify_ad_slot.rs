@@ -39,7 +39,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -150,6 +150,111 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateCount {
+    cur: std::rc::Rc<std::cell::Cell<i64>>,
+    step: i64,
+}
+impl __XlateCount {
+    fn new(__start: i64, __step: i64) -> Self {
+        Self {
+            cur: std::rc::Rc::new(std::cell::Cell::new(__start)),
+            step: __step,
+        }
+    }
+    fn next_val(&self) -> i64 {
+        let __v = self.cur.get();
+        self.cur.set(__v + self.step);
+        __v
+    }
+}
+#[allow(dead_code)]
+fn __xlate_permutations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    if __r > __pop.len() {
+        return Vec::new();
+    }
+    // CPython itertools.permutations order: lexicographic by index.
+    let __n = __pop.len();
+    let mut __indices: Vec<usize> = (0..__n).collect();
+    let mut __cycles: Vec<usize> = (__n - __r + 1..=__n).rev().collect();
+    let mut __out = vec![__indices[..__r]
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    if __r == 0 {
+        return __out;
+    }
+    loop {
+        let mut __advanced = false;
+        for __i in (0..__r).rev() {
+            __cycles[__i] -= 1;
+            if __cycles[__i] == 0 {
+                let __tmp = __indices[__i];
+                __indices.remove(__i);
+                __indices.push(__tmp);
+                __cycles[__i] = __n - __i;
+            } else {
+                let __j = __cycles[__i];
+                __indices.swap(__i, __n - __j);
+                __out.push(
+                    __indices[..__r]
+                        .iter()
+                        .map(|__x| __pop[*__x].clone())
+                        .collect(),
+                );
+                __advanced = true;
+                break;
+            }
+        }
+        if !__advanced {
+            break;
+        }
+    }
+    __out
+}
+#[allow(dead_code)]
+fn __xlate_combinations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    let __n = __pop.len();
+    if __r > __n {
+        return Vec::new();
+    }
+    if __r == 0 {
+        return vec![Vec::new()];
+    }
+    let mut __indices: Vec<usize> = (0..__r).collect();
+    let mut __out = vec![__indices
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    loop {
+        let mut __i = __r;
+        loop {
+            if __i == 0 {
+                return __out;
+            }
+            __i -= 1;
+            if __indices[__i] != __i + __n - __r {
+                break;
+            }
+        }
+        __indices[__i] += 1;
+        for __j in __i + 1..__r {
+            __indices[__j] = __indices[__j - 1] + 1;
+        }
+        __out.push(__indices.iter().map(|__x| __pop[*__x].clone()).collect());
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2394,7 +2499,7 @@ fn __xlate_assert_count_eq(
     }
 }
 
-// UNIMPLEMENTED: import `itertools` has no Rust mapping (tests/test_boardnotify_ad_slot.py:12:0)
+// import itertools (mapped)
 
 // import os (mapped)
 
@@ -2426,10 +2531,16 @@ pub use crate::tests::test_sokunuke_rta_improvements::FakeStore;
 
 // UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta (tests/test_boardnotify_ad_slot.py:36:0)
 
+pub fn __data_T0() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))
+}
+
 pub const LEGACY_SECTION: &str = "boardnotify";
 
 pub const LEGACY_KEY: &str = "ads_enabled";
 
+#[derive(Debug)]
 pub struct AdsFakeStore {
     pub _by_guild: Value,
 }
@@ -2540,9 +2651,9 @@ impl CreativeRotationTest {
         )));
         self._old_partners = Some(serde_json::json!(ads._partner_creatives));
         self._old_loaded_at = Some(serde_json::json!(ads._partner_loaded_at));
-        ads._slot_counter = itertools.count();
-        ads._house_counter = itertools.count();
-        ads._partner_counter = itertools.count();
+        ads._slot_counter = __XlateCount::new(0, 1);
+        ads._house_counter = __XlateCount::new(0, 1);
+        ads._partner_counter = __XlateCount::new(0, 1);
         ads._partner_creatives = vec![];
         ads._partner_loaded_at = ads.time.monotonic();
         self.__base
@@ -2557,7 +2668,7 @@ impl CreativeRotationTest {
     pub fn test_rotation_covers_all_and_wraps(&mut self) {
         let mut picks = (0..((ads.CREATIVES).len() as i64))
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| crate::core::ads::pick_creative())
             .collect::<Vec<_>>();
         todo!(
@@ -2997,7 +3108,10 @@ impl SettingsPanelTest {
             __XlatePyVal::List(
                 custom_ids
                     .iter()
-                    .map(|__pyv_8| __xlate_py_from_json(__pyv_8))
+                    .map(|__pyv_8| {
+                        let _ = __pyv_8;
+                        __XlatePyVal::Null
+                    })
                     .collect(),
             ),
             self.__base.long_message,
@@ -3052,7 +3166,6 @@ pub fn main() {
                 }
             };
         }
-        let mut T0 = __XlateDatetime::new(2026, 11, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc()));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 402,
- "full": 362,
- "partial": 6,
+ "full": 361,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/seizon/analysis.py:25:0",
@@ -235,6 +235,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:27:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/seizon/analysis.py:148:4",

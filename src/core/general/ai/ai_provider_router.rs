@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -567,7 +567,9 @@ pub fn routes() -> Vec<Route> {
         if name.as_str() == "logfare" {
             continue;
         }
-        seen.add(name);
+        {
+            seen.insert(name);
+        };
         let mut prefix = format!("AI_{}", name.to_uppercase());
         let mut key = {
             let __v = (std::env::var(&format!("{}_API_KEY", prefix))

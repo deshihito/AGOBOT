@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2296,8 +2296,34 @@ impl ClassifyTest {
         );
     }
     pub fn test_no_dm(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str("サーバーの中".to_string()),
+            match &(crate::core::support::errorhandler::cog::classify(
+                commands.NoPrivateMessage(),
+                None,
+            ))
+            .0
+            {
+                Some(__pyv_25) => __XlatePyVal::Str(__pyv_25.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str("サーバーの中".to_string()),
+            match &(crate::core::support::errorhandler::cog::classify(
+                app_commands.NoPrivateMessage("x"),
+                None,
+            ))
+            .0
+            {
+                Some(__pyv_27) => __XlatePyVal::Str(__pyv_27.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_arguments_show_usage(&mut self) {
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
@@ -2307,7 +2333,7 @@ impl ClassifyTest {
         __xlate_assert_in(
             __XlatePyVal::Str("`amount` が足りません".to_string()),
             match &message {
-                Some(__pyv_25) => __XlatePyVal::Str(__pyv_25.to_string()),
+                Some(__pyv_29) => __XlatePyVal::Str(__pyv_29.to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2316,7 +2342,7 @@ impl ClassifyTest {
         __xlate_assert_in(
             __XlatePyVal::Str("使い方: `!sample <amount>`".to_string()),
             match &message {
-                Some(__pyv_27) => __XlatePyVal::Str(__pyv_27.to_string()),
+                Some(__pyv_31) => __XlatePyVal::Str(__pyv_31.to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2329,7 +2355,7 @@ impl ClassifyTest {
         __xlate_assert_in(
             __XlatePyVal::Str("引数の形".to_string()),
             match &message {
-                Some(__pyv_29) => __XlatePyVal::Str(__pyv_29.to_string()),
+                Some(__pyv_33) => __XlatePyVal::Str(__pyv_33.to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2338,7 +2364,7 @@ impl ClassifyTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str("Converting".to_string()),
             match &message {
-                Some(__pyv_31) => __XlatePyVal::Str(__pyv_31.to_string()),
+                Some(__pyv_35) => __XlatePyVal::Str(__pyv_35.to_string()),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -2346,20 +2372,46 @@ impl ClassifyTest {
         );
     }
     pub fn test_check_failure(&mut self) {
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str("条件".to_string()),
+            match &(crate::core::support::errorhandler::cog::classify(
+                commands.CheckFailure("secret"),
+                None,
+            ))
+            .0
+            {
+                Some(__pyv_37) => __XlatePyVal::Str(__pyv_37.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str("条件".to_string()),
+            match &(crate::core::support::errorhandler::cog::classify(
+                app_commands.CheckFailure(),
+                None,
+            ))
+            .0
+            {
+                Some(__pyv_39) => __XlatePyVal::Str(__pyv_39.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_unexpected(&mut self) {
         let mut error = commands.CommandInvokeError(ValueError("token=abc"));
         __xlate_assert_eq(
             {
-                let __pyt_34 = crate::core::support::errorhandler::cog::classify(error, None);
+                let __pyt_42 = crate::core::support::errorhandler::cog::classify(error, None);
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_34.0 {
-                        Some(__pyv_35) => __XlatePyVal::Str(__pyv_35.to_string()),
+                    match &__pyt_42.0 {
+                        Some(__pyv_43) => __XlatePyVal::Str(__pyv_43.to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Bool(*&__pyt_34.1),
+                    __XlatePyVal::Bool(*&__pyt_42.1),
                 ])
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Null, __XlatePyVal::Bool(true)]),
@@ -2368,13 +2420,13 @@ impl ClassifyTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_38 = crate::core::support::errorhandler::cog::classify(app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), KeyError("x")), None);
+                let __pyt_46 = crate::core::support::errorhandler::cog::classify(app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), KeyError("x")), None);
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_38.0 {
-                        Some(__pyv_39) => __XlatePyVal::Str(__pyv_39.to_string()),
+                    match &__pyt_46.0 {
+                        Some(__pyv_47) => __XlatePyVal::Str(__pyv_47.to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Bool(*&__pyt_38.1),
+                    __XlatePyVal::Bool(*&__pyt_46.1),
                 ])
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Null, __XlatePyVal::Bool(true)]),
@@ -2386,14 +2438,14 @@ impl ClassifyTest {
         // UNIMPLEMENTED: function `not_found` has unannotated parameter(s): code (tests/test_errorhandler.py:104:8)
         __xlate_assert_eq(
             {
-                let __pyt_42 =
+                let __pyt_50 =
                     crate::core::support::errorhandler::cog::classify(not_found(10062), None);
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_42.0 {
-                        Some(__pyv_43) => __XlatePyVal::Str(__pyv_43.to_string()),
+                    match &__pyt_50.0 {
+                        Some(__pyv_51) => __XlatePyVal::Str(__pyv_51.to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Bool(*&__pyt_42.1),
+                    __XlatePyVal::Bool(*&__pyt_50.1),
                 ])
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Null, __XlatePyVal::Bool(false)]),
@@ -2403,13 +2455,13 @@ impl ClassifyTest {
         let mut wrapped = app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), not_found(10062));
         __xlate_assert_eq(
             {
-                let __pyt_46 = crate::core::support::errorhandler::cog::classify(wrapped, None);
+                let __pyt_54 = crate::core::support::errorhandler::cog::classify(wrapped, None);
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_46.0 {
-                        Some(__pyv_47) => __XlatePyVal::Str(__pyv_47.to_string()),
+                    match &__pyt_54.0 {
+                        Some(__pyv_55) => __XlatePyVal::Str(__pyv_55.to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Bool(*&__pyt_46.1),
+                    __XlatePyVal::Bool(*&__pyt_54.1),
                 ])
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Null, __XlatePyVal::Bool(false)]),
@@ -2425,14 +2477,14 @@ impl ClassifyTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_50 =
+                let __pyt_58 =
                     crate::core::support::errorhandler::cog::classify(not_found(10008), None);
                 __XlatePyVal::Tuple(vec![
-                    match &__pyt_50.0 {
-                        Some(__pyv_51) => __XlatePyVal::Str(__pyv_51.to_string()),
+                    match &__pyt_58.0 {
+                        Some(__pyv_59) => __XlatePyVal::Str(__pyv_59.to_string()),
                         None => __XlatePyVal::Null,
                     },
-                    __XlatePyVal::Bool(*&__pyt_50.1),
+                    __XlatePyVal::Bool(*&__pyt_58.1),
                 ])
             },
             __XlatePyVal::Tuple(vec![__XlatePyVal::Null, __XlatePyVal::Bool(true)]),
@@ -2609,7 +2661,7 @@ impl PrefixHandlerTest {
         todo!("UNIMPLEMENTED: method `ctx` has unannotated parameter `command`")
     }
     pub async fn test_command_not_found_sends_nothing(&mut self) {
-        let mut ctx = self.ctx();
+        let mut ctx = self.ctx(());
         (self
             .handler
             .on_command_error(ctx, commands.CommandNotFound("Command \"w\" is not found")))
@@ -2634,14 +2686,14 @@ impl PrefixHandlerTest {
         let mut ctx = self.ctx(self.bot.get_command("sample"));
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (error) escape into enclosing scope (tests/test_errorhandler.py:148:8)
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_52 = __xlate_catch_future(async {
+        let __ut_res_60 = __xlate_catch_future(async {
             (self.handler.on_command_error(ctx, error)).await;
         })
         .await;
-        let __ut_records_53 = __xlate_log_capture_end();
+        let __ut_records_61 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(
-            __ut_res_52,
-            __ut_records_53,
+            __ut_res_60,
+            __ut_records_61,
             "cogs.errorhandler".to_string(),
             40i64,
             false,
@@ -2700,7 +2752,7 @@ impl PrefixHandlerTest {
                 __data_ROOT().join("core/support/errorhandler/cog.py"),
             ]
         {
-            let mut tree = ast.parse(path.read_text());
+            let mut tree = ast.parse(std::fs::read_to_string(&path).unwrap());
             count += ast
                 .walk(tree)
                 .into_iter()
@@ -2868,7 +2920,7 @@ impl AppHandlerTest {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_friendly_message_ephemeral(&mut self) {
-        let mut interaction = self.interaction();
+        let mut interaction = self.interaction((), false);
         (self.handler.on_app_command_error(
             interaction,
             app_commands.MissingPermissions(vec!["manage_guild".to_string()]),
@@ -2879,15 +2931,15 @@ impl AppHandlerTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_followup_when_already_responded(&mut self) {
-        let mut interaction = self.interaction();
+        let mut interaction = self.interaction((), true);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_54 = __xlate_catch_future(async {
+        let __ut_res_62 = __xlate_catch_future(async {
             (self.handler.on_app_command_error(interaction, app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), RuntimeError("boom")))).await;
         }).await;
-        let __ut_records_55 = __xlate_log_capture_end();
+        let __ut_records_63 = __xlate_log_capture_end();
         let _ = __xlate_check_logs(
-            __ut_res_54,
-            __ut_records_55,
+            __ut_res_62,
+            __ut_records_63,
             "cogs.errorhandler".to_string(),
             40i64,
             false,
@@ -2900,6 +2952,7 @@ impl AppHandlerTest {
         );
     }
     pub async fn test_unknown_interaction_warns_and_sends_nothing(&mut self) {
+        #[derive(Debug)]
         pub struct _Resp {}
         impl _Resp {
             pub const status: i64 = 404;
@@ -2910,16 +2963,16 @@ impl AppHandlerTest {
             serde_json::json!({ "message": "Unknown interaction", "code": 10062 }),
         );
         let mut error = app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), original);
-        let mut interaction = self.interaction();
+        let mut interaction = self.interaction((), false);
         __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 30i64);
-        let __ut_res_56 = __xlate_catch_future(async {
+        let __ut_res_64 = __xlate_catch_future(async {
             (self.handler.on_app_command_error(interaction, error)).await;
         })
         .await;
-        let __ut_records_57 = __xlate_log_capture_end();
+        let __ut_records_65 = __xlate_log_capture_end();
         let logs = __xlate_check_logs(
-            __ut_res_56,
-            __ut_records_57,
+            __ut_res_64,
+            __ut_records_65,
             "cogs.errorhandler".to_string(),
             30i64,
             false,
@@ -2947,7 +3000,7 @@ impl AppHandlerTest {
         // UNIMPLEMENTED: function `x` has unannotated parameter(s): interaction (tests/test_errorhandler.py:228:8)
         // UNIMPLEMENTED: decorator `@x.error` is unsupported by default (tests/test_errorhandler.py:232:8)
         // UNIMPLEMENTED: function `x_error` has unannotated parameter(s): interaction, error (tests/test_errorhandler.py:232:8)
-        let mut interaction = self.interaction();
+        let mut interaction = self.interaction(x, false);
         (self
             .handler
             .on_app_command_error(interaction, app_commands.CheckFailure()))
@@ -2961,7 +3014,7 @@ impl AppHandlerTest {
                 serde_json::json!(OwnHandlerCog::new()),
             ),
         ]);
-        interaction = self.interaction();
+        interaction = self.interaction(bound, false);
         (self
             .handler
             .on_app_command_error(interaction, app_commands.CheckFailure()))
@@ -2972,7 +3025,7 @@ impl AppHandlerTest {
             ("parent".to_string(), serde_json::json!(())),
             ("binding".to_string(), serde_json::json!(Sample::new())),
         ]);
-        interaction = self.interaction();
+        interaction = self.interaction(plain, false);
         (self
             .handler
             .on_app_command_error(interaction, app_commands.CheckFailure()))

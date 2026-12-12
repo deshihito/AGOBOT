@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1986,7 +1986,8 @@ impl MiqPurificationTest {
         __errs
     }
     pub fn test_miq_genre_absorbed_and_help_action_gone(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES (tests/test_nav_opt_miq.py:8:8)
+        use crate::core::general::common::GENERAL_ACTIONS;
+        use crate::core::general::common::GENERAL_GENRES;
         // project import `core.general` resolved via crate::
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -1994,8 +1995,13 @@ impl MiqPurificationTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut custom_values = GENERAL_ACTIONS["custom"]
-            .into_iter()
+        let mut custom_values = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "custom")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();
                 Some(v)
@@ -2004,8 +2010,13 @@ impl MiqPurificationTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut make_image_values = GENERAL_ACTIONS["make_image"]
-            .into_iter()
+        let mut make_image_values = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "make_image")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();
                 Some(v)
@@ -2022,9 +2033,19 @@ impl MiqPurificationTest {
         );
     }
     pub fn test_genre_alias_for_saved_shortcuts(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_GENRE_ALIASES (tests/test_nav_opt_miq.py:24:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        use crate::core::general::common::GENERAL_GENRE_ALIASES;
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_GENRE_ALIASES
+                    .iter()
+                    .find(|(__k, _)| *__k == "miq")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "miq")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("make_image".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_settings_embed_explains_creation(&mut self) {

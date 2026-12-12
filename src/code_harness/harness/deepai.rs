@@ -34,7 +34,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -669,11 +669,12 @@ pub fn _machine_fingerprint() -> String {
 
 // UNIMPLEMENTED: function `_is_free` has unannotated parameter(s): value (code-harness/harness/deepai.py:62:0)
 
+#[derive(Debug)]
 pub struct DeepAIClient {
     pub _api_key: Option<String>,
     pub _timeout: f64,
     pub _instance: String,
-    pub _lane: Option<Value>,
+    pub _lane: Option<String>,
     pub _catalog: Option<Value>,
     pub _surrogate_helper: Option<Value>,
 }
@@ -711,8 +712,12 @@ impl DeepAIClient {
         __this._catalog = None;
         __this._surrogate_helper = None;
         if !((__this._api_key).is_some()) {
-            __this._surrogate_helper =
-                Some(serde_json::json!(DeepAIClient::_load_surrogate_helper()));
+            __this._surrogate_helper = Some(serde_json::json!(
+                ({
+                    let _ = &__this;
+                    DeepAIClient::_load_surrogate_helper()
+                })
+            ));
         }
         __this
     }
@@ -731,10 +736,10 @@ impl DeepAIClient {
     }
     pub fn _resolve_lane(&mut self) -> String {
         if (self._lane).is_some() {
-            return self._lane;
+            return self._lane.unwrap();
         }
         for cand in LANE_CANDIDATES.into_iter() {
-            let (mut status, mut _body, mut _h) = self._call("/models", cand);
+            let (mut status, mut _body, mut _h) = self._call("/models".to_string(), cand, (), 30);
             if status == 426 {
                 continue;
             }
@@ -750,7 +755,7 @@ impl DeepAIClient {
                     format!("{}", format!("/models probe failed: HTTP {}", status)),
                 );
             }
-            self._lane = Some(serde_json::json!(cand));
+            self._lane = Some(cand);
             return cand;
         }
         __xlate_raise(
@@ -768,7 +773,7 @@ impl DeepAIClient {
         todo!("UNIMPLEMENTED: method `free_models` return type annotation has no Rust equivalent")
     }
     pub fn ensure_free(&mut self, model: String) {
-        for m in self.catalog() {
+        for m in self.catalog(false) {
             if m.get("id") == model {
                 if m.get("api") == "openai-responses" {
                     __xlate_raise(
@@ -794,7 +799,7 @@ impl DeepAIClient {
         );
     }
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
-        for m in self.catalog() {
+        for m in self.catalog(false) {
             if m.get("id") == model {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:215:16)
                 return Some(if value > 0 { value } else { () });
@@ -803,10 +808,10 @@ impl DeepAIClient {
         None
     }
     pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
-        self._catalog_int(model, "maxTokens")
+        self._catalog_int(model, "maxTokens".to_string())
     }
     pub fn model_context_window(&mut self, model: String) -> Option<i64> {
-        self._catalog_int(model, "contextWindow")
+        self._catalog_int(model, "contextWindow".to_string())
     }
     pub fn resolve_max_tokens<__T0, __T1, __T2>(
         &mut self,
@@ -828,6 +833,7 @@ impl DeepAIClient {
     }
 }
 
+#[derive(Debug)]
 pub struct GatewayClient {
     pub base_url: String,
     pub token: String,
@@ -858,7 +864,7 @@ impl GatewayClient {
     }
     pub fn ensure_free(&mut self, model: String) {
         let mut body = self._post(
-            "/internal/model/check",
+            "/internal/model/check".to_string(),
             HashMap::from([("model".to_string(), model)]),
         );
         if !(body.get("free")) {
@@ -884,10 +890,10 @@ impl GatewayClient {
         None
     }
     pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
-        self._catalog_int(model, "maxTokens")
+        self._catalog_int(model, "maxTokens".to_string())
     }
     pub fn model_context_window(&mut self, model: String) -> Option<i64> {
-        self._catalog_int(model, "contextWindow")
+        self._catalog_int(model, "contextWindow".to_string())
     }
     pub fn chat<__T0, __T1, __T2, __T3, __T4>(
         &mut self,

@@ -42,7 +42,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -153,6 +153,111 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone, Debug)]
+struct __XlateCount {
+    cur: std::rc::Rc<std::cell::Cell<i64>>,
+    step: i64,
+}
+impl __XlateCount {
+    fn new(__start: i64, __step: i64) -> Self {
+        Self {
+            cur: std::rc::Rc::new(std::cell::Cell::new(__start)),
+            step: __step,
+        }
+    }
+    fn next_val(&self) -> i64 {
+        let __v = self.cur.get();
+        self.cur.set(__v + self.step);
+        __v
+    }
+}
+#[allow(dead_code)]
+fn __xlate_permutations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    if __r > __pop.len() {
+        return Vec::new();
+    }
+    // CPython itertools.permutations order: lexicographic by index.
+    let __n = __pop.len();
+    let mut __indices: Vec<usize> = (0..__n).collect();
+    let mut __cycles: Vec<usize> = (__n - __r + 1..=__n).rev().collect();
+    let mut __out = vec![__indices[..__r]
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    if __r == 0 {
+        return __out;
+    }
+    loop {
+        let mut __advanced = false;
+        for __i in (0..__r).rev() {
+            __cycles[__i] -= 1;
+            if __cycles[__i] == 0 {
+                let __tmp = __indices[__i];
+                __indices.remove(__i);
+                __indices.push(__tmp);
+                __cycles[__i] = __n - __i;
+            } else {
+                let __j = __cycles[__i];
+                __indices.swap(__i, __n - __j);
+                __out.push(
+                    __indices[..__r]
+                        .iter()
+                        .map(|__x| __pop[*__x].clone())
+                        .collect(),
+                );
+                __advanced = true;
+                break;
+            }
+        }
+        if !__advanced {
+            break;
+        }
+    }
+    __out
+}
+#[allow(dead_code)]
+fn __xlate_combinations<T: Clone>(__pop: &[T], __r: i64) -> Vec<Vec<T>> {
+    if __r < 0 {
+        return Vec::new();
+    }
+    let __r = __r as usize;
+    let __n = __pop.len();
+    if __r > __n {
+        return Vec::new();
+    }
+    if __r == 0 {
+        return vec![Vec::new()];
+    }
+    let mut __indices: Vec<usize> = (0..__r).collect();
+    let mut __out = vec![__indices
+        .iter()
+        .map(|__i| __pop[*__i].clone())
+        .collect::<Vec<T>>()];
+    loop {
+        let mut __i = __r;
+        loop {
+            if __i == 0 {
+                return __out;
+            }
+            __i -= 1;
+            if __indices[__i] != __i + __n - __r {
+                break;
+            }
+        }
+        __indices[__i] += 1;
+        for __j in __i + 1..__r {
+            __indices[__j] = __indices[__j - 1] + 1;
+        }
+        __out.push(__indices.iter().map(|__x| __pop[*__x].clone()).collect());
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -1920,7 +2025,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `contextlib` has no Rust mapping (tests/game_fakes.py:12:0)
 
-// UNIMPLEMENTED: import `itertools` has no Rust mapping (tests/game_fakes.py:13:0)
+// import itertools (mapped)
 
 // import os (mapped)
 
@@ -1934,9 +2039,15 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.hub` resolved via crate::
 
+pub fn __data__ids() -> &'static __XlateCount {
+    static DATA: std::sync::OnceLock<__XlateCount> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateCount::new(10000, 1))
+}
+
 // UNIMPLEMENTED: decorator `@contextlib.contextmanager` is unsupported by default (tests/game_fakes.py:38:0)
 // UNIMPLEMENTED: function `fast_time` has unannotated parameter(s): scale (tests/game_fakes.py:38:0)
 
+#[derive(Debug)]
 pub struct FakeMessage {
     pub id: Option<Value>,
     pub channel: Option<Value>,
@@ -1957,10 +2068,7 @@ impl FakeMessage {
             deleted: false,
             edits: Vec::new(),
         };
-        __this.id = Some(serde_json::json!(_ids
-            .into_iter()
-            .next()
-            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))));
+        __this.id = Some(serde_json::json!(__data__ids().next_val()));
         __this.channel = Some(channel);
         __this.content = Some(content);
         __this.embeds = Some(serde_json::json!(
@@ -2014,23 +2122,28 @@ impl FakeMessage {
     pub async fn edit(&mut self, kwargs: HashMap<String, Value>) -> FakeMessage {
         self.edits.push(kwargs);
         if kwargs.contains_key("view") {
-            self.view = Some(serde_json::json!(kwargs
-                .get("view")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
-                .clone()));
+            self.view = Some(
+                kwargs
+                    .get("view")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "view")))
+                    .clone(),
+            );
         }
         if kwargs.contains_key("content") {
-            self.content = Some(serde_json::json!(kwargs
-                .get("content")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
-                .clone()));
+            self.content = Some(
+                kwargs
+                    .get("content")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "content")))
+                    .clone(),
+            );
         }
         if kwargs.contains_key("embed") {
-            self.embeds = Some(serde_json::json!(if kwargs
-                .get("embed")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
-                .clone()
-            {
+            self.embeds = Some(serde_json::json!(if __truthy(
+                &kwargs
+                    .get("embed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+                    .clone()
+            ) {
                 vec![kwargs
                     .get("embed")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
@@ -2045,17 +2158,56 @@ impl FakeMessage {
 
 // UNIMPLEMENTED: function `_view_texts` has unannotated parameter(s): view (tests/game_fakes.py:80:0)
 
+#[derive(Debug)]
 pub struct FakeRole {}
 impl FakeRole {
     pub fn new(role_id: Value, name: Value) -> Self {
         let mut __this = Self {};
-        // UNIMPLEMENTED: assignment target is unsupported (tests/game_fakes.py:96:8)
+        __this.id = role_id;
+        __this.name = name;
+        __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }
 }
 
-// UNIMPLEMENTED: class FakeGuild: field `roles` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:99:0)
+#[derive(Debug)]
+pub struct FakeGuild {
+    pub id: i64,
+    pub name: String,
+    pub _members: Value,
+    pub roles: Vec<Value>,
+    pub default_role: FakeRole,
+}
+impl FakeGuild {
+    pub fn new(guild_id: i64) -> Self {
+        let mut __this = Self {
+            id: 0i64,
+            name: String::new(),
+            _members: serde_json::Value::Null,
+            roles: Vec::new(),
+            default_role: FakeRole::new(serde_json::Value::Null, serde_json::Value::Null),
+        };
+        __this.id = guild_id;
+        __this.name = format!("guild{}", guild_id);
+        __this._members = serde_json::json!({});
+        __this.roles = vec![];
+        __this.default_role =
+            FakeRole::new(serde_json::json!(guild_id), serde_json::json!("@everyone"));
+        __this
+    }
+    // UNIMPLEMENTED: return type of `members` cannot be determined uniquely from its return statements (tests/game_fakes.py:108:4)
+    pub fn get_member<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
+    }
+    pub fn get_role<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `get_role` has unannotated parameter `role_id`")
+    }
+    pub async fn create_role<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `create_role` has unannotated parameter `name`")
+    }
+}
 
+#[derive(Debug)]
 pub struct FakeMember {
     pub id: Option<Value>,
     pub mention: String,
@@ -2107,6 +2259,7 @@ impl FakeMember {
     // UNIMPLEMENTED: return type of `__hash__` cannot be determined uniquely from its return statements (tests/game_fakes.py:149:4)
 }
 
+#[derive(Debug)]
 pub struct FakeChannel {
     pub id: Option<Value>,
     pub guild: Option<Value>,
@@ -2147,6 +2300,7 @@ impl FakeChannel {
     // UNIMPLEMENTED: return type of `texts` cannot be determined uniquely from its return statements (tests/game_fakes.py:170:4)
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub interaction: Option<Value>,
     pub sent: Vec<Value>,
@@ -2195,6 +2349,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeFollowup {
     pub channel: Option<Value>,
     pub sent: Vec<Value>,
@@ -2214,10 +2369,48 @@ impl FakeFollowup {
     }
 }
 
-// UNIMPLEMENTED: class FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:218:0)
+#[derive(Debug)]
+pub struct FakeInteraction {
+    pub user: Option<Value>,
+    pub channel: Option<Value>,
+    pub channel_id: Option<Value>,
+    pub guild: Option<Value>,
+    pub guild_id: Option<Value>,
+    pub message: Option<Value>,
+    pub client: Option<Value>,
+    pub response: FakeResponse,
+    pub followup: FakeFollowup,
+}
+impl FakeInteraction {
+    pub fn new(user: Value, channel: Value, message: Value, client: Value) -> Self {
+        let mut __this = Self {
+            user: None,
+            channel: None,
+            channel_id: None,
+            guild: None,
+            guild_id: None,
+            message: None,
+            client: None,
+            response: FakeResponse::new(serde_json::Value::Null),
+            followup: FakeFollowup::new(serde_json::Value::Null),
+        };
+        __this.user = Some(user);
+        __this.channel = Some(channel);
+        __this.channel_id = Some(serde_json::json!(channel.id));
+        __this.guild = Some(serde_json::json!(channel.guild));
+        __this.guild_id = Some(serde_json::json!(channel.guild.id));
+        __this.message = Some(message);
+        __this.client = Some(client);
+        __this.response = FakeResponse::new(serde_json::json!(__this));
+        __this.followup = FakeFollowup::new(channel);
+        __this
+    }
+    // UNIMPLEMENTED: return type of `texts` cannot be determined uniquely from its return statements (tests/game_fakes.py:230:4)
+}
 
 // UNIMPLEMENTED: class FakeBot: field `channels` has no usable type annotation (from the __init__ parameter) (tests/game_fakes.py:234:0)
 
+#[derive(Debug)]
 pub struct FakeChatMessage {
     pub author: Option<Value>,
     pub channel: Option<Value>,
@@ -2299,7 +2492,6 @@ pub fn main() {
         }
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
         let mut real_sleep = asyncio.sleep;
-        let mut _ids = itertools.count(10000);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

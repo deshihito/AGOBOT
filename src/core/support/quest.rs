@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2216,7 +2216,7 @@ impl std::fmt::Display for __XlateModal {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/quest.py:5:0)
+pub use crate::core::support::common::*;
 
 // UNIMPLEMENTED: project import `common` has unresolved symbol(s): _support_int (core/support/quest.py:6:0)
 
@@ -2274,17 +2274,23 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     if !((__data__QUEST_LANG_RE().fullmatch(&code)).is_some()) {
         return std::collections::HashSet::new();
     }
-    QUEST_LANGUAGE_COUNTRIES.get(code)
-        || QUEST_LANGUAGE_COUNTRIES.get(
-            __xlate_index(
-                &code
-                    .split(&"-")
-                    .map(|__s| __s.to_string())
-                    .collect::<Vec<String>>(),
-                0 as i64,
-            ),
-            std::collections::HashSet::new(),
-        )
+    {
+        let __v = (QUEST_LANGUAGE_COUNTRIES.get(&code).cloned()).clone();
+        if __v.is_some() {
+            __v
+        } else {
+            QUEST_LANGUAGE_COUNTRIES
+                .get(&__xlate_index(
+                    &code
+                        .split(&"-")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>(),
+                    0 as i64,
+                ))
+                .cloned()
+                .unwrap_or(std::collections::HashSet::new())
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -2526,13 +2532,14 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
     rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), None, None)).collect::<Vec<_>>()
 }
 
+#[derive(Debug)]
 pub struct QuestFetcher {
     pub session: Option<Value>,
     pub _etag: Option<String>,
     pub _last_modified: Option<String>,
-    pub _items: Option<Value>,
-    pub regions: Option<Value>,
-    pub _regions_etag: Option<Value>,
+    pub _items: Vec<QuestItem>,
+    pub regions: HashMap<String, QuestRegion>,
+    pub _regions_etag: Option<String>,
     pub _next_allowed: f64,
     pub _failures: i64,
     pub last_ok: Option<f64>,
@@ -2544,8 +2551,8 @@ impl QuestFetcher {
             session: None,
             _etag: None,
             _last_modified: None,
-            _items: None,
-            regions: None,
+            _items: Vec::new(),
+            regions: std::collections::HashMap::new(),
             _regions_etag: None,
             _next_allowed: 0.0f64,
             _failures: 0i64,
@@ -2555,8 +2562,8 @@ impl QuestFetcher {
         __this.session = Some(session);
         __this._etag = None;
         __this._last_modified = None;
-        __this._items = Some(serde_json::json!(vec![]));
-        __this.regions = Some(serde_json::json!({}));
+        __this._items = vec![];
+        __this.regions = HashMap::new();
         __this._regions_etag = None;
         __this._next_allowed = 0.0;
         __this._failures = 0;
@@ -2587,7 +2594,7 @@ impl QuestFetcher {
             );
         }
         if __xlate_monotonic() < self._next_allowed {
-            return self._items.into_iter().collect::<Vec<_>>();
+            return self._items.iter().cloned().collect::<Vec<_>>();
         }
         let mut headers = HashMap::from([
             ("User-Agent".to_string(), QUEST_USER_AGENT),
@@ -2605,7 +2612,8 @@ impl QuestFetcher {
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:295:8)
         if body.is_some() {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/quest.py:330:12)
-            // UNIMPLEMENTED: assignment target is unsupported (core/support/quest.py:334:12)
+            self._etag = Some(etag);
+            self._last_modified = Some(modified);
         }
         self._failures = 0;
         self.last_error = None;
@@ -2616,23 +2624,21 @@ impl QuestFetcher {
                 .as_secs_f64(),
         );
         (self._fetch_regions()).await;
-        self._items.into_iter().collect::<Vec<_>>()
+        self._items.iter().cloned().collect::<Vec<_>>()
     }
     pub async fn _fetch_regions(&mut self) {
         let mut headers = HashMap::from([
             ("User-Agent".to_string(), QUEST_USER_AGENT),
             ("Accept".to_string(), "application/json"),
         ]);
-        if ({
+        if {
             let __v = (self._regions_etag).clone();
             if __v.is_some() {
                 self.regions
             } else {
                 __v
             }
-        })
-        .is_some()
-        {
+        } {
             headers["If-None-Match"] = serde_json::json!(self._regions_etag);
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.TimeoutError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:347:8)

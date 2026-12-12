@@ -2,8 +2,8 @@
  "source": "tests/test_twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 47,
+ "total": 66,
+ "full": 52,
  "partial": 4,
  "unsupported": [
   {
@@ -29,24 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `pick_questions` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_twochoice.py:18:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_twochoice.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_twochoice.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_twochoice.py:25:8",

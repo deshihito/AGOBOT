@@ -40,7 +40,7 @@
    "src": "core/general/workshop/craft.py:197:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `roll_outcome` has unannotated parameter(s): recipe, rng"
+   "reason": "function `roll_outcome` has unannotated parameter(s): recipe"
   },
   {
    "src": "core/general/workshop/craft.py:216:11",
@@ -70,7 +70,7 @@
    "src": "core/general/workshop/craft.py:234:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `execute_craft` has unannotated parameter(s): rng"
+   "reason": "function execute_craft: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/general/workshop/craft.py:47:0",

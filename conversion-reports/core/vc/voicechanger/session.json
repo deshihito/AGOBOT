@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 30,
  "full": 9,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/vc/voicechanger/session.py:5:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `functools` has no Rust mapping"
-  },
-  {
-   "src": "core/vc/voicechanger/session.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/voicechanger/session.py:18:0",
@@ -127,6 +121,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/voicechanger/session.py:17:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/voicechanger/session.py:22:0",

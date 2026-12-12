@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 109,
- "full": 91,
- "partial": 4,
+ "full": 90,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/weather/forecast.py:20:0",
@@ -109,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/weather/forecast.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/weather/forecast.py:83:11",

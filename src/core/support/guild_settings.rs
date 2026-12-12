@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -244,7 +244,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/guild_settings.py:20:0)
+// import copy (mapped)
 
 // import logging (mapped)
 
@@ -263,6 +263,7 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
+#[derive(Debug)]
 pub struct GuildSettings {
     pub kv: Option<Value>,
     pub _data: Option<Value>,
@@ -270,7 +271,7 @@ pub struct GuildSettings {
     pub _loaded_at: Option<f64>,
     pub _lock: Option<Value>,
     pub _update_locks: Value,
-    pub reload_interval: Option<Value>,
+    pub reload_interval: f64,
 }
 impl GuildSettings {
     pub fn new(kv: Option<KVStore>) -> Self {
@@ -281,17 +282,20 @@ impl GuildSettings {
             _loaded_at: None,
             _lock: None,
             _update_locks: serde_json::Value::Null,
-            reload_interval: None,
+            reload_interval: 0.0f64,
         };
         __this.kv = Some(serde_json::json!((kv).is_some() || KVStore(NAMESPACE)));
-        __this._data = Some(serde_json::json!(GuildSettings::_clean(
-            __this.kv.load_local()
-        )));
+        __this._data = Some(serde_json::json!(
+            ({
+                let _ = &__this;
+                GuildSettings::_clean(__this.kv.load_local())
+            })
+        ));
         __this._loaded = false;
         __this._loaded_at = None;
         __this._lock = None;
         __this._update_locks = serde_json::json!({});
-        __this.reload_interval = Some(serde_json::json!(RELOAD_INTERVAL));
+        __this.reload_interval = RELOAD_INTERVAL;
         __this
     }
     pub fn _clean() {

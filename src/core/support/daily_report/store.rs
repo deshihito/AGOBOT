@@ -129,7 +129,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/support/daily_report/store.py:18:0)
+// import copy (mapped)
 
 // import json (mapped)
 

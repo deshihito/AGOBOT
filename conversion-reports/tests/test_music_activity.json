@@ -2,9 +2,9 @@
  "source": "tests/test_music_activity.py",
  "from": "python",
  "to": "rust",
- "total": 123,
- "full": 82,
- "partial": 2,
+ "total": 133,
+ "full": 95,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_music_activity.py:3:0",
@@ -103,18 +103,6 @@
    "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_music_activity.py:53:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:53:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_state` has no rule"
-  },
-  {
    "src": "tests/test_music_activity.py:55:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -161,18 +149,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_music_activity.py:67:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:67:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_state` has no rule"
   },
   {
    "src": "tests/test_music_activity.py:71:8",
@@ -223,18 +199,6 @@
    "reason": "unknown function `build_music_activity_snapshot` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_music_activity.py:82:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_music_activity.py:82:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_state` has no rule"
-  },
-  {
    "src": "tests/test_music_activity.py:84:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -249,7 +213,25 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_music_activity.py:61:12",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2369,6 +2369,13 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): SABACHA_BOT_ID, TAKASUMI_BOT_ID, COOLDOWN, _sabacha_next_time, detect_event (tests/test_disboard_rta_sabacha.py:6:0)
 
+pub fn __data_EVENT_AT() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateDatetime::new(2026, 10, 13, 8, 0, 1, 0, Some(__XlateTimezone::utc()))
+    })
+}
+
 // UNIMPLEMENTED: function `make_message` has unannotated parameter(s): author_id, description, footer, fields, user_id (tests/test_disboard_rta_sabacha.py:12:0)
 
 pub struct SabachaDetectionTest {
@@ -2450,7 +2457,7 @@ impl SabachaDetectionTest {
         );
     }
     pub fn test_next_time_from_discord_timestamp(&mut self) {
-        let mut due = todo!("UNIMPLEMENTED: binary operator `+` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported");
+        let mut due = ((__data_EVENT_AT()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
         let mut event = detect_event(make_message(
             SABACHA_BOT_ID,
             "x",
@@ -2593,9 +2600,7 @@ impl TakasumiDetectionTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut EVENT_AT =
-            __XlateDatetime::new(2026, 10, 13, 8, 0, 1, 0, Some(__XlateTimezone::utc()));
-        let mut MESSAGE_ID = (EVENT_AT.timestamp() * 1000.0 as i64) - 1420070400000 << 22;
+        let mut MESSAGE_ID = (__data_EVENT_AT().timestamp() * 1000.0 as i64) - 1420070400000 << 22;
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

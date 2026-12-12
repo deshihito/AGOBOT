@@ -42,7 +42,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2120,7 +2120,7 @@ impl RenderBoardTest {
         __errs
     }
     pub fn _players(&mut self, n: i64) -> Vec<Value> {
-        (0..n).collect::<Vec<i64>>().into_iter().map(|i| serde_json::json!({ "name": format!("player{}", i), "count": __pymod(i, 7) + 1 })).collect::<Vec<_>>()
+        (0..n).collect::<Vec<i64>>().iter().map(|i| serde_json::json!({ "name": format!("player{}", *i), "count": __pymod(*i, 7) + 1 })).collect::<Vec<_>>()
     }
     pub fn test_two_players_default_size(&mut self) {
         let mut data = board.render_board();
@@ -2276,8 +2276,12 @@ impl RenderHandTest {
             crate::core::game::uno::board::render_hand(vec!["赤の1".to_string()] * 8, None);
         let mut double =
             crate::core::game::uno::board::render_hand(hand, std::collections::HashSet::new());
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(((_png_size(double)).1) as i128),
+            __XlatePyVal::Int(((_png_size(single)).1) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_empty_hand(&mut self) {
@@ -2333,8 +2337,8 @@ impl DrawCardTest {
         for color in ("赤", "青", "黄", "緑").into_iter() {
             for value in (0..10)
                 .collect::<Vec<i64>>()
-                .into_iter()
-                .map(|i| format!("{}", i))
+                .iter()
+                .map(|i| format!("{}", *i))
                 .collect::<Vec<_>>()
                 + vec!["Skip".to_string(), "Reverse".to_string(), "+2".to_string()]
             {

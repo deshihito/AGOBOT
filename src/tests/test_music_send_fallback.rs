@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2000,18 +2000,18 @@ impl SendMessageFallbackTest {
     }
     pub async fn test_expired_interaction_sends_via_channel(&mut self) {
         let (mut interaction, mut channel) = make_interaction(20.0, ());
-        (make_mixin()._send_message(interaction)).await;
+        (make_mixin()._send_message(interaction, "now playing", ())).await;
         channel.send.assert_awaited_once();
         interaction.followup.send.assert_not_awaited();
     }
     pub async fn test_401_falls_back_to_channel(&mut self) {
         let (mut interaction, mut channel) = make_interaction(0.0, todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
-        (make_mixin()._send_message(interaction)).await;
+        (make_mixin()._send_message(interaction, "now playing", ())).await;
         channel.send.assert_awaited_once();
     }
     pub async fn test_fresh_interaction_uses_followup(&mut self) {
         let (mut interaction, mut channel) = make_interaction(0.0, ());
-        (make_mixin()._send_message(interaction)).await;
+        (make_mixin()._send_message(interaction, "now playing", ())).await;
         interaction.followup.send.assert_awaited_once();
         channel.send.assert_not_awaited();
     }

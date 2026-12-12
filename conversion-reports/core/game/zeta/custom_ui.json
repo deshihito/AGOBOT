@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 24,
  "full": 6,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/zeta/custom_ui.py:1:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/game/zeta/custom_ui.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.zeta.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/game/zeta/custom_ui.py:17:0",
@@ -115,6 +109,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `os` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/zeta/custom_ui.py:16:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   }
  ],
  "llm_filled": 0,

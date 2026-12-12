@@ -2,33 +2,15 @@
  "source": "core/general/ai/ai_omnirush.py",
  "from": "python",
  "to": "rust",
- "total": 492,
+ "total": 491,
  "full": 429,
- "partial": 24,
+ "partial": 28,
  "unsupported": [
-  {
-   "src": "core/general/ai/ai_omnirush.py:8:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
-  },
   {
    "src": "core/general/ai/ai_omnirush.py:58:40",
    "node": "Call",
    "rule": null,
    "reason": "module function `os.access` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:60:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.which` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:65:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.which` has no rule"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:69:11",
@@ -97,12 +79,6 @@
    "reason": "method `home` has no rule"
   },
   {
-   "src": "core/general/ai/ai_omnirush.py:149:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.which` has no rule"
-  },
-  {
    "src": "core/general/ai/ai_omnirush.py:154:24",
    "node": "MethodCall",
    "rule": null,
@@ -137,12 +113,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/ai/ai_omnirush.py:163:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fromkeys` has no rule"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:163:16",
@@ -267,6 +237,12 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/ai/ai_omnirush.py:8:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/general/ai/ai_omnirush.py:9:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -279,6 +255,18 @@
    "reason": "module-level data `MODEL_IDS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/general/ai/ai_omnirush.py:60:16",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "which searches PATH for an executable file"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:65:12",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "which searches PATH for an executable file"
+  },
+  {
    "src": "core/general/ai/ai_omnirush.py:91:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -289,6 +277,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/ai/ai_omnirush.py:149:22",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "which searches PATH for an executable file"
   },
   {
    "src": "core/general/ai/ai_omnirush.py:155:20",

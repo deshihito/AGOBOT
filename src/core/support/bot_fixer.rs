@@ -8,7 +8,7 @@ use std::collections::HashMap;
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/bot_fixer.py:10:0)
+pub use crate::core::support::common::*;
 
 // project import `core.support` resolved via crate::
 
@@ -27,6 +27,11 @@ pub use crate::core::support::command_control::SELF_ACTION_ID;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, MODE_LABELS, MODES, SELF_ACTION_IDS (core/support/bot_fixer.py:15:0)
 
 pub const PAGE_SIZE: i64 = 25;
+
+pub fn __data_ROOTS() -> &'static (&str, &str, &str, &str, &str) {
+    static DATA: std::sync::OnceLock<(&str, &str, &str, &str, &str)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| crate::core::general::action_registry::ROOT_ORDER)
+}
 
 pub fn __global__label_cache() -> &'static std::sync::Mutex<Option<HashMap<String, String>>> {
     static DATA: std::sync::OnceLock<std::sync::Mutex<Option<HashMap<String, String>>>> =
@@ -91,6 +96,4 @@ impl BotFixerSupportMixin {
     // UNIMPLEMENTED: function `on_message_bot_control` has unannotated parameter(s): message (core/support/bot_fixer.py:534:4)
 }
 
-pub fn main() {
-    let mut ROOTS = crate::core::general::action_registry::ROOT_ORDER;
-}
+fn main() {}

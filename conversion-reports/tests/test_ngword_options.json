@@ -2,27 +2,21 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 283,
- "full": 228,
+ "total": 300,
+ "full": 262,
  "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_ngword_options.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): choose, fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_ngword_options.py:13:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `msg` has unannotated parameter(s): author, channel, content"
-  },
-  {
-   "src": "tests/test_ngword_options.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ngword_options.py:35:12",
@@ -49,12 +43,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_ngword_options.py:47:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_ngword_options.py:47:8",
    "node": "MethodCall",
    "rule": null,
@@ -73,34 +61,10 @@
    "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_ngword_options.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ngword_options.py:50:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ngword_options.py:55:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:56:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:57:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ngword_options.py:58:14",
@@ -119,24 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ngword_options.py:79:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:80:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:81:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ngword_options.py:85:12",
@@ -163,18 +109,6 @@
    "reason": "module function `game.GameDetailView` has no rule"
   },
   {
-   "src": "tests/test_ngword_options.py:91:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ngword_options.py:91:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMessage` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ngword_options.py:92:55",
    "node": "Call",
    "rule": "py-isinstance",
@@ -193,28 +127,10 @@
    "reason": "unknown function `press` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_ngword_options.py:94:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ngword_options.py:96:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `choose` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:96:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ngword_options.py:96:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ngword_options.py:97:14",
@@ -223,28 +139,10 @@
    "reason": "unknown function `choose` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_ngword_options.py:97:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_ngword_options.py:97:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_ngword_options.py:98:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ngword_options.py:98:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ngword_options.py:102:15",

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 159,
  "full": 139,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/general/workshop/workshop.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/workshop/workshop.py:35:0",
    "node": "Import",
@@ -44,6 +38,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/workshop/workshop.py:23:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/workshop/workshop.py:24:0",
    "node": "Import",

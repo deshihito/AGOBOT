@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 51,
  "full": 40,
- "partial": 0,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/support/binjou.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/binjou.py:9:0",
    "node": "Function",
@@ -73,7 +67,14 @@
    "reason": "function `on_raw_reaction_add` has unannotated parameter(s): payload"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "core/support/binjou.py:6:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

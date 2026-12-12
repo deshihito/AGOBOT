@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2061,41 +2061,88 @@ impl SharedMessageValuesTest {
         );
     }
     pub fn test_role_hierarchy_messages(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::support::messages::ROLE_HIERARCHY_ALREADY_SET.to_string(),
+            ),
+            __XlatePyVal::Str(
+                "ロールの管理権限、または自分より上のロールが設定されています。".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::support::messages::ROLE_HIERARCHY_CANNOT_SET.to_string(),
+            ),
+            __XlatePyVal::Str(
+                "ロールの管理権限、または自分より上のロールを設定しようとしています。".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_image_unsupported_message(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::general::ai::ai_input::IMAGE_UNSUPPORTED_MESSAGE.to_string(),
+            ),
+            __XlatePyVal::Str(
+                "選択中のモデルは画像入力に対応していません。画像対応モデルを選んでください。"
+                    .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_api_not_configured_message(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::support::api_client::API_NOT_CONFIGURED_MESSAGE.to_string(),
+            ),
+            __XlatePyVal::Str(
+                "BOT_API_BASE_URL または BOT_API_KEY が設定されていません".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_emoji_values(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(SUCCESS.to_string()),
+            __XlatePyVal::Str("<:success:1490985168100659322>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(FAILED.to_string()),
+            __XlatePyVal::Str("<:failed:1490986584676368535>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(TICKET.to_string()),
+            __XlatePyVal::Str("<:PREMIUM_AGO_TICKET:1559334882809872474>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(CROCK.to_string()),
+            __XlatePyVal::Str("<:crock:1561710960387956757>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(BACK.to_string()),
+            __XlatePyVal::Str("<:Back:1561700549236097034>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(MUSIC.to_string()),
+            __XlatePyVal::Str("<:music:1561710964238450809>".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2214,8 +2261,11 @@ impl UnifiedCallSitesTest {
     }
     pub fn test_d1_endpoint_default(&mut self) {
         use crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(DEFAULT_D1_ENDPOINT.to_string()),
+            __XlatePyVal::Str("http://127.0.0.1:8082/v1/systemone".to_string()),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: import `inspect` has no Rust mapping (tests/test_messages.py:106:8)
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): D1TestCog (tests/test_messages.py:108:8)

@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1947,7 +1947,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (tests/test_board_ai.py:2:0)
+// import copy (mapped)
 
 // import types (SimpleNamespace mapped)
 
@@ -2051,7 +2051,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, promote, drop_type, dest, source, game) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (promote, drop_type, move, dest, game, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -2081,21 +2081,29 @@ impl BoardAiTest {
         let mut game = ShogiGame::new();
         game.board = (0..9)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| {
                 (0..9)
                     .collect::<Vec<i64>>()
-                    .into_iter()
+                    .iter()
                     .map(|_| ())
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:54:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.make_move((3, 3), (2, 3), true, None)),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         game.turn = Color.SENTE;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:59:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.make_move((), (4, 4), false, PieceType.ROOK)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2278,6 +2286,7 @@ impl ShogiMoveFlowTest {
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
         ))[0 as usize];
         let mut labels = vec![("A", source), ("B", destination)];
+        #[derive(Debug)]
         pub struct Response {}
         impl Response {
             pub async fn defer(&self) {
@@ -2381,11 +2390,11 @@ impl ShogiMoveFlowTest {
         let mut game = session.game;
         game.board = (0..9)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| {
                 (0..9)
                     .collect::<Vec<i64>>()
-                    .into_iter()
+                    .iter()
                     .map(|_| ())
                     .collect::<Vec<_>>()
             })
@@ -2633,11 +2642,11 @@ impl ShogiPageTurnTest {
         let mut game = session.game;
         game.board = (0..9)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| {
                 (0..9)
                     .collect::<Vec<i64>>()
-                    .into_iter()
+                    .iter()
                     .map(|_| ())
                     .collect::<Vec<_>>()
             })
@@ -2650,6 +2659,7 @@ impl ShogiPageTurnTest {
         session.selected_drop = PieceType.ROOK;
         let mut drops = game.get_drop_squares(PieceType.ROOK);
         let mut labels = make_labels(drops);
+        #[derive(Debug)]
         pub struct Response {}
         impl Response {
             pub async fn defer(&self) {

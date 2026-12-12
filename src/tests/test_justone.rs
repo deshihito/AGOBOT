@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2016,7 +2016,134 @@ impl EliminateTest {
     }
 }
 
-// UNIMPLEMENTED: class JustOneSessionTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_justone.py:27:0)
+pub struct JustOneSessionTest {
+    pub __base: __XlateTestCase,
+    pub session: JustOneSession,
+}
+impl JustOneSessionTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            session: crate::core::game::justone::justone::JustOneSession::new(
+                Vec::new(),
+                Vec::new(),
+            ),
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "test_flow" => __xlate_catch(|| {
+                            self.test_flow();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.session = JustOneSession::new(
+            vec![10, 20, 30],
+            vec!["ねこ".to_string(), "富士山".to_string()],
+        );
+    }
+    pub fn test_flow(&mut self) {
+        __xlate_assert_eq(
+            match &self.session.next_round() {
+                Some(__pyv_1) => __XlatePyVal::Str(__pyv_1.to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str("ねこ".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(self.session.submit_hint(10, "動物".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(self.session.submit_hint(20, "かわいい 動物".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(self.session.submit_hint(20, "動物".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(self.session.submit_hint(30, "ペット".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(self.session.all_hints_in()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(self.session.answer("ねこ".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.session.successes) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        self.session.next_round();
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(self.session.answer("山".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.session.successes) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = match &self.session.next_round() {
+                Some(__pyv_3) => __XlatePyVal::Str(__pyv_3.to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+    }
+}
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -2041,6 +2168,7 @@ pub fn main() {
                                 "test_fullwidth_duplicate_removed",
                             ],
                         ),
+                        ("JustOneSessionTest", &["test_flow"]),
                     ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_justone");
@@ -2419,6 +2547,128 @@ pub fn main() {
                         __ut_result.finish_test(
                             "test_normalize (tests.test_justone.JustOneBankTest.test_normalize)",
                             "tests.test_justone.JustOneBankTest.test_normalize",
+                            __ut_outcome,
+                            &__ut_body,
+                            &__ut_skip_reason,
+                            &__ut_sub,
+                            &__ut_extra,
+                        );
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_justone",
+                "JustOneSessionTest",
+                "test_flow",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_justone",
+                        "JustOneSessionTest",
+                        "test_flow",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result
+                        .start_test("test_flow (tests.test_justone.JustOneSessionTest.test_flow)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test(
+                            "test_flow (tests.test_justone.JustOneSessionTest.test_flow)",
+                            "tests.test_justone.JustOneSessionTest.test_flow",
+                            "skip",
+                            "",
+                            &__ut_reason,
+                            &[],
+                            &[],
+                        );
+                    } else {
+                        let mut __ut_case = JustOneSessionTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_justone.JustOneSessionTest.test_flow".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_flow();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test(
+                            "test_flow (tests.test_justone.JustOneSessionTest.test_flow)",
+                            "tests.test_justone.JustOneSessionTest.test_flow",
                             __ut_outcome,
                             &__ut_body,
                             &__ut_skip_reason,

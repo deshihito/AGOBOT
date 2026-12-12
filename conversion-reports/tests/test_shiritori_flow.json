@@ -2,15 +2,15 @@
  "source": "tests/test_shiritori_flow.py",
  "from": "python",
  "to": "rust",
- "total": 253,
- "full": 205,
+ "total": 256,
+ "full": 212,
  "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_shiritori_flow.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_shiritori_flow.py:11:0",
@@ -133,24 +133,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_shiritori_flow.py:76:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:77:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:78:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_shiritori_flow.py:79:19",
    "node": "Call",
    "rule": null,
@@ -197,12 +179,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shiritori_flow.py:139:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_shiritori_flow.py:142:8",

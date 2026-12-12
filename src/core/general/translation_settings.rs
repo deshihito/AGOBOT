@@ -54,7 +54,7 @@ pub async fn translate_message(
         if __v.is_some() {
             __v
         } else {
-            LibreTranslateClient::new((), (), 30.0)
+            LibreTranslateClient::new(None, None, 30.0)
         }
     };
     (client.translate(text)).await

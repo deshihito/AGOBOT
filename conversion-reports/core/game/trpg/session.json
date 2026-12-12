@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 8,
  "full": 5,
- "partial": 1,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/game/trpg/session.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/trpg/session.py:17:0",
    "node": "Class",
@@ -21,6 +15,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/game/trpg/session.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/trpg/session.py:10:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -29,5 +29,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

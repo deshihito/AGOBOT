@@ -3,39 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 77,
- "full": 56,
+ "full": 61,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "tools/export_action_guides.py:34:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.entry` has unresolved symbol(s): GENERAL_GENRES"
-  },
-  {
-   "src": "tools/export_action_guides.py:36:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tools/export_action_guides.py:38:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRES"
-  },
-  {
-   "src": "tools/export_action_guides.py:40:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tools/export_action_guides.py:44:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
   {
    "src": "tools/export_action_guides.py:51:4",
    "node": "Import",

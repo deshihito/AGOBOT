@@ -2,9 +2,9 @@
  "source": "tests/test_commentgacha_settings.py",
  "from": "python",
  "to": "rust",
- "total": 595,
- "full": 488,
- "partial": 36,
+ "total": 602,
+ "full": 496,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -253,18 +253,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:253:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:253:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_cog` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:254:8",
    "node": "With",
    "rule": "py-with",
@@ -451,6 +439,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:71:51",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_commentgacha_settings.py:77:16",

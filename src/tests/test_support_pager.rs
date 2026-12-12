@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1904,6 +1904,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub edits: Vec<HashMap<String, Value>>,
 }
@@ -2039,7 +2040,8 @@ impl ShortcutManageDeleteTest {
             serde_json::json!({ "id": "a1", "trigger": "aaa", "action": HashMap::from([("root".to_string(), "support"), ("value".to_string(), "x")]) }),
             serde_json::json!({ "id": "b2", "trigger": "bbb", "action": HashMap::from([("root".to_string(), "support"), ("value".to_string(), "y")]) }),
         ];
-        let mut state = serde_json::json!({ "rows": rows.iter().cloned().collect::<Vec<_>>() });
+        let mut state =
+            HashMap::from([("rows".to_string(), rows.iter().cloned().collect::<Vec<_>>())]);
         // UNIMPLEMENTED: function `fake_remove` has unannotated parameter(s): store, guild_id, user_id, item_id (tests/test_support_pager.py:178:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support_pager.py:181:8)
         todo!(

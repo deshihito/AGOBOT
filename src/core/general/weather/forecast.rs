@@ -31,7 +31,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -756,6 +756,13 @@ impl std::fmt::Display for __XlateDatetime {
 
 // UNIMPLEMENTED: import `aiohttp` has no Rust mapping (core/general/weather/forecast.py:20:0)
 
+pub fn __data_JST() -> &'static __XlateTimezone {
+    static DATA: std::sync::OnceLock<__XlateTimezone> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0))
+    })
+}
+
 pub const FORECAST_URL: &str = "https://www.jma.go.jp/bosai/forecast/data/forecast/{code}.json";
 
 pub const USER_AGENT: &str = "AGOBOT/1.0 (+https://agobot.app; weather)";
@@ -1009,8 +1016,6 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut logger = __XlateLogger::new("core.general.weather.forecast");
-        let mut JST =
-            __XlateTimezone::from_timedelta(__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 9, 0));
         let mut TIMEOUT = aiohttp.ClientTimeout();
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

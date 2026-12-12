@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_rankings.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 42,
+ "total": 63,
+ "full": 49,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_rankings.py:11:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_rankings.py:12:15",
    "node": "MethodCall",

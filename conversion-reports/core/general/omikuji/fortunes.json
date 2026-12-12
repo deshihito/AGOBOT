@@ -2,9 +2,9 @@
  "source": "core/general/omikuji/fortunes.py",
  "from": "python",
  "to": "rust",
- "total": 946,
- "full": 913,
- "partial": 26,
+ "total": 1033,
+ "full": 1002,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/general/omikuji/fortunes.py:347:4",
@@ -22,31 +22,13 @@
    "src": "core/general/omikuji/fortunes.py:374:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_weighted_pick` has unannotated parameter(s): rng, options, weights"
+   "reason": "function `_weighted_pick` has unannotated parameter(s): options, weights"
   },
   {
-   "src": "core/general/omikuji/fortunes.py:385:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `pick_format` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:390:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `pick_rank` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:396:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `draw_fortune` has unannotated parameter(s): rng"
-  },
-  {
-   "src": "core/general/omikuji/fortunes.py:415:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function seeded_rng: return type annotation has no Rust equivalent in v1"
+   "src": "core/general/omikuji/fortunes.py:417:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.Random` has no rule"
   }
  ],
  "partial_notes": [
@@ -201,6 +183,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "core/general/omikuji/fortunes.py:408:12",
+   "node": "Call",
+   "rule": "py-builtin-tuple",
+   "reason": "tuple() lowered to Vec"
+  },
+  {
    "src": "core/general/omikuji/fortunes.py:45:50",
    "node": "DictLit",
    "rule": "py-dict",
@@ -209,5 +197,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

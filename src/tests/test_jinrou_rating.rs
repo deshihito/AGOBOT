@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1967,10 +1967,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_jinrou_rating.py:6:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_rating.py:13:0)
+// project import `game_fakes` resolved via crate::
 
 // project import `core.game.jinrou.entry` resolved via crate::
 
+#[derive(Debug)]
 pub struct FakeQuery {
     pub op: String,
     pub order_desc: Option<Value>,
@@ -1983,7 +1984,13 @@ impl FakeQuery {
             order_desc: None,
             lim: None,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_rating.py:19:8)
+        __this.db = db;
+        __this.table = table;
+        __this.op = "select".to_string();
+        __this.values = ();
+        __this.filters = serde_json::json!({});
+        __this.order_desc = None;
+        __this.lim = None;
         __this
     }
     pub fn select(&mut self, _: Vec<Value>) -> FakeQuery {
@@ -2043,6 +2050,7 @@ impl FakeQuery {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeDB {
     pub rows: Option<Value>,
 }
@@ -2053,7 +2061,7 @@ impl FakeDB {
             .as_array()
             .into_iter()
             .flat_map(|__a| __a.iter().cloned())
-            .map(|r| r.clone())
+            .map(|r| serde_json::to_value(&(r)).unwrap_or(serde_json::Value::Null))
             .collect::<Vec<_>>()));
         __this
     }
@@ -2238,11 +2246,7 @@ impl RatingTest {
         let mut g = game_with(roles);
         g.players.reverse();
         (self.cog()._process_elo_ratings(g)).await;
-        for pid in roles
-            .as_array()
-            .into_iter()
-            .flat_map(|__a| __a.iter().cloned())
-        {
+        for pid in roles.into_iter() {
             todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2266,6 +2270,7 @@ impl RatingTest {
         );
     }
     pub async fn test_db_error_does_not_break_game_end(&mut self) {
+        #[derive(Debug)]
         pub struct Broken {}
         impl Broken {
             // UNIMPLEMENTED: function `table` has unannotated parameter(s): _ (tests/test_jinrou_rating.py:125:12)

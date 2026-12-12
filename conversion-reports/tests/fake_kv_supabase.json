@@ -2,16 +2,10 @@
  "source": "tests/fake_kv_supabase.py",
  "from": "python",
  "to": "rust",
- "total": 261,
- "full": 233,
+ "total": 268,
+ "full": 241,
  "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/fake_kv_supabase.py:19:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "tests/fake_kv_supabase.py:26:4",
    "node": "Function",

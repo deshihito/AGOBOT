@@ -49,7 +49,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -306,6 +306,7 @@ pub fn __data_RATE_MAX_WINDOW_SECONDS() -> &'static i64 {
 
 // UNIMPLEMENTED: function `mode_blocks` has unannotated parameter(s): settings (core/support/command_control.py:117:0)
 
+#[derive(Debug)]
 pub struct RateCounter {
     pub _clock: Option<Value>,
     pub _hits: Value,

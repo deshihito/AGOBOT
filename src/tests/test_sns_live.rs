@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -100,6 +100,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2050,8 +2058,10 @@ impl ParseYoutubeLiveTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(__xlate_index(&items, 0 as i64).live),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_live_thumbnail_marks_live(&mut self) {
@@ -2062,7 +2072,11 @@ impl ParseYoutubeLiveTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(__xlate_index(&items, 0 as i64).live),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_mixed_feed(&mut self) {
         let (_, mut items) =
@@ -2140,6 +2154,7 @@ impl KindFilterTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeStore {
     pub raw: Option<Value>,
 }
@@ -2263,16 +2278,16 @@ impl LiveMessageTest {
             ("name".to_string(), "テストチャンネル"),
         ]);
         let mut item = SnsItem::new(
-            "x",
-            "配信",
-            "https://example.com",
-            "",
-            (),
-            (),
+            "x".to_string(),
+            "配信".to_string(),
+            "https://example.com".to_string(),
+            "".to_string(),
+            None,
+            None,
             true,
-            (),
-            (),
-            (),
+            None,
+            None,
+            None,
         );
         let mut view = SnsNotifyMessage(sub, item, 777);
         let mut texts = self._texts(view);
@@ -2297,16 +2312,16 @@ impl LiveMessageTest {
             ("name".to_string(), "テストチャンネル"),
         ]);
         let mut item = SnsItem::new(
-            "x",
-            "動画",
-            "https://example.com",
-            "",
-            (),
-            (),
+            "x".to_string(),
+            "動画".to_string(),
+            "https://example.com".to_string(),
+            "".to_string(),
+            None,
+            None,
             false,
-            (),
-            (),
-            (),
+            None,
+            None,
+            None,
         );
         let mut view = SnsNotifyMessage(sub, item, ());
         let mut texts = self._texts(view);

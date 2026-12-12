@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2439,11 +2439,17 @@ impl ParseOptionsHistoryTest {
         );
     }
     pub fn test_caps_match_between_modules(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((crate::core::general::ai::ai_context::MAX_HISTORY) as i128),
+            __XlatePyVal::Int((50) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_MAX) as i128),
+            __XlatePyVal::Int((50) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2520,7 +2526,9 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_plain_json(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": true, \"count\": 30}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": true, \"count\": 30}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((30) as i128),
             self.__base.long_message,
             None,
@@ -2528,26 +2536,33 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_not_needed(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": false}")) as i128),
+            __XlatePyVal::Int((self.parse("{\"history\": false}".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": false, \"count\": 10}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": false, \"count\": 10}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_missing_count_uses_default(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.parse("{\"history\": true}".to_string())) as i128),
+            __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_count_is_clamped_to_50(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": true, \"count\": 999}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": true, \"count\": 999}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((50) as i128),
             self.__base.long_message,
             None,
@@ -2557,7 +2572,7 @@ impl ParseHistoryDecisionTest {
         let mut text =
             "判定しました。\n```json\n{\"history\": true, \"count\": 12}\n```\n以上です。";
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse(text)) as i128),
+            __XlatePyVal::Int((self.parse(text.to_string())) as i128),
             __XlatePyVal::Int((12) as i128),
             self.__base.long_message,
             None,
@@ -2566,7 +2581,7 @@ impl ParseHistoryDecisionTest {
     pub fn test_first_complete_object_wins(&mut self) {
         let mut text = "{\"history\": true, \"count\": 7} 参考: {\"count\": 40}";
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse(text)) as i128),
+            __XlatePyVal::Int((self.parse(text.to_string())) as i128),
             __XlatePyVal::Int((7) as i128),
             self.__base.long_message,
             None,
@@ -2574,13 +2589,17 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_string_bool_and_count(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": \"true\", \"count\": \"15\"}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": \"true\", \"count\": \"15\"}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": \"false\", \"count\": 15}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": \"false\", \"count\": 15}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
@@ -2588,52 +2607,63 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_broken_json_is_salvaged(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": true, \"count\": 25,}")) as i128),
+            __XlatePyVal::Int(
+                (self.parse("{\"history\": true, \"count\": 25,}".to_string())) as i128,
+            ),
             __XlatePyVal::Int((25) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.parse("{\"history\": true}".to_string())) as i128),
+            __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_json_returns_zero(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("履歴は不要です。")) as i128),
+            __XlatePyVal::Int((self.parse("履歴は不要です。".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("")) as i128),
+            __XlatePyVal::Int((self.parse("".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_prose_affirmative_is_salvaged(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.parse("履歴が必要です。".to_string())) as i128),
+            __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.parse("この会話の履歴は必要です".to_string())) as i128),
+            __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_prose_negative_returns_zero(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("必要ありません。")) as i128),
+            __XlatePyVal::Int((self.parse("必要ありません。".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("履歴はいりません")) as i128),
+            __XlatePyVal::Int((self.parse("履歴はいりません".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("履歴は必要ないです")) as i128),
+            __XlatePyVal::Int((self.parse("履歴は必要ないです".to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
@@ -2796,6 +2826,7 @@ pub fn _message(index: i64, text: String) -> __XlateNamespace {
     ])
 }
 
+#[derive(Debug)]
 pub struct _FakeChannel {
     pub _messages: Option<Value>,
 }
@@ -2896,8 +2927,8 @@ impl CollectHistoryTest {
     pub async fn test_collects_up_to_50(&mut self) {
         let mut messages = (0..60)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| _message(i, "こんにちは".to_string()))
+            .iter()
+            .map(|i| _message(*i, "こんにちは".to_string()))
             .collect::<Vec<_>>();
         let mut lines = (ai_context.collect_history(self._ctx(messages), 50)).await;
         __xlate_assert_eq(
@@ -2911,8 +2942,8 @@ impl CollectHistoryTest {
     pub async fn test_char_budget_still_applies(&mut self) {
         let mut messages = (0..50)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| _message(i, "あ" * 600.to_string()))
+            .iter()
+            .map(|i| _message(*i, "あ" * 600.to_string()))
             .collect::<Vec<_>>();
         let mut lines = (ai_context.collect_history(self._ctx(messages), 50)).await;
         __xlate_assert_cmp(
@@ -2922,7 +2953,18 @@ impl CollectHistoryTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(
+                (lines
+                    .into_iter()
+                    .map(|line| ((line).len() as i64))
+                    .sum::<i64>()) as i128,
+            ),
+            __XlatePyVal::Int((crate::core::general::ai::ai_context::MAX_HISTORY_CHARS) as i128),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

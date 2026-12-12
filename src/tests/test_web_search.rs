@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -236,6 +236,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2534,6 +2564,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: return type of `_dns` cannot be determined uniquely from its return statements (tests/test_web_search.py:10:0)
 
+pub fn __data__UNSET() -> &'static __XlateObject {
+    static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateObject::new())
+}
+
 pub struct FakeContent {
     pub _body: Vec<u8>,
     pub _offset: i64,
@@ -2562,6 +2597,7 @@ impl FakeContent {
     }
 }
 
+#[derive(Debug)]
 pub struct ChunkedContent {
     pub _chunks: Option<Value>,
 }
@@ -2585,6 +2621,7 @@ impl ChunkedContent {
 
 // UNIMPLEMENTED: class FakeResponse: field `headers` has no usable type annotation (from the __init__ parameter) (tests/test_web_search.py:42:0)
 
+#[derive(Debug)]
 pub struct FakeSession {
     pub _responses: Option<Value>,
     pub requested: Vec<Value>,
@@ -3100,19 +3137,4 @@ impl ResultUrlTest {
     }
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _UNSET = object();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

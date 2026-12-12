@@ -2,9 +2,9 @@
  "source": "core/game/nonogram/nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 150,
- "full": 141,
- "partial": 6,
+ "total": 330,
+ "full": 313,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/nonogram/nonogram.py:39:0",
@@ -15,14 +15,44 @@
   {
    "src": "core/game/nonogram/nonogram.py:64:4",
    "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `pick` has unannotated parameter `rng`"
+   "rule": "py-fn-def",
+   "reason": "return type of `pick` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/nonogram/nonogram.py:70:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `n` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/nonogram/nonogram.py:78:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:82:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:86:19",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:90:19",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:92:16",
+   "node": "GeneratorExp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:108:29",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `>2` on a value whose type is not statically known is unsupported"
   }
  ],
  "partial_notes": [
@@ -61,6 +91,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:70:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:74:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/nonogram/nonogram.py:100:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1937,7 +1937,13 @@ impl BasicTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            ThirtyOneGame::new((0..9).collect::<Vec<i64>>().into_iter().collect::<Vec<_>>());
+            ThirtyOneGame::new(
+                (0..9)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>(),
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -1948,7 +1954,13 @@ impl BasicTest {
             None,
         );
         ThirtyOneGame::new(vec![1, 2]);
-        ThirtyOneGame::new((0..8).collect::<Vec<i64>>().into_iter().collect::<Vec<_>>());
+        ThirtyOneGame::new(
+            (0..8)
+                .collect::<Vec<i64>>()
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>(),
+        );
     }
     pub fn test_step_validation(&mut self) {
         let mut game = ThirtyOneGame::new(vec![1, 2]);
@@ -1981,8 +1993,11 @@ impl BasicTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.total) as i128),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2046,26 +2061,50 @@ impl EliminationTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.total) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &game.alive {
+                Some(__pyv_5) => __xlate_py_from_json(__pyv_5),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(game.finished),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_two_players_hitter_loses(&mut self) {
         let mut game = ThirtyOneGame::new(vec![1, 2]);
         game.total = 30;
         let mut ev = game.apply(1);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.finished),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &game.winner {
+                Some(__pyv_7) => __xlate_py_from_json(__pyv_7),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2078,19 +2117,36 @@ impl EliminationTest {
             game.apply(3);
             steps += 1;
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(game.finished),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            match &game.winner {
+                Some(__pyv_9) => __xlate_py_from_json(__pyv_9),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((game.eliminated).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),
             self.__base.long_message,
             None,
         );
-        let __ut_res_4 = __xlate_catch(|| {
+        let __ut_res_10 = __xlate_catch(|| {
             game.apply(1);
         });
         let _ = __xlate_check_raises(
-            __ut_res_4,
+            __ut_res_10,
             "ValueError",
             "ValueError",
             None,

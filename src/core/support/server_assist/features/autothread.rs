@@ -1,5 +1,9 @@
 //! Create a thread for every message in a configured channel.
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -160,6 +164,11 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
+pub fn __data__tasks() -> &'static HashSet<Value> {
+    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::new())
+}
+
 // UNIMPLEMENTED: function settings: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/autothread.py:42:0)
 
 // UNIMPLEMENTED: function `_thread_name` has unannotated parameter(s): message (core/support/server_assist/features/autothread.py:57:0)
@@ -180,7 +189,7 @@ pub fn _remember(message_id: i64) -> bool {
 }
 
 pub async fn drain() {
-    if _tasks {
+    if !(__data__tasks()).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
@@ -198,11 +207,10 @@ pub async fn drain() {
 // UNIMPLEMENTED: function `build_view` has unannotated parameter(s): cog (core/support/server_assist/features/autothread.py:201:0)
 
 pub fn main() {
-    // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autothread.py:31:0)
     let mut FEATURE = Feature::new(
-        KEY,
-        "自動スレッド",
-        "指定したチャンネルの各メッセージにスレッドを作ります。",
+        KEY.to_string(),
+        "自動スレッド".to_string(),
+        "指定したチャンネルの各メッセージにスレッドを作ります。".to_string(),
         80,
         "core.support.server_assist.features.autothread".to_string(),
     );

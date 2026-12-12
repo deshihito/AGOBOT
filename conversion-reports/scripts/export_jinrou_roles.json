@@ -2,21 +2,15 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 144,
- "partial": 16,
+ "total": 179,
+ "full": 141,
+ "partial": 25,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `ast` has no Rust mapping"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
   },
   {
    "src": "scripts/export_jinrou_roles.py:31:0",
@@ -85,54 +79,6 @@
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:105:56",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:105:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:105:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:110:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:110:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:113:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.copyfile` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:114:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:114:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
-  },
-  {
    "src": "scripts/export_jinrou_roles.py:52:11",
    "node": "Call",
    "rule": "py-call-default",
@@ -147,6 +93,12 @@
    "reason": "Python `json` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:16:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -159,6 +111,24 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:24:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ASSETS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:25:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `OUT_TS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:26:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `IMG_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:46:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -169,6 +139,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:113:12",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "copyfile returns destination path; permissions not copied"
   },
   {
    "src": "scripts/export_jinrou_roles.py:115:14",

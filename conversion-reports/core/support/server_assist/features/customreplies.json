@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 129,
- "full": 95,
+ "full": 94,
  "partial": 9,
  "unsupported": [
   {
@@ -59,6 +59,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `match_reply` has unannotated parameter(s): replies"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:146:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `random.choice` has no rule"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:149:0",

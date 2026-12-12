@@ -6,6 +6,18 @@
 
 use std::collections::HashMap;
 
+use serde_json::Value;
+
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -20,7 +32,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -221,11 +233,48 @@ impl _Query {
     // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
     // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
     pub fn execute(&self) -> APIResponse {
-        self.client._execute("/v1/query", self.payload)
+        self.client._execute("/v1/query".to_string(), self.payload)
     }
 }
 
-// UNIMPLEMENTED: class _RPC: field `params` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:147:0)
+pub struct _RPC {
+    pub client: APIClient,
+    pub name: String,
+    pub params: Option<Value>,
+}
+impl _RPC {
+    pub fn new(client: APIClient, name: String, params: Value) -> Self {
+        let mut __this = Self {
+            client: APIClient::new(
+                String::new(),
+                String::new(),
+                serde_json::Value::Null,
+                0.0f64,
+            ),
+            name: String::new(),
+            params: None,
+        };
+        __this.client = client;
+        __this.name = name;
+        __this.params = Some(
+            ({
+                let __v = (params).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    serde_json::json!({})
+                }
+            }),
+        );
+        __this
+    }
+    pub fn execute(&mut self) -> APIResponse {
+        self.client._execute(
+            "/v1/rpc".to_string(),
+            serde_json::json!({ "name": self.name, "params": self.params }),
+        )
+    }
+}
 
 // UNIMPLEMENTED: class APIClient: field `base_url` has no usable type annotation (from the __init__ parameter) (core/support/api_client.py:157:0)
 
@@ -254,11 +303,27 @@ pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<AP
 }
 
 pub fn get_client() -> Option<APIClient> {
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/api_client.py:221:4)
+    let __lock_0 = {
+        let __l = __data__lock();
+        __l.acquire();
+        __l
+    };
+    if !(_client_ready) {
+        *__global__client().lock().unwrap() = create_client_from_env(None);
+        let mut _client_ready = true;
+    }
+    return __global__client().lock().unwrap().clone();
+    __lock_0.release();
 }
 
 pub fn _reset_for_tests() {
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/support/api_client.py:230:4)
+    let __lock_1 = {
+        let __l = __data__lock();
+        __l.acquire();
+        __l
+    };
+    let (mut _client, mut _client_ready) = ((), false);
+    __lock_1.release();
 }
 
 fn main() {}

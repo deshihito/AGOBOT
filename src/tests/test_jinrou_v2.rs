@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3578,9 +3578,12 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_v2.py:20:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_v2.py:22:0)
+// project import `game_fakes` resolved via crate::
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_v2.py:23:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time (tests/test_jinrou_v2.py:23:0)
 
 // project import `core.game.jinrou.entry` resolved via crate::
 
@@ -3602,16 +3605,20 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 pub struct AllViewsAreV2Test {
     pub __base: __XlateTestCase,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
     pub game: Option<Value>,
 }
 impl AllViewsAreV2Test {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            guild: None,
-            channel: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
             game: None,
         };
         __this
@@ -3644,8 +3651,8 @@ impl AllViewsAreV2Test {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.guild = Some(serde_json::json!(FakeGuild()));
-        self.channel = Some(serde_json::json!(FakeChannel(300, self.guild)));
+        self.guild = FakeGuild::new(1);
+        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
         self.game = Some(serde_json::json!(make_game(self.guild, self.channel, 5)));
         let mut opts = self
             .game
@@ -3781,7 +3788,7 @@ impl RestoreRecoveryTest {
         todo!("UNIMPLEMENTED: method `restore` has unannotated parameter `boundary`")
     }
     pub async fn test_restore_from_every_boundary_renders_v2_panel(&mut self) {
-        for boundary in crate::core::game::jinrou::jinrou_snapshot::BOUNDARIES {
+        for boundary in crate::core::game::jinrou::jinrou_snapshot::BOUNDARIES.into_iter() {
             let (mut ok, mut resume, mut channel) = (self.restore(boundary)).await;
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
             resume.assert_awaited_once();
@@ -3871,17 +3878,17 @@ impl VotePanelCleanupTest {
         __errs
     }
     pub async fn test_vote_panel_is_deleted_after_phase(&mut self) {
-        let mut guild = FakeGuild();
-        let mut channel = FakeChannel(901, guild);
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(901, guild, "game".to_string());
         let mut game = make_game(guild, channel, 5);
         let mut cog = jinrou.JinrouCog.__new__(jinrou.JinrouCog);
         cog._autoplay_votes = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_jinrou_v2.py:130:8)
         let mut panel_messages = channel
             .sent
-            .into_iter()
+            .iter()
             .filter(|m| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-            .map(|m| m)
+            .map(|m| *m)
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((panel_messages).len() as i64) as i128),

@@ -2,9 +2,9 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 694,
- "full": 554,
- "partial": 21,
+ "total": 844,
+ "full": 714,
+ "partial": 31,
  "unsupported": [
   {
    "src": "tests/test_safety_jinrou.py:16:0",
@@ -13,16 +13,10 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_safety_jinrou.py:23:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:24:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, press"
   },
   {
    "src": "tests/test_safety_jinrou.py:26:0",
@@ -40,19 +34,13 @@
    "src": "tests/test_safety_jinrou.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): MAX_PLAYERS, ActionSelectView, AdvancedSetupView, RecruitView, SetupView"
+   "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): ActionSelectView, AdvancedSetupView, RecruitView, SetupView"
   },
   {
    "src": "tests/test_safety_jinrou.py:37:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_member` has unannotated parameter(s): uid, guild"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:46:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:47:8",
@@ -71,12 +59,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_jinrou.py:61:13",
@@ -175,34 +157,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_jinrou.py:96:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:97:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:99:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `make_game` has unannotated parameter `n`"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_jinrou.py:112:15",
@@ -215,18 +173,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:113:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:114:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_jinrou.py:115:14",
@@ -259,46 +205,124 @@
    "reason": "unknown function `RecruitView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_jinrou.py:123:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:124:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:125:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `press` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_jinrou.py:129:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:169:21",
+   "src": "tests/test_safety_jinrou.py:136:15",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_safety_jinrou.py:170:23",
+   "src": "tests/test_safety_jinrou.py:136:15",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
+   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_jinrou.py:171:24",
+   "src": "tests/test_safety_jinrou.py:137:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:137:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:137:54",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:142:17",
+   "node": "ListComp",
+   "rule": "py-list-comprehension",
+   "reason": "comprehensions with multiple generators are not supported"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:144:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:146:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:149:15",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:149:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SetupView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:152:49",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:154:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_exc_callback_b` has no rule"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:158:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:161:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:161:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `AdvancedSetupView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:162:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:162:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `walk_children` has no rule"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:162:54",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:164:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_jinrou.py:173:4",
@@ -331,18 +355,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:204:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:204:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_view` has no rule"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:206:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -355,30 +367,6 @@
    "reason": "method `texts` has no rule"
   },
   {
-   "src": "tests/test_safety_jinrou.py:211:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:211:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_view` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:212:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:212:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:213:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -389,30 +377,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `texts` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:218:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:218:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_view` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:220:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:220:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `act` has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:221:8",
@@ -431,30 +395,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:240:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:241:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:242:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:243:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:244:8",
@@ -505,12 +445,6 @@
    "reason": "return type of `started_game` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_safety_jinrou.py:269:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:270:14",
    "node": "MethodCall",
    "rule": null,
@@ -551,12 +485,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:278:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_jinrou.py:279:14",
@@ -607,12 +535,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:295:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:296:14",
    "node": "MethodCall",
    "rule": null,
@@ -643,18 +565,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_jinrou.py:304:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:305:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:306:14",
    "node": "MethodCall",
    "rule": null,
@@ -673,18 +583,6 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_safety_jinrou.py:313:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:314:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_jinrou.py:318:14",
    "node": "MethodCall",
    "rule": null,
@@ -701,24 +599,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:328:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:329:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_safety_jinrou.py:329:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   }
  ],
  "partial_notes": [
@@ -747,6 +627,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_safety_jinrou.py:46:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_safety_jinrou.py:78:28",
    "node": "Call",
    "rule": "py-import-types",
@@ -771,6 +657,48 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_safety_jinrou.py:137:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:138:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:140:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:145:42",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:150:16",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:152:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:162:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_safety_jinrou.py:171:23",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -787,6 +715,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_jinrou.py:243:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_safety_jinrou.py:314:23",

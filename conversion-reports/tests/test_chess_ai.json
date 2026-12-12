@@ -2,9 +2,9 @@
  "source": "tests/test_chess_ai.py",
  "from": "python",
  "to": "rust",
- "total": 741,
- "full": 584,
- "partial": 20,
+ "total": 769,
+ "full": 621,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_chess_ai.py:3:0",
@@ -43,16 +43,10 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): ChessDifficultySelect, ChessModeSelect, GameDetailView"
   },
   {
-   "src": "tests/test_chess_ai.py:14:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `empty_board` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_chess_ai.py:21:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope"
   },
   {
    "src": "tests/test_chess_ai.py:29:16",
@@ -83,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ChessDifficultySelect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_chess_ai.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_chess_ai.py:37:8",
@@ -385,30 +373,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:126:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:127:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:128:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:129:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_chess_ai.py:130:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -451,22 +415,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:139:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_chess_ai.py:140:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_chess_ai.py:141:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_chess_ai.py:142:8",
@@ -523,24 +475,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_chess_ai.py:162:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:163:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_chess_ai.py:164:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_chess_ai.py:165:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -589,12 +523,6 @@
    "reason": "unknown function `ChessMoveSelect` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_chess_ai.py:200:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_chess_ai.py:204:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -617,12 +545,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ChessMoveSelect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_chess_ai.py:210:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_chess_ai.py:211:8",
@@ -837,6 +759,18 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_chess_ai.py:14:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `empty_board` inferred as `Vec<Vec<String>>`"
+  },
+  {
+   "src": "tests/test_chess_ai.py:15:11",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_chess_ai.py:36:25",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -897,6 +831,12 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_chess_ai.py:200:43",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": "tests/test_chess_ai.py:202:21",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -907,6 +847,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_chess_ai.py:210:39",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_chess_ai.py:221:4",

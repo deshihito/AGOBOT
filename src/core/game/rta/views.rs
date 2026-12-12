@@ -143,7 +143,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/views.py:16:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/views.py:18:0)
+pub use crate::core::game::rta::common::*;
 
 // UNIMPLEMENTED: project import `core.game.rta.helpers` has unresolved symbol(s): _white_embed (core/game/rta/views.py:19:0)
 

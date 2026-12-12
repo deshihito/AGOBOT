@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_genres.py",
  "from": "python",
  "to": "rust",
- "total": 145,
- "full": 108,
+ "total": 173,
+ "full": 148,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_genres.py:8:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
-  },
   {
    "src": "tests/test_nav_opt_genres.py:10:8",
    "node": "Call",
@@ -31,22 +25,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_nav_opt_genres.py:14:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:14:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_nav_opt_genres.py:18:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
   },
   {
    "src": "tests/test_nav_opt_genres.py:20:8",
@@ -115,60 +97,6 @@
    "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_nav_opt_genres.py:42:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_GENRE_ALIASES"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:43:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRE_ALIASES"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_genres.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nav_opt_genres.py:59:8",
    "node": "Import",
    "rule": "project-import",
@@ -178,7 +106,7 @@
    "src": "tests/test_nav_opt_genres.py:60:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE"
   },
   {
    "src": "tests/test_nav_opt_genres.py:62:16",

@@ -24,6 +24,13 @@ pub use crate::core::help::help::cog::OPTION_TEXT;
 pub use crate::core::help::help::cog::PAGE_BUDGET;
 pub use crate::core::help::help::cog::SELECT_OPTIONS;
 pub use crate::core::help::help::cog::VIEW_TIMEOUT;
-// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, command_key, find_command, permission_label, registered_commands, visible_commands, COMMAND_META, BACK, BOOK, LEFT, RIGHT, as_panel_v2, edit_panel_v2, _category, _permission_note, entry_line, ACTION_CATEGORY_MAP, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand, HelpCog, setup (cogs/help.py:10:0)
+pub use crate::core::help::help::command_catalog::command_key;
+pub use crate::core::help::help::command_catalog::permission_label;
+pub use crate::core::support::emojis::BACK;
+pub use crate::core::support::emojis::BOOK;
+pub use crate::core::support::emojis::LEFT;
+pub use crate::core::support::emojis::RIGHT;
+pub use crate::core::support::panel_v2::as_panel_v2;
+// UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): annotations, re, discord, app_commands, commands, build_catalog, find_command, registered_commands, visible_commands, COMMAND_META, edit_panel_v2, _category, _permission_note, entry_line, ACTION_CATEGORY_MAP, overview_embed, category_pages, command_embed, command_choices, CategorySelect, FunctionSelect, GuideSelect, HelpView, BackView, CommandView, CatalogHelpCommand, HelpCog, setup (cogs/help.py:10:0)
 
 fn main() {}

@@ -2,64 +2,10 @@
  "source": "tests/test_ito.py",
  "from": "python",
  "to": "rust",
- "total": 139,
- "full": 113,
- "partial": 5,
+ "total": 149,
+ "full": 138,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "tests/test_ito.py:16:59",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:17:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `next_round` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:18:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:18:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:19:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:19:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:22:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:23:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `next_round` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:26:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_ito.py:27:8",
    "node": "Call",
@@ -73,48 +19,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_ito.py:29:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ito.py:32:56",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:33:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `next_round` has no rule"
-  },
-  {
-   "src": "tests/test_ito.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ito.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ito.py:37:19",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_ito.py:38:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `play` has no rule"
-  },
-  {
    "src": "tests/test_ito.py:39:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -122,12 +26,6 @@
   },
   {
    "src": "tests/test_ito.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ito.py:41:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -151,6 +49,18 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_ito.py:18:33",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_ito.py:19:51",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_ito.py:25:8",

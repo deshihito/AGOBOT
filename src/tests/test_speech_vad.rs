@@ -44,7 +44,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -124,6 +124,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1985,66 +2077,165 @@ impl SpeechDetectorTest {
     }
     pub fn test_silence_and_very_quiet_background_do_not_start_transcription(&mut self) {
         let mut detector = SpeechDetector::new(3);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(detector.has_speech({
+                let _ = &self;
+                SpeechDetectorTest::pcm_frame(0, 180)
+            })),
+            self.__base.long_message,
+            None,
         );
         detector.reset();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(detector.has_speech({
+                let _ = &self;
+                SpeechDetectorTest::pcm_frame(50, 180)
+            })),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_voice_like_audio_is_detected_and_not_text_filtered(&mut self) {
         let mut detector = SpeechDetector::new(2);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(detector.has_speech({
+                let _ = &self;
+                SpeechDetectorTest::pcm_frame(700, 180)
+            })),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_partial_audio_frames_are_buffered_until_vad_frame_is_complete(&mut self) {
-        let mut frame = SpeechDetectorTest::pcm_frame(700);
+        let mut frame = {
+            let _ = &self;
+            SpeechDetectorTest::pcm_frame(700, 180)
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut detector = SpeechDetector::new(2);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
+                &frame,
+                None,
+                Some(__floordiv(((frame).len() as i64), 2) as i64),
+                None,
+            ))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
+                &frame,
+                Some(__floordiv(((frame).len() as i64), 2) as i64),
+                None,
+                None,
+            ))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_reset_discards_partial_audio_after_packet_gap(&mut self) {
-        let mut frame = SpeechDetectorTest::pcm_frame(700);
+        let mut frame = {
+            let _ = &self;
+            SpeechDetectorTest::pcm_frame(700, 180)
+        };
         let mut detector = SpeechDetector::new(2);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
+                &frame,
+                None,
+                Some(100 as i64),
+                None,
+            ))),
+            self.__base.long_message,
+            None,
         );
         detector.reset();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(detector.has_speech(__xlate_slice_vec(
+                &frame,
+                None,
+                Some(100 as i64),
+                None,
+            ))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_user_buffer_does_not_start_on_silence(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): UserAudioBuffer (tests/test_speech_vad.py:42:8)
-        let mut buffer = UserAudioBuffer(1, "speaker");
-        let mut silence = SpeechDetectorTest::pcm_frame(0);
+        use crate::core::vc::transcription::buffer::UserAudioBuffer;
+        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), None);
+        let mut silence = {
+            let _ = &self;
+            SpeechDetectorTest::pcm_frame(0, 180)
+        };
         for _ in 0..30 {
-            buffer.push(silence);
+            buffer.append(silence, None);
         }
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(buffer.is_speaking),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &buffer.pop_audio() {
+                Some(__pyv_2) => {
+                    let __pyt_3 = __pyv_2;
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Bytes(&__pyt_3.0.clone()),
+                        __XlatePyVal::Int((*&__pyt_3.1) as i128),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_user_buffer_accepts_voice_without_text_based_rejection(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): UserAudioBuffer (tests/test_speech_vad.py:52:8)
-        let mut buffer = UserAudioBuffer(1, "speaker");
+        use crate::core::vc::transcription::buffer::UserAudioBuffer;
+        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), None);
         for index in 0..20 {
-            buffer.push(SpeechDetectorTest::pcm_frame(
-                3000,
-                150 + 30 * __pymod(index, 5),
-            ));
+            buffer.append(
+                {
+                    let _ = &self;
+                    SpeechDetectorTest::pcm_frame(3000, 150 + 30 * __pymod(index, 5))
+                },
+                None,
+            );
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(buffer.is_speaking),
+            self.__base.long_message,
+            None,
+        );
         let mut audio = buffer.pop_audio();
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &audio {
+                Some(__pyv_6) => {
+                    let __pyt_7 = __pyv_6;
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Bytes(&__pyt_7.0.clone()),
+                        __XlatePyVal::Int((*&__pyt_7.1) as i128),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
     }
 }

@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -525,6 +525,143 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+
+#[derive(Clone, Debug)]
+struct __XlateCompletedProcess {
+    returncode: i64,
+    stdout: String,
+    stderr: String,
+}
+#[derive(Clone, Debug)]
+struct __XlateCompletedProcessNone {
+    returncode: i64,
+    stdout: Option<String>,
+    stderr: Option<String>,
+}
+fn __xlate_subprocess_io_err(__e: std::io::Error) -> ! {
+    match __e.kind() {
+        std::io::ErrorKind::NotFound => __xlate_raise("FileNotFoundError", __e.to_string()),
+        std::io::ErrorKind::PermissionDenied => __xlate_raise("PermissionError", __e.to_string()),
+        _ => __xlate_raise("OSError", __e.to_string()),
+    }
+}
+#[allow(dead_code)]
+fn __xlate_subprocess_run(
+    __args: &[String],
+    __capture: bool,
+    __check: bool,
+    __cwd: Option<&str>,
+    __timeout: Option<f64>,
+    __env: Option<&std::collections::HashMap<String, String>>,
+    __input: Option<String>,
+) -> __XlateCompletedProcess {
+    use std::io::{Read, Write};
+    if __args.is_empty() {
+        __xlate_raise("ValueError", "empty command".to_string());
+    }
+    let mut __cmd = std::process::Command::new(&__args[0]);
+    __cmd.args(&__args[1..]);
+    if let Some(__d) = __cwd {
+        __cmd.current_dir(__d);
+    }
+    if let Some(__env) = __env {
+        __cmd.env_clear();
+        __cmd.envs(__env.iter());
+    }
+    if __input.is_some() {
+        __cmd.stdin(std::process::Stdio::piped());
+    }
+    if __capture {
+        __cmd.stdout(std::process::Stdio::piped());
+        __cmd.stderr(std::process::Stdio::piped());
+    }
+    let mut __child = __cmd
+        .spawn()
+        .unwrap_or_else(|__e| __xlate_subprocess_io_err(__e));
+    if let Some(__data) = __input {
+        if let Some(mut __stdin) = __child.stdin.take() {
+            let _ = __stdin.write_all(__data.as_bytes());
+        }
+    }
+    // Drain pipes concurrently: waiting first would deadlock
+    // once output exceeds the pipe buffer.
+    let __out_thread = __child.stdout.take().map(|mut __so| {
+        std::thread::spawn(move || {
+            let mut __buf = Vec::new();
+            let _ = __so.read_to_end(&mut __buf);
+            __buf
+        })
+    });
+    let __err_thread = __child.stderr.take().map(|mut __se| {
+        std::thread::spawn(move || {
+            let mut __buf = Vec::new();
+            let _ = __se.read_to_end(&mut __buf);
+            __buf
+        })
+    });
+    let __deadline = __timeout
+        .map(|__t| std::time::Instant::now() + std::time::Duration::from_secs_f64(__t.max(0.0)));
+    let __status = loop {
+        match __child.try_wait() {
+            Ok(Some(__s)) => break __s,
+            Ok(None) => {
+                if let Some(__dl) = __deadline {
+                    if std::time::Instant::now() >= __dl {
+                        let _ = __child.kill();
+                        let _ = __child.wait();
+                        __xlate_raise(
+                            "TimeoutExpired",
+                            format!(
+                                "Command '{}' timed out after {} seconds",
+                                __args.join(" "),
+                                __timeout.unwrap_or(0.0)
+                            ),
+                        );
+                    }
+                }
+                std::thread::sleep(std::time::Duration::from_millis(2));
+            }
+            Err(__e) => __xlate_subprocess_io_err(__e),
+        }
+    };
+    let __rc = __status.code().unwrap_or(-1) as i64;
+    let __out = __out_thread
+        .and_then(|__t| __t.join().ok())
+        .map(|__buf| String::from_utf8_lossy(&__buf).into_owned())
+        .unwrap_or_default();
+    let __err = __err_thread
+        .and_then(|__t| __t.join().ok())
+        .map(|__buf| String::from_utf8_lossy(&__buf).into_owned())
+        .unwrap_or_default();
+    if __check && __rc != 0 {
+        __xlate_raise(
+            "CalledProcessError",
+            format!("Command returned non-zero exit status {}", __rc),
+        );
+    }
+    __XlateCompletedProcess {
+        returncode: __rc,
+        stdout: __out,
+        stderr: __err,
+    }
+}
+#[allow(dead_code)]
+fn __xlate_subprocess_run_uncaptured(
+    __args: &[String],
+    __check: bool,
+    __cwd: Option<&str>,
+    __timeout: Option<f64>,
+    __env: Option<&std::collections::HashMap<String, String>>,
+    __input: Option<String>,
+) -> __XlateCompletedProcessNone {
+    let __r = __xlate_subprocess_run(__args, false, __check, __cwd, __timeout, __env, __input);
+    __XlateCompletedProcessNone {
+        returncode: __r.returncode,
+        stdout: None,
+        stderr: None,
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -3889,12 +4026,20 @@ pub fn __data_MERGE_SUBJECT_RE() -> &'static __XlatePattern {
 }
 
 pub fn _git(repo: String, args: Vec<String>) -> String {
-    let mut result = subprocess.run(vec![
-        "git".to_string(),
-        "-C".to_string(),
-        repo,
-        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-    ]);
+    let mut result = __xlate_subprocess_run(
+        &vec![
+            "git".to_string(),
+            "-C".to_string(),
+            repo,
+            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
+        ],
+        true,
+        false,
+        None,
+        Some((30) as f64),
+        None,
+        None,
+    );
     if result.returncode != 0 {
         __xlate_raise(
             "RuntimeError",

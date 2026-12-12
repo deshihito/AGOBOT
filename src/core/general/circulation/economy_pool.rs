@@ -48,7 +48,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -275,7 +275,7 @@ impl __XlateLock {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/circulation/economy_pool.py:38:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -354,7 +354,15 @@ pub fn __data__shared_lock() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn shared_store() -> EconomyPoolStore {
     if __global__shared_store().lock().unwrap().clone().is_none() {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/circulation/economy_pool.py:601:8)
+        let __lock_0 = {
+            let __l = __data__shared_lock();
+            __l.acquire();
+            __l
+        };
+        if __global__shared_store().lock().unwrap().clone().is_none() {
+            *__global__shared_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        }
+        __lock_0.release();
     }
     __global__shared_store().lock().unwrap().clone().unwrap()
 }

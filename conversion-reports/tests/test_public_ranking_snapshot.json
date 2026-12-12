@@ -2,8 +2,8 @@
  "source": "tests/test_public_ranking_snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 458,
- "full": 377,
+ "total": 449,
+ "full": 369,
  "partial": 31,
  "unsupported": [
   {
@@ -65,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `build_snapshot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:62:8",

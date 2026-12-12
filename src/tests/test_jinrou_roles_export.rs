@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2125,7 +2125,9 @@ impl JinrouRolesExportTest {
         .unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Int((__len(&data)) as i128),
-            __XlatePyVal::Int(((jinrou.HELP_ROLES).len() as i64) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::game::jinrou::common::HELP_ROLES).len() as i64) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -2133,7 +2135,7 @@ impl JinrouRolesExportTest {
             .as_array()
             .into_iter()
             .flat_map(|__a| __a.iter().cloned())
-            .zip(jinrou.HELP_ROLES.into_iter())
+            .zip(crate::core::game::jinrou::common::HELP_ROLES.into_iter())
             .map(|(__a, __b)| (__a.clone(), __b.clone()))
             .collect::<Vec<_>>()
         {

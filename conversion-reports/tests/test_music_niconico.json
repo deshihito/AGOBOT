@@ -2,41 +2,10 @@
  "source": "tests/test_music_niconico.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 50,
+ "total": 77,
+ "full": 68,
  "partial": 9,
- "unsupported": [
-  {
-   "src": "tests/test_music_niconico.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.vc` has unresolved symbol(s): niconico_url_kind"
-  },
-  {
-   "src": "tests/test_music_niconico.py:29:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_niconico.py:32:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_niconico.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_music_niconico.py:45:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "tests/test_music_niconico.py:9:0",

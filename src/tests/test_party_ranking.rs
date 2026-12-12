@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1957,14 +1957,18 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_party_ranking.py:6:0)
+// project import `game_fakes` resolved via crate::
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_party_ranking.py:7:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
 // project import `core.game.hub.cog` resolved via crate::
 
+#[derive(Debug)]
 pub struct _Res {
     pub data: Option<Value>,
 }
@@ -1976,6 +1980,7 @@ impl _Res {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeRPCClient {
     pub missing: bool,
     pub wins: Value,
@@ -2324,11 +2329,11 @@ impl RankingButtonTest {
         );
     }
     pub async fn test_ranking_button_in_detail_view(&mut self) {
-        let mut guild = FakeGuild();
-        let mut channel = FakeChannel(700, guild);
-        let mut host = FakeMember(1, guild);
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(700, guild, "game".to_string());
+        let mut host = FakeMember::new(1, guild, ());
         let mut view = game.GameDetailView(__XlateNamespace::new(vec![]), "ngword");
-        let mut inter = FakeInteraction(host, channel);
+        let mut inter = FakeInteraction::new(host, channel, (), ());
         (game_fakes.press(view, "ranking", inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

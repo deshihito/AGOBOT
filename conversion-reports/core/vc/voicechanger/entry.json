@@ -58,37 +58,37 @@
    "src": "core/vc/voicechanger/entry.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, _partial, _shared_we, we"
+   "reason": "project import `core.vc.voicechanger.common` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, logger, FRAME_SIZE, BYTES_PER_SECOND, CHUNK_BYTES, _partial, we"
   },
   {
    "src": "core/vc/voicechanger/entry.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger"
+   "reason": "project import `core.vc.voicechanger.restore` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger"
   },
   {
    "src": "core/vc/voicechanger/entry.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger"
+   "reason": "project import `core.vc.voicechanger.session` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger"
   },
   {
    "src": "core/vc/voicechanger/entry.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger, AdaptiveWSOLAPitchShifter"
+   "reason": "project import `core.vc.voicechanger.shifter` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, AdaptiveWSOLAPitchShifter"
   },
   {
    "src": "core/vc/voicechanger/entry.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger, VoiceChangerSink"
+   "reason": "project import `core.vc.voicechanger.sink` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, VoiceChangerSink"
   },
   {
    "src": "core/vc/voicechanger/entry.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.voicechanger.source` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, Responder, vc_feature_restore, VOICE_NOT_JOINED, voice_connection_failed, VoiceBusy, get_manager, CLOCK, FAILED, MUSIC, PAUSE, THU, _partial, logger, WaitAndConnectAudioSource"
+   "reason": "project import `core.vc.voicechanger.source` has unresolved symbol(s): annotations, logging, threading, time, np, discord, commands, voice_recv, VOICE_NOT_JOINED, voice_connection_failed, get_manager, _partial, logger, WaitAndConnectAudioSource"
   },
   {
    "src": "core/vc/voicechanger/entry.py:26:0",

@@ -2,8 +2,8 @@
  "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total": 135,
- "full": 121,
+ "total": 130,
+ "full": 118,
  "partial": 6,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/ruins/cog.py:45:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/ruins/cog.py:45:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/ruins/cog.py:49:0",

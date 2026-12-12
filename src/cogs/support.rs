@@ -59,7 +59,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -283,6 +283,58 @@ fn __xlate_repr_vec_str(__xs: &[String]) -> String {
     let __parts: Vec<String> = __xs.iter().map(|__s| __xlate_repr_str(__s)).collect();
     format!("[{}]", __parts.join(", "))
 }
+fn __xlate_py_repr_debug(__s: &str) -> String {
+    // Rust Debug of a container -> Python repr shape: single
+    // quotes, True/False/None. Partial for strings containing
+    // escaped quotes.
+    let mut __out = String::new();
+    let mut __chars = __s.chars().peekable();
+    let mut __in_str = false;
+    while let Some(__c) = __chars.next() {
+        if __in_str {
+            if __c == '\\' {
+                if let Some(__n) = __chars.next() {
+                    if __n == '"' {
+                        __out.push('"');
+                    } else {
+                        __out.push('\\');
+                        __out.push(__n);
+                    }
+                }
+            } else if __c == '"' {
+                __out.push('\'');
+                __in_str = false;
+            } else if __c == '\'' {
+                __out.push_str("\\'");
+            } else {
+                __out.push(__c);
+            }
+        } else if __c == '"' {
+            __out.push('\'');
+            __in_str = true;
+        } else if __c.is_alphabetic() {
+            let mut __word = String::new();
+            __word.push(__c);
+            while let Some(&__n) = __chars.peek() {
+                if __n.is_alphanumeric() || __n == '_' {
+                    __word.push(__chars.next().unwrap());
+                } else {
+                    break;
+                }
+            }
+            match __word.as_str() {
+                "true" => __out.push_str("True"),
+                "false" => __out.push_str("False"),
+                "None" => __out.push_str("None"),
+                "Some" => {}
+                _ => __out.push_str(&__word),
+            }
+        } else {
+            __out.push(__c);
+        }
+    }
+    __out
+}
 fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
     let __parts: Vec<&str> = __xs
         .iter()
@@ -319,7 +371,9 @@ pub use crate::core::support::auth::cog::VerifyView;
 pub use crate::core::support::auth::cog::INTRO_CHANNEL_ID;
 pub use crate::core::support::auth::cog::PANEL_SETTINGS_ID;
 pub use crate::core::support::auth::cog::WEBHOOK_NAME;
-// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms (cogs/support.py:63:0)
+pub use crate::core::support::emojis::FAILED;
+pub use crate::core::support::emojis::SUCCESS;
+// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms (cogs/support.py:63:0)
 
 pub use crate::core::support::clear::cog::MAX_CLEAR;
 // UNIMPLEMENTED: project import `core.support.clear.cog` has unresolved symbol(s): ClearCog (cogs/support.py:80:0)
@@ -330,19 +384,21 @@ pub use crate::core::support::terminal::cog::TerminalView;
 
 pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 
-// UNIMPLEMENTED: project import `core.support.entry` has unresolved symbol(s): * (cogs/support.py:109:0)
+pub use crate::core::support::entry::*;
 
 // UNIMPLEMENTED: project import `core.support.daily_report.cog` has unresolved symbol(s): DailyReportCog (cogs/support.py:114:0)
 
 // UNIMPLEMENTED: project import `core.support.earthquake.cog` has unresolved symbol(s): EarthquakeCog (cogs/support.py:119:0)
 
+pub use crate::core::help::help::command_catalog::permission_label;
 pub use crate::core::support::errorhandler::cog::_with_usage;
 pub use crate::core::support::errorhandler::cog::classify;
 pub use crate::core::support::errorhandler::cog::new_error_id;
 pub use crate::core::support::errorhandler::cog::unexpected_message;
-// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): permission_label, _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
+// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
 
-// UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): CROCK, GlobalChatCog (cogs/support.py:141:0)
+pub use crate::core::support::emojis::CROCK;
+// UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (cogs/support.py:141:0)
 
 pub use crate::core::support::localization::cog::install_discord_localization;
 pub use crate::core::support::localization::cog::_PATCHED;
@@ -376,7 +432,8 @@ pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
 
 // UNIMPLEMENTED: project import `core.support.server_analytics.cog` has unresolved symbol(s): ServerAnalyticsCog, ServerAnalyticsView (cogs/support.py:217:0)
 
-// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): discover_features, has_manage_permission, ServerAssistCog (cogs/support.py:225:0)
+pub use crate::core::support::server_assist::discover_features;
+// UNIMPLEMENTED: project import `core.support.server_assist.cog` has unresolved symbol(s): has_manage_permission, ServerAssistCog (cogs/support.py:225:0)
 
 pub use crate::core::support::server_setup::cog::build_welcome_view;
 pub use crate::core::support::server_setup::cog::EMBED_COLOR;

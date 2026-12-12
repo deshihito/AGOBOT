@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2148,29 +2148,53 @@ impl EmojisCatalogTest {
         }
     }
     pub fn test_existing_constants_unchanged(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::SUCCESS.to_string()),
+            __XlatePyVal::Str("<:success:1490985168100659322>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::FAILED.to_string()),
+            __XlatePyVal::Str("<:failed:1490986584676368535>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::COIN.to_string()),
+            __XlatePyVal::Str("<:AGO_COIN:1510157386361475082>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::TICKET.to_string()),
+            __XlatePyVal::Str("<:PREMIUM_AGO_TICKET:1559334882809872474>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::LOADING.to_string()),
+            __XlatePyVal::Str("<a:POYOPOYO:1490724627805110392>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::CROCK.to_string()),
+            __XlatePyVal::Str("<:crock:1561710960387956757>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::BACK.to_string()),
+            __XlatePyVal::Str("<:Back:1561700549236097034>".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::support::emojis::MUSIC.to_string()),
+            __XlatePyVal::Str("<:music:1561710964238450809>".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_constant_format(&mut self) {

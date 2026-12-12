@@ -2,16 +2,10 @@
  "source": "core/vc/voice_restore.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 32,
- "partial": 12,
+ "total": 59,
+ "full": 39,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/vc/voice_restore.py:31:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/vc/voice_restore.py:60:0",
    "node": "Function",
@@ -25,10 +19,10 @@
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "core/vc/voice_restore.py:189:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/vc/voice_restore.py:191:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/vc/voice_restore.py:195:0",
@@ -44,6 +38,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/voice_restore.py:31:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/vc/voice_restore.py:32:0",
    "node": "Import",
@@ -103,6 +103,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/voice_restore.py:189:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

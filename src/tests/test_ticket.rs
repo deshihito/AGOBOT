@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1956,8 +1956,10 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_ticket.py:11:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, TicketPanelView, TicketRoomView, _int_list, _ticket_embed, get_ticket_settings (tests/test_ticket.py:13:0)
+pub use crate::core::support::ticket::cog::TicketRoomView;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, TicketPanelView, _int_list, _ticket_embed, get_ticket_settings (tests/test_ticket.py:13:0)
 
+#[derive(Debug)]
 pub struct _FakeStore {
     pub raw: Option<Value>,
 }
@@ -2473,11 +2475,12 @@ impl CanOperateTests {
         __XlateNamespace::new(vec![("topic".to_string(), serde_json::json!(topic))])
     }
     pub async fn test_admin_always_allowed(&mut self) {
-        let mut ok =
-            (self
-                ._cog()
-                ._can_operate(self._interaction(), self._room(), self._settings()))
-            .await;
+        let mut ok = (self._cog()._can_operate(
+            self._interaction(1, (), true, false),
+            self._room("support-ticket-owner:7".to_string()),
+            self._settings(serde_json::json!({})),
+        ))
+        .await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_operator_role_and_user_allowed(&mut self) {
@@ -2486,18 +2489,19 @@ impl CanOperateTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_stranger_denied(&mut self) {
-        let mut ok =
-            (self
-                ._cog()
-                ._can_operate(self._interaction(), self._room(), self._settings()))
-            .await;
+        let mut ok = (self._cog()._can_operate(
+            self._interaction(5, (), false, false),
+            self._room("support-ticket-owner:7".to_string()),
+            self._settings(serde_json::json!({})),
+        ))
+        .await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_owner_allowed_only_when_user_manage_on(&mut self) {
         let mut cog = self._cog();
-        let mut interaction = self._interaction();
+        let mut interaction = self._interaction(7, (), false, false);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2554,7 +2558,7 @@ impl ViewShapeTests {
         );
     }
     pub fn test_room_view_open_and_closed(&mut self) {
-        let mut open_ids = TicketRoomView(42)
+        let mut open_ids = TicketRoomView::new(42, false, false)
             .children
             .into_iter()
             .map(|child| child.custom_id)
@@ -2562,7 +2566,7 @@ impl ViewShapeTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut closed_ids = TicketRoomView(42)
+        let mut closed_ids = TicketRoomView::new(42, true, false)
             .children
             .into_iter()
             .map(|child| child.custom_id)

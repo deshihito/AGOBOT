@@ -2,8 +2,8 @@
  "source": "scripts/translate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 114,
- "full": 95,
+ "total": 110,
+ "full": 93,
  "partial": 7,
  "unsupported": [
   {
@@ -47,18 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:77:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "scripts/translate_l10n_catalog.py:77:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
    "src": "scripts/translate_l10n_catalog.py:79:0",

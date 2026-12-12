@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2008,10 +2008,10 @@ impl SessionTest {
             s.add_player(uid);
         }
         s.next_round();
-        s.submit(1, "りんご");
-        s.submit(2, " りんご ");
-        s.submit(3, "バナナ");
-        s.submit(4, "りんご");
+        s.submit(1, "りんご".to_string());
+        s.submit(2, " りんご ".to_string());
+        s.submit(3, "バナナ".to_string());
+        s.submit(4, "りんご".to_string());
         let mut result = s.tally();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2033,12 +2033,20 @@ impl SessionTest {
         let mut s = MajoritySession::new(vec!["お題".to_string()]);
         s.add_player(1);
         s.next_round();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(s.submit(1, "a".to_string())),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(s.submit(1, "b".to_string())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(s.submit(2, "   ".to_string())),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_unanswered_player_gets_zero(&mut self) {
@@ -2046,7 +2054,7 @@ impl SessionTest {
         s.add_player(1);
         s.add_player(2);
         s.next_round();
-        s.submit(1, "x");
+        s.submit(1, "x".to_string());
         let mut result = s.tally();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

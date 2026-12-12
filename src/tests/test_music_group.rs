@@ -38,7 +38,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2013,6 +2013,7 @@ pub use crate::tests::test_all_commands::FakeDBAPI;
 
 // UNIMPLEMENTED: function `sent_text` has unannotated parameter(s): content, kwargs (tests/test_music_group.py:66:0)
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub interaction: Option<Value>,
     pub done: bool,
@@ -2041,8 +2042,55 @@ impl FakeResponse {
     }
 }
 
-// UNIMPLEMENTED: class FakeInteraction: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_music_group.py:100:0)
+#[derive(Debug)]
+pub struct FakeInteraction {
+    pub sent: Vec<Value>,
+    pub modals: Vec<Value>,
+    pub response: FakeResponse,
+    pub followup: __XlateNamespace,
+}
+impl FakeInteraction {
+    pub fn new(world: Value, user: Value) -> Self {
+        let mut __this = Self {
+            sent: Vec::new(),
+            modals: Vec::new(),
+            response: FakeResponse::new(serde_json::Value::Null),
+            followup: __XlateNamespace::new(),
+        };
+        __this.guild = world.guild;
+        __this.guild_id = world.guild.id;
+        __this.user = user;
+        __this.channel = world.text;
+        __this.channel_id = world.text.id;
+        __this.id = 4242;
+        __this.sent = vec![];
+        __this.modals = vec![];
+        __this.response = FakeResponse::new(serde_json::json!(__this));
+        __this.followup = __XlateNamespace::new(vec![(
+            "send".to_string(),
+            serde_json::json!(__this._followup),
+        )]);
+        __this
+    }
+    pub async fn _followup<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `_followup` has unannotated parameter `content`")
+    }
+    pub async fn original_response(&mut self) -> __XlateNamespace {
+        __XlateNamespace::new(vec![("edit".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
+    }
+    pub fn texts(&mut self) -> String {
+        self.sent
+            .iter()
+            .cloned()
+            .filter_map(|__comp_item| {
+                let (content, kwargs) = __comp_item.clone();
+                Some(sent_text(content, kwargs))
+            })
+            .join("\n")
+    }
+}
 
+#[derive(Debug)]
 pub struct FakeCtx {
     pub message: __XlateNamespace,
     pub sent: Vec<Value>,
@@ -2053,7 +2101,10 @@ impl FakeCtx {
             message: __XlateNamespace::new(),
             sent: Vec::new(),
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_music_group.py:122:8)
+        __this.guild = world.guild;
+        __this.author = user;
+        __this.channel = world.text;
+        __this.prefix = "!";
         __this.message = __XlateNamespace::new(vec![(
             "attachments".to_string(),
             serde_json::json!(attachments

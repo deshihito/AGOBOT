@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -258,7 +258,7 @@ pub use crate::core::support::emojis::LOADING;
 pub use crate::core::support::emojis::LOUPE;
 pub use crate::core::support::emojis::PAUSE;
 
-// UNIMPLEMENTED: project import `core.vc.transcription.common` has unresolved symbol(s): * (core/vc/transcription/sink.py:30:0)
+pub use crate::core::vc::transcription::common::*;
 
 pub use crate::core::vc::transcription::buffer::UserAudioBuffer;
 

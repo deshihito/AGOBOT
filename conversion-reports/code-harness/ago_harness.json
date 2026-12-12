@@ -9,8 +9,8 @@
   {
    "src": "code-harness/ago_harness.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `harness.cli` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `harness.cli` has unresolved symbol(s): main"
   },
   {
    "src": "code-harness/ago_harness.py:11:21",

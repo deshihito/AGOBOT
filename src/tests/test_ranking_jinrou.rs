@@ -18,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1951,7 +1951,8 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_ranking_jinrou.py:6:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
 
 // project import `core.game.jinrou.entry` resolved via crate::
 
@@ -2086,7 +2087,7 @@ impl JinrouRankingTest {
     pub async fn asyncSetUp(&mut self) {
         self.saved = Some(serde_json::json!(party_ranking._shared));
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        let mut guild = FakeGuild(8);
+        let mut guild = FakeGuild::new(8);
         let mut roles = HashMap::from([
             (1, "村人"),
             (2, "占い師"),
@@ -2099,18 +2100,16 @@ impl JinrouRankingTest {
         self.game = __XlateNamespace::new(vec![
             (
                 "game_channel".to_string(),
-                serde_json::json!(FakeChannel(240, guild)),
+                serde_json::json!(FakeChannel::new(240, guild, "game".to_string())),
             ),
-            ("roles".to_string(), roles),
-            ("wan_owner".to_string(), serde_json::json!({ 7: 1 })),
+            ("roles".to_string(), serde_json::json!(roles)),
+            (
+                "wan_owner".to_string(),
+                serde_json::json!(serde_json::json!({ 7: 1 })),
+            ),
             (
                 "players".to_string(),
-                serde_json::json!(roles
-                    .as_array()
-                    .into_iter()
-                    .flat_map(|__a| __a.iter().cloned())
-                    .map(|i| player(i))
-                    .collect::<Vec<_>>()),
+                serde_json::json!(roles.into_iter().map(|i| player(i)).collect::<Vec<_>>()),
             ),
             (
                 "alive_players".to_string(),

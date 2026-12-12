@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -368,10 +368,24 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
         }
     }
     let mut rows = {
-        let __v = (range(0, ((tiles).len() as i64), 10)
-            .into_iter()
-            .map(|i| __xlate_slice_vec(&tiles, Some(i as i64), Some(i + 10 as i64), None))
-            .collect::<Vec<_>>())
+        let __v = ({
+            let __start = 0;
+            let __stop = ((tiles).len() as i64);
+            let __step = 10;
+            if __step == 0 {
+                __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+            }
+            let mut __v = Vec::new();
+            let mut __i = __start;
+            while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+                __v.push(__i);
+                __i += __step;
+            }
+            __v
+        }
+        .iter()
+        .map(|i| __xlate_slice_vec(&tiles, Some(*i as i64), Some(*i + 10 as i64), None))
+        .collect::<Vec<_>>())
         .clone();
         if !__v.is_empty() {
             __v

@@ -2,9 +2,9 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 67,
- "partial": 17,
+ "total": 137,
+ "full": 100,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_muted.py:11:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_muted.py:28:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_muted.py:32:4",
@@ -73,10 +67,28 @@
    "reason": "method `wait` has no rule"
   },
   {
-   "src": "tests/test_muted.py:75:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_muted.py:78:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "addCleanup callable form is unsupported"
+  },
+  {
+   "src": "tests/test_muted.py:87:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cog_unload` has no rule"
+  },
+  {
+   "src": "tests/test_muted.py:89:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `store` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_muted.py:92:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `cog` has unannotated parameter `bot`"
   },
   {
    "src": "tests/test_muted.py:98:0",
@@ -135,6 +147,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_muted.py:23:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `NOW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_muted.py:26:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -169,6 +187,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_ready` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_muted.py:77:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_muted.py:86:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_muted.py:14:20",

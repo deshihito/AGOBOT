@@ -2,9 +2,9 @@
  "source": "tests/test_trpg.py",
  "from": "python",
  "to": "rust",
- "total": 493,
- "full": 396,
- "partial": 12,
+ "total": 559,
+ "full": 453,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_trpg.py:6:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.trpg.session` has unresolved symbol(s): TrpgSession"
-  },
-  {
-   "src": "tests/test_trpg.py:25:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_trpg.py:27:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_d100` has no rule"
   },
   {
    "src": "tests/test_trpg.py:32:15",
@@ -127,34 +115,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_trpg.py:55:42",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_trpg.py:55:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `roll_abilities` has no rule"
-  },
-  {
    "src": "tests/test_trpg.py:56:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_trpg.py:57:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_trpg.py:57:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "tests/test_trpg.py:61:15",
@@ -268,7 +232,7 @@
    "src": "tests/test_trpg.py:91:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (scenario, skills, skill, table, key) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (skill, scenario, skills, table, key) escape into enclosing scope"
   },
   {
    "src": "tests/test_trpg.py:102:0",
@@ -305,12 +269,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_trpg.py:133:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_trpg.py:133:17",
@@ -505,16 +463,64 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_trpg.py:205:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_trpg.py:207:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_pack` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_trpg.py:220:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_trpg.py:208:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_trpg.py:208:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_character` has no rule"
+  },
+  {
+   "src": "tests/test_trpg.py:213:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_trpg.py:214:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_trpg.py:223:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `get_pack` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_trpg.py:224:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_trpg.py:224:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `create_character` has no rule"
+  },
+  {
+   "src": "tests/test_trpg.py:230:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_trpg.py:233:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -523,6 +529,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_trpg.py:57:66",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_trpg.py:62:16",
@@ -579,6 +591,18 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_trpg.py:205:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_trpg.py:205:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
    "src": "tests/test_trpg.py:217:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -589,6 +613,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_trpg.py:220:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_trpg.py:220:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

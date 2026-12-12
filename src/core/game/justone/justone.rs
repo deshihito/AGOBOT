@@ -9,8 +9,6 @@
 
 use std::collections::HashMap;
 
-use serde_json::Value;
-
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -36,7 +34,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -116,6 +114,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 
 // UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/justone/justone.py:11:0)
@@ -306,9 +312,10 @@ pub fn normalize(text: String) -> String {
 
 // UNIMPLEMENTED: function `eliminate_duplicates` has unannotated parameter(s): hints (core/game/justone/justone.py:40:0)
 
+#[derive(Debug)]
 pub struct JustOneSession {
-    pub players: Option<Value>,
-    pub words: Option<Value>,
+    pub players: Vec<i64>,
+    pub words: Vec<String>,
     pub round_index: i64,
     pub successes: i64,
     pub hints: HashMap<i64, String>,
@@ -317,8 +324,8 @@ pub struct JustOneSession {
 impl JustOneSession {
     pub fn new(players: Vec<i64>, words: Vec<String>) -> Self {
         let mut __this = Self {
-            players: None,
-            words: None,
+            players: Vec::new(),
+            words: Vec::new(),
             round_index: 0i64,
             successes: 0i64,
             hints: std::collections::HashMap::new(),
@@ -327,11 +334,8 @@ impl JustOneSession {
         if ((players).len() as i64) < 3 {
             __xlate_raise("ValueError", format!("{}", "3人以上必要です"));
         }
-        __this.players = Some(serde_json::json!(players
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>()));
-        __this.words = Some(serde_json::json!(words.iter().cloned().collect::<Vec<_>>()));
+        __this.players = players.iter().cloned().collect::<Vec<_>>();
+        __this.words = words.iter().cloned().collect::<Vec<_>>();
         __this.round_index = -1;
         __this.successes = 0;
         __this.hints = HashMap::new();
@@ -339,10 +343,13 @@ impl JustOneSession {
         __this
     }
     pub fn guesser(&mut self) -> i64 {
-        self.players[__pymod(self.round_index, ((self.players).len() as i64)) as usize]
+        __xlate_index(
+            &self.players,
+            __pymod(self.round_index, ((self.players).len() as i64)) as i64,
+        )
     }
     pub fn word(&mut self) -> String {
-        self.words[self.round_index as usize]
+        __xlate_index(&self.words, self.round_index as i64)
     }
     pub fn finished(&mut self) -> bool {
         self.round_index >= ((self.words).len() as i64)

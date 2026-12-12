@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 58,
  "full": 28,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/vc/globalvc/restore.py:2:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/globalvc/restore.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.globalvc.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/globalvc/restore.py:29:0",
@@ -169,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "core/vc/globalvc/restore.py:28:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/globalvc/restore.py:32:0",

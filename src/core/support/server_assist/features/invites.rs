@@ -180,9 +180,9 @@ pub fn _key(guild_id: i64, code: String) -> String {
 
 pub fn main() {
     let mut FEATURE = Feature::new(
-        KEY,
-        "招待トラッカー",
-        "新しいメンバーがどの招待リンクから参加したかを記録します。",
+        KEY.to_string(),
+        "招待トラッカー".to_string(),
+        "新しいメンバーがどの招待リンクから参加したかを記録します。".to_string(),
         110,
         "core.support.server_assist.features.invites".to_string(),
     );

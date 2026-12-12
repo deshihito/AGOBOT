@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 88,
- "full": 70,
- "partial": 4,
+ "full": 71,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/localization/cog.py:4:0",

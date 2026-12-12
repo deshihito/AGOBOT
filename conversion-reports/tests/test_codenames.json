@@ -2,8 +2,8 @@
  "source": "tests/test_codenames.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 260,
+ "total": 337,
+ "full": 311,
  "partial": 4,
  "unsupported": [
   {
@@ -11,72 +11,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `indices_of` has unannotated parameter(s): game, kind"
-  },
-  {
-   "src": "tests/test_codenames.py:19:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:26:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:29:52",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:36:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:37:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:39:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:41:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:43:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:44:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_codenames.py:50:4",
@@ -175,42 +109,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_codenames.py:83:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:85:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:86:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guess` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_codenames.py:92:8",
    "node": "MethodCall",
    "rule": null,
@@ -224,36 +122,6 @@
   },
   {
    "src": "tests/test_codenames.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:97:51",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:100:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `give_hint` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:101:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `guess` has no rule"
-  },
-  {
-   "src": "tests/test_codenames.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_codenames.py:103:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

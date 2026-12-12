@@ -28,7 +28,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -695,7 +695,7 @@ pub use crate::core::support::emojis::DICE;
 pub use crate::core::support::emojis::GAME;
 pub use crate::core::support::emojis::MUSIC;
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/miq/miq.py:8:0)
+pub use crate::core::general::common::*;
 
 pub use crate::core::general::exp::levelup::_levelup_pick_font;
 pub use crate::core::general::exp::levelup::_levelup_safe_name;
@@ -1409,6 +1409,16 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
     cleaned
 }
 
+pub fn __data__MIQ_NO_LINE_START() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；"
+            .chars()
+            .map(|__c| __c.to_string())
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 // UNIMPLEMENTED: function `_miq_wrap` has unannotated parameter(s): draw, font (core/general/miq/miq.py:733:0)
 
 // UNIMPLEMENTED: function `_miq_fit` has unannotated parameter(s): draw (core/general/miq/miq.py:760:0)
@@ -1501,8 +1511,26 @@ pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<()> {
 // UNIMPLEMENTED: function _miq_read_file: return type annotation has no Rust equivalent in v1 (core/general/miq/miq.py:1001:0)
 
 pub fn _miq_write_file(payload: String) {
-    MIQ_FILE.parent.mkdir();
-    let mut tmp = MIQ_FILE.with_name(MIQ_FILE.name + ".tmp");
+    {
+        match std::fs::create_dir_all(
+            &MIQ_FILE
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf(),
+        ) {
+            Ok(()) => (),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
+    let mut tmp = MIQ_FILE.with_file_name(&format!(
+        "{}{}",
+        MIQ_FILE
+            .file_name()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        ".tmp"
+    ));
     // UNIMPLEMENTED: `with` context manager is unsupported (core/general/miq/miq.py:1030:4)
     std::fs::rename(&tmp, &MIQ_FILE).unwrap();
 }
@@ -1677,11 +1705,6 @@ pub fn main() {
         );
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_CMAP_CACHE` has an unsupported type annotation (core/general/miq/miq.py:290:0)
         // UNIMPLEMENTED: annotated assignment `_MIQ_FONT_OBJ_CACHE` has an unsupported type annotation (core/general/miq/miq.py:291:0)
-        let mut _MIQ_NO_LINE_START =
-            "。、，．,.!?！？」』）)］]｝}ー々ゝゞぁぃぅぇぉっゃゅょァィゥェォッャュョ…・:;：；"
-                .chars()
-                .map(|__c| __c.to_string())
-                .collect::<std::collections::HashSet<_>>();
         let mut MIQ_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
             if __v.is_some() {

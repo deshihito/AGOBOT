@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -106,6 +106,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2136,7 +2144,14 @@ impl NormalizeTest {
         );
     }
     pub fn test_blocked_cap_25(&mut self) {
-        let mut result = gacha_settings.normalize_settings(serde_json::json!({ "blocked_source_channel_ids": (1..40).collect::<Vec<i64>>().into_iter().collect::<Vec<_>>() }));
+        let mut result = gacha_settings.normalize_settings(HashMap::from([(
+            "blocked_source_channel_ids".to_string(),
+            (1..40)
+                .collect::<Vec<i64>>()
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>(),
+        )]));
         __xlate_assert_eq(
             __XlatePyVal::Int(((result["blocked_source_channel_ids"]).len() as i64) as i128),
             __XlatePyVal::Int((25) as i128),
@@ -2306,6 +2321,7 @@ impl DispatchTest {
 
 // UNIMPLEMENTED: function `make_author` has unannotated parameter(s): name, bot, user_id (tests/test_commentgacha_settings.py:130:0)
 
+#[derive(Debug)]
 pub struct FakeWebhook {
     pub send: Option<Value>,
 }
@@ -2586,7 +2602,7 @@ impl CogSettingsGateTest {
     pub async fn test_cooldown_preset_applies(&mut self) {
         let mut channel = FakeChannel::new(vec![hist_message(7, "昔の名言", ())], 100, "general");
         let mut now = vec![1000.0];
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| __xlate_index(&now, 0 as i64));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_commentgacha_settings.py:254:8)
     }
     pub async fn test_cooldown_zero_allows_immediate_redraw(&mut self) {
@@ -2599,6 +2615,7 @@ impl CogSettingsGateTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub remote: Value,
 }
@@ -2754,7 +2771,7 @@ impl PanelTest {
     // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_commentgacha_settings.py:309:4)
     pub fn test_view_structure(&mut self) {
         // UNIMPLEMENTED: project import `core.support.commentgacha` has unresolved symbol(s): _CooldownSelect (tests/test_commentgacha_settings.py:315:8)
-        let mut view = self.make_view();
+        let mut view = self.make_view(serde_json::json!({}));
         let mut selects = view
             .children
             .into_iter()
@@ -2799,7 +2816,7 @@ impl PanelTest {
         __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::json!(1)), ("user".to_string(), serde_json::json!(__XlateNamespace::new(vec![("guild_permissions".to_string(), serde_json::json!(__XlateNamespace::new(vec![("administrator".to_string(), serde_json::json!(false)), ("manage_guild".to_string(), serde_json::json!(true))])))]))), ("response".to_string(), serde_json::json!(__XlateNamespace::new(vec![("defer".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("is_done".to_string(), serde_json::json!(|| true)), ("send_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))), ("edit_message".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("followup".to_string(), serde_json::json!(__XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]))), ("edit_original_response".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))])
     }
     pub async fn test_toggle_saves_disabled(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(serde_json::json!({}));
         let mut interaction = self.make_interaction();
         (view._toggle(interaction)).await;
         let mut saved = self
@@ -2828,7 +2845,7 @@ impl PanelTest {
     }
     pub async fn test_cooldown_select_saves(&mut self) {
         // UNIMPLEMENTED: project import `core.support.commentgacha` has unresolved symbol(s): _CooldownSelect (tests/test_commentgacha_settings.py:350:8)
-        let mut view = self.make_view();
+        let mut view = self.make_view(serde_json::json!({}));
         let mut interaction = self.make_interaction();
         let mut select = view
             .children
@@ -2864,7 +2881,7 @@ impl PanelTest {
         );
     }
     pub async fn test_non_manager_cannot_save(&mut self) {
-        let mut view = self.make_view();
+        let mut view = self.make_view(serde_json::json!({}));
         let mut interaction = self.make_interaction();
         interaction.user.guild_permissions.manage_guild = false;
         (view._toggle(interaction)).await;

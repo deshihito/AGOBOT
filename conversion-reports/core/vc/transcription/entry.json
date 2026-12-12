@@ -76,37 +76,37 @@
    "src": "core/vc/transcription/entry.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.buffer` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger"
+   "reason": "project import `core.vc.transcription.buffer` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger"
   },
   {
    "src": "core/vc/transcription/entry.py:30:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, _partial, _shared_we, we"
+   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, FRAME_SIZE, DEBUG_DUMP_DIR, BYTES_PER_FRAME, _partial, we"
   },
   {
    "src": "core/vc/transcription/entry.py:31:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.dsp` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, _lowpass_taps, _LPF_TAPS, _spectrum_masks, _highpass"
+   "reason": "project import `core.vc.transcription.dsp` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, _lowpass_taps, _LPF_TAPS, _spectrum_masks, _highpass"
   },
   {
    "src": "core/vc/transcription/entry.py:32:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.restore` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger"
+   "reason": "project import `core.vc.transcription.restore` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger"
   },
   {
    "src": "core/vc/transcription/entry.py:33:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.session` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger"
+   "reason": "project import `core.vc.transcription.session` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger"
   },
   {
    "src": "core/vc/transcription/entry.py:34:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.vc.transcription.sink` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, Responder, vc_feature_restore, VoiceBusy, get_manager, patch_voice_recv_client, voice_connection_failed, add_receive_sink, remove_receive_sink, SpeechDetector, FAILED, LOADING, LOUPE, PAUSE, logger, TranscriptionSink"
+   "reason": "project import `core.vc.transcription.sink` has unresolved symbol(s): annotations, asyncio, functools, io, logging, os, threading, time, wave, deque, np, aiohttp, discord, commands, voice_recv, get_manager, voice_connection_failed, add_receive_sink, remove_receive_sink, logger, TranscriptionSink"
   },
   {
    "src": "core/vc/transcription/entry.py:39:0",

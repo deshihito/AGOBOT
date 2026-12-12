@@ -2,8 +2,8 @@
  "source": "code-harness/harness/deepai.py",
  "from": "python",
  "to": "rust",
- "total": 278,
- "full": 229,
+ "total": 281,
+ "full": 234,
  "partial": 17,
  "unsupported": [
   {
@@ -59,18 +59,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_call` has unannotated parameter `payload`"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:148:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:148:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_call` has no rule"
   },
   {
    "src": "code-harness/harness/deepai.py:159:4",

@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2616,7 +2616,7 @@ impl SokunukeBoardTest {
                 serde_json::json!({ "user_id": "3", "elapsed": 2.5 }),
             ],
         )]));
-        let mut old = module.guild_settings.get_store;
+        let mut old = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
@@ -2712,6 +2712,7 @@ impl PublicShareFileTest {
         // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_leaderboard_image.py:150:8)
         // UNIMPLEMENTED: project import `core.support.public_share` has unresolved symbol(s): PublicShareView (tests/test_leaderboard_image.py:151:8)
         let mut sent = serde_json::json!({});
+        #[derive(Debug)]
         pub struct FakeChannel {}
         impl FakeChannel {
             pub async fn send(&self, kwargs: HashMap<String, Value>) {

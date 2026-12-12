@@ -5,6 +5,8 @@
 //! 改竄検知、待ちフローの分岐、無効化ボタンの挙動を、
 //! Discord / 外部ネットワークに接続せず偽オブジェクトで確かめる。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -32,7 +34,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2444,6 +2446,7 @@ pub fn _verify_token(token: String, key: Vec<u8>) -> Value {
     serde_json::from_slice::<serde_json::Value>(&_b64url_decode(payload_b64)).unwrap()
 }
 
+#[derive(Debug)]
 pub struct _Att {
     pub filename: String,
     pub size: i64,
@@ -2472,6 +2475,7 @@ impl _Att {
     }
 }
 
+#[derive(Debug)]
 pub struct _Msg {
     pub attachments: Option<Value>,
 }
@@ -2591,6 +2595,7 @@ impl AttachmentTest {
     }
 }
 
+#[derive(Debug)]
 pub struct _PinnedKey {}
 impl _PinnedKey {
     pub fn setUp(&self) {
@@ -2602,6 +2607,7 @@ impl _PinnedKey {
 
 // UNIMPLEMENTED: class TokenTest: inheritance from _PinnedKey, unittest.TestCase is not supported in v1 (tests/test_fast_html.py:122:0)
 
+#[derive(Debug)]
 pub struct _FakeUser {
     pub id: Option<Value>,
 }
@@ -2613,6 +2619,7 @@ impl _FakeUser {
     }
 }
 
+#[derive(Debug)]
 pub struct _FakeChannel {
     pub id: Option<Value>,
 }
@@ -2624,9 +2631,56 @@ impl _FakeChannel {
     }
 }
 
-// UNIMPLEMENTED: class _FakeMessage: field `author` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:179:0)
+#[derive(Debug)]
+pub struct _FakeMessage {
+    pub author: _FakeUser,
+    pub channel: _FakeChannel,
+    pub attachments: Option<Value>,
+    pub replies: Vec<(Vec<Value>, HashMap<String, Value>)>,
+    pub delete: Option<Value>,
+}
+impl _FakeMessage {
+    pub fn new(user_id: Value, channel_id: Value, attachments: Value) -> Self {
+        let mut __this = Self {
+            author: _FakeUser::new(serde_json::Value::Null),
+            channel: _FakeChannel::new(serde_json::Value::Null),
+            attachments: None,
+            replies: Vec::new(),
+            delete: None,
+        };
+        __this.author = _FakeUser::new(user_id);
+        __this.channel = _FakeChannel::new(channel_id);
+        __this.attachments = Some(attachments);
+        __this.replies = vec![];
+        __this.delete = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this
+    }
+    // UNIMPLEMENTED: return type of `reply` cannot be determined uniquely from its return statements (tests/test_fast_html.py:187:4)
+}
 
-// UNIMPLEMENTED: class _FakeInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:192:0)
+#[derive(Debug)]
+pub struct _FakeInteraction {
+    pub user: _FakeUser,
+    pub channel: _FakeChannel,
+    pub response: Option<Value>,
+    pub edit_original_response: Option<Value>,
+}
+impl _FakeInteraction {
+    pub fn new(user_id: i64, channel_id: i64) -> Self {
+        let mut __this = Self {
+            user: _FakeUser::new(serde_json::Value::Null),
+            channel: _FakeChannel::new(serde_json::Value::Null),
+            response: None,
+            edit_original_response: None,
+        };
+        __this.user = _FakeUser::new(serde_json::json!(user_id));
+        __this.channel = _FakeChannel::new(serde_json::json!(channel_id));
+        __this.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        __this.edit_original_response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this
+    }
+}
 
 // UNIMPLEMENTED: class _Harness: inheritance from FastHtmlMixin is not supported in v1 (tests/test_fast_html.py:201:0)
 
@@ -2634,7 +2688,24 @@ impl _FakeChannel {
 
 // UNIMPLEMENTED: function `_find_button` has unannotated parameter(s): view, name (tests/test_fast_html.py:303:0)
 
-// UNIMPLEMENTED: class _ButtonInteraction: field `user` has no usable type annotation (from the __init__ parameter) (tests/test_fast_html.py:315:0)
+#[derive(Debug)]
+pub struct _ButtonInteraction {
+    pub user: _FakeUser,
+    pub response: Option<Value>,
+}
+impl _ButtonInteraction {
+    pub fn new(user_id: Value) -> Self {
+        let mut __this = Self {
+            user: _FakeUser::new(serde_json::Value::Null),
+            response: None,
+        };
+        __this.user = _FakeUser::new(user_id);
+        __this.response = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)")));
+        __this.response.send_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        __this.response.edit_message = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        __this
+    }
+}
 
 // UNIMPLEMENTED: class ResultViewDeleteTest: inheritance from _PinnedKey, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_fast_html.py:323:0)
 
@@ -2678,10 +2749,16 @@ impl RegistryTest {
         __errs
     }
     pub fn test_genre_and_actions_registered(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES (tests/test_fast_html.py:372:8)
+        use crate::core::general::common::GENERAL_ACTIONS;
+        use crate::core::general::common::GENERAL_GENRES;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        let mut values = GENERAL_ACTIONS["make_image"]
-            .into_iter()
+        let mut values = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "make_image")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "make_image")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, value) = __comp_item.clone();
                 Some(value)

@@ -2,16 +2,10 @@
  "source": "activity_media_worker.py",
  "from": "python",
  "to": "rust",
- "total": 394,
- "full": 303,
- "partial": 36,
+ "total": 392,
+ "full": 304,
+ "partial": 41,
  "unsupported": [
-  {
-   "src": "activity_media_worker.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
-  },
   {
    "src": "activity_media_worker.py:23:0",
    "node": "Import",
@@ -193,18 +187,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "activity_media_worker.py:181:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "activity_media_worker.py:181:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
    "src": "activity_media_worker.py:184:4",
    "node": "With",
    "rule": "py-with",
@@ -229,40 +211,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "activity_media_worker.py:275:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:276:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:278:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
    "src": "activity_media_worker.py:278:52",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stat` has no rule"
-  },
-  {
-   "src": "activity_media_worker.py:279:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "activity_media_worker.py:279:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.rmtree` has no rule"
   },
   {
    "src": "activity_media_worker.py:26:6",
@@ -373,6 +325,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `secrets` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "activity_media_worker.py:15:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
   },
   {
    "src": "activity_media_worker.py:16:0",
@@ -523,6 +481,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "activity_media_worker.py:276:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
    "src": "activity_media_worker.py:276:12",

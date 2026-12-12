@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 67,
- "full": 43,
- "partial": 16,
+ "full": 42,
+ "partial": 18,
  "unsupported": [
-  {
-   "src": "core/support/person_analysis/store.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/support/person_analysis/store.py:46:0",
    "node": "Function",
@@ -56,6 +50,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/person_analysis/store.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/support/person_analysis/store.py:18:0",
    "node": "Import",
@@ -103,6 +103,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/person_analysis/store.py:32:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/support/person_analysis/store.py:43:16",

@@ -2,9 +2,9 @@
  "source": "tests/test_errorhandler.py",
  "from": "python",
  "to": "rust",
- "total": 656,
- "full": 531,
- "partial": 15,
+ "total": 686,
+ "full": 570,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_errorhandler.py:9:0",
@@ -115,16 +115,16 @@
    "reason": "method `MissingPermissions` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_errorhandler.py:83:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `NoPrivateMessage` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_errorhandler.py:84:56",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `NoPrivateMessage` has no rule"
   },
   {
    "src": "tests/test_errorhandler.py:87:33",
@@ -139,16 +139,16 @@
    "reason": "method `BadArgument` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_errorhandler.py:95:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `CheckFailure` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:96:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_errorhandler.py:96:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `CheckFailure` has no rule"
   },
   {
    "src": "tests/test_errorhandler.py:99:44",
@@ -379,18 +379,6 @@
    "reason": "module function `ast.parse` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:176:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_errorhandler.py:176:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
    "src": "tests/test_errorhandler.py:177:39",
    "node": "Call",
    "rule": null,
@@ -461,18 +449,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_errorhandler.py:205:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_errorhandler.py:205:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `interaction` has no rule"
   },
   {
    "src": "tests/test_errorhandler.py:207:97",
@@ -577,18 +553,6 @@
    "reason": "function `x_error` has unannotated parameter(s): interaction, error"
   },
   {
-   "src": "tests/test_errorhandler.py:234:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_errorhandler.py:234:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `interaction` has no rule"
-  },
-  {
    "src": "tests/test_errorhandler.py:235:61",
    "node": "MethodCall",
    "rule": null,
@@ -607,18 +571,6 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_errorhandler.py:239:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_errorhandler.py:239:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `interaction` has no rule"
-  },
-  {
    "src": "tests/test_errorhandler.py:240:61",
    "node": "MethodCall",
    "rule": null,
@@ -635,18 +587,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_errorhandler.py:244:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_errorhandler.py:244:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `interaction` has no rule"
   },
   {
    "src": "tests/test_errorhandler.py:245:61",

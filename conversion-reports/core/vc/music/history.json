@@ -2,16 +2,10 @@
  "source": "core/vc/music/history.py",
  "from": "python",
  "to": "rust",
- "total": 128,
- "full": 104,
- "partial": 13,
+ "total": 137,
+ "full": 111,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/vc/music/history.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/vc/music/history.py:58:11",
    "node": "MethodCall",
@@ -43,10 +37,10 @@
    "reason": "inheritance from DirtyFlushMixin is not supported in v1"
   },
   {
-   "src": "core/vc/music/history.py:284:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "core/vc/music/history.py:286:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/vc/music/history.py:290:0",
@@ -58,7 +52,7 @@
    "src": "core/vc/music/history.py:298:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_weighted_pick` has unannotated parameter(s): items, rng"
+   "reason": "function `_weighted_pick` has unannotated parameter(s): items"
   },
   {
    "src": "core/vc/music/history.py:309:0",
@@ -70,10 +64,16 @@
    "src": "core/vc/music/history.py:323:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys, rng"
+   "reason": "function `select_autoplay_candidate` has unannotated parameter(s): histories, related, global_pool, exclude_keys"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/vc/music/history.py:17:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/vc/music/history.py:18:0",
    "node": "Import",
@@ -139,6 +139,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_store_lock` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/history.py:284:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

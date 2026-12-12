@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 251,
- "full": 219,
+ "total": 245,
+ "full": 215,
  "partial": 10,
  "unsupported": [
   {
@@ -55,12 +55,6 @@
    "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_v2.py:22:43",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
-  },
-  {
    "src": "tests/test_game_v2.py:23:22",
    "node": "Starred",
    "rule": "py-starred",
@@ -83,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `assert_within_limits` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_v2.py:29:18",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "tests/test_game_v2.py:35:14",

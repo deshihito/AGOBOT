@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 303,
  "full": 227,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_memory_footprint.py:18:0",
@@ -307,12 +307,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_memory_footprint.py:166:73",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_memory_footprint.py:167:15",
    "node": "Call",
    "rule": null,
@@ -433,6 +427,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_memory_footprint.py:166:73",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_memory_footprint.py:21:15",

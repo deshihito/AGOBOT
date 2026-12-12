@@ -74,6 +74,11 @@ pub use crate::core::leaderboard_image::MUTE;
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/support/person_analysis/render.py:36:0)
 
+pub fn __data_ACCENT() -> &'static (i64, i64, i64) {
+    static DATA: std::sync::OnceLock<(i64, i64, i64)> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| DEFAULT_ACCENT)
+}
+
 pub const SENT_COLOR: (i64, i64, i64) = (227, 119, 36);
 
 pub const RECEIVED_COLOR: (i64, i64, i64) = (41, 128, 185);
@@ -225,6 +230,4 @@ impl PersonCard {
 
 // UNIMPLEMENTED: function `_draw_partners` has unannotated parameter(s): draw, img, avatars (core/support/person_analysis/render.py:212:0)
 
-pub fn main() {
-    let mut ACCENT = DEFAULT_ACCENT;
-}
+fn main() {}

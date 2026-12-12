@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 149,
- "full": 121,
+ "full": 125,
  "partial": 7,
  "unsupported": [
   {
@@ -43,18 +43,6 @@
    "reason": "project import `feeds` has unresolved symbol(s): TOPICS"
   },
   {
-   "src": "core/general/news/cog.py:57:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/news/cog.py:57:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
    "src": "core/general/news/cog.py:60:25",
    "node": "MethodCall",
    "rule": null,
@@ -65,18 +53,6 @@
    "node": "JoinedStr",
    "rule": "py-fstring",
    "reason": "f-string format spec `%H:%M` on a value whose type is not statically known is unsupported"
-  },
-  {
-   "src": "core/general/news/cog.py:71:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/news/cog.py:71:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
   },
   {
    "src": "core/general/news/cog.py:74:25",

@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2517,6 +2517,7 @@ pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[(
 
 // UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_deepai_code.py:36:0)
 
+#[derive(Debug)]
 pub struct Typing {}
 impl Typing {
     pub async fn __aenter__(&self) -> Typing {
@@ -2527,6 +2528,7 @@ impl Typing {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub status: Option<Value>,
     pub _payload: Option<Value>,
@@ -2575,6 +2577,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeSession {
     pub response: Option<Value>,
     pub calls: Vec<Value>,
@@ -2736,12 +2739,32 @@ impl DeepAICodeUnitTest {
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                headers
+                    .get("X-DeepAI-Code-Machine")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "X-DeepAI-Code-Machine"))
+                    })
+                    .clone()
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(EXPECTED_FINGERPRINT.to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                headers
+                    .get("User-Agent")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "User-Agent")))
+                    .clone()
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(crate::core::general::ai::ai_deepai_code::USER_AGENT.to_string()),
+            self.__base.long_message,
+            None,
         );
         for value in headers.values().cloned().collect::<Vec<_>>() {
             __xlate_assert_not_in(
@@ -2759,8 +2782,13 @@ impl DeepAICodeUnitTest {
         }
     }
     pub fn test_machine_fingerprint_is_sha256_of_normalized_id(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                crate::core::general::ai::ai_deepai_code::machine_fingerprint().to_string(),
+            ),
+            __XlatePyVal::Str(EXPECTED_FINGERPRINT.to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_ensure_system_message_prepends_only_when_missing(&mut self) {
@@ -3201,8 +3229,21 @@ impl DeepAICodeAsyncTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &call
+                    .get("headers")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "headers")))
+                    .clone()
+                    .get("X-DeepAI-Code-Machine")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "X-DeepAI-Code-Machine"))
+                    })
+                    .clone(),
+            ),
+            __XlatePyVal::Str(EXPECTED_FINGERPRINT.to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }

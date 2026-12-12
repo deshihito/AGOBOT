@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 43,
  "full": 14,
- "partial": 8,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/vc/transcription/session.py:3:0",
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink"
-  },
-  {
-   "src": "core/vc/transcription/session.py:31:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/transcription/session.py:32:0",
@@ -175,6 +169,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/session.py:31:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/transcription/session.py:36:0",

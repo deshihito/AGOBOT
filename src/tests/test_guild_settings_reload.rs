@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2000,6 +2000,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub remote: Option<Value>,
     pub load_calls: i64,
@@ -2012,17 +2013,19 @@ impl FakeKV {
             load_calls: 0i64,
             fail_loads: false,
         };
-        __this.remote = Some(serde_json::json!(
-            ({
-                let __v = (remote).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.remote = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (remote).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this.load_calls = 0;
         __this.fail_loads = false;
         __this
@@ -2194,7 +2197,7 @@ impl ReloadTest {
         );
     }
     pub async fn test_update_still_saves_after_change(&mut self) {
-        let (mut store, mut kv) = self.make_store();
+        let (mut store, mut kv) = self.make_store(());
         store.reload_interval = 0;
         (store.update(456, "assist_invites")).await;
         todo!(

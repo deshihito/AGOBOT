@@ -21,7 +21,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2634,7 +2634,7 @@ impl CalculateTitleTests {
         let mut night = __XlateDatetime::new(2026, 1, 5, 2, 0, 0, 0, Some(JST));
         let mut records = (0..10)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| _record(night, "PRESENCE"))
             .collect::<Vec<_>>();
         todo!(
@@ -2644,12 +2644,12 @@ impl CalculateTitleTests {
     pub fn test_voice_heavy(&mut self) {
         let mut records = (0..5)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| _record(self.noon, "VOICE"))
             .collect::<Vec<_>>()
             + (0..5)
                 .collect::<Vec<i64>>()
-                .into_iter()
+                .iter()
                 .map(|_| _record(self.noon, "PRESENCE"))
                 .collect::<Vec<_>>();
         todo!(
@@ -2659,12 +2659,12 @@ impl CalculateTitleTests {
     pub fn test_message_heavy(&mut self) {
         let mut records = (0..5)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| _record(self.noon, "MESSAGE"))
             .collect::<Vec<_>>()
             + (0..5)
                 .collect::<Vec<i64>>()
-                .into_iter()
+                .iter()
                 .map(|_| _record(self.noon, "PRESENCE"))
                 .collect::<Vec<_>>();
         todo!(
@@ -2674,7 +2674,7 @@ impl CalculateTitleTests {
     pub fn test_presence_only_is_rom(&mut self) {
         let mut records = (0..10)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| _record(self.noon, "PRESENCE"))
             .collect::<Vec<_>>();
         todo!(
@@ -3654,12 +3654,12 @@ impl HourlyProfileTests {
         let mut a = self.analysis;
         let mut records = (0..5)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 11, 7, 10, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         records += (0..2)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 11, 6, 10, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         records += vec![self._rec(__XlateDatetime::new(2026, 11, 5, 10, 0, 0, 0, Some(JST)))];
@@ -3697,12 +3697,12 @@ impl HourlyProfileTests {
         let mut a = self.analysis;
         let mut records = (0..3)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 9, 1, 12, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         records += (0..3)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 12, 1, 12, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         todo!(
@@ -3713,12 +3713,12 @@ impl HourlyProfileTests {
         let mut a = self.analysis;
         let mut records = (0..10)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 11, 6, 12, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         records += (0..10)
             .collect::<Vec<i64>>()
-            .into_iter()
+            .iter()
             .map(|_| self._rec(__XlateDatetime::new(2026, 11, 5, 12, 0, 0, 0, Some(JST))))
             .collect::<Vec<_>>();
         todo!(

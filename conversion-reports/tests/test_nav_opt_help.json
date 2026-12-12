@@ -2,21 +2,15 @@
  "source": "tests/test_nav_opt_help.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 84,
+ "total": 96,
+ "full": 86,
  "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_help.py:8:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP, panel_action_lines"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:11:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `panel_action_lines` (no rule; not defined in this module)"
+   "reason": "project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP"
   },
   {
    "src": "tests/test_nav_opt_help.py:12:35",
@@ -29,18 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `all` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:17:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.help` has unresolved symbol(s): panel_action_lines"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:19:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `panel_action_lines` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_help.py:23:8",

@@ -2,36 +2,12 @@
  "source": "tests/test_thirtyone.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 135,
+ "total": 186,
+ "full": 178,
  "partial": 0,
  "unsupported": [
   {
-   "src": "tests/test_thirtyone.py:20:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
-   "src": "tests/test_thirtyone.py:22:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
-   "src": "tests/test_thirtyone.py:26:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
    "src": "tests/test_thirtyone.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:28:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -41,12 +17,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:30:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
   },
   {
    "src": "tests/test_thirtyone.py:31:8",
@@ -61,12 +31,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_thirtyone.py:40:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
    "src": "tests/test_thirtyone.py:41:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -79,43 +43,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_thirtyone.py:43:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_thirtyone.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:52:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
-   "src": "tests/test_thirtyone.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:54:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -125,30 +53,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:61:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
-  },
-  {
-   "src": "tests/test_thirtyone.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_thirtyone.py:67:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply` has no rule"
   }
  ],
  "partial_notes": [],

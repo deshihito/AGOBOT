@@ -55,6 +55,7 @@ pub fn normalize_answer(text: String) -> String {
         .lower()
 }
 
+#[derive(Debug)]
 pub struct MajoritySession {
     pub topics: Option<Value>,
     pub players: Value,

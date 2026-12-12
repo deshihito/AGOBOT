@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 220,
- "full": 165,
- "partial": 12,
+ "total": 234,
+ "full": 179,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_server_assist_shiritori_resident.py:9:0",
@@ -253,12 +253,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_shiritori_resident.py:99:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `content` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_server_assist_shiritori_resident.py:107:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -304,6 +298,12 @@
   },
   {
    "src": "tests/test_server_assist_shiritori_resident.py:88:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_shiritori_resident.py:99:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

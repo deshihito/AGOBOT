@@ -28,7 +28,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -332,11 +332,13 @@ pub fn parse_words(text: String) -> Vec<String> {
     {
         part = part.strip();
         if part && !seen.contains(&normalize(part)) {
-            seen.add(normalize(part));
+            {
+                seen.insert(normalize(part));
+            };
             result.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
         }
     }
-    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    __xlate_slice_vec(&result, None, Some(MAX_WORDS as i64), None)
 }
 
 pub fn parse_ids(text: String) -> Vec<i64> {
@@ -372,11 +374,12 @@ pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -
     s["blocked_users"].contains(&user_id) || s["blocked_guilds"].contains(&source_guild_id)
 }
 
+#[derive(Debug)]
 pub struct RateLimiter {
     pub clock: Option<Value>,
     pub _hits: Option<Value>,
     pub _until: HashMap<i64, f64>,
-    pub _strikes: Option<Value>,
+    pub _strikes: HashMap<i64, i64>,
 }
 impl RateLimiter {
     pub fn new(limit: i64, window: f64, cooldown: f64, max_cooldown: f64, clock: Value) -> Self {
@@ -384,13 +387,16 @@ impl RateLimiter {
             clock: None,
             _hits: None,
             _until: std::collections::HashMap::new(),
-            _strikes: None,
+            _strikes: std::collections::HashMap::new(),
         };
-        // UNIMPLEMENTED: assignment target is unsupported (core/support/globalchat/globalchat_moderation.py:105:8)
+        __this.limit = limit;
+        __this.window = window;
+        __this.cooldown = cooldown;
+        __this.max_cooldown = max_cooldown;
         __this.clock = Some(clock);
         __this._hits = Some(serde_json::json!(defaultdict(deque)));
         __this._until = HashMap::new();
-        __this._strikes = Some(serde_json::json!(defaultdict(int)));
+        __this._strikes = defaultdict(int);
         __this
     }
     pub fn check(&mut self, user_id: i64) -> (bool, f64, bool) {
@@ -416,9 +422,17 @@ impl RateLimiter {
             hits.popleft();
         }
         if ((hits).len() as i64) >= self.limit {
-            self._strikes[user_id as usize] += 1;
+            self._strikes
+                .get(&user_id)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                .clone() += 1;
             let mut length = std::cmp::min(
-                self.cooldown * self._strikes[user_id as usize],
+                self.cooldown
+                    * self
+                        ._strikes
+                        .get(&user_id)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
+                        .clone(),
                 self.max_cooldown,
             );
             self._until.insert(user_id, now + length);
@@ -426,7 +440,7 @@ impl RateLimiter {
             return (false, length, true);
         }
         if !(hits) && now - until > self.max_cooldown {
-            self._strikes.pop(user_id, ());
+            self._strikes.remove(&user_id).unwrap_or(());
         }
         hits.push(now);
         (true, 0.0, false)

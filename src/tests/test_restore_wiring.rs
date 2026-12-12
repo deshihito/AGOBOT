@@ -36,7 +36,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2050,12 +2050,12 @@ impl RestoreWiringTest {
         );
     }
     pub fn test_every_game_id_has_exactly_one_restore_cog(&mut self) {
-        for game_id in crate::core::game::hub::game_restore::GAME_IDS {
+        for game_id in crate::core::game::hub::game_restore::GAME_IDS.into_iter() {
             // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_restore_wiring.py:106:12)
         }
     }
     pub fn test_every_game_cog_is_dispatched(&mut self) {
-        for game_id in crate::core::game::hub::game_restore::GAME_IDS {
+        for game_id in crate::core::game::hub::game_restore::GAME_IDS.into_iter() {
             for cog_name in RestoreWiringTest::__classvar_game_cogs()
                 .lock()
                 .unwrap()

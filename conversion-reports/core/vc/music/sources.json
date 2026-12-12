@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 69,
- "full": 25,
- "partial": 13,
+ "full": 26,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/music/sources.py:1:0",
@@ -109,12 +109,6 @@
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "core/vc/music/sources.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/music/sources.py:41:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -167,12 +161,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `start_youtube_playlist_load` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/vc/music/sources.py:237:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `soundcloud_url_kind` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/sources.py:240:4",
@@ -265,6 +253,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/sources.py:35:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/music/sources.py:37:0",

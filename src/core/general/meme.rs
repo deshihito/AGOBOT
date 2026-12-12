@@ -37,7 +37,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -221,7 +221,7 @@ fn __xlate_slice_str(
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/meme.py:5:0)
+pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: project import `core.general.attachment_wait` has unresolved symbol(s): AttachmentWaitCancelView, edit_original_response_quietly, wait_for_attachment (core/general/meme.py:6:0)
 

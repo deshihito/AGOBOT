@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1926,9 +1926,14 @@ impl DiceNamingTest {
         __errs
     }
     pub fn test_general_label(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS (tests/test_nav_opt_round2_money.py:12:8)
-        let mut labels = GENERAL_ACTIONS["play"]
-            .into_iter()
+        use crate::core::general::common::GENERAL_ACTIONS;
+        let mut labels = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "play")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "play")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (label, value) = __comp_item.clone();
                 Some((value, label))

@@ -2,9 +2,9 @@
  "source": "tests/test_mendou.py",
  "from": "python",
  "to": "rust",
- "total": 540,
- "full": 430,
- "partial": 24,
+ "total": 637,
+ "full": 566,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_mendou.py:4:0",
@@ -13,79 +13,13 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_mendou.py:17:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_mendou.py:18:12",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:19:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:19:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:24:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:29:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:30:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:30:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:31:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:35:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -95,18 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:39:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:40:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:41:8",
@@ -121,19 +43,7 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:50:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -145,76 +55,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:53:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:58:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:60:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:62:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pass_targets` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:70:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:72:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:73:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:74:8",
@@ -241,28 +91,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:83:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:86:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:87:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:88:8",
@@ -289,28 +121,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:97:34",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:99:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
-   "src": "tests/test_mendou.py:100:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:101:8",
@@ -331,40 +145,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:109:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_mendou.py:110:24",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_Counter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_mendou.py:110:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_mendou.py:112:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:113:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:114:8",
@@ -379,12 +163,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:117:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -392,24 +170,6 @@
   },
   {
    "src": "tests/test_mendou.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:123:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_mendou.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:125:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -475,12 +235,6 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:148:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_chain` has no rule"
-  },
-  {
    "src": "tests/test_mendou.py:150:22",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -543,6 +297,12 @@
    "reason": "collections.Counter lowered to Vec<(String, i64)>"
   },
   {
+   "src": "tests/test_mendou.py:17:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_mendou.py:17:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -553,6 +313,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_mendou.py:29:24",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_mendou.py:29:12",

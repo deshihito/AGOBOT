@@ -49,7 +49,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2725,6 +2725,7 @@ pub fn __data_STARTED() -> &'static __XlateDatetime {
     DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 5, 9, 30, 0, 0, Some(datetime.timezone.utc)))
 }
 
+#[derive(Debug)]
 pub struct FakeGuild {
     pub id: Option<Value>,
     pub name: Option<Value>,
@@ -2744,6 +2745,7 @@ impl FakeGuild {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeBot {
     pub guilds: Option<Value>,
     pub latency: Option<Value>,
@@ -2808,7 +2810,7 @@ impl BuildHistoryTest {
     }
     // UNIMPLEMENTED: return type of `snapshot` cannot be determined uniquely from its return statements (tests/test_bot_status_snapshot.py:39:4)
     pub fn test_first_sample_creates_today(&mut self) {
-        let mut history = build_history((), self.snapshot(), serde_json::json!({}));
+        let mut history = build_history((), self.snapshot(3, 1234), serde_json::json!({}));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2817,8 +2819,8 @@ impl BuildHistoryTest {
         );
     }
     pub fn test_same_day_accumulates_and_refreshes_counts(&mut self) {
-        let mut first = build_history((), self.snapshot(), serde_json::json!({}));
-        let mut second = build_history(first, self.snapshot(), serde_json::json!({}));
+        let mut first = build_history((), self.snapshot(3, 1234), serde_json::json!({}));
+        let mut second = build_history(first, self.snapshot(4, 1300), serde_json::json!({}));
         let mut entry = second["days"]["2026-11-08"];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2832,8 +2834,21 @@ impl BuildHistoryTest {
     }
     pub fn test_prunes_days_older_than_30_and_hours_over_48(&mut self) {
         let mut previous = serde_json::json!({ "days": serde_json::json!({ "2026-10-01": HashMap::from([("samples".to_string(), 288), ("guilds".to_string(), 1), ("users".to_string(), 10)]), "2026-11-07": HashMap::from([("samples".to_string(), 100), ("guilds".to_string(), 2), ("users".to_string(), 20)]) }) });
-        let mut hours = serde_json::Value::Object((0..72).collect::<Vec<i64>>().into_iter().map(|i| (format!("2026-11-0{}T{}", 1 + __floordiv(i, 24), todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported")), serde_json::json!(i))).collect::<serde_json::Map<_, _>>());
-        let mut history = build_history(previous, self.snapshot(), hours);
+        let mut hours = (0..72)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|i| {
+                (
+                    format!(
+                        "2026-11-0{}T{}",
+                        1 + __floordiv(*i, 24),
+                        __xlate_pyformat_i64(__pymod(*i, 24), "02d")
+                    ),
+                    *i,
+                )
+            })
+            .collect::<std::collections::HashMap<_, _>>();
+        let mut history = build_history(previous, self.snapshot(3, 1234), hours);
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -3013,6 +3028,7 @@ impl CollectSnapshotTest {
         );
     }
     pub fn test_missing_member_count_counts_as_zero(&mut self) {
+        #[derive(Debug)]
         pub struct NoCountGuild {}
         impl NoCountGuild {
             fn __classvar_member_count() -> () {

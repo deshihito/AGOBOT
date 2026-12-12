@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1903,7 +1903,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 pub use crate::core::support::emojis::BACK;
 pub use crate::core::support::emojis::BOOK;
 
-// UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): * (core/game/zeta/chat_ui.py:16:0)
+pub use crate::core::game::zeta::common::*;
 
 pub use crate::core::game::zeta::common::_clip;
 // UNIMPLEMENTED: project import `core.game.zeta.common` has unresolved symbol(s): PRESETS (core/game/zeta/chat_ui.py:17:0)
@@ -1936,7 +1936,8 @@ impl ModeButton {
         let __base: __XlateButton =
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/zeta/chat_ui.py:175:8)
+        // UNIMPLEMENTED: assignment to discord UI .parent_view attribute is unsupported (core/game/zeta/chat_ui.py:175:8)
+        // UNIMPLEMENTED: assignment to discord UI .mode attribute is unsupported (core/game/zeta/chat_ui.py:175:8)
         __this.__base = {
             let __ui_0 = Some(label.clone());
             let __ui_1 = Some(__XlatePartialEmoji::from_str(emoji.clone()));

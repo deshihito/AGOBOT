@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -94,6 +94,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1940,8 +1949,21 @@ impl GlobalVcGenreTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &VOICE_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "gvc_rooms")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gvc_rooms"))),
+                    0 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("グローバルVC".to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut total = VOICE_ACTIONS_BY_GENRE
             .values()
@@ -1992,7 +2014,8 @@ impl SupportScopeLabelTest {
         __errs
     }
     pub fn test_rta_genre_absorbed_into_boardnotify(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES (tests/test_nav_opt_round2.py:38:8)
+        use crate::core::support::common::SUPPORT_GENRES;
+        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE (tests/test_nav_opt_round2.py:38:8)
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
@@ -2004,8 +2027,23 @@ impl SupportScopeLabelTest {
             })
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &SUPPORT_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "boardnotify")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "boardnotify"))
+                        }),
+                    0 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("boardNotify".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

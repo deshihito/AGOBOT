@@ -41,7 +41,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -268,7 +268,7 @@ impl __XlateLock {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/vc/voice_restore.py:31:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -328,7 +328,16 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> VoiceRestoreStore {
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/vc/voice_restore.py:189:4)
+    let __lock_0 = {
+        let __l = __data__store_lock();
+        __l.acquire();
+        __l
+    };
+    if __global__store().lock().unwrap().clone().is_none() {
+        *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+    }
+    return __global__store().lock().unwrap().clone().unwrap();
+    __lock_0.release();
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/vc/voice_restore.py:195:0)

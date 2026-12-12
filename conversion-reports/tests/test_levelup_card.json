@@ -2,9 +2,9 @@
  "source": "tests/test_levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 215,
- "full": 178,
- "partial": 9,
+ "total": 266,
+ "full": 246,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_levelup_card.py:14:0",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:35:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
    "src": "tests/test_levelup_card.py:36:8",
@@ -71,108 +65,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:63:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): render_levelup_card"
-  },
-  {
-   "src": "tests/test_levelup_card.py:65:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:65:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_levelup_card` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_card.py:66:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:66:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_levelup_card` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_card.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:69:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:72:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): render_levelup_card"
-  },
-  {
-   "src": "tests/test_levelup_card.py:74:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:94:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): render_levelup_card"
-  },
-  {
-   "src": "tests/test_levelup_card.py:96:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:96:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_levelup_card` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_card.py:97:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_levelup_card.py:97:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_levelup_card` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_card.py:101:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_levelup_card.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -199,6 +91,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_levelup_card.py:35:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_levelup_card.py:10:15",

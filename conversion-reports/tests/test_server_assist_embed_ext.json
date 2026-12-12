@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_embed_ext.py",
  "from": "python",
  "to": "rust",
- "total": 141,
- "full": 116,
+ "total": 142,
+ "full": 118,
  "partial": 10,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_extra_lines` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_assist_embed_ext.py:47:16",

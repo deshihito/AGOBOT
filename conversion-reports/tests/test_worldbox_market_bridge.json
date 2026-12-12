@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_market_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 327,
- "full": 266,
- "partial": 11,
+ "total": 330,
+ "full": 271,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_worldbox_market_bridge.py:28:13",
@@ -145,12 +145,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:112:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_worldbox_market_bridge.py:115:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -211,12 +205,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:158:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_market_bridge.py:159:21",
    "node": "Call",
    "rule": null,
@@ -227,12 +215,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `MarketStore` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:162:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:165:15",
@@ -343,6 +325,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_worldbox_market_bridge.py:158:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:19:20",

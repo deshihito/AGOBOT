@@ -12,7 +12,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -252,7 +252,7 @@ pub use crate::core::support::messages::room_not_found;
 
 // UNIMPLEMENTED: project import `core.vc.voice_media` has unresolved symbol(s): add_audio_source, add_receive_sink, remove_audio_source, remove_receive_sink (core/vc/globalvc/connect.py:22:0)
 
-// UNIMPLEMENTED: project import `core.vc.globalvc.common` has unresolved symbol(s): * (core/vc/globalvc/connect.py:28:0)
+pub use crate::core::vc::globalvc::common::*;
 
 pub use crate::core::vc::globalvc::audio::_JoinRefused;
 pub use crate::core::vc::globalvc::audio::_start_room_playback;

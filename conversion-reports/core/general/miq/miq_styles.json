@@ -2,16 +2,10 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 3917,
- "full": 3461,
- "partial": 24,
+ "total": 3910,
+ "full": 3456,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "core/general/miq/miq_styles.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/miq/miq_styles.py:6:0",
    "node": "Import",
@@ -71,18 +65,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:33:61",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:33:61",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:35:13",
@@ -2600,6 +2582,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/miq/miq_styles.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/general/miq/miq_styles.py:23:4",
    "node": "For",

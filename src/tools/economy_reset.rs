@@ -48,7 +48,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -4065,6 +4065,7 @@ pub const _POOL_RESET_KEYS: (&str, &str, &str, &str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
+#[derive(Debug)]
 pub struct DbApiUsersIO {
     pub _db: Option<Value>,
 }

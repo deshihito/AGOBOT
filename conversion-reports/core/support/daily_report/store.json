@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 45,
  "full": 26,
- "partial": 13,
+ "partial": 14,
  "unsupported": [
-  {
-   "src": "core/support/daily_report/store.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/support/daily_report/store.py:28:0",
    "node": "Import",
@@ -44,6 +38,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/daily_report/store.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/support/daily_report/store.py:19:0",
    "node": "Import",

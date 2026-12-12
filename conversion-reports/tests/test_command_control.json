@@ -2,8 +2,8 @@
  "source": "tests/test_command_control.py",
  "from": "python",
  "to": "rust",
- "total": 630,
- "full": 505,
+ "total": 640,
+ "full": 515,
  "partial": 29,
  "unsupported": [
   {

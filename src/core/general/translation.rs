@@ -2,7 +2,7 @@
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/translation.py:5:0)
+pub use crate::core::general::common::*;
 
 // UNIMPLEMENTED: class TranslationLocaleSelect: inheritance from discord.ui.Select is not supported in v1 (core/general/translation.py:7:0)
 

@@ -2,8 +2,8 @@
  "source": "tests/test_meme.py",
  "from": "python",
  "to": "rust",
- "total": 424,
- "full": 324,
+ "total": 429,
+ "full": 363,
  "partial": 13,
  "unsupported": [
   {
@@ -25,24 +25,6 @@
    "reason": "return type of `_font_path` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_meme.py:46:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:46:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:47:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_meme.py:47:14",
    "node": "MethodCall",
    "rule": null,
@@ -61,12 +43,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_meme.py:51:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_meme.py:51:19",
    "node": "MethodCall",
    "rule": null,
@@ -77,12 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `convert` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:52:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_meme.py:52:19",
@@ -115,88 +85,10 @@
    "reason": "comprehensions with multiple generators are not supported"
   },
   {
-   "src": "tests/test_meme.py:64:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:64:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
    "src": "tests/test_meme.py:65:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:70:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:70:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:72:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:72:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:76:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:76:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:78:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:78:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:82:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:82:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:83:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_meme.py:83:14",
@@ -223,24 +115,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_meme.py:90:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:90:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:91:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_meme.py:91:14",
    "node": "MethodCall",
    "rule": null,
@@ -251,24 +125,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:98:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:98:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:99:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_meme.py:99:14",
@@ -287,36 +143,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:104:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g._miq_clean_text` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:104:18",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "tests/test_meme.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:106:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:106:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
   },
   {
    "src": "tests/test_meme.py:107:8",
@@ -347,24 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `save` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:114:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_meme.py:114:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_meme_png` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:115:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_meme.py:115:14",
@@ -398,18 +206,6 @@
   },
   {
    "src": "tests/test_meme.py:120:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_meme.py:125:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g._meme_font_path` has no rule"
-  },
-  {
-   "src": "tests/test_meme.py:126:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

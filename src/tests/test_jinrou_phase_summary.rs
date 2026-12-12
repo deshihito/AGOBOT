@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1971,6 +1971,7 @@ pub use crate::core::game::jinrou::results::ResultsMixin;
 
 // UNIMPLEMENTED: function `member` has unannotated parameter(s): uid, name (tests/test_jinrou_phase_summary.py:18:0)
 
+#[derive(Debug)]
 pub struct FakeChannel {
     pub sent: Vec<Value>,
     pub guild: __XlateNamespace,
@@ -2156,11 +2157,14 @@ impl ExileSummaryTest {
         todo!("UNIMPLEMENTED: method `run_exile` has unannotated parameter `roles`")
     }
     pub async fn test_simple_exile_is_one_summary_panel(&mut self) {
-        let (mut game, mut channel) = (self.run_exile(HashMap::from([
-            (1, "一般通過あごむに"),
-            (2, "一般通過あごむに"),
-            (3, "人狼"),
-        ])))
+        let (mut game, mut channel) = (self.run_exile(
+            HashMap::from([
+                (1, "一般通過あごむに"),
+                (2, "一般通過あごむに"),
+                (3, "人狼"),
+            ]),
+            2,
+        ))
         .await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((channel.sent).len() as i64) as i128),

@@ -53,7 +53,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -354,7 +354,7 @@ pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::MUSIC;
 pub use crate::core::support::emojis::PAUSE;
 
-// UNIMPLEMENTED: project import `core.vc.rec.common` has unresolved symbol(s): * (core/vc/rec/pitch.py:26:0)
+pub use crate::core::vc::rec::common::*;
 
 pub use crate::core::vc::rec::common::NOTE_NAMES_FLAT;
 pub use crate::core::vc::rec::common::NOTE_NAMES_SHARP;
@@ -410,7 +410,9 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
                 __v
             }
         } {
-            seen_midi.add(res[2 as usize]);
+            {
+                seen_midi.insert(res[2 as usize]);
+            };
             results.push(res);
         }
     }

@@ -2,9 +2,9 @@
  "source": "core/vc/music/playlists.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 28,
- "partial": 13,
+ "total": 75,
+ "full": 38,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/music/playlists.py:1:0",
@@ -115,28 +115,10 @@
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): PlaylistLibraryView"
   },
   {
-   "src": "core/vc/music/playlists.py:37:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/music/playlists.py:53:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `PlaylistLibraryView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/music/playlists.py:54:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/playlists.py:54:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
   },
   {
    "src": "core/vc/music/playlists.py:56:4",
@@ -235,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playlists.py:37:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/music/playlists.py:39:0",

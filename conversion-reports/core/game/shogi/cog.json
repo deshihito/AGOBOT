@@ -2,16 +2,10 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 183,
- "full": 131,
- "partial": 15,
+ "total": 217,
+ "full": 165,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "core/game/shogi/cog.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/shogi/cog.py:8:0",
    "node": "Import",
@@ -157,12 +151,6 @@
    "reason": "function `deserialize_shogi_game` has unannotated parameter(s): data"
   },
   {
-   "src": "core/game/shogi/cog.py:372:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `channel_id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "core/game/shogi/cog.py:392:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -255,6 +243,12 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/shogi/cog.py:6:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/shogi/cog.py:7:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -310,6 +304,12 @@
   },
   {
    "src": "core/game/shogi/cog.py:258:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/shogi/cog.py:372:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

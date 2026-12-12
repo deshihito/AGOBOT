@@ -2,8 +2,8 @@
  "source": "tests/test_doubt_buttons.py",
  "from": "python",
  "to": "rust",
- "total": 169,
- "full": 137,
+ "total": 178,
+ "full": 153,
  "partial": 3,
  "unsupported": [
   {
@@ -15,26 +15,8 @@
   {
    "src": "tests/test_doubt_buttons.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:15:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:16:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:17:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, choose, real_sleep"
   },
   {
    "src": "tests/test_doubt_buttons.py:18:19",
@@ -73,12 +55,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_doubt_buttons.py:47:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_doubt_buttons.py:48:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -89,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:53:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_doubt_buttons.py:54:14",
@@ -113,12 +83,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:60:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_doubt_buttons.py:61:14",
@@ -143,12 +107,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:68:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeInteraction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_doubt_buttons.py:69:14",

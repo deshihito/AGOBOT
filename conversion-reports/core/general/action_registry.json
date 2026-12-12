@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 826,
- "full": 758,
+ "full": 759,
  "partial": 46,
  "unsupported": [
   {
@@ -103,16 +103,10 @@
    "reason": "function `build_support_actions` has unannotated parameter(s): support_actions, actions_by_genre, support_genres"
   },
   {
-   "src": "core/general/action_registry.py:652:4",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.entry` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES"
-  },
-  {
    "src": "core/general/action_registry.py:653:4",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE"
   },
   {
    "src": "core/general/action_registry.py:654:4",

@@ -2,9 +2,9 @@
  "source": "core/vc/music/playback.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 48,
- "partial": 13,
+ "total": 106,
+ "full": 61,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/music/playback.py:1:0",
@@ -109,12 +109,6 @@
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
   },
   {
-   "src": "core/vc/music/playback.py:35:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/music/playback.py:36:0",
    "node": "Import",
    "rule": "project-import",
@@ -187,40 +181,16 @@
    "reason": "function `_shuffle_impl` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/vc/music/playback.py:641:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `defer` has no rule"
-  },
-  {
    "src": "core/vc/music/playback.py:642:16",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/playback.py:642:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `we` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/playback.py:644:8",
    "node": "AsyncFor",
    "rule": null,
    "reason": "statement AsyncFor is not supported in v1"
-  },
-  {
-   "src": "core/vc/music/playback.py:651:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/music/playback.py:651:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -295,6 +265,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/playback.py:35:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/music/playback.py:38:0",

@@ -2,33 +2,15 @@
  "source": "tests/test_ranking_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 102,
+ "total": 123,
+ "full": 106,
  "partial": 6,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_jinrou.py:6:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
   {
    "src": "tests/test_ranking_jinrou.py:9:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `player` has unannotated parameter(s): uid"
-  },
-  {
-   "src": "tests/test_ranking_jinrou.py:17:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_jinrou.py:20:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_ranking_jinrou.py:22:19",

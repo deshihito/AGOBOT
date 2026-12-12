@@ -142,6 +142,7 @@ pub const TRANSIENT_LOG_DELETE_AFTER_SECONDS: i64 = 15;
 
 // UNIMPLEMENTED: function `schedule_message_delete` has unannotated parameter(s): message (core/support/legacy.py:36:0)
 
+#[derive(Debug)]
 pub struct Responder {
     pub source: Option<Value>,
     pub is_interaction: bool,
@@ -156,7 +157,7 @@ impl Responder {
         __this.is_interaction = is_interaction(source);
         __this
     }
-    pub fn guild(&mut self) -> Value {
+    pub fn guild(&mut self) {
         getattr(self.source, "guild", ())
     }
     pub fn guild_id(&mut self) -> Option<i64> {
@@ -167,17 +168,24 @@ impl Responder {
             getattr(self.source, "guild_id", ())
         })
     }
-    pub fn user(&mut self) -> Value {
+    pub fn user(&mut self) {
         if self.is_interaction {
             getattr(self.source, "user", ())
         } else {
             getattr(self.source, "author", ())
         }
     }
-    pub fn channel(&mut self) -> Value {
+    pub fn channel(&mut self) {
         getattr(self.source, "channel", ())
     }
-    // UNIMPLEMENTED: return type of `voice_client` cannot be determined uniquely from its return statements (core/support/legacy.py:70:4)
+    pub fn voice_client(&mut self) {
+        let mut guild = self.guild();
+        if guild.is_some() {
+            getattr(guild, "voice_client", ())
+        } else {
+            ()
+        }
+    }
     pub fn attachments(&mut self) {
         todo!("UNIMPLEMENTED: method `attachments` return type annotation has no Rust equivalent")
     }

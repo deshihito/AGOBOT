@@ -29,7 +29,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2072,11 +2072,11 @@ pub use crate::core::game::zeta::common::BotPersona;
 
 pub fn _persona() -> BotPersona {
     BotPersona::new(
-        "テストキャラ",
-        "明るい性格",
-        "カフェ",
-        "いらっしゃいませ！",
-        "https://example.com/icon.png",
+        "テストキャラ".to_string(),
+        "明るい性格".to_string(),
+        "カフェ".to_string(),
+        "いらっしゃいませ！".to_string(),
+        "https://example.com/icon.png".to_string(),
     )
 }
 

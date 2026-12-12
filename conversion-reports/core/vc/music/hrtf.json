@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 41,
- "full": 32,
- "partial": 7,
+ "full": 31,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/vc/music/hrtf.py:14:0",
@@ -43,6 +43,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_ELEVATION_TO_Y` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/vc/music/hrtf.py:20:18",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/vc/music/hrtf.py:22:0",

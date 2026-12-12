@@ -2,9 +2,9 @@
  "source": "code-harness/harness/ui.py",
  "from": "python",
  "to": "rust",
- "total": 121,
- "full": 92,
- "partial": 10,
+ "total": 124,
+ "full": 95,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:12:0",
@@ -25,16 +25,10 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/ui.py:27:4",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "code-harness/harness/ui.py:35:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `profile` has no rule"
+   "src": "code-harness/harness/ui.py:28:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "code-harness/harness/ui.py:36:21",
@@ -157,6 +151,12 @@
    "node": "Call",
    "rule": "py-stdlib-uuid",
    "reason": "UUID modelled as its canonical string form"
+  },
+  {
+   "src": "code-harness/harness/ui.py:27:4",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "code-harness/harness/ui.py:38:30",

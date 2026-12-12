@@ -2,9 +2,9 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 388,
- "full": 295,
- "partial": 22,
+ "total": 1340,
+ "full": 1053,
+ "partial": 89,
  "unsupported": [
   {
    "src": "tests/test_items_expansion.py:19:0",
@@ -103,22 +103,118 @@
    "reason": "function `_activate` has unannotated parameter(s): store"
   },
   {
-   "src": "tests/test_items_expansion.py:149:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:151:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_items_expansion.py:164:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:152:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:174:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:153:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:155:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:156:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:157:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:158:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:159:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:160:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:166:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:167:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:168:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:169:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:170:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refund` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:171:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:176:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:177:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pay` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:178:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:180:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:183:8",
@@ -265,16 +361,46 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:253:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:256:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:270:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:258:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:261:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:264:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:266:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:273:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:275:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:284:4",
@@ -283,16 +409,64 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_items_expansion.py:295:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:301:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_items_expansion.py:311:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:302:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:302:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:303:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:306:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:308:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:316:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:317:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:317:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_mining` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:318:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:329:17",
@@ -325,22 +499,184 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:338:8",
+   "src": "tests/test_items_expansion.py:340:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:342:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:342:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_craft` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:344:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:346:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:346:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_craft` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:349:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:350:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:356:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:356:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WorkshopCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_items_expansion.py:359:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `fake_execute` has unannotated parameter(s): store, uid, a, b"
+  },
+  {
+   "src": "tests/test_items_expansion.py:363:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_items_expansion.py:353:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:374:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
   },
   {
-   "src": "tests/test_items_expansion.py:372:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:377:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:377:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorkshopStore` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:379:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:379:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_machine` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:380:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:380:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_machine` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:381:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:381:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_commission` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:382:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:383:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:383:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_commission` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:385:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:385:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_commissions` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:386:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:387:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:387:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_commissions` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:390:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:398:4",
@@ -349,16 +685,46 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_items_expansion.py:413:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:420:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_items_expansion.py:429:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:420:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_steal` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:421:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:425:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:434:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:434:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_steal` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:435:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:444:4",
@@ -367,70 +733,466 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_items_expansion.py:455:8",
+   "src": "tests/test_items_expansion.py:461:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:462:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:463:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:466:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:469:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:476:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:477:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:478:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:480:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:487:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_start` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:488:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_go` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:489:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:490:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:497:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_dice` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:498:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:499:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:506:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_start` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:507:44",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_hit` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:508:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:509:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:510:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:524:12",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:525:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:526:41",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin_bulk` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:527:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:530:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:541:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:541:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorkshopStore` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:543:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:543:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_machine` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:544:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `machines` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:546:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:548:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:551:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:551:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `claim_production` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:554:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:556:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:561:29",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:561:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `WorkshopStore` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:564:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:564:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `WorkshopCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_items_expansion.py:567:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:567:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_machine` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:569:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_claim` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:570:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:572:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_claim` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:573:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:574:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:585:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:585:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MarketStore` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:587:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:588:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:591:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:592:12",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:592:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `validate_buy` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:597:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:597:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `MarketStore` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:601:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:601:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `ItemsCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_items_expansion.py:604:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:604:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `MarketCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_items_expansion.py:607:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_buy` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:608:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:609:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:612:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_buy` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:613:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:614:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:615:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "tests/test_items_expansion.py:616:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:617:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:618:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_items_expansion.py:630:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_items_expansion.py:630:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `CirculationCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_items_expansion.py:638:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_items_expansion.py:472:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:642:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:483:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:643:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_items_expansion.py:493:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:502:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:513:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:540:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:559:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:584:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:595:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:627:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_items_expansion.py:644:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -471,6 +1233,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_items_expansion.py:36:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_items_expansion.py:38:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -493,6 +1261,42 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_items_expansion.py:149:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:149:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:164:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:164:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:174:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:174:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_items_expansion.py:192:8",
@@ -543,10 +1347,340 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "tests/test_items_expansion.py:253:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:253:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:270:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:270:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:295:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:295:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:296:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:311:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:311:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:312:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_items_expansion.py:331:21",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_items_expansion.py:338:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:338:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:353:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:353:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:355:53",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:372:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:372:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:413:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:413:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:414:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:429:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:429:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:430:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:455:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:455:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:456:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:472:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:472:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:473:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:483:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:483:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:484:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:493:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:493:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:494:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:502:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:502:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:503:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:513:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:513:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:514:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:540:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:540:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:559:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:559:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:563:53",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:566:21",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "tests/test_items_expansion.py:584:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:584:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:595:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:595:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:600:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_items_expansion.py:627:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_items_expansion.py:627:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_items_expansion.py:628:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_items_expansion.py:21:0",

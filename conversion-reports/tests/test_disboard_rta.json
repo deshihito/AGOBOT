@@ -2,9 +2,9 @@
  "source": "tests/test_disboard_rta.py",
  "from": "python",
  "to": "rust",
- "total": 160,
+ "total": 161,
  "full": 105,
- "partial": 8,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_disboard_rta.py:5:0",
@@ -235,12 +235,6 @@
    "reason": "unknown function `BumpRta` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_disboard_rta.py:133:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_disboard_rta.py:134:26",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -309,6 +303,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_disboard_rta.py:17:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `MESSAGE_AT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_disboard_rta.py:120:22",
    "node": "Call",
    "rule": "py-import-types",
@@ -325,6 +325,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_disboard_rta.py:133:45",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_disboard_rta.py:199:16",

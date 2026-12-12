@@ -2,16 +2,10 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1127,
+ "total": 1126,
  "full": 994,
- "partial": 44,
+ "partial": 47,
  "unsupported": [
-  {
-   "src": "core/general/miq/miq.py:8:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/miq/miq.py:9:0",
    "node": "Import",
@@ -409,24 +403,6 @@
    "reason": "function _miq_read_file: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/general/miq/miq.py:1028:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:1028:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:1029:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_name` has no rule"
-  },
-  {
    "src": "core/general/miq/miq.py:1030:4",
    "node": "With",
    "rule": "py-with",
@@ -543,6 +519,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/general/miq/miq.py:8:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
    "src": "core/general/miq/miq.py:24:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -633,6 +615,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq.py:730:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_MIQ_NO_LINE_START` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/miq/miq.py:730:21",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
    "src": "core/general/miq/miq.py:937:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -673,12 +667,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/general/miq/miq.py:730:21",
-   "node": "Call",
-   "rule": "py-builtin-set",
-   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

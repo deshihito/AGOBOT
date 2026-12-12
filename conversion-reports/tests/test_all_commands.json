@@ -2,21 +2,15 @@
  "source": "tests/test_all_commands.py",
  "from": "python",
  "to": "rust",
- "total": 849,
- "full": 642,
- "partial": 85,
+ "total": 858,
+ "full": 655,
+ "partial": 88,
  "unsupported": [
   {
    "src": "tests/test_all_commands.py:16:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `contextlib` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `shutil` has no Rust mapping"
   },
   {
    "src": "tests/test_all_commands.py:19:0",
@@ -47,30 +41,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_all_commands.py:92:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:97:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:98:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_all_commands.py:99:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:106:4",
@@ -367,12 +337,6 @@
    "reason": "class variable `terminate` has no determinable type"
   },
   {
-   "src": "tests/test_all_commands.py:410:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
-  {
    "src": "tests/test_all_commands.py:414:16",
    "node": "Call",
    "rule": null,
@@ -383,12 +347,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `symlink_to` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:417:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shutil.copy` has no rule"
   },
   {
    "src": "tests/test_all_commands.py:418:8",
@@ -465,8 +423,14 @@
   {
    "src": "tests/test_all_commands.py:438:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to undeclared class attribute `cls.slash_results` is unsupported"
+  },
+  {
+   "src": "tests/test_all_commands.py:438:8",
+   "node": "Assign",
+   "rule": "py-stdlib-unittest",
+   "reason": "assignment to undeclared class attribute `cls.prefix_results` is unsupported"
   },
   {
    "src": "tests/test_all_commands.py:440:12",
@@ -527,12 +491,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `os.chdir` has no rule"
-  },
-  {
-   "src": "tests/test_all_commands.py:458:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_all_commands.py:462:18",
@@ -753,6 +711,12 @@
    "reason": "Python `os` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_all_commands.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `shutil` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tests/test_all_commands.py:20:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -963,6 +927,12 @@
    "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
+   "src": "tests/test_all_commands.py:410:18",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
    "src": "tests/test_all_commands.py:412:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -973,6 +943,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_all_commands.py:417:16",
+   "node": "Call",
+   "rule": "py-stdlib-shutil",
+   "reason": "copy returns destination path; permission bits copied by fs::copy"
   },
   {
    "src": "tests/test_all_commands.py:435:8",

@@ -2,16 +2,10 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 410,
- "full": 327,
- "partial": 32,
+ "total": 406,
+ "full": 322,
+ "partial": 37,
  "unsupported": [
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `itertools` has no Rust mapping"
-  },
   {
    "src": "tests/test_boardnotify_ad_slot.py:19:0",
    "node": "Import",
@@ -77,24 +71,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ad_fields` has unannotated parameter(s): embed"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:83:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:84:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:85:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `itertools.count` has no rule"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:88:33",
@@ -315,6 +291,12 @@
  ],
  "partial_notes": [
   {
+   "src": "tests/test_boardnotify_ad_slot.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `itertools` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "tests/test_boardnotify_ad_slot.py:13:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -345,6 +327,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_boardnotify_ad_slot.py:38:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `T0` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
    "src": "tests/test_boardnotify_ad_slot.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -361,6 +349,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:83:28",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:84:29",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
+  },
+  {
+   "src": "tests/test_boardnotify_ad_slot.py:85:31",
+   "node": "Call",
+   "rule": "py-stdlib-itertools",
+   "reason": "itertools.count modelled with i64 counter"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:97:16",

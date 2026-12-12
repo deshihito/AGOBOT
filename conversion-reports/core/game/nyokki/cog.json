@@ -2,9 +2,9 @@
  "source": "core/game/nyokki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 22,
- "partial": 6,
+ "total": 50,
+ "full": 36,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/nyokki/cog.py:15:0",
@@ -31,10 +31,10 @@
    "reason": "project import `core.game.nyokki.nyokki` has unresolved symbol(s): parse_declaration"
   },
   {
-   "src": "core/game/nyokki/cog.py:50:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/game/nyokki/cog.py:56:20",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.Lock()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/game/nyokki/cog.py:64:0",
@@ -85,6 +85,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `CPU_ID_BASE` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/nyokki/cog.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   }
  ],
  "llm_filled": 0,

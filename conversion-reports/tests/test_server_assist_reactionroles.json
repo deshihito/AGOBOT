@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_reactionroles.py",
  "from": "python",
  "to": "rust",
- "total": 56,
- "full": 36,
- "partial": 10,
+ "total": 107,
+ "full": 81,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_server_assist_reactionroles.py:9:0",
@@ -49,16 +49,34 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:52:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `message` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_reactionroles.py:57:29",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_server_assist_reactionroles.py:63:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_reactionroles.py:59:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `role` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `permissions_for` has unannotated parameter `member`"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:73:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:76:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_role` has unannotated parameter `role_id`"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:79:4",
+   "node": "Function",
+   "rule": "py-class-data",
+   "reason": "method `get_member` has unannotated parameter `user_id`"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:83:0",
@@ -97,6 +115,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:52:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:63:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_reactionroles.py:66:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:12:15",

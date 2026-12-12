@@ -187,6 +187,7 @@ pub const RECORDS_CAP: i64 = 1000;
 
 // UNIMPLEMENTED: function `_fmt_time` has unannotated parameter(s): elapsed_ms (core/game/nurupo_rta/cog.py:64:0)
 
+#[derive(Debug)]
 pub struct PendingNurupo {
     pub window: f64,
     pub _queues: Value,

@@ -2,8 +2,8 @@
  "source": "core/general/omikuji/render.py",
  "from": "python",
  "to": "rust",
- "total": 268,
- "full": 242,
+ "total": 261,
+ "full": 237,
  "partial": 6,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_draw_vertical` has unannotated parameter(s): draw, font, fill"
-  },
-  {
-   "src": "core/general/omikuji/render.py:148:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/omikuji/render.py:148:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/omikuji/render.py:151:0",

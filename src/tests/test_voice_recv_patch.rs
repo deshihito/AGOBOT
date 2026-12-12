@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1927,6 +1927,7 @@ pub const SIO_COGS: (&str, &str, &str, &str) = (
 
 // UNIMPLEMENTED: function `_make_client` has unannotated parameter(s): session, connection_attrs (tests/test_voice_recv_patch.py:35:0)
 
+#[derive(Debug)]
 pub struct FakeSession {
     pub behavior: Option<Value>,
     pub calls: Vec<Value>,
@@ -1992,7 +1993,7 @@ impl PatchApplicationTest {
     pub fn test_patch_adds_all_methods(&mut self) {
         crate::core::vc::voice_recv_patch::patch_voice_recv_client();
         __xlate_assert_true(
-            __xlate_py_from_json(&getattr(VC_CLS, "_dave_patch_applied", false)),
+            __XlatePyVal::Bool(getattr(VC_CLS, "_dave_patch_applied", false)),
             self.__base.long_message,
             None,
         );

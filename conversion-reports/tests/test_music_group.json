@@ -2,9 +2,9 @@
  "source": "tests/test_music_group.py",
  "from": "python",
  "to": "rust",
- "total": 186,
- "full": 142,
- "partial": 17,
+ "total": 243,
+ "full": 194,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",
@@ -61,16 +61,16 @@
    "reason": "method `send_modal` has unannotated parameter `modal`"
   },
   {
-   "src": "tests/test_music_group.py:100:0",
-   "node": "Class",
+   "src": "tests/test_music_group.py:109:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `sent` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_followup` has unannotated parameter `content`"
   },
   {
-   "src": "tests/test_music_group.py:122:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "src": "tests/test_music_group.py:114:42",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_music_group.py:127:4",
@@ -211,6 +211,36 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `is_done` inferred as `bool`"
+  },
+  {
+   "src": "tests/test_music_group.py:100:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_music_group.py:107:24",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_group.py:113:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `original_response` inferred as `__XlateNamespace`"
+  },
+  {
+   "src": "tests/test_music_group.py:114:15",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_music_group.py:116:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `texts` inferred as `String`"
   },
   {
    "src": "tests/test_music_group.py:120:0",

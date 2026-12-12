@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 353,
  "full": 341,
- "partial": 5,
+ "partial": 6,
  "unsupported": [
   {
    "src": "cogs/general.py:57:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.wallet.cog` has unresolved symbol(s): read_user_balance, INSUFFICIENT, COIN_PATH, coin_embed, WalletCog"
-  },
-  {
-   "src": "cogs/general.py:89:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.entry` has unresolved symbol(s): *"
   },
   {
    "src": "cogs/general.py:120:0",
@@ -73,6 +67,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/general.py:89:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "cogs/general.py:274:0",

@@ -141,20 +141,26 @@ pub fn __data_logger() -> &'static __XlateLogger {
 
 pub const MIQ_KEY: &str = "miq";
 
+pub fn __data_TOGGLES() -> &'static ((String, String), (String, String), (String, String)) {
+    static DATA: std::sync::OnceLock<((String, String), (String, String), (String, String))> =
+        std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        (
+            (
+                crate::core::general::optout::FEATURE_COMMENTGACHA,
+                "コメントガチャで掘り返さない".to_string(),
+            ),
+            (
+                crate::core::general::optout::FEATURE_IMAKITA,
+                "今北産業の要約に使わない".to_string(),
+            ),
+            (MIQ_KEY.to_string(), "MIQで引用しない".to_string()),
+        )
+    })
+}
+
 // UNIMPLEMENTED: class _OptOutToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/general/optout_ui.py:32:0)
 
 // UNIMPLEMENTED: class OptOutSettingsView: inheritance from discord.ui.View is not supported in v1 (core/general/optout_ui.py:51:0)
 
-pub fn main() {
-    let mut TOGGLES = (
-        (
-            crate::core::general::optout::FEATURE_COMMENTGACHA,
-            "コメントガチャで掘り返さない",
-        ),
-        (
-            crate::core::general::optout::FEATURE_IMAKITA,
-            "今北産業の要約に使わない",
-        ),
-        (MIQ_KEY, "MIQで引用しない"),
-    );
-}
+fn main() {}

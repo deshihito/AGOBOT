@@ -62,7 +62,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -710,10 +710,24 @@ pub fn _split_columns(text: String, max_columns: i64) -> Vec<String> {
         return vec![];
     }
     let mut chunk = -(__floordiv(-((text).chars().count() as i64), max_columns));
-    range(0, ((text).chars().count() as i64), chunk)
-        .into_iter()
-        .map(|i| __xlate_slice_str(&text, Some(i as i64), Some(i + chunk as i64), None))
-        .collect::<Vec<_>>()
+    {
+        let __start = 0;
+        let __stop = ((text).chars().count() as i64);
+        let __step = chunk;
+        if __step == 0 {
+            __xlate_raise("ValueError", "range() arg 3 must not be zero".to_string());
+        }
+        let mut __v = Vec::new();
+        let mut __i = __start;
+        while (__step > 0 && __i < __stop) || (__step < 0 && __i > __stop) {
+            __v.push(__i);
+            __i += __step;
+        }
+        __v
+    }
+    .iter()
+    .map(|i| __xlate_slice_str(&text, Some(*i as i64), Some(*i + chunk as i64), None))
+    .collect::<Vec<_>>()
 }
 
 // UNIMPLEMENTED: function `_apply_watermark` has unannotated parameter(s): img, tint_color (core/general/omikuji/render.py:151:0)
@@ -745,12 +759,12 @@ pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
     let mut layer = _accent_layer(fortune, theme);
     let mut frames = (0..GAMING_FRAMES)
         .collect::<Vec<i64>>()
-        .into_iter()
+        .iter()
         .map(|i| {
             _compose(
                 base,
                 layer,
-                _rainbow_color(__truediv((i as f64), (GAMING_FRAMES as f64))),
+                _rainbow_color(__truediv((*i as f64), (GAMING_FRAMES as f64))),
             )
             .quantize()
         })
@@ -761,7 +775,7 @@ pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
 }
 
 pub fn render_omikuji_image(fortune: Fortune) -> (Vec<u8>, String) {
-    if fortune.format == "gaming" {
+    if fortune.format.as_str() == "gaming" {
         return (render_omikuji_gif(fortune), "omikuji.gif".to_string());
     }
     (render_omikuji_png(fortune), "omikuji.png".to_string())

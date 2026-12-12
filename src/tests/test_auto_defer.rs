@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3641,6 +3641,7 @@ fn __xlate_assert_count_eq(
 pub use crate::core::support::auto_defer::install_auto_defer;
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): auto_defer_exempt, defer_if_not_done, send_or_followup (tests/test_auto_defer.py:24:0)
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub _holder: Option<Value>,
     pub done: bool,
@@ -3699,6 +3700,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeFollowup {
     pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
 }
@@ -3950,7 +3952,7 @@ impl AutoDeferDispatchTest {
         let (mut view, mut button) = make_view(slow, HashMap::new());
         let mut errors = vec![];
         view.on_error = |i, e, item| errors.push(e);
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.05)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.response.defer_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3969,7 +3971,7 @@ impl AutoDeferDispatchTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: function `fast` has unannotated parameter(s): interaction (tests/test_auto_defer.py:149:8)
         let (mut view, mut button) = make_view(fast, HashMap::new());
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.3)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3984,7 +3986,7 @@ impl AutoDeferDispatchTest {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         // UNIMPLEMENTED: function `respond_then_work` has unannotated parameter(s): interaction (tests/test_auto_defer.py:160:8)
         let (mut view, mut button) = make_view(respond_then_work, HashMap::new());
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.05)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3993,7 +3995,7 @@ impl AutoDeferDispatchTest {
         let mut interaction = fake_interaction(discord.InteractionType.application_command);
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:171:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.05)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4003,7 +4005,7 @@ impl AutoDeferDispatchTest {
         // UNIMPLEMENTED: function `slow` has unannotated parameter(s): interaction (tests/test_auto_defer.py:181:8)
         let (mut view, mut button) = make_view(slow, HashMap::new());
         view.auto_defer = false;
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.05)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4013,7 +4015,7 @@ impl AutoDeferDispatchTest {
         // UNIMPLEMENTED: decorator `@auto_defer_exempt` is unsupported by default (tests/test_auto_defer.py:193:8)
         // UNIMPLEMENTED: function `slow_modal_opener` has unannotated parameter(s): interaction (tests/test_auto_defer.py:193:8)
         let (mut view, mut button) = make_view(slow_modal_opener, HashMap::new());
-        (self.dispatch(view, button, interaction)).await;
+        (self.dispatch(view, button, interaction, 0.05)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4303,7 +4305,7 @@ impl GamePanelViewOnErrorTest {
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         let mut view = self.make_view();
         for done in (true, false).into_iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_auto_defer.py:255:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_auto_defer.py:255:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {

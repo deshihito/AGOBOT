@@ -130,7 +130,7 @@ impl __XlateLogger {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/role_shop/role_shop.py:19:0)
+// import copy (mapped)
 
 // import json (mapped)
 

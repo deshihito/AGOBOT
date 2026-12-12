@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 573,
- "full": 492,
- "partial": 30,
+ "total": 572,
+ "full": 491,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -235,12 +235,6 @@
    "reason": "unknown function `PdfReader` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/ai/ai_context.py:297:84",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BytesIO` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/ai/ai_context.py:297:36",
    "node": "MethodCall",
    "rule": null,
@@ -367,6 +361,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:40:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/ai/ai_context.py:42:0",

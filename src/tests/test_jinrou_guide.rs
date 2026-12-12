@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -108,6 +108,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2131,7 +2140,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
     })
 }
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_jinrou_guide.py:14:0)
+// project import `game_fakes` resolved via crate::
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_jinrou_guide.py:15:0)
 
@@ -2189,20 +2198,17 @@ impl RoleIdTest {
         __errs
     }
     pub fn test_every_role_has_unique_url_safe_slug(&mut self) {
-        let mut names = jinrou
-            .HELP_ROLES
+        let mut names = crate::core::game::jinrou::common::HELP_ROLES
             .into_iter()
             .map(|r| r[0 as usize])
             .collect::<Vec<_>>();
-        let mut slugs = jinrou
-            .HELP_ROLES
+        let mut slugs = crate::core::game::jinrou::common::HELP_ROLES
             .into_iter()
             .map(|r| r[4 as usize])
             .collect::<Vec<_>>();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                jinrou
-                    .HELP_ROLES
+                crate::core::game::jinrou::common::HELP_ROLES
                     .into_iter()
                     .all(|r| ((*r).len() as i64) == 5),
             ),
@@ -2240,7 +2246,11 @@ impl RoleIdTest {
     }
     pub fn test_url_follows_switch(&mut self) {
         // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_jinrou_guide.py:47:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(crate::core::game::jinrou::jinrou_guide::ROLE_URL_USE_SLUG),
+            self.__base.long_message,
+            None,
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_jinrou_guide.py:49:8)
         if true {
             __xlate_assert_eq(
@@ -2294,18 +2304,27 @@ impl RoleIdTest {
                 .clone()
         })
         .collect::<std::collections::HashSet<_>>();
-        for (name, ..) in jinrou.HELP_ROLES {
+        for (name, ..) in crate::core::game::jinrou::common::HELP_ROLES.into_iter() {
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(crate::core::game::jinrou::jinrou_guide::role_url(None).to_string()),
+            __XlatePyVal::Str(
+                crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL.to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 crate::core::game::jinrou::jinrou_guide::role_url("未知の役職").starts_with(
-                    &crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL + "/%E6",
+                    &format!(
+                        "{}{}",
+                        crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL,
+                        "/%E6"
+                    ),
                 ),
             ),
             self.__base.long_message,
@@ -2355,23 +2374,66 @@ impl GuideTextTest {
         __errs
     }
     pub fn test_every_role_has_full_guide(&mut self) {
-        for (name, team, desc, ..) in jinrou.HELP_ROLES {
-            let mut fields = dict(crate::core::game::jinrou::jinrou_guide::guide_fields(name));
+        for (name, team, desc, ..) in crate::core::game::jinrou::common::HELP_ROLES.into_iter() {
+            let mut fields = crate::core::game::jinrou::jinrou_guide::guide_fields(name)
+                .into_iter()
+                .collect::<std::collections::HashMap<_, _>>();
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Str(
+                    fields
+                        .get("勝利条件")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "勝利条件")))
+                        .clone()
+                        .to_string(),
+                ),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_true(
+                __XlatePyVal::Str(
+                    fields
+                        .get("今夜やること")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "今夜やること"))
+                        })
+                        .clone()
+                        .to_string(),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_fallback_for_new_role(&mut self) {
-        let mut fields = dict(crate::core::game::jinrou::jinrou_guide::guide_fields(
-            "新しい役職".to_string(),
-        ));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut fields =
+            crate::core::game::jinrou::jinrou_guide::guide_fields("新しい役職".to_string())
+                .into_iter()
+                .collect::<std::collections::HashMap<_, _>>();
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                fields
+                    .get("陣営")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "陣営")))
+                    .clone()
+                    .to_string(),
+            ),
+            __XlatePyVal::Str("不明".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                fields
+                    .get("今夜やること")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "今夜やること")))
+                    .clone()
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(crate::core::game::jinrou::jinrou_guide::PASSIVE_TODO.to_string()),
+            self.__base.long_message,
+            None,
         );
         guide.register_roles(vec![(
             "新しい役職",
@@ -2384,9 +2446,24 @@ impl GuideTextTest {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                    __xlate_assert_eq(
+                        __XlatePyVal::Str(
+                            crate::core::game::jinrou::jinrou_guide::guide_fields(
+                                "新しい役職".to_string(),
+                            )
+                            .into_iter()
+                            .collect::<std::collections::HashMap<_, _>>()
+                            .get("能力")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "能力")))
+                            .clone()
+                            .to_string(),
+                        ),
+                        __XlatePyVal::Str("テスト".to_string()),
+                        self.__base.long_message,
+                        None,
+                    );
                     __xlate_assert_true(
                         __XlatePyVal::Bool(
                             crate::core::game::jinrou::jinrou_guide::role_url("新しい役職")
@@ -2422,8 +2499,7 @@ impl GuideTextTest {
                         None,
                     );
                     None
-                },
-            ));
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {
@@ -2680,7 +2756,7 @@ impl PhaseButtonTest {
         __errs
     }
     pub async fn test_button_sends_ephemeral_phase_help(&mut self) {
-        let mut game = jinrou.JinrouGame();
+        let mut game = crate::core::game::jinrou::game::JinrouGame::new();
         game.roles = HashMap::from([(1, "騎士")]);
         for phase in ("night", "day", "vote").into_iter() {
             let mut button = guide.PhaseHelpButton(phase, jinrou._guide_role_lookup(game));
@@ -2705,7 +2781,7 @@ impl PhaseButtonTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_phase_messages_have_help_button(&mut self) {
-        let mut game = jinrou.JinrouGame();
+        let mut game = crate::core::game::jinrou::game::JinrouGame::new();
         let mut sent = vec![];
         game.game_channel = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);
         game.is_running = true;
@@ -2861,7 +2937,7 @@ impl YandereTeamTest {
     }
     // UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)
     pub fn test_yandere_is_wolf_side(&mut self) {
-        let mut game = self.game(HashMap::from([(1, "ヤンデレ"), (2, "占い師")]));
+        let mut game = self.game(HashMap::from([(1, "ヤンデレ"), (2, "占い師")]), ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2877,12 +2953,10 @@ impl YandereTeamTest {
         );
     }
     pub async fn test_parity_counts_yandere(&mut self) {
-        let mut game = self.game(HashMap::from([
-            (1, "人狼"),
-            (2, "ヤンデレ"),
-            (3, "占い師"),
-            (4, "騎士"),
-        ]));
+        let mut game = self.game(
+            HashMap::from([(1, "人狼"), (2, "ヤンデレ"), (3, "占い師"), (4, "騎士")]),
+            (),
+        );
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼が支配した。人狼陣営の勝利です。");
@@ -2892,12 +2966,10 @@ impl YandereTeamTest {
         );
     }
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {
-        let mut game = self.game(HashMap::from([
-            (1, "人狼"),
-            (2, "ヤンデレ"),
-            (3, "占い師"),
-            (4, "騎士"),
-        ]));
+        let mut game = self.game(
+            HashMap::from([(1, "人狼"), (2, "ヤンデレ"), (3, "占い師"), (4, "騎士")]),
+            std::collections::HashSet::from([2, 3, 4]),
+        );
         let mut cog = self.cog();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.assert_victory_embed(game, "人狼全滅。村人陣営の勝利です。");

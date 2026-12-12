@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 55,
- "full": 27,
- "partial": 4,
+ "full": 26,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/support/bot_fixer.py:10:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/support/bot_fixer.py:15:0",
    "node": "Import",
@@ -152,6 +146,18 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/support/bot_fixer.py:10:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/bot_fixer.py:28:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `ROOTS` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
   {
    "src": "core/support/bot_fixer.py:30:0",
    "node": "AnnAssign",

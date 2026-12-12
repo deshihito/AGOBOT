@@ -2,22 +2,10 @@
  "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total": 200,
- "full": 178,
- "partial": 12,
+ "total": 204,
+ "full": 183,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/gambling/gambling.py:42:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
-  {
-   "src": "core/game/gambling/gambling.py:152:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "core/game/gambling/gambling.py:170:0",
    "node": "Function",
@@ -68,6 +56,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/gambling/gambling.py:42:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/gambling/gambling.py:43:0",
    "node": "Import",

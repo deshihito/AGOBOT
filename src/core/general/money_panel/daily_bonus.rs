@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -687,7 +687,7 @@ impl std::fmt::Display for __XlateDatetime {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/money_panel/daily_bonus.py:13:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -748,6 +748,7 @@ pub fn _default_path() -> PathBuf {
         .join("daily_bonus.json")
 }
 
+#[derive(Debug)]
 pub struct DailyBonusStore {
     pub path: Option<Value>,
     pub _lock: Option<Value>,
@@ -841,7 +842,15 @@ pub fn __data__SHARED_LOCK() -> &'static std::sync::Arc<__XlateLock> {
 
 pub fn shared_store() -> DailyBonusStore {
     if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
-        // UNIMPLEMENTED: `with` context manager is unsupported (core/general/money_panel/daily_bonus.py:156:8)
+        let __lock_0 = {
+            let __l = __data__SHARED_LOCK();
+            __l.acquire();
+            __l
+        };
+        if __global__SHARED_STORE().lock().unwrap().clone().is_none() {
+            *__global__SHARED_STORE().lock().unwrap() = Some(DailyBonusStore::new(None));
+        }
+        __lock_0.release();
     }
     __global__SHARED_STORE().lock().unwrap().clone().unwrap()
 }

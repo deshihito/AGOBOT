@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 333,
- "full": 299,
- "partial": 14,
+ "full": 297,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/seizon/cog.py:28:0",
@@ -169,6 +169,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `log` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/seizon/cog.py:61:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/seizon/cog.py:62:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `RECORD_INTERVAL` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/game/seizon/cog.py:74:0",

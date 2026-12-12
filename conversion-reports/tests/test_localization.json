@@ -2,8 +2,8 @@
  "source": "tests/test_localization.py",
  "from": "python",
  "to": "rust",
- "total": 151,
- "full": 105,
+ "total": 152,
+ "full": 106,
  "partial": 4,
  "unsupported": [
   {

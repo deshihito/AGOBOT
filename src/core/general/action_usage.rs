@@ -12,6 +12,10 @@
 //! ``record`` 側のエラーは呼び出し側で握る想定だが、このモジュール自体も
 //! 不正な action id を黙って捨てるなど防御的に作る。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -129,7 +133,7 @@ impl __XlateLogger {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/general/action_usage.py:18:0)
+// import copy (mapped)
 
 // import logging (mapped)
 
@@ -160,8 +164,11 @@ pub const MAX_RECENT: i64 = 10;
 
 // UNIMPLEMENTED: function `record_safely` has unannotated parameter(s): store (core/general/action_usage.py:113:0)
 
+pub fn __data__background_tasks() -> &'static HashSet<Value> {
+    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::new())
+}
+
 // UNIMPLEMENTED: function `record_safely_in_background` has unannotated parameter(s): store (core/general/action_usage.py:141:0)
 
-pub fn main() {
-    // UNIMPLEMENTED: annotated assignment `_background_tasks` has an unsupported type annotation (core/general/action_usage.py:138:0)
-}
+fn main() {}

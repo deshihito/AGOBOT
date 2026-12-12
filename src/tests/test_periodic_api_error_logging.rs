@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2026,7 +2026,11 @@ impl IsConnectionErrorTests {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool(is_connection_error(APIError::new("x", "API_ERROR", ()))),
+            __XlatePyVal::Bool(is_connection_error(APIError::new(
+                "x".to_string(),
+                "API_ERROR",
+                (),
+            ))),
             self.__base.long_message,
             None,
         );
@@ -2044,6 +2048,7 @@ impl IsConnectionErrorTests {
         );
     }
     pub fn test_duck_typed_code_alone_is_not_enough(&mut self) {
+        #[derive(Debug)]
         pub struct Fake {}
         impl Fake {
             pub const code: &'static str = "API_CONNECTION_ERROR";
@@ -2542,9 +2547,13 @@ impl PublicRankingLoggingTests {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut CONN_ERROR =
-            APIError::new("自前DB APIに接続できません", "API_CONNECTION_ERROR", ());
-        let mut OTHER_API_ERROR = APIError::new("DB API request failed", "TABLE_NOT_FOUND", 404);
+        let mut CONN_ERROR = APIError::new(
+            "自前DB APIに接続できません".to_string(),
+            "API_CONNECTION_ERROR",
+            (),
+        );
+        let mut OTHER_API_ERROR =
+            APIError::new("DB API request failed".to_string(), "TABLE_NOT_FOUND", 404);
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

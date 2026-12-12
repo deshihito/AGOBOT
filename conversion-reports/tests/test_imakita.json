@@ -2,8 +2,8 @@
  "source": "tests/test_imakita.py",
  "from": "python",
  "to": "rust",
- "total": 308,
- "full": 246,
+ "total": 314,
+ "full": 253,
  "partial": 11,
  "unsupported": [
   {
@@ -127,16 +127,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_imakita.py:69:20",
+   "src": "tests/test_imakita.py:69:43",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_imakita.py:69:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_client` has no rule"
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_imakita.py:70:14",
@@ -178,7 +172,7 @@
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (trigger, cog, response, _, error, client) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (error, cog, _, client, trigger, response) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:101:14",

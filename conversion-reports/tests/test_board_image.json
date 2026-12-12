@@ -2,9 +2,9 @@
  "source": "tests/test_board_image.py",
  "from": "python",
  "to": "rust",
- "total": 524,
- "full": 400,
- "partial": 7,
+ "total": 530,
+ "full": 407,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_board_image.py:10:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:39:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_image.py:42:8",
@@ -577,12 +571,6 @@
    "reason": "unknown function `generate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_image.py:226:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_board_image.py:227:15",
    "node": "Call",
    "rule": null,
@@ -733,6 +721,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `producer` inferred as `Vec<u8>`"
+  },
+  {
+   "src": "tests/test_board_image.py:39:29",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_board_image.py:143:4",

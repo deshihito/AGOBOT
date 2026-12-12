@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -112,6 +112,15 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
         __xlate_raise("IndexError", "list index out of range".to_string());
     }
     xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1972,11 +1981,47 @@ impl UnifiedBoardGenreTest {
     pub fn test_boardnotify_rta_genre_actions(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
         use crate::core::general::common::GENERAL_GENRES;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "boardnotify_rta")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "boardnotify_rta"))
+                        }),
+                    0 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("boardNotify RTA".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                GENERAL_ACTIONS
+                    .iter()
+                    .find(|(__k, _)| *__k == "boardnotify_rta")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "boardnotify_rta"))
+                    })
+                    .to_string(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("RTAランキング".to_string()),
+                    __XlatePyVal::Str("rta_board".to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str("ぬるぽRTA".to_string()),
+                    __XlatePyVal::Str("nurupo_board".to_string()),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_old_board_actions_removed_everywhere(&mut self) {
@@ -1992,8 +2037,13 @@ impl UnifiedBoardGenreTest {
     }
     pub fn test_rankings_genre_keeps_only_bundle_and_asset(&mut self) {
         use crate::core::general::common::GENERAL_ACTIONS;
-        let mut values = GENERAL_ACTIONS["rta"]
-            .into_iter()
+        let mut values = GENERAL_ACTIONS
+            .iter()
+            .find(|(__k, _)| *__k == "rta")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta")))
+            .chars()
+            .map(|__c| __c.to_string())
             .filter_map(|__comp_item| {
                 let (_label, v) = __comp_item.clone();
                 Some(v)

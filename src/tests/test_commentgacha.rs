@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2071,6 +2071,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: function `make_author` has unannotated parameter(s): name, bot, user_id (tests/test_commentgacha.py:20:0)
 
+#[derive(Debug)]
 pub struct FakeWebhook {
     pub send: Option<Value>,
 }
@@ -2532,7 +2533,7 @@ impl CommentGachaCogTest {
             "general",
         );
         let mut now = vec![1000.0];
-        let mut cog = self.make_cog();
+        let mut cog = self.make_cog(|| __xlate_index(&now, 0 as i64));
         (cog.on_message(FakeMessage::new(
             "コメントガチャ".to_string(),
             channel,

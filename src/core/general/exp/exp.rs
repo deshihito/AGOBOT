@@ -40,7 +40,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -189,7 +189,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 pub use crate::core::paths::repo_root as _shared_repo_root;
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/general/exp/exp.py:7:0)
+pub use crate::core::general::common::*;
 
 pub fn exp_for_next(level: i64, base: i64, ratio: f64) -> i64 {
     if level < 1 {
@@ -264,8 +264,26 @@ pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<()> {
 // UNIMPLEMENTED: function _read_exp_file: return type annotation has no Rust equivalent in v1 (core/general/exp/exp.py:129:0)
 
 pub fn _write_exp_file(payload: String) {
-    EXP_FILE.parent.mkdir();
-    let mut tmp = EXP_FILE.with_name(EXP_FILE.name + ".tmp");
+    {
+        match std::fs::create_dir_all(
+            &EXP_FILE
+                .parent()
+                .unwrap_or(std::path::Path::new(""))
+                .to_path_buf(),
+        ) {
+            Ok(()) => (),
+            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
+    let mut tmp = EXP_FILE.with_file_name(&format!(
+        "{}{}",
+        EXP_FILE
+            .file_name()
+            .map(|__s| __s.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+        ".tmp"
+    ));
     // UNIMPLEMENTED: `with` context manager is unsupported (core/general/exp/exp.py:148:4)
     std::fs::rename(&tmp, &EXP_FILE).unwrap();
 }

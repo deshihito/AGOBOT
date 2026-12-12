@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -96,6 +96,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1949,7 +1957,9 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_ranking_wordwolf.py:6:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.wordwolf.cog` resolved via crate::
 
@@ -1958,9 +1968,9 @@ fn __xlate_assert_count_eq(
 pub struct WordWolfRankingTest {
     pub __base: __XlateTestCase,
     pub saved: Option<Value>,
-    pub guild: Option<Value>,
-    pub channel: Option<Value>,
-    pub members: Option<Value>,
+    pub guild: FakeGuild,
+    pub channel: FakeChannel,
+    pub members: Vec<FakeMember>,
     pub cog: Option<Value>,
 }
 impl WordWolfRankingTest {
@@ -1968,9 +1978,13 @@ impl WordWolfRankingTest {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             saved: None,
-            guild: None,
-            channel: None,
-            members: None,
+            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
+            channel: crate::tests::game_fakes::FakeChannel::new(
+                serde_json::Value::Null,
+                serde_json::Value::Null,
+                String::new(),
+            ),
+            members: Vec::new(),
             cog: None,
         };
         __this
@@ -2064,17 +2078,17 @@ impl WordWolfRankingTest {
     pub async fn asyncSetUp(&mut self) {
         self.saved = Some(serde_json::json!(party_ranking._shared));
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        self.guild = Some(serde_json::json!(FakeGuild(7)));
-        self.channel = Some(serde_json::json!(FakeChannel(230, self.guild)));
-        self.members = Some(serde_json::json!((1, 2, 3)
+        self.guild = FakeGuild::new(7);
+        self.channel = FakeChannel::new(230, self.guild, "game".to_string());
+        self.members = (1, 2, 3)
             .into_iter()
-            .map(|i| FakeMember(i, self.guild))
-            .collect::<Vec<_>>()));
+            .map(|i| FakeMember::new(i, self.guild, ()))
+            .collect::<Vec<_>>();
         self.cog = Some(serde_json::json!(
             wordwolf.CustomWordWolf(__XlateNamespace::new(vec![]))
         ));
-        self.cog.players = self.members.into_iter().collect::<Vec<_>>();
-        self.cog.wolf = self.members[2 as usize];
+        self.cog.players = self.members.iter().cloned().collect::<Vec<_>>();
+        self.cog.wolf = __xlate_index(&self.members, 2 as i64);
     }
     pub async fn asyncTearDown(&mut self) {
         party_ranking._shared = self.saved;

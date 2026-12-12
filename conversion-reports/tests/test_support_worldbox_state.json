@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 185,
  "full": 152,
- "partial": 18,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_state.py:5:0",
@@ -83,18 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `build_state_lines` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:94:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_support_worldbox_state.py:95:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   }
  ],
  "partial_notes": [
@@ -157,6 +145,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:94:8",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:95:4",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set update lowered to HashSet extend"
   },
   {
    "src": "tests/test_support_worldbox_state.py:99:32",

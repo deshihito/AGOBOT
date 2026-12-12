@@ -2,8 +2,8 @@
  "source": "tests/test_static_footers.py",
  "from": "python",
  "to": "rust",
- "total": 161,
- "full": 125,
+ "total": 164,
+ "full": 131,
  "partial": 13,
  "unsupported": [
   {
@@ -21,8 +21,8 @@
   {
    "src": "tests/test_static_footers.py:24:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_static_footers.py:25:0",
@@ -107,24 +107,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_static_footers.py:80:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_static_footers.py:81:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_static_footers.py:82:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_static_footers.py:83:14",

@@ -2,9 +2,9 @@
  "source": "tests/test_quick_palette.py",
  "from": "python",
  "to": "rust",
- "total": 489,
- "full": 364,
- "partial": 41,
+ "total": 497,
+ "full": 375,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_quick_palette.py:8:0",
@@ -349,18 +349,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_quick_palette.py:147:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_quick_palette.py:147:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_cog` has no rule"
-  },
-  {
    "src": "tests/test_quick_palette.py:150:8",
    "node": "MethodCall",
    "rule": null,
@@ -371,18 +359,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_quick_palette.py:154:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_quick_palette.py:154:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_cog` has no rule"
   },
   {
    "src": "tests/test_quick_palette.py:158:8",
@@ -449,18 +425,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_quick_palette.py:176:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_quick_palette.py:176:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_cog` has no rule"
   },
   {
    "src": "tests/test_quick_palette.py:177:15",
@@ -657,16 +621,34 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_quick_palette.py:153:14",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_quick_palette.py:175:14",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

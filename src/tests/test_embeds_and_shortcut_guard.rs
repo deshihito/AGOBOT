@@ -26,7 +26,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2030,10 +2030,10 @@ impl SharedEmbedFactoryTest {
         );
     }
     pub fn test_each_cog_we_matches_its_base_color(&mut self) {
-        // UNIMPLEMENTED: project import `core.vc.music.common` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:18:8)
+        use crate::core::support::embeds::we as music_we;
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:19:8)
         // UNIMPLEMENTED: project import `core.vc.karaoke.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:20:8)
-        // UNIMPLEMENTED: project import `core.vc.rec.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:21:8)
+        use crate::core::support::embeds::we as rec_we;
         // UNIMPLEMENTED: project import `core.vc.transcription.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:22:8)
         // UNIMPLEMENTED: project import `core.vc.voicechanger.entry` has unresolved symbol(s): we (tests/test_embeds_and_shortcut_guard.py:23:8)
         todo!(

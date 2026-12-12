@@ -30,7 +30,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2431,6 +2431,7 @@ fn __xlate_assert_count_eq(
 pub use crate::core::support::guild_registry::GuildRegistry;
 // UNIMPLEMENTED: project import `core.support.guild_registry` has unresolved symbol(s): count_recent_joins (tests/test_guild_history.py:14:0)
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub rows: Option<Value>,
     pub set_calls: Vec<Value>,
@@ -2441,17 +2442,19 @@ impl FakeKV {
             rows: None,
             set_calls: Vec::new(),
         };
-        __this.rows = Some(serde_json::json!(
-            ({
-                let __v = (rows).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.rows = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (rows).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this.set_calls = vec![];
         __this
     }
@@ -2565,7 +2568,7 @@ impl GuildHistoryTest {
     pub async fn test_record_event_appends_joined(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "テスト鯖", 7), "joined")).await;
+        (registry.record_event(fake_guild(123, "テスト鯖", 7), "joined".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((history.set_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2591,7 +2594,7 @@ impl GuildHistoryTest {
     pub async fn test_record_event_removed_keeps_history(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "サーバー", 42), "removed")).await;
+        (registry.record_event(fake_guild(123, "サーバー", 42), "removed".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((history.set_calls).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2618,7 +2621,7 @@ impl GuildHistoryTest {
     pub async fn test_record_event_ignores_unknown_event(&mut self) {
         let mut history = FakeKV::new(serde_json::Value::Null);
         let mut registry = GuildRegistry::new(FakeKV::new(serde_json::Value::Null), history);
-        (registry.record_event(fake_guild(123, "サーバー", 42), "exploded")).await;
+        (registry.record_event(fake_guild(123, "サーバー", 42), "exploded".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 history

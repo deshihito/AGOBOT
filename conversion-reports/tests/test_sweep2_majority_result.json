@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 100,
- "full": 82,
+ "full": 86,
  "partial": 7,
  "unsupported": [
   {
@@ -17,30 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Majority` has no rule"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:22:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_player` has no rule"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:23:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit` has no rule"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:24:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit` has no rule"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:25:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit` has no rule"
   },
   {
    "src": "tests/test_sweep2_majority_result.py:34:65",

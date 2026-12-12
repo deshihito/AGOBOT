@@ -2,9 +2,9 @@
  "source": "tests/test_vc_split_entries.py",
  "from": "python",
  "to": "rust",
- "total": 505,
- "full": 395,
- "partial": 36,
+ "total": 510,
+ "full": 401,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_vc_split_entries.py:18:0",
@@ -235,18 +235,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_vc_split_entries.py:181:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:181:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_dispatch` has no rule"
-  },
-  {
    "src": "tests/test_vc_split_entries.py:182:8",
    "node": "MethodCall",
    "rule": null,
@@ -257,12 +245,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:190:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_split_entries.py:196:4",
@@ -561,6 +543,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_vc_split_entries.py:187:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -571,6 +559,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_vc_split_entries.py:190:22",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_vc_split_entries.py:222:16",

@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1916,7 +1916,8 @@ pub use crate::tests::test_all_commands::USER_ID;
 
 // project import `core.game.guess.cog` resolved via crate::
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): MAX_CLEAR, ClearCog (tests/test_guess_clear.py:23:0)
+pub use crate::core::support::clear::cog::MAX_CLEAR;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ClearCog (tests/test_guess_clear.py:23:0)
 
 // UNIMPLEMENTED: function `run` has unannotated parameter(s): coro (tests/test_guess_clear.py:26:0)
 
@@ -1924,7 +1925,214 @@ pub use crate::tests::test_all_commands::USER_ID;
 
 // UNIMPLEMENTED: function `make_interaction` has unannotated parameter(s): bot (tests/test_guess_clear.py:42:0)
 
-// UNIMPLEMENTED: class GuessTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_guess_clear.py:60:0)
+pub struct GuessTest {
+    pub __base: __XlateTestCase,
+    pub db: FakeDBAPI,
+    pub patch: Option<Value>,
+    pub bot: Option<Value>,
+    pub cog: Option<Value>,
+}
+impl GuessTest {
+    pub fn new() -> Self {
+        let mut __this = Self {
+            __base: __XlateTestCase::new(),
+            db: crate::tests::test_all_commands::FakeDBAPI::new(),
+            patch: None,
+            bot: None,
+            cog: None,
+        };
+        __this
+    }
+    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
+        let mut __errs: Vec<(String, String)> = Vec::new();
+        while let Some(__cleanup) = self.__base.cleanups.pop() {
+            match __cleanup {
+                __XlateCleanup::Named(__name) => {
+                    let __res: Result<(), (String, String)> = match __name.as_str() {
+                        "setUp" => __xlate_catch(|| {
+                            self.setUp();
+                        }),
+                        "set_balance" => __xlate_catch(|| {
+                            self.set_balance(todo!("UNIMPLEMENTED: cleanup method argument"));
+                        }),
+                        "balance" => __xlate_catch(|| {
+                            self.balance();
+                        }),
+                        "history" => __xlate_catch(|| {
+                            self.history();
+                        }),
+                        "play" => __xlate_catch(|| {
+                            self.play(
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                                todo!("UNIMPLEMENTED: cleanup method argument"),
+                            );
+                        }),
+                        "test_zero_balance_cannot_bet_even_if_it_would_win" => {
+                            __xlate_catch(|| {
+                                self.test_zero_balance_cannot_bet_even_if_it_would_win();
+                            })
+                        }
+                        "test_new_user_without_row_cannot_bet" => __xlate_catch(|| {
+                            self.test_new_user_without_row_cannot_bet();
+                        }),
+                        "test_loss_deducts_one_and_a_half_times" => __xlate_catch(|| {
+                            self.test_loss_deducts_one_and_a_half_times();
+                        }),
+                        "test_win_adds_two_point_eight_times" => __xlate_catch(|| {
+                            self.test_win_adds_two_point_eight_times();
+                        }),
+                        "test_bet_above_balance_is_rejected" => __xlate_catch(|| {
+                            self.test_bet_above_balance_is_rejected();
+                        }),
+                        "test_bet_whose_loss_exceeds_balance_is_rejected" => __xlate_catch(|| {
+                            self.test_bet_whose_loss_exceeds_balance_is_rejected();
+                        }),
+                        "test_non_positive_bet_is_rejected" => __xlate_catch(|| {
+                            self.test_non_positive_bet_is_rejected();
+                        }),
+                        "test_balance_never_goes_negative_when_it_drops_during_the_game" => {
+                            __xlate_catch(|| {
+                                self.test_balance_never_goes_negative_when_it_drops_during_the_game();
+                            })
+                        }
+                        "test_update_failure_is_reported_not_silent" => __xlate_catch(|| {
+                            self.test_update_failure_is_reported_not_silent();
+                        }),
+                        _ => Ok(()),
+                    };
+                    if let Err(__e) = __res {
+                        __errs.push(__e);
+                    }
+                }
+                __XlateCleanup::Closure(mut __f) => {
+                    if let Err(__e) = __xlate_catch(|| __f()) {
+                        __errs.push(__e);
+                    }
+                }
+            }
+        }
+        __errs
+    }
+    pub fn setUp(&mut self) {
+        self.db = FakeDBAPI::new();
+        self.patch = Some(serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)")));
+        self.patch.start();
+        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
+        self.bot = Some(serde_json::json!(commands.Bot()));
+        self.cog = Some(serde_json::json!(guess_module.Guess(self.bot)));
+    }
+    pub fn set_balance<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `set_balance` has unannotated parameter `balance`")
+    }
+    // UNIMPLEMENTED: return type of `balance` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:72:4)
+    // UNIMPLEMENTED: return type of `history` cannot be determined uniquely from its return statements (tests/test_guess_clear.py:75:4)
+    pub fn play<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
+        todo!("UNIMPLEMENTED: method `play` has unannotated parameter `bet`")
+    }
+    pub fn test_zero_balance_cannot_bet_even_if_it_would_win(&mut self) {
+        self.set_balance(0);
+        let (mut sent, mut played) = self.play(1000000, 1, 1);
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_new_user_without_row_cannot_bet(&mut self) {
+        let (mut sent, mut played) = self.play(10, 1, 1);
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_loss_deducts_one_and_a_half_times(&mut self) {
+        self.set_balance(100);
+        let (mut sent, mut played) = self.play(10, 1, 2);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_win_adds_two_point_eight_times(&mut self) {
+        self.set_balance(100);
+        let (mut sent, mut played) = self.play(10, 3, 3);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_bet_above_balance_is_rejected(&mut self) {
+        self.set_balance(50);
+        let (mut sent, mut played) = self.play(51, 1, 1);
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+    }
+    pub fn test_bet_whose_loss_exceeds_balance_is_rejected(&mut self) {
+        self.set_balance(100);
+        let (mut sent, mut played) = self.play(68, 1, 1);
+        todo!(
+            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let (mut sent, mut played) = self.play(67, 1, 2);
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_non_positive_bet_is_rejected(&mut self) {
+        self.set_balance(100);
+        for bet in (0, -5).into_iter() {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (sent, played) escape into enclosing scope (tests/test_guess_clear.py:135:12)
+        }
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+    }
+    pub fn test_balance_never_goes_negative_when_it_drops_during_the_game(&mut self) {
+        self.set_balance(100);
+        let mut original = self.cog._apply_delta;
+        // UNIMPLEMENTED: function `spend_first` has unannotated parameter(s): user_id, delta, won (tests/test_guess_clear.py:145:8)
+        self.cog._apply_delta = spend_first;
+        let (mut sent, mut played) = self.play(60, 1, 2);
+        todo!(
+            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        );
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+    }
+    pub fn test_update_failure_is_reported_not_silent(&mut self) {
+        self.set_balance(100);
+        self.cog._apply_delta = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
+        let (mut sent, mut played) = self.play(10, 1, 2);
+        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+    }
+}
 
 pub struct ClearTest {
     pub __base: __XlateTestCase,
@@ -2020,13 +2228,13 @@ impl ClearTest {
         );
     }
     pub fn test_rejected_without_manage_messages(&mut self) {
-        let mut interaction = self.invoke(5, discord.Permissions());
+        let mut interaction = self.invoke(5, discord.Permissions(), (), ());
         interaction.channel.purge.assert_not_awaited();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_allowed_with_manage_messages(&mut self) {
-        let mut interaction = self.invoke(5, discord.Permissions());
+        let mut interaction = self.invoke(5, discord.Permissions(), (), ());
         interaction.channel.purge.assert_awaited_once();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2037,16 +2245,16 @@ impl ClearTest {
         );
     }
     pub fn test_amount_is_capped(&mut self) {
-        for amount in (0, -1, MAX_CLEAR + 1, 10000) {
+        for amount in (0, -1, MAX_CLEAR + 1, 10000).into_iter() {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction) escape into enclosing scope (tests/test_guess_clear.py:201:12)
         }
-        let mut interaction = self.invoke(MAX_CLEAR, discord.Permissions());
+        let mut interaction = self.invoke(MAX_CLEAR, discord.Permissions(), (), ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_bot_without_permission_gets_friendly_message(&mut self) {
-        let mut interaction = self.invoke(5, discord.Permissions());
+        let mut interaction = self.invoke(5, discord.Permissions(), discord.Permissions(), ());
         interaction.channel.purge.assert_not_awaited();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -2059,7 +2267,7 @@ impl ClearTest {
             ))(),
             "Missing Permissions",
         );
-        let mut interaction = self.invoke(5, discord.Permissions());
+        let mut interaction = self.invoke(5, discord.Permissions(), (), todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2091,17 +2299,33 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_guess_clear",
-                    &[(
-                        "ClearTest",
-                        &[
-                            "test_allowed_with_manage_messages",
-                            "test_amount_is_capped",
-                            "test_bot_without_permission_gets_friendly_message",
-                            "test_command_is_hidden_from_members_without_manage_messages",
-                            "test_forbidden_during_purge_gets_friendly_message",
-                            "test_rejected_without_manage_messages",
-                        ],
-                    )],
+                    &[
+                        (
+                            "GuessTest",
+                            &[
+                                "test_balance_never_goes_negative_when_it_drops_during_the_game",
+                                "test_bet_above_balance_is_rejected",
+                                "test_bet_whose_loss_exceeds_balance_is_rejected",
+                                "test_loss_deducts_one_and_a_half_times",
+                                "test_new_user_without_row_cannot_bet",
+                                "test_non_positive_bet_is_rejected",
+                                "test_update_failure_is_reported_not_silent",
+                                "test_win_adds_two_point_eight_times",
+                                "test_zero_balance_cannot_bet_even_if_it_would_win",
+                            ],
+                        ),
+                        (
+                            "ClearTest",
+                            &[
+                                "test_allowed_with_manage_messages",
+                                "test_amount_is_capped",
+                                "test_bot_without_permission_gets_friendly_message",
+                                "test_command_is_hidden_from_members_without_manage_messages",
+                                "test_forbidden_during_purge_gets_friendly_message",
+                                "test_rejected_without_manage_messages",
+                            ],
+                        ),
+                    ],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_guess_clear");
                 }
@@ -2706,6 +2930,912 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_rejected_without_manage_messages (tests.test_guess_clear.ClearTest.test_rejected_without_manage_messages)", "tests.test_guess_clear.ClearTest.test_rejected_without_manage_messages", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+            }
+            if (__xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_balance_never_goes_negative_when_it_drops_during_the_game",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_bet_above_balance_is_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_bet_whose_loss_exceeds_balance_is_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_loss_deducts_one_and_a_half_times",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_new_user_without_row_cannot_bet",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_non_positive_bet_is_rejected",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_update_failure_is_reported_not_silent",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_win_adds_two_point_eight_times",
+            ) || __xlate_test_selected(
+                &__ut_opts,
+                "tests.test_guess_clear",
+                "GuessTest",
+                "test_zero_balance_cannot_bet_even_if_it_would_win",
+            )) && !__ut_result.should_stop()
+            {
+                let __ut_class_skip: Option<String> = None;
+                let mut __ut_class_ok = true;
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_balance_never_goes_negative_when_it_drops_during_the_game",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_balance_never_goes_negative_when_it_drops_during_the_game (tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_balance_never_goes_negative_when_it_drops_during_the_game (tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game)", "tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id = "tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case
+                                    .test_balance_never_goes_negative_when_it_drops_during_the_game(
+                                    );
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_balance_never_goes_negative_when_it_drops_during_the_game (tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game)", "tests.test_guess_clear.GuessTest.test_balance_never_goes_negative_when_it_drops_during_the_game", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_bet_above_balance_is_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_bet_above_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_bet_above_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected)", "tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_bet_above_balance_is_rejected();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_bet_above_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected)", "tests.test_guess_clear.GuessTest.test_bet_above_balance_is_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_bet_whose_loss_exceeds_balance_is_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_bet_whose_loss_exceeds_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_bet_whose_loss_exceeds_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected)", "tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id = "tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_bet_whose_loss_exceeds_balance_is_rejected();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_bet_whose_loss_exceeds_balance_is_rejected (tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected)", "tests.test_guess_clear.GuessTest.test_bet_whose_loss_exceeds_balance_is_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_loss_deducts_one_and_a_half_times",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_loss_deducts_one_and_a_half_times (tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_loss_deducts_one_and_a_half_times (tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times)", "tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id = "tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_loss_deducts_one_and_a_half_times();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_loss_deducts_one_and_a_half_times (tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times)", "tests.test_guess_clear.GuessTest.test_loss_deducts_one_and_a_half_times", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_new_user_without_row_cannot_bet",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_new_user_without_row_cannot_bet (tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_new_user_without_row_cannot_bet (tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet)", "tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_new_user_without_row_cannot_bet();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_new_user_without_row_cannot_bet (tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet)", "tests.test_guess_clear.GuessTest.test_new_user_without_row_cannot_bet", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_non_positive_bet_is_rejected",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_non_positive_bet_is_rejected (tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_non_positive_bet_is_rejected (tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected)", "tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_non_positive_bet_is_rejected();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_non_positive_bet_is_rejected (tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected)", "tests.test_guess_clear.GuessTest.test_non_positive_bet_is_rejected", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_update_failure_is_reported_not_silent",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_update_failure_is_reported_not_silent (tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_update_failure_is_reported_not_silent (tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent)", "tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id = "tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_update_failure_is_reported_not_silent();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_update_failure_is_reported_not_silent (tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent)", "tests.test_guess_clear.GuessTest.test_update_failure_is_reported_not_silent", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_win_adds_two_point_eight_times",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_win_adds_two_point_eight_times (tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_win_adds_two_point_eight_times (tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times)", "tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id =
+                            "tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times"
+                                .to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_win_adds_two_point_eight_times();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_win_adds_two_point_eight_times (tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times)", "tests.test_guess_clear.GuessTest.test_win_adds_two_point_eight_times", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
+                    }
+                }
+                if __ut_class_ok
+                    && !__ut_result.should_stop()
+                    && __xlate_test_selected(
+                        &__ut_opts,
+                        "tests.test_guess_clear",
+                        "GuessTest",
+                        "test_zero_balance_cannot_bet_even_if_it_would_win",
+                    )
+                {
+                    let __ut_skip: Option<String> = __ut_class_skip.clone();
+                    __ut_result.start_test("test_zero_balance_cannot_bet_even_if_it_would_win (tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win)");
+                    if let Some(__ut_reason) = __ut_skip {
+                        __ut_result.finish_test("test_zero_balance_cannot_bet_even_if_it_would_win (tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win)", "tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win", "skip", "", &__ut_reason, &[], &[]);
+                    } else {
+                        let mut __ut_case = GuessTest::new();
+                        __ut_case.__base.test_id = "tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win".to_string();
+                        let mut __ut_outcome: &str = "ok";
+                        let mut __ut_body = String::new();
+                        let mut __ut_skip_reason = String::new();
+                        let mut __ut_setup_ok = true;
+                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
+                        let __ut_res = __xlate_catch(|| {
+                            __ut_case.setUp();
+                        });
+                        if let Err((__kind, __msg)) = __ut_res {
+                            if __xlate_is_skip(&__kind) {
+                                __ut_outcome = "skip";
+                                __ut_skip_reason = __msg;
+                            } else {
+                                __ut_outcome = "error";
+                                __ut_body = __xlate_exc_body(&__kind, &__msg);
+                            }
+                        }
+                        if __ut_outcome != "ok" {
+                            __ut_setup_ok = false;
+                        }
+                        if __ut_setup_ok {
+                            if __ut_outcome != "ok" {
+                                __ut_setup_ok = false;
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_res = __xlate_catch(|| {
+                                __ut_case.test_zero_balance_cannot_bet_even_if_it_would_win();
+                            });
+                            if let Err((__kind, __msg)) = __ut_res {
+                                if __xlate_is_skip(&__kind) {
+                                    __ut_outcome = "skip";
+                                    __ut_skip_reason = __msg;
+                                } else if __kind == "AssertionError" {
+                                    __ut_outcome = "fail";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                } else {
+                                    __ut_outcome = "error";
+                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
+                                }
+                            }
+                        }
+                        if __ut_setup_ok {
+                            let __ut_saved_outcome = __ut_outcome;
+                            let __ut_saved_body = __ut_body.clone();
+                            let __ut_saved_skip = __ut_skip_reason.clone();
+                            __ut_outcome = "ok";
+                            __ut_body = String::new();
+                            if __ut_outcome == "ok" {}
+                            if __ut_outcome == "error" {
+                                __ut_extra.push((
+                                    "error".to_string(),
+                                    __ut_body.clone(),
+                                    String::new(),
+                                ));
+                            } else if __ut_outcome == "skip" {
+                                __ut_extra.push((
+                                    "skip".to_string(),
+                                    String::new(),
+                                    __ut_skip_reason.clone(),
+                                ));
+                            }
+                            __ut_outcome = __ut_saved_outcome;
+                            __ut_body = __ut_saved_body;
+                            __ut_skip_reason = __ut_saved_skip;
+                        }
+                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
+                        for (__kind, __msg) in __ut_cleanup_errs {
+                            __ut_extra.push((
+                                "error".to_string(),
+                                __xlate_exc_body(&__kind, &__msg),
+                                String::new(),
+                            ));
+                        }
+                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
+                        __ut_result.finish_test("test_zero_balance_cannot_bet_even_if_it_would_win (tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win)", "tests.test_guess_clear.GuessTest.test_zero_balance_cannot_bet_even_if_it_would_win", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

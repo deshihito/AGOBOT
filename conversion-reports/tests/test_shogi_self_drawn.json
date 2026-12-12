@@ -2,9 +2,9 @@
  "source": "tests/test_shogi_self_drawn.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 25,
- "partial": 10,
+ "total": 165,
+ "full": 141,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_shogi_self_drawn.py:21:0",
@@ -31,10 +31,40 @@
    "reason": "function `_has_red` has unannotated parameter(s): img"
   },
   {
-   "src": "tests/test_shogi_self_drawn.py:39:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.TestCase is not supported in v1"
+   "src": "tests/test_shogi_self_drawn.py:48:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:49:20",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:55:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:56:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:66:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_draw_piece` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:71:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,6 +85,30 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:44:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:45:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:46:16",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_shogi_self_drawn.py:65:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_shogi_self_drawn.py:15:20",

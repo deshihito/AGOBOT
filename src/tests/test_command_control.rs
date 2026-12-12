@@ -35,7 +35,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1930,6 +1930,7 @@ pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, check, get_settings, guard, guard_message, is_manager, mode_blocks, normalize_settings (tests/test_command_control.py:23:0)
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub data: Value,
 }
@@ -2249,6 +2250,7 @@ impl CheckTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub sent: Vec<Value>,
 }
@@ -2266,6 +2268,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeInteraction {
     pub guild_id: i64,
     pub user: Option<Value>,
@@ -2650,7 +2653,8 @@ impl GuardMessageTest {
     }
     pub async fn test_deny_blocks_each_message_trigger(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        for action_id in (IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID) {
+        for action_id in (IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID).into_iter()
+        {
             // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_command_control.py:249:12)
         }
     }

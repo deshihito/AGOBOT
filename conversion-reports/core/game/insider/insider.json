@@ -2,9 +2,9 @@
  "source": "core/game/insider/insider.py",
  "from": "python",
  "to": "rust",
- "total": 323,
- "full": 303,
- "partial": 10,
+ "total": 321,
+ "full": 301,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/insider/insider.py:15:0",
@@ -43,12 +43,6 @@
    "reason": "method `lower` has no rule"
   },
   {
-   "src": "core/game/insider/insider.py:44:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "core/game/insider/insider.py:45:30",
    "node": "MethodCall",
    "rule": null,
@@ -79,6 +73,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/insider/insider.py:44:21",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   },
   {
    "src": "core/game/insider/insider.py:51:37",

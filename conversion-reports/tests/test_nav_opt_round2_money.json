@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 89,
- "full": 68,
+ "full": 69,
  "partial": 4,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_round2_money.py:12:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS"
-  },
   {
    "src": "tests/test_nav_opt_round2_money.py:15:8",
    "node": "Call",

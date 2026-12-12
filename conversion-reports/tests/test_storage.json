@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 47,
  "full": 27,
- "partial": 12,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_storage.py:15:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_storage.py:21:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
   },
   {
    "src": "tests/test_storage.py:22:8",
@@ -97,6 +91,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "tests/test_storage.py:21:19",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_storage.py:12:20",

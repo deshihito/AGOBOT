@@ -25,7 +25,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1913,7 +1913,11 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_static_footers.py:22:0)
 
-// UNIMPLEMENTED: import `game_fakes` has no Rust mapping (tests/test_static_footers.py:24:0)
+pub use crate::tests::game_fakes::FakeChannel;
+pub use crate::tests::game_fakes::FakeGuild;
+pub use crate::tests::game_fakes::FakeInteraction;
+pub use crate::tests::game_fakes::FakeMember;
+// UNIMPLEMENTED: project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, real_sleep (tests/test_static_footers.py:24:0)
 
 pub use crate::tests::test_all_commands::USER_ID;
 // UNIMPLEMENTED: project import `tests.test_all_commands` has unresolved symbol(s): fake_interaction (tests/test_static_footers.py:25:0)
@@ -2104,9 +2108,9 @@ impl UnoLobbyFooterTest {
         __errs
     }
     pub async fn test_recruit_embed_has_no_footer(&mut self) {
-        let mut guild = FakeGuild();
-        let mut channel = FakeChannel(200, guild);
-        let mut host = FakeMember(1, guild);
+        let mut guild = FakeGuild::new(1);
+        let mut channel = FakeChannel::new(200, guild, "game".to_string());
+        let mut host = FakeMember::new(1, guild, ());
         let mut cog = uno.Uno(FakeBot(channel));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_static_footers.py:84:8)
     }

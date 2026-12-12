@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 162,
  "full": 114,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_globalvc_watchdog.py:13:0",
@@ -53,12 +53,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:43:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:43:12",
@@ -253,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_globalvc_watchdog.py:43:40",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:16:20",

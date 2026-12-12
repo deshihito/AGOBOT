@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2491,17 +2491,20 @@ impl BuildSnapshotTest {
     pub fn test_top_n_cut(&mut self) {
         let mut exp_rows = (0..TOP_N + 10)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| exp_row(1000 + i, 100 - i, 1))
+            .iter()
+            .map(|i| exp_row(1000 + *i, 100 - *i, 1))
             .collect::<Vec<_>>();
         let mut names = (0..TOP_N + 10)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| (1000 + i, format!("u{}", i)))
+            .iter()
+            .map(|i| (1000 + *i, format!("u{}", *i)))
             .collect::<std::collections::HashMap<_, _>>();
         let mut snapshot = build_snapshot(exp_rows, vec![], names);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((snapshot["exp"]).len() as i64) as i128),
+            __XlatePyVal::Int((TOP_N) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2607,8 +2610,8 @@ impl BestRtaRowsTest {
     pub fn test_limit_and_bad_rows(&mut self) {
         let mut rows = (0..5)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|i| event(1000 + i, 100 + i, ()))
+            .iter()
+            .map(|i| event(1000 + *i, 100 + *i, ()))
             .collect::<Vec<_>>();
         rows.insert(
             0,

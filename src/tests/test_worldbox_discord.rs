@@ -36,7 +36,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -421,23 +421,26 @@ pub const CID2: &str = "333333333333333333";
 
 pub const GLOBAL_CID: &str = "444444444444444444";
 
+#[derive(Debug)]
 pub struct FakeKV {
     pub records: Option<Value>,
 }
 impl FakeKV {
     pub fn new(records: Value) -> Self {
         let mut __this = Self { records: None };
-        __this.records = Some(serde_json::json!(
-            ({
-                let __v = (records).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.records = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (records).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this
     }
     pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
@@ -460,7 +463,19 @@ pub fn test_build_directory_entry_caps_and_global() {
             ("name".to_string(), "global-chat"),
         ]),
     ];
-    channels += (0..150).collect::<Vec<i64>>().into_iter().map(|i| HashMap::from([("id".to_string(), format!("9000000000000000{}", todo!("UNIMPLEMENTED: f-string format spec `02d` on a value whose type is not statically known is unsupported"))), ("name".to_string(), format!("ch{}", i))])).collect::<Vec<_>>();
+    channels += (0..150)
+        .collect::<Vec<i64>>()
+        .iter()
+        .map(|i| {
+            HashMap::from([
+                (
+                    "id".to_string(),
+                    format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d")),
+                ),
+                ("name".to_string(), format!("ch{}", *i)),
+            ])
+        })
+        .collect::<Vec<_>>();
     let mut entry = wd.build_directory_entry(
         channels,
         std::collections::HashSet::from([GLOBAL_CID.to_string()]),

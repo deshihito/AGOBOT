@@ -60,7 +60,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -287,7 +287,7 @@ impl __XlateLock {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/hub/game_restore.py:50:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -370,7 +370,16 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> GameRestoreStore {
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/game/hub/game_restore.py:203:4)
+    let __lock_0 = {
+        let __l = __data__store_lock();
+        __l.acquire();
+        __l
+    };
+    if __global__store().lock().unwrap().clone().is_none() {
+        *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+    }
+    return __global__store().lock().unwrap().clone().unwrap();
+    __lock_0.release();
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/hub/game_restore.py:209:0)
@@ -380,9 +389,9 @@ pub fn get_store() -> GameRestoreStore {
 pub fn clear_session(game_id: String, channel_id: i64) -> bool {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_1: Option<bool> = None;
-        let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_0 =
+        let mut __try_ret_2: Option<bool> = None;
+        let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_1 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 let mut store = get_store();
                 store.set_entry(game_id, (channel_id as i64), ());
@@ -390,10 +399,10 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
                 return Some(true);
                 None
             }));
-        match __try_res_0 {
+        match __try_res_1 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_1 = __r;
+                    __try_ret_2 = __r;
                 } else {
                 }
             }
@@ -401,33 +410,33 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 __data_logger().warning(&format!("game_restore: {} (channel {}) のスナップショット削除に失敗しました", game_id, channel_id));
                                 return Some(false);
                                 None
                             },
                         ));
-                        match __h_res_3 {
+                        match __h_res_4 {
                             Ok(__hr) => {
-                                __try_ret_1 = __hr;
+                                __try_ret_2 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_2 = Some(__hp);
+                                __try_pend_3 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 } else {
-                    __try_pend_2 = Some(__payload);
+                    __try_pend_3 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_2 {
+        if let Some(__p) = __try_pend_3 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_1 {
+        if let Some(__v) = __try_ret_2 {
             return __v;
         }
     }
@@ -439,17 +448,17 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
 pub fn flush_store() -> bool {
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<bool> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_6: Option<bool> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 return Some(get_store().flush());
                 None
             }));
-        match __try_res_4 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -457,7 +466,7 @@ pub fn flush_store() -> bool {
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "Exception") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<bool> {
                                 __data_logger().warning(&format!(
                                     "{}",
@@ -467,26 +476,26 @@ pub fn flush_store() -> bool {
                                 None
                             },
                         ));
-                        match __h_res_7 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_6 {
             return __v;
         }
     }

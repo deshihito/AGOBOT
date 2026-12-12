@@ -22,7 +22,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -646,7 +646,13 @@ pub fn _start_run(
     let mut run_id = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
     let mut state =
         serde_json::json!({ "id": run_id, "status": "running", "log": vec![], "result": () });
-    // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/ui.py:27:4)
+    let __lock_0 = {
+        let __l = __data__RUNS_LOCK();
+        __l.acquire();
+        __l
+    };
+    // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/ui.py:28:8)
+    __lock_0.release();
     fn _log(line: String) {
         state
             .get("log")
@@ -657,11 +663,18 @@ pub fn _start_run(
     fn _work() {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_1: Option<()> = None;
-            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 =
+            let mut __try_ret_2: Option<()> = None;
+            let mut __try_pend_3: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_1 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                    let mut profile = cfg.profile(profile_name) || cfg.main;
+                    let mut profile = {
+                        let __v = (cfg.profile(profile_name)).clone();
+                        if __v.is_some() {
+                            __v
+                        } else {
+                            cfg.main
+                        }
+                    };
                     let mut runner = AgentRunner(cfg, project);
                     let mut result = runner.run(task, profile);
                     state["result"] = serde_json::json!(result
@@ -675,10 +688,10 @@ pub fn _start_run(
                     state["status"] = serde_json::json!("done");
                     None
                 }));
-            match __try_res_0 {
+            match __try_res_1 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_1 = __r;
+                        __try_ret_2 = __r;
                     } else {
                     }
                 }
@@ -686,7 +699,7 @@ pub fn _start_run(
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "Exception") {
-                            let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<()> {
                                     let exc: String = __exc.msg.clone();
                                     state["status"] = serde_json::json!("failed");
@@ -697,26 +710,26 @@ pub fn _start_run(
                                     None
                                 },
                             ));
-                            match __h_res_3 {
+                            match __h_res_4 {
                                 Ok(__hr) => {
-                                    __try_ret_1 = __hr;
+                                    __try_ret_2 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_2 = Some(__hp);
+                                    __try_pend_3 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_2 = Some(__payload);
+                            __try_pend_3 = Some(__payload);
                         }
                     } else {
-                        __try_pend_2 = Some(__payload);
+                        __try_pend_3 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_2 {
+            if let Some(__p) = __try_pend_3 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_1 {
+            if let Some(__v) = __try_ret_2 {
                 return;
             }
         }
@@ -738,17 +751,17 @@ pub fn serve(cfg: HarnessConfig, cfg_path: &PathBuf, project: &PathBuf, port: i6
     println!("{}", "Ctrl+C to stop.");
     {
         __xlate_install_exc_hook();
-        let mut __try_ret_5: Option<()> = None;
-        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-        let __try_res_4 =
+        let mut __try_ret_6: Option<()> = None;
+        let mut __try_pend_7: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_5 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 server.serve_forever();
                 None
             }));
-        match __try_res_4 {
+        match __try_res_5 {
             Ok(__r) => {
                 if __r.is_some() {
-                    __try_ret_5 = __r;
+                    __try_ret_6 = __r;
                 } else {
                 }
             }
@@ -756,29 +769,29 @@ pub fn serve(cfg: HarnessConfig, cfg_path: &PathBuf, project: &PathBuf, port: i6
                 if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                     let __exc = __exc.clone();
                     if __xlate_exc_matches(&__exc, "KeyboardInterrupt") {
-                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                        let __h_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<()> { None },
                         ));
-                        match __h_res_7 {
+                        match __h_res_8 {
                             Ok(__hr) => {
-                                __try_ret_5 = __hr;
+                                __try_ret_6 = __hr;
                             }
                             Err(__hp) => {
-                                __try_pend_6 = Some(__hp);
+                                __try_pend_7 = Some(__hp);
                             }
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_7 = Some(__payload);
                     }
                 } else {
-                    __try_pend_6 = Some(__payload);
+                    __try_pend_7 = Some(__payload);
                 }
             }
         }
-        if let Some(__p) = __try_pend_6 {
+        if let Some(__p) = __try_pend_7 {
             std::panic::resume_unwind(__p);
         }
-        if let Some(__v) = __try_ret_5 {
+        if let Some(__v) = __try_ret_6 {
             return;
         }
     }

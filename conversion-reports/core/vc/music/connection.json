@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 117,
- "full": 74,
+ "full": 75,
  "partial": 14,
  "unsupported": [
   {
@@ -113,12 +113,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
-  },
-  {
-   "src": "core/vc/music/connection.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.music.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/music/connection.py:42:4",
@@ -253,6 +247,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `re` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/music/connection.py:36:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/music/connection.py:38:0",

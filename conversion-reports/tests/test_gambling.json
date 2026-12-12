@@ -2,9 +2,9 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 373,
- "full": 277,
- "partial": 18,
+ "total": 3063,
+ "full": 2605,
+ "partial": 167,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:28:0",
@@ -43,220 +43,988 @@
    "reason": "function _slot_session: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_gambling.py:95:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gambling.py:96:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:98:8",
+   "src": "tests/test_gambling.py:124:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:126:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:127:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:129:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:131:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:137:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:138:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:139:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:121:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:140:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:134:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:141:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:146:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:142:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:155:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:143:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:166:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:149:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:177:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:150:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:196:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:151:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:209:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:152:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:221:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:160:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:231:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:161:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:240:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:162:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:250:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:163:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:264:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:169:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:279:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:170:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:290:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:171:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:301:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:172:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:312:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:173:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:321:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:174:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:331:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:185:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:341:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:186:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:353:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:187:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:369:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:188:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:382:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:189:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:394:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:190:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:408:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:191:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:420:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:193:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:430:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:201:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:440:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:202:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:451:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:203:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:470:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:204:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:479:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:206:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:497:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:214:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:510:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:215:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:216:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:218:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:226:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:227:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:228:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:234:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:235:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:236:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:237:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:243:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:244:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:245:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:246:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:247:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:258:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:259:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:260:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:261:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:268:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:269:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:270:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:282:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:283:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:285:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:287:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:293:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:294:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:295:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:296:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:297:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:298:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:304:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:305:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:306:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:307:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:308:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:309:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:317:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:318:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:327:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:328:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:336:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:337:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:338:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:346:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:347:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:348:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `user_state` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:349:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:350:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:359:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:360:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:361:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:362:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:363:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:364:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:374:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:375:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:376:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:377:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:378:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `spin_slot` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:379:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:385:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:386:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:387:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_cashout` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:388:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:389:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:391:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:396:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:397:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_cashout` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:398:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:399:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:412:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:413:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:414:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:415:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:417:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:423:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:424:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `blackjack_hit` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:425:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:426:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:427:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:433:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:434:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `blackjack_hit` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:435:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:436:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:437:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:443:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:444:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `blackjack_stand` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:445:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:446:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:447:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:448:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:454:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:455:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `blackjack_stand` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:456:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:457:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:458:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_blackjack` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:459:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `blackjack_stand` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:460:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:461:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:473:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:474:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:475:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:476:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:482:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:484:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:486:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:488:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `play_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:500:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start_double` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:501:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:502:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `flush` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:503:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `GamblingStore` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:504:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `session` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:505:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:506:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:507:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:521:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `orphaned_refunds` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:523:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:524:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:525:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:526:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:527:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:538:4",
@@ -277,76 +1045,250 @@
    "reason": "method `_cog` has unannotated parameter `wallet`"
   },
   {
-   "src": "tests/test_gambling.py:570:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:573:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:579:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:574:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:592:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:576:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:604:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:583:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:614:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:584:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:633:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:586:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:653:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:587:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:664:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:596:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:675:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:597:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:684:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:598:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:696:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:608:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:704:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:610:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_spin` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:618:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:620:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:621:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:622:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_cashout` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:623:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:637:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:640:38",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:647:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_cashout` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:657:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:658:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_go` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:659:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:661:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:668:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:670:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_stand` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:671:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:678:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:679:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:681:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:688:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:689:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:691:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:692:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:699:34",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_dice` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:700:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:716:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:716:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:719:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_refund_orphaned` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:722:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:724:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_refund_orphaned` has no rule"
   },
   {
    "src": "tests/test_gambling.py:742:4",
@@ -385,64 +1327,400 @@
    "reason": "method `_cog` has unannotated parameter `wallet`"
   },
   {
-   "src": "tests/test_gambling.py:805:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:809:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:827:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:810:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gambling.py:852:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:813:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:868:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:815:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:884:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:822:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:915:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:823:26",
+   "node": "JoinedStr",
+   "rule": "py-fstring",
+   "reason": "f-string format spec `+,` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "tests/test_gambling.py:932:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:824:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gambling.py:952:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:832:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:972:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:833:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_gambling.py:991:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_gambling.py:836:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:837:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:843:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:847:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:848:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:849:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:856:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_slot_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:857:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:860:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:861:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:864:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:875:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:875:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `GamblingCog` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:876:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:876:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:888:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_double_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:889:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:892:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:893:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:903:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:904:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:906:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:907:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:910:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:911:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:912:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:918:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:921:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:921:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BetModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:924:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:925:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:929:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:936:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute_blackjack_start` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:937:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:939:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:941:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:942:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:946:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:947:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:948:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:949:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:956:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:959:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:959:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:964:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:965:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:975:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:978:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "tests/test_gambling.py:978:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotStartModal` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:981:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_submit` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:982:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:986:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:987:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:988:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_gambling.py:994:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_gambling.py:997:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `on_timeout` has no rule"
+  },
+  {
+   "src": "tests/test_gambling.py:999:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:1013:12",
@@ -519,6 +1797,486 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
+   "src": "tests/test_gambling.py:121:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:121:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:134:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:146:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:146:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:155:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:155:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:166:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:166:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:177:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:177:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:196:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:196:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:209:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:209:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:221:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:221:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:231:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:231:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:240:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:240:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:250:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:250:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:264:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:264:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:279:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:279:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:290:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:290:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:301:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:301:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:312:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:312:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:321:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:321:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:331:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:331:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:341:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:341:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:353:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:353:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:369:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:369:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:382:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:382:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:394:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:394:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:408:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:408:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:420:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:420:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:430:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:430:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:440:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:440:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:451:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:451:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:470:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:470:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:479:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:479:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:497:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:497:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:510:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:510:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:522:22",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_gambling.py:534:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -529,6 +2287,222 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gambling.py:570:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:570:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:571:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:579:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:579:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:580:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:592:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:592:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:593:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:604:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:604:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:605:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:614:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:614:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:615:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:633:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:633:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:634:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:653:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:653:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:654:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:664:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:664:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:665:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:675:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:675:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:676:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:684:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:684:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:685:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:696:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:696:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:697:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:704:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:704:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:705:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gambling.py:732:0",
@@ -547,6 +2521,198 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_gambling.py:805:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:805:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:806:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:827:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:827:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:828:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:852:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:852:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:853:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:868:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:868:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:874:53",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:884:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:884:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:885:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:915:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:915:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:916:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:932:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:932:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:933:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:952:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:952:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:953:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:972:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:972:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:973:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:991:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gambling.py:991:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_gambling.py:992:33",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_gambling.py:998:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tests/test_gambling.py:1011:17",

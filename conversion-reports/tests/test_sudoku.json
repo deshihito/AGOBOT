@@ -2,8 +2,8 @@
  "source": "tests/test_sudoku.py",
  "from": "python",
  "to": "rust",
- "total": 85,
- "full": 55,
+ "total": 84,
+ "full": 56,
  "partial": 6,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_sudoku.py:16:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (puzzle, r, c, solution) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (r, puzzle, solution, c) escape into enclosing scope"
   },
   {
    "src": "tests/test_sudoku.py:28:12",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `generate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sudoku.py:33:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_sudoku.py:34:17",
@@ -107,12 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `generate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sudoku.py:53:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "tests/test_sudoku.py:54:18",

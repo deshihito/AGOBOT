@@ -2,9 +2,9 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 21,
- "partial": 1,
+ "total": 674,
+ "full": 578,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_game_hub.py:6:0",
@@ -15,8 +15,8 @@
   {
    "src": "tests/test_game_hub.py:8:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, choose, fast_time, press, real_sleep"
   },
   {
    "src": "tests/test_game_hub.py:26:0",
@@ -43,10 +43,442 @@
    "reason": "function `embed_size_ok` has unannotated parameter(s): testcase, embed"
   },
   {
-   "src": "tests/test_game_hub.py:52:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_game_hub.py:58:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.GameHub` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:59:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `jinrou.JinrouCog` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:60:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `wordwolf.CustomWordWolf` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:61:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `uno.Uno` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:62:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `doubt.Doubt` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:63:35",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `NGWord` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:64:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shiritori.OdaiShiritori` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:65:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `janken.Janken` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:66:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `wordle.Wordle` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:67:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `shinkei.Shinkei` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:68:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `babanuki.Babanuki` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:69:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `guess.Guess` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:70:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `flash.FlashMentalArithmetic` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:71:36",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `daifugo.Daifugo` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:78:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `callback` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:80:35",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:81:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `embed` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:83:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `open_detail` has unannotated parameter `game_id`"
+  },
+  {
+   "src": "tests/test_game_hub.py:102:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:103:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:105:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (key, command, heading) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_game_hub.py:122:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:126:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `game.game_select_pages` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:128:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_game_hub.py:129:54",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:132:16",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:134:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:137:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:138:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:142:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (inter, rules, message, back, labels, back_panel) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_game_hub.py:164:59",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:169:56",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:170:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:171:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:173:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:174:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:175:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:180:94",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:180:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:186:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:188:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:190:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:191:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:193:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `start_jinrou_for_end` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "tests/test_game_hub.py:199:4",
+   "node": "Function",
+   "rule": "py-stdlib-unittest",
+   "reason": "method `plain_member` has unannotated parameter `user_id`"
+  },
+  {
+   "src": "tests/test_game_hub.py:206:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_game_hub.py:221:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:222:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:224:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:228:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:229:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:233:12",
+   "node": "With",
+   "rule": "py-stdlib-unittest",
+   "reason": "variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope"
+  },
+  {
+   "src": "tests/test_game_hub.py:242:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:244:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:246:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:247:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:248:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:249:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:253:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_hub.py:262:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:266:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_hub.py:277:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:278:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:283:52",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "tests/test_game_hub.py:284:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `choose` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:285:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:286:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tests/test_game_hub.py:289:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:290:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_game_hub.py:297:15",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "tests/test_game_hub.py:302:8",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "tests/test_game_hub.py:305:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `press` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_game_hub.py:306:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -55,6 +487,102 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_game_hub.py:73:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `open_hub` inferred as `FakeMessage`"
+  },
+  {
+   "src": "tests/test_game_hub.py:104:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:126:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:129:21",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_game_hub.py:131:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:135:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:136:21",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_game_hub.py:141:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:162:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:164:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_game_hub.py:169:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "tests/test_game_hub.py:178:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:180:18",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_game_hub.py:205:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:232:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_game_hub.py:283:19",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
   }
  ],
  "llm_filled": 0,

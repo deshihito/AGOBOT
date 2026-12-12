@@ -2,8 +2,8 @@
  "source": "tests/test_support.py",
  "from": "python",
  "to": "rust",
- "total": 950,
- "full": 750,
+ "total": 966,
+ "full": 769,
  "partial": 60,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "tests/test_support.py:6:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AUTO_REACT_SECTION, AutoReactSettingsView, BINJOU_SECTION, EmojiBinjouView, MESSAGE_LOG_SECTION, MODERATION_LOG_SECTION, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, THINKING_SECTION, VC_LOG_SECTION, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
+   "reason": "project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings"
   },
   {
    "src": "tests/test_support.py:19:4",
@@ -421,12 +421,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_support.py:229:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support.py:240:8",
    "node": "With",
    "rule": "py-with",
@@ -587,18 +581,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support.py:330:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_support.py:330:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_event` has no rule"
   },
   {
    "src": "tests/test_support.py:332:8",

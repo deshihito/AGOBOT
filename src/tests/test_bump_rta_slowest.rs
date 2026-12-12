@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2373,6 +2373,12 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): BumpRta (tests/test_bump_rta_slowest.py:6:0)
 
+pub fn __data_T0() -> &'static __XlateDatetime {
+    static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateDatetime::new(2026, 11, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc())))
+}
+
+#[derive(Debug)]
 pub struct FakeResponse {
     pub data: Option<Value>,
 }
@@ -2384,6 +2390,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeQuery {
     pub filters: Value,
     pub orders: Vec<Value>,
@@ -2400,7 +2407,8 @@ impl FakeQuery {
             op: String::new(),
             payload: None,
         };
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_bump_rta_slowest.py:18:8)
+        __this.db = db;
+        __this.table = table;
         __this.filters = serde_json::json!({});
         __this.orders = vec![];
         __this.limit_n = None;
@@ -2434,11 +2442,14 @@ impl FakeQuery {
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_slowest.py:53:4)
 }
 
+#[derive(Debug)]
 pub struct FakeRpcCall {}
 impl FakeRpcCall {
     pub fn new(db: Value, name: Value, params: Value) -> Self {
         let mut __this = Self {};
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_bump_rta_slowest.py:59:8)
+        __this.db = db;
+        __this.name = name;
+        __this.params = params;
         __this
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_slowest.py:61:4)
@@ -2582,7 +2593,7 @@ impl WorstRecordingTest {
     pub async fn test_worst_updates_independently_of_best(&mut self) {
         let mut db = FakeDb::new(false);
         let mut cog = make_cog(db);
-        (self.record(cog, db)).await;
+        (self.record(cog, db, __data_T0(), 90, "111")).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &db.tables
@@ -2625,7 +2636,14 @@ impl WorstRecordingTest {
             self.__base.long_message,
             None,
         );
-        (self.record(cog, db)).await;
+        (self.record(
+            cog,
+            db,
+            ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0))),
+            30,
+            "112",
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &db.tables
@@ -2668,7 +2686,14 @@ impl WorstRecordingTest {
             self.__base.long_message,
             None,
         );
-        (self.record(cog, db)).await;
+        (self.record(
+            cog,
+            db,
+            ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 6, 0))),
+            150,
+            "113",
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &db.tables
@@ -2742,7 +2767,7 @@ impl WorstRecordingTest {
     pub async fn test_worst_rpc_failure_does_not_break_recording(&mut self) {
         let mut db = FakeDb::new(true);
         let mut cog = make_cog(db);
-        (self.record(cog, db)).await;
+        (self.record(cog, db, __data_T0(), 90, "111")).await;
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &db.tables
@@ -2897,8 +2922,8 @@ impl SlowestLeaderboardTest {
     pub async fn test_local_slowest_is_descending(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 150000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -2934,8 +2959,8 @@ impl SlowestLeaderboardTest {
     pub async fn test_local_fastest_board_unchanged(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -2968,9 +2993,9 @@ impl SlowestLeaderboardTest {
     pub async fn test_global_slowest_uses_max_per_user_and_type(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 200000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "bump", "elapsed_ms": 120000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "bump", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -2997,11 +3022,11 @@ impl SlowestLeaderboardTest {
     pub async fn test_me_slowest(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 150000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() })
         ]);
         db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 200000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 5000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 5000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut embed, mut png) = (board_embed(
@@ -3034,7 +3059,7 @@ impl SlowestLeaderboardTest {
     pub async fn test_leaderboard_sends_image_board(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let mut interaction = make_interaction(321);
@@ -3171,10 +3196,10 @@ impl EntryBoardTest {
     pub async fn test_local_fastest_pools_service_entries(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "vote", "elapsed_ms": 42000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "bump", "elapsed_ms": 1000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "vote", "elapsed_ms": 42000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "999", "user_id": "111", "event_type": "bump", "elapsed_ms": 1000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -3207,9 +3232,9 @@ impl EntryBoardTest {
     pub async fn test_local_slowest_pools_service_entries(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 90000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 150000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "dcafe", "elapsed_ms": 120000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 150000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "222", "event_type": "dcafe", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -3236,10 +3261,10 @@ impl EntryBoardTest {
     pub async fn test_global_entries_group_attempts_per_user_and_type(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "up", "elapsed_ms": 200000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "vote", "elapsed_ms": 120000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "up", "elapsed_ms": 200000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "1", "user_id": "222", "event_type": "vote", "elapsed_ms": 120000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut title, mut data) = (board_rows(
@@ -3290,12 +3315,12 @@ impl EntryBoardTest {
         // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_bump_rta_slowest.py:405:8)
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "111", "event_type": "up", "elapsed_ms": 30000, "completed_at": __data_T0().isoformat() })
         ]);
         db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "1", "user_id": "111", "event_type": "bump", "elapsed_ms": 50000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "2", "user_id": "111", "event_type": "bump", "elapsed_ms": 80000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bump_rta_slowest.py:420:8)
@@ -3318,16 +3343,16 @@ impl EntryBoardTest {
     pub async fn test_me_lists_entries_per_service(&mut self) {
         let mut db = FakeDb::new(false);
         db.tables["bump_rta_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 40000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "up", "elapsed_ms": 25000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 40000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "up", "elapsed_ms": 25000, "completed_at": __data_T0().isoformat() })
         ]);
         db.tables["bump_rta_worst_records"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 90000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "vote", "elapsed_ms": 180000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "bump", "elapsed_ms": 90000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "456", "user_id": "321", "event_type": "vote", "elapsed_ms": 180000, "completed_at": __data_T0().isoformat() })
         ]);
         db.tables["bump_rta_events"] = serde_json::json!(vec![
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "dicoall", "elapsed_ms": 8000, "completed_at": T0.isoformat() }),
-            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 300000, "completed_at": T0.isoformat() })
+            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "dicoall", "elapsed_ms": 8000, "completed_at": __data_T0().isoformat() }),
+            serde_json::json!({ "guild_id": "999", "user_id": "321", "event_type": "bump", "elapsed_ms": 300000, "completed_at": __data_T0().isoformat() })
         ]);
         let mut cog = make_cog(db);
         let (mut embed, mut png) = (board_embed(
@@ -3386,7 +3411,6 @@ impl EntryBoardTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut T0 = __XlateDatetime::new(2026, 11, 1, 0, 0, 0, 0, Some(__XlateTimezone::utc()));
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

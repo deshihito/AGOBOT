@@ -38,6 +38,36 @@ fn __xlate_fmt_f64(__v: f64) -> String {
         __s
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -181,7 +211,7 @@ impl __XlateLogger {
 
 // UNIMPLEMENTED: project import `core.support.api_retry` has unresolved symbol(s): run_with_retry (core/game/rta/types.py:15:0)
 
-// UNIMPLEMENTED: project import `core.game.rta.common` has unresolved symbol(s): * (core/game/rta/types.py:17:0)
+pub use crate::core::game::rta::common::*;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct _Reminder {
@@ -244,5 +274,5 @@ impl _Reminder {
 
 pub fn main() {
     let mut logger = __XlateLogger::new(&format!("{}", "cogs.disboard_rta"));
-    let mut _GONE = object();
+    let mut _GONE = __XlateObject::new();
 }

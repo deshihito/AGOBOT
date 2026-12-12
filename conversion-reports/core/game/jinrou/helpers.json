@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 25,
  "full": 11,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/jinrou/helpers.py:7:0",
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/jinrou/helpers.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.jinrou.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/game/jinrou/helpers.py:20:0",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/jinrou/helpers.py:19:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   }
  ],
  "llm_filled": 0,

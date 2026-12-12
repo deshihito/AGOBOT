@@ -2,16 +2,10 @@
  "source": "core/general/ai_ui.py",
  "from": "python",
  "to": "rust",
- "total": 66,
- "full": 54,
- "partial": 1,
+ "total": 60,
+ "full": 47,
+ "partial": 2,
  "unsupported": [
-  {
-   "src": "core/general/ai_ui.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/ai_ui.py:10:0",
    "node": "Class",
@@ -21,8 +15,14 @@
   {
    "src": "core/general/ai_ui.py:54:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .owner_view attribute is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:54:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .direction attribute is unsupported"
   },
   {
    "src": "core/general/ai_ui.py:58:4",
@@ -45,14 +45,20 @@
   {
    "src": "core/general/ai_ui.py:196:8",
    "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .user_id attribute is unsupported"
   },
   {
-   "src": "core/general/ai_ui.py:198:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_reasoning_effort` has no rule"
+   "src": "core/general/ai_ui.py:196:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .model_id attribute is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:196:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .efforts attribute is unsupported"
   },
   {
    "src": "core/general/ai_ui.py:201:4",
@@ -65,15 +71,15 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `create` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/general/ai_ui.py:232:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_reasoning_effort` has no rule"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/ai_ui.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/general/ai_ui.py:231:4",
    "node": "Function",

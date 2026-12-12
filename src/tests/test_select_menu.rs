@@ -23,7 +23,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -126,6 +126,36 @@ fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
         }
     }
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2010,13 +2040,18 @@ impl SelectMenuTest {
         __errs
     }
     pub fn test_chess_uses_numbered_select(&mut self) {
-        let mut view = ChessMoveView((), object(), vec![("1", (0, 0)), ("2", (0, 1))], "source");
+        let mut view = ChessMoveView(
+            (),
+            __XlateObject::new(),
+            vec![("1", (0, 0)), ("2", (0, 1))],
+            "source",
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_othello_uses_numbered_select(&mut self) {
-        let mut view = OthelloMoveView((), object(), legal_moves(new_board(), WHITE));
+        let mut view = OthelloMoveView((), __XlateObject::new(), legal_moves(new_board(), WHITE));
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 view.selects[0 as usize]
@@ -2029,7 +2064,7 @@ impl SelectMenuTest {
         );
     }
     pub fn test_shogi_uses_numbered_select(&mut self) {
-        let mut view = ShogiMoveView((), object(), vec![("1", (0, 0))]);
+        let mut view = ShogiMoveView((), __XlateObject::new(), vec![("1", (0, 0))]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2041,8 +2076,13 @@ impl SelectMenuTest {
         )]);
         let mut labels = (0..35)
             .collect::<Vec<i64>>()
-            .into_iter()
-            .map(|index| (format!("{}", index), (__pymod(index, 9), __pymod(index, 9))))
+            .iter()
+            .map(|index| {
+                (
+                    format!("{}", *index),
+                    (__pymod(*index, 9), __pymod(*index, 9)),
+                )
+            })
             .collect::<Vec<_>>();
         let mut view = ShogiMoveView((), session, labels);
         __xlate_assert_eq(
@@ -2060,7 +2100,7 @@ impl SelectMenuTest {
                     .map(|item| getattr(item, "label", ""))
                     .collect::<Vec<_>>()
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json(__pyv_1))
+                    .map(|__pyv_1| __XlatePyVal::Str(__pyv_1.to_string()))
                     .collect(),
             ),
             self.__base.long_message,

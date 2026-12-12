@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1928,7 +1928,8 @@ impl HelpActionIntegrationTest {
         __errs
     }
     pub fn test_every_action_mapped_exactly_once(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP, panel_action_lines (tests/test_nav_opt_help.py:8:8)
+        use crate::core::help::help::cog::panel_action_lines;
+        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): ACTION_CATEGORY_MAP (tests/test_nav_opt_help.py:8:8)
         // project import `core.general` resolved via crate::
         let mut total = ACTION_CATEGORY_MAP
             .into_iter()
@@ -1949,13 +1950,13 @@ impl HelpActionIntegrationTest {
         );
     }
     pub fn test_economy_lists_market_with_route(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): panel_action_lines (tests/test_nav_opt_help.py:17:8)
-        let mut lines = panel_action_lines("economy");
+        use crate::core::help::help::cog::panel_action_lines;
+        let mut lines = panel_action_lines("economy".to_string());
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 lines
-                    .into_iter()
-                    .any(|line| *line.contains(&"市場") && *line.contains(&"/general")),
+                    .iter()
+                    .any(|line| *line.contains("市場") && *line.contains("/general")),
             ),
             self.__base.long_message,
             None,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 51,
- "full": 39,
+ "full": 40,
  "partial": 7,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function read_json: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/data_paths.py:82:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add` has no rule"
   },
   {
    "src": "core/support/data_paths.py:91:0",

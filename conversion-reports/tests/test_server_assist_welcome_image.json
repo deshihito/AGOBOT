@@ -2,7 +2,7 @@
  "source": "tests/test_server_assist_welcome_image.py",
  "from": "python",
  "to": "rust",
- "total": 307,
+ "total": 306,
  "full": 263,
  "partial": 19,
  "unsupported": [
@@ -22,7 +22,7 @@
    "src": "tests/test_server_assist_welcome_image.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `tests.test_server_assist` has unresolved symbol(s): FakeGuild, FakeMember"
+   "reason": "project import `tests.test_server_assist` has unresolved symbol(s): FakeMember"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:24:0",
@@ -95,12 +95,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:165:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:165:18",

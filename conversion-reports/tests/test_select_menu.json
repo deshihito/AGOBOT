@@ -2,9 +2,9 @@
  "source": "tests/test_select_menu.py",
  "from": "python",
  "to": "rust",
- "total": 115,
- "full": 91,
- "partial": 4,
+ "total": 113,
+ "full": 89,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_select_menu.py:4:0",
@@ -37,12 +37,6 @@
    "reason": "unknown function `ChessMoveView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_select_menu.py:12:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_select_menu.py:13:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -53,12 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `OthelloMoveView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_select_menu.py:16:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_select_menu.py:16:47",
@@ -83,12 +71,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ShogiMoveView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_select_menu.py:20:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_select_menu.py:21:8",
@@ -133,6 +115,24 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_select_menu.py:12:35",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_select_menu.py:16:37",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_select_menu.py:20:35",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_select_menu.py:24:18",

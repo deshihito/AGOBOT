@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -99,6 +99,15 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1887,13 +1896,17 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GENERAL_ACTIONS, GENERAL_GENRES, GeneralPanel, ShortcutRootPanel (tests/test_genre_descriptions.py:9:0)
+pub use crate::core::general::common::GENERAL_ACTIONS;
+pub use crate::core::general::common::GENERAL_GENRES;
+// UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralPanel, ShortcutRootPanel (tests/test_genre_descriptions.py:9:0)
 
 // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): overview_embed (tests/test_genre_descriptions.py:10:0)
 
-// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VOICE_GENRES, VoicePanelView (tests/test_genre_descriptions.py:11:0)
+pub use crate::core::vc::common::VOICE_GENRES;
+// UNIMPLEMENTED: project import `cogs.vc` has unresolved symbol(s): VOICE_ACTIONS_BY_GENRE, VoicePanelView (tests/test_genre_descriptions.py:11:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportPanelView (tests/test_genre_descriptions.py:12:0)
+pub use crate::core::support::common::SUPPORT_GENRES;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE, SupportPanelView (tests/test_genre_descriptions.py:12:0)
 
 // project import `core.general` resolved via crate::
 
@@ -2032,38 +2045,146 @@ impl GenreDescriptionPolicyTest {
         __errs
     }
     pub fn test_general_genres(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "money")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "money"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "rta")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "rta"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "custom")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "custom"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "exp")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "exp"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("チャット・VC・generalのEXPとレベル".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "survival")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "survival"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("メンバーの安否・不在の検知".to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "zeta")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "zeta"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("ロールプレイ会話".to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "make_image")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "make_image"))
+                        }),
+                    0 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("画像作成".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &GENERAL_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "make_image")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("{:?}", "make_image"))
+                        }),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_support_genres(&mut self) {
@@ -2077,7 +2198,22 @@ impl GenreDescriptionPolicyTest {
         )
             .into_iter()
         {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    __xlate_str_index(
+                        &SUPPORT_GENRES
+                            .iter()
+                            .find(|(__k, _)| *__k == genre)
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))),
+                        1 as i64,
+                    )
+                    .to_string(),
+                ),
+                __XlatePyVal::Str("".to_string()),
+                self.__base.long_message,
+                Some(format!("{}", genre)),
+            );
         }
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2094,16 +2230,57 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_voice_genres(&mut self) {
         for genre in ("connection", "music", "studio", "trigger", "gvc_rooms").into_iter() {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Str(
+                    __xlate_str_index(
+                        &VOICE_GENRES
+                            .iter()
+                            .find(|(__k, _)| *__k == genre)
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", genre))),
+                        1 as i64,
+                    )
+                    .to_string(),
+                ),
+                __XlatePyVal::Str("".to_string()),
+                self.__base.long_message,
+                Some(format!("{}", genre)),
+            );
         }
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &VOICE_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "tts")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "tts"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("VOICEVOXによるテキスト読み上げ".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                __xlate_str_index(
+                    &VOICE_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == "effects")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "effects"))),
+                    1 as i64,
+                )
+                .to_string(),
+            ),
+            __XlatePyVal::Str("ボイスチェンジャー".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_genre_description_enumerates_action_labels(&mut self) {

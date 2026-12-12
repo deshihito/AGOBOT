@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 2534,
- "full": 2047,
- "partial": 59,
+ "total": 2702,
+ "full": 2366,
+ "partial": 73,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:26:0",
@@ -35,72 +35,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_check_png` has unannotated parameter `data`"
-  },
-  {
-   "src": "tests/test_miq_formats.py:68:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:68:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_manga_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:74:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:74:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_manga_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:78:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:78:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_music_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:84:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:84:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_music_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:85:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:85:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_music_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:89:15",
@@ -145,18 +79,6 @@
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_miq_formats.py:101:59",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_miq_formats.py:101:59",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_miq_formats.py:101:28",
    "node": "Slice",
    "rule": "py-slice",
@@ -175,18 +97,6 @@
    "reason": "module function `g.render_miq_line_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:113:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:113:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.MiqLineEntry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:118:24",
    "node": "Call",
    "rule": null,
@@ -209,18 +119,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_line_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:132:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:139:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:143:16",
@@ -397,30 +295,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:209:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:210:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:212:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -469,18 +343,6 @@
    "reason": "method `_check_png` has unannotated parameter `data`"
   },
   {
-   "src": "tests/test_miq_formats.py:252:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:252:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_news_png` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:257:14",
    "node": "MethodCall",
    "rule": null,
@@ -499,316 +361,16 @@
    "reason": "unknown function `bytes` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_miq_formats.py:259:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_miq_formats.py:259:57",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `range` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_miq_formats.py:259:28",
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tests/test_miq_formats.py:262:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:262:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_news_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:265:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:265:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_xpost_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:271:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:271:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_xpost_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:272:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:272:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_xpost_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:273:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:276:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:276:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_rpg_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:282:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:282:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_rpg_png` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:292:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_check_png` has unannotated parameter `data`"
-  },
-  {
-   "src": "tests/test_miq_formats.py:299:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:299:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_blueprint_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:308:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:308:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_blueprint_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:311:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:311:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pixel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:316:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:316:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pixel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:317:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:317:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pixel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:318:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:321:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:321:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_card_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:327:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:327:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_card_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:330:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:330:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_neon_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:335:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:335:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_dark_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:340:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:340:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_dark_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:343:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:343:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pop_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:350:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:350:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pastel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:355:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:355:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_ticket_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:363:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:363:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_ticket_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:364:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:364:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_ticket_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:369:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:369:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_note_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:374:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:374:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_note_png` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:378:8",
@@ -841,30 +403,6 @@
    "reason": "method `_pair_entry` has unannotated parameter `name`"
   },
   {
-   "src": "tests/test_miq_formats.py:409:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:409:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:410:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:410:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:412:24",
    "node": "Call",
    "rule": null,
@@ -889,42 +427,6 @@
    "reason": "module function `g.render_miq_pair_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:420:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:420:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:421:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:421:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:422:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:422:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:424:24",
    "node": "Call",
    "rule": null,
@@ -937,30 +439,6 @@
    "reason": "module function `g.render_miq_pair_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:428:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:428:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:429:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:429:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:431:24",
    "node": "Call",
    "rule": null,
@@ -971,30 +449,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_pair_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:435:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:435:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:436:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:436:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:439:12",
@@ -1013,30 +467,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_pair_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:444:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:444:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:445:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:445:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:447:30",
@@ -1105,42 +535,6 @@
    "reason": "module function `g.render_miq_versus_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:464:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:464:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:465:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:465:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:466:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:466:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:468:24",
    "node": "Call",
    "rule": null,
@@ -1153,30 +547,6 @@
    "reason": "module function `g.render_miq_versus_png` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:472:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:472:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:473:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:473:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:475:24",
    "node": "Call",
    "rule": null,
@@ -1187,30 +557,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_versus_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:479:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:479:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:480:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:480:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_pair_entry` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:483:12",
@@ -1229,126 +575,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.render_miq_versus_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:487:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:487:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_luxury_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:494:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:494:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_luxury_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:500:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:500:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_luxury_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:503:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:503:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_tate_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:509:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:509:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_tate_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:512:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:512:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_novel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:518:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:518:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_novel_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:521:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:521:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_glass_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:526:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:526:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_glass_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:529:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:529:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_glass_png` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:535:15",
@@ -1393,12 +619,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:567:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:569:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1435,28 +655,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:580:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:582:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:599:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:599:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_dark_png` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:604:4",
@@ -1484,12 +686,6 @@
   },
   {
    "src": "tests/test_miq_formats.py:631:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:634:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1717,18 +913,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:767:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:784:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
    "src": "tests/test_miq_formats.py:796:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -1739,18 +923,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `g.miq_collect_line_chain` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:805:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:806:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:807:8",
@@ -1843,12 +1015,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:874:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:879:8",
    "node": "Try",
    "rule": "py-try-var-escape",
@@ -1885,7 +1051,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:897:8",
+   "src": "tests/test_miq_formats.py:901:12",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
@@ -1915,12 +1081,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:949:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:953:16",
    "node": "Call",
    "rule": null,
@@ -1937,24 +1097,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:961:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:961:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_pop_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:964:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:964:14",
@@ -1987,30 +1129,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:972:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:976:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:976:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `g.render_miq_png` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:979:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:979:14",
    "node": "MethodCall",
    "rule": null,
@@ -2027,18 +1145,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from g.MiqMixin is not supported in v1"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1019:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `tempfile.TemporaryDirectory` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1027:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cleanup` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:1033:4",
@@ -2269,18 +1375,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1104:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1104:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_target` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:1105:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -2329,10 +1423,10 @@
    "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
-   "src": "tests/test_miq_formats.py:1170:0",
-   "node": "Class",
+   "src": "tests/test_miq_formats.py:1178:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `bot` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `_miq_regenerate_file` has unannotated parameter `target`"
   },
   {
    "src": "tests/test_miq_formats.py:1184:4",
@@ -2413,46 +1507,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1232:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1237:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1237:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:1239:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_format` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1241:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1242:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1245:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:1246:8",
@@ -2471,18 +1529,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1255:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1255:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
   },
   {
    "src": "tests/test_miq_formats.py:1258:20",
@@ -2515,52 +1561,16 @@
    "reason": "method `NotFound` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:1271:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1271:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:1274:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_format` has no rule"
   },
   {
-   "src": "tests/test_miq_formats.py:1275:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1281:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1281:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_view` has no rule"
-  },
-  {
    "src": "tests/test_miq_formats.py:1284:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `handle_format` has no rule"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1285:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_miq_formats.py:1287:8",
@@ -2635,6 +1645,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_miq_formats.py:132:20",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_miq_formats.py:149:41",
@@ -2751,6 +1767,30 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_miq_formats.py:784:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_miq_formats.py:897:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_miq_formats.py:897:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_miq_formats.py:900:57",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_miq_formats.py:927:34",
    "node": "Call",
    "rule": "py-builtin-tuple",
@@ -2769,10 +1809,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_miq_formats.py:983:0",
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_miq_formats.py:1019:20",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
    "src": "tests/test_miq_formats.py:1029:4",
@@ -2809,6 +1861,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_miq_formats.py:1170:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_miq_formats.py:1175:75",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_miq_formats.py:1232:19",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   },
   {
    "src": "tests/test_miq_formats.py:23:15",

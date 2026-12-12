@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 301,
  "full": 263,
- "partial": 21,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/vc/tts.py:7:0",
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/vc/tts.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.common` has unresolved symbol(s): *"
   },
   {
    "src": "core/vc/tts.py:80:4",
@@ -169,6 +163,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/tts.py:27:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "core/vc/tts.py:29:0",

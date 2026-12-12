@@ -20,16 +20,6 @@
 //! 各 cog は import 時に ``patch_voice_recv_client()`` を呼ぶ（従来どおり）。
 //! この関数自体が冪等なので、何度呼ばれてもパッチはプロセス内で1回だけ適用される。
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -44,7 +34,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -125,6 +115,36 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -251,6 +271,16 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.vc.voice_recv_patch"))
 }
 
+pub fn __data__UNSET() -> &'static __XlateObject {
+    static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| __XlateObject::new())
+}
+
+pub fn __global__media_type_audio() -> &'static std::sync::Mutex<__XlateObject> {
+    static DATA: std::sync::OnceLock<std::sync::Mutex<__XlateObject>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::sync::Mutex::new(__data__UNSET()))
+}
+
 // UNIMPLEMENTED: function `_media_type_classes` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:41:0)
 
 // UNIMPLEMENTED: function `_media_type_candidates` has unannotated parameter(s): session (core/vc/voice_recv_patch.py:60:0)
@@ -261,7 +291,7 @@ pub const _DAVE_SILENCE_FRAME: &[u8] = vec![248u8, 255u8, 254u8];
 
 pub fn patch_voice_recv_client() {
     let mut vc_cls = voice_recv.VoiceRecvClient;
-    if __truthy(&getattr(vc_cls, "_dave_patch_applied", false)) {
+    if getattr(vc_cls, "_dave_patch_applied", false) {
         return;
     }
     vc_cls._dave_patch_applied = true;
@@ -326,8 +356,6 @@ pub fn main() {
                 return;
             }
         }
-        let mut _UNSET = object();
-        let mut _media_type_audio = _UNSET;
         // UNIMPLEMENTED: annotated assignment `_candidates_cache` has an unsupported type annotation (core/vc/voice_recv_patch.py:84:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {

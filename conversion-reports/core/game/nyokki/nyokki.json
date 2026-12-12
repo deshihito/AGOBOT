@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 157,
  "full": 127,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/nyokki/nyokki.py:26:0",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `parse_declaration` has unannotated parameter(s): text"
-  },
-  {
-   "src": "core/game/nyokki/nyokki.py:64:47",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
   },
   {
    "src": "core/game/nyokki/nyokki.py:85:4",
@@ -139,6 +133,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/nyokki/nyokki.py:64:47",
+   "node": "Call",
+   "rule": "py-stdlib-random",
+   "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
   },
   {
    "src": "core/game/nyokki/nyokki.py:65:20",

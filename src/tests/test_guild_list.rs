@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1958,8 +1958,8 @@ impl GuildListTest {
         let mut out = guild_list_messages(
             (0..100)
                 .collect::<Vec<i64>>()
-                .into_iter()
-                .map(|i| g(i, "サーバー" * 20, 1))
+                .iter()
+                .map(|i| g(*i, "サーバー" * 20, 1))
                 .collect::<Vec<_>>(),
         );
         __xlate_assert_cmp(

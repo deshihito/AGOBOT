@@ -2,9 +2,9 @@
  "source": "core/vc/transcription/buffer.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 13,
- "partial": 7,
+ "total": 418,
+ "full": 378,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/vc/transcription/buffer.py:3:0",
@@ -73,22 +73,112 @@
    "reason": "project import `core.vc.voice_media` has unresolved symbol(s): add_receive_sink, remove_receive_sink"
   },
   {
-   "src": "core/vc/transcription/buffer.py:30:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): *"
-  },
-  {
    "src": "core/vc/transcription/buffer.py:31:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.transcription.common` has unresolved symbol(s): BYTES_PER_FRAME, FRAME_SIZE"
   },
   {
-   "src": "core/vc/transcription/buffer.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `buffer` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/vc/transcription/buffer.py:42:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bytearray` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:43:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:43:38",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `deque` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:90:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:90:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `np.frombuffer` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:108:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:116:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:117:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:121:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bytes` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:121:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:126:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:129:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:131:31",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bytes` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:131:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `extend` has no rule"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:151:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `bytes` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:151:20",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:153:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clear` has no rule"
   },
   {
    "src": "core/vc/transcription/buffer.py:26:4",
@@ -139,6 +229,24 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:30:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:37:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/vc/transcription/buffer.py:115:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

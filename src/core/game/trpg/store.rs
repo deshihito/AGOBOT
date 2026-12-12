@@ -21,7 +21,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -248,7 +248,7 @@ impl __XlateLock {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: import `copy` has no Rust mapping (core/game/trpg/store.py:9:0)
+// import copy (mapped)
 
 // import json (mapped)
 
@@ -273,6 +273,7 @@ pub fn default_path() -> PathBuf {
     )
 }
 
+#[derive(Debug)]
 pub struct CharacterStore {
     pub _path: PathBuf,
     pub _lock: Option<Value>,
@@ -405,7 +406,16 @@ pub fn __data__store_lock() -> &'static std::sync::Arc<__XlateLock> {
 }
 
 pub fn get_store() -> CharacterStore {
-    // UNIMPLEMENTED: `with` context manager is unsupported (core/game/trpg/store.py:84:4)
+    let __lock_4 = {
+        let __l = __data__store_lock();
+        __l.acquire();
+        __l
+    };
+    if __global__store().lock().unwrap().clone().is_none() {
+        *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
+    }
+    return __global__store().lock().unwrap().clone().unwrap();
+    __lock_4.release();
 }
 
 // UNIMPLEMENTED: function `reset_store` has unannotated parameter(s): path (core/game/trpg/store.py:90:0)

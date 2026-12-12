@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 316,
  "full": 279,
- "partial": 6,
+ "partial": 7,
  "unsupported": [
-  {
-   "src": "core/general/meme.py:5:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `common` has unresolved symbol(s): *"
-  },
   {
    "src": "core/general/meme.py:6:0",
    "node": "Import",
@@ -194,6 +188,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/meme.py:5:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
   {
    "src": "core/general/meme.py:18:0",
    "node": "AnnAssign",

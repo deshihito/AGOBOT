@@ -2,8 +2,8 @@
  "source": "tests/test_sns_live.py",
  "from": "python",
  "to": "rust",
- "total": 224,
- "full": 187,
+ "total": 232,
+ "full": 197,
  "partial": 12,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `encode` has no rule"
-  },
-  {
-   "src": "tests/test_sns_live.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_live.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sns_live.py:77:8",

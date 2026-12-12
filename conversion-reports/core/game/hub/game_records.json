@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 90,
  "full": 43,
- "partial": 14,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/game/hub/game_records.py:16:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/game/hub/game_records.py:47:0",
    "node": "Function",
@@ -206,6 +200,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/hub/game_records.py:16:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/game/hub/game_records.py:17:0",
    "node": "Import",

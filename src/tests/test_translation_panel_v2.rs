@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1917,6 +1917,7 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub calls: Vec<(String, HashMap<String, Value>)>,
 }

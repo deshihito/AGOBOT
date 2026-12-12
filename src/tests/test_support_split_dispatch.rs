@@ -20,7 +20,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1967,7 +1967,8 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_support_split_dispatch.py:7:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog (tests/test_support_split_dispatch.py:13:0)
+pub use crate::core::support::common::SUPPORT_GENRES;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog (tests/test_support_split_dispatch.py:13:0)
 
 pub fn __data_NEW_VALUES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
@@ -2111,11 +2112,37 @@ impl RegistryShapeTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "boardnotify")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "boardnotify")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str("boardNotify".to_string()),
+                __XlatePyVal::Str("".to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                SUPPORT_GENRES
+                    .iter()
+                    .find(|(__k, _)| *__k == "sns")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "sns")))
+                    .to_string(),
+            ),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str("SNS通知".to_string()),
+                __XlatePyVal::Str("".to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut by_genre =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 40,
  "full": 27,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/shortcut_settings.py:4:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/shortcut_settings.py:15:0",
    "node": "Function",
@@ -62,6 +56,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/shortcut_settings.py:4:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/shortcut_settings.py:5:0",
    "node": "Import",

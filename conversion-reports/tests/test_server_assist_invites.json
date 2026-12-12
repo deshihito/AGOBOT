@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_invites.py",
  "from": "python",
  "to": "rust",
- "total": 79,
- "full": 58,
- "partial": 14,
+ "total": 101,
+ "full": 77,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_server_assist_invites.py:10:0",
@@ -37,10 +37,16 @@
    "reason": "method `permissions_for` has unannotated parameter `member`"
   },
   {
-   "src": "tests/test_server_assist_invites.py:50:0",
-   "node": "Class",
+   "src": "tests/test_server_assist_invites.py:57:23",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_server_assist_invites.py:59:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist_invites.py:71:0",
@@ -91,6 +97,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_invites.py:50:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist_invites.py:53:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist_invites.py:63:0",

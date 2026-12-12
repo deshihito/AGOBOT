@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2020,7 +2020,7 @@ impl MusicActivitySnapshotTest {
     }
     // UNIMPLEMENTED: return type of `make_state` cannot be determined uniquely from its return statements (tests/test_music_activity.py:30:4)
     pub fn test_playing_position_includes_elapsed_time_and_rate(&mut self) {
-        let mut snapshot = build_music_activity_snapshot(self.make_state());
+        let mut snapshot = build_music_activity_snapshot(self.make_state(serde_json::json!({})));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2047,7 +2047,9 @@ impl MusicActivitySnapshotTest {
         );
     }
     pub fn test_paused_position_does_not_advance(&mut self) {
-        let mut snapshot = build_music_activity_snapshot(self.make_state());
+        let mut snapshot = build_music_activity_snapshot(
+            self.make_state(HashMap::from([("is_paused".to_string(), true)])),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2067,7 +2069,10 @@ impl MusicActivitySnapshotTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut invalid = build_music_activity_snapshot(self.make_state());
+        let mut invalid = build_music_activity_snapshot(self.make_state(HashMap::from([(
+            "current_yt_page_url".to_string(),
+            "https://example.com/video",
+        )])));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2079,11 +2084,14 @@ impl MusicActivitySnapshotTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut loading = build_music_activity_snapshot(self.make_state());
+        let mut loading = build_music_activity_snapshot(self.make_state(serde_json::json!({})));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut bounded = build_music_activity_snapshot(self.make_state());
+        let mut bounded = build_music_activity_snapshot(self.make_state(HashMap::from([
+            ("elapsed_offset".to_string(), 400),
+            ("start_time".to_string(), 0),
+        ])));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -2,9 +2,9 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 740,
- "full": 580,
- "partial": 43,
+ "total": 755,
+ "full": 598,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
@@ -58,7 +58,7 @@
    "src": "tests/test_panel_recovery.py:27:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.panel` has unresolved symbol(s): SUPPORT_GENRES, SupportPanelView"
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
    "src": "tests/test_panel_recovery.py:30:0",
@@ -247,12 +247,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:146:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_panel_recovery.py:147:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -299,30 +293,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_interaction` has unannotated parameter(s): custom_id, done, type_"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:199:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:200:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:201:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:202:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_panel_recovery.py:205:24",
@@ -439,12 +409,6 @@
    "reason": "project import `core.support.panel_recovery.cog` has unresolved symbol(s): _live_callback_expected"
   },
   {
-   "src": "tests/test_panel_recovery.py:325:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_panel_recovery.py:330:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -481,58 +445,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:358:84",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_panel_recovery.py:360:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:366:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:367:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:368:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:369:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_panel_recovery.py:373:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `make_recovery` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:379:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:379:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
   },
   {
    "src": "tests/test_panel_recovery.py:381:8",
@@ -553,34 +475,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:390:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:390:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
-  },
-  {
    "src": "tests/test_panel_recovery.py:392:8",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:400:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:400:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
   },
   {
    "src": "tests/test_panel_recovery.py:404:18",
@@ -607,18 +505,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:419:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:419:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
-  },
-  {
    "src": "tests/test_panel_recovery.py:422:8",
    "node": "With",
    "rule": "py-with",
@@ -631,18 +517,6 @@
    "reason": "module function `discord.NotFound` has no rule"
   },
   {
-   "src": "tests/test_panel_recovery.py:435:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:435:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
-  },
-  {
    "src": "tests/test_panel_recovery.py:437:8",
    "node": "With",
    "rule": "py-with",
@@ -653,18 +527,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.HTTPException` has no rule"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:448:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:448:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
   },
   {
    "src": "tests/test_panel_recovery.py:450:8",
@@ -683,18 +545,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `discord.HTTPException` has no rule"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:463:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:463:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `make_recovery` has no rule"
   },
   {
    "src": "tests/test_panel_recovery.py:465:8",
@@ -849,6 +699,30 @@
    "reason": "return type of `catalog` inferred as `Option<Value>`"
   },
   {
+   "src": "tests/test_panel_recovery.py:199:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:200:24",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:201:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:202:23",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": "tests/test_panel_recovery.py:232:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -859,6 +733,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:325:35",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:338:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_panel_recovery.py:338:29",
@@ -873,6 +759,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_panel_recovery.py:343:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:343:29",
    "node": "DictLit",
    "rule": "py-dict",
@@ -883,6 +775,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:348:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_panel_recovery.py:348:29",
@@ -897,6 +795,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_panel_recovery.py:353:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:353:23",
    "node": "DictLit",
    "rule": "py-dict",
@@ -909,10 +813,52 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_panel_recovery.py:358:58",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:358:59",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:358:84",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:366:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:367:24",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:368:26",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:369:23",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:389:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_panel_recovery.py:389:29",
@@ -927,6 +873,18 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:399:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:399:29",
    "node": "DictLit",
    "rule": "py-dict",
@@ -939,6 +897,18 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:418:16",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_panel_recovery.py:418:29",
    "node": "DictLit",
    "rule": "py-dict",
@@ -949,6 +919,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_panel_recovery.py:432:12",

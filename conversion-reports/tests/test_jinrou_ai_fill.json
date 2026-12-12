@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 636,
- "full": 548,
+ "total": 649,
+ "full": 565,
  "partial": 23,
  "unsupported": [
   {
@@ -74,12 +74,6 @@
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:81:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -191,12 +185,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `parse_response` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:137:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:140:8",
@@ -374,18 +362,6 @@
   },
   {
    "src": "tests/test_jinrou_ai_fill.py:249:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:250:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:252:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

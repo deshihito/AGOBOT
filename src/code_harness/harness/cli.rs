@@ -16,7 +16,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -3495,7 +3495,7 @@ pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 
 pub fn _cmd_models(args: __XlateArgs) -> i64 {
-    let mut client = DeepAIClient::new((), 120.0);
+    let mut client = DeepAIClient::new(None, 120.0);
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:16:4)
     for m in free {
         println!("{}\t{}", m.get("id"), m.get("name"));

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 454,
- "full": 343,
- "partial": 8,
+ "full": 342,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_voicechanger.py:8:0",
@@ -499,18 +499,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_voicechanger.py:193:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_voicechanger.py:193:48",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_voicechanger.py:195:14",
    "node": "MethodCall",
    "rule": null,
@@ -559,12 +547,6 @@
    "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_voicechanger.py:213:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_voicechanger.py:215:14",
    "node": "Call",
    "rule": null,
@@ -587,12 +569,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `WaitAndConnectAudioSource` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_voicechanger.py:222:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `object` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_voicechanger.py:224:14",
@@ -663,16 +639,46 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_voicechanger.py:193:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:32",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:48",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": "tests/test_voicechanger.py:212:15",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_voicechanger.py:213:44",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
    "src": "tests/test_voicechanger.py:221:15",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:222:44",
+   "node": "Call",
+   "rule": "py-builtin-object",
+   "reason": "object() sentinel with identity equality; repr address differs"
   }
  ],
  "llm_filled": 0,

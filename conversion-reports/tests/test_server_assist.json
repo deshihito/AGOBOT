@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist.py",
  "from": "python",
  "to": "rust",
- "total": 486,
- "full": 364,
- "partial": 64,
+ "total": 505,
+ "full": 381,
+ "partial": 66,
  "unsupported": [
   {
    "src": "tests/test_server_assist.py:9:0",
@@ -28,7 +28,7 @@
    "src": "tests/test_server_assist.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SUPPORT_GENRES, SupportCog"
+   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, SupportCog"
   },
   {
    "src": "tests/test_server_assist.py:34:20",
@@ -43,10 +43,10 @@
    "reason": "method `permissions_for` has unannotated parameter `member`"
   },
   {
-   "src": "tests/test_server_assist.py:40:0",
-   "node": "Class",
+   "src": "tests/test_server_assist.py:49:4",
+   "node": "Function",
    "rule": "py-class-data",
-   "reason": "field `channel` has no usable type annotation (from the __init__ parameter)"
+   "reason": "method `get_channel` has unannotated parameter `channel_id`"
   },
   {
    "src": "tests/test_server_assist.py:53:0",
@@ -385,6 +385,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist.py:40:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_server_assist.py:45:18",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_server_assist.py:155:17",

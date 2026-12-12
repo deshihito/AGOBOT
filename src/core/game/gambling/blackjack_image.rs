@@ -65,7 +65,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -727,6 +727,16 @@ pub const _BACK_LINE: (i64, i64, i64) = (46, 140, 132);
 
 pub const _SUITS: (&str, &str, &str, &str) = ("spade", "heart", "diamond", "club");
 
+pub fn __data__RED_SUITS() -> &'static HashSet<String> {
+    static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        ("heart", "diamond")
+            .into_iter()
+            .copied()
+            .collect::<std::collections::HashSet<_>>()
+    })
+}
+
 pub const _OUTCOME_TEXT: &[(&str, &str)] = &[
     ("win", "勝ち"),
     ("lose", "負け"),
@@ -815,8 +825,8 @@ pub fn _hand_xs(count: i64) -> Vec<i64> {
     let mut start = __floordiv(BOARD_W - total_w, 2);
     (0..count)
         .collect::<Vec<i64>>()
-        .into_iter()
-        .map(|i| start + step * i)
+        .iter()
+        .map(|i| start + step * *i)
         .collect::<Vec<_>>()
 }
 
@@ -977,22 +987,4 @@ pub fn render_blackjack_png(
     buf.getvalue()
 }
 
-pub fn main() {
-    __xlate_install_exc_hook();
-    if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _RED_SUITS = ("heart", "diamond")
-            .into_iter()
-            .copied()
-            .collect::<std::collections::HashSet<_>>();
-    })) {
-        if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
-            if __e.msg.is_empty() {
-                eprintln!("{}", __e.kind);
-            } else {
-                eprintln!("{}: {}", __e.kind, __e.msg);
-            }
-            std::process::exit(1);
-        }
-        std::panic::resume_unwind(__payload);
-    }
-}
+fn main() {}

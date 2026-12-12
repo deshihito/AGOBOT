@@ -2,16 +2,10 @@
  "source": "core/general/action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 23,
+ "total": 24,
  "full": 10,
- "partial": 3,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/general/action_usage.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/action_usage.py:30:0",
    "node": "Function",
@@ -59,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `record_safely_in_background` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/action_usage.py:138:0",
-   "node": "AnnAssign",
-   "rule": "py-type-unsupported",
-   "reason": "annotated assignment `_background_tasks` has an unsupported type annotation"
   }
  ],
  "partial_notes": [
@@ -73,6 +61,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/action_usage.py:18:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/general/action_usage.py:19:0",
@@ -85,6 +79,18 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/action_usage.py:138:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `_background_tasks` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/action_usage.py:138:39",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

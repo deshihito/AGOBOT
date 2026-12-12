@@ -19,7 +19,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2490,7 +2490,7 @@ impl RatingShareWiringTest {
         let mut button = view
             .children
             .into_iter()
-            .filter(|item| getattr(item, "custom_id", ()).as_str() == Some("panel:game:rating"))
+            .filter(|item| getattr(item, "custom_id", ()) == "panel:game:rating")
             .map(|item| item)
             .into_iter()
             .next()
@@ -2598,7 +2598,7 @@ impl ExpStatusShareTest {
         let mut button = view
             .children
             .into_iter()
-            .filter(|item| getattr(item, "label", ()).as_str() == Some("公開で出す"))
+            .filter(|item| getattr(item, "label", ()) == "公開で出す")
             .map(|item| item)
             .into_iter()
             .next()
@@ -2689,7 +2689,7 @@ impl PublicRankingRefreshTest {
         let mut button = view
             .children
             .into_iter()
-            .filter(|item| getattr(item, "label", ()).as_str() == Some("更新"))
+            .filter(|item| getattr(item, "label", ()) == "更新")
             .map(|item| item)
             .into_iter()
             .next()

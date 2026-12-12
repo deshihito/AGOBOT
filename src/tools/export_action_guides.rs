@@ -34,7 +34,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -136,16 +136,25 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 pub fn _genre_meta(root: String) -> HashMap<String, (String, String)> {
     if root.as_str() == "general" {
-        // UNIMPLEMENTED: project import `core.general.entry` has unresolved symbol(s): GENERAL_GENRES (tools/export_action_guides.py:34:8)
-        return dict(GENERAL_GENRES);
+        use crate::core::general::common::GENERAL_GENRES;
+        return GENERAL_GENRES
+            .iter()
+            .map(|(__k, __v)| (__k.to_string(), __v.to_string()))
+            .collect::<std::collections::HashMap<String, String>>();
     }
     if root.as_str() == "support" {
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SUPPORT_GENRES (tools/export_action_guides.py:38:8)
-        return dict(SUPPORT_GENRES);
+        use crate::core::support::common::SUPPORT_GENRES;
+        return SUPPORT_GENRES
+            .iter()
+            .map(|(__k, __v)| (__k.to_string(), __v.to_string()))
+            .collect::<std::collections::HashMap<String, String>>();
     }
     if root.as_str() == "vc" {
         use crate::core::vc::common::VOICE_GENRES;
-        return dict(VOICE_GENRES);
+        return VOICE_GENRES
+            .iter()
+            .map(|(__k, __v)| (__k.to_string(), __v.to_string()))
+            .collect::<std::collections::HashMap<String, String>>();
     }
     if root.as_str() == "game" {
         return HashMap::from([(

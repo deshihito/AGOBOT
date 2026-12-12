@@ -33,7 +33,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -152,6 +152,36 @@ fn __xlate_time_sleep(secs: f64) {
     }
     std::thread::sleep(std::time::Duration::from_secs_f64(secs));
 }
+
+#[allow(dead_code)]
+#[derive(Clone)]
+struct __XlateObject(std::rc::Rc<()>);
+impl __XlateObject {
+    fn new() -> Self {
+        Self(std::rc::Rc::new(()))
+    }
+}
+impl PartialEq for __XlateObject {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl Eq for __XlateObject {}
+impl std::hash::Hash for __XlateObject {
+    fn hash<H: std::hash::Hasher>(&self, __state: &mut H) {
+        (std::rc::Rc::as_ptr(&self.0) as usize).hash(__state);
+    }
+}
+impl std::fmt::Debug for __XlateObject {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            __f,
+            "<object object at {:#x}>",
+            std::rc::Rc::as_ptr(&self.0) as usize
+        )
+    }
+}
+
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -2157,7 +2187,8 @@ pub use crate::core::general::shortcuts::ShortcutCommitButton;
 
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_panel_recovery.py:26:0)
 
-// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SUPPORT_GENRES, SupportPanelView (tests/test_panel_recovery.py:27:0)
+pub use crate::core::support::common::SUPPORT_GENRES;
+// UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_panel_recovery.py:27:0)
 
 // UNIMPLEMENTED: function `child_ids` has unannotated parameter(s): view (tests/test_panel_recovery.py:30:0)
 
@@ -2359,7 +2390,13 @@ impl CustomIdTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut no_guide = dict(entry);
+        let mut no_guide = {
+            let mut __d = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
+            if let serde_json::Value::Object(__m) = &mut __d {
+                __m.insert("guide".to_string(), serde_json::json!(""));
+            }
+            __d
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2383,6 +2420,7 @@ impl CustomIdTest {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeResponse {
     pub _done: bool,
     pub calls: Vec<(Vec<Value>, HashMap<String, Value>)>,
@@ -2406,6 +2444,7 @@ impl FakeResponse {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeBot {
     pub _cogs: Option<Value>,
 }
@@ -2429,6 +2468,7 @@ impl FakeBot {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeHelpCog {
     pub _catalog: Option<Value>,
 }
@@ -2588,7 +2628,7 @@ impl FallbackTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cogs = serde_json::json!({ "GeneralCog": object(), "VoiceHub": object(), "SupportCog": object(), "GameHub": object(), "HelpCog": FakeHelpCog::new(make_catalog()) });
+        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new(), "VoiceHub": __XlateObject::new(), "SupportCog": __XlateObject::new(), "GameHub": __XlateObject::new(), "HelpCog": FakeHelpCog::new(make_catalog()) });
         self.recovery = Some(serde_json::json!(
             panel_recovery.PanelRecoveryCog(FakeBot::new(self.cogs))
         ));
@@ -2749,7 +2789,7 @@ impl LiveCallbackExpectedTest {
     pub fn setUp(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): _live_callback_expected (tests/test_panel_recovery.py:322:8)
         self.expected = Some(serde_json::json!(_live_callback_expected));
-        self.cogs = serde_json::json!({ "GeneralCog": object() });
+        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new() });
     }
     pub fn test_no_connection_info_is_conservative(&mut self) {
         let mut interaction = make_store_interaction("panel:general:genre", ());
@@ -2762,26 +2802,59 @@ impl LiveCallbackExpectedTest {
         );
     }
     pub fn test_item_with_dead_view_means_dead(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]))]) });
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]),
+            )]),
+        )]);
         let mut interaction = make_store_interaction("panel:general:genre", ());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_finished_view_means_dead(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(live_view(true)))]))]) });
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::json!(live_view(true)),
+                )]),
+            )]),
+        )]);
         let mut interaction = make_store_interaction("panel:general:genre", ());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_live_view_means_expected(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(live_view(false)))]))]) });
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::json!(live_view(false)),
+                )]),
+            )]),
+        )]);
         let mut interaction = make_store_interaction("panel:general:genre", ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_persistent_bucket_is_checked(&mut self) {
-        let mut views = serde_json::json!({ (): HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(live_view(false)))]))]) });
+        let mut views = HashMap::from([(
+            (),
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::json!(live_view(false)),
+                )]),
+            )]),
+        )]);
         let mut interaction = make_store_interaction("panel:general:genre", ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
@@ -2789,7 +2862,7 @@ impl LiveCallbackExpectedTest {
         let mut bot = StoreBot::new(
             self.cogs,
             serde_json::json!({}),
-            serde_json::json!({ __XlatePattern::new(&"panel:.*"): object() }),
+            HashMap::from([(__XlatePattern::new(&"panel:.*"), __XlateObject::new())]),
         );
         let mut interaction = make_store_interaction("panel:general:genre", ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2940,11 +3013,12 @@ impl RecoveryLivenessFlowTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cogs = serde_json::json!({ "GeneralCog": object(), "VoiceHub": object(), "SupportCog": object(), "GameHub": object(), "HelpCog": FakeHelpCog::new(make_catalog()) });
+        self.cogs = serde_json::json!({ "GeneralCog": __XlateObject::new(), "VoiceHub": __XlateObject::new(), "SupportCog": __XlateObject::new(), "GameHub": __XlateObject::new(), "HelpCog": FakeHelpCog::new(make_catalog()) });
     }
     // UNIMPLEMENTED: return type of `make_recovery` cannot be determined uniquely from its return statements (tests/test_panel_recovery.py:373:4)
     pub async fn test_dead_panel_reopens_without_waiting(&mut self) {
-        let mut recovery = self.make_recovery();
+        let mut recovery =
+            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:381:8)
         __xlate_assert_eq(
@@ -2958,8 +3032,14 @@ impl RecoveryLivenessFlowTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_discarded_view_reopens_without_waiting(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]))]) });
-        let mut recovery = self.make_recovery();
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(()))]),
+            )]),
+        )]);
+        let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:392:8)
         __xlate_assert_eq(
@@ -2970,8 +3050,17 @@ impl RecoveryLivenessFlowTest {
         );
     }
     pub async fn test_live_view_response_stands_down_early(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(live_view(false)))]))]) });
-        let mut recovery = self.make_recovery();
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::json!(live_view(false)),
+                )]),
+            )]),
+        )]);
+        let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         async fn respond_later() {
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
@@ -2994,8 +3083,17 @@ impl RecoveryLivenessFlowTest {
         );
     }
     pub async fn test_live_view_silence_reopens_after_deadline(&mut self) {
-        let mut views = serde_json::json!({ MESSAGE_ID: HashMap::from([(GENERAL_GENRE_KEY, __XlateNamespace::new(vec![("view".to_string(), serde_json::json!(live_view(false)))]))]) });
-        let mut recovery = self.make_recovery();
+        let mut views = HashMap::from([(
+            MESSAGE_ID,
+            HashMap::from([(
+                GENERAL_GENRE_KEY,
+                __XlateNamespace::new(vec![(
+                    "view".to_string(),
+                    serde_json::json!(live_view(false)),
+                )]),
+            )]),
+        )]);
+        let mut recovery = self.make_recovery(HashMap::from([("views".to_string(), views)]));
         let mut interaction = make_store_interaction("panel:general:genre", ());
         let mut started = __xlate_monotonic();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:422:8)
@@ -3022,7 +3120,8 @@ impl RecoveryLivenessFlowTest {
             ]),
             serde_json::json!({ "message": "Unknown interaction", "code": 10062 }),
         );
-        let mut recovery = self.make_recovery();
+        let mut recovery =
+            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:437:8)
@@ -3035,7 +3134,8 @@ impl RecoveryLivenessFlowTest {
     }
     pub async fn test_already_acknowledged_is_handled_quietly(&mut self) {
         let mut error = discord.HTTPException(__XlateNamespace::new(vec![("status".to_string(), serde_json::json!(400)), ("reason".to_string(), serde_json::json!("Bad Request"))]), serde_json::json!({ "message": "Interaction has already been acknowledged.", "code": 40060 }));
-        let mut recovery = self.make_recovery();
+        let mut recovery =
+            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:450:8)
@@ -3058,7 +3158,8 @@ impl RecoveryLivenessFlowTest {
             ]),
             serde_json::json!({ "message": "Internal Server Error", "code": 0 }),
         );
-        let mut recovery = self.make_recovery();
+        let mut recovery =
+            self.make_recovery(serde_json::json!({ "views": serde_json::json!({  }) }));
         let mut interaction =
             make_store_interaction("panel:general:genre", RaisingResponse::new(error));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_panel_recovery.py:465:8)

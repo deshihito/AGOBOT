@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 109,
  "full": 76,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "cogs/support.py:45:0",
@@ -22,7 +22,7 @@
    "src": "cogs/support.py:63:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): SUCCESS, FAILED, auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms"
+   "reason": "project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms"
   },
   {
    "src": "cogs/support.py:80:0",
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalCog, guild_list_messages"
-  },
-  {
-   "src": "cogs/support.py:109:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.entry` has unresolved symbol(s): *"
   },
   {
    "src": "cogs/support.py:114:0",
@@ -58,13 +52,13 @@
    "src": "cogs/support.py:124:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.errorhandler.cog` has unresolved symbol(s): permission_label, _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler"
+   "reason": "project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler"
   },
   {
    "src": "cogs/support.py:141:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): CROCK, GlobalChatCog"
+   "reason": "project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog"
   },
   {
    "src": "cogs/support.py:146:0",
@@ -112,7 +106,7 @@
    "src": "cogs/support.py:225:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.cog` has unresolved symbol(s): discover_features, has_manage_permission, ServerAssistCog"
+   "reason": "project import `core.support.server_assist.cog` has unresolved symbol(s): has_manage_permission, ServerAssistCog"
   },
   {
    "src": "cogs/support.py:234:0",
@@ -187,6 +181,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/support.py:109:0",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
    "src": "cogs/support.py:374:0",

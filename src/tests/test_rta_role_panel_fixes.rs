@@ -24,7 +24,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1967,6 +1967,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): RolePanelSendButton, RolePanelUserView (tests/test_rta_role_panel_fixes.py:10:0)
 
+#[derive(Debug)]
 pub struct FakeSettingsStore {
     pub value: Option<Value>,
 }
@@ -1993,6 +1994,7 @@ impl FakeSettingsStore {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeVoiceChannel {
     pub connect: Option<Value>,
     pub voice_states: Value,
@@ -2009,6 +2011,7 @@ impl FakeVoiceChannel {
     }
 }
 
+#[derive(Debug)]
 pub struct FakeGuild {
     pub id: i64,
     pub voice_client: Option<Value>,
@@ -2122,7 +2125,7 @@ impl SokuNukeRtaFixTest {
     pub async fn test_disconnected_voice_client_does_not_block_auto_join(&mut self) {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
         let mut store = FakeSettingsStore::new(serde_json::Value::Null);
-        let mut old_store = module.guild_settings.get_store;
+        let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut voice_client = __XlateNamespace::new(vec![(
@@ -2157,7 +2160,7 @@ impl SokuNukeRtaFixTest {
         let mut store = FakeSettingsStore::new(
             serde_json::json!({ "records": vec![serde_json::json!({ "user_id": "2", "elapsed": 1.5 })] }),
         );
-        let mut old_store = module.guild_settings.get_store;
+        let mut old_store = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut followup = __XlateNamespace::new(vec![("send".to_string(), serde_json::json!(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)")))]);

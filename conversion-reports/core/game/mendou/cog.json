@@ -2,8 +2,8 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 244,
- "full": 215,
+ "total": 239,
+ "full": 212,
  "partial": 12,
  "unsupported": [
   {
@@ -29,18 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/mendou/cog.py:43:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/game/mendou/cog.py:44:53",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `hand_size` has no rule"
   },
   {
    "src": "core/game/mendou/cog.py:59:0",

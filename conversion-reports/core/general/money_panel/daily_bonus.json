@@ -2,16 +2,10 @@
  "source": "core/general/money_panel/daily_bonus.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 110,
- "partial": 17,
+ "total": 149,
+ "full": 116,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/general/money_panel/daily_bonus.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/money_panel/daily_bonus.py:23:0",
    "node": "Import",
@@ -89,15 +83,15 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "core/general/money_panel/daily_bonus.py:156:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/general/money_panel/daily_bonus.py:13:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "core/general/money_panel/daily_bonus.py:14:0",
    "node": "Import",
@@ -175,6 +169,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `_SHARED_LOCK` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/money_panel/daily_bonus.py:156:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   }
  ],
  "llm_filled": 0,

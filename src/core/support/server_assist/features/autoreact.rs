@@ -1,5 +1,9 @@
 //! Automatically add configured reactions to messages in a channel.
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -14,7 +18,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -2069,6 +2073,11 @@ pub fn __data__seen() -> &'static OrderedDict {
     DATA.get_or_init(|| Vec::new())
 }
 
+pub fn __data__tasks() -> &'static HashSet<Value> {
+    static DATA: std::sync::OnceLock<HashSet<Value>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| std::collections::HashSet::new())
+}
+
 pub fn reset_state() {
     __data__seen().clear();
 }
@@ -2089,7 +2098,7 @@ pub fn _remember(message_id: i64) -> bool {
 }
 
 pub async fn drain() {
-    if _tasks {
+    if !(__data__tasks()).is_empty() {
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }
 }
@@ -2282,13 +2291,12 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut FEATURE = Feature::new(
-            KEY,
-            "自動リアクション",
-            "指定チャンネルのメッセージに自動でリアクションを付けます。",
+            KEY.to_string(),
+            "自動リアクション".to_string(),
+            "指定チャンネルのメッセージに自動でリアクションを付けます。".to_string(),
             110,
             "core.support.server_assist.features.autoreact".to_string(),
         );
-        // UNIMPLEMENTED: annotated assignment `_tasks` has an unsupported type annotation (core/support/server_assist/features/autoreact.py:34:0)
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

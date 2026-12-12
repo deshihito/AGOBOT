@@ -2,8 +2,8 @@
  "source": "tests/test_daifugo_flow.py",
  "from": "python",
  "to": "rust",
- "total": 530,
- "full": 425,
+ "total": 534,
+ "full": 438,
  "partial": 16,
  "unsupported": [
   {
@@ -15,8 +15,8 @@
   {
    "src": "tests/test_daifugo_flow.py:10:0",
    "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
+   "rule": "project-import",
+   "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, real_sleep"
   },
   {
    "src": "tests/test_daifugo_flow.py:17:0",
@@ -301,12 +301,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_daifugo_flow.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:105:8",
    "node": "Import",
    "rule": "project-import",
@@ -317,24 +311,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:111:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeGuild` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:112:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeChannel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:113:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeMember` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_daifugo_flow.py:114:19",
@@ -371,12 +347,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:158:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:159:8",
@@ -433,12 +403,6 @@
    "reason": "method `assert_not_called` has no rule"
   },
   {
-   "src": "tests/test_daifugo_flow.py:172:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:174:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -463,12 +427,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_daifugo_flow.py:183:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
-  },
-  {
    "src": "tests/test_daifugo_flow.py:185:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -479,12 +437,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:195:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:196:8",
@@ -503,12 +455,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daifugo_flow.py:199:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `texts` has no rule"
   },
   {
    "src": "tests/test_daifugo_flow.py:200:8",

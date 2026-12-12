@@ -34,13 +34,13 @@
    "src": "core/game/sudoku/sudoku.py:87:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_full_solution` has unannotated parameter(s): rng"
+   "reason": "return type of `_full_solution` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/sudoku/sudoku.py:108:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `generate` has unannotated parameter(s): rng"
+   "reason": "return type of `generate` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/game/sudoku/sudoku.py:129:11",

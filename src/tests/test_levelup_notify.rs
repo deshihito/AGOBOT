@@ -39,7 +39,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1988,6 +1988,7 @@ pub use crate::core::general::exp::levelup::LEVELUP_SECTION;
 
 pub const GUILD_ID: i64 = 100;
 
+#[derive(Debug)]
 pub struct FakeStore {
     pub sections: Option<Value>,
     pub updates: Vec<Value>,
@@ -1998,17 +1999,19 @@ impl FakeStore {
             sections: None,
             updates: Vec::new(),
         };
-        __this.sections = Some(serde_json::json!(
-            ({
-                let __v = (sections).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::json!({})
-                }
-            }
-            .clone())
-        ));
+        __this.sections = Some(
+            serde_json::to_value(
+                &({
+                    let __v = (sections).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::json!({})
+                    }
+                }),
+            )
+            .unwrap_or(serde_json::Value::Null),
+        );
         __this.updates = vec![];
         __this
     }
@@ -2603,7 +2606,7 @@ impl LevelUpPanelTests {
         todo!("UNIMPLEMENTED: method `_patched_store` has unannotated parameter `store`")
     }
     pub async fn test_interaction_check_requires_manage_guild(&mut self) {
-        let mut panel = self._panel(FakeStore::new(serde_json::Value::Null));
+        let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());
         let mut denied = fake_panel_interaction();
         denied.get_attr("user").guild_permissions = __XlateNamespace::new(vec![
             ("administrator".to_string(), serde_json::json!(false)),
@@ -2628,7 +2631,7 @@ impl LevelUpPanelTests {
     }
     pub async fn test_save_channel_and_read_back(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
-        let mut panel = self._panel(store);
+        let mut panel = self._panel(store, ());
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:239:8)
         todo!(
@@ -2641,7 +2644,7 @@ impl LevelUpPanelTests {
     }
     pub async fn test_channel_select_callback_saves_channel(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
-        let mut panel = self._panel(store);
+        let mut panel = self._panel(store, ());
         let mut select = LevelUpChannelSelect(panel);
         select._values = vec![__XlateNamespace::new(vec![(
             "id".to_string(),
@@ -2655,7 +2658,7 @@ impl LevelUpPanelTests {
     }
     pub async fn test_toggle_button_switches_enabled(&mut self) {
         let mut store = FakeStore::new(serde_json::Value::Null);
-        let mut panel = self._panel(store);
+        let mut panel = self._panel(store, ());
         let mut button = LevelUpToggleButton(panel);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2665,7 +2668,7 @@ impl LevelUpPanelTests {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        let mut panel2 = self._panel(store);
+        let mut panel2 = self._panel(store, ());
         let mut button2 = LevelUpToggleButton(panel2);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2675,7 +2678,7 @@ impl LevelUpPanelTests {
     }
     pub async fn test_reset_button_clears_channel(&mut self) {
         let mut store = store_with(HashMap::from([("channel_id".to_string(), 555)]));
-        let mut panel = self._panel(store);
+        let mut panel = self._panel(store, ());
         let mut button = LevelUpResetChannelButton(panel);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2687,7 +2690,7 @@ impl LevelUpPanelTests {
         );
     }
     pub async fn test_reset_button_disabled_without_channel(&mut self) {
-        let mut panel = self._panel(FakeStore::new(serde_json::Value::Null));
+        let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }

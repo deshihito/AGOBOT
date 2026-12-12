@@ -2,16 +2,10 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 533,
- "full": 421,
- "partial": 41,
+ "total": 853,
+ "full": 710,
+ "partial": 50,
  "unsupported": [
-  {
-   "src": "tests/test_poker_table.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `game_fakes` has no Rust mapping"
-  },
   {
    "src": "tests/test_poker_table.py:20:0",
    "node": "Import",
@@ -22,7 +16,7 @@
    "src": "tests/test_poker_table.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT, NEW_USER_BALANCE"
+   "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
   },
   {
    "src": "tests/test_poker_table.py:24:0",
@@ -319,54 +313,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_poker_table.py:115:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `random.Random` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:117:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:118:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:119:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:121:54",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `random` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:123:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:124:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:124:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
-  {
    "src": "tests/test_poker_table.py:125:28",
    "node": "Call",
    "rule": null,
@@ -374,12 +320,6 @@
   },
   {
    "src": "tests/test_poker_table.py:126:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "tests/test_poker_table.py:126:63",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `values` has no rule"
@@ -421,16 +361,208 @@
    "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_poker_table.py:163:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
+   "src": "tests/test_poker_table.py:168:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `poker.Poker` has no rule"
   },
   {
-   "src": "tests/test_poker_table.py:244:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_poker_table.py:173:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `record` has unannotated parameter(s): sender, receiver, amount, reason"
+  },
+  {
+   "src": "tests/test_poker_table.py:176:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `PokerTable` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_poker_table.py:184:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:185:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:187:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:188:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:192:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:193:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:195:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:199:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:200:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:205:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_poker_table.py:206:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:207:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:208:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
+  },
+  {
+   "src": "tests/test_poker_table.py:209:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:210:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:211:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:214:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:215:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cash_out` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:216:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:218:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:222:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `buy_in` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:224:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cash_out` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:225:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:226:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:229:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:230:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_refund_orphaned` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:234:8",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
+  },
+  {
+   "src": "tests/test_poker_table.py:247:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:248:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:249:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `set` has no rule"
+  },
+  {
+   "src": "tests/test_poker_table.py:251:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -573,16 +705,34 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
+   "src": "tests/test_poker_table.py:119:19",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_poker_table.py:121:21",
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "tests/test_poker_table.py:123:16",
+   "node": "Call",
+   "rule": "py-set-method",
+   "reason": "set pop returns an arbitrary element"
+  },
+  {
    "src": "tests/test_poker_table.py:124:21",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_poker_table.py:126:63",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_poker_table.py:128:12",
@@ -609,10 +759,28 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_poker_table.py:135:21",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "tests/test_poker_table.py:135:44",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "tests/test_poker_table.py:136:59",
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_poker_table.py:137:29",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "tests/test_poker_table.py:141:0",
@@ -627,10 +795,28 @@
    "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
+   "src": "tests/test_poker_table.py:167:14",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_poker_table.py:243:8",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_poker_table.py:244:8",
+   "node": "Call",
+   "rule": "py-stdlib-tempfile",
+   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_poker_table.py:244:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
    "src": "tests/test_poker_table.py:15:0",

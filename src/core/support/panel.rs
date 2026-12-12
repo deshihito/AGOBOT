@@ -14,7 +14,7 @@ fn __xlate_install_exc_hook() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         let prev = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |info| {
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
             if info.payload().is::<__XlateExc>() {
                 return;
             }
@@ -1765,7 +1765,7 @@ impl std::fmt::Display for __XlateModal {
 
 // from __future__ import annotations (compile-time only)
 
-// UNIMPLEMENTED: project import `common` has unresolved symbol(s): * (core/support/panel.py:5:0)
+pub use crate::core::support::common::*;
 
 // UNIMPLEMENTED: class SupportClearModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/panel.py:8:0)
 

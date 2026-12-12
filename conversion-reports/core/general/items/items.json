@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 908,
- "full": 873,
- "partial": 21,
+ "full": 872,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "core/general/items/items.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `copy` has no Rust mapping"
-  },
   {
    "src": "core/general/items/items.py:35:0",
    "node": "Import",
@@ -93,6 +87,12 @@
  ],
  "partial_notes": [
   {
+   "src": "core/general/items/items.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `copy` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/general/items/items.py:27:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -145,6 +145,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/items/items.py:42:0",
+   "node": "AnnAssign",
+   "rule": "module-data-static",
+   "reason": "module-level data `JST` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
    "src": "core/general/items/items.py:139:0",

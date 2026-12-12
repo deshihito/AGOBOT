@@ -2,8 +2,8 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 238,
- "full": 196,
+ "total": 242,
+ "full": 201,
  "partial": 26,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `clear_channel` has unannotated parameter `channel_id`"
-  },
-  {
-   "src": "core/game/janken/cog.py:150:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "core/game/janken/cog.py:165:4",
