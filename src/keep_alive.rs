@@ -6,6 +6,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1739,11 +1744,11 @@ pub async fn _fetch_activity_music_snapshot(
     user_id: i64,
 ) -> Option<Value> {
     if __global__bot().lock().unwrap().clone().is_none() {
-        return None;
+        return { None };
     }
     let mut guild = __global__bot().lock().unwrap().clone().get_guild(guild_id);
     if guild.is_none() {
-        return None;
+        return { None };
     }
     let mut member = guild.get_member(user_id);
     let mut voice = if member.is_some() {
@@ -1759,7 +1764,7 @@ pub async fn _fetch_activity_music_snapshot(
         ()
     };
     if member_channel != channel_id {
-        return None;
+        return { None };
     }
     let mut voice_client = getattr(guild, "voice_client", ());
     let mut voice_channel = {
@@ -1820,7 +1825,7 @@ pub async fn _fetch_activity_music_snapshot(
             .collect(),
         ));
     }
-    Some(cog.activity_snapshot(guild_id))
+    cog.activity_snapshot(guild_id)
 }
 
 #[derive(Clone, Debug)]
@@ -1884,10 +1889,13 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
+                    .cloned()
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
-                        Some(format!("{}: {}\r\n", key, value))
+                        Some(format!("{}: {}\r\n", key, __str_of(&value)))
                     })
                     .join("");
                 let mut command = vec![
@@ -1985,7 +1993,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                     __l.acquire();
                     __l
                 };
-                __data__video_status().insert(video_id, "ready");
+                __data__video_status().insert(video_id, "ready".to_string());
                 __lock_6.release();
                 None
             }));
@@ -2018,7 +2026,7 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
                                     __l.acquire();
                                     __l
                                 };
-                                __data__video_status().insert(video_id, "error");
+                                __data__video_status().insert(video_id, "error".to_string());
                                 __data__video_errors()
                                     .insert(video_id, (__xlate_monotonic(), detail));
                                 __lock_8.release();
@@ -2087,10 +2095,17 @@ pub fn _hls_cleanup_worker() {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>()
         {
-            if now - __data__hls_last_access().get(&vid).cloned().unwrap_or(0)
+            if now
+                - __data__hls_last_access()
+                    .get(&vid)
+                    .cloned()
+                    .unwrap_or(((0) as f64))
                 <= (__data__HLS_CACHE_TTL_SECONDS() as f64)
             {
                 continue;
@@ -2098,9 +2113,25 @@ pub fn _hls_cleanup_worker() {
             if proc.poll().is_none() {
                 proc.terminate();
             }
-            _hls_processes.pop(vid, ());
-            __data__video_status().remove(&vid).unwrap_or(());
-            __data__video_errors().remove(&vid).unwrap_or(());
+            (_hls_processes)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&vid)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            __data__video_status()
+                .remove(&vid)
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
+            __data__video_errors()
+                .remove(&vid)
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
         }
         __lock_9.release();
         if _HLS_CACHE_DIR.exists() {

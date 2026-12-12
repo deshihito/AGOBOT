@@ -1270,15 +1270,19 @@ impl NonogramBoard {
             .unwrap_or_else(|| {
                 __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
             });
-        let mut marks = HashMap::from([(0, "·"), (1, "■"), (2, "×")]);
+        let mut marks = HashMap::from([
+            (0, ("·").to_string()),
+            (1, ("■").to_string()),
+            (2, ("×").to_string()),
+        ]);
         let mut lines = vec![];
         for level in 0..max_col {
             let mut head = (" ").repeat((max_row * 2 + 1).max(0) as usize);
-            let mut cells = vec![];
+            let mut cells: Vec<String> = Vec::new();
             for c in 0..n {
                 let mut clues = self.puzzle.col_clues[c as usize];
                 let mut idx = level - (max_col - __len(&clues));
-                cells.push(if idx >= 0 { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { "  " });
+                cells.push(if idx >= 0 { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { ("  ").to_string() });
             }
             lines.push(format!("{}{}", head, cells.join(" ")));
         }
@@ -1294,7 +1298,7 @@ impl NonogramBoard {
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
             } + clues;
-            let mut head = pad.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { "  " }).join(" ");
+            let mut head = pad.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>2` on a value whose type is not statically known is unsupported")) } else { ("  ").to_string() }).join(" ");
             let mut body = (0..n)
                 .collect::<Vec<i64>>()
                 .iter()

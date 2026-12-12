@@ -7,6 +7,21 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -3543,10 +3558,12 @@ pub fn load_json(path: &PathBuf) -> HashMap<String, String> {
     data.as_object()
         .unwrap()
         .iter()
-        .into_iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
         .filter_map(|__comp_item| {
             let (key, value) = __comp_item.clone();
-            Some((format!("{}", key), format!("{}", value)))
+            Some((format!("{}", key), __str_of(&value)))
         })
         .collect::<std::collections::HashMap<_, _>>()
 }
@@ -3601,7 +3618,7 @@ pub async fn sync_target(
             target,
             ((existing).len() as i64)
         );
-        return None;
+        return { None };
     }
     println!(
         "{}: translating {} key(s)",
@@ -3632,7 +3649,7 @@ pub async fn sync_target(
         println!("  [{}/{}] {}", index, ((pending).len() as i64), key);
     }
     save_json(path, existing);
-    Some(path)
+    Some((path).clone())
 }
 
 // UNIMPLEMENTED: function git: return type annotation has no Rust equivalent in v1 (scripts/sync_locales.py:79:0)
@@ -3839,7 +3856,7 @@ pub async fn __py_main() -> i64 {
         ..Default::default()
     });
     let mut args = parser.clone().parse_args_ns(None, None);
-    let mut source = load_json(&std::path::PathBuf::from(args.clone().get_string("source")));
+    let mut source = load_json(&(std::path::PathBuf::from(args.clone().get_string("source"))));
     if !(!(source).is_empty()) {
         eprintln!(
             "No source keys found in {}",
@@ -3855,20 +3872,25 @@ pub async fn __py_main() -> i64 {
         .collect::<Vec<String>>()
         .iter()
         .filter(|value| {
-            let __v = (**value.trim().to_string()).clone();
-            if !__v.is_empty() {
-                **value.trim().to_string().as_str() != "ja"
-            } else {
-                __v
-            }
+            __truthy(
+                &({
+                    let __v = (**value.trim().to_string()).clone();
+                    if !__v.is_empty() {
+                        serde_json::to_value(&(**value.trim().to_string().as_str() != "ja"))
+                            .unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            )
         })
         .map(|value| *value.trim().to_string())
         .collect::<Vec<_>>();
     let mut missing: HashMap<String, Vec<String>> = HashMap::new();
     for target in targets {
         let mut existing = load_json(
-            &std::path::PathBuf::from(args.clone().get_string("output_dir"))
-                .join(&format!("{}.json", target)),
+            &(std::path::PathBuf::from(args.clone().get_string("output_dir"))
+                .join(&format!("{}.json", target))),
         );
         let mut keys = (source)
             .keys()
@@ -3927,7 +3949,7 @@ pub async fn __py_main() -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

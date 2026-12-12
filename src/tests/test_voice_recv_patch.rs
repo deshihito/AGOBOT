@@ -10,8 +10,6 @@
 //!   キャッシュの型不一致時の再探索、失敗時の RuntimeError）
 //! を確認する。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2057,7 +2055,11 @@ impl PatchApplicationTest {
             None,
         );
         for name in {
-            let __t = (("dave_is_active", "dave_is_ready", "dave_decrypt"));
+            let __t = ((
+                "dave_is_active".to_string(),
+                "dave_is_ready".to_string(),
+                "dave_decrypt".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_true(
@@ -2199,7 +2201,17 @@ impl DaveMethodBehaviorTest {
     pub fn test_is_ready_prefers_is_e2ee_flag(&mut self) {
         let mut session =
             FakeSession::new(serde_json::to_value(&(|uid, args| Vec::<u8>::new())).unwrap());
-        let mut client = _make_client(session, HashMap::from([("is_e2ee".to_string(), false)]));
+        let mut client = _make_client(
+            session,
+            serde_json::Value::Object(
+                vec![(
+                    ("is_e2ee").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2331,16 +2343,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

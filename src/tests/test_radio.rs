@@ -2432,7 +2432,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_radio.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.vc` resolved via crate::
 
@@ -2576,7 +2576,7 @@ impl CleanSettingsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(clean_radio_settings(&serde_json::Value::Object(vec![].into_iter().collect()))),
+                &(clean_radio_settings(&(serde_json::Value::Object(vec![].into_iter().collect())))),
             ),
             __xlate_py_from_json(&(cfg)),
             self.__base.long_message,
@@ -2584,25 +2584,27 @@ impl CleanSettingsTest {
         );
     }
     pub fn test_invalid_values_fall_back(&mut self) {
-        let mut cfg = clean_radio_settings(&serde_json::Value::Object(
-            vec![
-                (
-                    ("station").to_string(),
-                    serde_json::to_value(&("nope")).unwrap(),
-                ),
-                (
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(-5)).unwrap(),
-                ),
-                (
-                    ("always_on").to_string(),
-                    serde_json::to_value(&(1)).unwrap(),
-                ),
-                (("playing").to_string(), serde_json::to_value(&(0)).unwrap()),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut cfg = clean_radio_settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("station").to_string(),
+                        serde_json::to_value(&("nope")).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(-5)).unwrap(),
+                    ),
+                    (
+                        ("always_on").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                    (("playing").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((cfg)
@@ -2651,28 +2653,30 @@ impl CleanSettingsTest {
         );
     }
     pub fn test_valid_values_kept(&mut self) {
-        let mut cfg = clean_radio_settings(&serde_json::Value::Object(
-            vec![
-                (
-                    ("station").to_string(),
-                    serde_json::to_value(&("lush")).unwrap(),
-                ),
-                (
-                    ("channel_id").to_string(),
-                    serde_json::to_value(&(123)).unwrap(),
-                ),
-                (
-                    ("always_on").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-                (
-                    ("playing").to_string(),
-                    serde_json::to_value(&(true)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut cfg = clean_radio_settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("station").to_string(),
+                        serde_json::to_value(&("lush")).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(123)).unwrap(),
+                    ),
+                    (
+                        ("always_on").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("playing").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((cfg)
@@ -2807,7 +2811,7 @@ impl SettingsRoundtripTest {
             HashMap::from([
                 (
                     "station".to_string(),
-                    serde_json::to_value(&("lush")).unwrap(),
+                    serde_json::Value::String(("lush").to_string()),
                 ),
                 (
                     "channel_id".to_string(),
@@ -2873,7 +2877,7 @@ impl SettingsRoundtripTest {
             42,
             HashMap::from([(
                 "station".to_string(),
-                serde_json::to_value(&("lush")).unwrap(),
+                serde_json::Value::String(("lush").to_string()),
             )]),
         ))
         .await;
@@ -3206,7 +3210,16 @@ impl RadioFlowTest {
         let mut bot = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut cog = RadioCog(bot);
         let mut guild = FakeGuild::new(1);
-        bot.get_guild = |gid| if gid == guild.id { guild } else { () };
+        bot.get_guild = |gid| {
+            if gid == guild.id {
+                Some(guild)
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            }
+        };
         let mut station = (cog.start_radio(guild, guild.channel, FakeUser::new(), "lush")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3260,7 +3273,16 @@ impl RadioFlowTest {
         let mut bot = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut cog = RadioCog(bot);
         let mut guild = FakeGuild::new(1);
-        bot.get_guild = |gid| if gid == guild.id { guild } else { () };
+        bot.get_guild = |gid| {
+            if gid == guild.id {
+                Some(guild)
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            }
+        };
         (save_radio_settings(
             guild.id,
             HashMap::from([(

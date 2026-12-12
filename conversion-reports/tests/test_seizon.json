@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1169,
- "full": 993,
- "partial": 41,
+ "full": 994,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_seizon.py:10:0",
@@ -979,12 +979,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_seizon.py:425:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_seizon.py:434:18",

@@ -7,6 +7,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -287,17 +291,28 @@ pub fn top_clan(clans: Vec<Value>) -> Option<Value> {
         if !__v.is_empty() {
             __v
         } else {
-            vec![]
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         }
     } {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+        if !(clan.is_object()) {
             continue;
         }
-        if best.is_none() || _as_int(clan.get("total_points")) > _as_int(best.get("total_points")) {
+        if best.is_none()
+            || _as_int(__get(&clan, "total_points")) > _as_int(best.get("total_points"))
+        {
             best = clan;
         }
     }
-    Some(best)
+    {
+        let _ = (best);
+        None
+    }
 }
 
 // UNIMPLEMENTED: function `render_board_png` has unannotated parameter(s): highlight_user_id (core/general/exp/exp_board.py:173:0)
@@ -312,7 +327,7 @@ pub fn render_card_png(
     global_rank: Option<i64>,
 ) -> Vec<u8> {
     let mut key = (
-        "exp-card",
+        "exp-card".to_string(),
         user_id,
         name,
         chat_exp,

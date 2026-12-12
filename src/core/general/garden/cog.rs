@@ -920,7 +920,10 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     if plant.is_none() {
         return format!("**鉢{}**: 空き", index + 1);
     }
-    let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+    let mut status = crate::core::general::garden::garden::plant_status(
+        &(serde_json::to_value(&(plant)).unwrap()),
+        now,
+    );
     let mut parts = vec![format!(
         "**鉢{}**: {}（{}）",
         index + 1,

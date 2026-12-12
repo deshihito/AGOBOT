@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 156,
- "full": 117,
- "partial": 21,
+ "full": 118,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_cog_loading.py:7:0",
@@ -187,12 +187,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_cog_loading.py:17:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_cog_loading.py:17:0",

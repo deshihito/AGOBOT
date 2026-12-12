@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 200,
- "full": 154,
- "partial": 25,
+ "full": 155,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_vc_feature_resume.py:21:0",
@@ -247,12 +247,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_vc_feature_resume.py:27:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_vc_feature_resume.py:27:0",

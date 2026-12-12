@@ -2,8 +2,8 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 890,
- "full": 824,
+ "total": 888,
+ "full": 821,
  "partial": 22,
  "unsupported": [
   {
@@ -239,6 +239,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `refresh` has no rule"
+  },
+  {
+   "src": "tests/test_garden.py:259:8",
+   "node": "Assign",
+   "rule": "py-assign-target",
+   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_garden.py:268:8",

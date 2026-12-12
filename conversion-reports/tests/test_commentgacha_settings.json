@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 647,
  "full": 546,
- "partial": 39,
+ "partial": 40,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -161,12 +161,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:203:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_commentgacha_settings.py:208:4",
@@ -475,6 +469,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `settings_dict` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:203:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": ":0:0",

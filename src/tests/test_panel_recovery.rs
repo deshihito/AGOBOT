@@ -4435,7 +4435,7 @@ pub fn make_catalog() -> Value {
             (
                 ("categories").to_string(),
                 serde_json::to_value(
-                    &(vec![(serde_json::Value::Object(
+                    &(vec![serde_json::Value::Object(
                         vec![
                             (
                                 ("id").to_string(),
@@ -4453,14 +4453,13 @@ pub fn make_catalog() -> Value {
                         ]
                         .into_iter()
                         .collect(),
-                    ))
-                    .clone()]),
+                    )]),
                 )
                 .unwrap(),
             ),
             (
                 ("commands").to_string(),
-                serde_json::to_value(&(vec![(entry).clone()])).unwrap(),
+                serde_json::to_value(&(vec![entry])).unwrap(),
             ),
         ]
         .into_iter()
@@ -4598,42 +4597,64 @@ impl CustomIdTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_game_detail(&mut self) {
-        let mut expected = HashMap::from([
-            (
-                "janken".to_string(),
-                std::collections::HashSet::from(["panel:game:janken_wager".to_string()]),
-            ),
-            (
-                "wordle".to_string(),
-                std::collections::HashSet::from(["panel:game:wordle_mode".to_string()]),
-            ),
-            (
-                "ngword".to_string(),
-                std::collections::HashSet::from([
-                    "panel:game:ng_time".to_string(),
-                    "panel:game:ng_mode".to_string(),
-                ]),
-            ),
-            (
-                "wordwolf".to_string(),
-                std::collections::HashSet::from(["panel:game:wordlist".to_string()]),
-            ),
-            (
-                "jinrou".to_string(),
-                std::collections::HashSet::from([
-                    "panel:game:jinrou_mode".to_string(),
-                    "panel:game:rating".to_string(),
-                    "panel:game:end".to_string(),
-                ]),
-            ),
-            (
-                "chess".to_string(),
-                std::collections::HashSet::from([
-                    "panel:game:chess_mode".to_string(),
-                    "panel:game:chess_difficulty".to_string(),
-                ]),
-            ),
-        ]);
+        let mut expected = serde_json::Value::Object(
+            vec![
+                (
+                    ("janken").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["panel:game:janken_wager".to_string()])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("wordle").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["panel:game:wordle_mode".to_string()])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("ngword").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "panel:game:ng_time".to_string(),
+                            "panel:game:ng_mode".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("wordwolf").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from(["panel:game:wordlist".to_string()])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("jinrou").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "panel:game:jinrou_mode".to_string(),
+                            "panel:game:rating".to_string(),
+                            "panel:game:end".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("chess").to_string(),
+                    serde_json::to_value(
+                        &(std::collections::HashSet::from([
+                            "panel:game:chess_mode".to_string(),
+                            "panel:game:chess_difficulty".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         for (game_id, ids) in expected.as_object().unwrap().iter() {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (view) escape into enclosing scope (tests/test_panel_recovery.py:123:12)
         }
@@ -4815,14 +4836,14 @@ pub const GENERAL_GENRE_KEY: (i64, &str) = (3, "panel:general:genre");
 pub struct LiveCallbackExpectedTest {
     pub __base: __XlateTestCase,
     pub expected: Option<Value>,
-    pub cogs: Value,
+    pub cogs: HashMap<String, __XlateObject>,
 }
 impl LiveCallbackExpectedTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             expected: None,
-            cogs: serde_json::Value::Null,
+            cogs: std::collections::HashMap::new(),
         };
         __this
     }
@@ -4874,14 +4895,7 @@ impl LiveCallbackExpectedTest {
     pub fn setUp(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): _live_callback_expected (tests/test_panel_recovery.py:322:8)
         self.expected = Some(serde_json::to_value(&(_live_callback_expected)).unwrap());
-        self.cogs = serde_json::Value::Object(
-            vec![(
-                ("GeneralCog").to_string(),
-                serde_json::to_value(&(__XlateObject::new())).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        );
+        self.cogs = HashMap::from([("GeneralCog".to_string(), __XlateObject::new())]);
     }
     pub fn test_no_connection_info_is_conservative(&mut self) {
         let mut interaction = make_store_interaction("panel:general:genre", ());

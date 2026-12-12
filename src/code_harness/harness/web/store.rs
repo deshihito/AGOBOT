@@ -722,7 +722,7 @@ impl Store {
                 .trim_end_matches('=')
                 .to_string();
         self._exec(
-            "INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)".to_string(),
+            ("INSERT INTO sessions(token, user_id, expires_at) VALUES(?,?,?)").to_string(),
             (
                 token,
                 user_id,
@@ -737,10 +737,10 @@ impl Store {
     }
     pub fn user_for_session(&mut self, token: Option<String>) -> Option<Value> {
         if !((token).is_some()) {
-            return None;
+            return { None };
         }
         let mut row = self._one(
-            "SELECT user_id, expires_at FROM sessions WHERE token=?".to_string(),
+            ("SELECT user_id, expires_at FROM sessions WHERE token=?").to_string(),
             (token,),
         );
         if !(row)
@@ -750,28 +750,28 @@ impl Store {
                     .unwrap()
                     .as_secs_f64() as i64)
         {
-            return None;
+            return { None };
         }
-        Some(self._one(
-            "SELECT * FROM users WHERE id=?".to_string(),
+        self._one(
+            ("SELECT * FROM users WHERE id=?").to_string(),
             (row["user_id"],),
-        ))
+        )
     }
     pub fn drop_session(&mut self, token: String) {
-        self._exec("DELETE FROM sessions WHERE token=?".to_string(), (token,));
+        self._exec(("DELETE FROM sessions WHERE token=?").to_string(), (token,));
     }
     pub fn set_github(&mut self, user_id: i64, token: String, login: String) {
-        self._exec("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at".to_string(), (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
+        self._exec(("INSERT INTO github_connections(user_id, access_token, github_login, connected_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET access_token=excluded.access_token, github_login=excluded.github_login, connected_at=excluded.connected_at").to_string(), (user_id, token, login, (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() as i64)));
     }
     pub fn github(&mut self, user_id: i64) -> Option<Value> {
-        Some(self._one(
-            "SELECT * FROM github_connections WHERE user_id=?".to_string(),
+        self._one(
+            ("SELECT * FROM github_connections WHERE user_id=?").to_string(),
             (user_id,),
-        ))
+        )
     }
     pub fn drop_github(&mut self, user_id: i64) {
         self._exec(
-            "DELETE FROM github_connections WHERE user_id=?".to_string(),
+            ("DELETE FROM github_connections WHERE user_id=?").to_string(),
             (user_id,),
         );
     }
@@ -790,12 +790,12 @@ impl Store {
     }
     pub fn projects_of(&mut self, user_id: i64) -> Vec<Value> {
         self._all(
-            "SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC".to_string(),
+            ("SELECT * FROM projects WHERE user_id=? ORDER BY created_at DESC").to_string(),
             (user_id,),
         )
     }
     pub fn project(&mut self, pid: String) -> Option<Value> {
-        Some(self._one("SELECT * FROM projects WHERE id=?".to_string(), (pid,)))
+        self._one(("SELECT * FROM projects WHERE id=?").to_string(), (pid,))
     }
     pub fn create_job<__T0, __T1, __T2, __T3, __T4>(
         &mut self,
@@ -808,26 +808,29 @@ impl Store {
         todo!("UNIMPLEMENTED: method `create_job` return type annotation has no Rust equivalent")
     }
     pub fn job(&mut self, jid: String) -> Option<Value> {
-        Some(self._one("SELECT * FROM jobs WHERE id=?".to_string(), (jid,)))
+        self._one(("SELECT * FROM jobs WHERE id=?").to_string(), (jid,))
     }
     pub fn jobs_of_project(&mut self, project_id: String, limit: i64) -> Vec<Value> {
         self._all(
-            "SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?".to_string(),
+            ("SELECT * FROM jobs WHERE project_id=? ORDER BY created_at DESC LIMIT ?").to_string(),
             (project_id, limit),
         )
     }
     pub fn queued_jobs(&mut self) -> Vec<Value> {
         self._all(
-            "SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC".to_string(),
+            ("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at ASC").to_string(),
             (),
         )
     }
     pub fn active_jobs(&mut self) -> Vec<Value> {
-        self._all("SELECT * FROM jobs WHERE status='running'".to_string(), ())
+        self._all(
+            ("SELECT * FROM jobs WHERE status='running'").to_string(),
+            (),
+        )
     }
     pub fn count_user_jobs_since(&mut self, user_id: i64, since_ts: i64) -> i64 {
         let mut row = self._one(
-            "SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?".to_string(),
+            ("SELECT COUNT(*) AS c FROM jobs WHERE user_id=? AND created_at>=?").to_string(),
             (user_id, since_ts),
         );
         if row {

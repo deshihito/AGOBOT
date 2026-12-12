@@ -2,9 +2,9 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1027,
- "full": 933,
- "partial": 35,
+ "total": 1024,
+ "full": 938,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/ticket/cog.py:11:0",
@@ -41,66 +41,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/ticket/cog.py:74:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `splitlines` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:75:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:78:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:78:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:78:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:82:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isdigit` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:85:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:85:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:86:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/ticket/cog.py:87:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isdigit` has no rule"
   },
   {
    "src": "core/support/ticket/cog.py:90:18",
@@ -465,10 +405,22 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/support/ticket/cog.py:82:30",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
    "src": "core/support/ticket/cog.py:85:12",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/ticket/cog.py:87:19",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/support/ticket/cog.py:90:18",

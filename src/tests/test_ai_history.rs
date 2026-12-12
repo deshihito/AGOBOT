@@ -2487,7 +2487,7 @@ impl ParseOptionsHistoryTest {
     }
     pub fn test_history_count_is_clamped_to_50(&mut self) {
         let mut options =
-            crate::core::general::ai::ai_context::parse_options("質問 --history=80".to_string());
+            crate::core::general::ai::ai_context::parse_options(("質問 --history=80").to_string());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2594,7 +2594,7 @@ impl ParseHistoryDecisionTest {
     pub fn test_plain_json(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": true, \"count\": 30}".to_string())) as i128,
+                (self.parse(("{\"history\": true, \"count\": 30}").to_string())) as i128,
             ),
             __XlatePyVal::Int((30) as i128),
             self.__base.long_message,
@@ -2603,14 +2603,14 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_not_needed(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": false}".to_string())) as i128),
+            __XlatePyVal::Int((self.parse(("{\"history\": false}").to_string())) as i128),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": false, \"count\": 10}".to_string())) as i128,
+                (self.parse(("{\"history\": false, \"count\": 10}").to_string())) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -2619,7 +2619,7 @@ impl ParseHistoryDecisionTest {
     }
     pub fn test_missing_count_uses_default(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": true}".to_string())) as i128),
+            __XlatePyVal::Int((self.parse(("{\"history\": true}").to_string())) as i128),
             __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
             self.__base.long_message,
             None,
@@ -2628,7 +2628,7 @@ impl ParseHistoryDecisionTest {
     pub fn test_count_is_clamped_to_50(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": true, \"count\": 999}".to_string())) as i128,
+                (self.parse(("{\"history\": true, \"count\": 999}").to_string())) as i128,
             ),
             __XlatePyVal::Int((50) as i128),
             self.__base.long_message,
@@ -2657,7 +2657,7 @@ impl ParseHistoryDecisionTest {
     pub fn test_string_bool_and_count(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": \"true\", \"count\": \"15\"}".to_string())) as i128,
+                (self.parse(("{\"history\": \"true\", \"count\": \"15\"}").to_string())) as i128,
             ),
             __XlatePyVal::Int((15) as i128),
             self.__base.long_message,
@@ -2665,7 +2665,7 @@ impl ParseHistoryDecisionTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": \"false\", \"count\": 15}".to_string())) as i128,
+                (self.parse(("{\"history\": \"false\", \"count\": 15}").to_string())) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             self.__base.long_message,
@@ -2675,14 +2675,14 @@ impl ParseHistoryDecisionTest {
     pub fn test_broken_json_is_salvaged(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (self.parse("{\"history\": true, \"count\": 25,}".to_string())) as i128,
+                (self.parse(("{\"history\": true, \"count\": 25,}").to_string())) as i128,
             ),
             __XlatePyVal::Int((25) as i128),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((self.parse("{\"history\": true}".to_string())) as i128),
+            __XlatePyVal::Int((self.parse(("{\"history\": true}").to_string())) as i128),
             __XlatePyVal::Int((crate::core::general::ai::cog::HISTORY_AUTO_DEFAULT) as i128),
             self.__base.long_message,
             None,

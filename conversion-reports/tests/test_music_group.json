@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 243,
- "full": 194,
- "partial": 22,
+ "full": 195,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_music_group.py:22:0",
@@ -271,12 +271,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_music_group.py:35:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_music_group.py:35:0",

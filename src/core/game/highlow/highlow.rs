@@ -697,10 +697,15 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 pub const SUITS: (&str, &str, &str, &str) = ("♠", "♥", "♦", "♣");
 
 pub fn rank_label(rank: i64) -> String {
-    HashMap::from([(11, "J"), (12, "Q"), (13, "K"), (14, "A")])
-        .get(&rank)
-        .cloned()
-        .unwrap_or(format!("{}", rank))
+    HashMap::from([
+        (11, ("J").to_string()),
+        (12, ("Q").to_string()),
+        (13, ("K").to_string()),
+        (14, ("A").to_string()),
+    ])
+    .get(&rank)
+    .cloned()
+    .unwrap_or(format!("{}", rank))
 }
 
 // UNIMPLEMENTED: function `card_label` has unannotated parameter(s): card (core/game/highlow/highlow.py:22:0)
@@ -732,7 +737,7 @@ impl HighLowGame {
         };
         __this.rng = {
             let __v = (rng).clone();
-            if __v {
+            if true {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -770,7 +775,14 @@ impl HighLowGame {
             let mut correct = nxt[0 as usize] < self.current[0 as usize];
         }
         self.current = Some(serde_json::to_value(&(nxt)).unwrap());
-        self.last_outcome = Some(if correct { "correct" } else { "wrong" }.to_string());
+        self.last_outcome = Some(
+            if correct {
+                Some("correct".to_string())
+            } else {
+                Some("wrong".to_string())
+            }
+            .to_string(),
+        );
         if correct {
             self.streak += 1;
             if !((self.deck).is_some()) {

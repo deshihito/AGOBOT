@@ -2155,8 +2155,15 @@ impl HighLowTieFlowTest {
     }
     pub async fn asyncSetUp(&mut self) {
         self.guild = FakeGuild::new(77);
-        self.channel = FakeChannel::new(770, self.guild, "game".to_string());
-        self.owner = FakeMember::new(1, self.guild, ());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(770)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
+        self.owner = FakeMember::new(serde_json::to_value(&(1)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         self.cog = HighLow::new(__XlateNamespace::new(vec![]));
     }
     // UNIMPLEMENTED: return type of `_tie_panel` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:30:4)
@@ -2182,12 +2189,18 @@ impl HighLowTieFlowTest {
     }
     pub async fn test_tie_continue_resumes_play(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        let mut inter = FakeInteraction::new(self.owner, self.channel, message, ());
+        let mut inter = FakeInteraction::new(self.owner, self.channel, message, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         (tie_panel.keep_going.callback(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut inter2 = FakeInteraction::new(self.owner, self.channel, message, ());
+        let mut inter2 = FakeInteraction::new(self.owner, self.channel, message, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         (message.view.high.callback(inter2)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2195,7 +2208,10 @@ impl HighLowTieFlowTest {
     }
     pub async fn test_tie_stop_here_finishes(&mut self) {
         let (mut game, mut message, mut tie_panel) = (self._tie_panel()).await;
-        let mut inter = FakeInteraction::new(self.owner, self.channel, message, ());
+        let mut inter = FakeInteraction::new(self.owner, self.channel, message, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         (tie_panel.stop_here.callback(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

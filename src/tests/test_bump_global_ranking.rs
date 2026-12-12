@@ -6,8 +6,6 @@
 //! - dispatch_general は rta_board で統合ボードを開き、旧8件の ID は互換
 //!   プリセット（スコープ/最速最遅のみ引き継ぎ）として統合ボードに着地する
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -2287,7 +2285,7 @@ impl UnifiedBoardDispatchTest {
     }
     pub async fn test_legacy_local_fastest_presets(&mut self) {
         for value in {
-            let __t = (("bump_leaderboard", "up_leaderboard"));
+            let __t = (("bump_leaderboard".to_string(), "up_leaderboard".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let (mut _rta, mut interaction) = (self.dispatch(value)).await;
@@ -2297,7 +2295,10 @@ impl UnifiedBoardDispatchTest {
     }
     pub async fn test_legacy_global_fastest_presets(&mut self) {
         for value in {
-            let __t = (("bump_global_leaderboard", "up_global_leaderboard"));
+            let __t = ((
+                "bump_global_leaderboard".to_string(),
+                "up_global_leaderboard".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let (mut _rta, mut interaction) = (self.dispatch(value)).await;
@@ -2308,10 +2309,10 @@ impl UnifiedBoardDispatchTest {
     pub async fn test_legacy_slowest_presets(&mut self) {
         for (value, scope) in {
             let __t = ((
-                ("bump_slowest", "local"),
-                ("up_slowest", "local"),
-                ("bump_global_slowest", "global"),
-                ("up_global_slowest", "global"),
+                ("bump_slowest".to_string(), "local".to_string()),
+                ("up_slowest".to_string(), "local".to_string()),
+                ("bump_global_slowest".to_string(), "global".to_string()),
+                ("up_global_slowest".to_string(), "global".to_string()),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -2334,16 +2335,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

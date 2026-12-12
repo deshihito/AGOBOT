@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 291,
- "full": 242,
+ "full": 243,
  "partial": 32,
  "unsupported": [
-  {
-   "src": "tests/test_ads_partner_serving.py:44:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
    "node": "Function",
@@ -165,6 +159,12 @@
    "reason": "return type of `record` inferred as `Value`"
   },
   {
+   "src": "tests/test_ads_partner_serving.py:44:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_ads_partner_serving.py:48:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -271,12 +271,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:24:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ads_partner_serving.py:24:0",

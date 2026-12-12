@@ -3724,7 +3724,14 @@ impl StealConcurrentCogTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(10000)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             false,
             (),
             (),
@@ -3748,7 +3755,14 @@ impl StealConcurrentCogTest {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(10000)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             true,
             (),
             (),
@@ -4270,7 +4284,14 @@ impl FlushBeforeWalletTest {
         let mut observed = vec![];
         // UNIMPLEMENTED: function `on_credit` has unannotated parameter(s): uid, delta (tests/test_safety_circulation.py:385:12)
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000), ("2".to_string(), 1000)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             false,
             (),
             on_credit,
@@ -4345,9 +4366,13 @@ impl LotteryBuyRefundTest {
         let tmp = __td_21.name();
         let mut total = crate::core::game::lottery::TICKET_PRICE * 3;
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000)]),
+            serde_json::Value::Object(
+                vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
             false,
-            std::collections::HashSet::from([("1", total)]),
+            std::collections::HashSet::from([("1".to_string(), total)]),
             (),
             false,
         );
@@ -4364,7 +4389,11 @@ impl LotteryBuyRefundTest {
         let __td_22 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_22.name();
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000)]),
+            serde_json::Value::Object(
+                vec![(("1").to_string(), serde_json::to_value(&(1000)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
             false,
             (),
             (),
@@ -4424,7 +4453,14 @@ impl BatonConsumptionOrderTest {
         let __td_23 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_23.name();
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(10000)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             false,
             (),
             (),
@@ -4465,7 +4501,14 @@ impl BatonConsumptionOrderTest {
         let __td_26 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_26.name();
         let mut wallet = _FakeWallet::new(
-            HashMap::from([("1".to_string(), 1000), ("2".to_string(), 10000)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(1000)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(10000)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             false,
             (),
             (),

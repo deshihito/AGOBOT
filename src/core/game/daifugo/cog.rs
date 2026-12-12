@@ -1390,7 +1390,7 @@ pub const ORDER: (
 
 pub fn rank(card: String) -> String {
     if card.as_str() == JOKER {
-        JOKER
+        JOKER.to_string()
     } else {
         __xlate_slice_str(&card, Some(1 as i64), None, None)
     }
@@ -1602,7 +1602,7 @@ pub fn table_text(g: DaifugoGame) -> String {
     let mut table = if (g.table).is_some() {
         label(g.table)
     } else {
-        "（なし）"
+        "（なし）".to_string()
     };
     format!(
         "{}{}",
@@ -1700,7 +1700,7 @@ impl Daifugo {
                     g.name(u),
                     ((g.hands.get(u, vec![])).len() as i64)
                 ),
-                if g.finished.contains(&u) {
+                if g.finished.contains(&(u)) {
                     "（上がり）"
                 } else {
                     ""
@@ -1737,19 +1737,18 @@ impl Daifugo {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(
-                                        &(if m.is_some() {
-                                            game_restore.member_ref(m)
-                                        } else {
-                                            ()
-                                        }),
-                                    )
-                                    .unwrap(),
+                                    if m.is_some() {
+                                        game_restore.member_ref(m)
+                                    } else {
+                                        ()
+                                    },
                                 ])
                             })
                             .collect::<Vec<_>>()),
@@ -1764,11 +1763,7 @@ impl Daifugo {
                             .into_iter()
                             .filter_map(|__comp_item| {
                                 let (uid, cards) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(&(cards.into_iter().collect::<Vec<_>>()))
-                                        .unwrap(),
-                                ])
+                                Some(vec![uid, cards.into_iter().collect::<Vec<_>>()])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1802,7 +1797,7 @@ impl Daifugo {
                     ("passed").to_string(),
                     serde_json::to_value(
                         &({
-                            let mut __v = g.passed.clone();
+                            let mut __v = g.passed.iter().cloned().collect::<Vec<_>>();
                             __v.sort();
                             if false {
                                 __v.reverse();
@@ -1839,13 +1834,12 @@ impl Daifugo {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, n) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(&(n)).unwrap(),
-                                ])
+                                Some(vec![serde_json::to_value(&(uid)).unwrap(), n])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1863,7 +1857,7 @@ impl Daifugo {
             "daifugo".to_string(),
             g.channel_id,
             g.guild_id,
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/daifugo/cog.py:570:4)

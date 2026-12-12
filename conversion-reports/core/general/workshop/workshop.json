@@ -2,8 +2,8 @@
  "source": "core/general/workshop/workshop.py",
  "from": "python",
  "to": "rust",
- "total": 441,
- "full": 401,
+ "total": 462,
+ "full": 441,
  "partial": 19,
  "unsupported": [
   {
@@ -11,120 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): ITEM_DEFS, JST, ItemStore"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:160:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:162:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:163:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:164:41",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:166:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:167:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:167:53",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:180:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:182:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:182:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:182:57",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:183:16",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:183:39",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:185:24",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:190:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:191:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:192:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:193:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/workshop/workshop.py:193:54",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/workshop/workshop.py:209:0",

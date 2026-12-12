@@ -1393,7 +1393,7 @@ pub const RANKS: (
 
 pub fn rank(card: String) -> String {
     if card.as_str() == JOKER {
-        JOKER
+        JOKER.to_string()
     } else {
         __xlate_slice_str(&card, Some(1 as i64), None, None)
     }
@@ -1477,7 +1477,9 @@ impl BabanukiGame {
                 return Some(uid);
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn target_of<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `target_of` has unannotated parameter `uid`")
@@ -1504,7 +1506,7 @@ impl BabanukiGame {
             }
             __items.into_iter()
         } {
-            if !(self.hands.get(uid)) && !self.finished.contains(&uid) {
+            if !(self.hands.get(uid)) && !self.finished.contains(&(uid)) {
                 self.finished.push(uid.clone());
             }
         }
@@ -1600,7 +1602,7 @@ impl Babanuki {
                     g.name(uid),
                     ((g.hands.get(uid, vec![])).len() as i64)
                 ),
-                if g.finished.contains(&uid) {
+                if g.finished.contains(&(uid)) {
                     "（上がり）"
                 } else {
                     ""
@@ -1634,19 +1636,18 @@ impl Babanuki {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(
-                                        &(if m.is_some() {
-                                            game_restore.member_ref(m)
-                                        } else {
-                                            ()
-                                        }),
-                                    )
-                                    .unwrap(),
+                                    if m.is_some() {
+                                        game_restore.member_ref(m)
+                                    } else {
+                                        ()
+                                    },
                                 ])
                             })
                             .collect::<Vec<_>>()),
@@ -1661,11 +1662,7 @@ impl Babanuki {
                             .into_iter()
                             .filter_map(|__comp_item| {
                                 let (uid, cards) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(&(cards.into_iter().collect::<Vec<_>>()))
-                                        .unwrap(),
-                                ])
+                                Some(vec![uid, cards.into_iter().collect::<Vec<_>>()])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1692,7 +1689,7 @@ impl Babanuki {
             "babanuki".to_string(),
             g.channel_id,
             g.guild_id,
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/babanuki/cog.py:412:4)

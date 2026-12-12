@@ -3,51 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 390,
- "full": 369,
- "partial": 13,
+ "full": 374,
+ "partial": 15,
  "unsupported": [
-  {
-   "src": "core/game/liequiz/liequiz.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:87:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:87:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:87:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:87:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:87:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "core/game/liequiz/liequiz.py:138:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `shuffle` has no rule"
-  },
   {
    "src": "core/game/liequiz/liequiz.py:151:4",
    "node": "Function",
@@ -61,6 +19,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:12:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/liequiz/liequiz.py:87:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
   },
   {
    "src": "core/game/liequiz/liequiz.py:90:0",
@@ -138,6 +108,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

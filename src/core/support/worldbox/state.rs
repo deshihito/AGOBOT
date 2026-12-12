@@ -494,19 +494,19 @@ pub const ROLE_NAMES: &[(&str, &str)] = &[
 
 pub fn _as_dict(raw: &Value) -> Option<Value> {
     if (raw.is_object()) {
-        return Some(raw);
+        return Some((raw).clone());
     }
     if (raw.is_string()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/worldbox/state.py:32:8)
-        return Some(
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                parsed
-            } else {
-                ()
-            },
-        );
+        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            parsed
+        } else {
+            ()
+        };
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn build_state_lines(
@@ -519,9 +519,9 @@ pub fn build_state_lines(
     nation_role: Option<String>,
 ) -> Vec<String> {
     let mut lines = vec![format!("## WORLD BOX 状態: {}", user_id)];
-    lines.push(if balance.is_some() { format!("残高: {} コイン", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")) } else { "残高: 取得できませんでした" });
+    lines.push(if balance.is_some() { format!("残高: {} コイン", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")) } else { ("残高: 取得できませんでした").to_string() });
     if profile.is_none() {
-        lines.push("プロフィール: なし（未プレイ）".to_string());
+        lines.push(("プロフィール: なし（未プレイ）").to_string());
         return lines;
     }
     let mut hp = profile.get("hp", 100);
@@ -532,7 +532,7 @@ pub fn build_state_lines(
         .map(|(_, __v)| *__v)
         .unwrap_or("自由人");
     let mut mastery = profile.get("mastery")
-        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
     let mut rank = 1;
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         let mut entry = mastery.get(format!("{}", profile.get("role", "free")));
@@ -552,8 +552,8 @@ pub fn build_state_lines(
         "HP {} / 空腹 {} / 役職 {}（熟練ランク {}）",
         hp, hunger, role, rank
     ));
-    let mut items =
-        profile.get("items") || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+    let mut items = profile.get("items")
+        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
     let mut total = 0;
     let mut top: Vec<(String, i64)> = vec![];
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
@@ -580,7 +580,7 @@ pub fn build_state_lines(
         if !(top_text).is_empty() {
             format!("（{}）", top_text)
         } else {
-            ""
+            "".to_string()
         }
     ));
     if presence.is_some() {
@@ -598,19 +598,19 @@ pub fn build_state_lines(
             save.get("y", "?")
         ));
     } else {
-        lines.push("現在地: 不明".to_string());
+        lines.push(("現在地: 不明").to_string());
     }
     if (nation_name).is_some() {
         lines.push(format!("所属ユニオン: {}（{}）", nation_name, {
             let __v = (nation_role).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                "国民"
+                "国民".to_string()
             }
         }));
     } else {
-        lines.push("所属ユニオン: なし".to_string());
+        lines.push(("所属ユニオン: なし").to_string());
     }
     lines
 }

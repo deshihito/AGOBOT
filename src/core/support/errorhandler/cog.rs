@@ -1416,107 +1416,122 @@ pub fn _with_usage(text: String, usage: Option<String>) -> String {
 pub fn classify(error: Exception, usage: Option<String>) -> (Option<String>, bool) {
     error = _unwrap(error);
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return (None, false);
+        return ({ None }, false);
     }
     if is_unknown_interaction(error) {
-        return (None, false);
+        return ({ None }, false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return (None, false);
+        return ({ None }, false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return (format!("{} 少し待ってからもう一度試してください（あと {} 秒）。", FAILED, todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported")), false);
+        return (Some(format!("{} 少し待ってからもう一度試してください（あと {} 秒）。", FAILED, todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))), false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return (format!("{} いまはこのコマンドを同時に実行できる上限に達しています。少し待ってから試してください。", FAILED), false);
+        return (Some(format!("{} いまはこのコマンドを同時に実行できる上限に達しています。少し待ってから試してください。", FAILED)), false);
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            format!(
+            Some(format!(
                 "{} このコマンドを使うには次の権限が必要です: {}",
                 FAILED,
                 _permissions_text(error.missing_permissions)
-            ),
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            format!(
+            Some(format!(
                 "{} Bot に次の権限がないため実行できません: {}",
                 FAILED,
                 _permissions_text(error.missing_permissions)
-            ),
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            format!(
+            Some(format!(
                 "{} このコマンドを使うのに必要なロールがありません。",
                 FAILED
+            )),
+            false,
+        );
+    }
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        return (
+            Some(
+                ("🏠 このコマンドはサーバーの中で使ってください（DM では使えません）。")
+                    .to_string(),
             ),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            "🏠 このコマンドはサーバーの中で使ってください（DM では使えません）。",
+            Some(("✉️ このコマンドは DM で使ってください。").to_string()),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return ("✉️ このコマンドは DM で使ってください。", false);
-    }
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return (format!("{} このコマンドはいま使えません。", FAILED), false);
+        return (
+            Some(format!("{} このコマンドはいま使えません。", FAILED)),
+            false,
+        );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            _with_usage(
+            Some(_with_usage(
                 format!("{} `{}` が足りません。", FAILED, error.param.name),
                 usage,
-            ),
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            _with_usage(format!("{} ファイルを添付してください。", FAILED), usage),
+            Some(_with_usage(
+                format!("{} ファイルを添付してください。", FAILED),
+                usage,
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            _with_usage(format!("{} 引数が多すぎます。", FAILED), usage),
+            Some(_with_usage(format!("{} 引数が多すぎます。", FAILED), usage)),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            _with_usage(format!("{} 引数の形が正しくありません。", FAILED), usage),
+            Some(_with_usage(
+                format!("{} 引数の形が正しくありません。", FAILED),
+                usage,
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            _with_usage(
+            Some(_with_usage(
                 format!("{} コマンドの書き方が正しくありません。", FAILED),
                 usage,
-            ),
+            )),
             false,
         );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
         return (
-            format!(
+            Some(format!(
                 "{} このコマンドを実行できる条件を満たしていません。",
                 FAILED
-            ),
+            )),
             false,
         );
     }
-    (None, true)
+    ({ None }, true)
 }
 
 pub fn unexpected_message(error_id: String) -> String {

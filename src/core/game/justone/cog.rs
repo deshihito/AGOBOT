@@ -3675,8 +3675,8 @@ impl JustOne {
         let mut panel = GamePanelView::new(
             format!("第{}ラウンド ヒント公開", session.round_index + 1),
             lines.join("\n"),
-            600,
-            None,
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
         );
         // UNIMPLEMENTED: function `on_guess` has unannotated parameter(s): inter (core/game/justone/cog.py:212:8)
         let mut guess_btn = {

@@ -2149,8 +2149,14 @@ impl ShortcutManageDeleteTest {
                 .collect(),
             ),
         ];
-        let mut state =
-            HashMap::from([("rows".to_string(), rows.iter().cloned().collect::<Vec<_>>())]);
+        let mut state = serde_json::Value::Object(
+            vec![(
+                ("rows").to_string(),
+                serde_json::to_value(&(rows.iter().cloned().collect::<Vec<_>>())).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: function `fake_remove` has unannotated parameter(s): store, guild_id, user_id, item_id (tests/test_support_pager.py:178:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support_pager.py:181:8)
         __xlate_assert_eq(

@@ -761,14 +761,14 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
         if kind == "treasure" {
             tiles.push((format!("{}", value), (0, 150, 136)));
         } else if kind == "artifact" {
-            tiles.push(("秘", (255, 193, 7)));
+            tiles.push(("秘".to_string(), (255, 193, 7)));
         } else {
             tiles.push(
                 HAZARD_TILE
                     .iter()
                     .find(|(__k, _)| *__k == value)
                     .map(|(_, __v)| *__v)
-                    .unwrap_or(("危", (120, 120, 120)))
+                    .unwrap_or(("危".to_string(), (120, 120, 120)))
                     .to_string(),
             );
         }
@@ -796,7 +796,7 @@ pub fn path_png(game: RuinsGame) -> Vec<u8> {
         if !__v.is_empty() {
             __v
         } else {
-            vec![vec![("・", (60, 60, 60))]]
+            vec![vec![("・".to_string(), (60, 60, 60))]]
         }
     };
     render_tiles(

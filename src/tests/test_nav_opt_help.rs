@@ -1,7 +1,5 @@
 //! 導線最適化 M6（/help へのレジストリアクション統合）の固定テスト。
 
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2028,7 +2026,7 @@ impl HelpActionIntegrationTest {
                 (
                     ("categories").to_string(),
                     serde_json::to_value(
-                        &(vec![(serde_json::Value::Object(
+                        &(vec![serde_json::Value::Object(
                             vec![
                                 (
                                     ("id").to_string(),
@@ -2046,8 +2044,7 @@ impl HelpActionIntegrationTest {
                             ]
                             .into_iter()
                             .collect(),
-                        ))
-                        .clone()]),
+                        )]),
                     )
                     .unwrap(),
                 ),
@@ -2079,7 +2076,14 @@ impl HelpActionIntegrationTest {
     }
     pub fn test_overview_mentions_quick(&mut self) {
         // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): overview_embed (tests/test_nav_opt_help.py:34:8)
-        let mut embed = overview_embed(HashMap::from([("categories".to_string(), vec![])]));
+        let mut embed = overview_embed(serde_json::Value::Object(
+            vec![(
+                ("categories").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }

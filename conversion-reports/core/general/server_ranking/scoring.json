@@ -2,9 +2,9 @@
  "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total": 341,
- "full": 309,
- "partial": 10,
+ "total": 338,
+ "full": 308,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/general/server_ranking/scoring.py:21:0",
@@ -19,40 +19,16 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:53:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:53:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "core/general/server_ranking/scoring.py:56:7",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:57:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `keys` has no rule"
-  },
-  {
    "src": "core/general/server_ranking/scoring.py:58:7",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:59:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `keys` has no rule"
   },
   {
    "src": "core/general/server_ranking/scoring.py:83:20",

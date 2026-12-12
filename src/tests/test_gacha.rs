@@ -3268,7 +3268,13 @@ impl CastTest {
     }
     pub fn test_key_characters_have_app_emoji(&mut self) {
         for char_id in {
-            let __t = (("werewolf", "seer", "medium", "knight", "madman"));
+            let __t = ((
+                "werewolf".to_string(),
+                "seer".to_string(),
+                "medium".to_string(),
+                "knight".to_string(),
+                "madman".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),

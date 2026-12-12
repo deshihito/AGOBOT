@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 474,
- "full": 394,
+ "full": 396,
  "partial": 23,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_globalchat_moderation.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_globalchat_moderation.py:41:12",
@@ -143,12 +137,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_globalchat_moderation.py:92:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_globalchat_moderation.py:93:8",

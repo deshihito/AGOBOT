@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 238,
- "full": 222,
- "partial": 11,
+ "full": 224,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/hanabi/hanabi.py:21:11",
@@ -75,12 +75,6 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "core/game/hanabi/hanabi.py:43:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "core/game/hanabi/hanabi.py:42:48",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -97,12 +91,6 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
-   "src": "core/game/hanabi/hanabi.py:74:41",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -2012,14 +2012,18 @@ impl APIRetryTest {
         );
     }
     pub fn test_reraises_after_retry_budget(&mut self) {
-        let mut error = APIError::new("pool busy".to_string(), "API_UNAVAILABLE", 503);
+        let mut error = APIError::new(
+            ("pool busy").to_string(),
+            serde_json::Value::String(("API_UNAVAILABLE").to_string()),
+            503,
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_api_retry.py:26:8)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_does_not_retry_ambiguous_transport_or_other_errors(&mut self) {
         let mut error = APIError::new(
-            "connection timed out".to_string(),
-            "API_CONNECTION_ERROR",
+            ("connection timed out").to_string(),
+            serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
             (),
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_api_retry.py:33:8)
@@ -2027,8 +2031,8 @@ impl APIRetryTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (is_transient_error(APIError::new(
-                    "pool busy".to_string(),
-                    "API_UNAVAILABLE",
+                    ("pool busy").to_string(),
+                    serde_json::Value::String(("API_UNAVAILABLE").to_string()),
                     (),
                 ))),
             ),

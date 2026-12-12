@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 181,
- "full": 132,
- "partial": 10,
+ "full": 133,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/jinrou/entry.py:7:0",
@@ -289,12 +289,6 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
-  },
-  {
-   "src": "core/game/jinrou/entry.py:55:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/jinrou/entry.py:66:8",

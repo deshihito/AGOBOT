@@ -1,3 +1,9 @@
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -203,6 +209,424 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateTimedelta {
+    total_us: i128,
+}
+impl __XlateTimedelta {
+    fn new(days: i64, seconds: i64, microseconds: i64) -> Self {
+        Self {
+            total_us: (days as i128) * 86_400_000_000
+                + (seconds as i128) * 1_000_000
+                + (microseconds as i128),
+        }
+    }
+    fn from_parts(
+        days: i64,
+        seconds: i64,
+        microseconds: i64,
+        milliseconds: i64,
+        minutes: i64,
+        hours: i64,
+        weeks: i64,
+    ) -> Self {
+        Self {
+            total_us: (weeks as i128) * 604_800_000_000
+                + (days as i128) * 86_400_000_000
+                + (hours as i128) * 3_600_000_000
+                + (minutes as i128) * 60_000_000
+                + (seconds as i128) * 1_000_000
+                + (milliseconds as i128) * 1_000
+                + (microseconds as i128),
+        }
+    }
+    fn total_seconds(&self) -> f64 {
+        (self.total_us as f64) / 1_000_000.0
+    }
+    fn days(&self) -> i64 {
+        self.total_us.div_euclid(86_400_000_000) as i64
+    }
+}
+impl std::ops::Add for __XlateTimedelta {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us + rhs.total_us,
+        }
+    }
+}
+impl std::ops::Sub for __XlateTimedelta {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self {
+        Self {
+            total_us: self.total_us - rhs.total_us,
+        }
+    }
+}
+impl std::ops::Neg for __XlateTimedelta {
+    type Output = Self;
+    fn neg(self) -> Self {
+        Self {
+            total_us: -self.total_us,
+        }
+    }
+}
+impl std::fmt::Display for __XlateTimedelta {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let d = self.total_us.div_euclid(86_400_000_000);
+        let rem = self.total_us.rem_euclid(86_400_000_000);
+        let secs = rem / 1_000_000;
+        let us = rem % 1_000_000;
+        let hh = secs / 3600;
+        let mm = (secs % 3600) / 60;
+        let ss = secs % 60;
+        if d != 0 {
+            let unit = if d == 1 || d == -1 { "day" } else { "days" };
+            if us != 0 {
+                write!(f, "{} {}, {}:{:02}:{:02}.{:06}", d, unit, hh, mm, ss, us)
+            } else {
+                write!(f, "{} {}, {}:{:02}:{:02}", d, unit, hh, mm, ss)
+            }
+        } else if us != 0 {
+            write!(f, "{}:{:02}:{:02}.{:06}", hh, mm, ss, us)
+        } else {
+            write!(f, "{}:{:02}:{:02}", hh, mm, ss)
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDate {
+    year: i64,
+    month: i64,
+    day: i64,
+}
+impl __XlateDate {
+    fn new(year: i64, month: i64, day: i64) -> Self {
+        if year < 1 || year > 9999 || month < 1 || month > 12 {
+            __xlate_raise("ValueError", "date out of range".to_string());
+        }
+        let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+        let dim = match month {
+            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+            4 | 6 | 9 | 11 => 30,
+            2 => {
+                if leap {
+                    29
+                } else {
+                    28
+                }
+            }
+            _ => 0,
+        };
+        if day < 1 || day > dim {
+            __xlate_raise("ValueError", "day is out of range for month".to_string());
+        }
+        Self { year, month, day }
+    }
+    fn isoformat(&self) -> String {
+        format!("{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+    fn to_ordinal(&self) -> i64 {
+        let y = self.year - if self.month <= 2 { 1 } else { 0 };
+        let era = y.div_euclid(400);
+        let yoe = y - era * 400;
+        let doy = (153 * (self.month + if self.month > 2 { -3 } else { 9 }) + 2) / 5 + self.day - 1;
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        era * 146097 + doe - 305
+    }
+    fn from_ordinal(ord: i64) -> Self {
+        if ord < 1 || ord > 3652059 {
+            __xlate_raise("OverflowError", "date value out of range".to_string());
+        }
+        let z = ord + 305;
+        let era = z.div_euclid(146097);
+        let doe = z - era * 146097;
+        let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        let y = yoe + era * 400;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let d = doy - (153 * mp + 2) / 5 + 1;
+        let m = mp + if mp < 10 { 3 } else { -9 };
+        let y = y + if m <= 2 { 1 } else { 0 };
+        Self {
+            year: y,
+            month: m,
+            day: d,
+        }
+    }
+}
+impl std::ops::Sub<__XlateDate> for __XlateDate {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDate) -> __XlateTimedelta {
+        __XlateTimedelta::new(self.to_ordinal() - rhs.to_ordinal(), 0, 0)
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn add(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() + rhs.days())
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDate {
+    type Output = __XlateDate;
+    fn sub(self, rhs: __XlateTimedelta) -> __XlateDate {
+        __XlateDate::from_ordinal(self.to_ordinal() - rhs.days())
+    }
+}
+impl std::fmt::Display for __XlateDate {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateTimezone {
+    offset_min: i64,
+}
+impl __XlateTimezone {
+    fn utc() -> Self {
+        Self { offset_min: 0 }
+    }
+    fn from_timedelta(td: __XlateTimedelta) -> Self {
+        let mins = (td.total_us / 60_000_000) as i64;
+        if mins <= -1440 || mins >= 1440 {
+            __xlate_raise("ValueError", "offset must be a timedelta strictly between -timedelta(hours=24) and timedelta(hours=24)".to_string());
+        }
+        Self { offset_min: mins }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct __XlateDatetime {
+    date: __XlateDate,
+    hour: i64,
+    minute: i64,
+    second: i64,
+    microsecond: i64,
+    offset_min: Option<i64>,
+}
+impl __XlateDatetime {
+    fn new(
+        year: i64,
+        month: i64,
+        day: i64,
+        hour: i64,
+        minute: i64,
+        second: i64,
+        microsecond: i64,
+        tz: Option<__XlateTimezone>,
+    ) -> Self {
+        if !(0..24).contains(&hour)
+            || !(0..60).contains(&minute)
+            || !(0..60).contains(&second)
+            || !(0..1_000_000).contains(&microsecond)
+        {
+            __xlate_raise("ValueError", "datetime component out of range".to_string());
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn isoformat(&self) -> String {
+        let base = format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.date.year, self.date.month, self.date.day, self.hour, self.minute, self.second
+        );
+        let base = if self.microsecond != 0 {
+            format!("{}.{:06}", base, self.microsecond)
+        } else {
+            base
+        };
+        match self.offset_min {
+            Some(off) => {
+                let sign = if off < 0 { '-' } else { '+' };
+                let a = off.abs();
+                format!("{}{}{:02}:{:02}", base, sign, a / 60, a % 60)
+            }
+            None => base,
+        }
+    }
+    fn date(&self) -> __XlateDate {
+        self.date
+    }
+    fn timestamp(&self) -> f64 {
+        let days = self.date.to_ordinal() - 719163;
+        let secs = days * 86400 + self.hour * 3600 + self.minute * 60 + self.second;
+        let off = self.offset_min.unwrap_or(0) * 60;
+        (secs - off) as f64 + (self.microsecond as f64) / 1_000_000.0
+    }
+    fn from_timestamp(ts: f64, tz: Option<__XlateTimezone>) -> Self {
+        let off = tz.map(|t| t.offset_min).unwrap_or(0);
+        let total = ts + (off * 60) as f64;
+        let days = total.div_euclid(86400.0) as i64;
+        let rem = total.rem_euclid(86400.0);
+        let date = __XlateDate::from_ordinal(days + 719163);
+        let hour = (rem / 3600.0) as i64;
+        let minute = ((rem % 3600.0) / 60.0) as i64;
+        let second = (rem % 60.0) as i64;
+        let microsecond = ((rem.fract()) * 1_000_000.0).round() as i64 % 1_000_000;
+        Self {
+            date,
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min: tz.map(|t| t.offset_min),
+        }
+    }
+    fn now(tz: Option<__XlateTimezone>) -> Self {
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs_f64())
+            .unwrap_or(0.0);
+        Self::from_timestamp(ts, tz.or(Some(__XlateTimezone::utc())))
+    }
+    fn fromisoformat(s: &str) -> Self {
+        let bad =
+            || -> ! { __xlate_raise("ValueError", format!("Invalid isoformat string: '{}'", s)) };
+        let t = s.trim();
+        let (date_part, rest) = match t.split_once(|c| c == 'T' || c == ' ') {
+            Some((d, r)) => (d, Some(r)),
+            None => (t, None),
+        };
+        let dp: Vec<&str> = date_part.split('-').collect();
+        if dp.len() != 3 {
+            bad();
+        }
+        let year: i64 = dp[0].parse().unwrap_or_else(|_| bad());
+        let month: i64 = dp[1].parse().unwrap_or_else(|_| bad());
+        let day: i64 = dp[2].parse().unwrap_or_else(|_| bad());
+        let (mut hour, mut minute, mut second, mut microsecond) = (0i64, 0i64, 0i64, 0i64);
+        let mut offset_min: Option<i64> = None;
+        if let Some(rest) = rest {
+            let mut time_part = rest;
+            if let Some(stripped) = time_part.strip_suffix('Z') {
+                offset_min = Some(0);
+                time_part = stripped;
+            } else if let Some(pos) = time_part.rfind(|c| c == '+' || c == '-') {
+                if pos > 0 {
+                    let (tp, off) = time_part.split_at(pos);
+                    let sign = if off.starts_with('-') { -1 } else { 1 };
+                    let off = &off[1..];
+                    let parts: Vec<&str> = off.split(':').collect();
+                    let oh: i64 = parts[0].parse().unwrap_or_else(|_| bad());
+                    let om: i64 = if parts.len() > 1 {
+                        parts[1].parse().unwrap_or_else(|_| bad())
+                    } else {
+                        0
+                    };
+                    offset_min = Some(sign * (oh * 60 + om));
+                    time_part = tp;
+                }
+            }
+            let tp: Vec<&str> = time_part.split(':').collect();
+            if tp.len() < 2 || tp.len() > 3 {
+                bad();
+            }
+            hour = tp[0].parse().unwrap_or_else(|_| bad());
+            minute = tp[1].parse().unwrap_or_else(|_| bad());
+            if tp.len() == 3 {
+                let (sec, frac) = match tp[2].split_once('.') {
+                    Some((a, b)) => (a, Some(b)),
+                    None => (tp[2], None),
+                };
+                second = sec.parse().unwrap_or_else(|_| bad());
+                if let Some(frac) = frac {
+                    let mut f = frac.to_string();
+                    while f.len() < 6 {
+                        f.push('0');
+                    }
+                    microsecond = f[..6].parse().unwrap_or_else(|_| bad());
+                }
+            }
+        }
+        Self {
+            date: __XlateDate::new(year, month, day),
+            hour,
+            minute,
+            second,
+            microsecond,
+            offset_min,
+        }
+    }
+    fn replace_tzinfo(&self, tz: Option<__XlateTimezone>) -> Self {
+        let mut out = *self;
+        out.offset_min = tz.map(|t| t.offset_min);
+        out
+    }
+    fn astimezone(&self, tz: __XlateTimezone) -> Self {
+        let ts = self.timestamp();
+        Self::from_timestamp(ts, Some(tz))
+    }
+    fn strftime(&self, fmt: &str) -> String {
+        let mut out = String::new();
+        let mut chars = fmt.chars();
+        while let Some(c) = chars.next() {
+            if c != '%' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('Y') => out.push_str(&format!("{:04}", self.date.year)),
+                Some('m') => out.push_str(&format!("{:02}", self.date.month)),
+                Some('d') => out.push_str(&format!("{:02}", self.date.day)),
+                Some('H') => out.push_str(&format!("{:02}", self.hour)),
+                Some('M') => out.push_str(&format!("{:02}", self.minute)),
+                Some('S') => out.push_str(&format!("{:02}", self.second)),
+                Some('f') => out.push_str(&format!("{:06}", self.microsecond)),
+                Some('z') => {
+                    if let Some(off) = self.offset_min {
+                        let sign = if off < 0 { '-' } else { '+' };
+                        let a = off.abs();
+                        out.push_str(&format!("{}{:02}{:02}", sign, a / 60, a % 60));
+                    }
+                }
+                Some('%') => out.push('%'),
+                Some(other) => {
+                    out.push('%');
+                    out.push(other);
+                }
+                None => out.push('%'),
+            }
+        }
+        out
+    }
+}
+impl std::ops::Add<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn add(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() + rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateTimedelta> for __XlateDatetime {
+    type Output = Self;
+    fn sub(self, rhs: __XlateTimedelta) -> Self {
+        let ts = self.timestamp() - rhs.total_seconds();
+        Self::from_timestamp(
+            ts,
+            self.offset_min.map(|o| __XlateTimezone { offset_min: o }),
+        )
+    }
+}
+impl std::ops::Sub<__XlateDatetime> for __XlateDatetime {
+    type Output = __XlateTimedelta;
+    fn sub(self, rhs: __XlateDatetime) -> __XlateTimedelta {
+        let diff_us = ((self.timestamp() - rhs.timestamp()) * 1_000_000.0).round() as i128;
+        __XlateTimedelta { total_us: diff_us }
+    }
+}
+impl std::fmt::Display for __XlateDatetime {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
 
@@ -622,7 +1046,7 @@ impl std::fmt::Display for __XlateInteraction {
 pub use crate::core::support::panel_v2::as_embed_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (core/support/muted/cog.py:8:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/muted/cog.py:9:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -633,12 +1057,271 @@ pub const NAMESPACE: &str = "muted";
 
 // UNIMPLEMENTED: function `parse_guild` has unannotated parameter(s): value (core/support/muted/cog.py:16:0)
 
-// UNIMPLEMENTED: class Muted: inheritance from commands.Cog is not supported in v1 (core/support/muted/cog.py:37:0)
+#[derive(Clone)]
+pub struct Muted {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub store: KVStore,
+    pub mute_tasks: HashMap<(i64, i64), __XlateDatetime>,
+    pub admin_roles: HashMap<i64, i64>,
+    pub embed_color: i64,
+}
+impl Muted {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("Muted".to_string()),
+                );
+                __m.insert("description".to_string(), serde_json::Value::String("ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string()));
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            store: KVStore::__xlate_placeholder(),
+            mute_tasks: std::collections::HashMap::new(),
+            admin_roles: std::collections::HashMap::new(),
+            embed_color: 0i64,
+        }
+    }
+    pub fn new(bot: __XlateBot, store: Option<KVStore>) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.store = {
+            let __v = (store).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        };
+        __this.mute_tasks = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.admin_roles = serde_json::Value::Object(vec![].into_iter().collect());
+        __this._apply(__this.store.load_local(), true);
+        __this.embed_color = 16777215;
+        __this.check_mute_expiry.start();
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "Muted".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "ミュートの期限と管理ロールは core/support/storage.py（Supabase の bot_kv、namespace \"muted\"）に、\nサーバーごとに 1 件 {\"mutes\": {user_id: 期限}, \"admin_role_id\": ロールID} で保存する。".to_string()
+    }
+    pub fn cog_unload(&self) {
+        self.check_mute_expiry.cancel();
+    }
+    // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): data (core/support/muted/cog.py:54:4)
+    // UNIMPLEMENTED: function guild_value: return type annotation has no Rust equivalent in v1 (core/support/muted/cog.py:69:4)
+    pub async fn save(&self, guild_id: i64) {
+        let mut value = self.guild_value(guild_id);
+        if value {
+            (self.store.set(format!("{}", guild_id), value, true)).await;
+        } else {
+            (self.store.delete(format!("{}", guild_id), true)).await;
+        }
+    }
+    pub async fn load_remote(&self) {
+        let mut local_guilds = (self.mute_tasks)
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+            .into_iter()
+            .filter_map(|__comp_item| {
+                let (gid, _) = __comp_item.clone();
+                Some(gid)
+            })
+            .collect::<std::collections::HashSet<_>>()
+            | (self.admin_roles)
+                .keys()
+                .cloned()
+                .collect::<Vec<_>>()
+                .into_iter()
+                .copied()
+                .collect::<std::collections::HashSet<_>>();
+        let mut local_only_values = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut remote = (self.store.load_all()).await;
+        let mut remote_guilds = std::collections::HashSet::new();
+        for key in {
+            let __v = (remote);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        } {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<()> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        {
+                            remote_guilds.insert(serde_json::to_value(&(key as i64)).unwrap());
+                        };
+                        None
+                    }));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> { None }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return;
+                }
+            }
+        }
+        for gid in local_guilds - remote_guilds {
+            local_only_values[gid] = serde_json::to_value(&(self.guild_value(gid))).unwrap();
+        }
+        self._apply(remote, true);
+        for (gid, value) in local_only_values.as_object().unwrap().iter() {
+            self._apply(
+                serde_json::Value::Object(
+                    vec![((format!("{}", gid)).to_string(), (value).clone())]
+                        .into_iter()
+                        .collect(),
+                ),
+                false,
+            );
+            (self.save(gid)).await;
+        }
+    }
+    // UNIMPLEMENTED: function `is_admin_role` has unannotated parameter(s): interaction (core/support/muted/cog.py:104:4)
+    // UNIMPLEMENTED: function `get_or_create_muted_role` has unannotated parameter(s): guild (core/support/muted/cog.py:115:4)
+    // UNIMPLEMENTED: decorator `@tasks.loop(minutes=1)` is unsupported by default (core/support/muted/cog.py:122:4)
+    pub async fn check_mute_expiry(&self) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:123:8)
+    }
+    // UNIMPLEMENTED: decorator `@check_mute_expiry.before_loop` is unsupported by default (core/support/muted/cog.py:130:4)
+    pub async fn before_check_mute_expiry(&self) {
+        let mut wait = getattr(self.bot, "wait_until_ready", ());
+        if wait.is_some() {
+            (wait()).await;
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/muted/cog.py:134:8)
+    }
+    pub async fn unmute_expired(&self, now: Option<__XlateDatetime>) -> Vec<(i64, i64)> {
+        now = Some({
+            let __v = (now).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateDatetime::now(Some(__XlateTimezone::utc()))
+            }
+        });
+        let mut done: Vec<(i64, i64)> = Vec::new();
+        for (key, expire_time) in self
+            .mute_tasks
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            if now < expire_time {
+                continue;
+            }
+            // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/muted/cog.py:147:12)
+            if done.contains(&(key)) && self.mute_tasks.get(&key).cloned() == expire_time {
+                // UNIMPLEMENTED: statement Delete is not supported in v1 (core/support/muted/cog.py:155:16)
+            }
+        }
+        for guild_id in {
+            let mut __v = done
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (gid, _) = __comp_item.clone();
+                    Some(gid)
+                })
+                .collect::<std::collections::HashSet<_>>()
+                .clone();
+            __v.sort();
+            if false {
+                __v.reverse();
+            }
+            __v
+        } {
+            (self.save(guild_id)).await;
+        }
+        done
+    }
+    pub async fn _unmute(&self, guild_id: i64, user_id: i64) -> bool {
+        let mut guild =
+            todo!("UNIMPLEMENTED: discord transport method .get_guild() is unsupported");
+        if guild.is_none() {
+            let mut is_ready = getattr(self.bot, "is_ready", ());
+            return {
+                let _ = (is_ready);
+                false
+            } && is_ready();
+        }
+        let mut member = guild.get_member(user_id);
+        if member.is_none() {
+            let mut fetch_member = getattr(guild, "fetch_member", ());
+            if callable(fetch_member) {
+                // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/muted/cog.py:174:16)
+            }
+        }
+        let mut role = discord.utils.get(guild.roles);
+        if member.is_none() || role.is_none() {
+            return true;
+        }
+        // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/muted/cog.py:185:8)
+        true
+    }
+    // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/support/muted/cog.py:197:4)
+    // UNIMPLEMENTED: function `show_muted_settings` has unannotated parameter(s): interaction (core/support/muted/cog.py:260:4)
+    // UNIMPLEMENTED: function `muted_setting` has unannotated parameter(s): interaction, target, admin_role, isolation_channel (core/support/muted/cog.py:272:4)
+}
 
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(Muted::new(bot, None).__xlate_cog_meta())
+        __bot.add_cog(Muted::new(bot, { None }).__xlate_cog_meta())
     };
 }
 

@@ -3,21 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 360,
- "full": 352,
+ "full": 354,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "core/general/gauge/gauge.py:88:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
-  },
-  {
-   "src": "core/general/gauge/gauge.py:89:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `randint` has no rule"
-  },
   {
    "src": "core/general/gauge/gauge.py:108:4",
    "node": "Function",

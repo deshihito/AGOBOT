@@ -922,7 +922,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"MUSIC_HISTORY_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -936,13 +936,14 @@ pub fn track_key(source_input: Option<String>, b62_id: Option<String>, is_yt: bo
     let mut text = {
         let __v = (source_input).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if text {
+    .trim()
+    .to_string();
+    if !(text).is_empty() {
         return format!("src:{}", text);
     }
     "src:".to_string()
@@ -955,32 +956,37 @@ pub fn source_kind(source_input: Option<String>, b62_id: Option<String>, is_yt: 
     let mut text = {
         let __v = (source_input).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .lower();
-    if text.contains(&"soundcloud.com") {
+    .to_lowercase();
+    if text.contains("soundcloud.com") {
         return "soundcloud".to_string();
     }
-    if text.contains(&"nicovideo") || text.contains(&"nico.ms") {
+    if text.contains("nicovideo") || text.contains("nico.ms") {
         return "niconico".to_string();
     }
-    if text.contains(&"spotify.com") {
+    if text.contains("spotify.com") {
         return "spotify".to_string();
     }
     if is_yt
-        || text.contains(&"youtube.com")
-        || text.contains(&"youtu.be")
-        || text.startswith("ytsearch")
+        || text.contains("youtube.com")
+        || text.contains("youtu.be")
+        || text.starts_with(&"ytsearch")
     {
         return "youtube".to_string();
     }
-    if text.startswith(("http://", "https://")) {
+    if (text.starts_with(&"http://") || text.starts_with(&"https://")) {
         return "other".to_string();
     }
-    if is_yt { "youtube" } else { "other" }.to_string()
+    (if is_yt {
+        "youtube".to_string()
+    } else {
+        "other".to_string()
+    })
+    .to_string()
 }
 
 // UNIMPLEMENTED: class MusicHistoryStore: inheritance from DirtyFlushMixin is not supported in v1 (core/vc/music/history.py:82:0)
@@ -1005,7 +1011,7 @@ pub fn get_store() -> MusicHistoryStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    return __global__store().lock().unwrap().clone().unwrap();
+    return (__global__store().lock().unwrap().clone()).unwrap();
     __lock_0.release();
 }
 
@@ -1013,7 +1019,7 @@ pub fn get_store() -> MusicHistoryStore {
 
 pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
     if !(!(items).is_empty()) {
-        return None;
+        return { None };
     }
     let mut weights = items
         .iter()
@@ -1023,9 +1029,9 @@ pub fn _weighted_pick(items: Vec<Value>, rng: __XlateRandom) -> Option<Value> {
                 ({
                     let __v = (__get(&*item, "count")).clone();
                     if __truthy(&__v) {
-                        __v
+                        (__v).clone()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }
                 } as i64),
             )
@@ -1064,7 +1070,7 @@ pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
             (("source").to_string(), (__get(&track, "source")).clone()),
             (
                 ("is_yt").to_string(),
-                serde_json::to_value(&(__truthy(&__get(&track, "is_yt")))).unwrap(),
+                serde_json::to_value(&(__truthy(&(__get(&track, "is_yt"))))).unwrap(),
             ),
             (("b62_id").to_string(), (__get(&track, "b62_id")).clone()),
             (
@@ -1073,9 +1079,9 @@ pub fn _as_candidate(track: &Value, user_id: Option<i64>) -> Value {
                     &({
                         let __v = (__get(&track, "count")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64),
                 )
@@ -1099,20 +1105,23 @@ pub fn select_autoplay_candidate(
     rng: Option<__XlateRandom>,
     last_user_id: Option<i64>,
 ) -> Option<(Value, String)> {
-    rng = {
+    rng = Some({
         let __v = (rng).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __XlateRandom::new_unseeded()
         }
-    };
+    });
     let mut exclude = {
         let __v = (exclude_keys).clone();
         if __truthy(&__v) {
-            __v
+            Some((__v).clone())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }
     }
     .into_iter()
@@ -1121,7 +1130,7 @@ pub fn select_autoplay_candidate(
     histories = {
         let __v = (histories).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
@@ -1157,42 +1166,73 @@ pub fn select_autoplay_candidate(
             if !(eligible) {
                 continue;
             }
-            let mut picked = _weighted_pick(eligible, rng);
+            let mut picked = _weighted_pick(eligible, (rng).unwrap());
             if picked.is_some() {
-                return Some((_as_candidate(picked, user_id), "history"));
+                return Some((
+                    _as_candidate(&(serde_json::to_value(&(picked)).unwrap()), user_id),
+                    "history".to_string(),
+                ));
             }
         }
     }
     for track in {
         let __v = (related).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            vec![]
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         }
     } {
-        if exclude.contains(&track.get("key")) || !(track.get("input")) {
+        if exclude.contains(&__get(&track, "key")) || !(__truthy(&(__get(&track, "input")))) {
             continue;
         }
-        return Some((_as_candidate(track, None), "related"));
+        return Some((_as_candidate(&(track), { None }), "related".to_string()));
     }
     let mut eligible_global = {
         let __v = (global_pool).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            vec![]
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         }
     }
-    .into_iter()
-    .filter(|track| !exclude.contains(&track.get("key")) && track.get("input"))
-    .map(|track| track)
+    .iter()
+    .filter(|track| {
+        __truthy(
+            &({
+                let __v = (!exclude.contains(&__get(&**track, "key"))).clone();
+                if __v {
+                    (__get(&**track, "input")).clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        )
+    })
+    .map(|track| *track)
     .collect::<Vec<_>>();
-    let mut picked = _weighted_pick(eligible_global, rng);
+    let mut picked = _weighted_pick(eligible_global, (rng).unwrap());
     if picked.is_some() {
-        return Some((_as_candidate(picked, None), "global"));
+        return Some((
+            _as_candidate(&(serde_json::to_value(&(picked)).unwrap()), { None }),
+            "global".to_string(),
+        ));
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn main() {

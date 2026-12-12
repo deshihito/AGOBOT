@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 415,
- "full": 338,
- "partial": 21,
+ "full": 339,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_vc_effects_stability.py:40:4",
@@ -439,12 +439,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_vc_effects_stability.py:22:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_vc_effects_stability.py:22:0",

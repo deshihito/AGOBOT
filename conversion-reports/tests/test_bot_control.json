@@ -2,9 +2,9 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 613,
- "full": 534,
- "partial": 17,
+ "total": 646,
+ "full": 566,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_bot_control.py:25:0",
@@ -101,12 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_control.py:139:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_bot_control.py:160:14",
@@ -441,6 +435,24 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_bot_control.py:143:21",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bot_control.py:144:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_bot_control.py:145:22",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
    "src": "tests/test_bot_control.py:17:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -451,12 +463,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_bot_control.py:20:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_bot_control.py:20:0",

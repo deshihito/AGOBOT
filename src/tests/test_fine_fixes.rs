@@ -4262,22 +4262,22 @@ impl PrisonBlockTest {
         );
         for value in {
             let __t = ((
-                "pay",
-                "token_buy",
-                "token_sell",
-                "item_buy",
-                "item_use",
-                "box_open",
-                "machine_buy",
-                "workshop_claim",
-                "craft",
-                "mining",
-                "lottery_buy",
-                "steal",
-                "slot",
-                "double",
-                "blackjack",
-                "dice",
+                "pay".to_string(),
+                "token_buy".to_string(),
+                "token_sell".to_string(),
+                "item_buy".to_string(),
+                "item_use".to_string(),
+                "box_open".to_string(),
+                "machine_buy".to_string(),
+                "workshop_claim".to_string(),
+                "craft".to_string(),
+                "mining".to_string(),
+                "lottery_buy".to_string(),
+                "steal".to_string(),
+                "slot".to_string(),
+                "double".to_string(),
+                "blackjack".to_string(),
+                "dice".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -4309,14 +4309,19 @@ impl PrisonBlockTest {
         let tmp = __td_38.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut store = market_core.MarketStore(std::path::PathBuf::from(tmp).join("market.json"));
-        let mut cog = MarketCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = MarketCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         let mut message = __xlate_block_on(cog.execute_buy(1, 1000));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
@@ -4341,14 +4346,19 @@ impl PrisonBlockTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 2);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = ItemsCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4374,14 +4384,19 @@ impl PrisonBlockTest {
         let __td_40 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_40.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
-        let mut cog = GamblingCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = GamblingCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4525,11 +4540,11 @@ impl SellUnificationTest {
     pub fn test_new_steal_items_are_defined(&mut self) {
         for (item_id, name) in {
             let __t = ((
-                ("mud_hat", "泥帽"),
-                ("dai_mud_hat", "大泥帽"),
-                ("baton", "警棒"),
-                ("dai_baton", "大警棒"),
-                ("master_thief", "大怪盗"),
+                ("mud_hat".to_string(), "泥帽".to_string()),
+                ("dai_mud_hat".to_string(), "大泥帽".to_string()),
+                ("baton".to_string(), "警棒".to_string()),
+                ("dai_baton".to_string(), "大警棒".to_string()),
+                ("master_thief".to_string(), "大怪盗".to_string()),
             ));
             vec![
                 __t.0.clone(),
@@ -4585,14 +4600,19 @@ impl SellUnificationTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "circuit_piece", 3);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = ItemsCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         let mut message = __xlate_block_on(cog.execute_sell(1, "circuit_piece", 2));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4618,14 +4638,19 @@ impl SellUnificationTest {
         let mut store = items.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         store.add("1", "scrap", 1);
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 500)]));
-        let mut cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut cog = ItemsCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         let mut message = __xlate_block_on(cog.execute_sell(1, "scrap", 5));
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"

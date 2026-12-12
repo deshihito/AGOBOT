@@ -4,8 +4,6 @@
 //! - 後手の成駒は赤文字、後手の駒は180°回っている
 //! - 盤面レンダリングが従来どおり PNG を返す
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -2081,7 +2079,7 @@ impl SelfDrawnPieceTest {
     }
     pub fn test_two_char_and_blank_pieces(&mut self) {
         for text in {
-            let __t = (("成銀", "と金", ""));
+            let __t = (("成銀".to_string(), "と金".to_string(), "".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut img = _draw_piece(text, false);
@@ -2114,16 +2112,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

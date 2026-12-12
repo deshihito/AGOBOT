@@ -959,11 +959,11 @@ pub const TEAM_LABEL: &[(&str, &str)] = &[("red", "🔴 赤チーム"), ("blue",
 pub const BOARD_SIZE: i64 = 25;
 
 pub fn other_team(team: String) -> String {
-    if team.as_str() == "red" {
-        "blue"
+    (if team.as_str() == "red" {
+        "blue".to_string()
     } else {
-        "red"
-    }
+        "red".to_string()
+    })
     .to_string()
 }
 
@@ -996,7 +996,7 @@ impl CodenamesGame {
         };
         __this.rng = {
             let __v = (rng).clone();
-            if __v {
+            if true {
                 __v
             } else {
                 __XlateRandom::new_unseeded()

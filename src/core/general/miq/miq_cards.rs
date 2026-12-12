@@ -286,7 +286,7 @@ pub fn render_miq_card_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -410,7 +410,7 @@ pub fn render_miq_card_png(
     let mut stat_font = _miq_load_font(font_path, 24);
     d.text((ax0, iy1 - 42), format!("ATK {}", atk));
     d.text((ax1, iy1 - 42), format!("DEF {}", dfn));
-    if ("super", "ultra").contains(&frame_key) {
+    if ("super".to_string(), "ultra".to_string()).contains(&frame_key) {
         let mut fx = _miq_rng(shown_text, "card-rare-fx");
         let mut fx_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0));
         let mut fd = ImageDraw.Draw(fx_layer);
@@ -450,7 +450,7 @@ pub fn render_miq_card_png(
     let mut serif = {
         let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }
@@ -498,7 +498,7 @@ pub fn render_miq_neon_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -594,7 +594,7 @@ pub fn render_miq_dark_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -683,7 +683,7 @@ pub fn render_miq_pop_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -716,7 +716,7 @@ pub fn render_miq_pop_png(
     let mut dela = {
         let __v = (_miq_special_font_path(vec!["DelaGothicOne".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }
@@ -817,7 +817,7 @@ pub fn render_miq_pastel_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -1018,7 +1018,7 @@ pub fn render_miq_ticket_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -1080,11 +1080,15 @@ pub fn render_miq_ticket_png(
     let mut cols = vec![
         (
             94,
-            "GUEST",
+            "GUEST".to_string(),
             _miq_truncate_units(d, shown_name, font_path, 22, 240),
         ),
-        (380, "DATE", (date_str).is_some() || _miq_date_str()),
-        (640, "SEAT", seat),
+        (
+            380,
+            "DATE".to_string(),
+            (date_str).is_some() || _miq_date_str(),
+        ),
+        (640, "SEAT".to_string(), seat),
     ];
     for (col_x, label, value) in cols {
         d.text((col_x, 462), label);
@@ -1139,7 +1143,7 @@ pub fn render_miq_note_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -1168,7 +1172,7 @@ pub fn render_miq_note_png(
     let mut hand = {
         let __v = (_miq_special_font_path(vec!["YuseiMagic".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }
@@ -1250,7 +1254,7 @@ pub fn render_miq_glass_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -1272,7 +1276,7 @@ pub fn render_miq_glass_png(
     let mut img = mesh.resize((W, H), Image.BICUBIC);
     let mut card = vec![64, 104, W - 64, H - 104];
     let mut region = img
-        .crop(card.iter().cloned().collect::<Vec<_>>())
+        .crop(card.into_iter().collect::<Vec<_>>())
         .filter(ImageFilter.GaussianBlur(22))
         .convert("RGBA");
     region = Image.alpha_composite(region, Image.new("RGBA", region.size, (255, 255, 255, 58)));
@@ -1285,10 +1289,7 @@ pub fn render_miq_glass_png(
     ]);
     img.paste(
         region.convert("RGB"),
-        (
-            __xlate_index(&card, 0 as i64),
-            __xlate_index(&card, 1 as i64),
-        ),
+        (card[0 as usize], card[1 as usize]),
         mask,
     );
     let mut frame = Image.new("RGBA", (W, H), (0, 0, 0, 0));
@@ -1298,10 +1299,7 @@ pub fn render_miq_glass_png(
         .convert("RGB");
     let mut d = ImageDraw.Draw(img);
     let mut av_size = 92;
-    let (mut ax, mut ay) = (
-        __xlate_index(&card, 0 as i64) + 52,
-        __xlate_index(&card, 1 as i64) + 46,
-    );
+    let (mut ax, mut ay) = (card[0 as usize] + 52, card[1 as usize] + 46);
     let mut av = _miq_circle_avatar(avatar_bytes, av_size);
     img.paste(av, (ax, ay), av);
     d = ImageDraw.Draw(img);
@@ -1384,17 +1382,17 @@ pub fn render_miq_glass_png(
         }
     }
     let (mut body_x, mut body_w) = (
-        __xlate_index(&card, 0 as i64) + 52,
-        __xlate_index(&card, 2 as i64) - __xlate_index(&card, 0 as i64) - 104,
+        card[0 as usize] + 52,
+        card[2 as usize] - card[0 as usize] - 104,
     );
     let (mut body_top, mut body_h) = (
-        __xlate_index(&card, 1 as i64) + 196,
-        __xlate_index(&card, 3 as i64) - __xlate_index(&card, 1 as i64) - 196 - 44,
+        card[1 as usize] + 196,
+        card[3 as usize] - card[1 as usize] - 196 - 44,
     );
     let mut size = 54;
     while true {
         let mut chain = _miq_fallback_fonts(font_path, size);
-        let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, (body_w as f64));
+        let mut lines = _miq_glass_wrap(d, shown_text, chain, size, emoji_path, body_w);
         let mut lh = ((size as f64) * 1.42 as i64);
         if ((lines).len() as i64) * lh <= body_h || size <= 24 {
             break;
@@ -1410,8 +1408,8 @@ pub fn render_miq_glass_png(
         d = _miq_glass_draw_line(
             img,
             d,
-            (body_x as f64),
-            (ty as f64),
+            body_x,
+            ty,
             line,
             size,
             chain,

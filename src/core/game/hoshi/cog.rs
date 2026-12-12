@@ -663,7 +663,7 @@ pub fn status_text(game: HoshiGame) -> String {
     let mut lines: Vec<String> = Vec::new();
     for uid in game.players {
         let mut mark = if game.eliminated.contains(&uid) {
-            "💀脱落"
+            "💀脱落".to_string()
         } else {
             format!(
                 "成功{}/2・残り{}枚",

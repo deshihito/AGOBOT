@@ -530,7 +530,7 @@ pub const GAME_ID: &str = "game2048";
 
 pub fn board_png(game: Game2048) -> Vec<u8> {
     let mut key = (
-        "2048",
+        "2048".to_string(),
         game.board
             .into_iter()
             .map(|row| row.into_iter().collect::<Vec<_>>())

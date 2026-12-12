@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 417,
- "full": 371,
+ "full": 372,
  "partial": 24,
  "unsupported": [
   {
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `read_text` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:121:55",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
   },
   {
    "src": "code-harness/harness/prepass.py:138:12",

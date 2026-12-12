@@ -1355,19 +1355,19 @@ pub fn _now_ms() -> i64 {
 
 pub fn parse_market_op(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut op_id = __get(&raw, "id");
     if !(op_id.is_string()) || !((__data_OP_ID_RE().match_(&op_id)).is_some()) {
-        return None;
+        return { None };
     }
     let mut kind = __get(&raw, "kind");
     if !__data__KINDS().contains(&kind) {
-        return None;
+        return { None };
     }
     let mut user_id = __get(&raw, "userId");
     if !(user_id.is_string()) || !((__data_DISCORD_ID_RE().match_(&user_id)).is_some()) {
-        return None;
+        return { None };
     }
     let mut op: Value = serde_json::Value::Object(
         vec![
@@ -1381,29 +1381,29 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     if kind.as_str() == Some(KIND_BUY) {
         let mut amount = __get(&raw, "amountAga");
         if (amount.is_boolean()) || !(amount.is_i64() || amount.is_u64()) {
-            return None;
+            return { None };
         }
         if amount < 1 || amount > 1000000 {
-            return None;
+            return { None };
         }
         op["amountAga"] = serde_json::to_value(&(amount)).unwrap();
     } else if kind.as_str() == Some(KIND_SELL) {
         let mut amount = __get(&raw, "tokenAmount");
         if (amount.is_boolean()) || !((amount.is_i64() || amount.is_u64()) || amount.is_f64()) {
-            return None;
+            return { None };
         }
         amount = (amount as f64);
-        if !(amount > 0.0) || amount > 1000000.0 {
-            return None;
+        if !(amount > 0) || amount > 1000000 {
+            return { None };
         }
         op["tokenAmount"] = serde_json::to_value(&(amount)).unwrap();
     } else {
         let mut count = __get(&raw, "count");
         if (count.is_boolean()) || !(count.is_i64() || count.is_u64()) {
-            return None;
+            return { None };
         }
         if count < 1 || count > 100000 {
-            return None;
+            return { None };
         }
         op["count"] = serde_json::to_value(&(count)).unwrap();
     }
@@ -1411,14 +1411,14 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
 }
 
 pub fn build_snapshot(store: &Value, now: Option<__XlateDatetime>) -> Value {
-    now = {
+    now = Some({
         let __v = (now).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
-    };
+    });
     let mut state = store.snapshot();
     let (mut halted, mut reason) = store.halt_status(now);
     let mut history = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|entry| serde_json::Value::Object(vec![(("t").to_string(), serde_json::to_value(&(format!("{}", entry.get("t") || !("").is_empty()))).unwrap()), (("rate").to_string(), serde_json::to_value(&((entry.get("rate") || (0 != 0) as f64))).unwrap())].into_iter().collect())).collect::<Vec<_>>();
@@ -1448,7 +1448,7 @@ pub fn build_snapshot(store: &Value, now: Option<__XlateDatetime>) -> Value {
                 ("balances").to_string(),
                 serde_json::to_value(
                     &(state.get("balances")
-                        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
+                        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())))
                             .items()
                             .into_iter()
                             .filter_map(|__comp_item| {

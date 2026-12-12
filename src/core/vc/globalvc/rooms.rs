@@ -726,64 +726,64 @@ pub fn __data_OFFICIAL_ROOMS() -> &'static HashMap<String, (String, String, Stri
             (
                 "en".to_string(),
                 (
-                    "English - Daily Theme".to_string(),
-                    "A permanent room with a new theme every day.".to_string(),
-                    "English - Free Chat".to_string(),
-                    "A permanent room with no theme. Chat about anything.".to_string(),
+                    ("English - Daily Theme").to_string(),
+                    ("A permanent room with a new theme every day.").to_string(),
+                    ("English - Free Chat").to_string(),
+                    ("A permanent room with no theme. Chat about anything.").to_string(),
                 ),
             ),
             (
                 "zh".to_string(),
                 (
-                    "中文 - 每日主题".to_string(),
+                    ("中文 - 每日主题").to_string(),
                     "每天更换主题的常设房间。".to_string(),
-                    "中文 - 自由聊天".to_string(),
+                    ("中文 - 自由聊天").to_string(),
                     "没有主题的自由常设房间。".to_string(),
                 ),
             ),
             (
                 "ko".to_string(),
                 (
-                    "한국어 - 오늘의 테마".to_string(),
-                    "매일 테마가 바뀌는 상설 방입니다.".to_string(),
-                    "한국어 - 자유 채팅".to_string(),
-                    "테마 없는 자유로운 상설 방입니다.".to_string(),
+                    ("한국어 - 오늘의 테마").to_string(),
+                    ("매일 테마가 바뀌는 상설 방입니다.").to_string(),
+                    ("한국어 - 자유 채팅").to_string(),
+                    ("테마 없는 자유로운 상설 방입니다.").to_string(),
                 ),
             ),
             (
                 "id".to_string(),
                 (
-                    "Bahasa Indonesia - Tema Harian".to_string(),
-                    "Ruang permanen dengan tema baru setiap hari.".to_string(),
-                    "Bahasa Indonesia - Obrolan Bebas".to_string(),
-                    "Ruang permanen tanpa tema. Bebas mengobrol apa saja.".to_string(),
+                    ("Bahasa Indonesia - Tema Harian").to_string(),
+                    ("Ruang permanen dengan tema baru setiap hari.").to_string(),
+                    ("Bahasa Indonesia - Obrolan Bebas").to_string(),
+                    ("Ruang permanen tanpa tema. Bebas mengobrol apa saja.").to_string(),
                 ),
             ),
             (
                 "th".to_string(),
                 (
-                    "ไทย - ธีมประจำวัน".to_string(),
+                    ("ไทย - ธีมประจำวัน").to_string(),
                     "ห้องถาวรที่เปลี่ยนธีมทุกวัน".to_string(),
-                    "ไทย - ห้องคุยอิสระ".to_string(),
-                    "ห้องถาวรไม่มีธีม คุยได้ทุกเรื่อง".to_string(),
+                    ("ไทย - ห้องคุยอิสระ").to_string(),
+                    ("ห้องถาวรไม่มีธีม คุยได้ทุกเรื่อง").to_string(),
                 ),
             ),
             (
                 "ar".to_string(),
                 (
-                    "العربية - موضوع اليوم".to_string(),
-                    "غرفة دائمة بموضوع جديد كل يوم.".to_string(),
-                    "العربية - دردشة حرة".to_string(),
-                    "غرفة دائمة بدون موضوع. دردش بحرية.".to_string(),
+                    ("العربية - موضوع اليوم").to_string(),
+                    ("غرفة دائمة بموضوع جديد كل يوم.").to_string(),
+                    ("العربية - دردشة حرة").to_string(),
+                    ("غرفة دائمة بدون موضوع. دردش بحرية.").to_string(),
                 ),
             ),
             (
                 "hi".to_string(),
                 (
-                    "हिन्दी - दैनिक थीम".to_string(),
-                    "हर दिन नई थीम वाला स्थायी रूम।".to_string(),
-                    "हिन्दी - फ्री चैट".to_string(),
-                    "बिना थीम का स्थायी रूम। किसी भी विषय पर बात करें।".to_string(),
+                    ("हिन्दी - दैनिक थीम").to_string(),
+                    ("हर दिन नई थीम वाला स्थायी रूम।").to_string(),
+                    ("हिन्दी - फ्री चैट").to_string(),
+                    ("बिना थीम का स्थायी रूम। किसी भी विषय पर बात करें।").to_string(),
                 ),
             ),
         ])
@@ -892,7 +892,7 @@ pub fn _load_rooms() {
     for (name, data) in saved.iter() {
         let mut room = _room_from_dict(data);
         if room.is_some() && !__data_ROOMS().contains_key(&room.name) {
-            __data_ROOMS().insert(room.name, room);
+            __data_ROOMS().insert(room.name, (room).unwrap());
         }
     }
 }
@@ -967,24 +967,36 @@ pub fn _room_user_count(room_name: String) -> i64 {
 pub fn _prune_dead_clients(room_name: Option<String>) {
     let mut now = __xlate_monotonic();
     let mut names = if (room_name).is_some() {
-        vec![room_name]
+        {
+            let __src: Vec<Option<String>> = (vec![room_name]);
+            __src
+                .into_iter()
+                .map(|__x| (__x).map(|__x| serde_json::to_value(&(__x)).unwrap()))
+                .collect::<Vec<Option<Value>>>()
+        }
     } else {
         {
-            let __v = (GLOBAL_ROOMS);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
+            let __src: Vec<Value> = ({
+                let __v = (GLOBAL_ROOMS);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
             }
-            __items.into_iter()
+            .collect::<Vec<_>>());
+            __src
+                .into_iter()
+                .map(|__x| Some(__x))
+                .collect::<Vec<Option<Value>>>()
         }
-        .collect::<Vec<_>>()
     };
     for name in names {
         for vc in {
@@ -1081,7 +1093,11 @@ pub fn _prune_dead_clients(room_name: Option<String>) {
 // UNIMPLEMENTED: function `_disconnect_and_cleanup` has unannotated parameter(s): vc (core/vc/globalvc/rooms.py:277:0)
 
 pub fn _watchdog_interval_seconds(rooms: Option<Value>) -> f64 {
-    rooms = if rooms.is_none() { GLOBAL_ROOMS } else { rooms };
+    rooms = if rooms.is_none() {
+        Some(GLOBAL_ROOMS)
+    } else {
+        rooms
+    };
     if rooms.values().into_iter().any(|__x| __x) {
         return PLAYBACK_WATCHDOG_SECONDS;
     }
@@ -1110,7 +1126,7 @@ pub fn _safe_webhook_username(name: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "unknown"
+            "unknown".to_string()
         }
     }
 }

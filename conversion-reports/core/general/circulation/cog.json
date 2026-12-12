@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 424,
- "full": 385,
+ "full": 386,
  "partial": 13,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup"
-  },
-  {
-   "src": "core/general/circulation/cog.py:47:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "core/general/circulation/cog.py:53:0",

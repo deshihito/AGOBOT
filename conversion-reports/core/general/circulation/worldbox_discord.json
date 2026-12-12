@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 502,
- "full": 461,
+ "full": 462,
  "partial": 36,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:194:16",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:216:0",

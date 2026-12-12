@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 706,
- "full": 626,
+ "full": 628,
  "partial": 35,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:91:45",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:106:4",
@@ -209,12 +203,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:278:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:284:4",

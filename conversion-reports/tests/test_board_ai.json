@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 973,
- "full": 821,
- "partial": 37,
+ "full": 825,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_board_ai.py:4:0",
@@ -58,7 +58,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (move, source, drop_type, promote, game, dest) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (game, move, dest, promote, drop_type, source) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -789,18 +789,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_board_ai.py:169:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_board_ai.py:171:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_board_ai.py:186:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -823,18 +811,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_board_ai.py:216:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_board_ai.py:220:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_board_ai.py:230:4",

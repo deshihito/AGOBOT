@@ -374,7 +374,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
     let mut users = {
         let __v = (__get(&day, "users")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
@@ -382,15 +382,16 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
     let mut vc = {
         let __v = (__get(&day, "vc_seconds")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     };
     let mut vc_seconds = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
     {
-        vc.values()
-            .into_iter()
+        vc.as_object()
+            .unwrap()
+            .values()
             .map(|v| std::cmp::max(0, _as_int(v)))
             .sum::<i64>()
     } else {
@@ -398,10 +399,27 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
     };
     let mut active_ids = std::collections::HashSet::new();
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        active_ids.extend(users.keys().iter().cloned());
+        active_ids.extend(
+            users
+                .as_object()
+                .unwrap()
+                .keys()
+                .cloned()
+                .collect::<Vec<String>>()
+                .iter()
+                .cloned(),
+        );
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        active_ids.extend(vc.keys().iter().cloned());
+        active_ids.extend(
+            vc.as_object()
+                .unwrap()
+                .keys()
+                .cloned()
+                .collect::<Vec<String>>()
+                .iter()
+                .cloned(),
+        );
     }
     (messages, vc_seconds, active_ids)
 }
@@ -427,9 +445,12 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
         );
     let mut start = ((today) - (timedelta()));
     let mut raw_days = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        __get(&snapshot, "days")
+        Some((__get(&snapshot, "days")).clone())
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     };
     let mut points = 0;
     let mut messages_total = 0;
@@ -489,11 +510,13 @@ pub fn build_rows(
     for (raw_id, snapshot) in {
         let __v = (snapshots).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     }
+    .as_object()
+    .unwrap()
     .iter()
     {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:129:8)
@@ -565,7 +588,10 @@ pub fn paginate(rows: Vec<Value>, page: i64, per_page: i64) -> (Vec<Value>, i64,
 // UNIMPLEMENTED: function `rival_info` has unannotated parameter(s): guild_id (core/general/server_ranking/scoring.py:165:0)
 
 pub fn format_vc(seconds: i64) -> String {
-    let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
+    let mut total_minutes = __floordiv(
+        std::cmp::max(0, _as_int(&(serde_json::to_value(&(seconds)).unwrap()))),
+        60,
+    );
     let (mut hours, mut minutes) = __xlate_divmod_i64(total_minutes, 60);
     if (hours != 0) {
         return format!("{}時間{}分", hours, minutes);
@@ -574,7 +600,10 @@ pub fn format_vc(seconds: i64) -> String {
 }
 
 pub fn format_vc_compact(seconds: i64) -> String {
-    let mut total_minutes = __floordiv(std::cmp::max(0, _as_int(seconds)), 60);
+    let mut total_minutes = __floordiv(
+        std::cmp::max(0, _as_int(&(serde_json::to_value(&(seconds)).unwrap()))),
+        60,
+    );
     let (mut hours, mut minutes) = __xlate_divmod_i64(total_minutes, 60);
     if (hours != 0) {
         return format!("{}h", hours);

@@ -2,8 +2,8 @@
  "source": "core/help/help/command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 205,
- "full": 180,
+ "total": 208,
+ "full": 184,
  "partial": 5,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_slash_root` has unannotated parameter(s): command"
-  },
-  {
-   "src": "core/help/help/command_catalog.py:134:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/help/help/command_catalog.py:138:0",

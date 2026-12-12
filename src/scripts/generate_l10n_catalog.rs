@@ -300,15 +300,22 @@ pub fn main() {
                     }
                     if ((value).len() as i64) > 500
                         || value.startswith((
-                            "http://", "https://", "SELECT ", "INSERT ", "UPDATE ", "CREATE ",
-                            "ALTER ",
+                            "http://".to_string(),
+                            "https://".to_string(),
+                            ("SELECT ").to_string(),
+                            ("INSERT ").to_string(),
+                            ("UPDATE ").to_string(),
+                            ("CREATE ").to_string(),
+                            ("ALTER ").to_string(),
                         ))
                     {
                         continue;
                     }
-                    let mut entry = values.setdefault(
-                        value,
-                        serde_json::Value::Object(
+                    let mut entry = (values)
+                        .as_object_mut()
+                        .unwrap()
+                        .entry(value)
+                        .or_insert(serde_json::Value::Object(
                             vec![
                                 (
                                     ("text").to_string(),
@@ -321,13 +328,16 @@ pub fn main() {
                             ]
                             .into_iter()
                             .collect(),
-                        ),
-                    );
-                    let mut locations = entry["locations"];
-                    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                        ))
+                        .clone();
+                    let mut locations = (entry)
+                        .get("locations")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "locations")))
+                        .clone();
+                    if !(locations.is_array()) {
                         __xlate_raise("AssertionError", String::new());
                     }
-                    if ((locations).len() as i64) < 5 {
+                    if __len(&locations) < 5 {
                         locations.push(format!("{}:{}", path.relative_to(ROOT), node.lineno));
                     }
                 }
@@ -341,7 +351,10 @@ pub fn main() {
                     .as_object()
                     .unwrap()
                     .values()
-                    .into_iter()
+                    .cloned()
+                    .collect::<Vec<serde_json::Value>>()
+                    .iter()
+                    .cloned()
                     .collect::<Vec<_>>()
             )
             .unwrap(),

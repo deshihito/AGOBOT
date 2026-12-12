@@ -25,6 +25,12 @@
    "reason": "import `discord` has no Rust mapping"
   },
   {
+   "src": "core/support/panel_v2.py:47:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
    "src": "core/support/panel_v2.py:46:54",
    "node": "Call",
    "rule": null,
@@ -32,12 +38,6 @@
   },
   {
    "src": "core/support/panel_v2.py:46:7",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/panel_v2.py:47:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

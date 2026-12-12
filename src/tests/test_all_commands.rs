@@ -29,6 +29,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2633,15 +2641,17 @@ impl FakeResponse {
         __this.count = if count.is_some() {
             count
         } else {
-            (({
-                let __v = (data).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    vec![]
-                }
-            })
-            .len() as i64)
+            serde_json::to_value(
+                &(__len(&{
+                    let __v = (data).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        serde_json::to_value(&(vec![])).unwrap()
+                    }
+                })),
+            )
+            .unwrap()
         };
         __this
     }
@@ -2677,16 +2687,11 @@ impl FakeQuery {
         __this
     }
     pub fn select(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> FakeQuery {
-        self.action = Some(
-            serde_json::to_value(
-                &(if self.action == "select" {
-                    "select"
-                } else {
-                    self.action
-                }),
-            )
-            .unwrap(),
-        );
+        self.action = if self.action == "select" {
+            Some(serde_json::Value::String(("select").to_string()))
+        } else {
+            self.action
+        };
         self
     }
     pub fn insert<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
@@ -2756,7 +2761,7 @@ impl FakeQuery {
     }
     pub fn execute(&mut self) -> FakeResponse {
         let mut rows = self.db.tables.setdefault(self.table, vec![]);
-        if ("insert", "upsert").contains(&self.action) {
+        if ("insert".to_string(), "upsert".to_string()).contains(&self.action) {
             let mut payloads =
                 if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                     self.payload
@@ -2775,7 +2780,12 @@ impl FakeQuery {
                     let mut match_keys = keys
                         || !(__xlate_slice_vec(
                             &{
-                                let __t = (("id", "user_id", "guild_id", "name"));
+                                let __t = ((
+                                    "id".to_string(),
+                                    "user_id".to_string(),
+                                    "guild_id".to_string(),
+                                    "name".to_string(),
+                                ));
                                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()]
                                     .into_iter()
                             }
@@ -2984,7 +2994,7 @@ pub async fn _failed_process(args: Vec<Value>, kwargs: HashMap<String, Value>) -
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

@@ -312,7 +312,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"VOICE_RESTORE_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -365,7 +365,7 @@ pub fn get_store() -> VoiceRestoreStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    return __global__store().lock().unwrap().clone().unwrap();
+    return (__global__store().lock().unwrap().clone()).unwrap();
     __lock_0.release();
 }
 

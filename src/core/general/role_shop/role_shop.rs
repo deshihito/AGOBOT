@@ -565,21 +565,23 @@ impl std::fmt::Display for RoleShopError {
 }
 
 pub fn products(section: Option<Value>) -> Vec<Value> {
-    let mut items = {
-        let __v = (section).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        }
-    }
-    .get("items");
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    let mut items = __get(
+        &{
+            let __v = (section).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        },
+        "items",
+    );
+    if !(items.is_object()) {
         return vec![];
     }
     let mut result: Vec<Value> = Vec::new();
-    for (role_id, entry) in items.iter() {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    for (role_id, entry) in items.as_object().unwrap().iter() {
+        if !(entry.is_object()) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/role_shop/role_shop.py:71:8)
@@ -610,7 +612,9 @@ pub fn find_product(section: Option<Value>, role_id: i64) -> Option<Value> {
             return Some(product);
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn with_product(section: Option<Value>, role_id: i64, price: i64, days: i64) -> Value {
@@ -650,50 +654,81 @@ pub fn with_product(section: Option<Value>, role_id: i64, price: i64, days: i64)
             ),
         );
     }
-    let mut items = dict(
-        {
-            let __v = (section).clone();
-            if __v.is_some() {
-                __v
+    let mut items = serde_json::to_value(
+        &({
+            let __v = (__get(
+                &{
+                    let __v = (section).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                },
+                "items",
+            ))
+            .clone();
+            if __truthy(&__v) {
+                (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
-        }
-        .get("items")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect())),
-    );
-    // UNIMPLEMENTED: assignment target is unsupported (core/general/role_shop/role_shop.py:104:4)
+        }),
+    )
+    .unwrap_or(serde_json::Value::Null);
+    items[format!("{}", (role_id as i64))] = serde_json::to_value(
+        &(serde_json::Value::Object(
+            vec![
+                (
+                    ("price").to_string(),
+                    serde_json::to_value(&(price)).unwrap(),
+                ),
+                (("days").to_string(), serde_json::to_value(&(days)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        )),
+    )
+    .unwrap();
     serde_json::Value::Object(
-        vec![(
-            ("items").to_string(),
-            serde_json::to_value(&(items)).unwrap(),
-        )]
-        .into_iter()
-        .collect(),
+        vec![(("items").to_string(), (items).clone())]
+            .into_iter()
+            .collect(),
     )
 }
 
 pub fn without_product(section: Option<Value>, role_id: i64) -> Value {
-    let mut items = dict(
-        {
-            let __v = (section).clone();
-            if __v.is_some() {
-                __v
+    let mut items = serde_json::to_value(
+        &({
+            let __v = (__get(
+                &{
+                    let __v = (section).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                },
+                "items",
+            ))
+            .clone();
+            if __truthy(&__v) {
+                (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
-        }
-        .get("items")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect())),
-    );
-    items.pop(format!("{}", (role_id as i64)), ());
+        }),
+    )
+    .unwrap_or(serde_json::Value::Null);
+    (items)
+        .as_object_mut()
+        .unwrap()
+        .shift_remove(&format!("{}", (role_id as i64)))
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
     serde_json::Value::Object(
-        vec![(
-            ("items").to_string(),
-            serde_json::to_value(&(items)).unwrap(),
-        )]
-        .into_iter()
-        .collect(),
+        vec![(("items").to_string(), (items).clone())]
+            .into_iter()
+            .collect(),
     )
 }
 
@@ -729,25 +764,25 @@ pub fn _clean_state(raw: &Value) -> Value {
                         .as_object()
                         .unwrap()
                         .iter()
-                        .into_iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<(String, serde_json::Value)>>()
+                        .iter()
                         .filter_map(|__comp_item| {
                             let (rid, until) = __comp_item.clone();
-                            if todo!(
-                                "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            ) {
-                                Some((format!("{}", rid), serde_json::to_value(&(until)).unwrap()))
+                            if (until.is_string()) {
+                                Some((format!("{}", rid), (until).clone()))
                             } else {
                                 None
                             }
                         })
                         .collect::<serde_json::Map<_, _>>(),
                 );
-                if __truthy(&cleaned_roles) {
+                if __truthy(&(cleaned_roles)) {
                     cleaned_users[format!("{}", uid)] =
                         serde_json::to_value(&(cleaned_roles)).unwrap();
                 }
             }
-            if __truthy(&cleaned_users) {
+            if __truthy(&(cleaned_users)) {
                 (state)
                     .get("grants")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "grants")))
@@ -781,7 +816,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ROLE_SHOP_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
         }

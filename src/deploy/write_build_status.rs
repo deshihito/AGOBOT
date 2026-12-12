@@ -16,6 +16,16 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4169,8 +4179,8 @@ pub fn __data_MERGE_SUBJECT_RE() -> &'static __XlatePattern {
 pub fn _git(repo: String, args: Vec<String>) -> String {
     let mut result = __xlate_subprocess_run(
         &vec![
-            "git".to_string(),
-            "-C".to_string(),
+            "git",
+            "-C",
             repo,
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         ],
@@ -4189,7 +4199,7 @@ pub fn _git(repo: String, args: Vec<String>) -> String {
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "git failed"
+                    ("git failed").to_string()
                 }
             }),
         );
@@ -4454,7 +4464,7 @@ pub fn __py_main() -> i64 {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_11 = std::panic::catch_unwind(
                                 std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                    head = "";
+                                    head = "".to_string();
                                     None
                                 }),
                             );
@@ -4483,15 +4493,17 @@ pub fn __py_main() -> i64 {
         }
     }
     let mut base = args.clone().get_string("base");
-    if {
-        let __v = (base).clone();
-        if !__v.is_empty() {
-            base == head
-        } else {
-            __v
-        }
-    } {
-        base = "";
+    if __truthy(
+        &({
+            let __v = (base).clone();
+            if !__v.is_empty() {
+                serde_json::to_value(&(base == head)).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
+        base = "".to_string();
     }
     let mut now = __XlateDatetime::now(Some(__XlateTimezone::utc())).isoformat();
     let mut started_at = now;
@@ -4500,9 +4512,15 @@ pub fn __py_main() -> i64 {
     let mut prs = if !(head).is_empty() {
         collect_prs(args.clone().get_string("repo"), head, base)
     } else {
-        vec![]
+        {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }
     };
-    if !(prs)
+    if !(!(prs).is_empty())
         && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
         && existing.get("commit") == head
     {
@@ -4527,9 +4545,12 @@ pub fn __py_main() -> i64 {
                 ("finished_at").to_string(),
                 serde_json::to_value(
                     &(if args.clone().get_string("state").as_str() == "building" {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     } else {
-                        now
+                        serde_json::to_value(&(now)).unwrap()
                     }),
                 )
                 .unwrap(),

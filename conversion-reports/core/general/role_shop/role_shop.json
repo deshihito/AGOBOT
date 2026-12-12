@@ -2,9 +2,9 @@
  "source": "core/general/role_shop/role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 246,
- "full": 211,
- "partial": 22,
+ "total": 251,
+ "full": 225,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/general/role_shop/role_shop.py:29:0",
@@ -13,70 +13,10 @@
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
   },
   {
-   "src": "core/general/role_shop/role_shop.py:64:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:65:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:69:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/role_shop/role_shop.py:71:8",
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:103:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:103:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:104:4",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:109:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:109:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:110:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/general/role_shop/role_shop.py:137:23",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/role_shop/role_shop.py:153:0",
@@ -153,10 +93,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "core/general/role_shop/role_shop.py:104:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/general/role_shop/role_shop.py:110:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/general/role_shop/role_shop.py:128:8",

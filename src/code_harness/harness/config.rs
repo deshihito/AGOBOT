@@ -330,12 +330,18 @@ impl HarnessConfig {
         cfg.subagents = vec![
             AgentProfile::new(
                 "researcher".to_string(),
-                "research / investigation".to_string(),
+                ("research / investigation").to_string(),
                 "mimo-2.6-flash".to_string(),
                 true,
                 15,
-                (READONLY_TOOLS).iter().cloned().collect::<Vec<_>>(),
-                "Investigate only. Do not edit files. Report concrete findings with file paths."
+                {
+                    let __src: Vec<&str> = ((READONLY_TOOLS).iter().cloned().collect::<Vec<_>>());
+                    __src
+                        .into_iter()
+                        .map(|__x| __x.to_string())
+                        .collect::<Vec<String>>()
+                },
+                ("Investigate only. Do not edit files. Report concrete findings with file paths.")
                     .to_string(),
             ),
             AgentProfile::new(
@@ -344,12 +350,18 @@ impl HarnessConfig {
                 "glm-5.3-flash".to_string(),
                 true,
                 40,
-                (ALL_TOOLS).iter().cloned().collect::<Vec<_>>(),
+                {
+                    let __src: Vec<&str> = ((ALL_TOOLS).iter().cloned().collect::<Vec<_>>());
+                    __src
+                        .into_iter()
+                        .map(|__x| __x.to_string())
+                        .collect::<Vec<String>>()
+                },
                 "".to_string(),
             ),
             AgentProfile::new(
                 "reviewer".to_string(),
-                "diff review and test verification".to_string(),
+                ("diff review and test verification").to_string(),
                 "qwen-3.8-flash".to_string(),
                 true,
                 30,
@@ -375,7 +387,9 @@ impl HarnessConfig {
                 return Some(s);
             }
         }
-        None
+        {
+            None
+        }
     }
 }
 

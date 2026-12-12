@@ -8,6 +8,11 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1674,10 +1679,13 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
+                    .cloned()
                     .filter_map(|__comp_item| {
                         let (key, value) = __comp_item.clone();
-                        Some(format!("{}: {}\r\n", key, value))
+                        Some(format!("{}: {}\r\n", key, __str_of(&value)))
                     })
                     .join("");
                 let mut command = vec![
@@ -1834,7 +1842,9 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     let mut directory = CACHE_DIR.join(&video_id);
     let mut manifest = directory.join("index.m3u8");
     // UNIMPLEMENTED: `with` context manager is unsupported (activity_media_worker.py:184:4)
-    None
+    {
+        None
+    }
 }
 
 // UNIMPLEMENTED: decorator `@app.post("/v1/hls")` is unsupported by default (activity_media_worker.py:225:0)

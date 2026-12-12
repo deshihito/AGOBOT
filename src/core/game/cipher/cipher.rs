@@ -14,6 +14,11 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -1064,7 +1069,22 @@ impl CipherGame {
         __this.decodes = serde_json::Value::Object(vec![].into_iter().collect());
         __this.intercept_tokens = vec![0, 0];
         __this.miscom_tokens = vec![0, 0];
-        __this.history = HashMap::from([(0, vec![]), (1, vec![])]);
+        __this.history = HashMap::from([
+            (0, {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }),
+            (1, {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }),
+        ]);
         __this.winner = None;
         __this.phase = "hints".to_string();
         __this
@@ -1077,11 +1097,13 @@ impl CipherGame {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            if team.contains(&user_id) {
+            if team.contains(&(user_id)) {
                 return Some(i);
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn finished(&mut self) -> bool {
         self.winner.is_some()
@@ -1144,7 +1166,7 @@ impl CipherGame {
                     if !__v.is_empty() {
                         __v
                     } else {
-                        ""
+                        "".to_string()
                     }
                 })
                 .trim()
@@ -1227,9 +1249,9 @@ impl CipherGame {
         } else {
             self.winner = Some(
                 if __xlate_index(&scores, 0 as i64) > __xlate_index(&scores, 1 as i64) {
-                    0
+                    Some(0)
                 } else {
-                    1
+                    Some(1)
                 },
             );
         }
@@ -1287,7 +1309,7 @@ impl CipherGame {
                     .get(&digit)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit)))
                     .clone()
-                    .push(hint.clone());
+                    .push(__str_of(&(hint.clone())));
             }
         }
         slots

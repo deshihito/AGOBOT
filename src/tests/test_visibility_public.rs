@@ -3887,53 +3887,118 @@ impl GameStartNoticeSourceTest {
                 vec![
                     (
                         ("core/game/chess/cog.py").to_string(),
-                        serde_json::to_value(&(("チェスの募集を開始しました", "CPU対戦"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(
+                                    ("チェスの募集を開始しました").to_string(),
+                                ),
+                                serde_json::Value::String(("CPU対戦").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/othello/cog.py").to_string(),
-                        serde_json::to_value(&(("オセロの募集を開始しました", "オセロCPU対戦")))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(
+                                    ("オセロの募集を開始しました").to_string(),
+                                ),
+                                serde_json::Value::String(("オセロCPU対戦").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/shogi/cog.py").to_string(),
-                        serde_json::to_value(&(("将棋の募集を開始しました", "将棋CPU対戦")))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("将棋の募集を開始しました").to_string()),
+                                serde_json::Value::String(("将棋CPU対戦").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/poker/cog.py").to_string(),
-                        serde_json::to_value(&(("ポーカーの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("ポーカーの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/uno/cog.py").to_string(),
-                        serde_json::to_value(&(("UNOゲームの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("UNOゲームの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/doubt/cog.py").to_string(),
-                        serde_json::to_value(&(("ダウトの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("ダウトの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/babanuki/cog.py").to_string(),
-                        serde_json::to_value(&(("ババ抜きの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("ババ抜きの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/daifugo/cog.py").to_string(),
-                        serde_json::to_value(&(("大富豪の募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("大富豪の募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/janken/cog.py").to_string(),
-                        serde_json::to_value(&(("じゃんけんの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("じゃんけんの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/support/ngword/cog.py").to_string(),
-                        serde_json::to_value(&(("NGワードの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("NGワードの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/shinkei/cog.py").to_string(),
-                        serde_json::to_value(&(("神経衰弱の募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("神経衰弱の募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("core/game/shiritori/cog.py").to_string(),
-                        serde_json::to_value(&(("お題しりとりの募集を開始しました",))).unwrap(),
+                        serde_json::to_value(
+                            &((serde_json::Value::String(
+                                ("お題しりとりの募集を開始しました").to_string(),
+                            ),)),
+                        )
+                        .unwrap(),
                     ),
                 ]
                 .into_iter()
@@ -4050,7 +4115,10 @@ impl Wave2PublicSourceTest {
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
         for rel in {
-            let __t = (("core/game/hub/cog.py", "core/vc/hub.py"));
+            let __t = ((
+                "core/game/hub/cog.py".to_string(),
+                "core/vc/hub.py".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut src = self.read(rel);
@@ -4070,10 +4138,10 @@ impl Wave2PublicSourceTest {
     pub fn test_panels_have_owner_checks(&mut self) {
         for rel in {
             let __t = ((
-                "core/general/panel.py",
-                "core/vc/hub.py",
-                "core/game/hub/cog.py",
-                "core/help/help/cog.py",
+                "core/general/panel.py".to_string(),
+                "core/vc/hub.py".to_string(),
+                "core/game/hub/cog.py".to_string(),
+                "core/help/help/cog.py".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -4085,10 +4153,10 @@ impl Wave2PublicSourceTest {
     pub fn test_economy_panels_public_with_owner_check(&mut self) {
         for rel in {
             let __t = ((
-                "core/general/items/cog.py",
-                "core/general/workshop/cog.py",
-                "core/general/circulation/cog.py",
-                "core/general/market/cog.py",
+                "core/general/items/cog.py".to_string(),
+                "core/general/workshop/cog.py".to_string(),
+                "core/general/circulation/cog.py".to_string(),
+                "core/general/market/cog.py".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {

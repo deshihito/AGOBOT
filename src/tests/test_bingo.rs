@@ -3185,14 +3185,17 @@ impl DrawCycleTest {
         for child in kwargs["view"].walk_children() {
             for item in {
                 let __v = (getattr(child, "items", ())).clone();
-                if __v {
+                if false {
                     __v
                 } else {
                     vec![]
                 }
             } {
                 gallery_urls.push({
-                    let _ = &getattr(item, "media", ());
+                    let _ = &{
+                        let _ = &item;
+                        ()
+                    };
                     ()
                 });
             }

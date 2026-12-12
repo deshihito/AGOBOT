@@ -108,6 +108,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
@@ -1690,7 +1782,7 @@ pub const MODES: ((&str, &str), &[&str]) = (
 pub fn daily_key(now: __XlateDatetime) -> String {
     {
         let __v = (now).clone();
-        if __v {
+        if true {
             __v
         } else {
             __XlateDatetime::now(None)
@@ -1786,12 +1878,12 @@ impl WordleGame {
     }
     pub fn board_title(&mut self) -> String {
         let mut mode = if self.mode.as_str() == "shared" {
-            "みんなで"
+            "みんなで".to_string()
         } else {
             format!("ひとりで（{}）", self.host.display_name)
         };
         if self.daily {
-            mode += format!("・デイリー（{}）", self.date_key);
+            mode.push_str(&format!("・デイリー（{}）", self.date_key));
         }
         format!("Wordle（{}）", mode)
     }
@@ -1836,10 +1928,13 @@ impl WordleGame {
             if !__v.is_empty() {
                 __v
             } else {
-                "まだありません"
+                "まだありません".to_string()
             }
         };
-        lines.push(format!("\n## 使った文字\n{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+        lines.push(format!(
+            "\n## 使った文字\n{}",
+            __xlate_slice_str(&used, None, Some(1024 as i64), None)
+        ));
         if reveal {
             lines.push(format!("\n## 答え\n**{}**", self.answer.to_uppercase()));
         } else {
@@ -1936,10 +2031,9 @@ impl Wordle {
                             .filter_map(|__comp_item| {
                                 let (u, word, colors) = __comp_item.clone();
                                 Some(vec![
-                                    serde_json::to_value(&(game_restore.member_ref(u))).unwrap(),
-                                    serde_json::to_value(&(word)).unwrap(),
-                                    serde_json::to_value(&(colors.into_iter().collect::<Vec<_>>()))
-                                        .unwrap(),
+                                    game_restore.member_ref(u),
+                                    word,
+                                    colors.into_iter().collect::<Vec<_>>(),
                                 ])
                             })
                             .collect::<Vec<_>>()),
@@ -1962,7 +2056,7 @@ impl Wordle {
             "wordle".to_string(),
             g.channel_id,
             g.guild_id,
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/wordle/cog.py:273:4)

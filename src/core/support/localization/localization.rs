@@ -20,6 +20,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -173,12 +178,12 @@ pub fn __data__KEY_CATALOGS() -> &'static HashMap<String, HashMap<String, String
 
 pub fn normalize_locale(value: &Value) -> String {
     value = __xlate_index(
-        &format!("{}", {
+        &__str_of(&{
             let __v = (value).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         })
         .to_lowercase()
@@ -188,11 +193,13 @@ pub fn normalize_locale(value: &Value) -> String {
         .collect::<Vec<String>>(),
         0 as i64,
     );
-    if SUPPORTED_LOCALES.contains(&value) {
-        value
-    } else {
-        DEFAULT_LOCALE
-    }
+    __str_of(
+        &(if SUPPORTED_LOCALES.contains(&value) {
+            (value).clone()
+        } else {
+            serde_json::Value::String((DEFAULT_LOCALE).to_string())
+        }),
+    )
 }
 
 // UNIMPLEMENTED: function `locale_settings` has unannotated parameter(s): store (core/support/localization/localization.py:92:0)
@@ -200,13 +207,15 @@ pub fn normalize_locale(value: &Value) -> String {
 // UNIMPLEMENTED: function `guild_locale` has unannotated parameter(s): store (core/support/localization/localization.py:101:0)
 
 pub fn text(key: String, locale: String, values: HashMap<String, Value>) -> String {
-    locale = normalize_locale(locale);
-    let mut result = __data__KEY_CATALOGS()
-        .get(&locale)
-        .cloned()
-        .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-        .get(&key)
-        .cloned();
+    locale = normalize_locale(&(serde_json::to_value(&(locale)).unwrap()));
+    let mut result = __get(
+        &__data__KEY_CATALOGS()
+            .get(&locale)
+            .cloned()
+            .map(|__v| serde_json::to_value(&(__v)).unwrap())
+            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+        &key,
+    );
     if result.is_none() {
         let mut translations = _TRANSLATIONS
             .iter()
@@ -225,47 +234,57 @@ pub fn tr(
     values: HashMap<String, Value>,
 ) -> String {
     if locale.is_none() {
-        locale = if guild_id.is_some() {
-            guild_locale(guild_id, ())
+        locale = Some(if guild_id.is_some() {
+            guild_locale((guild_id).unwrap(), ())
         } else {
-            DEFAULT_LOCALE
-        };
+            DEFAULT_LOCALE.to_string()
+        });
     }
-    locale = normalize_locale(locale);
-    let mut result = (__data__KEY_CATALOGS()
-        .get(&locale)
-        .cloned()
+    locale = Some(normalize_locale(
+        &(serde_json::to_value(&(locale)).unwrap()),
+    ));
+    let mut result = __truthy(
+        &(__get(
+            &__data__KEY_CATALOGS()
+                .get(&locale)
+                .cloned()
+                .map(|__v| serde_json::to_value(&(__v)).unwrap())
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+            &key,
+        )),
+    ) || __truthy(
+        &(__get(
+            &__data__KEY_CATALOGS()
+                .get("en")
+                .cloned()
+                .map(|__v| serde_json::to_value(&(__v)).unwrap())
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+            &key,
+        )),
+    ) || __truthy(
+        &(__get(
+            &__data__KEY_CATALOGS()
+                .get(DEFAULT_LOCALE)
+                .cloned()
+                .map(|__v| serde_json::to_value(&(__v)).unwrap())
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+            &key,
+        )),
+    ) || __truthy(
+        &(__get(
+            &__data__KEY_CATALOGS()
+                .get("ja")
+                .cloned()
+                .map(|__v| serde_json::to_value(&(__v)).unwrap())
+                .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect())),
+            &key,
+        )),
+    ) || _TRANSLATIONS
+        .iter()
+        .find(|(__k, _)| *__k == key.as_str())
+        .map(|(_, __v)| *__v)
         .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-        .get(&key)
-        .cloned())
-    .is_some()
-        || (__data__KEY_CATALOGS()
-            .get("en")
-            .cloned()
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-            .get(&key)
-            .cloned())
-        .is_some()
-        || (__data__KEY_CATALOGS()
-            .get(DEFAULT_LOCALE)
-            .cloned()
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-            .get(&key)
-            .cloned())
-        .is_some()
-        || (__data__KEY_CATALOGS()
-            .get("ja")
-            .cloned()
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-            .get(&key)
-            .cloned())
-        .is_some()
-        || _TRANSLATIONS
-            .iter()
-            .find(|(__k, _)| *__k == key.as_str())
-            .map(|(_, __v)| *__v)
-            .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
-            .get(locale)
+        .get(locale)
         || _TRANSLATIONS
             .iter()
             .find(|(__k, _)| *__k == key.as_str())
@@ -280,7 +299,7 @@ pub fn translate_text(value: String, locale: String) -> String {
     if !({
         let _ = &value;
         true
-    }) || normalize_locale(locale).as_str() != "en"
+    }) || normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() != "en"
         || !(_ENGLISH_PAIRS)
     {
         return value;
@@ -306,7 +325,7 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
         };
         false
     } {
-        return Some(guild.id);
+        return guild.id;
     }
     let mut parent = sender
         .get("_parent")
@@ -321,28 +340,38 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
             let _ = &value;
             false
         } {
-            return Some(value);
+            return {
+                let _ = (value);
+                None
+            };
         }
     }
     let mut value = sender
         .get("guild_id")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    Some(
-        if {
+    {
+        let _ = (if {
             let _ = &value;
             false
         } {
-            value
+            {
+                let _ = (value);
+                None
+            }
         } else {
-            ()
-        },
-    )
+            {
+                let _ = (());
+                None
+            }
+        });
+        None
+    }
 }
 
 pub fn _translate_embed(embed: &Value, locale: String) {
     for attribute in {
-        let __t = (("title", "description"));
+        let __t = (("title".to_string(), "description".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         let mut value = getattr(embed, attribute, ());
@@ -404,7 +433,13 @@ pub fn _translate_view(view: &Value, locale: String) {
             visited.insert(id(item));
         };
         for attribute in {
-            let __t = (("label", "placeholder", "title", "description", "content"));
+            let __t = ((
+                "label".to_string(),
+                "placeholder".to_string(),
+                "title".to_string(),
+                "description".to_string(),
+                "content".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -473,7 +508,7 @@ pub fn _translate_view(view: &Value, locale: String) {
                 .cloned()
                 .unwrap_or(serde_json::to_value(&(())).unwrap()))
             .clone();
-            if __v {
+            if false {
                 __v
             } else {
                 ()
@@ -491,11 +526,18 @@ pub fn _translate_view(view: &Value, locale: String) {
             visit(accessory);
         }
         for attribute in {
-            let __t = (("children", "items", "components"));
+            let __t = ((
+                "children".to_string(),
+                "items".to_string(),
+                "components".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut children = getattr(item, attribute, ());
-            if children {
+            if {
+                let _ = (children);
+                false
+            } {
                 for child in children.into_iter() {
                     visit(child);
                 }
@@ -506,16 +548,16 @@ pub fn _translate_view(view: &Value, locale: String) {
 }
 
 pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
-    if __truthy(&__get(&kwargs, "_agobot_skip_localization")) {
-        return kwargs.clone();
+    if __truthy(&(__get(&kwargs, "_agobot_skip_localization"))) {
+        return (kwargs).clone();
     }
     let mut guild_id = guild_id_for_sender(sender);
     if guild_id.is_none() {
-        return kwargs.clone();
+        return (kwargs).clone();
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (locale) escape into enclosing scope (core/support/localization/localization.py:198:4)
     if normalize_locale(locale).as_str() != "en" {
-        return kwargs.clone();
+        return (kwargs).clone();
     }
     let mut result = serde_json::to_value(&(kwargs)).unwrap_or(serde_json::Value::Null);
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
@@ -539,10 +581,12 @@ pub fn localize_kwargs(sender: &Value, kwargs: &Value) -> Value {
 }
 
 pub fn localize_object(value: &Value, locale: String) -> Value {
-    if normalize_locale(locale).as_str() == "en" && value.get("children").is_some() {
+    if normalize_locale(&(serde_json::to_value(&(locale)).unwrap())).as_str() == "en"
+        && value.get("children").is_some()
+    {
         _translate_view(value, locale);
     }
-    value.clone()
+    (value).clone()
 }
 
 pub fn main() {
@@ -575,7 +619,7 @@ pub fn main() {
             // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_data) escape into enclosing scope (core/support/localization/localization.py:71:4)
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 __data__KEY_CATALOGS().insert(
-                    _locale,
+                    _locale.to_string(),
                     _data
                         .items()
                         .into_iter()

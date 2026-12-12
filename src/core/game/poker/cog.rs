@@ -1429,7 +1429,7 @@ impl BettingRound {
     }
     pub fn current_player(&mut self) -> Option<Value> {
         if ((self.live()).len() as i64) <= 1 {
-            return None;
+            return { None };
         }
         for n in 0..((self.order).len() as i64) {
             let mut uid = self.order[__pymod(self._next + n, ((self.order).len() as i64))];
@@ -1437,7 +1437,9 @@ impl BettingRound {
                 return Some(uid);
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn can_raise<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `can_raise` has unannotated parameter `uid`")
@@ -1477,7 +1479,7 @@ pub fn chips_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"POKER_CHIPS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_CHIPS_PATH()
         }
@@ -1495,7 +1497,7 @@ impl ChipCustodyStore {
             path: std::path::PathBuf::new(),
             data: serde_json::Value::Null,
         };
-        __this.path = if __truthy(&path) {
+        __this.path = if __truthy(&(path)) {
             std::path::PathBuf::from(path)
         } else {
             chips_path()
@@ -1505,18 +1507,53 @@ impl ChipCustodyStore {
             __xlate_install_exc_hook();
             let mut __try_ret_1: Option<()> = None;
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
+            let __try_res_0 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     let mut raw = serde_json::from_str::<serde_json::Value>(
                         &std::fs::read_to_string(&__this.path).unwrap(),
                     )
                     .unwrap();
                     if (raw.is_object()) {
-                        __this.data = serde_json::to_value(&(raw.as_object().unwrap().iter().into_iter().filter_map(|__comp_item| { let (ch, users) = __comp_item.clone(); if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") { Some((format!("{}", ch), users.items().into_iter().filter_map(|__comp_item| { let (uid, amount) = __comp_item.clone(); if (amount as i64) > 0 { Some((format!("{}", uid), (amount as i64))) } else { None } }).collect::<std::collections::HashMap<_, _>>())) } else { None } }).collect::<std::collections::HashMap<_, _>>())).unwrap();
+                        __this.data = serde_json::to_value(
+                            &(raw
+                                .as_object()
+                                .unwrap()
+                                .iter()
+                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                .collect::<Vec<(String, serde_json::Value)>>()
+                                .iter()
+                                .filter_map(|__comp_item| {
+                                    let (ch, users) = __comp_item.clone();
+                                    if (users.is_object()) {
+                                        Some((
+                                            format!("{}", ch),
+                                            users
+                                                .as_object()
+                                                .unwrap()
+                                                .iter()
+                                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                                .collect::<Vec<(String, serde_json::Value)>>()
+                                                .iter()
+                                                .filter_map(|__comp_item| {
+                                                    let (uid, amount) = __comp_item.clone();
+                                                    if (amount as i64) > 0 {
+                                                        Some((format!("{}", uid), (amount as i64)))
+                                                    } else {
+                                                        None
+                                                    }
+                                                })
+                                                .collect::<std::collections::HashMap<_, _>>(),
+                                        ))
+                                    } else {
+                                        None
+                                    }
+                                })
+                                .collect::<std::collections::HashMap<_, _>>()),
+                        )
+                        .unwrap();
                     }
                     None
-                },
-            ));
+                }));
             match __try_res_0 {
                 Ok(__r) => {
                     if __r.is_some() {

@@ -2536,10 +2536,40 @@ impl BuildSnapshotTest {
     pub fn test_shape_and_no_ids(&mut self) {
         let mut exp_rows = vec![exp_row(111, 900, 12), exp_row(222, 800, 11)];
         let mut coin_rows = vec![
-            HashMap::from([("user_id".to_string(), 333), ("balance".to_string(), 5000)]),
-            HashMap::from([("user_id".to_string(), 111), ("balance".to_string(), 7000)]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(333)).unwrap(),
+                    ),
+                    (
+                        ("balance").to_string(),
+                        serde_json::to_value(&(5000)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(111)).unwrap(),
+                    ),
+                    (
+                        ("balance").to_string(),
+                        serde_json::to_value(&(7000)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        let mut names = HashMap::from([(111, "アゴ太郎"), (222, "ミリィ"), (333, "キーパー")]);
+        let mut names = HashMap::from([
+            (111, ("アゴ太郎").to_string()),
+            (222, ("ミリィ").to_string()),
+            (333, ("キーパー").to_string()),
+        ]);
         let mut snapshot = build_snapshot(exp_rows, coin_rows, names);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2552,7 +2582,13 @@ impl BuildSnapshotTest {
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
-            let __t = (("111", "222", "333", "user_id", "guild"));
+            let __t = ((
+                "111".to_string(),
+                "222".to_string(),
+                "333".to_string(),
+                "user_id".to_string(),
+                "guild".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2604,20 +2640,54 @@ impl BuildSnapshotTest {
     }
     pub fn test_rta_entries_sorted_fastest_first_and_no_ids(&mut self) {
         let mut bump_rows = vec![
-            HashMap::from([
-                ("user_id".to_string(), 222),
-                ("elapsed_ms".to_string(), 12450),
-            ]),
-            HashMap::from([
-                ("user_id".to_string(), 111),
-                ("elapsed_ms".to_string(), 5300),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(222)).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(12450)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("user_id").to_string(),
+                        serde_json::to_value(&(111)).unwrap(),
+                    ),
+                    (
+                        ("elapsed_ms").to_string(),
+                        serde_json::to_value(&(5300)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        let mut up_rows = vec![HashMap::from([
-            ("user_id".to_string(), 333),
-            ("elapsed_ms".to_string(), 9870),
-        ])];
-        let mut names = HashMap::from([(111, "アゴ太郎"), (222, "ミリィ"), (333, "キーパー")]);
+        let mut up_rows = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("user_id").to_string(),
+                    serde_json::to_value(&(333)).unwrap(),
+                ),
+                (
+                    ("elapsed_ms").to_string(),
+                    serde_json::to_value(&(9870)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
+        let mut names = HashMap::from([
+            (111, ("アゴ太郎").to_string()),
+            (222, ("ミリィ").to_string()),
+            (333, ("キーパー").to_string()),
+        ]);
         let mut snapshot = build_snapshot(vec![], vec![], names);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2627,7 +2697,13 @@ impl BuildSnapshotTest {
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
-            let __t = (("111", "222", "333", "user_id", "guild"));
+            let __t = ((
+                "111".to_string(),
+                "222".to_string(),
+                "333".to_string(),
+                "user_id".to_string(),
+                "guild".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2845,90 +2921,104 @@ impl PoolRtaBoardsTest {
         __errs
     }
     pub fn test_pools_entries_without_collapsing_users(&mut self) {
-        let mut boards = HashMap::from([
-            (
-                "bump".to_string(),
-                vec![
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("user_id").to_string(),
-                                serde_json::to_value(&(111)).unwrap(),
+        let mut boards = serde_json::Value::Object(
+            vec![
+                (
+                    ("bump").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("user_id").to_string(),
+                                        serde_json::to_value(&(111)).unwrap(),
+                                    ),
+                                    (
+                                        ("elapsed_ms").to_string(),
+                                        serde_json::to_value(&(5000)).unwrap(),
+                                    ),
+                                    (
+                                        ("completed_at").to_string(),
+                                        serde_json::to_value(&("2026-12-01T10:00:00+00:00"))
+                                            .unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
                             ),
-                            (
-                                ("elapsed_ms").to_string(),
-                                serde_json::to_value(&(5000)).unwrap(),
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("user_id").to_string(),
+                                        serde_json::to_value(&(222)).unwrap(),
+                                    ),
+                                    (
+                                        ("elapsed_ms").to_string(),
+                                        serde_json::to_value(&(8000)).unwrap(),
+                                    ),
+                                    (
+                                        ("completed_at").to_string(),
+                                        serde_json::to_value(&("2026-12-02T10:00:00+00:00"))
+                                            .unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
                             ),
-                            (
-                                ("completed_at").to_string(),
-                                serde_json::to_value(&("2026-12-01T10:00:00+00:00")).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("up").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("user_id").to_string(),
+                                        serde_json::to_value(&(222)).unwrap(),
+                                    ),
+                                    (
+                                        ("elapsed_ms").to_string(),
+                                        serde_json::to_value(&(4000)).unwrap(),
+                                    ),
+                                    (
+                                        ("completed_at").to_string(),
+                                        serde_json::to_value(&("2026-12-05T10:00:00+00:00"))
+                                            .unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
                             ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("user_id").to_string(),
-                                serde_json::to_value(&(222)).unwrap(),
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("user_id").to_string(),
+                                        serde_json::to_value(&(333)).unwrap(),
+                                    ),
+                                    (
+                                        ("elapsed_ms").to_string(),
+                                        serde_json::to_value(&(9000)).unwrap(),
+                                    ),
+                                    (
+                                        ("completed_at").to_string(),
+                                        serde_json::to_value(&("2026-12-06T10:00:00+00:00"))
+                                            .unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
                             ),
-                            (
-                                ("elapsed_ms").to_string(),
-                                serde_json::to_value(&(8000)).unwrap(),
-                            ),
-                            (
-                                ("completed_at").to_string(),
-                                serde_json::to_value(&("2026-12-02T10:00:00+00:00")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ],
-            ),
-            (
-                "up".to_string(),
-                vec![
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("user_id").to_string(),
-                                serde_json::to_value(&(222)).unwrap(),
-                            ),
-                            (
-                                ("elapsed_ms").to_string(),
-                                serde_json::to_value(&(4000)).unwrap(),
-                            ),
-                            (
-                                ("completed_at").to_string(),
-                                serde_json::to_value(&("2026-12-05T10:00:00+00:00")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
-                    serde_json::Value::Object(
-                        vec![
-                            (
-                                ("user_id").to_string(),
-                                serde_json::to_value(&(333)).unwrap(),
-                            ),
-                            (
-                                ("elapsed_ms").to_string(),
-                                serde_json::to_value(&(9000)).unwrap(),
-                            ),
-                            (
-                                ("completed_at").to_string(),
-                                serde_json::to_value(&("2026-12-06T10:00:00+00:00")).unwrap(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ],
-            ),
-        ]);
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut pooled = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -3003,50 +3093,60 @@ impl PoolRtaBoardsTest {
         );
     }
     pub fn test_slowest_pools_in_descending_order(&mut self) {
-        let mut boards = HashMap::from([
-            (
-                "bump".to_string(),
-                vec![serde_json::Value::Object(
-                    vec![
-                        (
-                            ("user_id").to_string(),
-                            serde_json::to_value(&(111)).unwrap(),
-                        ),
-                        (
-                            ("elapsed_ms").to_string(),
-                            serde_json::to_value(&(5000)).unwrap(),
-                        ),
-                        (
-                            ("completed_at").to_string(),
-                            serde_json::to_value(&(())).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )],
-            ),
-            (
-                "up".to_string(),
-                vec![serde_json::Value::Object(
-                    vec![
-                        (
-                            ("user_id").to_string(),
-                            serde_json::to_value(&(111)).unwrap(),
-                        ),
-                        (
-                            ("elapsed_ms").to_string(),
-                            serde_json::to_value(&(7000)).unwrap(),
-                        ),
-                        (
-                            ("completed_at").to_string(),
-                            serde_json::to_value(&(())).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )],
-            ),
-        ]);
+        let mut boards = serde_json::Value::Object(
+            vec![
+                (
+                    ("bump").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("user_id").to_string(),
+                                    serde_json::to_value(&(111)).unwrap(),
+                                ),
+                                (
+                                    ("elapsed_ms").to_string(),
+                                    serde_json::to_value(&(5000)).unwrap(),
+                                ),
+                                (
+                                    ("completed_at").to_string(),
+                                    serde_json::to_value(&(())).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("up").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("user_id").to_string(),
+                                    serde_json::to_value(&(111)).unwrap(),
+                                ),
+                                (
+                                    ("elapsed_ms").to_string(),
+                                    serde_json::to_value(&(7000)).unwrap(),
+                                ),
+                                (
+                                    ("completed_at").to_string(),
+                                    serde_json::to_value(&(())).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut pooled = pool_rta_boards(boards);
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -3139,7 +3239,7 @@ impl BuildSnapshotRtaBoardsTest {
                         (
                             ("fast").to_string(),
                             serde_json::to_value(
-                                &(vec![(serde_json::Value::Object(
+                                &(vec![serde_json::Value::Object(
                                     vec![
                                         (
                                             ("user_id").to_string(),
@@ -3157,15 +3257,14 @@ impl BuildSnapshotRtaBoardsTest {
                                     ]
                                     .into_iter()
                                     .collect(),
-                                ))
-                                .clone()]),
+                                )]),
                             )
                             .unwrap(),
                         ),
                         (
                             ("slow").to_string(),
                             serde_json::to_value(
-                                &(vec![(serde_json::Value::Object(
+                                &(vec![serde_json::Value::Object(
                                     vec![
                                         (
                                             ("user_id").to_string(),
@@ -3183,8 +3282,7 @@ impl BuildSnapshotRtaBoardsTest {
                                     ]
                                     .into_iter()
                                     .collect(),
-                                ))
-                                .clone()]),
+                                )]),
                             )
                             .unwrap(),
                         ),
@@ -3197,7 +3295,10 @@ impl BuildSnapshotRtaBoardsTest {
             .into_iter()
             .collect(),
         );
-        let mut names = HashMap::from([(111, "アゴ太郎"), (222, "ミリィ")]);
+        let mut names = HashMap::from([
+            (111, ("アゴ太郎").to_string()),
+            (222, ("ミリィ").to_string()),
+        ]);
         let mut snapshot = build_snapshot(vec![], vec![], names);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3219,7 +3320,7 @@ impl BuildSnapshotRtaBoardsTest {
         );
         let mut text = serde_json::to_string(&snapshot).unwrap();
         for forbidden in {
-            let __t = (("user_id", "guild"));
+            let __t = (("user_id".to_string(), "guild".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             __xlate_assert_not_in(
@@ -3240,7 +3341,7 @@ impl BuildSnapshotRtaBoardsTest {
                             (
                                 ("fast").to_string(),
                                 serde_json::to_value(
-                                    &(vec![(serde_json::Value::Object(
+                                    &(vec![serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3260,8 +3361,7 @@ impl BuildSnapshotRtaBoardsTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone()]),
+                                    )]),
                                 )
                                 .unwrap(),
                             ),
@@ -3282,7 +3382,7 @@ impl BuildSnapshotRtaBoardsTest {
                             (
                                 ("fast").to_string(),
                                 serde_json::to_value(
-                                    &(vec![(serde_json::Value::Object(
+                                    &(vec![serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3302,8 +3402,7 @@ impl BuildSnapshotRtaBoardsTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone()]),
+                                    )]),
                                 )
                                 .unwrap(),
                             ),
@@ -3321,7 +3420,7 @@ impl BuildSnapshotRtaBoardsTest {
             .into_iter()
             .collect(),
         );
-        let mut names = HashMap::from([(111, "アゴ太郎")]);
+        let mut names = HashMap::from([(111, ("アゴ太郎").to_string())]);
         let mut snapshot = build_snapshot(vec![], vec![], names);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3341,7 +3440,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

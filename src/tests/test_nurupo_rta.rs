@@ -5,8 +5,6 @@
 //! - ペア単位の最速/最遅集計と local/global/me ボード
 //! - 記録時の公開 embed（プレーン名・順位・新記録）
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2826,10 +2824,15 @@ impl FakeStore {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
+                Some((
+                    format!("{}", k),
+                    (serde_json::to_value(&(v)).unwrap_or(serde_json::Value::Null)).clone(),
+                ))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -3151,7 +3154,7 @@ impl PairAggregationTest {
         static DATA: std::sync::OnceLock<Vec<Value>> = std::sync::OnceLock::new();
         DATA.get_or_init(|| {
             vec![
-                (serde_json::Value::Object(
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3168,9 +3171,8 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3187,9 +3189,8 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3206,9 +3207,8 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3225,9 +3225,8 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3240,10 +3239,9 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                serde_json::to_value(&("junk")).unwrap(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::String(("junk").to_string()),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("nurupo_user_id").to_string(),
@@ -3260,8 +3258,7 @@ impl PairAggregationTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
+                ),
             ]
         })
         .clone()
@@ -3287,7 +3284,7 @@ impl PairAggregationTest {
                         vec![(
                             ("records").to_string(),
                             serde_json::to_value(
-                                &(vec![(serde_json::Value::Object(
+                                &(vec![serde_json::Value::Object(
                                     vec![
                                         (
                                             ("nurupo_user_id").to_string(),
@@ -3304,8 +3301,7 @@ impl PairAggregationTest {
                                     ]
                                     .into_iter()
                                     .collect(),
-                                ))
-                                .clone()]),
+                                )]),
                             )
                             .unwrap(),
                         )]
@@ -3321,7 +3317,7 @@ impl PairAggregationTest {
                             ("records").to_string(),
                             serde_json::to_value(
                                 &(vec![
-                                    (serde_json::Value::Object(
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("nurupo_user_id").to_string(),
@@ -3338,9 +3334,8 @@ impl PairAggregationTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    (serde_json::Value::Object(
+                                    ),
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("nurupo_user_id").to_string(),
@@ -3357,8 +3352,7 @@ impl PairAggregationTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
+                                    ),
                                 ]),
                             )
                             .unwrap(),
@@ -3383,8 +3377,22 @@ impl PairAggregationTest {
     }
     pub fn test_rank_of(&mut self) {
         let mut rows = vec![
-            HashMap::from([("elapsed_ms".to_string(), 1500)]),
-            HashMap::from([("elapsed_ms".to_string(), 2000)]),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed_ms").to_string(),
+                    serde_json::to_value(&(1500)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed_ms").to_string(),
+                    serde_json::to_value(&(2000)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3695,7 +3703,19 @@ impl NurupoBoardDispatchTest {
         let mut cog = GeneralCog.__new__(GeneralCog);
         cog.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "NurupoRta" { nurupo } else { () })).unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "NurupoRta" {
+                        Some(nurupo)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_nurupo_rta.py:488:8)
@@ -3731,16 +3751,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

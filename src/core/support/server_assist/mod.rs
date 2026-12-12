@@ -12,6 +12,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -440,13 +450,14 @@ pub fn has_manage_permission(interaction: &Value) -> bool {
 }
 
 pub fn as_int(value: &Value) -> Option<i64> {
-    Some(
-        if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) {
-            value
-        } else {
-            ()
-        },
-    )
+    if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) {
+        Some((value).clone())
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn register_persistent_views(cog: &Value, failure_log: String, view_factories: Vec<Value>) {
@@ -541,7 +552,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
         if me.is_some() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:90:12)
         }
-        usable.push(channel.clone());
+        usable.push(serde_json::to_value(&(channel.clone())).unwrap());
     }
     __xlate_slice_vec(&usable, None, Some(25 as i64), None)
 }
@@ -591,21 +602,23 @@ pub fn can_assign_roles(interaction: &Value, guild: &Value, role_ids: Vec<i64>) 
 }
 
 pub fn format_template(template: String, member: &Value, guild: &Value) -> String {
-    let mut text = if {
-        let __v = ({
-            let _ = &template;
-            true
-        })
-        .clone();
-        if __v {
-            template.trim().to_string()
-        } else {
-            __v
-        }
-    } {
+    let mut text = if __truthy(
+        &({
+            let __v = ({
+                let _ = &template;
+                true
+            })
+            .clone();
+            if __v {
+                serde_json::to_value(&(template.trim().to_string())).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         template
     } else {
-        ""
+        "".to_string()
     };
     let mut values = serde_json::Value::Object(
         vec![
@@ -618,7 +631,7 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
                             .cloned()
                             .unwrap_or(serde_json::to_value(&(())).unwrap()))
                         .clone();
-                        if __v {
+                        if false {
                             __v
                         } else {
                             format!(
@@ -642,7 +655,7 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
                             .cloned()
                             .unwrap_or(serde_json::to_value(&(())).unwrap()))
                         .clone();
-                        if __v {
+                        if false {
                             __v
                         } else {
                             member
@@ -700,9 +713,9 @@ pub fn format_template(template: String, member: &Value, guild: &Value) -> Strin
         .collect(),
     );
     for (placeholder, value) in values.as_object().unwrap().iter() {
-        text = text.replace(placeholder, __str_of(&value));
+        text = text.replace(&placeholder, &__str_of(&value));
     }
-    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    __xlate_slice_str(&text, None, Some(2000 as i64), None)
 }
 
 pub fn __global__features() -> &'static std::sync::Mutex<Option<Vec<Feature>>> {
@@ -768,7 +781,9 @@ pub fn find_feature(key: String) -> Option<Feature> {
             return Some(feature);
         }
     }
-    None
+    {
+        None
+    }
 }
 
 fn main() {}

@@ -874,7 +874,7 @@ pub fn __data_REGISTERED_GAMES() -> &'static HashSet<Value> {
 
 pub fn register(game: String) {
     {
-        __data_REGISTERED_GAMES().insert(game);
+        __data_REGISTERED_GAMES().insert(serde_json::to_value(&(game)).unwrap());
     };
 }
 

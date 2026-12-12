@@ -1465,7 +1465,7 @@ pub fn resolve_sarashina_voice(value: String) -> String {
             format!("{}", "Sarashina の声の名前を入力してください。"),
         );
     }
-    if sarashina_ai.VOICES.contains(&value) {
+    if sarashina_ai.VOICES.contains(&(value)) {
         return value;
     }
     let mut matches = sarashina_ai
@@ -1494,7 +1494,7 @@ pub fn resolve_sarashina_voice(value: String) -> String {
     let mut more = if ((matches).len() as i64) > 25 {
         format!(" …ほか {} 件", ((matches).len() as i64) - 25)
     } else {
-        ""
+        "".to_string()
     };
     __xlate_raise(
         "ValueError",

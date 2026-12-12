@@ -40,6 +40,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -616,7 +621,10 @@ pub fn _as_obj(raw: &Value) -> Value {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Value> {
-                                    return Some(());
+                                    return Some({
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    });
                                     None
                                 },
                             ));
@@ -644,7 +652,7 @@ pub fn _as_obj(raw: &Value) -> Value {
             }
         }
     }
-    raw.clone()
+    (raw).clone()
 }
 
 pub fn build_directory_entry(
@@ -653,8 +661,14 @@ pub fn build_directory_entry(
     now_ms: i64,
 ) -> Value {
     let mut result: Vec<HashMap<String, String>> = vec![];
-    let mut seen: HashSet<String> = std::collections::HashSet::new();
-    let mut global_id: Option<String> = None;
+    let mut seen: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
+    let mut global_id: Option<String> = { None };
     for ch in channels {
         let mut cid = __get(&ch, "id");
         let mut name = __get(&ch, "name");
@@ -672,21 +686,21 @@ pub fn build_directory_entry(
                 (("id").to_string(), (cid).clone()),
                 (
                     ("name").to_string(),
-                    serde_json::to_value(
-                        &(if {
+                    (if __truthy(
+                        &({
                             let __v = (name.is_string()).clone();
                             if __v {
-                                name
+                                (name).clone()
                             } else {
-                                __v
+                                serde_json::to_value(&(__v)).unwrap()
                             }
-                        } {
-                            __xlate_slice_value(&name, None, Some(100 as i64), None)
-                        } else {
-                            cid
                         }),
-                    )
-                    .unwrap(),
+                    ) {
+                        __xlate_slice_value(&name, None, Some(100 as i64), None)
+                    } else {
+                        (cid).clone()
+                    })
+                    .clone(),
                 ),
             ]
             .into_iter()
@@ -722,40 +736,58 @@ pub fn build_directory_entry(
 pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
     let mut data = _as_obj(raw);
     if !(data.is_object()) {
-        return std::collections::HashSet::new();
+        return {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     }
     let mut inner = __get(&data, "nations");
     if !(inner.is_object()) {
-        return std::collections::HashSet::new();
+        return {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     }
     {
-        let __v = (inner);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
+        let __src: HashSet<Value> = ({
+            let __v = (inner);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
         }
-        __items.into_iter()
+        .filter(|k| (k.is_string()) && k.isdigit())
+        .map(|k| k)
+        .collect::<std::collections::HashSet<_>>());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
     }
-    .filter(|k| (k.is_string()) && k.isdigit())
-    .map(|k| k)
-    .collect::<std::collections::HashSet<_>>()
 }
 
 pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     let mut data = _as_obj(raw);
     if !(data.is_object()) {
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     let mut mode = __get(&data, "mode");
     if mode.as_str() == Some("global") {
-        return ("global".to_string(), None);
+        return ("global".to_string(), { None });
     }
     if mode.as_str() == Some("channel") {
         let mut cid = __get(&data, "channelId");
@@ -769,10 +801,10 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
         } {
             return ("channel".to_string(), cid);
         }
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     if mode.as_str() == Some("none") {
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     let mut legacy = __get(&data, "chatChannelId");
     if {
@@ -785,13 +817,13 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     } {
         return ("channel".to_string(), legacy);
     }
-    ("none".to_string(), None)
+    ("none".to_string(), { None })
 }
 
 pub fn parse_directory_entry(raw: &Value) -> Option<Value> {
     let mut data = _as_obj(raw);
     if !(data.is_object()) || !(__get(&data, "channels").is_array()) {
-        return None;
+        return { None };
     }
     Some(data)
 }
@@ -806,26 +838,26 @@ pub fn resolve_receive_channel_id(
     }
     if mode.as_str() == "global" {
         if directory.is_none() {
-            return None;
+            return { None };
         }
         let mut gid = directory.get("globalChatChannelId");
-        return Some(
-            if {
-                let __v = (todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-                    .clone();
-                if __v {
-                    __data__CHANNEL_ID_RE().match_(&gid)
-                } else {
-                    __v
-                }
-            } {
-                gid
+        return if {
+            let __v =
+                (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).clone();
+            if __v {
+                __data__CHANNEL_ID_RE().match_(&gid)
             } else {
-                ()
-            },
-        );
+                __v
+            }
+        } {
+            gid
+        } else {
+            ()
+        };
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn is_relay_text(text: String) -> bool {
@@ -834,7 +866,7 @@ pub fn is_relay_text(text: String) -> bool {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }))
     .is_some()
@@ -889,10 +921,10 @@ pub fn parse_board(raw: &Value) -> Vec<Value> {
         if __get(&entry, "channel").as_str() != Some("union") {
             continue;
         }
-        if !(__get(&entry, "id").is_string()) || !(__truthy(&__get(&entry, "id"))) {
+        if !(__get(&entry, "id").is_string()) || !(__truthy(&(__get(&entry, "id")))) {
             continue;
         }
-        if !(__get(&entry, "text").is_string()) || !(__truthy(&__get(&entry, "text"))) {
+        if !(__get(&entry, "text").is_string()) || !(__truthy(&(__get(&entry, "text")))) {
             continue;
         }
         let mut at = __get(&entry, "at");
@@ -911,7 +943,55 @@ pub fn build_board_entry(
     text: String,
     at_ms: i64,
 ) -> Value {
-    serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("discord:{}", message_id))).unwrap()), (("channel").to_string(), serde_json::to_value(&("union")).unwrap()), (("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("text").to_string(), serde_json::to_value(&(text)).unwrap()), (("at").to_string(), serde_json::to_value(&(at_ms)).unwrap()), (("x").to_string(), serde_json::to_value(&(0)).unwrap()), (("y").to_string(), serde_json::to_value(&(0)).unwrap()), (("space").to_string(), serde_json::to_value(&("world")).unwrap()), (("guildId").to_string(), serde_json::to_value(&(guild_id)).unwrap()), (("source").to_string(), serde_json::to_value(&("discord")).unwrap())].into_iter().collect())
+    serde_json::Value::Object(
+        vec![
+            (
+                ("id").to_string(),
+                serde_json::to_value(&(format!("discord:{}", message_id))).unwrap(),
+            ),
+            (
+                ("channel").to_string(),
+                serde_json::to_value(&("union")).unwrap(),
+            ),
+            (
+                ("name").to_string(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &{
+                            let __v = (name).clone();
+                            if !__v.is_empty() {
+                                __v
+                            } else {
+                                "プレイヤー".to_string()
+                            }
+                        },
+                        None,
+                        Some(NAME_MAX as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
+            ),
+            (("text").to_string(), serde_json::to_value(&(text)).unwrap()),
+            (("at").to_string(), serde_json::to_value(&(at_ms)).unwrap()),
+            (("x").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (("y").to_string(), serde_json::to_value(&(0)).unwrap()),
+            (
+                ("space").to_string(),
+                serde_json::to_value(&("world")).unwrap(),
+            ),
+            (
+                ("guildId").to_string(),
+                serde_json::to_value(&(guild_id)).unwrap(),
+            ),
+            (
+                ("source").to_string(),
+                serde_json::to_value(&("discord")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    )
 }
 
 pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<Value> {
@@ -926,7 +1006,7 @@ pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<
         })
         .map(|e| *e)
         .collect::<Vec<_>>();
-    merged.push(entry.clone());
+    merged.push((entry.clone()).clone());
     let mut fresh = merged
         .iter()
         .filter(|e| {

@@ -3965,12 +3965,15 @@ impl DispatchTest {
             serde_json::to_value(
                 &(|name| {
                     if name == "PersonAnalysisCog" {
-                        __XlateNamespace::new(vec![(
+                        Some(__XlateNamespace::new(vec![(
                             "show_person_analysis".to_string(),
                             serde_json::to_value(&(show)).unwrap(),
-                        )])
+                        )]))
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            None
+                        }
                     }
                 }),
             )
@@ -4190,7 +4193,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

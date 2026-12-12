@@ -985,7 +985,7 @@ pub const SESSION_KINDS: (&str, &str, &str) = ("slot", "double", "blackjack");
 pub fn calc_total(hand: Vec<i64>) -> i64 {
     let mut cards = hand.iter().cloned().collect::<Vec<_>>();
     let mut total = cards.iter().cloned().sum::<i64>();
-    while total > 21 && cards.contains(&11) {
+    while total > 21 && cards.contains(&(11)) {
         cards[{
             let __v = 11;
             match cards.iter().position(|__x| __x == &__v) {
@@ -1072,10 +1072,15 @@ pub fn _clean_user(raw: &Value) -> Value {
         return user;
     }
     for key in {
-        let __t = (("kakuhen", "six_counter", "lose_streak", "win_streak"));
+        let __t = ((
+            "kakuhen".to_string(),
+            "six_counter".to_string(),
+            "lose_streak".to_string(),
+            "win_streak".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
-        let mut value = __get(&raw, key);
+        let mut value = __get(&raw, &key);
         if (value.is_i64() || value.is_u64()) && value > 0 {
             user[key] = serde_json::to_value(&(value)).unwrap();
         }
@@ -1089,7 +1094,7 @@ pub fn _clean_user(raw: &Value) -> Value {
 
 pub fn _clean_session(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut kind = __get(&raw, "kind");
     if kind.as_str() == Some("slot") {
@@ -1112,7 +1117,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                 .collect(),
             ));
         }
-        return None;
+        return { None };
     }
     if kind.as_str() == Some("double") {
         let mut bet = __get(&raw, "bet");
@@ -1142,7 +1147,7 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                 .collect(),
             ));
         }
-        return None;
+        return { None };
     }
     if kind.as_str() == Some("blackjack") {
         let mut bet = __get(&raw, "bet");
@@ -1245,33 +1250,37 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                 .collect(),
             ));
         }
-        return None;
+        return { None };
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _clean_duel(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut bet = __get(&raw, "bet");
     let mut creator = __get(&raw, "creator");
-    if !({
-        let __v = (bet.is_i64() || bet.is_u64()).clone();
-        if __v {
-            {
-                let __v = (bet > 0).clone();
-                if __v {
-                    creator
-                } else {
-                    __v
+    if !(__truthy(
+        &({
+            let __v = (bet.is_i64() || bet.is_u64()).clone();
+            if __v {
+                {
+                    let __v = (bet > 0).clone();
+                    if __v {
+                        (creator).clone()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
                 }
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
             }
-        } else {
-            __v
-        }
-    }) {
-        return None;
+        }),
+    )) {
+        return { None };
     }
     let mut challenger = __get(&raw, "challenger");
     let mut hands_raw = __get(&raw, "hands");
@@ -1353,10 +1362,13 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             (
                 ("challenger").to_string(),
                 serde_json::to_value(
-                    &(if __truthy(&challenger) {
-                        __str_of(&challenger)
+                    &(if __truthy(&(challenger)) {
+                        serde_json::to_value(&(__str_of(&challenger))).unwrap()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -1372,10 +1384,10 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             (
                 ("state").to_string(),
                 serde_json::to_value(
-                    &(if __truthy(&challenger) {
-                        "playing"
+                    &(if __truthy(&(challenger)) {
+                        serde_json::Value::String(("playing").to_string())
                     } else {
-                        "waiting"
+                        serde_json::Value::String(("waiting").to_string())
                     }),
                 )
                 .unwrap(),
@@ -1384,9 +1396,9 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
                 ("created_at").to_string(),
                 serde_json::to_value(
                     &(if ((created.is_i64() || created.is_u64()) || created.is_f64()) {
-                        (created as f64)
+                        serde_json::to_value(&(created as f64)).unwrap()
                     } else {
-                        0.0
+                        serde_json::to_value(&(0.0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -1463,7 +1475,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GAMBLING_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }

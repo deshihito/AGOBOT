@@ -2561,7 +2561,7 @@ pub fn offline_environment() {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

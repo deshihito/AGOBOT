@@ -2,9 +2,9 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 912,
- "full": 799,
- "partial": 26,
+ "total": 834,
+ "full": 726,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/quest.py:6:0",
@@ -621,34 +621,10 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "core/support/quest.py:286:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/quest.py:344:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "core/support/quest.py:843:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/support/quest.py:29:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/quest.py:29:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/quest.py:28:7",
@@ -660,7 +636,7 @@
    "src": "core/support/quest.py:27:54",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   }
  ],
  "llm_filled": 0,

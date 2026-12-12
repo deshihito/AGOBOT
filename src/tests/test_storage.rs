@@ -2445,7 +2445,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 }
 
 pub use crate::core::support::storage::is_missing_table;
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_storage.py:15:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::missing_table_error;
 pub use crate::tests::fake_kv_supabase::APIError;
@@ -2559,7 +2559,7 @@ impl Base {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

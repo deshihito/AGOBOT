@@ -781,15 +781,15 @@ impl HanabiGame {
             __xlate_raise("ValueError", format!("{}", "2〜5人必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        rng = {
+        rng = Some({
             let __v = (rng).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
             }
-        };
-        __this.deck = build_deck(rng);
+        });
+        __this.deck = build_deck((rng).unwrap());
         let mut size = hand_size(((players).len() as i64));
         __this.hands = __this
             .players
@@ -818,7 +818,14 @@ impl HanabiGame {
                         .clone()
                         .iter()
                         .map(|_| {
-                            HashMap::from([("color".to_string(), ()), ("number".to_string(), ())])
+                            serde_json::Value::Object(
+                                vec![
+                                    (("color").to_string(), serde_json::to_value(&(())).unwrap()),
+                                    (("number").to_string(), serde_json::to_value(&(())).unwrap()),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            )
                         })
                         .collect::<Vec<_>>(),
                 )
@@ -874,10 +881,14 @@ impl HanabiGame {
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()
-                .push(HashMap::from([
-                    ("color".to_string(), ()),
-                    ("number".to_string(), ()),
-                ]));
+                .push(serde_json::Value::Object(
+                    vec![
+                        (("color").to_string(), serde_json::to_value(&(())).unwrap()),
+                        (("number").to_string(), serde_json::to_value(&(())).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
             if !(!(self.deck).is_empty()) && self.final_turns_left.is_none() {
                 self.final_turns_left = Some(((self.players).len() as i64));
             }

@@ -2,9 +2,9 @@
  "source": "tests/game_fakes.py",
  "from": "python",
  "to": "rust",
- "total": 366,
- "full": 304,
- "partial": 31,
+ "total": 380,
+ "full": 318,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/game_fakes.py:12:0",
@@ -37,22 +37,10 @@
    "reason": "function `fast_time` has unannotated parameter(s): scale"
   },
   {
-   "src": "tests/game_fakes.py:56:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `embed` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/game_fakes.py:80:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_view_texts` has unannotated parameter(s): view"
-  },
-  {
-   "src": "tests/game_fakes.py:108:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `members` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/game_fakes.py:111:4",
@@ -243,6 +231,12 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/game_fakes.py:56:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `Option<Value>`"
+  },
+  {
    "src": "tests/game_fakes.py:59:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -277,6 +271,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/game_fakes.py:108:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `members` inferred as `Vec<Value>`"
   },
   {
    "src": "tests/game_fakes.py:123:0",
@@ -349,12 +349,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/game_fakes.py:23:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/game_fakes.py:23:0",

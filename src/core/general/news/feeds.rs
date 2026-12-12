@@ -13,6 +13,13 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -761,7 +768,7 @@ pub const SITE_URL: &str = "https://www.gdeltproject.org/";
 pub fn __data_TOPICS() -> &'static HashMap<String, (String, String)> {
     static DATA: std::sync::OnceLock<HashMap<String, (String, String)>> =
         std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース".to_string(), "sourcecountry:JA sourcelang:japanese".to_string())), ("politics".to_string(), ("政治".to_string(), "(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese".to_string())), ("business".to_string(), ("経済".to_string(), "(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese".to_string())), ("world".to_string(), ("国際".to_string(), "(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese".to_string())), ("sports".to_string(), ("スポーツ".to_string(), "(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese".to_string())), ("disaster".to_string(), ("防災".to_string(), "(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese".to_string()))]))
+    DATA.get_or_init(|| HashMap::from([("top".to_string(), ("日本のニュース".to_string(), ("sourcecountry:JA sourcelang:japanese").to_string())), ("politics".to_string(), ("政治".to_string(), ("(politics OR government OR election OR parliament OR diplomacy) sourcelang:japanese").to_string())), ("business".to_string(), ("経済".to_string(), ("(economy OR market OR stocks OR trade OR inflation) sourcelang:japanese").to_string())), ("world".to_string(), ("国際".to_string(), ("(summit OR \"foreign minister\" OR ukraine OR \"middle east\" OR nato OR \"un security council\") sourcelang:japanese").to_string())), ("sports".to_string(), ("スポーツ".to_string(), ("(baseball OR soccer OR olympics OR \"world cup\" OR tennis) sourcelang:japanese").to_string())), ("disaster".to_string(), ("防災".to_string(), ("(earthquake OR typhoon OR tsunami OR flood OR evacuation) sourcecountry:JA sourcelang:japanese").to_string()))]))
 }
 
 #[derive(Clone, Debug)]
@@ -886,7 +893,7 @@ pub fn _parse_seendate(raw: String) -> Option<__XlateDatetime> {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<__XlateDatetime>> {
-                return Some(Some(datetime.strptime(raw, "%Y%m%dT%H%M%SZ").replace()));
+                return Some(datetime.strptime(raw, "%Y%m%dT%H%M%SZ").replace());
                 None
             },
         ));
@@ -903,7 +910,7 @@ pub fn _parse_seendate(raw: String) -> Option<__XlateDatetime> {
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<__XlateDatetime>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -944,7 +951,13 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
         return vec![];
     }
     let mut items: Vec<NewsItem> = vec![];
-    let mut seen_links: HashSet<String> = std::collections::HashSet::new();
+    let mut seen_links: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
     for entry in articles {
         if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
             continue;
@@ -1009,18 +1022,18 @@ pub const CUSTOM_FETCH_LIMIT: i64 = 25;
 pub fn _parse_rfc822_date(raw: String) -> Option<__XlateDatetime> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/general/news/feeds.py:187:4)
     if parsed.is_none() {
-        return None;
+        return { None };
     }
     if parsed.tzinfo.is_none() {
         let mut parsed = parsed.replace();
     }
-    Some(parsed)
+    parsed
 }
 
 pub fn _parse_iso_date(raw: String) -> Option<__XlateDatetime> {
     let mut text = raw.trim().to_string();
     if !(!(text).is_empty()) {
-        return None;
+        return { None };
     }
     if text.ends_with(&"Z") {
         text = format!(
@@ -1033,7 +1046,7 @@ pub fn _parse_iso_date(raw: String) -> Option<__XlateDatetime> {
     if parsed.tzinfo.is_none() {
         let mut parsed = parsed.replace();
     }
-    Some(parsed)
+    parsed
 }
 
 pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
@@ -1064,14 +1077,16 @@ pub fn parse_feed_xml(text: String, limit: i64) -> Vec<NewsItem> {
                     _child_text(entry, format!("{}updated", ATOM_NS))
                 }
             };
-            if {
+            if !({
                 let __v = (title).clone();
                 if !__v.is_empty() {
-                    link
+                    link.to_string()
                 } else {
                     __v
                 }
-            } {
+            })
+            .is_empty()
+            {
                 items.push(NewsItem::new(
                     "custom".to_string(),
                     title,

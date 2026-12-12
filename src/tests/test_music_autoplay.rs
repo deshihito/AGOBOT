@@ -3075,8 +3075,8 @@ impl TrackKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::vc::music::history::track_key(
-                    "https://cdn.example.com/a.mp3",
-                    "Ab12",
+                    Some("https://cdn.example.com/a.mp3".to_string()),
+                    Some("Ab12".to_string()),
                     false,
                 ))
                 .to_string(),
@@ -3090,8 +3090,8 @@ impl TrackKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::vc::music::history::track_key(
-                    "https://www.youtube.com/watch?v=x",
-                    None,
+                    Some("https://www.youtube.com/watch?v=x".to_string()),
+                    { None },
                     true,
                 ))
                 .to_string(),
@@ -3105,8 +3105,8 @@ impl TrackKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::vc::music::history::source_kind(
-                    "https://soundcloud.com/a/b",
-                    None,
+                    Some("https://soundcloud.com/a/b".to_string()),
+                    { None },
                     true,
                 ))
                 .to_string(),
@@ -3118,8 +3118,8 @@ impl TrackKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::vc::music::history::source_kind(
-                    "https://www.nicovideo.jp/watch/sm1",
-                    None,
+                    Some("https://www.nicovideo.jp/watch/sm1".to_string()),
+                    { None },
                     true,
                 ))
                 .to_string(),
@@ -3130,8 +3130,12 @@ impl TrackKeyTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::vc::music::history::source_kind("ytsearch1:hello", None, true))
-                    .to_string(),
+                (crate::core::vc::music::history::source_kind(
+                    Some("ytsearch1:hello".to_string()),
+                    { None },
+                    true,
+                ))
+                .to_string(),
             ),
             __XlatePyVal::Str(("youtube").to_string()),
             self.__base.long_message,
@@ -3140,8 +3144,8 @@ impl TrackKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::vc::music::history::source_kind(
-                    "https://example.com/x.mp3",
-                    "zz",
+                    Some("https://example.com/x.mp3".to_string()),
+                    Some("zz".to_string()),
                     false,
                 ))
                 .to_string(),
@@ -3412,10 +3416,13 @@ impl SelectCandidateTest {
                 _track("r1", 1, (), (), true, ()),
                 _track("r2", 1, (), (), true, ()),
             ]),
-            None,
-            std::collections::HashSet::from(["h1".to_string(), "r1".to_string()]),
+            { None },
+            &(serde_json::to_value(
+                &(std::collections::HashSet::from(["h1".to_string(), "r1".to_string()])),
+            )
+            .unwrap()),
             Some(__XlateRandom::new_seeded(0)),
-            None,
+            { None },
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3436,13 +3443,16 @@ impl SelectCandidateTest {
                 )])),
                 Some(vec![_track("r1", 1, (), (), true, ())]),
                 Some(vec![_track("g1", 1, (), (), true, ())]),
-                std::collections::HashSet::from([
-                    "h1".to_string(),
-                    "r1".to_string(),
-                    "g1".to_string(),
-                ]),
+                &(serde_json::to_value(
+                    &(std::collections::HashSet::from([
+                        "h1".to_string(),
+                        "r1".to_string(),
+                        "g1".to_string(),
+                    ])),
+                )
+                .unwrap()),
                 Some(__XlateRandom::new_seeded(0)),
-                None,
+                { None },
             )) {
                 Some(__pyv_2) => {
                     let __pyt_3 = (__pyv_2);
@@ -3807,7 +3817,17 @@ impl SnapshotAutoplayTest {
     }
     pub fn _state(&mut self, overrides: HashMap<String, Value>) -> Value {
         let mut state = serde_json::Value::Object(vec![(("queue").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.Queue()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap()), (("current_track").to_string(), serde_json::to_value(&(())).unwrap()), (("is_paused").to_string(), serde_json::to_value(&(false)).unwrap()), (("elapsed_offset").to_string(), serde_json::to_value(&(0)).unwrap()), (("current_yt_page_url").to_string(), serde_json::to_value(&(())).unwrap()), (("panel_message").to_string(), serde_json::to_value(&(())).unwrap()), (("autoplay_enabled").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect());
-        state.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (state)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         state
     }
     pub fn test_idle_without_autoplay_has_no_snapshot(&mut self) {
@@ -3817,7 +3837,16 @@ impl SnapshotAutoplayTest {
     }
     pub fn test_idle_with_autoplay_keeps_snapshot_with_flag(&mut self) {
         let mut snapshot = self
-            ._cog(self._state(HashMap::from([("autoplay_enabled".to_string(), true)])))
+            ._cog(
+                self._state(serde_json::Value::Object(
+                    vec![(
+                        ("autoplay_enabled").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
             ._serialize_music_state(1);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

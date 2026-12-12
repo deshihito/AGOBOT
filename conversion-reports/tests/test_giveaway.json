@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 112,
- "full": 79,
+ "full": 80,
  "partial": 19,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): INSUFFICIENT"
-  },
-  {
-   "src": "tests/test_giveaway.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_giveaway.py:28:4",

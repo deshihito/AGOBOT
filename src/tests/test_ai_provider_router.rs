@@ -1,7 +1,5 @@
 //! 同じモデルを複数の OpenAI 互換 API へ順に送る契約テスト。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -2191,10 +2189,20 @@ impl AiProviderRouterTest {
         (self.runner.cleanup()).await;
     }
     pub async fn test_rate_limit_switches_to_same_model_and_cools_down(&mut self) {
-        let mut messages = vec![HashMap::from([
-            ("role".to_string(), "user"),
-            ("content".to_string(), "質問"),
-        ])];
+        let mut messages = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("質問")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         let mut answer = (crate::core::general::ai::ai_provider_router::chat(messages, 1200)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2334,10 +2342,20 @@ impl AiProviderRouterTest {
         );
     }
     pub async fn test_provider_http_error_logs_status_without_request_data(&mut self) {
-        let mut messages = vec![HashMap::from([
-            ("role".to_string(), "user"),
-            ("content".to_string(), "private prompt"),
-        ])];
+        let mut messages = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("private prompt")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         let mut original_call = crate::core::general::ai::ai_provider_router::_call;
         // UNIMPLEMENTED: function `fail_first` has unannotated parameter(s): route, supplied_messages, max_tokens (tests/test_ai_provider_router.py:118:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_provider_router.py:123:8)
@@ -2644,21 +2662,34 @@ impl AiProviderRouterTest {
         );
     }
     pub fn test_numes_is_free_judgement(&mut self) {
-        let mut zero = HashMap::from([
-            ("prompt".to_string(), "0"),
-            ("completion".to_string(), "0.00"),
-            ("request".to_string(), "0"),
-            ("image".to_string(), "0"),
-            ("audio".to_string(), "0"),
-        ]);
+        let mut zero = serde_json::Value::Object(
+            vec![
+                (
+                    ("prompt").to_string(),
+                    serde_json::to_value(&("0")).unwrap(),
+                ),
+                (
+                    ("completion").to_string(),
+                    serde_json::to_value(&("0.00")).unwrap(),
+                ),
+                (
+                    ("request").to_string(),
+                    serde_json::to_value(&("0")).unwrap(),
+                ),
+                (("image").to_string(), serde_json::to_value(&("0")).unwrap()),
+                (("audio").to_string(), serde_json::to_value(&("0")).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(("pricing").to_string(), (zero).clone())]
                             .into_iter()
                             .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2667,7 +2698,7 @@ impl AiProviderRouterTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             (serde_json::Value::Object(
@@ -2688,7 +2719,7 @@ impl AiProviderRouterTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2697,7 +2728,7 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             (todo!(
@@ -2707,7 +2738,7 @@ impl AiProviderRouterTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2716,7 +2747,7 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             (todo!(
@@ -2726,7 +2757,7 @@ impl AiProviderRouterTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2735,7 +2766,7 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             (serde_json::Value::Object(
@@ -2750,7 +2781,7 @@ impl AiProviderRouterTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2759,14 +2790,14 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             serde_json::to_value(&(())).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2775,7 +2806,7 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 )),
             ),
             self.__base.long_message,
@@ -2784,7 +2815,7 @@ impl AiProviderRouterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::ai::ai_provider_router::_numes_is_free(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("pricing").to_string(),
                             (todo!(
@@ -2794,7 +2825,7 @@ impl AiProviderRouterTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,

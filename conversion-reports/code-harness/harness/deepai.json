@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 417,
- "full": 371,
- "partial": 19,
+ "full": 372,
+ "partial": 18,
  "unsupported": [
   {
    "src": "code-harness/harness/deepai.py:27:0",
@@ -271,12 +271,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "code-harness/harness/deepai.py:315:51",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "code-harness/harness/deepai.py:330:8",

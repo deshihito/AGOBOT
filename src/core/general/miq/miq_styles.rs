@@ -4,6 +4,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1886,7 +1896,7 @@ pub fn render_miq_manga_png(
     let mut lines_layer = Image.new("RGB", (W, H), (255, 255, 255));
     let mut ld = ImageDraw.Draw(lines_layer);
     for deg in (0..360).step_by(3 as usize) {
-        let mut rad = math.radians(deg + __pymod(deg, 7));
+        let mut rad = (deg + __pymod(deg, 7) as f64).to_radians();
         let mut x2 = cx + (900.0 * (rad as f64).cos() as i64);
         let mut y2 = cy + (900.0 * (rad as f64).sin() as i64);
         ld.line(vec![(cx, cy), (x2, y2)]);
@@ -1897,19 +1907,13 @@ pub fn render_miq_manga_png(
     let mut d = ImageDraw.Draw(img);
     let mut bubble = vec![left_w + 72, 104, W - 56, H - 104];
     let mut tail = vec![
-        (__xlate_index(&bubble, 0 as i64) + 26, 428),
-        (__xlate_index(&bubble, 0 as i64) + 118, 486),
+        (bubble[0 as usize] + 26, 428),
+        (bubble[0 as usize] + 118, 486),
         (left_w + 18, 548),
     ];
     d.polygon(tail);
-    d.line(vec![
-        __xlate_index(&tail, 0 as i64),
-        __xlate_index(&tail, 2 as i64),
-    ]);
-    d.line(vec![
-        __xlate_index(&tail, 1 as i64),
-        __xlate_index(&tail, 2 as i64),
-    ]);
+    d.line(vec![tail[0 as usize], tail[2 as usize]]);
+    d.line(vec![tail[1 as usize], tail[2 as usize]]);
     d.ellipse(bubble);
     let mut shown_text = {
         let __v = (_miq_display_text(Some(text))).clone();
@@ -1923,8 +1927,8 @@ pub fn render_miq_manga_png(
         d,
         shown_text,
         font_path,
-        __xlate_index(&bubble, 2 as i64) - __xlate_index(&bubble, 0 as i64) - 130,
-        __xlate_index(&bubble, 3 as i64) - __xlate_index(&bubble, 1 as i64) - 120,
+        bubble[2 as usize] - bubble[0 as usize] - 130,
+        bubble[3 as usize] - bubble[1 as usize] - 120,
     );
     let mut ty = cy - __floordiv(((lines).len() as i64) * lh, 2);
     for line in lines {
@@ -1958,7 +1962,7 @@ pub fn render_miq_manga_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2022,7 +2026,7 @@ pub fn render_miq_music_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2081,10 +2085,11 @@ pub fn render_miq_music_png(
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .encode("utf-8"),
+        .as_bytes()
+        .to_vec(),
     )
     .hexdigest();
     let mut total = 120
@@ -2162,7 +2167,7 @@ pub fn render_miq_news_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2185,19 +2190,24 @@ pub fn render_miq_news_png(
     let (mut band_top, mut band_bottom) = (452, H - ticker_h);
     let mut blue_top = band_top - 44;
     d.rectangle(vec![0, blue_top, W, band_top]);
-    let mut who = shown_name
-        + (if {
-            let __v = (shown_user).clone();
-            if !__v.is_empty() {
-                shown_user != shown_name
-            } else {
-                __v
-            }
-        } {
+    let mut who = format!(
+        "{}{}",
+        shown_name,
+        if __truthy(
+            &({
+                let __v = (shown_user).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(shown_user != shown_name)).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            })
+        ) {
             format!("  @{}", shown_user)
         } else {
-            ""
-        });
+            "".to_string()
+        }
+    );
     who = _miq_truncate_units(d, who, font_path, 25, W - 72);
     _miq_draw_name_units(
         img,
@@ -2267,7 +2277,7 @@ pub fn render_miq_xpost_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2322,10 +2332,11 @@ pub fn render_miq_xpost_png(
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .encode("utf-8"),
+        .as_bytes()
+        .to_vec(),
     )
     .hexdigest();
     let mut nums = (0..4)
@@ -2442,7 +2453,7 @@ pub fn render_miq_rpg_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2513,14 +2524,19 @@ pub fn render_miq_rpg_png(
 pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (entries) escape into enclosing scope (core/general/miq/miq_styles.py:431:4)
     for entry in entries {
-        if entry.is_file() && (".ttf", ".otf", ".ttc").contains(&entry.suffix.lower()) {
+        if entry.is_file()
+            && (".ttf".to_string(), ".otf".to_string(), ".ttc".to_string())
+                .contains(&entry.suffix.lower())
+        {
             let mut lname = entry.name.lower();
             if needles.iter().any(|n| lname.contains(&*n.to_lowercase())) {
                 return Some(format!("{}", entry));
             }
         }
     }
-    None
+    {
+        None
+    }
 }
 
 // UNIMPLEMENTED: function `_miq_circle_avatar` has unannotated parameter(s): avatar_bytes (core/general/miq/miq_styles.py:444:0)
@@ -2578,7 +2594,7 @@ pub fn render_miq_blueprint_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2621,19 +2637,19 @@ pub fn render_miq_blueprint_png(
     let mut ty0 = dim_y + 48;
     let mut row_h = 46;
     let mut rows = vec![
-        ("NAME", shown_name),
+        ("NAME".to_string(), shown_name),
         (
-            "ID",
+            "ID".to_string(),
             if !(shown_user).is_empty() {
                 format!("@{}", shown_user)
             } else {
-                "-"
+                "-".to_string()
             },
         ),
-        ("DATE", {
+        ("DATE".to_string(), {
             let __v = (date_str).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 _miq_date_str(())
             }
@@ -2643,7 +2659,8 @@ pub fn render_miq_blueprint_png(
     let mut value_font = _miq_load_font(font_path, 21);
     d.rectangle(vec![tx0, ty0, tx1, ty0 + row_h * 3]);
     for (i, (label, value)) in rows
-        .into_iter()
+        .iter()
+        .cloned()
         .enumerate()
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
@@ -2703,7 +2720,7 @@ pub fn render_miq_pixel_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2723,8 +2740,8 @@ pub fn render_miq_pixel_png(
     }
     for (salt, base_y, span, color) in {
         let __t = ((
-            ("pixel-mtn-far", 320, 110, (21, 21, 50, 255)),
-            ("pixel-mtn-near", 396, 84, (15, 15, 40, 255)),
+            ("pixel-mtn-far".to_string(), 320, 110, (21, 21, 50, 255)),
+            ("pixel-mtn-near".to_string(), 396, 84, (15, 15, 40, 255)),
         ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
@@ -2813,7 +2830,7 @@ pub fn render_miq_luxury_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2832,7 +2849,7 @@ pub fn render_miq_luxury_png(
     let mut serif = {
         let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }
@@ -2942,7 +2959,7 @@ pub fn render_miq_tate_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -2961,7 +2978,7 @@ pub fn render_miq_tate_png(
     let mut serif = {
         let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }
@@ -3046,7 +3063,7 @@ pub fn render_miq_novel_png(
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "unknown"
+                    "unknown".to_string()
                 }
             }
         }
@@ -3065,7 +3082,7 @@ pub fn render_miq_novel_png(
     let mut serif = {
         let __v = (_miq_special_font_path(vec!["ZenOldMincho".to_string()])).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             font_path
         }

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 535,
- "full": 472,
- "partial": 15,
+ "full": 475,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_ai_provider_router.py:7:0",
@@ -309,12 +309,6 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "tests/test_ai_provider_router.py:87:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_ai_provider_router.py:91:25",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -345,12 +339,6 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_ai_provider_router.py:115:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_ai_provider_router.py:144:25",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -373,12 +361,6 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:211:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ai_provider_router.py:238:25",

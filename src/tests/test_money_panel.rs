@@ -5903,7 +5903,15 @@ impl ViewStructureTest {
         let mut env = _build(tmp, _FakeWallet::new(HashMap::from([("1".to_string(), 0)])));
         let mut view = MoneyPanelView(env.get_attr("panel_cog"), 1);
         let mut interaction = _FakeInteraction::new(1);
-        interaction.data = HashMap::from([("values".to_string(), vec!["market".to_string()])]);
+        interaction.data = serde_json::Value::Object(
+            vec![(
+                ("values").to_string(),
+                serde_json::to_value(&(vec![serde_json::Value::String(("market").to_string())]))
+                    .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         async fn _run() {
             let mut select = view
                 .children
@@ -6022,12 +6030,12 @@ impl DispatchTest {
         let mut interaction = _FakeInteraction::new(1);
         for label in {
             let __t = ((
-                "スロット",
-                "ダブルアップ",
-                "ブラックジャック",
-                "ダイスベット",
-                "宝くじを買う",
-                "盗む",
+                "スロット".to_string(),
+                "ダブルアップ".to_string(),
+                "ブラックジャック".to_string(),
+                "ダイスベット".to_string(),
+                "宝くじを買う".to_string(),
+                "盗む".to_string(),
             ));
             vec![
                 __t.0.clone(),

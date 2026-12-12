@@ -5,8 +5,6 @@
 //! - マネーパネル: 未受け取りのときだけボタンが出る
 //! - 残高が少ないときだけ概要に短い導線が1行出る
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2807,9 +2805,23 @@ impl PanelTest {
     }
     pub fn test_guide_line_only_for_low_balance(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): status_embed (tests/test_starter.py:137:8)
-        let mut embed = status_embed(HashMap::from([("balance".to_string(), 10)]));
+        let mut embed = status_embed(serde_json::Value::Object(
+            vec![(
+                ("balance").to_string(),
+                serde_json::to_value(&(10)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        embed = status_embed(HashMap::from([("balance".to_string(), 5000)]));
+        embed = status_embed(serde_json::Value::Object(
+            vec![(
+                ("balance").to_string(),
+                serde_json::to_value(&(5000)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

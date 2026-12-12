@@ -2501,7 +2501,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_globalchat_moderation.py:16:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.globalchat` resolved via crate::
 
@@ -2549,7 +2549,7 @@ impl NormalizeTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::globalchat::globalchat_moderation::normalize(
-                    "ＳＰＡＭ スパム ｽﾊﾟﾑ".to_string(),
+                    ("ＳＰＡＭ スパム ｽﾊﾟﾑ").to_string(),
                 ))
                 .to_string(),
             ),
@@ -2561,7 +2561,7 @@ impl NormalizeTest {
     pub fn test_find_ng_word(&mut self) {
         __xlate_assert_eq(
             match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
-                "おまえ ｼ ﾈ".to_string(),
+                ("おまえ ｼ ﾈ").to_string(),
                 vec!["しね".to_string()],
             )) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
@@ -2614,7 +2614,7 @@ impl NormalizeTest {
         {
             let __v = match &(crate::core::support::globalchat::globalchat_moderation::find_ng_word(
                 "hello".to_string(),
-                vec!["".to_string(), " ".to_string()],
+                vec!["".to_string(), (" ").to_string()],
             )) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
@@ -2632,7 +2632,7 @@ impl NormalizeTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::globalchat::globalchat_moderation::parse_words(
-                    "スパム、すぱむ\nad, ".to_string(),
+                    ("スパム、すぱむ\nad, ").to_string(),
                 ))
                 .iter()
                 .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
@@ -2648,7 +2648,7 @@ impl NormalizeTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::globalchat::globalchat_moderation::parse_ids(
-                    "<@1>, 2 2 x <#3>".to_string(),
+                    ("<@1>, 2 2 x <#3>").to_string(),
                 ))
                 .iter()
                 .map(|__pyv_13| __XlatePyVal::Int((*(__pyv_13)) as i128))
@@ -2716,14 +2716,14 @@ impl RateLimiterTest {
         );
         for _ in 0..5 {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            __xlate_index(&now, 0 as i64) += 1;
+            __xlate_index(&now, 0 as i64) += ((1) as f64);
         }
         let (mut ok, mut wait, mut first) = rl.check(1);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __xlate_index(&now, 0 as i64) += 5;
+        __xlate_index(&now, 0 as i64) += ((5) as f64);
         let (mut ok, mut wait, mut first) = rl.check(1);
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2734,7 +2734,7 @@ impl RateLimiterTest {
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
-        __xlate_index(&now, 0 as i64) += 100;
+        __xlate_index(&now, 0 as i64) += ((100) as f64);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_window_slides(&mut self) {
@@ -2765,7 +2765,7 @@ impl RateLimiterTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __xlate_index(&now, 0 as i64) += 11;
+        __xlate_index(&now, 0 as i64) += ((11) as f64);
         rl.check(1);
         rl.check(1);
         todo!(
@@ -2962,7 +2962,9 @@ impl CogTest {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         crate::core::support::guild_settings::set_store(Some(
-            crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings")),
+            crate::core::support::guild_settings::GuildSettings::new(KVStore::new(
+                "guild_settings".to_string(),
+            )),
         ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.g1 = guild(1);
@@ -3088,7 +3090,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

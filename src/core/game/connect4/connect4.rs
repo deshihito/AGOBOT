@@ -39,5 +39,5 @@ pub fn opponent(player: String) -> String {
 
 pub fn main() {
     let (mut COLS, mut ROWS) = (7, 6);
-    let (mut EMPTY, mut RED, mut YELLOW) = (".", "🔴", "🟡");
+    let (mut EMPTY, mut RED, mut YELLOW) = (".".to_string(), "🔴".to_string(), "🟡".to_string());
 }

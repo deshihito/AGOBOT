@@ -746,13 +746,13 @@ pub fn __data_SELF_TARGET_OK() -> &'static HashSet<i64> {
 }
 
 pub fn card_name(rank: i64) -> String {
-    (CARD_INFO
+    ((CARD_INFO
         .iter()
         .find(|(__k, _)| *__k == rank)
         .map(|(_, __v)| *__v)
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", rank))))
-    .0
-    .to_string()
+    .0)
+        .to_string()
 }
 
 // UNIMPLEMENTED: function build_deck: return type annotation has no Rust equivalent in v1 (core/game/loveletter/loveletter.py:44:0)
@@ -823,7 +823,7 @@ impl LoveLetterGame {
         __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
-            if __v {
+            if true {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -897,7 +897,7 @@ impl LoveLetterGame {
     }
     pub fn current(&mut self) -> Option<Value> {
         if self.round_over {
-            return None;
+            return { None };
         }
         Some(self.players[__pymod(self.turn_index, ((self.players).len() as i64))])
     }

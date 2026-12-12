@@ -2611,10 +2611,17 @@ impl CogConnectionTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         self.saved = game_records._shared;
-        game_records._shared = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        game_records._shared = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
         self.guild = FakeGuild::new(7);
-        self.channel = FakeChannel::new(401, self.guild, "game".to_string());
-        self.member = FakeMember::new(42, self.guild, ());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(401)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
+        self.member = FakeMember::new(serde_json::to_value(&(42)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
     }
     pub fn tearDown(&mut self) {
         game_records._shared = self.saved;
@@ -2639,7 +2646,18 @@ impl CogConnectionTest {
         // UNIMPLEMENTED: function `fake_apply` has unannotated parameter(s): user_id, delta, won (tests/test_game_records.py:108:8)
         cog._get_profile = fake_profile;
         cog._apply_delta = fake_apply;
-        let mut inter = FakeInteraction::new(self.member, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.member,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (cog.play(inter, 100, 2)).await;
         let mut text = inter.response.sent[0 as usize].text();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2666,20 +2684,20 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
         if !Vec::<String>::new().contains(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .to_string_lossy()
-                .into_owned(),
+                .into_owned()),
         ) {
             {
                 let _ = 0;

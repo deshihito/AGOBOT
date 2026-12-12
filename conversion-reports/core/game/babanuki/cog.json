@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 297,
- "full": 246,
- "partial": 13,
+ "total": 294,
+ "full": 244,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:20:0",

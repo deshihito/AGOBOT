@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 688,
- "full": 602,
- "partial": 37,
+ "full": 603,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
@@ -355,12 +355,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tools/economy_reset.py:139:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tools/economy_reset.py:201:4",

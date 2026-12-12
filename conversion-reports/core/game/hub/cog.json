@@ -2,9 +2,9 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 654,
- "full": 589,
- "partial": 17,
+ "total": 859,
+ "full": 786,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/hub/cog.py:12:0",
@@ -133,10 +133,40 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/game/hub/cog.py:403:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/game/hub/cog.py:427:16",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/game/hub/cog.py:455:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:458:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.panel_warps` has unresolved symbol(s): make_warp_button"
+  },
+  {
+   "src": "core/game/hub/cog.py:461:12",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/game/hub/cog.py:466:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_monthly_callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/hub/cog.py:483:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/hub/cog.py:495:4",
@@ -349,6 +379,24 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/hub/cog.py:460:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/cog.py:475:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `shortcut_action` inferred as `()`"
+  },
+  {
+   "src": "core/game/hub/cog.py:478:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
   },
   {
    "src": "core/game/hub/cog.py:491:18",

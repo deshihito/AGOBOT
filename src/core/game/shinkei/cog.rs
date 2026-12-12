@@ -1453,7 +1453,7 @@ impl ShinkeiGame {
         __this.guild_id = guild_id.clone();
         __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
-        __this.cards = Some(serde_json::to_value(&(__truthy(&cards) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
+        __this.cards = Some(serde_json::to_value(&(__truthy(&(cards)) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
         __this.face_up = vec![];
         __this.scores = serde_json::Value::Object(vec![].into_iter().collect());
@@ -1489,7 +1489,10 @@ impl ShinkeiGame {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .cloned()
             .filter_map(|__comp_item| {
                 let (uid, m) = __comp_item.clone();
                 Some(format!(
@@ -1502,7 +1505,7 @@ impl ShinkeiGame {
                     m.mention,
                     __str_of(&__get_or(
                         &self.scores,
-                        uid,
+                        &uid,
                         serde_json::to_value(&(0)).unwrap()
                     ))
                 ))
@@ -1615,19 +1618,18 @@ impl Shinkei {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(
-                                        &(if m.is_some() {
-                                            game_restore.member_ref(m)
-                                        } else {
-                                            ()
-                                        }),
-                                    )
-                                    .unwrap(),
+                                    if m.is_some() {
+                                        game_restore.member_ref(m)
+                                    } else {
+                                        ()
+                                    },
                                 ])
                             })
                             .collect::<Vec<_>>()),
@@ -1645,13 +1647,12 @@ impl Shinkei {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (idx, uid) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(idx)).unwrap(),
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                ])
+                                Some(vec![serde_json::to_value(&(idx)).unwrap(), uid])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1664,13 +1665,12 @@ impl Shinkei {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, n) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(&(n)).unwrap(),
-                                ])
+                                Some(vec![serde_json::to_value(&(uid)).unwrap(), n])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1692,7 +1692,7 @@ impl Shinkei {
             "shinkei".to_string(),
             g.channel_id,
             g.guild_id,
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shinkei/cog.py:366:4)

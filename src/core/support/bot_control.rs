@@ -269,7 +269,7 @@ pub const BOT_CONTROL_SECTION: &str = "bot_control";
 
 pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
     if !(rule.is_object()) {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (count, window) escape into enclosing scope (core/support/bot_control.py:43:4)
     if {
@@ -279,7 +279,7 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
         let __cmp_1 = window;
         (1 <= __cmp_1) && (__cmp_1 <= RATE_MAX_WINDOW_SECONDS)
     } {
-        return Some(serde_json::Value::Object(
+        return serde_json::Value::Object(
             vec![
                 (
                     ("count").to_string(),
@@ -292,21 +292,37 @@ pub fn _clean_rate(rule: &Value) -> Option<HashMap<String, i64>> {
             ]
             .into_iter()
             .collect(),
-        ));
+        );
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _clean_channel_ids(values: &Value) -> Vec<i64> {
     let mut cleaned: Vec<i64> = vec![];
     let mut seen: HashSet<i64> = std::collections::HashSet::new();
     for value in {
-        let __v = (values).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            vec![]
+        let __v = ({
+            let __v = (values).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
         }
+        __items.into_iter()
     } {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/bot_control.py:57:8)
         if channel_id > 0 && !seen.contains(&channel_id) {
@@ -364,9 +380,9 @@ pub fn plan(
     counter: Option<RateCounter>,
     now: Option<f64>,
 ) -> Option<String> {
-    let mut entry = __get(&settings, format!("{}", bot_id));
+    let mut entry = __get(&settings, &format!("{}", bot_id));
     if entry.is_none() {
-        return None;
+        return { None };
     }
     if !(entry)
         .get("allowed_channel_ids")
@@ -378,15 +394,15 @@ pub fn plan(
         return Some("channel".to_string());
     }
     let mut rule = __get(&entry, "rate");
-    if __truthy(&rule) {
-        counter = {
+    if __truthy(&(rule)) {
+        counter = Some({
             let __v = (counter).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 _counter
             }
-        };
+        });
         let mut retry = counter.check_and_record(
             guild_id,
             bot_id,
@@ -404,7 +420,9 @@ pub fn plan(
             return Some("rate".to_string());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 // UNIMPLEMENTED: function `enforce_message` has unannotated parameter(s): message, store (core/support/bot_control.py:117:0)

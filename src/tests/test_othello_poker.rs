@@ -2215,7 +2215,14 @@ impl OthelloSelectTest {
             ),
             ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
-        game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
+        game.players = serde_json::Value::Object(
+            vec![
+                ((BLACK).to_string(), serde_json::to_value(&(black)).unwrap()),
+                ((WHITE).to_string(), serde_json::to_value(&(white)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         game.phase = "playing";
         let mut moves = legal_moves(game.board, BLACK);
         #[derive(Clone, Debug)]
@@ -2266,7 +2273,14 @@ impl OthelloSelectTest {
             ),
             ("bot".to_string(), serde_json::to_value(&(false)).unwrap()),
         ]);
-        game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
+        game.players = serde_json::Value::Object(
+            vec![
+                ((BLACK).to_string(), serde_json::to_value(&(black)).unwrap()),
+                ((WHITE).to_string(), serde_json::to_value(&(white)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         game.phase = "playing";
         let mut moves = legal_moves(game.board, BLACK);
         // UNIMPLEMENTED: class Response: field `sent` has no usable type annotation (from the __init__ parameter) (tests/test_othello_poker.py:76:8)

@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -2743,7 +2741,14 @@ impl DistanceSelectTest {
         );
     }
     pub fn test_panel_has_distance_select_and_no_agc(&mut self) {
-        let (_, mut spatial) = self._make_src(HashMap::from([("eq".to_string(), "spatial")]));
+        let (_, mut spatial) = self._make_src(serde_json::Value::Object(
+            vec![(
+                ("eq").to_string(),
+                serde_json::to_value(&("spatial")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         #[derive(Clone, Debug)]
         pub struct FakeCog {}
         impl FakeCog {
@@ -3031,9 +3036,9 @@ impl SpatialPanelFixesTest {
         );
         let (mut view, mut _spatial) = self._make_view(state);
         for (select, expected) in (
-            (view.select_reverb, "0.75"),
-            (view.select_distance, "8.0"),
-            (view.select_speaker, "pa"),
+            (view.select_reverb, "0.75".to_string()),
+            (view.select_distance, "8.0".to_string()),
+            (view.select_speaker, "pa".to_string()),
         ) {
             let mut defaults = select
                 .options
@@ -3046,7 +3051,11 @@ impl SpatialPanelFixesTest {
     }
     pub async fn test_toggle_spatial_defers_before_reload(&mut self) {
         // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_spatial_measured.py:238:8)
-        let mut state = HashMap::from([("eq".to_string(), "flat")]);
+        let mut state = serde_json::Value::Object(
+            vec![(("eq").to_string(), serde_json::to_value(&("flat")).unwrap())]
+                .into_iter()
+                .collect(),
+        );
         let (mut view, mut spatial) = self._make_view(state);
         let mut order = vec![];
         let mut interaction = MagicMock();

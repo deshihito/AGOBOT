@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 26,
- "full": 22,
- "partial": 2,
+ "full": 23,
+ "partial": 1,
  "unsupported": [
   {
    "src": "core/game/onenight/onenight.py:33:0",
@@ -25,12 +25,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "core/game/onenight/onenight.py:22:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -4172,7 +4172,11 @@ impl AllViewsAreV2Test {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.game = Some(serde_json::to_value(&(make_game(self.guild, self.channel, 5))).unwrap());
         let mut opts = self
             .game
@@ -4215,7 +4219,7 @@ impl AllViewsAreV2Test {
             ActionSelectView(self.game, opts, "占い師"),
             PublicVoteView(self.game, opts),
             ChairmanVoteView(self.game, opts),
-            phase_summary_view("追放結果", vec!["P1 さんが追放されました。".to_string()]),
+            phase_summary_view("追放結果", vec![("P1 さんが追放されました。").to_string()]),
             jinrou_review.build_view(self.game),
         ];
         for view in views {
@@ -4402,7 +4406,11 @@ impl VotePanelCleanupTest {
     }
     pub async fn test_vote_panel_is_deleted_after_phase(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(901, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(901)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut game = make_game(guild, channel, 5);
         let mut cog = jinrou.JinrouCog.__new__(jinrou.JinrouCog);
         cog._autoplay_votes = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
@@ -4439,7 +4447,7 @@ pub fn main() {
             let __t = ((ROOT, ROOT.join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
+            if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {
                 {
                     let _ = 0;
                     let _ = p.to_string_lossy().into_owned();

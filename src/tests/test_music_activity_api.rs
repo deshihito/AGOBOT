@@ -5972,9 +5972,12 @@ impl MusicActivityApiTest {
                 serde_json::to_value(
                     &(|user_id| {
                         if user_id == MusicActivityApiTest::user_id {
-                            member
+                            Some(member)
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                None
+                            }
                         }
                     }),
                 )

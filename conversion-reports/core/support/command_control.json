@@ -2,16 +2,10 @@
  "source": "core/support/command_control.py",
  "from": "python",
  "to": "rust",
- "total": 370,
- "full": 338,
- "partial": 21,
+ "total": 376,
+ "full": 348,
+ "partial": 20,
  "unsupported": [
-  {
-   "src": "core/support/command_control.py:83:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
   {
    "src": "core/support/command_control.py:94:12",
    "node": "Try",
@@ -35,18 +29,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_clock` has no rule"
-  },
-  {
-   "src": "core/support/command_control.py:160:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/command_control.py:181:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/command_control.py:184:16",
@@ -171,16 +153,10 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
-   "src": "core/support/command_control.py:55:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/command_control.py:64:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/support/command_control.py:160:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

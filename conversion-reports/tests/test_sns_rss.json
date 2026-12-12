@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 139,
- "full": 118,
- "partial": 10,
+ "full": 119,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_sns_rss.py:12:0",
@@ -97,12 +97,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_sns_rss.py:99:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sns_rss.py:9:15",

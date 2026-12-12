@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 566,
- "full": 499,
- "partial": 40,
+ "total": 565,
+ "full": 502,
+ "partial": 41,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -16,43 +16,13 @@
    "src": "core/support/server_assist/features/events.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:48:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/events.py:57:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:64:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:71:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:71:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/events.py:74:0",
@@ -70,7 +40,7 @@
    "src": "core/support/server_assist/features/events.py:115:23",
    "node": "BinOp",
    "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+   "reason": "binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/events.py:117:4",
@@ -259,6 +229,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/events.py:48:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/server_assist/features/events.py:87:0",

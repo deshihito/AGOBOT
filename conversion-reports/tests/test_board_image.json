@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 583,
- "full": 467,
- "partial": 13,
+ "full": 468,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_board_image.py:10:0",
@@ -637,12 +637,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_board_image.py:33:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_board_image.py:35:8",

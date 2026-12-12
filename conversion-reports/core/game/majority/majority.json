@@ -3,33 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 90,
- "full": 78,
- "partial": 2,
+ "full": 80,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/game/majority/majority.py:9:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
-  {
-   "src": "core/game/majority/majority.py:42:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/majority/majority.py:42:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/majority/majority.py:42:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
   {
    "src": "core/game/majority/majority.py:53:4",
    "node": "Function",
@@ -69,6 +45,18 @@
  ],
  "partial_notes": [
   {
+   "src": "core/game/majority/majority.py:9:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/majority/majority.py:42:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
    "src": "core/game/majority/majority.py:45:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -84,6 +72,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

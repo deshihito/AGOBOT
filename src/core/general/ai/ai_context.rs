@@ -8,6 +8,16 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -885,6 +895,76 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -1076,8 +1156,8 @@ pub const MAX_LINK_TOTAL_CHARS: i64 = 16000;
 
 pub const FETCH_TIMEOUT_SECONDS: i64 = 10;
 
-pub fn __data_ALLOWED_PORTS() -> &'static HashSet<()> {
-    static DATA: std::sync::OnceLock<HashSet<()>> = std::sync::OnceLock::new();
+pub fn __data_ALLOWED_PORTS() -> &'static HashSet<Option<i64>> {
+    static DATA: std::sync::OnceLock<HashSet<Option<i64>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::collections::HashSet::from([(), 80, 443]))
 }
 
@@ -1364,7 +1444,7 @@ impl ContextResult {
             lines.push(format!("💬 直近{}件の会話", self.history_count));
         }
         if self.reply_included {
-            lines.push("↩️ 返信元メッセージ".to_string());
+            lines.push(("↩️ 返信元メッセージ").to_string());
         }
         lines
     }
@@ -1396,7 +1476,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }) {
         let mut url = {
@@ -1404,14 +1484,16 @@ pub fn extract_urls(text: String) -> Vec<String> {
             raw.trim_end_matches(|__c: char| __chars.contains(__c))
                 .to_string()
         };
-        if {
-            let __v = (url).clone();
-            if !__v.is_empty() {
-                !urls.contains(&url)
-            } else {
-                __v
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (url).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(!urls.contains(&(url)))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             urls.push(url.clone());
         }
     }
@@ -1460,7 +1542,13 @@ pub fn _check_url(url: String) {
         );
     }
     let mut lowered = host.lower();
-    if lowered == "localhost" || lowered.endswith((".local", ".internal", ".localhost")) {
+    if lowered == "localhost"
+        || lowered.endswith((
+            ".local".to_string(),
+            ".internal".to_string(),
+            ".localhost".to_string(),
+        ))
+    {
         __xlate_raise(
             "LinkFetchError|Exception|Exception",
             format!("{}", "ローカルアドレスのリンクは読み込めません。"),
@@ -1597,13 +1685,13 @@ pub fn _html_to_text(html: String) -> (String, String) {
     let mut title = if soup.title {
         _normalize(soup.title.get_text(" "))
     } else {
-        ""
+        "".to_string()
     };
     let mut meta = soup.find("meta") || soup.find("meta");
     let mut description = if meta {
         _normalize(format!("{}", meta.get("content", "")))
     } else {
-        ""
+        "".to_string()
     };
     for tag in soup(_STRIP_TAGS) {
         tag.decompose();
@@ -1613,7 +1701,16 @@ pub fn _html_to_text(html: String) -> (String, String) {
     if ((text).chars().count() as i64) < 200 && soup.body.is_some() && root != soup.body {
         text = _normalize(soup.body.get_text("\n"));
     }
-    if description && !text.contains(&description) {
+    if __truthy(
+        &({
+            let __v = (description).clone();
+            if !__v.is_empty() {
+                serde_json::to_value(&(!text.contains(&description))).unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         text = if !(text).is_empty() {
             format!("{}\n\n{}", description, text)
         } else {
@@ -1658,7 +1755,7 @@ pub fn _decode(body: Vec<u8>, header_charset: Option<String>) -> String {
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_context.py:229:8)
     }
-    body.decode("utf-8")
+    __xlate_bytes_decode_replace(&body)
 }
 
 // UNIMPLEMENTED: function `_download` has unannotated parameter(s): session (core/general/ai/ai_context.py:236:0)
@@ -1840,16 +1937,18 @@ pub async fn collect_history(ctx: &Value, limit: i64) -> Vec<String> {
 pub async fn _referenced_message(ctx: &Value) -> Option<Value> {
     let mut r#ref = getattr(ctx.message, "reference", ());
     if r#ref.is_none() {
-        return None;
+        return { None };
     }
     let mut resolved = r#ref.resolved;
     if resolved.is_some() && hasattr(resolved, "content") {
-        return Some(resolved);
+        return resolved;
     }
     if r#ref.message_id {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_context.py:374:8)
     }
-    None
+    {
+        None
+    }
 }
 
 pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResult {
@@ -1862,7 +1961,10 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
     };
     let mut referenced = (_referenced_message(ctx)).await;
     if referenced.is_some() {
-        let mut ref_text = _clip(_message_text(referenced), MAX_REPLY_CHARS);
+        let mut ref_text = _clip(
+            _message_text(&(serde_json::to_value(&(referenced)).unwrap())),
+            MAX_REPLY_CHARS,
+        );
         if !(ref_text).is_empty() {
             let mut who = _sanitize(referenced.author.display_name);
             blocks.push(format!("【返信元メッセージ: {}】\n{}", who, ref_text));
@@ -1870,7 +1972,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
         }
         if options.read_links {
             for url in extract_urls(referenced.content || !("").is_empty()) {
-                if !urls.contains(&url) {
+                if !urls.contains(&(url)) {
                     urls.push(url.clone());
                 }
             }
@@ -1883,7 +1985,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
             __data_logger().info(&format!("!ai link: {} -> {}", link.url, {
                 let __v = (link.error).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     format!("ok {}文字", ((link.text).chars().count() as i64))
                 }
@@ -1921,7 +2023,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
             let mut title = if !(link.title).is_empty() {
                 format!("タイトル: {}\n", _sanitize(link.title))
             } else {
-                ""
+                "".to_string()
             };
             blocks.push(format!(
                 "【参照リンク {}: {}】\n{}{}{}",

@@ -1051,7 +1051,7 @@ pub fn cli_path() -> Option<String> {
     if !(configured).is_empty() {
         let mut expanded = __xlate_abspath(&__xlate_expanduser(&configured));
         if std::path::Path::new(&expanded).is_file() && os.access(expanded, os.X_OK) {
-            return Some(expanded);
+            return expanded;
         }
         let mut found = {
             let __name = (configured).to_string();
@@ -1075,7 +1075,7 @@ pub fn cli_path() -> Option<String> {
         if (found).is_some() {
             return found;
         }
-        return None;
+        return { None };
     }
     let mut found = {
         let __name = ("omnirush").to_string();
@@ -1104,20 +1104,21 @@ pub fn cli_path() -> Option<String> {
     let mut npm_prefix = {
         let __v = (std::env::var(&"NPM_CONFIG_PREFIX").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             {
                 let __v = (std::env::var(&"npm_config_prefix").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     format!("{}", __truediv((home as f64), (".npm-global" as f64)))
                 }
             }
         }
     }
-    .strip();
-    if npm_prefix {
+    .trim()
+    .to_string();
+    if !(npm_prefix).is_empty() {
         candidates.push(__truediv(
             (__truediv(
                 (std::path::PathBuf::from(npm_prefix).expanduser() as f64),
@@ -1143,7 +1144,9 @@ pub fn cli_path() -> Option<String> {
             return Some(candidate.to_string_lossy().into_owned());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn model_choices() -> Vec<HashMap<String, String>> {
@@ -1176,9 +1179,9 @@ pub fn model_name(model_id: Option<String>) -> String {
         {
             let __v = (model_id).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                ""
+                "".to_string()
             }
         },
         "OmniRush",
@@ -1232,14 +1235,17 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
         .clone();
     let mut args = vec![
         executable,
-        "--permissions".to_string(),
-        "careful".to_string(),
+        Some("--permissions".to_string()),
+        Some("careful".to_string()),
     ];
-    if __truthy(&cli_model) {
-        args.extend(vec!["--model".to_string(), cli_model]);
+    if __truthy(&(cli_model)) {
+        args.extend(vec![
+            serde_json::Value::String(("--model").to_string()),
+            cli_model,
+        ]);
     }
     if REASONING_EFFORTS.contains(&reasoning_effort) {
-        args.extend(vec!["--thinking".to_string(), reasoning_effort]);
+        args.extend(vec![Some("--thinking".to_string()), reasoning_effort]);
     }
     args.extend(vec![
         "--print".to_string(),
@@ -1299,7 +1305,11 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
             path_entries.push(format!("{}", newest_node.parent));
         }
     }
-    path_entries.extend(("/usr/local/bin", "/usr/bin", "/bin"));
+    path_entries.extend((
+        "/usr/local/bin".to_string(),
+        "/usr/bin".to_string(),
+        "/bin".to_string(),
+    ));
     let mut safe_path = os.pathsep.join(
         path_entries
             .iter()
@@ -1334,7 +1344,13 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
     let mut error_text = format!("{}\n{}", stderr_text, stdout_text).to_lowercase();
     if process.returncode != 0 {
         if {
-            let __t = (("login", "log in", "sign in", "unauthoriz", "authenticat"));
+            let __t = ((
+                "login".to_string(),
+                ("log in").to_string(),
+                ("sign in").to_string(),
+                "unauthoriz".to_string(),
+                "authenticat".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -1350,10 +1366,10 @@ pub async fn chat(model_id: String, prompt: String, reasoning_effort: Option<Str
         }
         if {
             let __t = ((
-                "unknown model",
-                "invalid model",
-                "model not found",
-                "model unavailable",
+                ("unknown model").to_string(),
+                ("invalid model").to_string(),
+                ("model not found").to_string(),
+                ("model unavailable").to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         }

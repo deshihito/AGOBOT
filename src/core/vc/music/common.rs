@@ -1966,20 +1966,35 @@ pub fn soundcloud_url_kind(value: String) -> Option<String> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
+    .trim()
+    .to_string();
     if !((__data_SOUNDCLOUD_URL_RE().match_(&text)).is_some()) {
-        return None;
+        return { None };
     }
-    let mut path = text.split("soundcloud.com", 1)[-1 as usize];
+    let mut path = __xlate_index(
+        &{
+            let __m = 1;
+            if __m < 0 {
+                text.split(&"soundcloud.com")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            } else {
+                text.splitn((__m + 1) as usize, &"soundcloud.com")
+                    .map(|__s| __s.to_string())
+                    .collect::<Vec<String>>()
+            }
+        },
+        -1 as i64,
+    );
     Some(
-        if path.contains(&"/sets/") {
-            "set"
+        (if path.contains("/sets/") {
+            Some("set".to_string())
         } else {
-            "track"
-        }
+            Some("track".to_string())
+        })
         .to_string(),
     )
 }
@@ -2000,15 +2015,19 @@ pub fn niconico_url_kind(value: String) -> Option<String> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    Some(if (__data_NICOVIDEO_URL_RE().match_(&text)).is_some() {
-        "track"
+    .trim()
+    .to_string();
+    if (__data_NICOVIDEO_URL_RE().match_(&text)).is_some() {
+        Some("track".to_string())
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub const MAX_TTS_CHARS: i64 = 300;
@@ -2059,7 +2078,12 @@ pub fn build_atempo_filters(speed: f64) -> Vec<String> {
 
 pub fn is_safe_custom_audio_filter(filter_text: String) -> bool {
     if !(!(filter_text).is_empty()) || {
-        let __t = (("\n", "\r", ";", "|"));
+        let __t = ((
+            "\n".to_string(),
+            "\r".to_string(),
+            ";".to_string(),
+            "|".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     }
     .any(|char| filter_text.contains(&*char))
@@ -2194,13 +2218,13 @@ pub fn main() {
         let mut FFMPEG_REALTIME_PRESETS = serde_json::Value::Object(
             {
                 let __t = ((
-                    "bass",
-                    "echo",
-                    "hall",
-                    "vocal",
-                    "superbass",
-                    "live",
-                    "rotate",
+                    "bass".to_string(),
+                    "echo".to_string(),
+                    "hall".to_string(),
+                    "vocal".to_string(),
+                    "superbass".to_string(),
+                    "live".to_string(),
+                    "rotate".to_string(),
                 ));
                 vec![
                     __t.0.clone(),

@@ -2525,7 +2525,7 @@ impl SettingsPersistenceTests {
             .unwrap(),
         )
         .unwrap();
-        let mut cog = _cog(&self.path);
+        let mut cog = _cog(&(self.path));
         cog._load_settings();
         let mut cfg = cog.settings[7 as usize];
         todo!(
@@ -2545,7 +2545,7 @@ impl SettingsPersistenceTests {
         );
     }
     pub fn test_new_fields_roundtrip(&mut self) {
-        let mut cog = _cog(&self.path);
+        let mut cog = _cog(&(self.path));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_sarashina_engine.py:65:8)
         cog._save_settings();
         let mut raw = serde_json::from_str::<serde_json::Value>(
@@ -2580,7 +2580,7 @@ impl SettingsPersistenceTests {
             self.__base.long_message,
             None,
         );
-        let mut cog2 = _cog(&self.path);
+        let mut cog2 = _cog(&(self.path));
         cog2._load_settings();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2617,7 +2617,7 @@ impl SettingsPersistenceTests {
             .unwrap(),
         )
         .unwrap();
-        let mut cog = _cog(&self.path);
+        let mut cog = _cog(&(self.path));
         cog._load_settings();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2825,7 +2825,7 @@ impl ApplyConfigTests {
         self.path = std::path::PathBuf::from(self.tmp.name()).join("tts_settings.json");
         self._patch = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self._patch.start();
-        self.cog = Some(serde_json::to_value(&(_cog(&self.path))).unwrap());
+        self.cog = Some(serde_json::to_value(&(_cog(&(self.path)))).unwrap());
     }
     pub fn tearDown(&mut self) {
         self._patch.stop();
@@ -2965,8 +2965,9 @@ impl SynthesizeDispatchTests {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.cog =
-            Some(serde_json::to_value(&(_cog(&std::path::PathBuf::from("unused.json")))).unwrap());
+        self.cog = Some(
+            serde_json::to_value(&(_cog(&(std::path::PathBuf::from("unused.json"))))).unwrap(),
+        );
     }
     pub async fn test_sarashina_single_sequential_request(&mut self) {
         let mut text = ("あ").repeat((250).max(0) as usize);
@@ -3080,7 +3081,7 @@ impl ModalTests {
         __errs
     }
     pub fn test_modal_defaults_reflect_sarashina_settings(&mut self) {
-        let mut cog = _cog(&std::path::PathBuf::from("unused.json"));
+        let mut cog = _cog(&(std::path::PathBuf::from("unused.json")));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_tts_sarashina_engine.py:186:8)
         let mut modal = TTSSettingsModal(cog, 7);
         todo!(

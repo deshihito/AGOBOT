@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 379,
- "full": 326,
+ "full": 330,
  "partial": 15,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/general/bg_cutout.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "core/general/bg_cutout.py:49:0",
@@ -47,18 +41,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:98:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:99:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "core/general/bg_cutout.py:130:13",
@@ -227,12 +209,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `delete` has no rule"
-  },
-  {
-   "src": "core/general/bg_cutout.py:37:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   }
  ],
  "partial_notes": [

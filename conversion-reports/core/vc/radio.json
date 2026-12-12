@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 163,
- "full": 140,
+ "total": 165,
+ "full": 148,
  "partial": 5,
  "unsupported": [
   {
@@ -29,42 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.voice_session` has unresolved symbol(s): get_manager"
-  },
-  {
-   "src": "core/vc/radio.py:73:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/radio.py:76:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/radio.py:77:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/vc/radio.py:77:42",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/vc/radio.py:82:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/radio.py:83:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/vc/radio.py:88:32",

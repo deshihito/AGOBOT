@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 513,
- "full": 440,
- "partial": 40,
+ "full": 441,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_exp_save.py:14:0",
@@ -17,18 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralCog"
-  },
-  {
-   "src": "tests/test_exp_save.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_exp_save.py:30:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_exp_save.py:45:4",
@@ -247,6 +235,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_user` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_exp_save.py:30:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_exp_save.py:34:0",

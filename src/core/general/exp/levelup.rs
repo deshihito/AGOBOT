@@ -716,15 +716,11 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
         .clone()
         .is_some()
     {
-        return __global__LEVELUP_FONT_PICK()
-            .lock()
-            .unwrap()
-            .clone()
-            .unwrap();
+        return (__global__LEVELUP_FONT_PICK().lock().unwrap().clone()).unwrap();
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:103:4)
-    let mut pick: (Option<String>, bool) = (None, false);
-    for (cjk, paths) in ((true, _LEVELUP_CJK_FONTS), (false, _LEVELUP_LATIN_FONTS)) {
+    let mut pick: (Option<String>, bool) = ({ None }, false);
+    for (cjk, paths) in ((true, _LEVELUP_CJK_FONTS), (false, _LEVELUP_LATIN_FONTS)).into_iter() {
         for path in paths {
             if !(path) || !(std::path::Path::new(&path).exists()) {
                 continue;
@@ -743,16 +739,46 @@ pub fn _levelup_pick_font() -> (Option<String>, bool) {
 
 pub fn _levelup_pick_display_font() -> Option<String> {
     if _LEVELUP_DISPLAY_PICK != false {
-        return Some(_LEVELUP_DISPLAY_PICK);
+        return _LEVELUP_DISPLAY_PICK;
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/levelup.py:132:4)
-    let mut chosen: Option<String> = None;
-    for path in _LEVELUP_DISPLAY_FONTS {
-        if !(path) || !(std::path::Path::new(&path).exists()) {
+    let mut chosen: Option<String> = { None };
+    for path in {
+        let __t = (_LEVELUP_DISPLAY_FONTS);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+            __t.8.clone(),
+            __t.9.clone(),
+            __t.10.clone(),
+            __t.11.clone(),
+            __t.12.clone(),
+            __t.13.clone(),
+            __t.14.clone(),
+            __t.15.clone(),
+            __t.16.clone(),
+            __t.17.clone(),
+            __t.18.clone(),
+            __t.19.clone(),
+            __t.20.clone(),
+            __t.21.clone(),
+            __t.22.clone(),
+            __t.23.clone(),
+            __t.24.clone(),
+        ]
+        .into_iter()
+    } {
+        if !(!(path).is_empty()) || !(std::path::Path::new(&path).exists()) {
             continue;
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/exp/levelup.py:138:8)
-        chosen = path;
+        chosen = Some(path);
         break;
     }
     if chosen.is_none() {
@@ -775,7 +801,7 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     })
     .chars()
@@ -1040,7 +1066,7 @@ pub fn render_levelup_card(
         up_text,
         up_font,
         INK,
-        (up_tracking as f64),
+        ((up_tracking) as f64),
         "ls".to_string(),
     );
     let mut p_top = centered_baseline(prev_text, pfont);
@@ -1152,9 +1178,9 @@ pub fn main() {
             {
                 let __v = (std::env::var(&"LEVELUP_FONT_PATH").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
-                    ""
+                    "".to_string()
                 }
             },
             format!(
@@ -1168,28 +1194,28 @@ pub fn main() {
                 )
             ),
             format!("{}", __truediv((_REPO_ROOT as f64), ("font.ttf" as f64))),
-            "C:/Windows/Fonts/meiryob.ttc",
-            "C:/Windows/Fonts/YuGothB.ttc",
-            "C:/Windows/Fonts/msgothic.ttc",
-            "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
-            "/System/Library/Fonts/Hiragino Sans GB.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf",
-            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc",
-            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-            "/usr/share/fonts/opentype/ipaexfont-gothic/ipaexg.ttf",
-            "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
-            "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf",
+            "C:/Windows/Fonts/meiryob.ttc".to_string(),
+            "C:/Windows/Fonts/YuGothB.ttc".to_string(),
+            "C:/Windows/Fonts/msgothic.ttc".to_string(),
+            ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc").to_string(),
+            ("/System/Library/Fonts/Hiragino Sans GB.ttc").to_string(),
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc".to_string(),
+            "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf".to_string(),
+            "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc".to_string(),
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc".to_string(),
+            "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc".to_string(),
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(),
+            "/usr/share/fonts/opentype/ipaexfont-gothic/ipaexg.ttf".to_string(),
+            "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf".to_string(),
+            "/usr/share/fonts/truetype/takao-gothic/TakaoPGothic.ttf".to_string(),
         );
         let mut _LEVELUP_DISPLAY_FONTS = (
             {
                 let __v = (std::env::var(&"LEVELUP_DISPLAY_FONT_PATH").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
-                    ""
+                    "".to_string()
                 }
             },
             format!(
@@ -1202,29 +1228,29 @@ pub fn main() {
                     ("DelaGothicOne-Regular.ttf" as f64)
                 )
             ),
-            "/usr/share/fonts/truetype/bahnschrift/bahnschrift.ttf",
-            "/usr/share/fonts/truetype/oswald/Oswald-Medium.ttf",
-            "/usr/share/fonts/truetype/oswald/Oswald-SemiBold.ttf",
-            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-SemiBold.ttf",
-            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
-            "C:/Windows/Fonts/bahnschrift.ttf",
-            "C:/Windows/Fonts/BAHNSCHRIFT.TTF",
-            "/usr/share/fonts/truetype/anton/Anton-Regular.ttf",
-            "/usr/share/fonts/truetype/bebasneue/BebasNeue-Regular.ttf",
-            "/usr/share/fonts/truetype/archivo-black/ArchivoBlack-Regular.ttf",
-            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf",
-            "/usr/share/fonts/truetype/oswald/Oswald-Bold.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSansDisplay-Black.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSansDisplay-CondensedBlack.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-            "/System/Library/Fonts/Supplemental/Impact.ttf",
-            "/System/Library/Fonts/Supplemental/Arial Black.ttf",
-            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-            "/System/Library/Fonts/Helvetica.ttc",
-            "C:/Windows/Fonts/impact.ttf",
-            "C:/Windows/Fonts/ariblk.ttf",
-            "C:/Windows/Fonts/arialbd.ttf",
+            "/usr/share/fonts/truetype/bahnschrift/bahnschrift.ttf".to_string(),
+            "/usr/share/fonts/truetype/oswald/Oswald-Medium.ttf".to_string(),
+            "/usr/share/fonts/truetype/oswald/Oswald-SemiBold.ttf".to_string(),
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-SemiBold.ttf".to_string(),
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf".to_string(),
+            "C:/Windows/Fonts/bahnschrift.ttf".to_string(),
+            "C:/Windows/Fonts/BAHNSCHRIFT.TTF".to_string(),
+            "/usr/share/fonts/truetype/anton/Anton-Regular.ttf".to_string(),
+            "/usr/share/fonts/truetype/bebasneue/BebasNeue-Regular.ttf".to_string(),
+            "/usr/share/fonts/truetype/archivo-black/ArchivoBlack-Regular.ttf".to_string(),
+            "/usr/share/fonts/truetype/barlow-condensed/BarlowCondensed-Bold.ttf".to_string(),
+            "/usr/share/fonts/truetype/oswald/Oswald-Bold.ttf".to_string(),
+            "/usr/share/fonts/truetype/noto/NotoSansDisplay-Black.ttf".to_string(),
+            "/usr/share/fonts/truetype/noto/NotoSansDisplay-CondensedBlack.ttf".to_string(),
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf".to_string(),
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf".to_string(),
+            "/System/Library/Fonts/Supplemental/Impact.ttf".to_string(),
+            ("/System/Library/Fonts/Supplemental/Arial Black.ttf").to_string(),
+            ("/System/Library/Fonts/Supplemental/Arial Bold.ttf").to_string(),
+            "/System/Library/Fonts/Helvetica.ttc".to_string(),
+            "C:/Windows/Fonts/impact.ttf".to_string(),
+            "C:/Windows/Fonts/ariblk.ttf".to_string(),
+            "C:/Windows/Fonts/arialbd.ttf".to_string(),
         );
         // UNIMPLEMENTED: annotated assignment `_LEVELUP_DISPLAY_PICK` has an unsupported type annotation (core/general/exp/levelup.py:95:0)
     })) {

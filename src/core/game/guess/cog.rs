@@ -3551,7 +3551,7 @@ impl Guess {
         for _ in 0..UPDATE_ATTEMPTS {
             let mut current = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
             if !(current.data) {
-                return None;
+                return { None };
             }
             let mut old_balance = (current.data[0 as usize].get("balance") || (0 != 0) as i64);
             let mut new_balance = std::cmp::max(0, old_balance + delta);
@@ -3563,7 +3563,9 @@ impl Guess {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/guess/cog.py:171:12)
             return Some((actual_delta, new_balance));
         }
-        None
+        {
+            None
+        }
     }
 }
 

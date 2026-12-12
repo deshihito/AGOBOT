@@ -2013,17 +2013,17 @@ impl VcFormRegistryTest {
     pub fn test_form_actions_registered(&mut self) {
         for value in {
             let __t = ((
-                "gvc_room_create",
-                "gvc_room_theme",
-                "gvc_room_info",
-                "gvc_lang_setting",
-                "gvc_room_delete",
-                "gvc_chat_connect",
-                "tts_start",
-                "tts_say",
-                "tts_config",
-                "trigger_register",
-                "echo_delay",
+                "gvc_room_create".to_string(),
+                "gvc_room_theme".to_string(),
+                "gvc_room_info".to_string(),
+                "gvc_lang_setting".to_string(),
+                "gvc_room_delete".to_string(),
+                "gvc_chat_connect".to_string(),
+                "tts_start".to_string(),
+                "tts_say".to_string(),
+                "tts_config".to_string(),
+                "trigger_register".to_string(),
+                "echo_delay".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2110,13 +2110,13 @@ impl VcFormRegistryTest {
     pub fn test_form_actions_not_for_ai(&mut self) {
         for value in {
             let __t = ((
-                "gvc_room_create",
-                "gvc_room_theme",
-                "gvc_room_delete",
-                "gvc_lang_setting",
-                "tts_start",
-                "trigger_register",
-                "echo_delay",
+                "gvc_room_create".to_string(),
+                "gvc_room_theme".to_string(),
+                "gvc_room_delete".to_string(),
+                "gvc_lang_setting".to_string(),
+                "tts_start".to_string(),
+                "trigger_register".to_string(),
+                "echo_delay".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2237,10 +2237,20 @@ impl HistoryExpansionTest {
         let mut specs = vec![(r#type(
             "S",
             (),
-            HashMap::from([
-                ("label".to_string(), "VC参加"),
-                ("value".to_string(), "join"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(&("VC参加")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("join")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))()];
         let mut view = VoicePanelView(());
         let mut history = view
@@ -2277,10 +2287,20 @@ impl HistoryExpansionTest {
         let mut specs = vec![(r#type(
             "S",
             (),
-            HashMap::from([
-                ("label".to_string(), "ゲーム開始: 人狼"),
-                ("value".to_string(), "game:jinrou"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("label").to_string(),
+                        serde_json::to_value(&("ゲーム開始: 人狼")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("game:jinrou")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))()];
         let mut view = GameHubView(());
         let mut history = view

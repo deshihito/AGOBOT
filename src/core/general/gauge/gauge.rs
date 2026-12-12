@@ -813,7 +813,7 @@ pub fn points_for(center: i64, guess: i64) -> i64 {
 #[derive(Debug)]
 pub struct GaugeGame {
     pub teams: Value,
-    pub rng: Option<Value>,
+    pub rng: __XlateRandom,
     pub scores: Value,
     pub round_index: i64,
     pub axis: Option<(String, String)>,
@@ -827,7 +827,7 @@ impl GaugeGame {
     pub fn new(team_a: Vec<i64>, team_b: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             teams: serde_json::Value::Null,
-            rng: None,
+            rng: __XlateRandom::new_seeded(0),
             scores: serde_json::Value::Null,
             round_index: 0i64,
             axis: None,
@@ -860,19 +860,14 @@ impl GaugeGame {
             .into_iter()
             .collect(),
         );
-        __this.rng = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (rng).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        __XlateRandom::new_unseeded()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
         __this.scores = serde_json::Value::Object(
             vec![
                 (("A").to_string(), serde_json::to_value(&(0)).unwrap()),
@@ -891,19 +886,19 @@ impl GaugeGame {
         __this
     }
     pub fn turn_team(&mut self) -> String {
-        if __pymod(self.round_index, 2) == 0 {
-            "A"
+        (if __pymod(self.round_index, 2) == 0 {
+            "A".to_string()
         } else {
-            "B"
-        }
+            "B".to_string()
+        })
         .to_string()
     }
     pub fn other_team(&mut self) -> String {
-        if self.turn_team().as_str() == "A" {
-            "B"
+        (if self.turn_team().as_str() == "A" {
+            "B".to_string()
         } else {
-            "A"
-        }
+            "A".to_string()
+        })
         .to_string()
     }
     pub fn psychic(&mut self) -> i64 {
@@ -924,7 +919,9 @@ impl GaugeGame {
                 return Some(name.to_string());
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn next_round(&mut self) -> bool {
         if self.finished {
@@ -949,7 +946,7 @@ impl GaugeGame {
                 if !__v.is_empty() {
                     __v
                 } else {
-                    ""
+                    "".to_string()
                 }
             })
             .trim()
@@ -991,13 +988,9 @@ impl GaugeGame {
         );
         self.winner = Some(
             if a > b {
-                "A"
+                Some("A".to_string())
             } else {
-                if b > a {
-                    "B"
-                } else {
-                    "draw"
-                }
+                Some((if b > a { "B" } else { "draw" }).to_string())
             }
             .to_string(),
         );

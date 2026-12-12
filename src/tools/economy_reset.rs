@@ -4123,9 +4123,9 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
                     ({
                         let __v = (__get(&row, "balance")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64)
                 })
@@ -4138,9 +4138,9 @@ pub fn summarize_users(rows: Vec<Value>) -> HashMap<String, i64> {
                     ({
                         let __v = (__get(&row, "debt")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64)
                 })
@@ -4156,9 +4156,9 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
     if ({
         let __v = (__get(&pool_raw, "pool")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64)
         != RESET_POOL
@@ -4182,9 +4182,9 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
         ({
             let __v = (__get(&pool_raw, *key)).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64)
             != 0
@@ -4195,18 +4195,18 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
         ({
             let __v = (__get(&*row, "balance")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64)
             == RESET_BALANCE
             && ({
                 let __v = (__get(&*row, "debt")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64)
                 == 0
@@ -4268,10 +4268,20 @@ impl DbApiUsersIO {
     pub fn set_balance(&self, user_id: String, balance: i64, debt: i64) {
         self._db
             .table("users")
-            .update(HashMap::from([
-                ("balance".to_string(), (balance as i64)),
-                ("debt".to_string(), (debt as i64)),
-            ]))
+            .update(serde_json::Value::Object(
+                vec![
+                    (
+                        ("balance").to_string(),
+                        serde_json::to_value(&(balance as i64)).unwrap(),
+                    ),
+                    (
+                        ("debt").to_string(),
+                        serde_json::to_value(&(debt as i64)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
             .eq("user_id", user_id)
             .execute();
     }
@@ -4305,7 +4315,10 @@ pub fn _read_json(path: &PathBuf) -> Value {
                     if __xlate_exc_matches(&__exc, "OSError|ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
-                                return Some(());
+                                return Some({
+                                    let _ = (());
+                                    serde_json::Value::Null
+                                });
                                 None
                             },
                         ));
@@ -4349,35 +4362,45 @@ pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
         todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
     summary["pool"] = serde_json::to_value(
         &(if (pool_raw.is_object()) {
-            ({
-                let __v = (__get(&pool_raw, "pool")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    0
-                }
-            } as i64)
+            Some(
+                ({
+                    let __v = (__get(&pool_raw, "pool")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                } as i64),
+            )
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }),
     )
     .unwrap();
     summary["treasury"] = serde_json::to_value(
         &(if (pool_raw.is_object()) {
-            ({
-                let __v = (__get(&pool_raw, "treasury")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    0
-                }
-            } as i64)
+            Some(
+                ({
+                    let __v = (__get(&pool_raw, "treasury")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(0)).unwrap()
+                    }
+                } as i64),
+            )
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }),
     )
     .unwrap();
-    summary["already_reset"] = serde_json::to_value(&(is_reset_state(rows, &pool_raw))).unwrap();
+    summary["already_reset"] = serde_json::to_value(&(is_reset_state(rows, &(pool_raw)))).unwrap();
     summary
 }
 
@@ -4391,13 +4414,16 @@ pub fn apply_reset(
     let mut pool_path = __truediv((data_dir as f64), ("economy_pool.json" as f64));
     let mut gambling_path = __truediv((data_dir as f64), ("gambling.json" as f64));
     let mut pool_raw = _read_json(pool_path);
-    if is_reset_state(rows, &pool_raw) {
+    if is_reset_state(rows, &(pool_raw)) {
         return todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
     }
     backup_dir.mkdir();
-    _write_json(__truediv((backup_dir as f64), ("users.json" as f64)), rows);
+    _write_json(
+        __truediv((backup_dir as f64), ("users.json" as f64)),
+        &(serde_json::to_value(&(rows)).unwrap()),
+    );
     for name in {
-        let __t = (("economy_pool.json", "gambling.json"));
+        let __t = (("economy_pool.json".to_string(), "gambling.json".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         let mut source = __truediv((data_dir as f64), (name as f64));
@@ -4407,7 +4433,7 @@ pub fn apply_reset(
     }
     _write_json(
         __truediv((backup_dir as f64), ("meta.json" as f64)),
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("created_at").to_string(),
@@ -4428,7 +4454,7 @@ pub fn apply_reset(
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
     );
     for row in rows {
         users_io.set_balance(
@@ -4442,10 +4468,10 @@ pub fn apply_reset(
             0,
         );
     }
-    _write_json(pool_path, &reset_pool_state(today));
+    _write_json(pool_path, &(reset_pool_state(today)));
     let mut gambling_raw = _read_json(gambling_path);
     if (gambling_raw.is_object()) {
-        _write_json(gambling_path, &clear_gambling_sessions(&gambling_raw));
+        _write_json(gambling_path, &(clear_gambling_sessions(&(gambling_raw))));
     }
     let mut after = users_io.fetch_all();
     todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
@@ -4490,23 +4516,23 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
             ({
                 let __v = (__get(&row, "balance")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64),
             ({
                 let __v = (__get(&row, "debt")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64),
         );
     }
     for name in {
-        let __t = (("economy_pool.json", "gambling.json"));
+        let __t = (("economy_pool.json".to_string(), "gambling.json".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         let mut source = __truediv((backup_dir as f64), (name as f64));
@@ -4576,7 +4602,7 @@ pub fn __py_main(
     let mut io = {
         let __v = (users_io).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             build_users_io()
         }
@@ -4584,12 +4610,12 @@ pub fn __py_main(
     let mut data = {
         let __v = (data_dir).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             {
                 let __v = (args.clone().get_opt_path("data_dir")).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     __data_ROOT().join("data")
                 }
@@ -4597,22 +4623,22 @@ pub fn __py_main(
         }
     };
     if args.clone().get_opt_path("restore").is_some() {
-        let mut summary = restore_backup(io, data, args.clone().get_opt_path("restore"));
-        _print_summary("復元後の状態".to_string(), &summary);
+        let mut summary = restore_backup(io, &(data), args.clone().get_opt_path("restore"));
+        _print_summary("復元後の状態".to_string(), &(summary));
         return 0;
     }
-    let mut current = describe_current(io, data);
-    _print_summary("現在の状態".to_string(), &current);
+    let mut current = describe_current(io, &(data));
+    _print_summary("現在の状態".to_string(), &(current));
     if !(args.clone().get_bool("apply")) {
         println!();
         println!("dry-run: 書き込みは行いません。--apply で全 {} 人を balance={} / debt=0 にし、プールを {}（国庫0）にします。", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), __xlate_pyformat_i64(RESET_BALANCE, ","), __xlate_pyformat_i64(RESET_POOL, ","));
         return 0;
     }
     if __truthy(
-        &(current)
+        &((current)
             .get("already_reset")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "already_reset")))
-            .clone(),
+            .clone()),
     ) {
         println!(
             "{}",
@@ -4628,7 +4654,7 @@ pub fn __py_main(
                 __XlateDatetime::now(None).strftime(&"%Y%m%d-%H%M%S")
             ) as f64),
         );
-    let mut result = apply_reset(io, data, backup_dir, date.today().isoformat());
+    let mut result = apply_reset(io, &(data), backup_dir, date.today().isoformat());
     println!();
     println!(
         "バックアップ: {}",
@@ -4639,7 +4665,7 @@ pub fn __py_main(
                 .clone()
         )
     );
-    _print_summary("リセット後の状態".to_string(), &result);
+    _print_summary("リセット後の状態".to_string(), &(result));
     let mut expected = (result)
         .get("users")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
@@ -4660,13 +4686,13 @@ pub fn __py_main(
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        std::process::exit((__py_main(None, None, None)) as i32);
+        std::process::exit((__py_main({ None }, { None }, { None })) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

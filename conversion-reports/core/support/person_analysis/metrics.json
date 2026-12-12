@@ -2,10 +2,22 @@
  "source": "core/support/person_analysis/metrics.py",
  "from": "python",
  "to": "rust",
- "total": 606,
- "full": 552,
- "partial": 42,
+ "total": 596,
+ "full": 541,
+ "partial": 40,
  "unsupported": [
+  {
+   "src": "core/support/person_analysis/metrics.py:33:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:48:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
   {
    "src": "core/support/person_analysis/metrics.py:86:16",
    "node": "Call",
@@ -17,6 +29,12 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `popleft` has no rule"
+  },
+  {
+   "src": "core/support/person_analysis/metrics.py:90:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/person_analysis/metrics.py:162:4",
@@ -117,12 +135,6 @@
    "reason": "set update lowered to HashSet extend"
   },
   {
-   "src": "core/support/person_analysis/metrics.py:33:15",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
-  },
-  {
    "src": "core/support/person_analysis/metrics.py:38:48",
    "node": "Call",
    "rule": "py-dict-method",
@@ -133,12 +145,6 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/support/person_analysis/metrics.py:48:25",
-   "node": "Call",
-   "rule": "py-dict-method",
-   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/support/person_analysis/metrics.py:48:17",

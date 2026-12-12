@@ -830,7 +830,7 @@ pub fn _clean_weather_text(text: String) -> String {
                 if !__v.is_empty() {
                     __v
                 } else {
-                    ""
+                    "".to_string()
                 }
             }),
         )

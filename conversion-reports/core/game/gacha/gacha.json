@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 649,
- "full": 620,
- "partial": 26,
+ "full": 621,
+ "partial": 25,
  "unsupported": [
   {
    "src": "core/game/gacha/gacha.py:155:13",
@@ -139,12 +139,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "core/game/gacha/gacha.py:81:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/gacha/gacha.py:134:41",

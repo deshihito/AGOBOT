@@ -2086,11 +2086,11 @@ impl MusicActivitySnapshotTest {
                     ("current_track").to_string(),
                     serde_json::to_value(
                         &((
-                            "private-stream-url",
-                            "Example title",
-                            300,
-                            "internal-id",
-                            true,
+                            serde_json::Value::String(("private-stream-url").to_string()),
+                            serde_json::Value::String(("Example title").to_string()),
+                            serde_json::to_value(&(300)).unwrap(),
+                            serde_json::Value::String(("internal-id").to_string()),
+                            serde_json::to_value(&(true)).unwrap(),
                         )),
                     )
                     .unwrap(),
@@ -2119,7 +2119,17 @@ impl MusicActivitySnapshotTest {
             .into_iter()
             .collect(),
         );
-        state.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (state)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         state
     }
     pub fn test_playing_position_includes_elapsed_time_and_rate(&mut self) {
@@ -2153,7 +2163,14 @@ impl MusicActivitySnapshotTest {
     }
     pub fn test_paused_position_does_not_advance(&mut self) {
         let mut snapshot = build_music_activity_snapshot(
-            self.make_state(HashMap::from([("is_paused".to_string(), true)])),
+            self.make_state(serde_json::Value::Object(
+                vec![(
+                    ("is_paused").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2163,21 +2180,37 @@ impl MusicActivitySnapshotTest {
         );
     }
     pub fn test_non_youtube_and_invalid_youtube_links_are_unsupported(&mut self) {
-        let mut local_track = ("local-file", "Uploaded audio", 12, "id", false);
-        let mut snapshot = build_music_activity_snapshot(HashMap::from([(
-            "current_track".to_string(),
-            local_track,
-        )]));
+        let mut local_track = (
+            "local-file".to_string(),
+            ("Uploaded audio").to_string(),
+            12,
+            "id".to_string(),
+            false,
+        );
+        let mut snapshot = build_music_activity_snapshot(serde_json::Value::Object(
+            vec![(
+                ("current_track").to_string(),
+                serde_json::to_value(&(local_track)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut invalid = build_music_activity_snapshot(self.make_state(HashMap::from([(
-            "current_yt_page_url".to_string(),
-            "https://example.com/video",
-        )])));
+        let mut invalid = build_music_activity_snapshot(
+            self.make_state(serde_json::Value::Object(
+                vec![(
+                    ("current_yt_page_url").to_string(),
+                    serde_json::to_value(&("https://example.com/video")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2195,10 +2228,22 @@ impl MusicActivitySnapshotTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut bounded = build_music_activity_snapshot(self.make_state(HashMap::from([
-            ("elapsed_offset".to_string(), 400),
-            ("start_time".to_string(), 0),
-        ])));
+        let mut bounded = build_music_activity_snapshot(
+            self.make_state(serde_json::Value::Object(
+                vec![
+                    (
+                        ("elapsed_offset").to_string(),
+                        serde_json::to_value(&(400)).unwrap(),
+                    ),
+                    (
+                        ("start_time").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

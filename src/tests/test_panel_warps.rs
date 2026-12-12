@@ -2019,7 +2019,11 @@ impl WarpTableValidityTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut notices = warps_from("support".to_string(), "notices", "genre".to_string());
+        let mut notices = warps_from(
+            "support".to_string(),
+            Some("notices".to_string()),
+            "genre".to_string(),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(((notices).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -2039,20 +2043,90 @@ impl WarpTableValidityTest {
             .map(|w| (w.from_root, w.from_genre, w.to_root, w.to_genre))
             .collect::<std::collections::HashSet<_>>();
         let mut expected = std::collections::HashSet::from([
-            ("support", "boardnotify", "general", "boardnotify_rta"),
-            ("general", "boardnotify_rta", "support", "boardnotify"),
-            ("support", "notices", "general", "exp"),
-            ("general", "exp", "support", "notices"),
-            ("vc", "trigger", "support", "notices"),
-            ("support", "notices", "vc", "trigger"),
-            ("vc", (), "support", "notices"),
-            ("support", "notices", "vc", ()),
-            ("support", "notices", "vc", "gvc_rooms"),
-            ("vc", "gvc_rooms", "support", "notices"),
-            ("general", "money", "general", "boardnotify_rta"),
-            ("general", "boardnotify_rta", "general", "money"),
-            ("game", (), "general", "boardnotify_rta"),
-            ("general", "boardnotify_rta", "game", ()),
+            (
+                "support".to_string(),
+                "boardnotify".to_string(),
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+            ),
+            (
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+                "support".to_string(),
+                "boardnotify".to_string(),
+            ),
+            (
+                "support".to_string(),
+                "notices".to_string(),
+                "general".to_string(),
+                "exp".to_string(),
+            ),
+            (
+                "general".to_string(),
+                "exp".to_string(),
+                "support".to_string(),
+                "notices".to_string(),
+            ),
+            (
+                "vc".to_string(),
+                "trigger".to_string(),
+                "support".to_string(),
+                "notices".to_string(),
+            ),
+            (
+                "support".to_string(),
+                "notices".to_string(),
+                "vc".to_string(),
+                "trigger".to_string(),
+            ),
+            (
+                "vc".to_string(),
+                (),
+                "support".to_string(),
+                "notices".to_string(),
+            ),
+            (
+                "support".to_string(),
+                "notices".to_string(),
+                "vc".to_string(),
+                (),
+            ),
+            (
+                "support".to_string(),
+                "notices".to_string(),
+                "vc".to_string(),
+                "gvc_rooms".to_string(),
+            ),
+            (
+                "vc".to_string(),
+                "gvc_rooms".to_string(),
+                "support".to_string(),
+                "notices".to_string(),
+            ),
+            (
+                "general".to_string(),
+                "money".to_string(),
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+            ),
+            (
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+                "general".to_string(),
+                "money".to_string(),
+            ),
+            (
+                "game".to_string(),
+                (),
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+            ),
+            (
+                "general".to_string(),
+                "boardnotify_rta".to_string(),
+                "game".to_string(),
+                (),
+            ),
         ]);
         __xlate_assert_true(
             __XlatePyVal::Bool((expected <= pairs)),
@@ -2183,7 +2257,7 @@ impl SupportPanelPagingTest {
         use crate::core::support::panel::ACTION_PAGE_SIZE;
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages (tests/test_panel_warps.py:133:8)
         for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (ids, view) escape into enclosing scope (tests/test_panel_warps.py:136:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (view, ids) escape into enclosing scope (tests/test_panel_warps.py:136:12)
         }
     }
     pub fn test_small_genre_has_no_pager(&mut self) {
@@ -2192,7 +2266,10 @@ impl SupportPanelPagingTest {
         let mut ids = view
             .children
             .into_iter()
-            .filter(|item| getattr(item, "custom_id", ()))
+            .filter(|item| {
+                let _ = (getattr(item, "custom_id", ()));
+                false
+            })
             .map(|item| item.custom_id)
             .collect::<std::collections::HashSet<_>>();
         todo!(
@@ -2213,7 +2290,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

@@ -2415,24 +2415,24 @@ impl InteractionCooldown {
         __this
     }
     pub fn check(&mut self, user_id: i64, now: Option<f64>) -> bool {
-        now = if now.is_none() {
+        now = Some(if now.is_none() {
             __xlate_monotonic()
         } else {
             (now as f64)
-        };
+        });
         let mut last = self._last.get(&user_id).cloned();
         if last.is_some() && now - last < self.window {
             return false;
         }
-        self._last.insert(user_id, now);
+        self._last.insert(user_id, (now).unwrap());
         true
     }
     pub fn remaining(&mut self, user_id: i64, now: Option<f64>) -> f64 {
-        now = if now.is_none() {
+        now = Some(if now.is_none() {
             __xlate_monotonic()
         } else {
             (now as f64)
-        };
+        });
         let mut last = self._last.get(&user_id).cloned();
         if last.is_none() {
             return 0.0;
@@ -2562,10 +2562,10 @@ impl GamePanelView {
     }
     pub fn set_content(&self, title: Option<String>, body: Option<String>) {
         if title.is_some() {
-            self._title = title.clone();
+            self._title = (title.clone()).unwrap();
         }
         if body.is_some() {
-            self._body = body.clone();
+            self._body = (body.clone()).unwrap();
         }
         self._rebuild();
     }
@@ -2602,7 +2602,7 @@ pub fn lobby_not_enough_text(min_players: i64) -> String {
 }
 
 pub fn text_panel(title: String, body: String) -> GamePanelView {
-    GamePanelView::new(title, body, (), None)
+    GamePanelView::new(title, body, (), { None })
 }
 
 // UNIMPLEMENTED: function `safe_delete` has unannotated parameter(s): message (core/game/hub/game_v2.py:212:0)

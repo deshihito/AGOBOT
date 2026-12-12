@@ -2928,7 +2928,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support.muted` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_muted.py:20:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::missing_table_error;
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
@@ -3165,12 +3165,18 @@ impl Base {
             .join(&"bot_kv.json")
             .to_string_lossy()
             .into_owned();
-        self.db = FakeKVSupabase::new((), ());
-        self.guild = FakeGuild::new(1);
-        self.bot = FakeBot::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(self.guild)).unwrap()])).unwrap(),
-            true,
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
+        self.guild = FakeGuild::new(1);
+        self.bot = FakeBot::new(serde_json::to_value(&(vec![self.guild])).unwrap(), true);
         self.cogs = vec![];
     }
     pub async fn asyncTearDown(&mut self) {
@@ -3178,7 +3184,9 @@ impl Base {
             cog.cog_unload();
         }
     }
-    // UNIMPLEMENTED: return type of `store` cannot be determined uniquely from its return statements (tests/test_muted.py:89:4)
+    pub fn store(&mut self, client: String) -> KVStore {
+        KVStore::new("muted".to_string())
+    }
     pub fn cog<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `cog` has unannotated parameter `bot`")
     }
@@ -3200,7 +3208,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

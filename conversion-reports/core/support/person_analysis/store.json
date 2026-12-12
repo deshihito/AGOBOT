@@ -2,21 +2,15 @@
  "source": "core/support/person_analysis/store.py",
  "from": "python",
  "to": "rust",
- "total": 217,
- "full": 182,
- "partial": 31,
+ "total": 216,
+ "full": 183,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/support/person_analysis/store.py:46:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `person_analysis_enabled` has unannotated parameter(s): store, guild_id"
-  },
-  {
-   "src": "core/support/person_analysis/store.py:78:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/person_analysis/store.py:115:0",

@@ -706,23 +706,63 @@ pub fn __data_DIFFICULTIES() -> &'static Value {
             vec![
                 (
                     ("easy").to_string(),
-                    serde_json::to_value(&(("かんたん", 4, ROWS, COLS))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("かんたん").to_string()),
+                            serde_json::to_value(&(4)).unwrap(),
+                            serde_json::to_value(&(ROWS)).unwrap(),
+                            serde_json::to_value(&(COLS)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("normal").to_string(),
-                    serde_json::to_value(&(("ふつう", 6, ROWS, COLS))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ふつう").to_string()),
+                            serde_json::to_value(&(6)).unwrap(),
+                            serde_json::to_value(&(ROWS)).unwrap(),
+                            serde_json::to_value(&(COLS)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("hard").to_string(),
-                    serde_json::to_value(&(("むずかしい", 8, ROWS, COLS))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("むずかしい").to_string()),
+                            serde_json::to_value(&(8)).unwrap(),
+                            serde_json::to_value(&(ROWS)).unwrap(),
+                            serde_json::to_value(&(COLS)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("wide").to_string(),
-                    serde_json::to_value(&(("ひろびろ", 10, 9, 9))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ひろびろ").to_string()),
+                            serde_json::to_value(&(10)).unwrap(),
+                            serde_json::to_value(&(9)).unwrap(),
+                            serde_json::to_value(&(9)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("expert").to_string(),
-                    serde_json::to_value(&(("エキスパート", 35, 12, 16))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("エキスパート").to_string()),
+                            serde_json::to_value(&(35)).unwrap(),
+                            serde_json::to_value(&(12)).unwrap(),
+                            serde_json::to_value(&(16)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
             ]
             .into_iter()
@@ -755,7 +795,7 @@ impl MinesweeperBoard {
             difficulty,
             rng: {
                 let __v = (rng).clone();
-                if __v {
+                if true {
                     __v
                 } else {
                     __XlateRandom::new_unseeded()

@@ -1392,7 +1392,11 @@ impl std::fmt::Display for __XlateInteraction {
 
 pub fn _action_label(action_id: String) -> Option<String> {
     let mut spec = crate::core::general::action_registry::default_registry().get(action_id);
-    Some(if spec.is_some() { spec.label } else { () })
+    if spec.is_some() {
+        spec.label
+    } else {
+        ()
+    }
 }
 
 pub fn _started_date(started_at: String) -> String {
@@ -1427,7 +1431,7 @@ pub fn _started_date(started_at: String) -> String {
                                     if !__v.is_empty() {
                                         __v
                                     } else {
-                                        "不明"
+                                        "不明".to_string()
                                     }
                                 });
                                 None
@@ -1592,17 +1596,17 @@ impl UsageStatsCog {
         }
         let mut data = crate::core::support::usage_stats::usage_stats::get_store().snapshot();
         let mut commands_count = data.get("commands")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
         let mut actions_count = data.get("actions")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
         let mut total_commands = commands_count.values().into_iter().sum::<i64>();
         let mut total_actions = actions_count.values().into_iter().sum::<i64>();
         let mut today = __XlateDatetime::now(Some(usage_stats.JST))
             .date()
             .isoformat();
         let mut today_bucket = data.get("daily")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect())).get(today)
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect()))).get(today)
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
         let mut today_commands = (today_bucket.get("commands") || (0 != 0) as i64);
         let mut today_actions = (today_bucket.get("actions") || (0 != 0) as i64);
         let mut embed = __XlateEmbed::new(

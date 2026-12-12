@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 469,
- "full": 360,
- "partial": 47,
+ "full": 361,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_usage_stats.py:14:0",
@@ -541,12 +541,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_usage_stats.py:125:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_usage_stats.py:127:51",

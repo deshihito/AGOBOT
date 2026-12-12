@@ -2229,13 +2229,13 @@ impl SpeechDetectorTest {
     }
     pub fn test_user_buffer_does_not_start_on_silence(&mut self) {
         use crate::core::vc::transcription::buffer::UserAudioBuffer;
-        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), None);
+        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), { None });
         let mut silence = {
             let _ = &self;
             SpeechDetectorTest::pcm_frame(0, 180)
         };
         for _ in 0..30 {
-            buffer.append(silence, None);
+            buffer.append(silence, { None });
         }
         __xlate_assert_false(
             __XlatePyVal::Bool((buffer.is_speaking)),
@@ -2264,14 +2264,14 @@ impl SpeechDetectorTest {
     }
     pub fn test_user_buffer_accepts_voice_without_text_based_rejection(&mut self) {
         use crate::core::vc::transcription::buffer::UserAudioBuffer;
-        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), None);
+        let mut buffer = UserAudioBuffer::new(1, "speaker".to_string(), { None });
         for index in 0..20 {
             buffer.append(
                 {
                     let _ = &self;
                     SpeechDetectorTest::pcm_frame(3000, 150 + 30 * __pymod(index, 5))
                 },
-                None,
+                { None },
             );
         }
         __xlate_assert_true(

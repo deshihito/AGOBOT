@@ -2,16 +2,10 @@
  "source": "tests/test_levelup_card.py",
  "from": "python",
  "to": "rust",
- "total": 266,
- "full": 246,
+ "total": 265,
+ "full": 247,
  "partial": 10,
  "unsupported": [
-  {
-   "src": "tests/test_levelup_card.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "tests/test_levelup_card.py:20:8",
    "node": "Call",
@@ -43,12 +37,6 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_levelup_card.py:37:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_levelup_card.py:41:8",
    "node": "MethodCall",
    "rule": null,
@@ -57,8 +45,8 @@
   {
    "src": "tests/test_levelup_card.py:42:58",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "tests/test_levelup_card.py:42:8",

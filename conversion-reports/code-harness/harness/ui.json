@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 127,
- "full": 99,
- "partial": 12,
+ "full": 100,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:12:0",
@@ -157,12 +157,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "code-harness/harness/ui.py:42:30",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

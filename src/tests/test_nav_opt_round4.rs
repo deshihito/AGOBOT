@@ -2604,7 +2604,7 @@ impl EconomyPanelTrimTest {
                 .unwrap(),
             ),
         ]);
-        let mut embed = _mining_embed(cog, 1, None);
+        let mut embed = _mining_embed(cog, 1, { None });
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );

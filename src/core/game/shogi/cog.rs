@@ -1682,7 +1682,7 @@ impl Shogi {
             "shogi".to_string(),
             s.channel_id,
             s.guild_id,
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shogi/cog.py:856:4)

@@ -2839,7 +2839,11 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         for value in {
-            let __t = (("meme_create", "meme_help", "miq_settings"));
+            let __t = ((
+                "meme_create".to_string(),
+                "meme_help".to_string(),
+                "miq_settings".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut spec = registry.get(format!("general:{}", value));
@@ -2878,7 +2882,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

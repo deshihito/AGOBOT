@@ -2846,7 +2846,7 @@ impl FakeResponse {
         todo!("UNIMPLEMENTED: method `send_message` has unannotated parameter `content`")
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
-        self.calls.push(("edit_message", (), kwargs));
+        self.calls.push(("edit_message".to_string(), (), kwargs));
     }
 }
 
@@ -3145,7 +3145,9 @@ impl CommandCatalogTest {
             )
             .cloned()
             .collect::<std::collections::HashSet<_>>()
-            .clone();
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
             __v.sort();
             if false {
                 __v.reverse();
@@ -3166,21 +3168,21 @@ impl CommandCatalogTest {
             "/shuffle".to_string(),
             "/queue".to_string(),
             "/playlist".to_string(),
-            "/voice join".to_string(),
-            "/voice leave".to_string(),
-            "/voice status".to_string(),
-            "/voice record".to_string(),
-            "/voice echo".to_string(),
-            "/voice transcribe".to_string(),
-            "/voice karaoke".to_string(),
-            "/voice changer".to_string(),
-            "/voice match".to_string(),
-            "/voice global".to_string(),
-            "/bumprta best".to_string(),
-            "/bumprta ranking".to_string(),
-            "/bumprta notifications".to_string(),
-            "/bumprta status".to_string(),
-            "/bumprta leaderboard".to_string(),
+            ("/voice join").to_string(),
+            ("/voice leave").to_string(),
+            ("/voice status").to_string(),
+            ("/voice record").to_string(),
+            ("/voice echo").to_string(),
+            ("/voice transcribe").to_string(),
+            ("/voice karaoke").to_string(),
+            ("/voice changer").to_string(),
+            ("/voice match").to_string(),
+            ("/voice global").to_string(),
+            ("/bumprta best").to_string(),
+            ("/bumprta ranking").to_string(),
+            ("/bumprta notifications").to_string(),
+            ("/bumprta status").to_string(),
+            ("/bumprta leaderboard").to_string(),
             "/eq".to_string(),
             "/spatial".to_string(),
             "/speak".to_string(),
@@ -3207,8 +3209,8 @@ impl CommandCatalogTest {
             "!vc".to_string(),
             "!saito".to_string(),
             "!saito_stop".to_string(),
-            "!gvc join".to_string(),
-            "!gvc leave".to_string(),
+            ("!gvc join").to_string(),
+            ("!gvc leave").to_string(),
             "/muted".to_string(),
             "/whisper".to_string(),
             "/clear".to_string(),
@@ -3246,7 +3248,11 @@ impl CommandCatalogTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         for key in {
-            let __t = (("/support", "/vc", "!ffversion"));
+            let __t = ((
+                "/support".to_string(),
+                "/vc".to_string(),
+                "!ffversion".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let __ut_label_9 = vec![format!(
@@ -3276,7 +3282,11 @@ impl CommandCatalogTest {
             CommandCatalogTest::site_command_keys()
         };
         for key in {
-            let __t = (("/send_panel", "/sync_category_perms", "/chat"));
+            let __t = ((
+                "/send_panel".to_string(),
+                "/sync_category_perms".to_string(),
+                "/chat".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let __ut_label_11 = vec![format!(
@@ -3356,14 +3366,16 @@ impl CommandCatalogTest {
         .map(|c| {
             command_key(
                 __str_of(
-                    &(c).get("kind")
+                    &((c)
+                        .get("kind")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
-                        .clone(),
+                        .clone()),
                 ),
                 __str_of(
-                    &(c).get("name")
+                    &((c)
+                        .get("name")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                        .clone(),
+                        .clone()),
                 ),
             )
         })
@@ -3378,7 +3390,9 @@ impl CommandCatalogTest {
                 .into_iter()
                 .copied()
                 .collect::<std::collections::HashSet<_>>()
-                .clone();
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>();
             __v.sort();
             if false {
                 __v.reverse();
@@ -3458,7 +3472,7 @@ impl CommandCatalogTest {
             }
         }
         for key in {
-            let __t = (("/game",));
+            let __t = (("/game".to_string(),));
             vec![__t.0.clone()].into_iter()
         } {
             let __ut_label_19 = vec![format!(
@@ -3734,12 +3748,12 @@ impl CommandCatalogTest {
     pub fn test_debug_and_owner_commands_are_hidden(&mut self) {
         for key in {
             let __t = ((
-                "!terminal",
-                "!guild",
-                "!all_stats",
-                "!d1ping",
-                "!check_api",
-                "!coin",
+                "!terminal".to_string(),
+                "!guild".to_string(),
+                "!all_stats".to_string(),
+                "!d1ping".to_string(),
+                "!check_api".to_string(),
+                "!coin".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -3785,22 +3799,22 @@ impl CommandCatalogTest {
                     __xlate_py_repr(&__XlatePyVal::Str(
                         (command_key(
                             __str_of(
-                                &(entry)
+                                &((entry)
                                     .get("kind")
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
                                         format!("'{}'", "kind")
                                     ))
-                                    .clone()
+                                    .clone())
                             ),
                             __str_of(
-                                &(entry)
+                                &((entry)
                                     .get("name")
                                     .unwrap_or_else(|| __xlate_raise(
                                         "KeyError",
                                         format!("'{}'", "name")
                                     ))
-                                    .clone()
+                                    .clone())
                             )
                         ))
                         .to_string()
@@ -3887,7 +3901,7 @@ impl CommandCatalogTest {
             ));
         }
         for (key, meta) in command_meta.COMMAND_META.as_object().unwrap().iter() {
-            if __truthy(&__get(&meta, "guide_key")) {
+            if __truthy(&(__get(&meta, "guide_key"))) {
                 let __ut_label_35 = vec![format!(
                     "command={}",
                     __xlate_py_repr(&__XlatePyVal::Str((key).to_string()))
@@ -4049,29 +4063,29 @@ impl CommandCatalogTest {
                     self.assertIn(format!("`{}", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), text, format!("{} が一覧に出ていません", entry["name"]));
                 }
                 if __truthy(
-                    &(category)
+                    &((category)
                         .get("guide")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
-                        .clone(),
+                        .clone()),
                 ) {
                     assert_embed_ok(
                         self,
                         crate::core::help::help::cog::guide_embed(
                             __str_of(
-                                &(category)
+                                &((category)
                                     .get("label")
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("'{}'", "label"))
                                     })
-                                    .clone(),
+                                    .clone()),
                             ),
                             __str_of(
-                                &(category)
+                                &((category)
                                     .get("guide")
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("'{}'", "guide"))
                                     })
-                                    .clone(),
+                                    .clone()),
                             ),
                         ),
                         (category)
@@ -4104,16 +4118,16 @@ impl CommandCatalogTest {
             } {
                 let mut label = command_key(
                     __str_of(
-                        &(entry)
+                        &((entry)
                             .get("kind")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
-                            .clone(),
+                            .clone()),
                     ),
                     __str_of(
-                        &(entry)
+                        &((entry)
                             .get("name")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                            .clone(),
+                            .clone()),
                     ),
                 );
                 assert_embed_ok(
@@ -4127,22 +4141,22 @@ impl CommandCatalogTest {
                     label,
                 );
                 if __truthy(
-                    &(entry)
+                    &((entry)
                         .get("guide")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guide")))
-                        .clone(),
+                        .clone()),
                 ) {
                     assert_embed_ok(
                         self,
                         crate::core::help::help::cog::guide_embed(
                             label,
                             __str_of(
-                                &(entry)
+                                &((entry)
                                     .get("guide")
                                     .unwrap_or_else(|| {
                                         __xlate_raise("KeyError", format!("'{}'", "guide"))
                                     })
-                                    .clone(),
+                                    .clone()),
                             ),
                         ),
                         format!("{}{}", label, " guide"),
@@ -4296,7 +4310,11 @@ impl CommandCatalogTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         for unknown in {
-            let __t = (("gvc create", "存在しない", "!terminal"));
+            let __t = ((
+                ("gvc create").to_string(),
+                "存在しない".to_string(),
+                "!terminal".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let __ut_label_38 = vec![format!(
@@ -4404,7 +4422,7 @@ impl CommandCatalogTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

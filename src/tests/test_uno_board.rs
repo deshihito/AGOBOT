@@ -1,7 +1,14 @@
 //! UNO の盤面・手札画像レンダラー (core/game/uno/board.py) のテスト。
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -2204,7 +2211,7 @@ impl RenderBoardTest {
     pub fn test_two_players_default_size(&mut self) {
         let mut data = crate::core::game::uno::board::render_board(
             "赤の5".to_string(),
-            "赤",
+            Some("赤".to_string()),
             self._players(2),
             0,
             1,
@@ -2230,7 +2237,7 @@ impl RenderBoardTest {
     pub fn test_many_players_grows_height(&mut self) {
         let mut data = crate::core::game::uno::board::render_board(
             "青のSkip".to_string(),
-            "青",
+            Some("青".to_string()),
             self._players(8),
             3,
             -1,
@@ -2255,7 +2262,7 @@ impl RenderBoardTest {
     pub fn test_wild_top_with_chosen_color(&mut self) {
         let mut data = crate::core::game::uno::board::render_board(
             "Wild+4".to_string(),
-            "緑",
+            Some("緑".to_string()),
             self._players(3),
             1,
             1,
@@ -2299,7 +2306,7 @@ impl RenderBoardTest {
         ];
         let mut data = crate::core::game::uno::board::render_board(
             "黄の0".to_string(),
-            None,
+            { None },
             players,
             0,
             1,
@@ -2420,10 +2427,18 @@ impl RenderHandTest {
                     .take(__seq.len() * __n)
                     .collect::<Vec<_>>()
             },
-            None,
+            { None },
         );
-        let mut double =
-            crate::core::game::uno::board::render_hand(hand, std::collections::HashSet::new());
+        let mut double = crate::core::game::uno::board::render_hand(
+            hand,
+            Some({
+                let __src: HashSet<Value> = (std::collections::HashSet::new());
+                __src
+                    .into_iter()
+                    .map(|__x| __str_of(&(__x)))
+                    .collect::<HashSet<String>>()
+            }),
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((_png_size(double)).1) as i128),
             __XlatePyVal::Int(((_png_size(single)).1) as i128),
@@ -2433,8 +2448,16 @@ impl RenderHandTest {
         );
     }
     pub fn test_empty_hand(&mut self) {
-        let mut data =
-            crate::core::game::uno::board::render_hand(vec![], std::collections::HashSet::new());
+        let mut data = crate::core::game::uno::board::render_hand(
+            vec![],
+            Some({
+                let __src: HashSet<Value> = (std::collections::HashSet::new());
+                __src
+                    .into_iter()
+                    .map(|__x| __str_of(&(__x)))
+                    .collect::<HashSet<String>>()
+            }),
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((data).len() as i64) as i128),
             __XlatePyVal::Int((0) as i128),
@@ -2483,7 +2506,12 @@ impl DrawCardTest {
         let mut img = Image.new("RGBA", (1200, 400), (24, 26, 32, 255));
         let mut cards: Vec<String> = Vec::new();
         for color in {
-            let __t = (("赤", "青", "黄", "緑"));
+            let __t = ((
+                "赤".to_string(),
+                "青".to_string(),
+                "黄".to_string(),
+                "緑".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             for value in ((0..10)

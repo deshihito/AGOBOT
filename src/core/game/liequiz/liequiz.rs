@@ -699,9 +699,196 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    match __form {
+        "NFC" => __s.nfc().collect(),
+        "NFD" => __s.nfd().collect(),
+        "NFKC" => __s.nfkc().collect(),
+        "NFKD" => __s.nfkd().collect(),
+        _ => __xlate_raise(
+            "ValueError",
+            format!("invalid normalization form {:?}", __form),
+        ),
+    }
+}
+fn __xlate_html_unescape(__s: &str) -> String {
+    fn named(__name: &str) -> Option<&'static str> {
+        Some(match __name {
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
+            _ => return None,
+        })
+    }
+    let mut __out = String::new();
+    let mut __rest = __s;
+    while let Some(__amp) = __rest.find('&') {
+        __out.push_str(&__rest[..__amp]);
+        let __tail = &__rest[__amp + 1..];
+        let __semi = __tail.find(';').filter(|__i| *__i <= 32);
+        match __semi {
+            Some(__i) => {
+                let __ent = &__tail[..__i];
+                let __decoded: Option<String> = if let Some(__num) = __ent.strip_prefix('#') {
+                    let __cp = if let Some(__hex) = __num.strip_prefix(['x', 'X']) {
+                        u32::from_str_radix(__hex, 16).ok()
+                    } else {
+                        __num.parse::<u32>().ok()
+                    };
+                    __cp.and_then(char::from_u32).map(|__c| __c.to_string())
+                } else {
+                    named(__ent).map(|__v| __v.to_string())
+                };
+                match __decoded {
+                    Some(__d) => {
+                        __out.push_str(&__d);
+                        __rest = &__tail[__i + 1..];
+                    }
+                    None => {
+                        __out.push('&');
+                        __rest = __tail;
+                    }
+                }
+            }
+            None => {
+                __out.push('&');
+                __rest = __tail;
+            }
+        }
+    }
+    __out.push_str(__rest);
+    __out
+}
+fn __xlate_html_escape(__s: &str, __quote: bool) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '&' => __out.push_str("&amp;"),
+            '<' => __out.push_str("&lt;"),
+            '>' => __out.push_str("&gt;"),
+            '"' if __quote => __out.push_str("&quot;"),
+            '\'' if __quote => __out.push_str("&#x27;"),
+            _ => __out.push(__c),
+        }
+    }
+    __out
+}
+
 // import random (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/liequiz/liequiz.py:12:0)
+// import unicodedata (mapped)
 
 pub const QUESTIONS: &[(&str, &str)] = &[("日本で一番高い山は富士山ですが、二番目に高い山は？", "北岳"), ("パンダの主食として有名な植物は？", "竹"), ("東京スカイツリーの高さは何メートル？", "634"), ("人間の体で一番大きな臓器は？", "皮膚"), ("寿司のシャリを漢字で書くと？", "舎利"), ("将棋の駒で、成ると「と」になる駒は？", "歩"), ("日本最古の貨幣とされる硬貨の名前は？", "和同開珎"), ("月までの距離はおよそ何万キロメートル？", "38万キロ"), ("カレーの辛さを示す単位として知られるのは？", "スコヴィル"), ("世界で一番大きな砂漠は？", "南極大陸"), ("ピアノの鍵盤は全部で何鍵？", "88"), ("トランプのジョーカーを除いた枚数は？", "52"), ("日本の都道府県で一番面積が小さいのは？", "香川県"), ("金魚の祖先とされる魚は？", "フナ"), ("富士山が最後に噴火したのは何年？", "1707年"), ("英語で「ありがとう」を表す“thank”の語源となった言葉の意味は？", "考える"), ("蜂が一度に運べる花の蜜は、体の重さのおよそ何倍まで？", "半分ほど"), ("オリンピックの五輪の色に含まれない色は？", "紫"), ("日本で初めて地下鉄が開通した都市は？", "東京"), ("サッカーボールの面の数は全部でいくつ？", "32"), ("人間の味覚で、舌の先端が特に感じやすいとされた味は？", "甘味"), ("カタツムリの歯はおよそ何本あると言われる？", "1万本以上"), ("世界一深い湖の名前は？", "バイカル湖"), ("漢字の「鬱」は全部で何画？", "29画"), ("日本最長の川は？", "信濃川"), ("飛行機のブラックボックスの実際の色は？", "オレンジ色"), ("チョコレートの原料であるカカオの原産地は？", "中南米"), ("月に初めて降り立った宇宙飛行士は？", "ニール・アームストロング"), ("パリのエッフェル塔は夏と冬で高さが変わる。その差はおよそ何センチ？", "15センチ"), ("タコの心臓はいくつある？", "3つ"), ("世界で一番売れた小説シリーズとされるのは？", "ハリー・ポッター"), ("寿司ネタの「玉子」は何の卵？", "鶏の卵"), ("日本の硬貨で、真ん中に穴が開いているのは五円玉と何円玉？", "五十円玉"), ("バイオリンの弦は全部で何本？", "4本"), ("太陽の表面温度はおよそ何度？", "6000度"), ("カメレオンが色を変える主な理由は？", "体温調節と感情表現"), ("世界一小さい鳥の名前は？", "マメハチドリ"), ("囲碁の碁盤は縦横何路？", "19路"), ("日本で一番古い木造建築とされる建物は？", "法隆寺の五重塔"), ("マグロの英語名は？", "ツナ"), ("人間の指紋は一人ひとり違うが、同じだとされる動物の鼻の紋がある。その動物は？", "犬"), ("富士山の山頂にある施設は郵便局と何？", "神社"), ("世界の海で一番面積が大きいのは？", "太平洋"), ("アルファベットで一番使用頻度が高い文字は？", "E"), ("将棋で最初に動かせる駒の手数は何通り？", "30通り"), ("日本の国歌「君が代」の歌詞が載っている最古の歌集は？", "古今和歌集"), ("カレーライスが日本に伝わったのはどこの国の料理経由？", "イギリス"), ("ペンギンが住んでいない大陸は？", "北アメリカ大陸"), ("エレベーターが落ちたとき一番安全とされる姿勢は？", "床に寝そべる"), ("世界一長い万里の長城の長さはおよそ何キロ？", "2万キロ以上"), ("日本で一番降水量が多いとされる地域の県は？", "屋久島のある鹿児島県"), ("ハチミツが腐りにくい主な理由は？", "水分が少なく糖度が高いから"), ("オリンピックのマラソンの距離はおよそ何キロ？", "42キロ"), ("トランプのキングに髭がないのは何のキング？", "ハートのキング"), ("月は地球から毎年およそ何センチ離れている？", "3.8センチ"), ("日本最古の温泉とされる3つの温泉「日本三古湯」の一つ、兵庫県にある温泉は？", "有馬温泉"), ("サメの骨はほとんど何でできている？", "軟骨"), ("世界一高いビル「ブルジュ・ハリファ」の高さはおよそ何メートル？", "828メートル"), ("カレーの「ナン」は何語で「パン」という意味？", "ペルシア語"), ("人間の体で一番硬い部分は？", "歯のエナメル質"), ("日本の信号機の「進め」の色は緑ではなく何色と法律で定められている？", "青色"), ("コアラが起きている時間は1日およそ何時間？", "4時間ほど"), ("最初のビデオゲームとされる「スペースウォー!」が作られたのは何年？", "1962年"), ("富士山の高さ3,776メートルは、覚え方で「ミナナロウ」と読むが、実際の標高に最も近い言い換えは？", "3,775.51メートル")];
 
@@ -712,29 +899,29 @@ pub const POINTS_TRUTH: i64 = 2;
 pub const POINTS_FOOL: i64 = 1;
 
 pub fn normalize(text: String) -> String {
-    unicodedata
-        .normalize(
-            "NFKC",
-            format!("{}", {
-                let __v = (text).clone();
-                if !__v.is_empty() {
-                    __v
-                } else {
-                    ""
-                }
-            }),
-        )
-        .replace(" ", "")
-        .replace("　", "")
-        .strip()
-        .lower()
+    __xlate_unicode_normalize(
+        &"NFKC",
+        &format!("{}", {
+            let __v = (text).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "".to_string()
+            }
+        }),
+    )
+    .replace(&" ", &"")
+    .replace(&"　", &"")
+    .trim()
+    .to_string()
+    .to_lowercase()
 }
 
 #[derive(Debug)]
 pub struct LieQuizSession {
     pub players: Vec<i64>,
     pub questions: Vec<(String, String)>,
-    pub rng: Option<Value>,
+    pub rng: __XlateRandom,
     pub round_index: i64,
     pub scores: HashMap<i64, i64>,
     pub lies: HashMap<i64, String>,
@@ -750,7 +937,7 @@ impl LieQuizSession {
         let mut __this = Self {
             players: Vec::new(),
             questions: Vec::new(),
-            rng: None,
+            rng: __XlateRandom::new_seeded(0),
             round_index: 0i64,
             scores: std::collections::HashMap::new(),
             lies: std::collections::HashMap::new(),
@@ -762,19 +949,14 @@ impl LieQuizSession {
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.questions = questions.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (rng).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        __XlateRandom::new_unseeded()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
         __this.round_index = -1;
         __this.scores = players
             .iter()
@@ -797,12 +979,12 @@ impl LieQuizSession {
         self.choices = vec![];
         self.votes = HashMap::new();
         if self.finished() {
-            return None;
+            return { None };
         }
         Some((self.current_q()).0)
     }
     pub fn submit_lie(&mut self, user_id: i64, text: String) -> String {
-        if self.finished() || !self.players.contains(&user_id) {
+        if self.finished() || !self.players.contains(&(user_id)) {
             return "invalid".to_string();
         }
         text = format!("{}", {
@@ -810,7 +992,7 @@ impl LieQuizSession {
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         })
         .trim()
@@ -835,7 +1017,7 @@ impl LieQuizSession {
         "ok".to_string()
     }
     pub fn build_choices(&mut self) -> Vec<Value> {
-        self.choices = vec![(serde_json::Value::Object(
+        self.choices = vec![serde_json::Value::Object(
             vec![
                 (
                     ("text").to_string(),
@@ -845,8 +1027,7 @@ impl LieQuizSession {
             ]
             .into_iter()
             .collect(),
-        ))
-        .clone()];
+        )];
         self.choices += self
             .lies
             .iter()
@@ -868,11 +1049,11 @@ impl LieQuizSession {
                 ))
             })
             .collect::<Vec<_>>();
-        self.rng.shuffle(self.choices);
+        self.rng.shuffle(&mut self.choices);
         self.choices.clone()
     }
     pub fn vote(&mut self, user_id: i64, choice_index: i64) -> bool {
-        if !self.players.contains(&user_id) || self.votes.contains_key(&user_id) {
+        if !self.players.contains(&(user_id)) || self.votes.contains_key(&user_id) {
             return false;
         }
         if !({

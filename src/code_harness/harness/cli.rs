@@ -3495,7 +3495,7 @@ pub use crate::code_harness::harness::deepai::DeepAIClient;
 pub use crate::code_harness::harness::deepai::DeepAIError;
 
 pub fn _cmd_models(args: __XlateArgs) -> i64 {
-    let mut client = DeepAIClient::new(None, 120.0);
+    let mut client = DeepAIClient::new({ None }, 120.0);
     // UNIMPLEMENTED: except handler for unmodeled exception `DeepAIError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/cli.py:16:4)
     for m in free {
         println!("{}\t{}", m.get("id"), m.get("name"));
@@ -3558,14 +3558,16 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
             session_id = files[-1 as usize].stem;
         }
     }
-    if {
+    if ({
         let __v = (args.clone().get_bool("resume")).clone();
         if __v {
-            session_id
+            (session_id).map(|__x| serde_json::to_value(&(__x)).unwrap())
         } else {
-            __v
+            Some(serde_json::to_value(&(__v)).unwrap())
         }
-    } {
+    })
+    .is_some()
+    {
         println!(
             "resuming session {}",
             session_id.as_deref().unwrap_or("None")
@@ -3645,10 +3647,10 @@ pub fn _cmd_ui(args: __XlateArgs) -> i64 {
     let (mut cfg, mut path) = load_config(args.clone().get_opt_string("config"));
     serve(
         cfg,
-        &path,
-        &std::path::PathBuf::from(args.clone().get_string("dir"))
+        &(path),
+        &(std::path::PathBuf::from(args.clone().get_string("dir"))
             .canonicalize()
-            .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone()),
+            .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone())),
         args.clone().get_i64("port"),
     );
     0
@@ -3867,7 +3869,7 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        std::process::exit((__py_main(None)) as i32);
+        std::process::exit((__py_main({ None })) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

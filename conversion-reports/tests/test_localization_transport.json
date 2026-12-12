@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 173,
- "full": 125,
- "partial": 29,
+ "full": 131,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_localization_transport.py:3:0",
@@ -147,12 +147,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_localization_transport.py:16:68",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_localization_transport.py:34:17",
    "node": "Call",
    "rule": "py-import-types",
@@ -169,12 +163,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_localization_transport.py:35:68",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_localization_transport.py:42:17",
@@ -195,22 +183,10 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_localization_transport.py:43:68",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_localization_transport.py:51:17",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_localization_transport.py:52:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_localization_transport.py:61:17",
@@ -223,12 +199,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_localization_transport.py:62:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_localization_transport.py:63:8",
@@ -289,12 +259,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_localization_transport.py:84:68",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -2,51 +2,15 @@
  "source": "core/general/translation_settings.py",
  "from": "python",
  "to": "rust",
- "total": 135,
- "full": 119,
- "partial": 0,
+ "total": 136,
+ "full": 126,
+ "partial": 1,
  "unsupported": [
-  {
-   "src": "core/general/translation_settings.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/general/translation_settings.py:21:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
   {
    "src": "core/general/translation_settings.py:29:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `translation_settings` has unannotated parameter(s): store"
-  },
-  {
-   "src": "core/general/translation_settings.py:58:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_local` has no rule"
-  },
-  {
-   "src": "core/general/translation_settings.py:58:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/translation_settings.py:59:30",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/translation_settings.py:59:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/translation_settings.py:61:8",
@@ -65,12 +29,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/translation_settings.py:66:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
   },
   {
    "src": "core/general/translation_settings.py:85:17",
@@ -99,8 +57,8 @@
   {
    "src": "core/general/translation_settings.py:16:9",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [],

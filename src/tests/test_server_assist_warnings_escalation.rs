@@ -2524,7 +2524,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_warnings_escalation.py:17:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2553,7 +2553,17 @@ pub fn make_current(overrides: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    current.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (current)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     current
 }
 
@@ -2599,7 +2609,7 @@ impl EscalationLogicTest {
     }
     pub fn test_disabled_by_default(&mut self) {
         {
-            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(3, &serde_json::Value::Object(vec![(("escalation_enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("escalation_threshold").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect()))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(3, &(serde_json::Value::Object(vec![(("escalation_enabled").to_string(), serde_json::to_value(&(false)).unwrap()), (("escalation_threshold").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -2612,7 +2622,7 @@ impl EscalationLogicTest {
     pub fn test_triggers_on_multiples_of_threshold(&mut self) {
         let mut current = make_current(HashMap::new());
         {
-            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(1, &current)) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null };
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(1, &(current))) { Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()), None => __XlatePyVal::Null };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -2622,7 +2632,7 @@ impl EscalationLogicTest {
             }
         };
         {
-            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(2, &current)) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null };
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(2, &(current))) { Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()), None => __XlatePyVal::Null };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -2633,7 +2643,8 @@ impl EscalationLogicTest {
         };
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
-                3, &current,
+                3,
+                &(current),
             )) {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
@@ -2643,7 +2654,7 @@ impl EscalationLogicTest {
             None,
         );
         {
-            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(4, &current)) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null };
+            let __v = match &(crate::core::support::server_assist::features::warnings::escalation_action_for(4, &(current))) { Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()), None => __XlatePyVal::Null };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -2654,7 +2665,8 @@ impl EscalationLogicTest {
         };
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
-                6, &current,
+                6,
+                &(current),
             )) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
@@ -2668,16 +2680,16 @@ impl EscalationLogicTest {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::warnings::escalation_action_for(
                 2,
-                &make_current(HashMap::from([
+                &(make_current(HashMap::from([
                     (
                         "escalation_threshold".to_string(),
                         serde_json::to_value(&(2)).unwrap(),
                     ),
                     (
                         "escalation_action".to_string(),
-                        serde_json::to_value(&("kick")).unwrap(),
+                        serde_json::Value::String(("kick").to_string()),
                     ),
-                ])),
+                ]))),
             )) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
@@ -2810,7 +2822,7 @@ impl ApplyEscalationTest {
             FakeGuild::new(member, true, true),
             7,
             3,
-            &make_current(HashMap::new()),
+            &(make_current(HashMap::new())),
         ))
         .await;
         __xlate_assert_eq(
@@ -2834,16 +2846,16 @@ impl ApplyEscalationTest {
             FakeGuild::new(member, true, true),
             7,
             2,
-            &make_current(HashMap::from([
+            &(make_current(HashMap::from([
                 (
                     "escalation_threshold".to_string(),
                     serde_json::to_value(&(2)).unwrap(),
                 ),
                 (
                     "escalation_action".to_string(),
-                    serde_json::to_value(&("kick")).unwrap(),
+                    serde_json::Value::String(("kick").to_string()),
                 ),
-            ])),
+            ]))),
         ))
         .await;
         __xlate_assert_eq(
@@ -2863,7 +2875,7 @@ impl ApplyEscalationTest {
             FakeGuild::new(member, false, true),
             7,
             3,
-            &make_current(HashMap::new()),
+            &(make_current(HashMap::new())),
         ))
         .await;
         {
@@ -2887,7 +2899,7 @@ impl ApplyEscalationTest {
             FakeGuild::new(member, true, true),
             7,
             2,
-            &make_current(HashMap::new()),
+            &(make_current(HashMap::new())),
         ))
         .await;
         {
@@ -2920,7 +2932,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

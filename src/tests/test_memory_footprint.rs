@@ -3207,16 +3207,11 @@ impl _FakeGuild {
             )
             .unwrap(),
         );
-        __this.member_count = Some(
-            serde_json::to_value(
-                &(if member_count.is_none() {
-                    __len(&members)
-                } else {
-                    member_count
-                }),
-            )
-            .unwrap(),
-        );
+        __this.member_count = Some(if member_count.is_none() {
+            serde_json::to_value(&(__len(&members))).unwrap()
+        } else {
+            member_count
+        });
         __this._fetch_result = Some(fetch_result);
         __this._fetch_error = Some(fetch_error);
         __this.fetch_calls = 0;
@@ -3343,15 +3338,9 @@ impl ListAllMembersTest {
     }
     pub async fn test_complete_cache_skips_fetch(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(_member(1))).unwrap(),
-                    serde_json::to_value(&(_member(2))).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![_member(1), _member(2)])).unwrap(),
             serde_json::Value::Null,
-            serde_json::to_value(&(vec![serde_json::to_value(&(_member(3))).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![_member(3)])).unwrap(),
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
@@ -3367,16 +3356,9 @@ impl ListAllMembersTest {
     }
     pub async fn test_incomplete_cache_fetches_all(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(_member(1))).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![_member(1)])).unwrap(),
             serde_json::to_value(&(3)).unwrap(),
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(_member(1))).unwrap(),
-                    serde_json::to_value(&(_member(2))).unwrap(),
-                    serde_json::to_value(&(_member(3))).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![_member(1), _member(2), _member(3)])).unwrap(),
             serde_json::Value::Null,
         );
         let mut result = (list_all_members(guild)).await;
@@ -3392,7 +3374,7 @@ impl ListAllMembersTest {
     }
     pub async fn test_fetch_failure_falls_back_to_cache(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(_member(1))).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![_member(1)])).unwrap(),
             serde_json::to_value(&(5)).unwrap(),
             serde_json::Value::Null,
             serde_json::to_value(&(RuntimeError("boom"))).unwrap(),
@@ -3406,8 +3388,7 @@ impl ListAllMembersTest {
         let mut guild = __XlateNamespace::new(vec![
             (
                 "members".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(_member(9))).unwrap()]))
-                    .unwrap(),
+                serde_json::to_value(&(vec![_member(9)])).unwrap(),
             ),
             (
                 "member_count".to_string(),
@@ -3508,7 +3489,7 @@ impl GetOrFetchMemberTest {
     }
     pub async fn test_cache_hit(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(_member(7))).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![_member(7)])).unwrap(),
             serde_json::Value::Null,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -3519,7 +3500,7 @@ impl GetOrFetchMemberTest {
     }
     pub async fn test_fetch_fallback_and_miss(&mut self) {
         let mut guild = _FakeGuild::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(_member(7))).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![_member(7)])).unwrap(),
             serde_json::Value::Null,
             serde_json::Value::Null,
             serde_json::Value::Null,
@@ -3622,20 +3603,13 @@ impl SnapshotMemoryFieldsTest {
             ),
             (
                 "members".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(_member(1))).unwrap(),
-                        serde_json::to_value(&(_member(2))).unwrap(),
-                        serde_json::to_value(&(_member(3))).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                serde_json::to_value(&(vec![_member(1), _member(2), _member(3)])).unwrap(),
             ),
         ]);
         let mut bot = __XlateNamespace::new(vec![
             (
                 "guilds".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap(),
+                serde_json::to_value(&(vec![guild])).unwrap(),
             ),
             (
                 "latency".to_string(),
@@ -3732,7 +3706,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

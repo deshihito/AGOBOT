@@ -9,8 +9,6 @@
 //! judgement はラズパイにだけ入っている ``needle`` に依存する。無い環境では
 //! import 用の最小スタブを差し込んでテストする（実物がある環境ではそちらを使う）。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2723,18 +2721,34 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;
             };
         }
-        for (name, value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-            ("GROQ_API_KEY".to_string(), "dummy-key"),
-            ("GEMINI_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (name, value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+                (
+                    ("GROQ_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+                (
+                    ("GEMINI_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

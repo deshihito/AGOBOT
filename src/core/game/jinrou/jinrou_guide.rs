@@ -311,11 +311,13 @@ pub fn __data_ROLE_IDS() -> &'static HashMap<String, String> {
 // UNIMPLEMENTED: function `register_roles` has unannotated parameter(s): help_roles (core/game/jinrou/jinrou_guide.py:73:0)
 
 pub fn role_id(role: String, use_slug: Option<bool>) -> String {
-    if if use_slug.is_none() {
-        ROLE_URL_USE_SLUG
+    if (if use_slug.is_none() {
+        Some(ROLE_URL_USE_SLUG)
     } else {
         use_slug
-    } {
+    })
+    .is_some()
+    {
         if (__data_ROLE_IDS().get(&role).cloned()).is_some() {
             return __data_ROLE_IDS()
                 .get(&role)
@@ -328,14 +330,22 @@ pub fn role_id(role: String, use_slug: Option<bool>) -> String {
 
 pub fn role_url(role: Option<String>) -> String {
     if (role).is_some() {
-        format!("{}/{}", ROLE_GUIDE_BASE_URL, role_id(role, None))
+        format!(
+            "{}/{}",
+            ROLE_GUIDE_BASE_URL,
+            role_id((role).unwrap(), { None })
+        )
     } else {
-        ROLE_GUIDE_BASE_URL
+        ROLE_GUIDE_BASE_URL.to_string()
     }
 }
 
 pub fn team_of(role: String) -> String {
-    (__data__roles().get(&role).cloned().unwrap_or(("不明", ""))).0
+    (__data__roles()
+        .get(&role)
+        .cloned()
+        .unwrap_or(("不明".to_string(), "".to_string())))
+    .0
 }
 
 pub fn win_condition(role: String) -> String {
@@ -367,8 +377,8 @@ pub fn night_todo(role: String) -> String {
 
 pub fn guide_fields(role: String) -> Vec<(String, String)> {
     let (mut team, mut desc) = __data__roles().get(&role).cloned().unwrap_or((
-        "不明",
-        "この役職の説明はまだありません。下のリンクを見てください。",
+        "不明".to_string(),
+        "この役職の説明はまだありません。下のリンクを見てください。".to_string(),
     ));
     vec![
         ("陣営".to_string(), team),
@@ -399,7 +409,10 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
         .iter()
         .find(|(__k, _)| *__k == phase.as_str())
         .map(|(_, __v)| *__v)
-        .unwrap_or(("❓ このフェーズ", "画面の案内に従ってください。"));
+        .unwrap_or((
+            ("❓ このフェーズ").to_string(),
+            "画面の案内に従ってください。".to_string(),
+        ));
     let mut lines = vec![body];
     if (role).is_some() {
         let mut heading = if phase.as_str() == "night" {
@@ -409,9 +422,9 @@ pub fn phase_text(phase: String, role: Option<String>) -> (String, String) {
         };
         lines.push(format!("**{}**", heading));
         lines.push(if phase.as_str() == "night" {
-            night_todo(role)
+            night_todo((role).unwrap())
         } else {
-            win_condition(role)
+            win_condition((role).unwrap())
         });
     }
     lines.push(format!("役職ガイド: {}", role_url(role)));

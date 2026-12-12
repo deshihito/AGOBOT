@@ -10,7 +10,7 @@
    "src": "core/game/trpg/session.py:17:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `thread_id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `pack_id` has no usable type annotation (from the __init__ parameter)"
   }
  ],
  "partial_notes": [

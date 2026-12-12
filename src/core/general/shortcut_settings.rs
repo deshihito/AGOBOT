@@ -291,34 +291,54 @@ pub fn effective_params(item: &Value) -> Value {
     let mut action = {
         let __v = (__get(&item, "action")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     };
     let mut params: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    let mut options = action.get("options");
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        params.update(options);
+    let mut options = __get(&action, "options");
+    if (options.is_object()) {
+        {
+            let __src = (options).clone();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (params)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
     }
     let mut own = __get(&item, "params");
     if (own.is_object()) {
-        params.update(own);
+        {
+            let __src = (own).clone();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (params)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
     }
     params
 }
 
 pub fn _validate_params(action: &Value, params: &Value) -> Value {
-    if !(__truthy(&params)) || __get(&action, "root").as_str() != Some("vc") {
-        return params.clone();
+    if !(__truthy(&(params))) || __get(&action, "root").as_str() != Some("vc") {
+        return (params).clone();
     }
     // project import `core.general` resolved via crate::
     let mut spec = crate::core::general::action_registry::default_registry()
         .get(format!("vc:{}", __str_of(&__get(&action, "value"))));
     if spec.is_none() {
-        return params.clone();
+        return (params).clone();
     }
-    crate::core::general::action_registry::validate_params(spec, params)
+    crate::core::general::action_registry::validate_params(spec, Some((params).clone()))
 }
 
 pub fn validate_trigger(trigger: String) -> String {
@@ -327,7 +347,7 @@ pub fn validate_trigger(trigger: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     })
     .trim()

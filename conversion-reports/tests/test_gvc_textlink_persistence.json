@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 166,
- "full": 132,
- "partial": 18,
+ "full": 133,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_gvc_textlink_persistence.py:14:0",
@@ -175,12 +175,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_gvc_textlink_persistence.py:20:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_textlink_persistence.py:20:0",

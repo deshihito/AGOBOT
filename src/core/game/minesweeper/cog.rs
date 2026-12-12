@@ -617,17 +617,17 @@ pub fn board_states(board: MinesweeperBoard, reveal: bool) -> Vec<String> {
         for c in 0..board.cols {
             let mut cell = (r, c);
             if board.opened.contains(&cell) {
-                row.push(("open", board.count_around(cell)));
+                row.push(("open".to_string(), board.count_around(cell)));
             } else if reveal && board.mines.contains(&cell) {
                 row.push(if cell == board.exploded {
-                    ("exploded", ())
+                    ("exploded".to_string(), ())
                 } else {
-                    ("mine", ())
+                    ("mine".to_string(), ())
                 });
             } else if board.flags.contains(&cell) {
-                row.push(("flag", ()));
+                row.push(("flag".to_string(), ()));
             } else {
-                row.push(("hidden", ()));
+                row.push(("hidden".to_string(), ()));
             }
         }
         states.push(row);

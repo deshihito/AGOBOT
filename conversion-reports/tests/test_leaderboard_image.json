@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 295,
- "full": 217,
+ "full": 218,
  "partial": 11,
  "unsupported": [
   {
@@ -367,12 +367,6 @@
    "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
   },
   {
-   "src": "tests/test_leaderboard_image.py:157:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:159:15",
    "node": "Call",
    "rule": null,
@@ -423,12 +417,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
   },
   {
-   "src": "tests/test_leaderboard_image.py:129:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:135:19",
    "node": "Call",
    "rule": "py-import-types",
@@ -451,6 +439,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:157:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_leaderboard_image.py:163:22",

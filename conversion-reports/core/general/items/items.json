@@ -2,27 +2,15 @@
  "source": "core/general/items/items.py",
  "from": "python",
  "to": "rust",
- "total": 1239,
- "full": 1201,
- "partial": 30,
+ "total": 1238,
+ "full": 1203,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/general/items/items.py:35:0",
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Any, Callable) and is not erased"
-  },
-  {
-   "src": "core/general/items/items.py:534:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/items/items.py:590:62",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/items/items.py:610:0",

@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 243,
+ "total": 241,
  "full": 194,
- "partial": 31,
+ "partial": 30,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -97,12 +97,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "scripts/export_jinrou_roles.py:90:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
    "src": "scripts/export_jinrou_roles.py:102:12",
    "node": "Call",
    "rule": "py-call-default",
@@ -180,7 +174,7 @@
    "src": "scripts/export_jinrou_roles.py:90:12",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "scripts/export_jinrou_roles.py:111:4",

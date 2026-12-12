@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4206,7 +4204,16 @@ impl LocalizationTransportTest {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
             serde_json::to_value(
-                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("en")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
             )
             .unwrap(),
         )]);
@@ -4259,7 +4266,16 @@ impl LocalizationTransportTest {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
             serde_json::to_value(
-                &(|guild_id, section| HashMap::from([("locale".to_string(), "ja")])),
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("ja")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
             )
             .unwrap(),
         )]);
@@ -4282,7 +4298,16 @@ impl LocalizationTransportTest {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
             serde_json::to_value(
-                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("en")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
             )
             .unwrap(),
         )]);
@@ -4307,7 +4332,14 @@ impl LocalizationTransportTest {
     }
     pub fn test_sender_without_guild_context_is_not_assumed_to_be_english(&mut self) {
         let mut sender = __XlateNamespace::new(vec![]);
-        let mut payload = HashMap::from([("content".to_string(), "日本語のWebhook本文")]);
+        let mut payload = serde_json::Value::Object(
+            vec![(
+                ("content").to_string(),
+                serde_json::to_value(&("日本語のWebhook本文")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_localization_transport.py:53:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4325,11 +4357,18 @@ impl LocalizationTransportTest {
             )
             .unwrap(),
         )]);
-        let mut payload = HashMap::from([("content".to_string(), "日本語本文")]);
+        let mut payload = serde_json::Value::Object(
+            vec![(
+                ("content").to_string(),
+                serde_json::to_value(&("日本語本文")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         for stored_value in (
             serde_json::Value::Object(vec![].into_iter().collect()),
             (),
-            "legacy-value",
+            "legacy-value".to_string(),
         )
             .into_iter()
         {
@@ -4372,14 +4411,10 @@ impl LocalizationTransportTest {
         let mut nested_panel = __XlateNamespace::new(vec![(
             "children".to_string(),
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "children".to_string(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&(button)).unwrap()]))
-                            .unwrap(),
-                    )])),
-                )
-                .unwrap()]),
+                &(vec![__XlateNamespace::new(vec![(
+                    "children".to_string(),
+                    serde_json::to_value(&(vec![button])).unwrap(),
+                )])]),
             )
             .unwrap(),
         )]);
@@ -4396,7 +4431,16 @@ impl LocalizationTransportTest {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
             serde_json::to_value(
-                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("en")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
             )
             .unwrap(),
         )]);

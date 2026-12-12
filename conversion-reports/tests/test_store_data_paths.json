@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 564,
- "full": 473,
- "partial": 57,
+ "full": 476,
+ "partial": 54,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:28:0",
@@ -361,24 +361,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:495:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:496:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:505:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_store_data_paths.py:30:0",

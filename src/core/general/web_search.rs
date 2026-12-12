@@ -214,6 +214,27 @@ fn __xlate_bytes_decode(__b: &[u8]) -> String {
         ),
     }
 }
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
+    }
+}
 fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
     let __fill_b = __fill.first().copied().unwrap_or(b' ');
     if __width <= __b.len() as i64 {
@@ -909,8 +930,8 @@ pub const MAX_REDIRECTS: i64 = 5;
 
 pub const MAX_BODY_BYTES: i64 = 2000000;
 
-pub fn __data_ALLOWED_PORTS() -> &'static HashSet<()> {
-    static DATA: std::sync::OnceLock<HashSet<()>> = std::sync::OnceLock::new();
+pub fn __data_ALLOWED_PORTS() -> &'static HashSet<Option<i64>> {
+    static DATA: std::sync::OnceLock<HashSet<Option<i64>>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| std::collections::HashSet::from([(), 80, 443]))
 }
 
@@ -1041,7 +1062,7 @@ pub async fn search(query: String, max_results: i64) -> Vec<HashMap<String, Stri
                 if !__v.is_empty() {
                     __v
                 } else {
-                    ""
+                    "".to_string()
                 }
             })
             .trim()
@@ -1142,14 +1163,14 @@ pub fn compact_documents(documents: Vec<HashMap<String, String>>) -> String {
         blocks.push(format!(
             "[Source {}] {}\nURL: {}\n本文: {}",
             index,
-            document.get("title").cloned().unwrap_or(""),
-            document.get("url").cloned().unwrap_or(""),
+            document.get("title").cloned().unwrap_or("".to_string()),
+            document.get("url").cloned().unwrap_or("".to_string()),
             {
                 let __v = (document.get("content").cloned()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
-                    document.get("snippet").cloned().unwrap_or("")
+                    document.get("snippet").cloned().unwrap_or("".to_string())
                 }
             }
         ));

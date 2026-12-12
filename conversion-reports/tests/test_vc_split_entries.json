@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 528,
- "full": 421,
- "partial": 39,
+ "full": 423,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_vc_split_entries.py:18:0",
@@ -531,12 +531,6 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_vc_split_entries.py:187:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -553,12 +547,6 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:222:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_vc_split_entries.py:272:4",

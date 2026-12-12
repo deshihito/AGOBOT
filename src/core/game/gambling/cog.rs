@@ -2104,7 +2104,7 @@ pub fn _slot_embed(
     let mut embed = __XlateEmbed::new(Some("スロット".to_string()), None, None, Some(color), None);
     embed.set_footer(Some(_SLOT_RISK_LINE.to_string()), None);
     if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
     }
     if session.is_some() {
         embed.add_field(
@@ -2226,7 +2226,7 @@ pub fn _double_embed(
         None,
     );
     if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
     }
     embed.add_field("状態".to_string(), _double_status_text(cog, user_id), false);
     let mut state = cog.store.user_state(format!("{}", user_id));
@@ -2263,7 +2263,7 @@ pub fn _blackjack_embed(
         None,
     );
     if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
     }
     let mut session = cog.store.session(format!("{}", user_id));
     if session.is_some() && session["kind"] == "blackjack" {
@@ -2314,7 +2314,7 @@ pub fn _dice_embed(
         None,
     );
     if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
     }
     if balance.is_some() {
         embed.add_field("残高".to_string(), format!("**{} AGO**", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
@@ -2378,9 +2378,9 @@ pub fn _duel_embed(
         }
         lines.push("21に近い方が勝ちです。バーストすると負けです。".to_string());
     }
-    embed.description = lines.join("\n");
+    embed.description = Some(lines.join("\n"));
     if (result).is_some() {
-        embed.add_field("結果".to_string(), _fit(result, 1024), false);
+        embed.add_field("結果".to_string(), _fit((result).unwrap(), 1024), false);
     }
     if balance.is_some() {
         embed.set_footer(Some(format!("コイン残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))), None);

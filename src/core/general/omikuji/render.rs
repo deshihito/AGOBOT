@@ -16,9 +16,6 @@
 //! 差し色は合成時に付ける。これにより GIF では土台を1回だけ描き、
 //! フレームごとに差し色だけを差し替える。
 
-fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
-    v.get(k).cloned().unwrap_or(default)
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -690,11 +687,14 @@ pub fn _font_path() -> Option<String> {
         (_MIQ_ASSET_FONTS as f64),
         ("ZenOldMincho-Regular.ttf" as f64),
     );
-    Some(if path.exists() {
-        format!("{}", path)
+    if path.exists() {
+        Some(format!("{}", path))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn kanji_number(number: i64) -> String {
@@ -704,11 +704,15 @@ pub fn kanji_number(number: i64) -> String {
     let (mut tens, mut ones) = __xlate_divmod_i64(number, 10);
     let mut out = "";
     if (tens != 0) {
-        out += (if tens > 1 {
-            __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64)
-        } else {
-            ""
-        }) + "十";
+        out += format!(
+            "{}{}",
+            if tens > 1 {
+                __xlate_str_index(&_KANJI_DIGITS, tens - 1 as i64)
+            } else {
+                "".to_string()
+            },
+            "十"
+        );
     }
     if (ones != 0) {
         out += __xlate_str_index(&_KANJI_DIGITS, ones - 1 as i64);
@@ -755,16 +759,11 @@ pub fn _split_columns(text: String, max_columns: i64) -> Vec<String> {
 // UNIMPLEMENTED: function `_compose` has unannotated parameter(s): base, layer, accent (core/general/omikuji/render.py:262:0)
 
 pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
-    let mut theme = __get_or(
-        &_THEMES,
-        fortune.format,
-        serde_json::to_value(
-            &((_THEMES)
-                .get("normal")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "normal")))
-                .clone()),
-        )
-        .unwrap(),
+    let mut theme = _THEMES.get(&fortune.format).cloned().unwrap_or(
+        _THEMES
+            .get("normal")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
+            .clone(),
     );
     let mut img = _compose(
         _draw_base(fortune, theme),
@@ -778,9 +777,9 @@ pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
 
 pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/omikuji/render.py:292:4)
-    let mut theme = (_THEMES)
+    let mut theme = _THEMES
         .get("gaming")
-        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gaming")))
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))
         .clone();
     let mut base = _draw_base(fortune, theme);
     let mut layer = _accent_layer(fortune, theme);

@@ -3164,7 +3164,7 @@ impl RecipeDefinitionTest {
                     }
                     .any(|row| {
                         __truthy(
-                            &(*row)
+                            &((*row)
                                 .get((3) as usize)
                                 .unwrap_or_else(|| {
                                     __xlate_raise(
@@ -3172,7 +3172,7 @@ impl RecipeDefinitionTest {
                                         "list index out of range".to_string(),
                                     )
                                 })
-                                .clone(),
+                                .clone()),
                         )
                     })),
                 ),
@@ -3441,10 +3441,10 @@ impl RecipeDefinitionTest {
     pub fn test_new_materials_exist_and_are_not_purchasable(&mut self) {
         for item_id in {
             let __t = ((
-                "alloy_plate",
-                "circuit_board",
-                "precision_parts",
-                "reinforced_frame",
+                "alloy_plate".to_string(),
+                "circuit_board".to_string(),
+                "precision_parts".to_string(),
+                "reinforced_frame".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -3549,7 +3549,7 @@ impl ExecuteCraftTest {
             "scrap".to_string(),
             "scrap".to_string(),
             Some(__XlateRandom::new_seeded(7)),
-            None,
+            { None },
             1.0,
         );
         let mut recipe = crate::core::general::workshop::craft::find_recipe(
@@ -3608,7 +3608,7 @@ impl ExecuteCraftTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
                     .clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3636,7 +3636,7 @@ impl ExecuteCraftTest {
                 "scrap".to_string(),
                 "scrap".to_string(),
                 Some(__XlateRandom::new_seeded(7)),
-                None,
+                { None },
                 1.0,
             );
         });
@@ -3665,7 +3665,7 @@ impl ExecuteCraftTest {
                 "scrap".to_string(),
                 "metal_piece".to_string(),
                 Some(__XlateRandom::new_seeded(7)),
-                None,
+                { None },
                 1.0,
             );
         });
@@ -3695,7 +3695,7 @@ impl ExecuteCraftTest {
                 "scrap".to_string(),
                 "fee_pass".to_string(),
                 Some(__XlateRandom::new_seeded(7)),
-                None,
+                { None },
                 1.0,
             );
         });
@@ -3723,7 +3723,7 @@ impl ExecuteCraftTest {
             "gold_scrap".to_string(),
             "gold_scrap".to_string(),
             Some(__XlateRandom::new_seeded(3)),
-            None,
+            { None },
             1.0,
         );
         __xlate_assert_in(
@@ -3777,8 +3777,11 @@ impl ExecuteCraftTest {
         .collect::<std::collections::HashSet<_>>();
         let mut rng = __XlateRandom::new_seeded(1234);
         for _ in 0..500 {
-            let (mut item_id, mut count) =
-                crate::core::general::workshop::craft::roll_outcome(recipe, rng, 1.0);
+            let (mut item_id, mut count) = crate::core::general::workshop::craft::roll_outcome(
+                &(serde_json::to_value(&(recipe)).unwrap()),
+                rng,
+                1.0,
+            );
             __xlate_assert_in(
                 __XlatePyVal::Str((item_id).to_string()),
                 __XlatePyVal::Set(
@@ -3850,8 +3853,14 @@ impl CommissionBoostTest {
             "scrap".to_string(),
             "scrap".to_string(),
         );
-        let mut base = crate::core::general::workshop::craft::outcome_weights(recipe, 1.0);
-        let mut boosted = crate::core::general::workshop::craft::outcome_weights(recipe, 2.0);
+        let mut base = crate::core::general::workshop::craft::outcome_weights(
+            &(serde_json::to_value(&(recipe)).unwrap()),
+            1.0,
+        );
+        let mut boosted = crate::core::general::workshop::craft::outcome_weights(
+            &(serde_json::to_value(&(recipe)).unwrap()),
+            2.0,
+        );
         for (row, base_w, boosted_w) in zip(recipe["outcomes"], base, boosted) {
             if row[3 as usize] {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -3866,7 +3875,10 @@ impl CommissionBoostTest {
             "scrap".to_string(),
         );
         fn rare_share(boost: f64) -> f64 {
-            let mut weights = crate::core::general::workshop::craft::outcome_weights(recipe, boost);
+            let mut weights = crate::core::general::workshop::craft::outcome_weights(
+                &(serde_json::to_value(&(recipe)).unwrap()),
+                boost,
+            );
             let mut rare = {
                 let __v = (recipe["outcomes"]);
                 let mut __items: Vec<Value> = Vec::new();
@@ -3921,7 +3933,7 @@ impl CommissionBoostTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 ((crate::core::general::workshop::craft::roll_outcome(
-                    recipe,
+                    &(serde_json::to_value(&(recipe)).unwrap()),
                     _FixedRandom::new(0.0),
                     1.0,
                 ))
@@ -3935,7 +3947,7 @@ impl CommissionBoostTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 ((crate::core::general::workshop::craft::roll_outcome(
-                    recipe,
+                    &(serde_json::to_value(&(recipe)).unwrap()),
                     _FixedRandom::new(0.999999),
                     1.0,
                 ))
@@ -3969,12 +3981,12 @@ impl CommissionBoostTest {
         }
         .filter(|row| {
             __truthy(
-                &(row)
+                &((row)
                     .get((3) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             )
         })
         .map(|row| {
@@ -3993,8 +4005,12 @@ impl CommissionBoostTest {
                 .iter()
                 .filter(|_| {
                     rare_items.contains(
-                        &(crate::core::general::workshop::craft::roll_outcome(recipe, rng, boost))
-                            .0,
+                        &(crate::core::general::workshop::craft::roll_outcome(
+                            &(serde_json::to_value(&(recipe)).unwrap()),
+                            rng,
+                            boost,
+                        ))
+                        .0,
                     )
                 })
                 .count() as i64

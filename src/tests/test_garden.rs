@@ -3073,10 +3073,10 @@ impl GrowthStageTest {
     }
     pub fn test_grass_stages(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::stage_of(&plant, T0)).to_string(),
+                (crate::core::general::garden::garden::stage_of(&(plant), T0)).to_string(),
             ),
             __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_SEED).to_string()),
             self.__base.long_message,
@@ -3085,7 +3085,7 @@ impl GrowthStageTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::general::garden::garden::stage_of(
-                    &plant,
+                    &(plant),
                     T0 + (0.12 * 12.0 * (HOUR as f64) as i64),
                 ))
                 .to_string(),
@@ -3097,7 +3097,7 @@ impl GrowthStageTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::general::garden::garden::stage_of(
-                    &plant,
+                    &(plant),
                     T0 + (0.45 * 12.0 * (HOUR as f64) as i64),
                 ))
                 .to_string(),
@@ -3108,7 +3108,7 @@ impl GrowthStageTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::stage_of(&plant, T0 + 12 * HOUR - 1))
+                (crate::core::general::garden::garden::stage_of(&(plant), T0 + 12 * HOUR - 1))
                     .to_string(),
             ),
             __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_GROWING).to_string()),
@@ -3117,7 +3117,7 @@ impl GrowthStageTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::stage_of(&plant, T0 + 12 * HOUR))
+                (crate::core::general::garden::garden::stage_of(&(plant), T0 + 12 * HOUR))
                     .to_string(),
             ),
             __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
@@ -3127,9 +3127,9 @@ impl GrowthStageTest {
     }
     pub fn test_seconds_to_next_stage(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         __xlate_assert_eq(
-            match &(crate::core::general::garden::garden::seconds_to_next_stage(&plant, T0)) {
+            match &(crate::core::general::garden::garden::seconds_to_next_stage(&(plant), T0)) {
                 Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
                 None => __XlatePyVal::Null,
             },
@@ -3139,7 +3139,7 @@ impl GrowthStageTest {
         );
         {
             let __v = match &(crate::core::general::garden::garden::seconds_to_next_stage(
-                &plant,
+                &(plant),
                 T0 + 12 * HOUR,
             )) {
                 Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
@@ -3156,10 +3156,10 @@ impl GrowthStageTest {
     }
     pub fn test_no_death_when_left_alone(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::stage_of(&plant, T0 + 365 * __data_DAY()))
+                (crate::core::general::garden::garden::stage_of(&(plant), T0 + 365 * __data_DAY()))
                     .to_string(),
             ),
             __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
@@ -3208,15 +3208,15 @@ impl WaterTest {
     }
     pub fn test_boost_and_cooldown(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&plant, T0))),
+            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&(plant), T0))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_almost_eq(
             __XlatePyVal::Float(
-                (crate::core::general::garden::garden::effective_growth(&plant, T0)),
+                (crate::core::general::garden::garden::effective_growth(&(plant), T0)),
             ),
             __XlatePyVal::Int((g.WATER_BOOST_SECONDS) as i128),
             None,
@@ -3227,14 +3227,14 @@ impl WaterTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::can_water(&plant, T0 + HOUR)),
+                (crate::core::general::garden::garden::can_water(&(plant), T0 + HOUR)),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::apply_water(&plant, T0 + HOUR)),
+                (crate::core::general::garden::garden::apply_water(&(plant), T0 + HOUR)),
             ),
             self.__base.long_message,
             None,
@@ -3242,7 +3242,7 @@ impl WaterTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::can_water(
-                    &plant,
+                    &(plant),
                     T0 + g.WATER_COOLDOWN_SECONDS,
                 )),
             ),
@@ -3252,16 +3252,16 @@ impl WaterTest {
     }
     pub fn test_water_can_push_to_mature(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("grass".to_string(), T0, { None });
         let mut now = T0 + 11 * HOUR;
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&plant, now))),
+            __XlatePyVal::Bool((crate::core::general::garden::garden::apply_water(&(plant), now))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::garden::garden::stage_of(&plant, now)).to_string(),
+                (crate::core::general::garden::garden::stage_of(&(plant), now)).to_string(),
             ),
             __XlatePyVal::Str((crate::core::general::garden::garden::STAGE_MATURE).to_string()),
             self.__base.long_message,
@@ -3270,7 +3270,7 @@ impl WaterTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::can_water(
-                    &plant,
+                    &(plant),
                     now + g.WATER_COOLDOWN_SECONDS,
                 )),
             ),
@@ -3322,18 +3322,18 @@ impl TreeFruitTest {
     }
     pub fn test_fruit_cycle(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, { None });
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::fruit_ready(
-                    &plant,
+                    &(plant),
                     T0 + 4 * __data_DAY() - 1,
                 )),
             ),
             self.__base.long_message,
             None,
         );
-        crate::core::general::garden::garden::settle_plant(&plant, T0 + 4 * __data_DAY());
+        crate::core::general::garden::garden::settle_plant(&(plant), T0 + 4 * __data_DAY());
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((plant)
@@ -3347,7 +3347,10 @@ impl TreeFruitTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 4 * __data_DAY())),
+                (crate::core::general::garden::garden::fruit_ready(
+                    &(plant),
+                    T0 + 4 * __data_DAY(),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -3355,7 +3358,7 @@ impl TreeFruitTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::apply_pick_fruit(
-                    &plant,
+                    &(plant),
                     T0 + 4 * __data_DAY(),
                 )),
             ),
@@ -3365,7 +3368,7 @@ impl TreeFruitTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::fruit_ready(
-                    &plant,
+                    &(plant),
                     T0 + 5 * __data_DAY() - 1,
                 )),
             ),
@@ -3374,7 +3377,7 @@ impl TreeFruitTest {
         );
         __xlate_assert_eq(
             match &(crate::core::general::garden::garden::fruit_in_seconds(
-                &plant,
+                &(plant),
                 T0 + 4 * __data_DAY(),
             )) {
                 Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128),
@@ -3386,7 +3389,10 @@ impl TreeFruitTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 5 * __data_DAY())),
+                (crate::core::general::garden::garden::fruit_ready(
+                    &(plant),
+                    T0 + 5 * __data_DAY(),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -3394,7 +3400,7 @@ impl TreeFruitTest {
     }
     pub fn test_fruit_ready_without_settle(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, { None });
         {
             let __v = __xlate_py_from_json(
                 &((plant)
@@ -3412,7 +3418,10 @@ impl TreeFruitTest {
         };
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::fruit_ready(&plant, T0 + 4 * __data_DAY())),
+                (crate::core::general::garden::garden::fruit_ready(
+                    &(plant),
+                    T0 + 4 * __data_DAY(),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -3420,7 +3429,7 @@ impl TreeFruitTest {
         __xlate_assert_false(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::fruit_ready(
-                    &plant,
+                    &(plant),
                     T0 + 4 * __data_DAY() - 1,
                 )),
             ),
@@ -3430,16 +3439,16 @@ impl TreeFruitTest {
     }
     pub fn test_matured_at_with_water_boost(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("tree".to_string(), T0, { None });
         let mut water_at = T0 + 4 * __data_DAY() - HOUR;
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::apply_water(&plant, water_at)),
+                (crate::core::general::garden::garden::apply_water(&(plant), water_at)),
             ),
             self.__base.long_message,
             None,
         );
-        crate::core::general::garden::garden::settle_plant(&plant, water_at);
+        crate::core::general::garden::garden::settle_plant(&(plant), water_at);
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((plant)
@@ -3524,10 +3533,12 @@ impl BonsaiTest {
         );
         {
             let __v = __xlate_py_from_json(
-                &((crate::core::general::garden::garden::new_plant("grass".to_string(), T0, None))
-                    .get("trait")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trait")))
-                    .clone()),
+                &((crate::core::general::garden::garden::new_plant("grass".to_string(), T0, {
+                    None
+                }))
+                .get("trait")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "trait")))
+                .clone()),
             );
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
@@ -3598,10 +3609,10 @@ impl BonsaiTest {
     }
     pub fn test_prune_only_after_mature(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, { None });
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::can_prune(&plant, T0 + __data_DAY())),
+                (crate::core::general::garden::garden::can_prune(&(plant), T0 + __data_DAY())),
             ),
             self.__base.long_message,
             None,
@@ -3609,21 +3620,21 @@ impl BonsaiTest {
         let mut mature_at = T0 + 7 * __data_DAY();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::can_prune(&plant, mature_at)),
+                (crate::core::general::garden::garden::can_prune(&(plant), mature_at)),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::apply_prune(&plant, mature_at)),
+                (crate::core::general::garden::garden::apply_prune(&(plant), mature_at)),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_almost_eq(
             __XlatePyVal::Float(
-                (crate::core::general::garden::garden::form_points(&plant, mature_at)),
+                (crate::core::general::garden::garden::form_points(&(plant), mature_at)),
             ),
             __XlatePyVal::Float((crate::core::general::garden::garden::PRUNE_FORM_POINTS)),
             None,
@@ -3634,7 +3645,7 @@ impl BonsaiTest {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::apply_prune(&plant, mature_at + HOUR)),
+                (crate::core::general::garden::garden::apply_prune(&(plant), mature_at + HOUR)),
             ),
             self.__base.long_message,
             None,
@@ -3642,7 +3653,7 @@ impl BonsaiTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::garden::garden::can_prune(
-                    &plant,
+                    &(plant),
                     mature_at + g.PRUNE_COOLDOWN_SECONDS,
                 )),
             ),
@@ -3652,16 +3663,16 @@ impl BonsaiTest {
     }
     pub fn test_water_after_mature_adds_form(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, { None });
         let mut mature_at = T0 + 7 * __data_DAY();
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::general::garden::garden::apply_water(&plant, mature_at)),
+                (crate::core::general::garden::garden::apply_water(&(plant), mature_at)),
             ),
             self.__base.long_message,
             None,
         );
-        let mut points = crate::core::general::garden::garden::form_points(&plant, mature_at);
+        let mut points = crate::core::general::garden::garden::form_points(&(plant), mature_at);
         __xlate_assert_cmp(
             __XlatePyVal::Float((points)),
             __XlatePyVal::Float((crate::core::general::garden::garden::WATER_FORM_POINTS)),
@@ -3679,9 +3690,9 @@ impl BonsaiTest {
     }
     pub fn test_passive_form_growth(&mut self) {
         let mut plant =
-            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, None);
+            crate::core::general::garden::garden::new_plant("bonsai".to_string(), T0, { None });
         let mut points =
-            crate::core::general::garden::garden::form_points(&plant, T0 + 17 * __data_DAY());
+            crate::core::general::garden::garden::form_points(&(plant), T0 + 17 * __data_DAY());
         __xlate_assert_almost_eq(
             __XlatePyVal::Float((points)),
             __XlatePyVal::Float((10.0)),
@@ -3824,7 +3835,7 @@ impl StoreTest {
                                                     crate::core::general::garden::garden::new_plant(
                                                         "grass".to_string(),
                                                         T0,
-                                                        None,
+                                                        { None },
                                                     ),
                                                 ]);
                                                 let __n = (5).max(0) as usize;
@@ -4141,17 +4152,17 @@ impl RenderTest {
     }
     pub fn test_render_mixed_garden(&mut self) {
         let mut pots = vec![
-            crate::core::general::garden::garden::new_plant(
+            Some(crate::core::general::garden::garden::new_plant(
                 "grass".to_string(),
                 T0,
                 Some(__XlateRandom::new_seeded(1)),
-            ),
-            crate::core::general::garden::garden::new_plant(
+            )),
+            Some(crate::core::general::garden::garden::new_plant(
                 "tree".to_string(),
                 T0,
                 Some(__XlateRandom::new_seeded(2)),
-            ),
-            (),
+            )),
+            { None },
         ];
         let mut png = render_garden_png(pots, T0 + 5 * __data_DAY());
         __xlate_assert_true(
@@ -4169,16 +4180,16 @@ impl RenderTest {
     }
     pub fn test_render_bonsai_mature(&mut self) {
         let mut pots = vec![
-            crate::core::general::garden::garden::new_plant(
+            Some(crate::core::general::garden::garden::new_plant(
                 "bonsai".to_string(),
                 T0,
                 Some(__XlateRandom::new_seeded(5)),
-            ),
-            (),
-            (),
+            )),
+            { None },
+            { None },
         ];
         let mut plant = __xlate_index(&pots, 0 as i64);
-        plant["form"] = serde_json::to_value(&(120.0)).unwrap();
+        // UNIMPLEMENTED: assignment target is unsupported (tests/test_garden.py:259:8)
         let mut png = render_garden_png(pots, T0 + 30 * __data_DAY());
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -4273,7 +4284,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

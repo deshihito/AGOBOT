@@ -49,14 +49,20 @@ pub const _CACHE_SWEEP_SIZE: i64 = 8192;
 pub fn _cache_get(user_id: i64) -> Option<String> {
     let mut entry = __data__CACHE().get(&user_id).cloned();
     if entry.is_none() {
-        return None;
+        return { None };
     }
     let (mut name, mut saved_at) = entry;
     if __xlate_monotonic() - saved_at > _CACHE_TTL {
-        __data__CACHE().remove(&user_id).unwrap_or(());
-        return None;
+        __data__CACHE()
+            .remove(&user_id)
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
+        return { None };
     }
-    Some(name)
+    name
 }
 
 pub fn _cache_put(user_id: i64, name: String) {
@@ -78,7 +84,13 @@ pub fn _cache_put(user_id: i64, name: String) {
                 })
                 .collect::<Vec<_>>()
             {
-                __data__CACHE().remove(&key).unwrap_or(());
+                __data__CACHE()
+                    .remove(&key)
+                    .map(|__v| Some(__v))
+                    .unwrap_or({
+                        let _ = (());
+                        None
+                    });
             }
         }
         __data__CACHE().insert(user_id, (name, __xlate_monotonic()));

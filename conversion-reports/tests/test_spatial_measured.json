@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 636,
- "full": 528,
- "partial": 18,
+ "full": 530,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_spatial_measured.py:5:0",
@@ -573,12 +573,6 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_spatial_measured.py:101:36",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_spatial_measured.py:109:23",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -625,12 +619,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:240:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_spatial_measured.py:286:8",

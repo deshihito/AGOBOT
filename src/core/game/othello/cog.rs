@@ -1404,7 +1404,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         crate::core::game::hub::party_ranking::register(GAME_ID.to_string());
-        let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
+        let (mut EMPTY, mut BLACK, mut WHITE) = (".".to_string(), "●".to_string(), "○".to_string());
         let mut DIRECTIONS =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
         let mut ASSET_DIR = asset_path(vec!["reversi".to_string()]);

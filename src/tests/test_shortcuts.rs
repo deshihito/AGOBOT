@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2399,10 +2397,20 @@ impl ShortcutTest {
                 1,
                 2,
                 format!("t{}", index),
-                HashMap::from([
-                    ("root".to_string(), "general"),
-                    ("value".to_string(), "status"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("root").to_string(),
+                            serde_json::to_value(&("general")).unwrap(),
+                        ),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("status")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         }
@@ -2412,10 +2420,20 @@ impl ShortcutTest {
                 1,
                 2,
                 "overflow",
-                HashMap::from([
-                    ("root".to_string(), "general"),
-                    ("value".to_string(), "status"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("root").to_string(),
+                            serde_json::to_value(&("general")).unwrap(),
+                        ),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("status")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         })
@@ -2434,10 +2452,20 @@ impl ShortcutTest {
                 1,
                 2,
                 "t1",
-                HashMap::from([
-                    ("root".to_string(), "general"),
-                    ("value".to_string(), "status"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("root").to_string(),
+                            serde_json::to_value(&("general")).unwrap(),
+                        ),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("status")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         })
@@ -2466,10 +2494,20 @@ impl ShortcutTest {
             1,
             10,
             "hello",
-            HashMap::from([
-                ("root".to_string(), "general"),
-                ("value".to_string(), "status"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&("general")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("status")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         (shortcuts.add(
@@ -2477,10 +2515,20 @@ impl ShortcutTest {
             1,
             20,
             "hello",
-            HashMap::from([
-                ("root".to_string(), "general"),
-                ("value".to_string(), "status"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&("general")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("status")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         __xlate_assert_eq(
@@ -2503,10 +2551,20 @@ impl ShortcutTest {
             1,
             10,
             "hello",
-            HashMap::from([
-                ("root".to_string(), "general"),
-                ("value".to_string(), "status"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&("general")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("status")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         let mut cog = GeneralCog(());

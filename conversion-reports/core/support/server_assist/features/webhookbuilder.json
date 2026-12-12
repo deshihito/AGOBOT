@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/webhookbuilder.py",
  "from": "python",
  "to": "rust",
- "total": 230,
- "full": 194,
+ "total": 232,
+ "full": 200,
  "partial": 11,
  "unsupported": [
   {
@@ -22,13 +22,7 @@
    "src": "core/support/server_assist/features/webhookbuilder.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, channel_permission_check, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:50:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): channel_permission_check, required_field"
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:53:44",
@@ -74,24 +68,6 @@
   },
   {
    "src": "core/support/server_assist/features/webhookbuilder.py:54:67",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:61:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:62:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/webhookbuilder.py:63:15",
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"

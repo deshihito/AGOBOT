@@ -13,8 +13,6 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
-use serde_json::Value;
-
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -817,7 +815,7 @@ pub const START_DISCS: i64 = 4;
 #[derive(Debug)]
 pub struct HoshiGame {
     pub players: Vec<i64>,
-    pub rng: Option<Value>,
+    pub rng: __XlateRandom,
     pub owned: HashMap<i64, HashMap<String, i64>>,
     pub wins: HashMap<i64, i64>,
     pub eliminated: HashSet<i64>,
@@ -838,7 +836,7 @@ impl HoshiGame {
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),
-            rng: None,
+            rng: __XlateRandom::new_seeded(0),
             owned: std::collections::HashMap::new(),
             wins: std::collections::HashMap::new(),
             eliminated: std::collections::HashSet::new(),
@@ -862,25 +860,27 @@ impl HoshiGame {
             __xlate_raise("ValueError", format!("{}", "3〜6人必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (rng).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        __XlateRandom::new_unseeded()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
         __this.owned = players
             .iter()
             .map(|uid| {
                 (
                     *uid,
-                    HashMap::from([(FLOWER.to_string(), 3), (BOMB.to_string(), 1)]),
+                    serde_json::Value::Object(
+                        vec![
+                            ((FLOWER).to_string(), serde_json::to_value(&(3)).unwrap()),
+                            ((BOMB).to_string(), serde_json::to_value(&(1)).unwrap()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
                 )
             })
             .collect::<std::collections::HashMap<_, _>>();
@@ -915,7 +915,7 @@ impl HoshiGame {
     }
     pub fn _start_round(&mut self, starter: i64) {
         let mut alive = self._alive();
-        if !alive.contains(&starter) {
+        if !alive.contains(&(starter)) {
             starter = __xlate_index(&alive, 0 as i64);
         }
         let mut idx = {
@@ -957,7 +957,7 @@ impl HoshiGame {
         if self.phase.as_str() == "bid" {
             return self._bid_turn();
         }
-        self.challenger.unwrap()
+        (self.challenger).unwrap()
     }
     pub fn total_on_table(&mut self) -> i64 {
         self.stacks
@@ -972,7 +972,7 @@ impl HoshiGame {
         if self.phase.as_str() != "place" || user_id != self.current() {
             return false;
         }
-        if !(FLOWER, BOMB).contains(&kind)
+        if !(FLOWER.to_string(), BOMB.to_string()).contains(&kind)
             || self
                 .owned
                 .get(&user_id)
@@ -1042,7 +1042,7 @@ impl HoshiGame {
             .collect::<Vec<_>>();
         let mut alive_order = self.turn_order;
         let mut start = {
-            let __v = self.challenger;
+            let __v = (self.challenger).unwrap();
             match alive_order.iter().position(|__x| __x == &__v) {
                 Some(__p) => __p as i64,
                 None => __xlate_raise("ValueError", "value is not in list".to_string()),
@@ -1057,7 +1057,7 @@ impl HoshiGame {
                 return uid;
             }
         }
-        self.challenger.unwrap()
+        (self.challenger).unwrap()
     }
     pub fn raise_bid(&mut self, user_id: i64, amount: i64) -> bool {
         if self.phase.as_str() != "bid" || user_id != self._bid_turn() {
@@ -1101,7 +1101,7 @@ impl HoshiGame {
     pub fn _discard_random(&mut self, user_id: i64) -> Option<String> {
         let mut pool = vec![];
         for kind in {
-            let __t = ((FLOWER, BOMB));
+            let __t = ((FLOWER.to_string(), BOMB.to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             pool += {
@@ -1159,9 +1159,9 @@ impl HoshiGame {
             };
         }
         if !(!(pool).is_empty()) {
-            return None;
+            return { None };
         }
-        let mut lost = self.rng.choice(pool);
+        let mut lost = self.rng.choice(&pool);
         let mut flipped_idx = self
             .flipped
             .iter()
@@ -1188,7 +1188,7 @@ impl HoshiGame {
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone()
-            .contains(&lost)
+            .contains(&(lost))
         {
             {
                 let __v = lost;
@@ -1221,7 +1221,7 @@ impl HoshiGame {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", lost)))
                 .clone() -= 1;
         }
-        Some(lost)
+        lost
     }
     pub fn _return_stacks(&mut self) {
         for (uid, stack) in self.stacks.iter() {

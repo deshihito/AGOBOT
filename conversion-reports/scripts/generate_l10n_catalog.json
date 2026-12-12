@@ -2,9 +2,9 @@
  "source": "scripts/generate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 122,
- "full": 97,
- "partial": 7,
+ "total": 123,
+ "full": 99,
+ "partial": 8,
  "unsupported": [
   {
    "src": "scripts/generate_l10n_catalog.py:4:0",
@@ -73,18 +73,6 @@
    "reason": "method `startswith` has no rule"
   },
   {
-   "src": "scripts/generate_l10n_catalog.py:24:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
-   "src": "scripts/generate_l10n_catalog.py:26:19",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "scripts/generate_l10n_catalog.py:28:36",
    "node": "MethodCall",
    "rule": null,
@@ -139,6 +127,12 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
+  },
+  {
+   "src": "scripts/generate_l10n_catalog.py:24:20",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

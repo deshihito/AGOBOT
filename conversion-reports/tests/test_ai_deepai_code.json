@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 749,
- "full": 637,
- "partial": 44,
+ "full": 646,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_ai_deepai_code.py:9:0",
@@ -501,12 +501,6 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:90:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:93:8",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -525,40 +519,10 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:123:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:129:23",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:129:64",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:131:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:137:14",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:149:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ai_deepai_code.py:155:14",
@@ -597,28 +561,10 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_ai_deepai_code.py:182:37",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_ai_deepai_code.py:185:8",
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:212:44",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ai_deepai_code.py:262:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ai_deepai_code.py:319:14",

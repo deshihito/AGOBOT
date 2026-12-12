@@ -11,6 +11,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -393,7 +398,7 @@ pub fn _safe_name(name: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     })
     .chars()
@@ -417,7 +422,7 @@ pub fn _safe_name(name: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "プレイヤー"
+            "プレイヤー".to_string()
         }
     }
 }
@@ -427,8 +432,8 @@ pub fn _safe_name(name: String) -> String {
 // UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/game/uno/board.py:85:0)
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
-    if ("Wild", "Wild+4").contains(&card) {
-        return (None, card);
+    if ("Wild".to_string(), "Wild+4".to_string()).contains(&card) {
+        return ({ None }, card);
     }
     if format!("{}", card).contains("の") {
         let (mut color, mut value) = {
@@ -445,9 +450,9 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
                     .collect::<Vec<String>>()
             }
         };
-        return (color, value);
+        return (Some(color), value);
     }
-    (None, format!("{}", card))
+    ({ None }, format!("{}", card))
 }
 
 // UNIMPLEMENTED: function `_draw_glyph` has unannotated parameter(s): draw (core/game/uno/board.py:107:0)
@@ -474,7 +479,7 @@ pub fn render_board(
         "RGBA",
         (
             _s(BOARD_W),
-            _s((board_height(((players).len() as i64)) as f64)),
+            _s(((board_height(((players).len() as i64))) as f64)),
         ),
         (
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
@@ -489,7 +494,7 @@ pub fn render_board(
     let mut shown_color = {
         let __v = (active_color).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             top_color
         }
@@ -505,7 +510,7 @@ pub fn render_board(
         _centered(
             d,
             (_s(BOARD_W - 36) as f64) - __truediv((chip_w as f64), 2.0),
-            (_s(32.0) as f64),
+            ((_s(32.0)) as f64),
             format!("現在の色: {}", shown_color),
             _font(_s(21.0), false),
             (255, 255, 255),
@@ -520,7 +525,7 @@ pub fn render_board(
         _centered(
             d,
             __truediv((_s(BOARD_W) as f64), 2.0),
-            (_s(96.0) as f64),
+            ((_s(96.0)) as f64),
             label,
             font,
             (255, 255, 255),
@@ -542,8 +547,8 @@ pub fn render_board(
     d = ImageDraw.Draw(img);
     _centered(
         d,
-        (_s((deck_x as f64) + __truediv((card_w as f64), 2.0)) as f64),
-        (_s((card_y + card_h + 24 as f64)) as f64),
+        ((_s((deck_x as f64) + __truediv((card_w as f64), 2.0))) as f64),
+        ((_s(((card_y + card_h + 24) as f64))) as f64),
         format!("山札 残り{}枚", deck_count),
         _font(_s(20.0), false),
         FG,
@@ -551,10 +556,10 @@ pub fn render_board(
     if CARD_COLORS.iter().any(|(__k, _)| *__k == shown_color) {
         let mut ring = Image.new("RGBA", img.size, (0, 0, 0, 0));
         ImageDraw.Draw(ring).rounded_rectangle(vec![
-            _s((pile_x - 9 as f64)),
-            _s((card_y - 9 as f64)),
-            _s((pile_x + card_w + 9 as f64)),
-            _s((card_y + card_h + 9 as f64)),
+            _s(((pile_x - 9) as f64)),
+            _s(((card_y - 9) as f64)),
+            _s(((pile_x + card_w + 9) as f64)),
+            _s(((card_y + card_h + 9) as f64)),
         ]);
         img.alpha_composite(ring);
     }
@@ -562,8 +567,8 @@ pub fn render_board(
     d = ImageDraw.Draw(img);
     _centered(
         d,
-        (_s((pile_x as f64) + __truediv((card_w as f64), 2.0)) as f64),
-        (_s((card_y + card_h + 24 as f64)) as f64),
+        ((_s((pile_x as f64) + __truediv((card_w as f64), 2.0))) as f64),
+        ((_s(((card_y + card_h + 24) as f64))) as f64),
         "場のカード".to_string(),
         _font(_s(20.0), false),
         FG,
@@ -585,14 +590,26 @@ pub fn render_board(
 // UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img (core/game/uno/board.py:327:0)
 
 pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
-    playable = {
-        let __v = (playable).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            std::collections::HashSet::new()
-        }
-    };
+    playable = Some({
+        let __src: HashSet<Value> = ({
+            let __v = (playable).clone();
+            if __v.is_some() {
+                {
+                    let __src: HashSet<String> = (__v.unwrap());
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<HashSet<Value>>()
+                }
+            } else {
+                std::collections::HashSet::new()
+            }
+        });
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    });
     let mut per_row = 8;
     let (mut card_w, mut card_h, mut gap) = (118, 165, 10);
     let mut pad = 20;
@@ -602,7 +619,7 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
     let mut height = pad * 2 + title_h + rows * card_h + (rows - 1) * gap;
     let mut img = Image.new(
         "RGBA",
-        (_s((width as f64)), _s((height as f64))),
+        (_s(((width) as f64)), _s(((height) as f64))),
         (
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
             255,
@@ -610,7 +627,7 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
     );
     let mut d = ImageDraw.Draw(img);
     d.text(
-        (_s((pad as f64)), _s((pad as f64))),
+        (_s(((pad) as f64)), _s(((pad) as f64))),
         format!(
             "あなたの手札 ({}枚) — 明るいカードが出せます",
             ((cards).len() as i64)

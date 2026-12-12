@@ -3567,8 +3567,8 @@ impl BlackjackPrepareTest {
                     ("player").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(&("A♠")).unwrap(),
-                            serde_json::to_value(&("K♥")).unwrap(),
+                            serde_json::Value::String(("A♠").to_string()),
+                            serde_json::Value::String(("K♥").to_string()),
                         ]),
                     )
                     .unwrap(),
@@ -3577,8 +3577,8 @@ impl BlackjackPrepareTest {
                     ("dealer").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            serde_json::to_value(&("Q♦")).unwrap(),
-                            serde_json::to_value(&("5♣")).unwrap(),
+                            serde_json::Value::String(("Q♦").to_string()),
+                            serde_json::Value::String(("5♣").to_string()),
                         ]),
                     )
                     .unwrap(),
@@ -3625,7 +3625,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 543,
- "full": 483,
- "partial": 23,
+ "full": 484,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_economy_pool_db.py:21:0",
@@ -312,19 +312,13 @@
    "src": "tests/test_economy_pool_db.py:103:23",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to serde_json::Value object"
+   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
    "src": "tests/test_economy_pool_db.py:164:20",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:174:43",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

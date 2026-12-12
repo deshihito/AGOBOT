@@ -937,28 +937,44 @@ pub fn _clean_state(raw: &Value) -> Value {
                     vec![
                         (
                             ("last").to_string(),
-                            serde_json::to_value(&(if (last.is_string()) { last } else { () }))
-                                .unwrap(),
+                            serde_json::to_value(
+                                &(if (last.is_string()) {
+                                    (last).clone()
+                                } else {
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
+                                }),
+                            )
+                            .unwrap(),
                         ),
                         (
                             ("session_left").to_string(),
                             serde_json::to_value(
                                 &(if (left.is_i64() || left.is_u64()) && left > 0 {
-                                    (left as i64)
+                                    serde_json::to_value(&(left as i64)).unwrap()
                                 } else {
-                                    0
+                                    serde_json::to_value(&(0)).unwrap()
                                 }),
                             )
                             .unwrap(),
                         ),
                         (
                             ("direct").to_string(),
-                            serde_json::to_value(&(__truthy(&__get(&entry, "direct")))).unwrap(),
+                            serde_json::to_value(&(__truthy(&(__get(&entry, "direct"))))).unwrap(),
                         ),
                         (
                             ("last_dig").to_string(),
                             serde_json::to_value(
-                                &(if (last_dig.is_string()) { last_dig } else { () }),
+                                &(if (last_dig.is_string()) {
+                                    (last_dig).clone()
+                                } else {
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
+                                }),
                             )
                             .unwrap(),
                         ),
@@ -969,9 +985,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                                     && !(debt.is_boolean())
                                     && debt > 0
                                 {
-                                    (debt as f64)
+                                    serde_json::to_value(&(debt as f64)).unwrap()
                                 } else {
-                                    0.0
+                                    serde_json::to_value(&(0.0)).unwrap()
                                 }),
                             )
                             .unwrap(),
@@ -979,7 +995,14 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("ready_at").to_string(),
                             serde_json::to_value(
-                                &(if (ready_at.is_string()) { ready_at } else { () }),
+                                &(if (ready_at.is_string()) {
+                                    (ready_at).clone()
+                                } else {
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
+                                }),
                             )
                             .unwrap(),
                         ),
@@ -998,7 +1021,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"MINING_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }

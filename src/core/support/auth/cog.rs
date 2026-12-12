@@ -3008,15 +3008,16 @@ pub fn sanitize_webhook_name(name: Option<String>) -> String {
     let mut text = {
         let __v = (name).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
+    .trim()
+    .to_string();
     text = __XlatePattern::new(&"(?i)discord").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
     text = __XlatePattern::new(&"(?i)clyde").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
-    if ("everyone", "here").contains(&text.to_lowercase()) {
+    if ("everyone".to_string(), "here".to_string()).contains(&text.to_lowercase()) {
         text = format!("{}さん", text);
     }
     text = __xlate_slice_str(&text, None, Some(80 as i64), None)
@@ -3027,7 +3028,7 @@ pub fn sanitize_webhook_name(name: Option<String>) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "名無し"
+            "名無し".to_string()
         }
     }
 }
@@ -3191,8 +3192,18 @@ impl VerifyView {
             let __ui_16 = None;
             __XlateView::new(__ui_16)
         };
-        let mut button =
-            todo!("UNIMPLEMENTED: discord.ui.Button keyword 'custom_id' type is not provable");
+        let mut button = {
+            let __ui_17 = Some("認証を開始する".to_string());
+            let __ui_18 = 3i64;
+            let __ui_19 = Some(if (role_id).is_some() {
+                format!("verify_button:{}", role_id)
+            } else {
+                PANEL_SETTINGS_ID.to_string()
+            });
+            __XlateButton::new(
+                __ui_18, __ui_17, false, __ui_19, None, None, None, None, None,
+            )
+        };
         __this.clone().add_item(button.clone().into_item());
         __this
     }

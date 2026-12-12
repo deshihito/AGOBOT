@@ -30,6 +30,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -4286,7 +4291,7 @@ impl CoinDistributionTest {
             )
             .collect::<Vec<_>>(),
         );
-        let mut suggestions = crate::tools::coin_distribution::suggest_constants(&dist, 3);
+        let mut suggestions = crate::tools::coin_distribution::suggest_constants(&(dist), 3);
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((suggestions)
@@ -4370,7 +4375,7 @@ impl CoinDistributionTest {
         .unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                (crate::tools::coin_distribution::fetch_token_balances(&path))
+                (crate::tools::coin_distribution::fetch_token_balances(&(path)))
                     .iter()
                     .map(|(__pyk_3, __pyv_4)| {
                         (
@@ -4390,7 +4395,7 @@ impl CoinDistributionTest {
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (crate::tools::coin_distribution::fetch_token_balances(
-                    &std::path::PathBuf::from(tmp).join("none.json"),
+                    &(std::path::PathBuf::from(tmp).join("none.json")),
                 ))
                 .iter()
                 .map(|(__pyk_7, __pyv_8)| {
@@ -4970,20 +4975,25 @@ impl ClanBonusCogTest {
         let mut store = clan_core.ClanStore(std::path::PathBuf::from(tmp).join("clans.json"));
         store.create("1", "テスト");
         let mut item_store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("ItemsCog").to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "store".to_string(),
-                        serde_json::to_value(&(item_store)).unwrap(),
-                    )])),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("ItemsCog").to_string(),
+                        serde_json::to_value(
+                            &(__XlateNamespace::new(vec![(
+                                "store".to_string(),
+                                serde_json::to_value(&(item_store)).unwrap(),
+                            )])),
+                        )
+                        .unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         let mut cog = ClanCog(bot);
         let mut message = __xlate_block_on(cog.claim_clan_bonus(1));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5082,12 +5092,13 @@ impl PartyBonusTest {
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::game::gacha::gacha::party_power_of(__xlate_slice_vec(
-                    &ssr,
-                    None,
-                    Some(3 as i64),
-                    None,
-                ))) as i128,
+                (crate::core::game::gacha::gacha::party_power_of({
+                    let __src: Vec<Value> = (__xlate_slice_vec(&ssr, None, Some(3 as i64), None));
+                    __src
+                        .into_iter()
+                        .map(|__x| __str_of(&(__x)))
+                        .collect::<Vec<String>>()
+                })) as i128,
             ),
             __XlatePyVal::Int((12) as i128),
             self.__base.long_message,
@@ -5095,12 +5106,14 @@ impl PartyBonusTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                (crate::core::game::gacha::gacha::party_power_of(__xlate_slice_vec(
-                    &normal,
-                    None,
-                    Some(2 as i64),
-                    None,
-                ))) as i128,
+                (crate::core::game::gacha::gacha::party_power_of({
+                    let __src: Vec<Value> =
+                        (__xlate_slice_vec(&normal, None, Some(2 as i64), None));
+                    __src
+                        .into_iter()
+                        .map(|__x| __str_of(&(__x)))
+                        .collect::<Vec<String>>()
+                })) as i128,
             ),
             __XlatePyVal::Int((2) as i128),
             self.__base.long_message,
@@ -5150,33 +5163,30 @@ impl PartyBonusTest {
             bot_cogs,
             HashMap::from([(
                 "mining_rng".to_string(),
-                serde_json::to_value(
-                    &(_StubRng::new(
-                        serde_json::to_value(
-                            &(vec![
-                                serde_json::to_value(&(5)).unwrap(),
-                                serde_json::to_value(&(300)).unwrap(),
-                                serde_json::to_value(&(200)).unwrap(),
-                            ]),
-                        )
-                        .unwrap(),
-                        serde_json::to_value(
-                            &({
-                                let __seq = (vec![0.99]);
-                                let __n = (4).max(0) as usize;
-                                __seq
-                                    .iter()
-                                    .cloned()
-                                    .cycle()
-                                    .take(__seq.len() * __n)
-                                    .collect::<Vec<_>>()
-                            }),
-                        )
-                        .unwrap(),
-                        serde_json::Value::Null,
-                    )),
-                )
-                .unwrap(),
+                _StubRng::new(
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(5)).unwrap(),
+                            serde_json::to_value(&(300)).unwrap(),
+                            serde_json::to_value(&(200)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                    serde_json::to_value(
+                        &({
+                            let __seq = (vec![0.99]);
+                            let __n = (4).max(0) as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        }),
+                    )
+                    .unwrap(),
+                    serde_json::Value::Null,
+                ),
             )]),
         );
         cog._rng = _StubRng::new(
@@ -5211,26 +5221,23 @@ impl PartyBonusTest {
             serde_json::Value::Object(vec![].into_iter().collect()),
             HashMap::from([(
                 "mining_rng".to_string(),
-                serde_json::to_value(
-                    &(_StubRng::new(
-                        serde_json::to_value(
-                            &(vec![
-                                serde_json::to_value(&(5)).unwrap(),
-                                serde_json::to_value(&(300)).unwrap(),
-                            ]),
-                        )
-                        .unwrap(),
-                        serde_json::to_value(
-                            &(vec![
-                                serde_json::to_value(&(0.99)).unwrap(),
-                                serde_json::to_value(&(0.99)).unwrap(),
-                            ]),
-                        )
-                        .unwrap(),
-                        serde_json::Value::Null,
-                    )),
-                )
-                .unwrap(),
+                _StubRng::new(
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(5)).unwrap(),
+                            serde_json::to_value(&(300)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(&(0.99)).unwrap(),
+                            serde_json::to_value(&(0.99)).unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                    serde_json::Value::Null,
+                ),
             )]),
         );
         cog.economy_store.add_loss(100000);
@@ -5947,11 +5954,11 @@ impl NewItemsTest {
     pub fn test_definitions_and_handlers(&mut self) {
         for (item_id, price) in {
             let __t = ((
-                ("oharai_bou", 2000),
-                ("devil_reward", 5000),
-                ("anti_cavein", 1500),
-                ("direct_dig", 2000),
-                ("prison_miner", 3000),
+                ("oharai_bou".to_string(), 2000),
+                ("devil_reward".to_string(), 5000),
+                ("anti_cavein".to_string(), 1500),
+                ("direct_dig".to_string(), 2000),
+                ("prison_miner".to_string(), 3000),
             ));
             vec![
                 __t.0.clone(),
@@ -6090,35 +6097,26 @@ impl NewItemsTest {
             HashMap::from([
                 (
                     "mining_rng".to_string(),
-                    serde_json::to_value(
-                        &(_StubRng::new(
-                            serde_json::to_value(
-                                &(vec![
-                                    serde_json::to_value(&(3)).unwrap(),
-                                    serde_json::to_value(&(300)).unwrap(),
-                                ]),
-                            )
-                            .unwrap(),
-                            serde_json::to_value(
-                                &(vec![
-                                    serde_json::to_value(&(0.99)).unwrap(),
-                                    serde_json::to_value(&(0.99)).unwrap(),
-                                ]),
-                            )
-                            .unwrap(),
-                            serde_json::Value::Null,
-                        )),
-                    )
-                    .unwrap(),
+                    _StubRng::new(
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&(3)).unwrap(),
+                                serde_json::to_value(&(300)).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::to_value(&(0.99)).unwrap(),
+                                serde_json::to_value(&(0.99)).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                        serde_json::Value::Null,
+                    ),
                 ),
-                (
-                    "item_store".to_string(),
-                    serde_json::to_value(&(item_store)).unwrap(),
-                ),
-                (
-                    "prison_store".to_string(),
-                    serde_json::to_value(&(prison_store)).unwrap(),
-                ),
+                ("item_store".to_string(), item_store),
+                ("prison_store".to_string(), prison_store),
             ]),
         );
         cog.economy_store.add_loss(100000);
@@ -6158,14 +6156,19 @@ impl NewItemsTest {
         let mut economy =
             economy_core.EconomyPoolStore(std::path::PathBuf::from(tmp).join("economy.json"));
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_next_impl.py:780:12)
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         let mut cog = GamblingCog(bot);
         cog._rng = _StubRng::new(
             serde_json::to_value(&(())).unwrap(),
@@ -6246,8 +6249,25 @@ impl MoneyPanelNextStepTest {
         __errs
     }
     pub fn _status(&mut self, overrides: HashMap<String, Value>) -> Value {
-        let mut status = HashMap::from([("balance".to_string(), 100000)]);
-        status.update(overrides);
+        let mut status = serde_json::Value::Object(
+            vec![(
+                ("balance").to_string(),
+                serde_json::to_value(&(100000)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (status)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         status
     }
     pub fn test_category_labels_carry_roles(&mut self) {
@@ -6298,26 +6318,77 @@ impl MoneyPanelNextStepTest {
         for value in fields.values() {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
         }
-        embed = status_embed(self._status(HashMap::from([
-            ("workshop_ready".to_string(), true),
-            ("starter_claimed".to_string(), false),
-            ("daily_claimed".to_string(), false),
-        ])));
+        embed = status_embed(
+            self._status(serde_json::Value::Object(
+                vec![
+                    (
+                        ("workshop_ready").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("starter_claimed").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("daily_claimed").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        embed = status_embed(self._status(HashMap::from([
-            ("starter_claimed".to_string(), false),
-            ("daily_claimed".to_string(), false),
-        ])));
+        embed = status_embed(
+            self._status(serde_json::Value::Object(
+                vec![
+                    (
+                        ("starter_claimed").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (
+                        ("daily_claimed").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        embed = status_embed(self._status(HashMap::from([
-            ("starter_claimed".to_string(), true),
-            ("daily_claimed".to_string(), false),
-        ])));
+        embed = status_embed(
+            self._status(serde_json::Value::Object(
+                vec![
+                    (
+                        ("starter_claimed").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("daily_claimed").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        embed = status_embed(self._status(HashMap::from([
-            ("starter_claimed".to_string(), true),
-            ("daily_claimed".to_string(), true),
-        ])));
+        embed = status_embed(
+            self._status(serde_json::Value::Object(
+                vec![
+                    (
+                        ("starter_claimed").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("daily_claimed").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -6345,23 +6416,30 @@ impl MoneyPanelNextStepTest {
     }
     pub fn test_active_effects_field(&mut self) {
         let mut embed = status_embed(
-            self._status(HashMap::from([(
-                "active_effect_details".to_string(),
-                vec![serde_json::Value::Object(
-                    vec![
-                        (
-                            ("name").to_string(),
-                            serde_json::to_value(&("落盤対策")).unwrap(),
-                        ),
-                        (
-                            ("remaining").to_string(),
-                            serde_json::to_value(&(1800.0)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                )],
-            )])),
+            self._status(serde_json::Value::Object(
+                vec![(
+                    ("active_effect_details").to_string(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("name").to_string(),
+                                    serde_json::to_value(&("落盤対策")).unwrap(),
+                                ),
+                                (
+                                    ("remaining").to_string(),
+                                    serde_json::to_value(&(1800.0)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
         );
         let mut fields = embed
             .fields
@@ -6373,7 +6451,16 @@ impl MoneyPanelNextStepTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_party_count_field(&mut self) {
-        let mut embed = status_embed(self._status(HashMap::from([("party_count".to_string(), 3)])));
+        let mut embed = status_embed(
+            self._status(serde_json::Value::Object(
+                vec![(
+                    ("party_count").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
         let mut fields = embed
             .fields
             .into_iter()
@@ -6424,8 +6511,22 @@ impl AssetRankingTest {
     }
     pub fn test_combines_balance_and_token_value(&mut self) {
         let mut ranking = compute_asset_ranking(
-            HashMap::from([("1".to_string(), 100), ("2".to_string(), 50)]),
-            HashMap::from([("2".to_string(), 10.0), ("3".to_string(), 5.0)]),
+            serde_json::Value::Object(
+                vec![
+                    (("1").to_string(), serde_json::to_value(&(100)).unwrap()),
+                    (("2").to_string(), serde_json::to_value(&(50)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("2").to_string(), serde_json::to_value(&(10.0)).unwrap()),
+                    (("3").to_string(), serde_json::to_value(&(5.0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             100.0,
         );
         todo!(

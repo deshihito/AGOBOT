@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1295,
- "full": 1205,
- "partial": 23,
+ "full": 1206,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_nyokki.py:12:0",
@@ -427,12 +427,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_nyokki.py:42:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_nyokki.py:53:8",

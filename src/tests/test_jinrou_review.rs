@@ -2212,11 +2212,20 @@ impl JinrouReviewTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(310, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(310)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.players = (1..6)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
         self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         let mut sb = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
@@ -2334,7 +2343,7 @@ impl JinrouReviewTest {
             1,
             serde_json::Value::Object(vec![].into_iter().collect()),
             std::collections::HashSet::new(),
-            HashMap::from([(1, (4, "success"))]),
+            HashMap::from([(1, (4, "success".to_string()))]),
             vec![4],
         );
         review.record_day(g, 1, vec![1]);
@@ -2344,11 +2353,11 @@ impl JinrouReviewTest {
         let mut text = view_text(view);
         for heading in {
             let __t = ((
-                "振り返り表",
-                "**第1夜**",
-                "**第1日 投票**",
-                "**第2日 投票**",
-                "**役職**",
+                "振り返り表".to_string(),
+                "**第1夜**".to_string(),
+                ("**第1日 投票**").to_string(),
+                ("**第2日 投票**").to_string(),
+                "**役職**".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2469,7 +2478,11 @@ impl JinrouReviewTest {
             "村人".to_string(),
             "村人".to_string(),
         ]);
-        let mut other = FakeMember::new(99, FakeGuild::new(2), "よそのサーバー");
+        let mut other = FakeMember::new(
+            serde_json::to_value(&(99)).unwrap(),
+            FakeGuild::new(2),
+            serde_json::Value::String(("よそのサーバー").to_string()),
+        );
         g.players.push(other.clone());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_review.py:98:8)
         todo!(

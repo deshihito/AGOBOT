@@ -2469,7 +2469,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/autorole.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/autorole.py:12:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2502,7 +2503,7 @@ pub fn settings(guild_id: i64) -> Value {
         } {
             if (value.is_i64() || value.is_u64())
                 && !(value.is_boolean())
-                && !role_ids.contains(&value)
+                && !role_ids.contains(&(value))
             {
                 role_ids.push(value.clone());
             }
@@ -2513,11 +2514,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2531,11 +2530,13 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("include_bots").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "include_bots",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(
+                            &raw,
+                            "include_bots",
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2579,7 +2580,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
             vec![]
         }
     } {
-        if _is_default(role) || {
+        if _is_default(&(serde_json::to_value(&(role)).unwrap())) || {
             let _ = &role;
             false
         } {
@@ -2588,7 +2589,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
         if top.is_some() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/autorole.py:56:12)
         }
-        roles.push(role.clone());
+        roles.push(serde_json::to_value(&(role.clone())).unwrap());
     }
     if limit.is_some() {
         __xlate_slice_vec(&roles, None, Some(limit as i64), None)
@@ -2598,7 +2599,7 @@ pub fn _assignable_roles(guild: &Value, limit: Option<i64>) -> Vec<Value> {
 }
 
 pub fn _resolve_roles(guild: &Value, role_ids: Vec<i64>) -> Vec<Value> {
-    let mut assignable = _assignable_roles(guild, None)
+    let mut assignable = _assignable_roles(guild, { None })
         .iter()
         .map(|role| {
             (
@@ -2823,10 +2824,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -2835,10 +2836,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         .cloned()
         .unwrap_or(serde_json::to_value(&(false)).unwrap())
         && !(__truthy(
-            &(current)
+            &((current)
                 .get("include_bots")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "include_bots")))
-                .clone(),
+                .clone()),
         ))
     {
         return;

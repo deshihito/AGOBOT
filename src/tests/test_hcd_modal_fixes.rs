@@ -2152,7 +2152,7 @@ impl TradeModalPlaceholderTest {
     }
     pub fn test_buy_and_sell_have_placeholders(&mut self) {
         for side in {
-            let __t = (("buy", "sell"));
+            let __t = (("buy".to_string(), "sell".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut modal = TradeModal(__XlateNamespace::new(vec![]), side);
@@ -2203,7 +2203,7 @@ impl ItemAmountModalPlaceholderTest {
     }
     pub fn test_item_and_amount_have_placeholders(&mut self) {
         for action in {
-            let __t = (("buy", "sell", "use"));
+            let __t = (("buy".to_string(), "sell".to_string(), "use".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut modal = ItemAmountModal(__XlateNamespace::new(vec![]), action);
@@ -2215,7 +2215,7 @@ impl ItemAmountModalPlaceholderTest {
         let mut use_modal = ItemAmountModal(__XlateNamespace::new(vec![]), "use");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         for action in {
-            let __t = (("buy", "sell"));
+            let __t = (("buy".to_string(), "sell".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut modal = ItemAmountModal(__XlateNamespace::new(vec![]), action);
@@ -2236,7 +2236,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

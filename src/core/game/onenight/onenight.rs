@@ -11,8 +11,6 @@
 //! 勝敗は「最終的なカード」で判定する。処刑は最多票（同票は全員処刑）。
 //! プレイヤーの中に狼が1人もいない場合は「平和な夜」として村人陣営の勝ち。
 
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -714,7 +712,7 @@ pub const MAX_PLAYERS: i64 = 6;
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut ROLE_INFO = HashMap::from([(WOLF.to_string(), "人狼陣営。仲間の人狼が分かります。正体がばれずに誰か村人側が処刑されれば勝ちです。"), (SEER.to_string(), "村人陣営。プレイヤー1人の役職か、中央のカード2枚を見られます。"), (ROBBER.to_string(), "村人陣営。プレイヤー1人と自分のカードを交換します。勝敗は交換後の役職で決まります。"), (VILLAGER.to_string(), "村人陣営。特別な能力はありません。話し合いで人狼を見つけましょう。")]);
+        let mut ROLE_INFO = serde_json::Value::Object(vec![((WOLF).to_string(), serde_json::to_value(&("人狼陣営。仲間の人狼が分かります。正体がばれずに誰か村人側が処刑されれば勝ちです。")).unwrap()), ((SEER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人の役職か、中央のカード2枚を見られます。")).unwrap()), ((ROBBER).to_string(), serde_json::to_value(&("村人陣営。プレイヤー1人と自分のカードを交換します。勝敗は交換後の役職で決まります。")).unwrap()), ((VILLAGER).to_string(), serde_json::to_value(&("村人陣営。特別な能力はありません。話し合いで人狼を見つけましょう。")).unwrap())].into_iter().collect());
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

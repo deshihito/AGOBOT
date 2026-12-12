@@ -2831,10 +2831,15 @@ impl FakeStore {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
+                Some((
+                    format!("{}", k),
+                    (serde_json::to_value(&(v)).unwrap_or(serde_json::Value::Null)).clone(),
+                ))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -2904,9 +2909,30 @@ impl RankHelpersTest {
     }
     pub fn test_rank_of_fastest(&mut self) {
         let mut rows = vec![
-            HashMap::from([("elapsed".to_string(), 10.0)]),
-            HashMap::from([("elapsed".to_string(), 30.0)]),
-            HashMap::from([("elapsed".to_string(), 60.0)]),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(10.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(30.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(60.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2926,9 +2952,30 @@ impl RankHelpersTest {
     }
     pub fn test_rank_of_slowest(&mut self) {
         let mut rows = vec![
-            HashMap::from([("elapsed".to_string(), 10.0)]),
-            HashMap::from([("elapsed".to_string(), 30.0)]),
-            HashMap::from([("elapsed".to_string(), 60.0)]),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(10.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(30.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(60.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2945,9 +2992,23 @@ impl RankHelpersTest {
     }
     pub fn test_rank_of_skips_broken_rows(&mut self) {
         let mut rows = vec![
-            HashMap::from([("elapsed".to_string(), "abc")]),
-            HashMap::from([("elapsed".to_string(), 10.0)]),
-            "junk".to_string(),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&("abc")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("elapsed").to_string(),
+                    serde_json::to_value(&(10.0)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::String(("junk").to_string()),
             serde_json::Value::Object(vec![].into_iter().collect()),
         ];
         todo!(
@@ -2964,7 +3025,7 @@ impl RankHelpersTest {
                             ("records").to_string(),
                             serde_json::to_value(
                                 &(vec![
-                                    (serde_json::Value::Object(
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -2977,9 +3038,8 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    (serde_json::Value::Object(
+                                    ),
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -2992,9 +3052,8 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    (serde_json::Value::Object(
+                                    ),
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3007,8 +3066,7 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
+                                    ),
                                 ]),
                             )
                             .unwrap(),
@@ -3025,7 +3083,7 @@ impl RankHelpersTest {
                             ("records").to_string(),
                             serde_json::to_value(
                                 &(vec![
-                                    (serde_json::Value::Object(
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3038,9 +3096,8 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    (serde_json::Value::Object(
+                                    ),
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3053,9 +3110,8 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    (serde_json::Value::Object(
+                                    ),
+                                    serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("user_id").to_string(),
@@ -3068,9 +3124,8 @@ impl RankHelpersTest {
                                         ]
                                         .into_iter()
                                         .collect(),
-                                    ))
-                                    .clone(),
-                                    serde_json::to_value(&("junk")).unwrap(),
+                                    ),
+                                    serde_json::Value::String(("junk").to_string()),
                                 ]),
                             )
                             .unwrap(),
@@ -3232,7 +3287,7 @@ impl AnnounceRecordTest {
                                                     ("records").to_string(),
                                                     serde_json::to_value(
                                                         &(vec![
-                                                            (serde_json::Value::Object(
+                                                            serde_json::Value::Object(
                                                                 vec![
                                                                     (
                                                                         ("user_id").to_string(),
@@ -3251,9 +3306,8 @@ impl AnnounceRecordTest {
                                                                 ]
                                                                 .into_iter()
                                                                 .collect(),
-                                                            ))
-                                                            .clone(),
-                                                            (serde_json::Value::Object(
+                                                            ),
+                                                            serde_json::Value::Object(
                                                                 vec![
                                                                     (
                                                                         ("user_id").to_string(),
@@ -3272,8 +3326,7 @@ impl AnnounceRecordTest {
                                                                 ]
                                                                 .into_iter()
                                                                 .collect(),
-                                                            ))
-                                                            .clone(),
+                                                            ),
                                                         ]),
                                                     )
                                                     .unwrap(),
@@ -3298,7 +3351,7 @@ impl AnnounceRecordTest {
                                             vec![(
                                                 ("records").to_string(),
                                                 serde_json::to_value(
-                                                    &(vec![(serde_json::Value::Object(
+                                                    &(vec![serde_json::Value::Object(
                                                         vec![
                                                             (
                                                                 ("user_id").to_string(),
@@ -3313,8 +3366,7 @@ impl AnnounceRecordTest {
                                                         ]
                                                         .into_iter()
                                                         .collect(),
-                                                    ))
-                                                    .clone()]),
+                                                    )]),
                                                 )
                                                 .unwrap(),
                                             )]
@@ -3751,8 +3803,19 @@ impl SokunukeBoardDispatchTest {
         let mut cog = GeneralCog.__new__(GeneralCog);
         cog.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "SokuNukeRta" { sokunuke } else { () }))
-                .unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "SokuNukeRta" {
+                        Some(sokunuke)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut interaction = __XlateNamespace::new(vec![("guild_id".to_string(), serde_json::to_value(&(123)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(456)).unwrap()), ("display_name".to_string(), serde_json::to_value(&("自分")).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap()), ("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_sokunuke_rta_improvements.py:298:8)
@@ -4020,7 +4083,7 @@ impl AnnounceChannelTest {
                                             (
                                                 ("records").to_string(),
                                                 serde_json::to_value(
-                                                    &(vec![(serde_json::Value::Object(
+                                                    &(vec![serde_json::Value::Object(
                                                         vec![
                                                             (
                                                                 ("user_id").to_string(),
@@ -4035,8 +4098,7 @@ impl AnnounceChannelTest {
                                                         ]
                                                         .into_iter()
                                                         .collect(),
-                                                    ))
-                                                    .clone()]),
+                                                    )]),
                                                 )
                                                 .unwrap(),
                                             ),
@@ -4078,7 +4140,19 @@ impl AnnounceChannelTest {
             ),
             (
                 "get_channel".to_string(),
-                serde_json::to_value(&(|cid| if cid == 777 { self.custom } else { () })).unwrap(),
+                serde_json::to_value(
+                    &(|cid| {
+                        if cid == 777 {
+                            Some(self.custom)
+                        } else {
+                            {
+                                let _ = (());
+                                None
+                            }
+                        }
+                    }),
+                )
+                .unwrap(),
             ),
         ]);
         self.member = __XlateNamespace::new(vec![
@@ -4131,16 +4205,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 449,
- "full": 337,
- "partial": 12,
+ "full": 335,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_voicechanger.py:8:0",
@@ -643,6 +643,18 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:19",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_voicechanger.py:193:23",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_voicechanger.py:193:32",

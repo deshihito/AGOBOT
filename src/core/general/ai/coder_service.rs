@@ -752,7 +752,7 @@ pub fn _profile_name() -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "main"
+            "main".to_string()
         }
     }
 }
@@ -801,7 +801,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
                     0 as i64,
                 )
             } else {
-                ""
+                "".to_string()
             };
             continue;
         }
@@ -834,7 +834,10 @@ pub fn _extract_result(stdout: String) -> (String, String) {
     }
     if !(run_dir).is_empty() {
         for name in {
-            let __t = (("implementation_plan.md", "walkthrough.md"));
+            let __t = ((
+                "implementation_plan.md".to_string(),
+                "walkthrough.md".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut path = std::path::PathBuf::from(run_dir).join(&name);
@@ -880,7 +883,7 @@ pub async fn _run_harness(task: String, profile: String, timeout: f64) -> String
         let mut detail = stderr_bytes.decode("utf-8").strip()
             || !(final_text).is_empty()
             || !(format!("exit code {}", process.returncode)).is_empty();
-        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !__v.is_empty() { __v } else { "-" } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
+        __data_logger().warning(&format!("AGO Coder harness failed: status={} returncode={} detail={}", { let __v = (status).clone(); if !__v.is_empty() { __v } else { "-".to_string() } }, process.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
         __xlate_raise(
             "RuntimeError",
             format!("{}", "AGO CODE harness did not complete"),

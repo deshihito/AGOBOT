@@ -922,6 +922,192 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    match __form {
+        "NFC" => __s.nfc().collect(),
+        "NFD" => __s.nfd().collect(),
+        "NFKC" => __s.nfkc().collect(),
+        "NFKD" => __s.nfkd().collect(),
+        _ => __xlate_raise(
+            "ValueError",
+            format!("invalid normalization form {:?}", __form),
+        ),
+    }
+}
+fn __xlate_html_unescape(__s: &str) -> String {
+    fn named(__name: &str) -> Option<&'static str> {
+        Some(match __name {
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
+            _ => return None,
+        })
+    }
+    let mut __out = String::new();
+    let mut __rest = __s;
+    while let Some(__amp) = __rest.find('&') {
+        __out.push_str(&__rest[..__amp]);
+        let __tail = &__rest[__amp + 1..];
+        let __semi = __tail.find(';').filter(|__i| *__i <= 32);
+        match __semi {
+            Some(__i) => {
+                let __ent = &__tail[..__i];
+                let __decoded: Option<String> = if let Some(__num) = __ent.strip_prefix('#') {
+                    let __cp = if let Some(__hex) = __num.strip_prefix(['x', 'X']) {
+                        u32::from_str_radix(__hex, 16).ok()
+                    } else {
+                        __num.parse::<u32>().ok()
+                    };
+                    __cp.and_then(char::from_u32).map(|__c| __c.to_string())
+                } else {
+                    named(__ent).map(|__v| __v.to_string())
+                };
+                match __decoded {
+                    Some(__d) => {
+                        __out.push_str(&__d);
+                        __rest = &__tail[__i + 1..];
+                    }
+                    None => {
+                        __out.push('&');
+                        __rest = __tail;
+                    }
+                }
+            }
+            None => {
+                __out.push('&');
+                __rest = __tail;
+            }
+        }
+    }
+    __out.push_str(__rest);
+    __out
+}
+fn __xlate_html_escape(__s: &str, __quote: bool) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '&' => __out.push_str("&amp;"),
+            '<' => __out.push_str("&lt;"),
+            '>' => __out.push_str("&gt;"),
+            '"' if __quote => __out.push_str("&quot;"),
+            '\'' if __quote => __out.push_str("&#x27;"),
+            _ => __out.push(__c),
+        }
+    }
+    __out
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -1387,7 +1573,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import random (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/shiritori/cog.py:22:0)
+// import unicodedata (mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/shiritori/cog.py:24:0)
 
@@ -1459,10 +1645,11 @@ pub fn is_kana_word(text: String) -> bool {
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .strip(),
+        .trim()
+        .to_string(),
     );
     ((t).chars().count() as i64) >= 2 && t.chars().map(|__c| __c.to_string()).all(|c| { let __cmp_1 = *c; ("ぁ" <= __cmp_1.as_str()) && (__cmp_1.as_str() <= "ゖ") } || *c.as_str() == "ー")
 }
@@ -1475,10 +1662,11 @@ pub fn normalize(text: String) -> String {
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .strip(),
+        .trim()
+        .to_string(),
     )
     .translate(SMALL)
     {
@@ -1510,12 +1698,12 @@ pub fn normalize(text: String) -> String {
 }
 
 pub fn loose(c: String) -> String {
-    unicodedata.normalize(
-        "NFC",
-        unicodedata
-            .normalize("NFD", c)
-            .into_iter()
-            .filter(|ch| !("゙", "゚").contains(&ch))
+    __xlate_unicode_normalize(
+        &"NFC",
+        &__xlate_unicode_normalize(&"NFD", &c)
+            .chars()
+            .map(|__c| __c.to_string())
+            .filter(|ch| !("゙".to_string(), "゚".to_string()).contains(&ch))
             .map(|ch| ch)
             .join(""),
     )
@@ -1608,14 +1796,14 @@ impl ShiritoriGame {
             }
             __items.into_iter()
         }
-        .filter(|uid| !self.out.contains(&uid))
+        .filter(|uid| !self.out.contains(&(uid)))
         .map(|uid| uid)
         .collect::<Vec<_>>()
     }
     pub fn next_player(&mut self) -> Option<Value> {
         let mut alive = self.alive();
         if !(!(alive).is_empty()) {
-            return None;
+            return { None };
         }
         let mut uid = __xlate_index(
             &alive,
@@ -1711,19 +1899,18 @@ impl OdaiShiritori {
                             .as_object()
                             .unwrap()
                             .iter()
-                            .into_iter()
+                            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                            .collect::<Vec<(String, serde_json::Value)>>()
+                            .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, m) = __comp_item.clone();
                                 Some(vec![
                                     serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(
-                                        &(if m.is_some() {
-                                            game_restore.member_ref(m)
-                                        } else {
-                                            ()
-                                        }),
-                                    )
-                                    .unwrap(),
+                                    if m.is_some() {
+                                        game_restore.member_ref(m)
+                                    } else {
+                                        ()
+                                    },
                                 ])
                             })
                             .collect::<Vec<_>>()),
@@ -1746,7 +1933,7 @@ impl OdaiShiritori {
                     ("used").to_string(),
                     serde_json::to_value(
                         &({
-                            let mut __v = g.used.clone();
+                            let mut __v = g.used.iter().cloned().collect::<Vec<_>>();
                             __v.sort();
                             if false {
                                 __v.reverse();
@@ -1763,10 +1950,7 @@ impl OdaiShiritori {
                             .iter()
                             .filter_map(|__comp_item| {
                                 let (uid, word) = __comp_item.clone();
-                                Some(vec![
-                                    serde_json::to_value(&(uid)).unwrap(),
-                                    serde_json::to_value(&(word)).unwrap(),
-                                ])
+                                Some(vec![uid, word])
                             })
                             .collect::<Vec<_>>()),
                     )
@@ -1784,7 +1968,7 @@ impl OdaiShiritori {
             "shiritori".to_string(),
             g.channel_id,
             Some(g.guild_id),
-            &state,
+            &(state),
         );
     }
     // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shiritori/cog.py:362:4)
@@ -1822,11 +2006,20 @@ pub fn main() {
         let mut VOWELS = serde_json::Value::Object(vec![].into_iter().collect());
         for (_vowel, _row) in {
             let __t = ((
-                ("あ", "あかさたなはまやらわがざだばぱ"),
-                ("い", "いきしちにひみりぎじぢびぴ"),
-                ("う", "うくすつぬふむゆるぐずづぶぷゔ"),
-                ("え", "えけせてねへめれげぜでべぺ"),
-                ("お", "おこそとのほもよろをごぞどぼぽ"),
+                (
+                    "あ".to_string(),
+                    "あかさたなはまやらわがざだばぱ".to_string(),
+                ),
+                ("い".to_string(), "いきしちにひみりぎじぢびぴ".to_string()),
+                (
+                    "う".to_string(),
+                    "うくすつぬふむゆるぐずづぶぷゔ".to_string(),
+                ),
+                ("え".to_string(), "えけせてねへめれげぜでべぺ".to_string()),
+                (
+                    "お".to_string(),
+                    "おこそとのほもよろをごぞどぼぽ".to_string(),
+                ),
             ));
             vec![
                 __t.0.clone(),

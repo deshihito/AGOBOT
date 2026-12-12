@@ -2,9 +2,9 @@
  "source": "core/support/earthquake/store.py",
  "from": "python",
  "to": "rust",
- "total": 143,
+ "total": 141,
  "full": 108,
- "partial": 22,
+ "partial": 21,
  "unsupported": [
   {
    "src": "core/support/earthquake/store.py:38:0",
@@ -77,12 +77,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/earthquake/store.py:110:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -157,12 +151,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
-  },
-  {
-   "src": "core/support/earthquake/store.py:115:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/earthquake/store.py:120:16",

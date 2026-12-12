@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 165,
- "full": 141,
- "partial": 14,
+ "full": 142,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_shogi_self_drawn.py:21:0",
@@ -121,12 +121,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_shogi_self_drawn.py:18:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_shogi_self_drawn.py:18:0",

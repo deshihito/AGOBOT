@@ -3522,7 +3522,13 @@ impl RendererBasicsTest {
         );
     }
     pub fn test_panel_png_empty_data_does_not_crash(&mut self) {
-        for sections in (vec![], vec![((), vec![])], vec![("見出し", vec![])]).into_iter() {
+        for sections in (
+            vec![],
+            vec![((), vec![])],
+            vec![("見出し".to_string(), vec![])],
+        )
+            .into_iter()
+        {
             let mut png = render_panel_png();
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         }
@@ -3568,7 +3574,7 @@ impl RendererBasicsTest {
                 )
             })
             .collect::<Vec<_>>();
-        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, None);
+        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, { None });
         let mut closes = buckets
             .iter()
             .map(|bucket| {
@@ -4014,7 +4020,7 @@ impl LotteryImageTest {
                     (
                         ("winners").to_string(),
                         serde_json::to_value(
-                            &(vec![(serde_json::Value::Object(
+                            &(vec![serde_json::Value::Object(
                                 vec![
                                     (
                                         ("user_id").to_string(),
@@ -4028,8 +4034,7 @@ impl LotteryImageTest {
                                 ]
                                 .into_iter()
                                 .collect(),
-                            ))
-                            .clone()]),
+                            )]),
                         )
                         .unwrap(),
                     ),

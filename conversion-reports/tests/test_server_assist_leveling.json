@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 207,
- "full": 161,
- "partial": 22,
+ "full": 163,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_server_assist_leveling.py:9:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_server_assist_leveling.py:32:4",
@@ -229,12 +223,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:193:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_server_assist_leveling.py:208:17",

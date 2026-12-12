@@ -3,26 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 201,
- "full": 172,
- "partial": 18,
+ "full": 173,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_server_assist_warnings_escalation.py:10:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "tests/test_server_assist_warnings_escalation.py:29:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_server_assist_warnings_escalation.py:51:23",
@@ -109,6 +97,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_current` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_server_assist_warnings_escalation.py:29:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": ":0:0",

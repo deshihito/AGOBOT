@@ -21,6 +21,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -2487,11 +2492,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/warnings.py:15:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/warnings.py:15:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/warnings.py:17:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2523,15 +2529,17 @@ pub fn __data__last_warn() -> &'static HashMap<(i64, i64, i64), f64> {
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
-    _locks.clear();
+    {
+        (_locks).as_object_mut().unwrap().clear();
+    };
     __data__last_warn().clear();
 }
 
 pub fn _store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_warnings"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _cache_data() -> Value {
@@ -2540,7 +2548,7 @@ pub async fn _cache_data() -> Value {
             serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub fn _cache_key(guild_id: i64, user_id: i64) -> String {
@@ -2570,11 +2578,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2593,11 +2599,13 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("escalation_enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "escalation_enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(
+                            &raw,
+                            "escalation_enabled",
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2605,23 +2613,21 @@ pub fn settings(guild_id: i64) -> Value {
                 ("escalation_threshold").to_string(),
                 serde_json::to_value(
                     &(if ESCALATION_THRESHOLDS.contains(&threshold) {
-                        threshold
+                        serde_json::to_value(&((threshold).unwrap())).unwrap()
                     } else {
-                        3
+                        serde_json::to_value(&(3)).unwrap()
                     }),
                 )
                 .unwrap(),
             ),
             (
                 ("escalation_action").to_string(),
-                serde_json::to_value(
-                    &(if ESCALATION_ACTIONS.contains(&action) {
-                        action
-                    } else {
-                        "timeout"
-                    }),
-                )
-                .unwrap(),
+                (if ESCALATION_ACTIONS.contains(&action) {
+                    (action).clone()
+                } else {
+                    serde_json::Value::String(("timeout").to_string())
+                })
+                .clone(),
             ),
             (
                 ("escalation_timeout_minutes").to_string(),
@@ -2630,9 +2636,9 @@ pub fn settings(guild_id: i64) -> Value {
                         let __cmp_0 = timeout_minutes;
                         (1 <= __cmp_0) && (__cmp_0 <= 40320)
                     } {
-                        timeout_minutes
+                        serde_json::to_value(&((timeout_minutes).unwrap())).unwrap()
                     } else {
-                        60
+                        serde_json::to_value(&(60)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -2644,26 +2650,26 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub fn escalation_action_for(total: i64, current: &Value) -> Option<String> {
-    if !(__truthy(&__get(&current, "escalation_enabled"))) {
-        return None;
+    if !(__truthy(&(__get(&current, "escalation_enabled")))) {
+        return { None };
     }
     let mut threshold = ({
         let __v = (__get(&current, "escalation_threshold")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            3
+            serde_json::to_value(&(3)).unwrap()
         }
     } as i64);
     if total <= 0 || __pymod(total, threshold) != 0 {
-        return None;
+        return { None };
     }
-    Some(format!("{}", {
+    Some(__str_of(&{
         let __v = (__get(&current, "escalation_action")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            "timeout"
+            serde_json::Value::String(("timeout").to_string())
         }
     }))
 }
@@ -2675,9 +2681,9 @@ pub fn escalation_label(current: &Value) -> String {
     let mut minutes = ({
         let __v = (__get(&current, "escalation_timeout_minutes")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            60
+            serde_json::to_value(&(60)).unwrap()
         }
     } as i64);
     format!("タイムアウト{}分", minutes)
@@ -2691,12 +2697,12 @@ pub async fn apply_escalation(
 ) -> Option<String> {
     let mut action = escalation_action_for(total, current);
     if action.is_none() || guild.is_none() {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: project import `core.member_access` has unresolved symbol(s): get_or_fetch_member (core/support/server_assist/features/warnings.py:118:4)
     let mut member = (get_or_fetch_member(guild, user_id)).await;
     if member.is_none() {
-        return None;
+        return { None };
     }
     let mut me = guild
         .get("me")
@@ -2940,7 +2946,7 @@ impl WarningPanelView {
         };
         __this
             .clone()
-            .add_item(WarningMemberSelect::new(&cog).into_item());
+            .add_item(WarningMemberSelect::new(&(cog)).into_item());
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -2985,7 +2991,7 @@ pub fn register_views(cog: &Value) {
     register_persistent_views(
         cog,
         "警告パネルの永続ビューを登録できませんでした".to_string(),
-        vec![serde_json::to_value(&(WarningPanelView)).unwrap()],
+        vec![WarningPanelView],
     );
 }
 

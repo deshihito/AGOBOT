@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 147,
- "full": 124,
+ "full": 125,
  "partial": 18,
  "unsupported": [
-  {
-   "src": "tools/worldbox_backup.py:24:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "tools/worldbox_backup.py:75:0",
    "node": "Function",

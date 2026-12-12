@@ -3,8 +3,6 @@
 //! 盤面画像化タスク（2026-11-06）: 描画は純関数なので、サイズ・決定性・
 //! 主要状態の描画成功を検証する。実画像の見た目は目視確認に委ねる。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2742,7 +2740,11 @@ impl RenderCacheTest {
         __errs
     }
     pub fn test_producer_called_once_per_key(&mut self) {
-        let mut calls = HashMap::from([("n".to_string(), 0)]);
+        let mut calls = serde_json::Value::Object(
+            vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        );
         fn producer() -> Vec<u8> {
             (calls)
                 .get("n")
@@ -2750,8 +2752,8 @@ impl RenderCacheTest {
                 .clone() += 1;
             vec![112u8, 110u8, 103u8]
         }
-        let mut key = ("test-cache", __XlateObject::new());
-        key = ("test-cache", 1);
+        let mut key = ("test-cache".to_string(), __XlateObject::new());
+        key = ("test-cache".to_string(), 1);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2829,7 +2831,7 @@ impl MinesweeperRenderTest {
             .collect::<Vec<i64>>()
             .iter()
             .map(|_| {
-                let __seq = (vec![("hidden", ())]);
+                let __seq = (vec![("hidden".to_string(), ())]);
                 let __n = (cols).max(0) as usize;
                 __seq
                     .iter()
@@ -2852,8 +2854,8 @@ impl MinesweeperRenderTest {
     }
     pub fn test_deterministic(&mut self) {
         let mut states = self.states(4, 5);
-        states[0 as usize][1 as usize] = ("flag", ());
-        states[1 as usize][2 as usize] = ("open", 3);
+        states[0 as usize][1 as usize] = ("flag".to_string(), ());
+        states[1 as usize][2 as usize] = ("open".to_string(), 3);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2871,9 +2873,9 @@ impl MinesweeperRenderTest {
     }
     pub fn test_end_states_render(&mut self) {
         let mut states = self.states(4, 5);
-        states[0 as usize][0 as usize] = ("exploded", ());
-        states[0 as usize][1 as usize] = ("mine", ());
-        states[2 as usize][2 as usize] = ("open", 0);
+        states[0 as usize][0 as usize] = ("exploded".to_string(), ());
+        states[0 as usize][1 as usize] = ("mine".to_string(), ());
+        states[2 as usize][2 as usize] = ("open".to_string(), 0);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }
@@ -3162,14 +3164,95 @@ impl WirecutRenderTest {
     pub fn players(&mut self, n_slots: i64) -> Vec<Value> {
         let mut slots1 = __xlate_slice_vec(
             &vec![
-                ("cut", 3),
-                ("hidden", "even", ()),
-                ("hidden", (), (5,)),
-                ("hidden", "red", ()),
-                ("cut", 7),
-                ("hidden", (), ()),
-                ("hidden", "odd", (2, 4)),
-                ("hidden", (), ()),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("cut").to_string()),
+                        serde_json::to_value(&(3)).unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        serde_json::Value::String(("even").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        serde_json::to_value(&((serde_json::to_value(&(5)).unwrap(),))).unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        serde_json::Value::String(("red").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("cut").to_string()),
+                        serde_json::to_value(&(7)).unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        serde_json::Value::String(("odd").to_string()),
+                        serde_json::to_value(
+                            &((
+                                serde_json::to_value(&(2)).unwrap(),
+                                serde_json::to_value(&(4)).unwrap(),
+                            )),
+                        )
+                        .unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
             ],
             None,
             Some(n_slots as i64),
@@ -3177,21 +3260,102 @@ impl WirecutRenderTest {
         );
         let mut slots2 = __xlate_slice_vec(
             &vec![
-                ("hidden", (), ()),
-                ("hidden", "odd", ()),
-                ("cut", 3),
-                ("hidden", (), (1,)),
-                ("hidden", (), ()),
-                ("hidden", "even", ()),
-                ("hidden", (), ()),
-                ("cut", 7),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        serde_json::Value::String(("odd").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("cut").to_string()),
+                        serde_json::to_value(&(3)).unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        serde_json::to_value(&((serde_json::to_value(&(1)).unwrap(),))).unwrap(),
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        serde_json::Value::String(("even").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("hidden").to_string()),
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        },
+                    )),
+                )
+                .unwrap(),
+                serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("cut").to_string()),
+                        serde_json::to_value(&(7)).unwrap(),
+                    )),
+                )
+                .unwrap(),
             ],
             None,
             Some(n_slots as i64),
             None,
         );
         vec![
-            (serde_json::Value::Object(
+            serde_json::Value::Object(
                 vec![
                     (
                         ("label").to_string(),
@@ -3204,9 +3368,8 @@ impl WirecutRenderTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
-            (serde_json::Value::Object(
+            ),
+            serde_json::Value::Object(
                 vec![
                     (
                         ("label").to_string(),
@@ -3219,8 +3382,7 @@ impl WirecutRenderTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
+            ),
         ]
     }
     pub fn test_size_and_determinism(&mut self) {
@@ -3247,7 +3409,7 @@ impl WirecutRenderTest {
                             ("slots").to_string(),
                             serde_json::to_value(
                                 &({
-                                    let __seq = (vec![("hidden", (), ())]);
+                                    let __seq = (vec![("hidden".to_string(), (), ())]);
                                     let __n = (25).max(0) as usize;
                                     __seq
                                         .iter()
@@ -3407,7 +3569,7 @@ impl PanelConstructionTest {
         // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons (tests/test_board_image.py:211:8)
         use crate::core::game::minesweeper::minesweeper::MinesweeperBoard;
         for key in {
-            let __t = (("easy", "wide", "expert"));
+            let __t = (("easy".to_string(), "wide".to_string(), "expert".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut panel = cog.BoardPanel(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), self.owner(), MinesweeperBoard::new(key, __XlateRandom::new_seeded(0)));

@@ -2092,11 +2092,11 @@ impl NiconicoUrlKindTest {
     pub fn test_watch_urls(&mut self) {
         for url in {
             let __t = ((
-                "https://www.nicovideo.jp/watch/sm9",
-                "https://www.nicovideo.jp/watch/sm12345678",
-                "https://www.nicovideo.jp/watch/so1234567",
-                "https://www.nicovideo.jp/watch/1234567",
-                "http://www.nicovideo.jp/watch/nm12345",
+                "https://www.nicovideo.jp/watch/sm9".to_string(),
+                "https://www.nicovideo.jp/watch/sm12345678".to_string(),
+                "https://www.nicovideo.jp/watch/so1234567".to_string(),
+                "https://www.nicovideo.jp/watch/1234567".to_string(),
+                "http://www.nicovideo.jp/watch/nm12345".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2141,13 +2141,13 @@ impl NiconicoUrlKindTest {
     pub fn test_non_niconico(&mut self) {
         for url in {
             let __t = ((
-                "https://www.youtube.com/watch?v=abc",
-                "https://soundcloud.com/user/track",
-                "https://www.nicovideo.jp/my",
-                "https://www.nicovideo.jp/watch/",
-                "sm9",
-                "",
-                "キーワード検索",
+                "https://www.youtube.com/watch?v=abc".to_string(),
+                "https://soundcloud.com/user/track".to_string(),
+                "https://www.nicovideo.jp/my".to_string(),
+                "https://www.nicovideo.jp/watch/".to_string(),
+                "sm9".to_string(),
+                "".to_string(),
+                "キーワード検索".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2189,7 +2189,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

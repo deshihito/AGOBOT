@@ -2,7 +2,7 @@
  "source": "core/ads.py",
  "from": "python",
  "to": "rust",
- "total": 272,
+ "total": 271,
  "full": 240,
  "partial": 22,
  "unsupported": [
@@ -13,16 +13,10 @@
    "reason": "unknown function `_kv_factory` (no rule; not defined in this module)"
   },
   {
-   "src": "core/ads.py:93:4",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
    "src": "core/ads.py:95:11",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/ads.py:98:0",

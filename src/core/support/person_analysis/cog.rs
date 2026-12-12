@@ -1113,7 +1113,7 @@ pub fn _started_date(started_at: String) -> String {
                                     if !__v.is_empty() {
                                         __v
                                     } else {
-                                        "不明"
+                                        "不明".to_string()
                                     }
                                 });
                                 None

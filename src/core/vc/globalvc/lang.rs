@@ -312,27 +312,25 @@ pub fn server_locale(guild_id: i64) -> String {
 
 pub fn lang_override(guild_id: i64) -> Option<String> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/vc/globalvc/lang.py:51:4)
-    Some(
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && raw {
-            raw
-        } else {
-            ()
-        },
-    )
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && raw {
+        raw
+    } else {
+        ()
+    }
 }
 
 pub fn effective_filter_lang(guild_id: Option<i64>) -> Option<String> {
     if guild_id.is_none() {
-        return None;
+        return { None };
     }
-    let mut r#override = lang_override(guild_id);
+    let mut r#override = lang_override((guild_id).unwrap());
     if r#override == "all" {
-        return None;
+        return { None };
     }
     if (r#override).is_some() {
         return r#override;
     }
-    Some(server_locale(guild_id))
+    Some(server_locale((guild_id).unwrap()))
 }
 
 pub fn room_visible(room_language: String, filter_lang: Option<String>) -> bool {

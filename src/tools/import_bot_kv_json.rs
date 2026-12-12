@@ -3556,7 +3556,13 @@ pub fn read_snapshot(
                 }
             }
             if item.get("deleted") == true {
-                pending_ops.push((format!("{}", namespace), format!("{}", key), true, ()));
+                pending_ops.push({
+                    let __t = ((format!("{}", namespace), format!("{}", key), true, ()));
+                    (__t.0, __t.1, __t.2, {
+                        let _ = (__t.3);
+                        serde_json::Value::Null
+                    })
+                });
             } else if item.contains(&"value") {
                 pending_ops.push((
                     format!("{}", namespace),

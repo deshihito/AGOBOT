@@ -2494,7 +2494,7 @@ impl ParseMarketOpTest {
     }
     pub fn test_buy_ok(&mut self) {
         let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("id").to_string(),
@@ -2515,7 +2515,7 @@ impl ParseMarketOpTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(op["amountAga"])),
@@ -2526,7 +2526,7 @@ impl ParseMarketOpTest {
     }
     pub fn test_sell_ok_float(&mut self) {
         let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("id").to_string(),
@@ -2547,7 +2547,7 @@ impl ParseMarketOpTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(op["tokenAmount"])),
@@ -2558,7 +2558,7 @@ impl ParseMarketOpTest {
     }
     pub fn test_convert_ok(&mut self) {
         let mut op = crate::core::general::market::worldbox_bridge::parse_market_op(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("id").to_string(),
@@ -2576,7 +2576,7 @@ impl ParseMarketOpTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(op["count"])),
@@ -2623,7 +2623,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
                 None => __XlatePyVal::Null,
@@ -2638,7 +2638,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
                 None => __XlatePyVal::Null,
@@ -2653,7 +2653,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                 None => __XlatePyVal::Null,
@@ -2668,7 +2668,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
@@ -2683,7 +2683,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
@@ -2698,7 +2698,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
                 None => __XlatePyVal::Null,
@@ -2713,7 +2713,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("id").to_string(),
@@ -2734,7 +2734,7 @@ impl ParseMarketOpTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             )) {
                 Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
@@ -2749,7 +2749,7 @@ impl ParseMarketOpTest {
         };
         {
             let __v = match &(crate::core::general::market::worldbox_bridge::parse_market_op(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("id").to_string(),
@@ -2767,7 +2767,7 @@ impl ParseMarketOpTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             )) {
                 Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
                 None => __XlatePyVal::Null,
@@ -3246,8 +3246,10 @@ impl SnapshotAndConvertTest {
         self.tmp.cleanup();
     }
     pub fn test_snapshot_shape(&mut self) {
-        let mut snap =
-            crate::core::general::market::worldbox_bridge::build_snapshot(self.store, None);
+        let mut snap = crate::core::general::market::worldbox_bridge::build_snapshot(
+            &(serde_json::to_value(&(self.store)).unwrap()),
+            { None },
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((snap)
@@ -3333,7 +3335,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

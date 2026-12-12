@@ -2736,11 +2736,11 @@ impl BoardTest {
             "5x5".to_string(),
             "テスト".to_string(),
             vec![
-                serde_json::to_value(&("10001")).unwrap(),
-                serde_json::to_value(&("01010")).unwrap(),
-                serde_json::to_value(&("00100")).unwrap(),
-                serde_json::to_value(&("01010")).unwrap(),
-                serde_json::to_value(&("10001")).unwrap(),
+                serde_json::Value::String(("10001").to_string()),
+                serde_json::Value::String(("01010").to_string()),
+                serde_json::Value::String(("00100").to_string()),
+                serde_json::Value::String(("01010").to_string()),
+                serde_json::Value::String(("10001").to_string()),
             ],
         );
         NonogramBoard::new(puzzle)

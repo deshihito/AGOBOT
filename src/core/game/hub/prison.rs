@@ -43,6 +43,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1237,12 +1242,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("reason").to_string(),
                             serde_json::to_value(
-                                &(format!("{}", {
+                                &(__str_of(&{
                                     let __v = (__get(&entry, "reason")).clone();
                                     if __truthy(&__v) {
-                                        __v
+                                        (__v).clone()
                                     } else {
-                                        ""
+                                        serde_json::Value::String(("").to_string())
                                     }
                                 })),
                             )
@@ -1253,10 +1258,14 @@ pub fn _clean_state(raw: &Value) -> Value {
                     .collect(),
                 );
                 for key in {
-                    let __t = (("since", "cap", "jb_next"));
+                    let __t = ((
+                        "since".to_string(),
+                        "cap".to_string(),
+                        "jb_next".to_string(),
+                    ));
                     vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
                 } {
-                    if (__get(&entry, key).is_string()) {
+                    if (__get(&entry, &key).is_string()) {
                         cleaned[key] = serde_json::to_value(
                             &((entry)
                                 .get(key.as_str())
@@ -1286,7 +1295,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"PRISON_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -1318,7 +1327,7 @@ pub fn shared_store() -> PrisonStore {
         }
         __lock_0.release();
     }
-    __global__shared_store().lock().unwrap().clone().unwrap()
+    (__global__shared_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn format_remaining(seconds: f64) -> String {
@@ -1349,11 +1358,11 @@ pub fn block_message(
     store = if store.is_some() {
         store
     } else {
-        shared_store()
+        Some(shared_store())
     };
     let mut remaining = store.remaining_seconds(format!("{}", user_id), now);
     if remaining <= 0 {
-        return None;
+        return { None };
     }
     Some(format!(
         "🚔 逮捕中です（釈放まであと{}）。マネー系の操作はできません。",

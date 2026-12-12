@@ -2,22 +2,10 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 155,
+ "total": 152,
  "full": 123,
  "partial": 25,
  "unsupported": [
-  {
-   "src": "core/general/omikuji/store.py:53:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
-   "src": "core/general/omikuji/store.py:53:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strftime` has no rule"
-  },
   {
    "src": "core/general/omikuji/store.py:63:21",
    "node": "Call",
@@ -32,12 +20,6 @@
   },
   {
    "src": "core/general/omikuji/store.py:68:37",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/omikuji/store.py:70:23",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
@@ -127,6 +109,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
    "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/general/omikuji/store.py:53:11",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   },
   {
    "src": "core/general/omikuji/store.py:56:0",

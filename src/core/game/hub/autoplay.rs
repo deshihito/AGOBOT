@@ -899,9 +899,9 @@ pub fn d1_endpoint() -> String {
     {
         let __v = (std::env::var(&"D1_ENDPOINT").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            DEFAULT_D1_ENDPOINT
+            DEFAULT_D1_ENDPOINT.to_string()
         }
     }
 }
@@ -949,11 +949,13 @@ impl AutoplayResult {
 }
 
 pub fn _label(action: &Value) -> String {
-    if (action.is_string()) {
-        action
-    } else {
-        serde_json::to_string(&action).unwrap()
-    }
+    __str_of(
+        &(if (action.is_string()) {
+            (action).clone()
+        } else {
+            serde_json::to_value(&(serde_json::to_string(&action).unwrap())).unwrap()
+        }),
+    )
 }
 
 // UNIMPLEMENTED: function `_build_payload` has unannotated parameter(s): state (core/game/hub/autoplay.py:64:0)
@@ -962,7 +964,12 @@ pub fn _extract_answer(data: &Value) -> Value {
     if (data.is_object()) {
         for key in {
             let __t = ((
-                "answers", "results", "answer", "result", "output", "outputs",
+                "answers".to_string(),
+                "results".to_string(),
+                "answer".to_string(),
+                "result".to_string(),
+                "output".to_string(),
+                "outputs".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -976,77 +983,107 @@ pub fn _extract_answer(data: &Value) -> Value {
         } {
             if data.get(&key).is_some() {
                 return _extract_answer(
-                    &(data)
+                    &((data)
                         .get(key.as_str())
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
-                        .clone(),
+                        .clone()),
                 );
             }
         }
         if data.get(QUESTION_KEY).is_some() {
             return _extract_answer(
-                &(data)
+                &((data)
                     .get(QUESTION_KEY)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", QUESTION_KEY)))
-                    .clone(),
+                    .clone()),
             );
         }
         for key in {
-            let __t = (("value", "choice", "text", "content"));
+            let __t = ((
+                "value".to_string(),
+                "choice".to_string(),
+                "text".to_string(),
+                "content".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             if data.get(&key).is_some() {
                 return _extract_answer(
-                    &(data)
+                    &((data)
                         .get(key.as_str())
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
-                        .clone(),
+                        .clone()),
                 );
             }
         }
         if __len(&data) == 1 {
             return _extract_answer(
-                iter(data.as_object().unwrap().values())
-                    .into_iter()
-                    .next()
-                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
+                iter(
+                    data.as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>(),
+                )
+                .into_iter()
+                .next()
+                .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
             );
         }
-        return ();
+        return {
+            let _ = (());
+            serde_json::Value::Null
+        };
     }
     if (data.is_array()) {
-        return if __truthy(&data) {
+        return (if __truthy(&(data)) {
             _extract_answer(
-                &(data)
+                &((data)
                     .get((0) as usize)
                     .unwrap_or_else(|| {
                         __xlate_raise("IndexError", "list index out of range".to_string())
                     })
-                    .clone(),
+                    .clone()),
             )
         } else {
-            ()
-        };
+            {
+                let _ = (());
+                serde_json::Value::Null
+            }
+        })
+        .unwrap();
     }
-    data.clone()
+    (data).clone()
 }
 
 pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     if answer.is_none() || (answer.is_boolean()) {
-        return (false, ());
+        return (false, {
+            let _ = (());
+            serde_json::Value::Null
+        });
     }
     let mut labels = legal_actions
         .iter()
-        .map(|a| _label(&*a))
+        .map(|a| _label(&(*a)))
         .collect::<Vec<_>>();
     if (answer.is_i64() || answer.is_u64()) {
-        return if {
-            let __cmp_0 = answer;
-            (0 <= __cmp_0) && (__cmp_0 < ((legal_actions).len() as i64))
-        } {
-            (true, __xlate_index(&legal_actions, answer as i64))
-        } else {
-            (false, ())
+        return {
+            let __t = (if {
+                let __cmp_0 = answer;
+                (0 <= __cmp_0) && (__cmp_0 < ((legal_actions).len() as i64))
+            } {
+                (true, __xlate_index(&legal_actions, answer as i64))
+            } else {
+                {
+                    let __t = ((false, ()));
+                    (__t.0, {
+                        let _ = (__t.1);
+                        serde_json::Value::Null
+                    })
+                }
+            });
+            (__t.0, (__t.1).unwrap())
         };
     }
     let mut text = {
@@ -1059,7 +1096,7 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
     }
     .trim()
     .to_string();
-    if labels.contains(&text) {
+    if labels.contains(&(text)) {
         return (
             true,
             __xlate_index(&legal_actions, {
@@ -1106,7 +1143,10 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
             __xlate_index(&legal_actions, __xlate_parse_int(&head) as i64),
         );
     }
-    (false, ())
+    (false, {
+        let _ = (());
+        serde_json::Value::Null
+    })
 }
 
 // UNIMPLEMENTED: function `_ask_d1` has unannotated parameter(s): payload (core/game/hub/autoplay.py:113:0)
@@ -1120,7 +1160,7 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
             let __try_res_3 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                     let mut choice = fallback(legal_actions.iter().cloned().collect::<Vec<_>>());
-                    if legal_actions.contains(&choice) {
+                    if legal_actions.contains(&(choice)) {
                         return Some(choice);
                     }
                     None
@@ -1168,8 +1208,8 @@ pub fn _fallback(legal_actions: Vec<Value>, fallback: &Value) -> Value {
                 return __v;
             }
         }
-    } else if fallback.is_some() && legal_actions.contains(&fallback) {
-        return fallback.clone();
+    } else if fallback.is_some() && legal_actions.contains(&((fallback).clone())) {
+        return (fallback).clone();
     }
     __xlate_with_global_random(|__r| __r.choice(&legal_actions.iter().cloned().collect::<Vec<_>>()))
 }

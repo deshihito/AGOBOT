@@ -1029,7 +1029,7 @@ impl YotsubaGame {
                     if !__v.is_empty() {
                         __v
                     } else {
-                        ""
+                        "".to_string()
                     }
                 })
                 .trim()
@@ -1054,9 +1054,9 @@ impl YotsubaGame {
     }
     pub fn current_board_owner(&mut self) -> Option<i64> {
         if self.solve_index >= ((self.solve_order).len() as i64) {
-            return None;
+            return { None };
         }
-        Some(self.solve_order[self.solve_index as usize])
+        self.solve_order[self.solve_index as usize]
     }
     pub fn finished(&mut self) -> bool {
         self.current_board_owner().is_none()
@@ -1071,17 +1071,18 @@ impl YotsubaGame {
     }
     pub fn place(&mut self, solver_id: i64, card_index: i64, rotation: i64) -> Option<Value> {
         let mut owner = self.current_board_owner();
-        if owner.is_none() || solver_id == owner || !self.players.contains(&solver_id) {
-            return None;
+        if owner.is_none() || solver_id == owner || !self.players.contains(&(solver_id)) {
+            return { None };
         }
-        if !self.available_cards().contains(&card_index) || !(0, 1, 2, 3).contains(&rotation) {
-            return None;
+        if !self.available_cards().contains(&(card_index)) || !(0, 1, 2, 3).contains(&rotation) {
+            return { None };
         }
         {
             self.used.insert(card_index);
         };
-        self.placements.insert(owner, (card_index, rotation));
-        let mut result = self.score_board(owner);
+        self.placements
+            .insert((owner).unwrap(), (card_index, rotation));
+        let mut result = self.score_board((owner).unwrap());
         self.solve_index += 1;
         Some(serde_json::Value::Object(
             vec![

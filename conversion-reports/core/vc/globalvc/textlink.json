@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 116,
- "full": 81,
+ "full": 80,
  "partial": 19,
  "unsupported": [
   {
@@ -89,6 +89,12 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_restore_text_links` has unannotated parameter(s): bot"
+  },
+  {
+   "src": "core/vc/globalvc/textlink.py:142:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `remove` has no rule"
   },
   {
    "src": "core/vc/globalvc/textlink.py:144:16",

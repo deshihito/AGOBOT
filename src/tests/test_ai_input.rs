@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 fn __len(v: &serde_json::Value) -> i64 {
@@ -2286,9 +2284,7 @@ impl AiInputTest {
             .unwrap(),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (has_image_attachment(vec![serde_json::to_value(&(image)).unwrap()])),
-            ),
+            __XlatePyVal::Bool((has_image_attachment(vec![image]))),
             self.__base.long_message,
             None,
         );
@@ -2359,8 +2355,8 @@ impl AiInputTest {
                                     ("input_modalities").to_string(),
                                     serde_json::to_value(
                                         &(vec![
-                                            serde_json::to_value(&("text")).unwrap(),
-                                            serde_json::to_value(&("image")).unwrap(),
+                                            serde_json::Value::String(("text").to_string()),
+                                            serde_json::Value::String(("image").to_string()),
                                         ]),
                                     )
                                     .unwrap(),
@@ -2380,22 +2376,18 @@ impl AiInputTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (supports_images(
-                    "apinex".to_string(),
-                    "free/gemini-3.8-flash".to_string(),
-                    None,
-                )),
+                (supports_images("apinex".to_string(), "free/gemini-3.8-flash".to_string(), {
+                    None
+                })),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (supports_images(
-                    "apinex".to_string(),
-                    "free/muse-spark-1.3".to_string(),
-                    None,
-                )),
+                (supports_images("apinex".to_string(), "free/muse-spark-1.3".to_string(), {
+                    None
+                })),
             ),
             self.__base.long_message,
             None,
@@ -2405,7 +2397,14 @@ impl AiInputTest {
                 (supports_images(
                     "kiosapi".to_string(),
                     "claude-example".to_string(),
-                    Some(HashMap::from([("id".to_string(), "claude-example")])),
+                    Some(serde_json::Value::Object(
+                        vec![(
+                            ("id").to_string(),
+                            serde_json::to_value(&("claude-example")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
                 )),
             ),
             self.__base.long_message,

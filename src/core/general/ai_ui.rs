@@ -2413,14 +2413,14 @@ impl AIDefaultSelect {
         __this.user_id = user_id;
         __this.model_ids = models
             .iter()
-            .filter(|model| __truthy(&__get(&**model, "id")))
+            .filter(|model| __truthy(&(__get(&**model, "id"))))
             .map(|model| __str_of(&__get(&*model, "id")))
             .collect::<std::collections::HashSet<_>>();
         __this.page = page;
         let mut current = {
             let __v = (crate::core::general::ai::ai_preferences::get_model(user_id)).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 crate::core::general::ai::ai_deepai_code::default_prefixed_model()
             }
@@ -2440,15 +2440,15 @@ impl AIDefaultSelect {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                     .clone(),
             );
-            let mut label = format!("{}", {
+            let mut label = __str_of(&{
                 let __v = (__get(&model, "name")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    model_id
+                    serde_json::to_value(&(model_id)).unwrap()
                 }
             });
-            if __truthy(&__get(&model, "requires_training_optin")) {
+            if __truthy(&(__get(&model, "requires_training_optin"))) {
                 label.push_str("（同意が必要）");
             }
             options.push(__XlateSelectOption::new(
@@ -2754,7 +2754,7 @@ impl AIDefaultView {
         let mut current = {
             let __v = (crate::core::general::ai::ai_preferences::get_model(self.user_id)).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 crate::core::general::ai::ai_deepai_code::default_prefixed_model()
             }
@@ -3010,9 +3010,9 @@ impl ReasoningView {
                 (crate::core::general::ai::ai_preferences::get_reasoning_effort(self.user_id))
                     .clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                "モデルの既定値"
+                "モデルの既定値".to_string()
             }
         };
         __XlateEmbed::new(

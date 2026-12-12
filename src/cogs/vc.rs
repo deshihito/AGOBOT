@@ -584,17 +584,26 @@ pub async fn setup(bot: __XlateBot) {
 
 pub fn main() {
     let mut _FEATURE_SETUPS = (
-        ("music", crate::core::vc::music::entry::setup),
-        ("voice", crate::core::vc::voice_entry::setup),
-        ("global_vc", crate::core::vc::globalvc::entry::setup),
-        ("rec", crate::core::vc::rec::entry::setup),
-        ("saito", crate::core::vc::saito::setup),
+        ("music".to_string(), crate::core::vc::music::entry::setup),
+        ("voice".to_string(), crate::core::vc::voice_entry::setup),
         (
-            "transcription",
+            "global_vc".to_string(),
+            crate::core::vc::globalvc::entry::setup,
+        ),
+        ("rec".to_string(), crate::core::vc::rec::entry::setup),
+        ("saito".to_string(), crate::core::vc::saito::setup),
+        (
+            "transcription".to_string(),
             crate::core::vc::transcription::entry::setup,
         ),
-        ("voicechanger", crate::core::vc::voicechanger::entry::setup),
-        ("karaoke", crate::core::vc::karaoke::entry::setup),
-        ("radio", crate::core::vc::radio::setup),
+        (
+            "voicechanger".to_string(),
+            crate::core::vc::voicechanger::entry::setup,
+        ),
+        (
+            "karaoke".to_string(),
+            crate::core::vc::karaoke::entry::setup,
+        ),
+        ("radio".to_string(), crate::core::vc::radio::setup),
     );
 }

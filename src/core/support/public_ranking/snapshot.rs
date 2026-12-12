@@ -34,6 +34,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -342,7 +347,7 @@ impl __XlateLogger {
 
 // typing import (Any, Iterable, Mapping, Optional) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/public_ranking/snapshot.py:26:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -443,9 +448,9 @@ pub fn _rta_entries(rows: Vec<Value>, names: HashMap<i64, String>) -> Vec<Value>
                                 let __v =
                                     (names.get(&_as_int(__get(&*r, "user_id"))).cloned()).clone();
                                 if __v.is_some() {
-                                    __v
+                                    __v.unwrap()
                                 } else {
-                                    ""
+                                    "".to_string()
                                 }
                             })),
                         )
@@ -487,9 +492,12 @@ pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<V
                         ("completed_at").to_string(),
                         serde_json::to_value(
                             &(if (completed_at.is_string()) {
-                                completed_at
+                                (completed_at).clone()
                             } else {
-                                ()
+                                {
+                                    let _ = (());
+                                    serde_json::Value::Null
+                                }
                             }),
                         )
                         .unwrap(),
@@ -539,9 +547,12 @@ pub fn pool_rta_boards(
                         ("completed_at").to_string(),
                         serde_json::to_value(
                             &(if (completed_at.is_string()) {
-                                completed_at
+                                (completed_at).clone()
                             } else {
-                                ()
+                                {
+                                    let _ = (());
+                                    serde_json::Value::Null
+                                }
                             }),
                         )
                         .unwrap(),
@@ -560,12 +571,12 @@ pub fn pool_rta_boards(
         let mut elapsed = _as_int(__get(&item, "elapsed_ms"));
         (
             if slowest { -elapsed } else { elapsed },
-            format!("{}", {
+            __str_of(&{
                 let __v = (__get(&item, "completed_at")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    ""
+                    serde_json::Value::String(("").to_string())
                 }
             }),
             _as_int(__get(&item, "user_id")),
@@ -607,9 +618,9 @@ pub fn _rta_board_entries(
                             let __v =
                                 (names.get(&_as_int(__get(&row, "user_id"))).cloned()).clone();
                             if __v.is_some() {
-                                __v
+                                __v.unwrap()
                             } else {
-                                ""
+                                "".to_string()
                             }
                         })),
                     )
@@ -623,9 +634,12 @@ pub fn _rta_board_entries(
                     ("at").to_string(),
                     serde_json::to_value(
                         &(if (__get(&row, "completed_at").is_string()) {
-                            __get(&row, "completed_at")
+                            (__get(&row, "completed_at")).clone()
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            }
                         }),
                     )
                     .unwrap(),
@@ -633,12 +647,12 @@ pub fn _rta_board_entries(
                 (
                     ("service").to_string(),
                     serde_json::to_value(
-                        &(format!("{}", {
+                        &(__str_of(&{
                             let __v = (__get(&row, "service")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                service
+                                serde_json::to_value(&(service)).unwrap()
                             }
                         })),
                     )
@@ -665,28 +679,45 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
         let mut info = {
             let __v = (guild_info.get(&_as_int(__get(&row, "guild_id"))).cloned()).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
         };
-        let mut name = format!("{}", info.get("name") || !("").is_empty());
+        let mut name = __str_of(&{
+            let __v = (__get(&info, "name")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        });
         if !(!(name).is_empty()) {
             continue;
         }
-        let mut icon = info.get("icon");
+        let mut icon = __get(&info, "icon");
         entries.push(serde_json::Value::Object(
             vec![
                 (("name").to_string(), serde_json::to_value(&(name)).unwrap()),
                 (
                     ("icon").to_string(),
                     serde_json::to_value(
-                        &(if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                            && icon
-                        {
-                            icon
+                        &(if __truthy(
+                            &({
+                                let __v = (icon.is_string()).clone();
+                                if __v {
+                                    (icon).clone()
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        ) {
+                            (icon).clone()
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            }
                         }),
                     )
                     .unwrap(),
@@ -777,12 +808,12 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
     } {
         let mut boards: HashMap<String, Vec<Value>> = HashMap::new();
         for (slowest, key) in {
-            let __t = (((false, "fast"), (true, "slow")));
+            let __t = (((false, "fast".to_string()), (true, "slow".to_string())));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/public_ranking/snapshot.py:323:12)
         }
-        rta_boards.insert(event_type, boards);
+        rta_boards.insert(event_type.to_string(), boards);
     }
     let (mut server_boards, mut server_guild_info) = (_collect_server_boards(bot)).await;
     let mut user_ids: Vec<i64> = vec![];
@@ -817,8 +848,15 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
 
 pub async fn write_snapshot(bot: &Value, kv: Option<KVStore>) -> Value {
     let mut snapshot = (collect_snapshot(bot)).await;
-    let mut store = (kv).is_some() || KVStore(NAMESPACE);
-    (store.set(SNAPSHOT_KEY, snapshot)).await;
+    let mut store = {
+        let __v = (kv).clone();
+        if __v.is_some() {
+            __v.unwrap()
+        } else {
+            todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+        }
+    };
+    (store.set(SNAPSHOT_KEY.to_string(), &(snapshot), true)).await;
     snapshot
 }
 

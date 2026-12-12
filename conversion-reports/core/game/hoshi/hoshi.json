@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 531,
- "full": 502,
- "partial": 24,
+ "full": 504,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/hoshi/hoshi.py:138:4",
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `flip` return type annotation has no Rust equivalent"
-  },
-  {
-   "src": "core/game/hoshi/hoshi.py:163:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `choice` has no rule"
   },
   {
    "src": "core/game/hoshi/hoshi.py:168:12",
@@ -55,12 +49,6 @@
    "node": "Call",
    "rule": "py-stdlib-random",
    "reason": "unseeded Random seeded from time/pid; CPython uses OS entropy"
-  },
-  {
-   "src": "core/game/hoshi/hoshi.py:28:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/game/hoshi/hoshi.py:27:48",

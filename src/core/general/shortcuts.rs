@@ -2848,15 +2848,15 @@ impl ShortcutManagerView {
             })
             .collect::<Vec<_>>();
         let mut description = (if (notice).is_some() {
-            notice + "\n\n"
+            (notice + "\n\n").map(|__x| serde_json::to_value(&(__x)).unwrap())
         } else {
-            ""
+            Some(serde_json::Value::String(("").to_string()))
         }) + ({
             let __v = (lines.join("\n")).clone();
             if !__v.is_empty() {
                 __v
             } else {
-                "登録はありません。"
+                "登録はありません。".to_string()
             }
         });
         description += format!(

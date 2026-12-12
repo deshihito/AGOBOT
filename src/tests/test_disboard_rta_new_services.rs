@@ -2513,12 +2513,18 @@ impl DicoallDetectionTest {
             (),
             DicoallDetectionTest::DESCRIPTION,
             (
-                ("🔗 クイックリンク", "Botの使い方 | サーバーページ"),
                 (
-                    "📅 次回の更新可能時間",
+                    ("🔗 クイックリンク").to_string(),
+                    ("Botの使い方 | サーバーページ").to_string(),
+                ),
+                (
+                    ("📅 次回の更新可能時間").to_string(),
                     format!("<t:{}:R>", (due.timestamp() as i64)),
                 ),
-                ("サブスク案内", "自動UPサブスクを見る"),
+                (
+                    "サブスク案内".to_string(),
+                    "自動UPサブスクを見る".to_string(),
+                ),
             ),
             123,
         ));
@@ -2542,19 +2548,16 @@ impl DicoallDetectionTest {
         let mut embeds = vec![__XlateNamespace::new(vec![(
             "fields".to_string(),
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(__XlateNamespace::new(vec![
-                        (
-                            "name".to_string(),
-                            serde_json::to_value(&("📅 次回の更新可能時間")).unwrap(),
-                        ),
-                        (
-                            "value".to_string(),
-                            serde_json::to_value(&("<t:1000000000:R>")).unwrap(),
-                        ),
-                    ])),
-                )
-                .unwrap()]),
+                &(vec![__XlateNamespace::new(vec![
+                    (
+                        "name".to_string(),
+                        serde_json::to_value(&("📅 次回の更新可能時間")).unwrap(),
+                    ),
+                    (
+                        "value".to_string(),
+                        serde_json::to_value(&("<t:1000000000:R>")).unwrap(),
+                    ),
+                ])]),
             )
             .unwrap(),
         )])];

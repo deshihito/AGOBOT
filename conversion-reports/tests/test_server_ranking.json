@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 787,
- "full": 695,
- "partial": 32,
+ "full": 703,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_server_ranking.py:16:0",
@@ -501,55 +501,7 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_server_ranking.py:223:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:225:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:227:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:229:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:249:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:251:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:253:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:283:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_ranking.py:284:12",
+   "src": "tests/test_server_ranking.py:232:16",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

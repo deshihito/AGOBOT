@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 197,
- "full": 153,
- "partial": 10,
+ "full": 155,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_api_fast_html.py:12:0",
@@ -249,12 +249,6 @@
    "reason": "return type of `cursor` inferred as `_FakeCursor`"
   },
   {
-   "src": "tests/test_api_fast_html.py:72:44",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_api_fast_html.py:88:16",
    "node": "SetComp",
    "rule": "py-setcomp",
@@ -265,12 +259,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:67:7",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

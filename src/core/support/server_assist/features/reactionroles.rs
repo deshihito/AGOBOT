@@ -2625,7 +2625,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/reactionroles.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/reactionroles.py:14:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2644,14 +2645,16 @@ pub fn settings(guild_id: i64) -> Value {
         for (emoji, role_id) in raw_mappings.as_object().unwrap().iter() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/reactionroles.py:36:12)
             let mut emoji_text = format!("{}", emoji).trim().to_string();
-            if {
-                let __v = (emoji_text).clone();
-                if !__v.is_empty() {
-                    role_int > 0
-                } else {
-                    __v
-                }
-            } {
+            if __truthy(
+                &({
+                    let __v = (emoji_text).clone();
+                    if !__v.is_empty() {
+                        serde_json::to_value(&(role_int > 0)).unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 mappings.insert(emoji_text, role_int);
             }
         }
@@ -2661,11 +2664,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2674,9 +2675,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
                     {
-                        __get(&raw, "channel_id")
+                        (__get(&raw, "channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2686,9 +2690,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (__get(&raw, "message_id").is_i64() || __get(&raw, "message_id").is_u64())
                     {
-                        __get(&raw, "message_id")
+                        (__get(&raw, "message_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2726,7 +2733,7 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }) {
         token = token.trim().to_string();
@@ -2739,7 +2746,10 @@ pub fn parse_mappings(value: String) -> HashMap<String, i64> {
             if token.contains(":") {
                 ":"
             } else {
-                ()
+                {
+                    let _ = (());
+                    None
+                }
             }
         };
         if separator.is_none() {
@@ -2807,7 +2817,7 @@ pub fn _emoji(value: String) -> Value {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
-                                return Some(value);
+                                return Some(serde_json::to_value(&(value)).unwrap());
                                 None
                             },
                         ));
@@ -2839,10 +2849,10 @@ pub fn _emoji(value: String) -> Value {
 
 pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
     let mut channel = if __truthy(
-        &(current)
+        &((current)
             .get("channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
-            .clone(),
+            .clone()),
     ) {
         guild.get_channel(
             (current)
@@ -2860,7 +2870,7 @@ pub async fn _target_message(guild: &Value, current: &Value) -> Option<Value> {
             .clone()
             .is_none()
     {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:85:4)
     unreachable!();
@@ -2892,8 +2902,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
         let __v = (__get_or(
             &current,
             "mappings",
-            serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                .unwrap(),
+            serde_json::Value::Object(vec![].into_iter().collect()),
         ));
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {
@@ -2919,7 +2928,7 @@ pub async fn apply_reactions(guild: &Value, current: &Value) -> i64 {
 pub async fn _member(guild: &Value, user_id: i64) -> Option<Value> {
     let mut member = guild.get_member(user_id);
     if member.is_some() {
-        return Some(member);
+        return member;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/reactionroles.py:112:4)
     unreachable!();
@@ -3006,10 +3015,10 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("message_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "message_id")))
@@ -3037,7 +3046,7 @@ pub async fn _toggle(cog: &Value, payload: &Value, adding: bool) {
             .get("mappings")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mappings")))
             .clone(),
-        format!(
+        &format!(
             "{}",
             payload
                 .get("emoji")

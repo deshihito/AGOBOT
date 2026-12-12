@@ -43,6 +43,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -742,7 +747,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("scrap", "scrap"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("scrap").to_string()),
+                                serde_json::Value::String(("scrap").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -752,9 +763,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("gold_scrap", 1, 15, true),
-                                ("metal_piece", 1, 25, false),
-                                ("scrap", 1, 60, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("gold_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("metal_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -767,7 +802,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("scrap", "metal_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("scrap").to_string()),
+                                serde_json::Value::String(("metal_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -777,10 +818,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_piece", 1, 35, false),
-                                ("metal_piece", 1, 35, false),
-                                ("scrap", 1, 25, false),
-                                ("gold_scrap", 1, 5, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("metal_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("gold_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -793,7 +866,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("scrap", "circuit_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("scrap").to_string()),
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -803,10 +882,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_piece", 1, 45, false),
-                                ("metal_piece", 1, 30, false),
-                                ("scrap", 1, 15, false),
-                                ("precision_parts", 1, 10, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(45)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("metal_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -819,7 +930,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("scrap", "gold_scrap"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("scrap").to_string()),
+                                serde_json::Value::String(("gold_scrap").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -829,9 +946,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("metal_piece", 1, 60, false),
-                                ("scrap", 1, 30, false),
-                                ("gold_scrap", 1, 10, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("metal_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(60)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("gold_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -844,7 +985,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("metal_piece", "metal_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("metal_piece").to_string()),
+                                serde_json::Value::String(("metal_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -854,9 +1001,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_piece", 1, 65, false),
-                                ("alloy_plate", 1, 5, true),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("alloy_plate").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -869,7 +1040,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("circuit_piece", "circuit_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -879,9 +1056,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_board", 1, 65, false),
-                                ("precision_parts", 1, 5, true),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_board").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -894,7 +1095,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("alloy_plate", "alloy_plate"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("alloy_plate").to_string()),
+                                serde_json::Value::String(("alloy_plate").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -904,9 +1111,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("reinforced_frame", 1, 65, false),
-                                ("reinforced_alloy", 1, 5, true),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -919,7 +1150,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("circuit_board", "circuit_board"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("circuit_board").to_string()),
+                                serde_json::Value::String(("circuit_board").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -929,9 +1166,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("precision_parts", 1, 65, false),
-                                ("reinforced_alloy", 1, 5, true),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -944,7 +1205,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_alloy", "reinforced_alloy"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -954,9 +1221,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("reinforced_frame", 1, 65, false),
-                                ("mystery_crystal", 1, 5, true),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -969,7 +1260,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("precision_parts", "precision_parts"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("precision_parts").to_string()),
+                                serde_json::Value::String(("precision_parts").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -979,9 +1276,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("mystery_crystal", 1, 10, true),
-                                ("precision_parts", 1, 40, false),
-                                ("scrap", 1, 50, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(50)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -994,7 +1315,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_frame", "reinforced_frame"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_frame").to_string()),
+                                serde_json::Value::String(("reinforced_frame").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1004,9 +1331,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 25, true),
-                                ("reinforced_frame", 1, 45, false),
-                                ("scrap", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(45)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1019,7 +1370,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("metal_piece", "circuit_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("metal_piece").to_string()),
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1029,10 +1386,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_board", 1, 40, false),
-                                ("circuit_piece", 1, 30, false),
-                                ("alloy_plate", 1, 15, true),
-                                ("scrap", 1, 15, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_board").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("alloy_plate").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1045,7 +1434,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("metal_piece", "gold_scrap"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("metal_piece").to_string()),
+                                serde_json::Value::String(("gold_scrap").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1055,9 +1450,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("circuit_piece", 1, 40, false),
-                                ("metal_piece", 1, 40, false),
-                                ("gold_scrap", 1, 20, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("metal_piece").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("gold_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1070,7 +1489,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("alloy_plate", "metal_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("alloy_plate").to_string()),
+                                serde_json::Value::String(("metal_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1080,9 +1505,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("reinforced_frame", 1, 40, false),
-                                ("alloy_plate", 1, 35, false),
-                                ("reinforced_alloy", 1, 25, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("alloy_plate").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1095,7 +1544,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("alloy_plate", "circuit_board"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("alloy_plate").to_string()),
+                                serde_json::Value::String(("circuit_board").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1105,10 +1560,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("reinforced_frame", 1, 35, false),
-                                ("precision_parts", 1, 30, false),
-                                ("reinforced_alloy", 1, 20, true),
-                                ("scrap", 1, 15, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1121,7 +1608,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("circuit_board", "circuit_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("circuit_board").to_string()),
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1131,10 +1624,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("precision_parts", 1, 40, false),
-                                ("circuit_board", 1, 30, false),
-                                ("reinforced_alloy", 1, 20, true),
-                                ("scrap", 1, 10, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_board").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1147,7 +1672,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("precision_parts", "circuit_board"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("precision_parts").to_string()),
+                                serde_json::Value::String(("circuit_board").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1157,10 +1688,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("computing_unit", 1, 45, false),
-                                ("precision_parts", 1, 30, false),
-                                ("circuit_board", 1, 15, false),
-                                ("mystery_crystal", 1, 10, true),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("computing_unit").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(45)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("circuit_board").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1173,7 +1736,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_alloy", "metal_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                                serde_json::Value::String(("metal_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1183,11 +1752,51 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("reinforced_frame", 1, 45, false),
-                                ("reinforced_alloy", 1, 25, false),
-                                ("alloy_plate", 1, 15, false),
-                                ("mystery_crystal", 1, 5, true),
-                                ("scrap", 1, 10, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(45)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("alloy_plate").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1200,7 +1809,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_alloy", "circuit_piece"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                                serde_json::Value::String(("circuit_piece").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1210,11 +1825,51 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("precision_parts", 1, 30, false),
-                                ("reinforced_alloy", 1, 35, false),
-                                ("reinforced_frame", 1, 20, false),
-                                ("mystery_crystal", 1, 5, true),
-                                ("scrap", 1, 10, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1227,7 +1882,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_frame", "precision_parts"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_frame").to_string()),
+                                serde_json::Value::String(("precision_parts").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1237,9 +1898,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 15, true),
-                                ("reinforced_frame", 1, 45, false),
-                                ("precision_parts", 1, 40, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(45)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1252,7 +1937,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("reinforced_frame", "reinforced_alloy"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("reinforced_frame").to_string()),
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1262,9 +1953,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 25, true),
-                                ("reinforced_frame", 1, 40, false),
-                                ("reinforced_alloy", 1, 35, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_frame").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1277,7 +1992,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("mystery_crystal", "reinforced_alloy"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("mystery_crystal").to_string()),
+                                serde_json::Value::String(("reinforced_alloy").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1287,9 +2008,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 30, true),
-                                ("reinforced_alloy", 1, 50, false),
-                                ("mystery_crystal", 1, 20, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("reinforced_alloy").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(50)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1302,7 +2047,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("mystery_crystal", "precision_parts"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("mystery_crystal").to_string()),
+                                serde_json::Value::String(("precision_parts").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1312,9 +2063,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 10, true),
-                                ("precision_parts", 1, 65, false),
-                                ("mystery_crystal", 1, 25, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("precision_parts").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(65)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(25)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1327,7 +2102,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("gold_scrap", "gold_scrap"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("gold_scrap").to_string()),
+                                serde_json::Value::String(("gold_scrap").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1337,10 +2118,42 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("platinum_scrap", 1, 3, true),
-                                ("gold_scrap", 1, 17, false),
-                                ("mystery_crystal", 1, 10, true),
-                                ("scrap", 1, 50, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("platinum_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(3)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("gold_scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(17)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(10)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(50)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1353,7 +2166,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("mystery_crystal", "mystery_crystal"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("mystery_crystal").to_string()),
+                                serde_json::Value::String(("mystery_crystal").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1363,9 +2182,33 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("ago_core", 1, 5, true),
-                                ("mystery_crystal", 1, 15, false),
-                                ("scrap", 1, 80, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(5)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("mystery_crystal").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(15)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("scrap").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(80)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1378,7 +2221,13 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                 vec![
                     (
                         ("inputs").to_string(),
-                        serde_json::to_value(&(("computing_unit", "ago_core"))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::Value::String(("computing_unit").to_string()),
+                                serde_json::Value::String(("ago_core").to_string()),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("hidden").to_string(),
@@ -1388,9 +2237,35 @@ pub fn __data_RECIPES() -> &'static Vec<Value> {
                         ("outcomes").to_string(),
                         serde_json::to_value(
                             &((
-                                ("enhanced_ago_core", 1, 20, true),
-                                ("ago_core", 1, 50, false),
-                                ("computing_unit", 1, 30, false),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(
+                                            ("enhanced_ago_core").to_string(),
+                                        ),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(20)).unwrap(),
+                                        serde_json::to_value(&(true)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("ago_core").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(50)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::Value::String(("computing_unit").to_string()),
+                                        serde_json::to_value(&(1)).unwrap(),
+                                        serde_json::to_value(&(30)).unwrap(),
+                                        serde_json::to_value(&(false)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             )),
                         )
                         .unwrap(),
@@ -1421,10 +2296,10 @@ pub fn public_recipes() -> Vec<Value> {
         .cloned()
         .filter(|recipe| {
             !(__truthy(
-                &(recipe)
+                &((recipe)
                     .get("hidden")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
-                    .clone(),
+                    .clone()),
             ))
         })
         .map(|recipe| recipe)
@@ -1439,10 +2314,10 @@ pub fn hidden_recipes() -> Vec<Value> {
         .cloned()
         .filter(|recipe| {
             __truthy(
-                &(recipe)
+                &((recipe)
                     .get("hidden")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hidden")))
-                    .clone(),
+                    .clone()),
             )
         })
         .map(|recipe| recipe)
@@ -1452,7 +2327,13 @@ pub fn hidden_recipes() -> Vec<Value> {
 }
 
 pub fn craftable_item_ids() -> HashSet<String> {
-    let mut ids: HashSet<String> = std::collections::HashSet::new();
+    let mut ids: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
     for recipe in __data_RECIPES() {
         ids.extend(
             (recipe)
@@ -1543,7 +2424,7 @@ pub fn roll_outcome(recipe: &Value, rng: __XlateRandom, rare_boost: f64) -> (Str
     .get((-1) as usize)
     .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
     .clone();
-    (item_id, count)
+    (__str_of(&(item_id)), count)
 }
 
 pub fn consume_inputs(
@@ -1605,11 +2486,11 @@ pub fn execute_craft(
     }
     consume_inputs(store, user_id, item_a, item_b, now);
     let (mut item_id, mut count) = roll_outcome(
-        recipe,
+        &(serde_json::to_value(&(recipe)).unwrap()),
         {
             let __v = (rng).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 __XlateRandom::new_unseeded()
             }

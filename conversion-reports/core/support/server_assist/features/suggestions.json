@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 285,
- "full": 257,
+ "full": 260,
  "partial": 14,
  "unsupported": [
   {
@@ -16,31 +16,13 @@
    "src": "core/support/server_assist/features/suggestions.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:13:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:40:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:47:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/suggestions.py:55:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/suggestions.py:100:4",

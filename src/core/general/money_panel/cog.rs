@@ -1442,12 +1442,12 @@ pub fn __data_CATEGORIES() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            ("home", "概要"),
-            ("market", "市場（交換）"),
-            ("items", "アイテム"),
-            ("craft", "合成・工房（生産）"),
-            ("play", "あそぶ"),
-            ("more", "その他"),
+            ("home".to_string(), "概要".to_string()),
+            ("market".to_string(), "市場（交換）".to_string()),
+            ("items".to_string(), "アイテム".to_string()),
+            ("craft".to_string(), "合成・工房（生産）".to_string()),
+            ("play".to_string(), "あそぶ".to_string()),
+            ("more".to_string(), "その他".to_string()),
         )
     })
 }
@@ -1493,7 +1493,7 @@ pub fn __data__BANNER_EMOJI_RE() -> &'static __XlatePattern {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(MoneyPanelCog::new(bot, (), (), (), None).__xlate_cog_meta())
+        __bot.add_cog(MoneyPanelCog::new(bot, (), (), (), { None }).__xlate_cog_meta())
     };
 }
 

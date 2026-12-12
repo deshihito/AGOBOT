@@ -630,7 +630,7 @@ impl ModelGateway {
         if (std::env::var(&"AGO_HARNESS_FAKE_MODEL").ok()).is_some() {
             self.client = FakeDeepAIClient::new();
         } else {
-            self.client = DeepAIClient::new(None, 120.0);
+            self.client = DeepAIClient::new({ None }, 120.0);
         }
         Self {
             _tokens: HashMap::new(),
@@ -658,7 +658,10 @@ impl ModelGateway {
             __l.acquire();
             __l
         };
-        self._tokens.remove(&token).unwrap_or(());
+        self._tokens.remove(&token).map(|__v| Some(__v)).unwrap_or({
+            let _ = (());
+            None
+        });
         __lock_1.release();
     }
     pub fn valid(&self, token: Option<String>) -> bool {
@@ -675,7 +678,7 @@ impl ModelGateway {
     }
     pub fn job_id_for(&self, token: Option<String>) -> Option<String> {
         if !((token).is_some()) {
-            return None;
+            return { None };
         }
         let __lock_3 = {
             let __l = self._lock;

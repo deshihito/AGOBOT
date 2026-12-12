@@ -900,7 +900,35 @@ pub fn __global__emoji_font_cache() -> &'static std::sync::Mutex<()> {
     DATA.get_or_init(|| std::sync::Mutex::new(None))
 }
 
-// UNIMPLEMENTED: return type of `_emoji_font` cannot be determined uniquely from its return statements (core/support/server_analytics/render.py:46:0)
+pub fn _emoji_font() -> Option<bool> {
+    if __global__emoji_font_cache()
+        .lock()
+        .unwrap()
+        .clone()
+        .is_none()
+    {
+        *__global__emoji_font_cache().lock().unwrap() = false;
+        // project import `core.support` resolved via crate::
+        let mut path = crate::core::support::data_paths::repo_root()
+            .join("assets")
+            .join("fonts")
+            .join("NotoColorEmoji.ttf");
+        if path.is_file() {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_emoji_font_cache) escape into enclosing scope (core/support/server_analytics/render.py:55:12)
+        }
+    }
+    {
+        let _ = ({
+            let __v = (__global__emoji_font_cache().lock().unwrap().clone()).clone();
+            if false {
+                __v
+            } else {
+                ()
+            }
+        });
+        None
+    }
+}
 
 // UNIMPLEMENTED: function `_draw_emoji_key` has unannotated parameter(s): img, draw (core/support/server_analytics/render.py:63:0)
 
@@ -1044,7 +1072,10 @@ pub fn _started_text(started_at: String) -> String {
 // UNIMPLEMENTED: function `_draw_header` has unannotated parameter(s): draw (core/support/server_analytics/render.py:121:0)
 
 pub fn render_overview_png(data: OverviewImage) -> Vec<u8> {
-    let mut key = ("server_analytics_overview", _overview_version(data));
+    let mut key = (
+        "server_analytics_overview".to_string(),
+        _overview_version(data),
+    );
     render_cached(key, || _draw_overview(data))
 }
 
@@ -1168,7 +1199,10 @@ pub fn _draw_overview(data: OverviewImage) -> Vec<u8> {
 // UNIMPLEMENTED: function `_draw_lists` has unannotated parameter(s): draw, img (core/support/server_analytics/render.py:296:0)
 
 pub fn render_heatmap_png(data: HeatmapImage) -> Vec<u8> {
-    let mut key = ("server_analytics_heatmap", _heatmap_version(data));
+    let mut key = (
+        "server_analytics_heatmap".to_string(),
+        _heatmap_version(data),
+    );
     render_cached(key, || _draw_heatmap(data))
 }
 
@@ -1215,7 +1249,7 @@ pub fn _draw_heatmap(data: HeatmapImage) -> Vec<u8> {
     ];
     let mut y = _draw_header(
         draw,
-        "サーバー分析 ヒートマップ".to_string(),
+        ("サーバー分析 ヒートマップ").to_string(),
         data.server_name,
         subtexts,
     );

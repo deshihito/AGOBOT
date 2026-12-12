@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 35,
- "full": 23,
+ "full": 24,
  "partial": 3,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/support/worldbox/link_panel.py:30:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "core/support/worldbox/link_panel.py:51:0",

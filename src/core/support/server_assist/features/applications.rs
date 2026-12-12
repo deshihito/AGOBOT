@@ -2486,11 +2486,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/applications.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/applications.py:14:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/applications.py:16:0)
+pub use crate::core::support::storage::KVStore;
 
 pub const KEY: &str = "applications";
 
@@ -2526,9 +2527,15 @@ pub fn __data__last_apply() -> &'static HashMap<(i64, i64), f64> {
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
-    _review_locks.clear();
-    _dm_locks.clear();
-    _apply_locks.clear();
+    {
+        (_review_locks).as_object_mut().unwrap().clear();
+    };
+    {
+        (_dm_locks).as_object_mut().unwrap().clear();
+    };
+    {
+        (_apply_locks).as_object_mut().unwrap().clear();
+    };
     __data__last_apply().clear();
 }
 
@@ -2540,9 +2547,9 @@ pub fn reset_cache() {
 
 pub fn _store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_applications"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _cache_data() -> Value {
@@ -2551,7 +2558,7 @@ pub async fn _cache_data() -> Value {
             serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _put_entry(message_id: i64, entry: &Value) {
@@ -2563,6 +2570,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
     (_store().set(
         key,
         serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        false,
     ))
     .await;
 }
@@ -2574,11 +2582,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2588,9 +2594,12 @@ pub fn settings(guild_id: i64) -> Value {
                     &(if (__get(&raw, "panel_channel_id").is_i64()
                         || __get(&raw, "panel_channel_id").is_u64())
                     {
-                        __get(&raw, "panel_channel_id")
+                        (__get(&raw, "panel_channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2601,9 +2610,12 @@ pub fn settings(guild_id: i64) -> Value {
                     &(if (__get(&raw, "review_channel_id").is_i64()
                         || __get(&raw, "review_channel_id").is_u64())
                     {
-                        __get(&raw, "review_channel_id")
+                        (__get(&raw, "review_channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2615,16 +2627,34 @@ pub fn settings(guild_id: i64) -> Value {
 }
 
 pub fn _status_label(status: String) -> String {
-    __str_of(&__get_or(
-        &HashMap::from([
-            ("pending".to_string(), "審査中"),
-            ("accepted".to_string(), "承認"),
-            ("denied".to_string(), "不承認"),
-            ("on_hold".to_string(), "保留"),
-        ]),
-        status,
-        serde_json::to_value(&(status)).unwrap(),
-    ))
+    __str_of(
+        &(__get_or(
+            &serde_json::Value::Object(
+                vec![
+                    (
+                        ("pending").to_string(),
+                        serde_json::to_value(&("審査中")).unwrap(),
+                    ),
+                    (
+                        ("accepted").to_string(),
+                        serde_json::to_value(&("承認")).unwrap(),
+                    ),
+                    (
+                        ("denied").to_string(),
+                        serde_json::to_value(&("不承認")).unwrap(),
+                    ),
+                    (
+                        ("on_hold").to_string(),
+                        serde_json::to_value(&("保留")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            &status,
+            serde_json::to_value(&(status)).unwrap(),
+        )),
+    )
 }
 
 pub fn build_panel_embed() -> __XlateEmbed {
@@ -2645,12 +2675,12 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
     embed.add_field(
         "名前 / 呼び名".to_string(),
         __xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "name")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    "未記入"
+                    serde_json::Value::String(("未記入").to_string())
                 }
             }),
             None,
@@ -2662,12 +2692,12 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
     embed.add_field(
         "応募理由".to_string(),
         __xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "reason")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    "未記入"
+                    serde_json::Value::String(("未記入").to_string())
                 }
             }),
             None,
@@ -2679,12 +2709,12 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
     embed.add_field(
         "経験・得意なこと".to_string(),
         __xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "experience")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    "未記入"
+                    serde_json::Value::String(("未記入").to_string())
                 }
             }),
             None,
@@ -2695,17 +2725,17 @@ pub fn build_application_embed(entry: &Value) -> __XlateEmbed {
     );
     embed.add_field(
         "状態".to_string(),
-        _status_label(format!("{}", {
+        _status_label(__str_of(&{
             let __v = (__get(&entry, "status")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                "pending"
+                serde_json::Value::String(("pending").to_string())
             }
         })),
         true,
     );
-    if __truthy(&__get(&entry, "decided_by")) {
+    if __truthy(&(__get(&entry, "decided_by"))) {
         embed.add_field(
             "判定者".to_string(),
             format!(
@@ -2927,10 +2957,7 @@ pub fn register_views(cog: &Value) {
     register_persistent_views(
         cog,
         "応募フォームの永続ビューを登録できませんでした".to_string(),
-        vec![
-            serde_json::to_value(&(ApplicationPanelView)).unwrap(),
-            serde_json::to_value(&(ApplicationReviewView)).unwrap(),
-        ],
+        vec![ApplicationPanelView, ApplicationReviewView],
     );
 }
 

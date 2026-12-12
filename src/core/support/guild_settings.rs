@@ -363,7 +363,7 @@ impl __XlateLogger {
 
 // typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/guild_settings.py:25:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -374,9 +374,8 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
-#[derive(Debug)]
 pub struct GuildSettings {
-    pub kv: Option<Value>,
+    pub kv: KVStore,
     pub _data: Value,
     pub _loaded: bool,
     pub _loaded_at: Option<f64>,
@@ -387,7 +386,15 @@ pub struct GuildSettings {
 impl GuildSettings {
     pub fn new(kv: Option<KVStore>) -> Self {
         let mut __this = Self {
-            kv: None,
+            kv: crate::core::support::storage::KVStore::new(
+                String::new(),
+                serde_json::Value::Null,
+                None,
+                0.0f64,
+                0.0f64,
+                0.0f64,
+                false,
+            ),
             _data: serde_json::Value::Null,
             _loaded: false,
             _loaded_at: None,
@@ -395,7 +402,14 @@ impl GuildSettings {
             _update_locks: serde_json::Value::Null,
             reload_interval: 0.0f64,
         };
-        __this.kv = Some(serde_json::to_value(&((kv).is_some() || KVStore(NAMESPACE))).unwrap());
+        __this.kv = {
+            let __v = (kv).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        };
         __this._data = serde_json::to_value(
             &({
                 let _ = &__this;
@@ -432,31 +446,43 @@ impl GuildSettings {
         __get_or(
             &__get_or(
                 &self._data,
-                format!("{}", guild_id),
-                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                    .unwrap(),
+                &format!("{}", guild_id),
+                serde_json::Value::Object(vec![].into_iter().collect()),
             ),
-            section,
-            serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                .unwrap(),
+            &section,
+            serde_json::Value::Object(vec![].into_iter().collect()),
         )
         .clone()
     }
     pub fn all_sections(&mut self, section: String) -> Value {
-        self._data
-            .as_object()
-            .unwrap()
-            .iter()
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (guild_id, sections) = __comp_item.clone();
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                    Some((guild_id, copy.deepcopy(sections[section])))
-                } else {
-                    None
-                }
-            })
-            .collect::<std::collections::HashMap<_, _>>()
+        serde_json::Value::Object(
+            self._data
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (guild_id, sections) = __comp_item.clone();
+                    if (__get(&sections, &section).is_object()) {
+                        Some((
+                            guild_id,
+                            ((sections)
+                                .get(section.as_str())
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", section.as_str()))
+                                })
+                                .clone()
+                                .clone())
+                            .clone(),
+                        ))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
     }
     pub async fn _read_latest(&mut self, key: String) -> Value {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_settings.py:94:8)
@@ -469,9 +495,8 @@ impl GuildSettings {
         if latest
             != __get_or(
                 &self._data,
-                key,
-                serde_json::to_value(&(serde_json::Value::Object(vec![].into_iter().collect())))
-                    .unwrap(),
+                &key,
+                serde_json::Value::Object(vec![].into_iter().collect()),
             )
         {
             __data_logger().info(&format!(
@@ -490,7 +515,7 @@ impl GuildSettings {
     ) -> Value {
         (self.ensure_loaded()).await;
         let mut key = format!("{}", guild_id);
-        let mut lock = __get(&self._update_locks, key);
+        let mut lock = __get(&self._update_locks, &key);
         if lock.is_none() {
             // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (core/support/guild_settings.py:121:12)
         }
@@ -508,7 +533,7 @@ pub fn get_store() -> GuildSettings {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(GuildSettings::new(None));
     }
-    __global__store().lock().unwrap().clone().unwrap()
+    (__global__store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn set_store(store: Option<GuildSettings>) {
@@ -578,17 +603,19 @@ pub fn weather_settings(guild_id: i64) -> Value {
     let mut raw = get_store().get(guild_id, WEATHER_SECTION.to_string());
     let mut result =
         serde_json::to_value(&(__data_WEATHER_DEFAULTS())).unwrap_or(serde_json::Value::Null);
-    if {
-        let __v = (__get(&raw, "default_area").is_string()).clone();
-        if __v {
-            (raw)
-                .get("default_area")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area")))
-                .clone()
-        } else {
-            __v
-        }
-    } {
+    if __truthy(
+        &({
+            let __v = (__get(&raw, "default_area").is_string()).clone();
+            if __v {
+                (raw)
+                    .get("default_area")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "default_area")))
+                    .clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         result["default_area"] = serde_json::to_value(
             &((raw)
                 .get("default_area")
@@ -615,17 +642,19 @@ pub fn weather_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    if {
-        let __v = (__get(&raw, "post_time").is_string()).clone();
-        if __v {
-            (raw)
-                .get("post_time")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time")))
-                .clone()
-        } else {
-            __v
-        }
-    } {
+    if __truthy(
+        &({
+            let __v = (__get(&raw, "post_time").is_string()).clone();
+            if __v {
+                (raw)
+                    .get("post_time")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "post_time")))
+                    .clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         result["post_time"] = serde_json::to_value(
             &((raw)
                 .get("post_time")
@@ -634,17 +663,19 @@ pub fn weather_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    if {
-        let __v = (__get(&raw, "posted_date").is_string()).clone();
-        if __v {
-            (raw)
-                .get("posted_date")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date")))
-                .clone()
-        } else {
-            __v
-        }
-    } {
+    if __truthy(
+        &({
+            let __v = (__get(&raw, "posted_date").is_string()).clone();
+            if __v {
+                (raw)
+                    .get("posted_date")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "posted_date")))
+                    .clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         result["posted_date"] = serde_json::to_value(
             &((raw)
                 .get("posted_date")
@@ -675,7 +706,8 @@ pub fn __data_NEWS_DEFAULTS() -> &'static Value {
                 ),
                 (
                     ("feeds").to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&("top")).unwrap()])).unwrap(),
+                    serde_json::to_value(&(vec![serde_json::Value::String(("top").to_string())]))
+                        .unwrap(),
                 ),
                 (
                     ("seen").to_string(),
@@ -770,12 +802,16 @@ pub fn news_settings(guild_id: i64) -> Value {
             __items.into_iter()
         }
         .filter(|key| {
-            let __v = (key.is_string()).clone();
-            if __v {
-                key
-            } else {
-                __v
-            }
+            __truthy(
+                &({
+                    let __v = (key.is_string()).clone();
+                    if __v {
+                        key
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            )
         })
         .map(|key| key)
         .collect::<Vec<_>>();
@@ -803,12 +839,16 @@ pub fn news_settings(guild_id: i64) -> Value {
                     __items.into_iter()
                 }
                 .filter(|link| {
-                    let __v = (link.is_string()).clone();
-                    if __v {
-                        link
-                    } else {
-                        __v
-                    }
+                    __truthy(
+                        &({
+                            let __v = (link.is_string()).clone();
+                            if __v {
+                                link
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }),
+                    )
                 })
                 .map(|link| link)
                 .collect::<Vec<_>>(),
@@ -845,7 +885,7 @@ pub fn news_settings(guild_id: i64) -> Value {
             if (name.is_string())
                 && name.strip()
                 && (url.is_string())
-                && url.startswith(("https://", "http://"))
+                && url.startswith(("https://".to_string(), "http://".to_string()))
             {
                 cleaned_feeds.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("url").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap())].into_iter().collect()));
             }
@@ -875,12 +915,16 @@ pub fn news_settings(guild_id: i64) -> Value {
                     __items.into_iter()
                 }
                 .filter(|link| {
-                    let __v = (link.is_string()).clone();
-                    if __v {
-                        link
-                    } else {
-                        __v
-                    }
+                    __truthy(
+                        &({
+                            let __v = (link.is_string()).clone();
+                            if __v {
+                                link
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }),
+                    )
                 })
                 .map(|link| link)
                 .collect::<Vec<_>>(),
@@ -911,12 +955,16 @@ pub fn news_settings(guild_id: i64) -> Value {
                     __items.into_iter()
                 }
                 .filter(|u| {
-                    let __v = (u.is_string()).clone();
-                    if __v {
-                        u
-                    } else {
-                        __v
-                    }
+                    __truthy(
+                        &({
+                            let __v = (u.is_string()).clone();
+                            if __v {
+                                u
+                            } else {
+                                serde_json::to_value(&(__v)).unwrap()
+                            }
+                        }),
+                    )
                 })
                 .map(|u| u)
                 .collect::<Vec<_>>(),

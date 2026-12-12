@@ -4741,17 +4741,16 @@ impl FakeTable {
             rows.push(dict(self._values));
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(self._values)).unwrap()]))
-                    .unwrap(),
+                serde_json::to_value(&(vec![(self._values).unwrap()])).unwrap(),
             )]);
         }
         if self._action.as_str() == "upsert" {
             let mut keys = {
                 let __v = (self._on_conflict).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
-                    ""
+                    serde_json::Value::String(("").to_string())
                 }
             }
             .split(",")
@@ -4770,16 +4769,14 @@ impl FakeTable {
                     }
                     return __XlateNamespace::new(vec![(
                         "data".to_string(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap()]))
-                            .unwrap(),
+                        serde_json::to_value(&(vec![row])).unwrap(),
                     )]);
                 }
             }
             rows.push(dict(self._values));
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(self._values)).unwrap()]))
-                    .unwrap(),
+                serde_json::to_value(&(vec![(self._values).unwrap()])).unwrap(),
             )]);
         }
         if self._action.as_str() == "update" {

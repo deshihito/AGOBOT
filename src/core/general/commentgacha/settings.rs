@@ -184,7 +184,7 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
             if (item.is_boolean()) || !(item.is_i64() || item.is_u64()) {
                 continue;
             }
-            if !result.contains(&item) {
+            if !result.contains(&(item)) {
                 result.push(item.clone());
             }
             if ((result).len() as i64) >= MAX_BLOCKED_CHANNELS {
@@ -204,7 +204,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
         enabled = true;
     }
     let mut cooldown = __get(&raw, "cooldown_seconds");
-    if (cooldown.is_boolean()) || !__data_COOLDOWN_PRESETS().contains(&cooldown) {
+    if (cooldown.is_boolean()) || !__data_COOLDOWN_PRESETS().contains(&(cooldown)) {
         cooldown = DEFAULT_COOLDOWN_SECONDS;
     }
     serde_json::Value::Object(

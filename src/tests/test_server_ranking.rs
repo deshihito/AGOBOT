@@ -2930,7 +2930,7 @@ impl ScoringTest {
             .collect(),
         ));
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &snap,
+            &(snap),
             "today".to_string(),
             __data_TODAY(),
         );
@@ -2964,7 +2964,7 @@ impl ScoringTest {
                 serde_json::to_value(&(_day(1, (), ()))).unwrap();
         }
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &_snapshot(days),
+            &(_snapshot(days)),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -2987,7 +2987,7 @@ impl ScoringTest {
                 serde_json::to_value(&(_day(1, (), ()))).unwrap();
         }
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &_snapshot(days),
+            &(_snapshot(days)),
             "month".to_string(),
             __data_TODAY(),
         );
@@ -3018,7 +3018,7 @@ impl ScoringTest {
             .collect(),
         ));
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &snap,
+            &(snap),
             "today".to_string(),
             __data_TODAY(),
         );
@@ -3075,7 +3075,7 @@ impl ScoringTest {
             .collect(),
         ));
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &snap,
+            &(snap),
             "today".to_string(),
             __data_TODAY(),
         );
@@ -3132,7 +3132,7 @@ impl ScoringTest {
             .collect(),
         );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &_snapshot(days),
+            &(_snapshot(days)),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -3167,7 +3167,7 @@ impl ScoringTest {
             .collect(),
         );
         let mut agg = crate::core::general::server_ranking::scoring::aggregate_guild(
-            &_snapshot(days),
+            &(_snapshot(days)),
             "week".to_string(),
             __data_TODAY(),
         );
@@ -3310,7 +3310,7 @@ impl BuildRowsTest {
     }
     pub fn test_order_tiebreak_and_zero_exclusion(&mut self) {
         let mut rows = crate::core::general::server_ranking::scoring::build_rows(
-            &self._snapshots(),
+            &(self._snapshots()),
             "today".to_string(),
             __data_TODAY(),
             (),
@@ -3364,7 +3364,7 @@ impl BuildRowsTest {
     }
     pub fn test_opted_out_excluded(&mut self) {
         let mut rows = crate::core::general::server_ranking::scoring::build_rows(
-            &self._snapshots(),
+            &(self._snapshots()),
             "today".to_string(),
             __data_TODAY(),
             std::collections::HashSet::from([300]),
@@ -3395,7 +3395,7 @@ impl BuildRowsTest {
     }
     pub fn test_rival_info(&mut self) {
         let mut rows = crate::core::general::server_ranking::scoring::build_rows(
-            &self._snapshots(),
+            &(self._snapshots()),
             "today".to_string(),
             __data_TODAY(),
             (),
@@ -3426,7 +3426,7 @@ impl BuildRowsTest {
     }
     pub fn test_paginate(&mut self) {
         let mut rows = crate::core::general::server_ranking::scoring::build_rows(
-            &self._snapshots(),
+            &(self._snapshots()),
             "today".to_string(),
             __data_TODAY(),
             (),
@@ -3689,62 +3689,121 @@ impl BoardRenderTest {
     }
     pub fn test_render_with_and_without_icons(&mut self) {
         let mut rows = vec![
-            HashMap::from([
-                ("guild_id".to_string(), 1),
-                ("points".to_string(), 1937),
-                ("messages".to_string(), 1011),
-                ("vc_seconds".to_string(), 8 * 3600 + 47 * 60),
-                ("actives".to_string(), 64),
-                ("rank".to_string(), 1),
-            ]),
-            HashMap::from([
-                ("guild_id".to_string(), 2),
-                ("points".to_string(), 1899),
-                ("messages".to_string(), 626),
-                ("vc_seconds".to_string(), 23 * 3600),
-                ("actives".to_string(), 58),
-                ("rank".to_string(), 2),
-            ]),
-            HashMap::from([
-                ("guild_id".to_string(), 3),
-                ("points".to_string(), 1771),
-                ("messages".to_string(), 493),
-                ("vc_seconds".to_string(), 35 * 3600),
-                ("actives".to_string(), 20),
-                ("rank".to_string(), 3),
-            ]),
-            HashMap::from([
-                ("guild_id".to_string(), 4),
-                ("points".to_string(), 976),
-                ("messages".to_string(), 672),
-                ("vc_seconds".to_string(), 3 * 3600),
-                ("actives".to_string(), 21),
-                ("rank".to_string(), 4),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(1)).unwrap(),
+                    ),
+                    (
+                        ("points").to_string(),
+                        serde_json::to_value(&(1937)).unwrap(),
+                    ),
+                    (
+                        ("messages").to_string(),
+                        serde_json::to_value(&(1011)).unwrap(),
+                    ),
+                    (
+                        ("vc_seconds").to_string(),
+                        serde_json::to_value(&(8 * 3600 + 47 * 60)).unwrap(),
+                    ),
+                    (
+                        ("actives").to_string(),
+                        serde_json::to_value(&(64)).unwrap(),
+                    ),
+                    (("rank").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(2)).unwrap(),
+                    ),
+                    (
+                        ("points").to_string(),
+                        serde_json::to_value(&(1899)).unwrap(),
+                    ),
+                    (
+                        ("messages").to_string(),
+                        serde_json::to_value(&(626)).unwrap(),
+                    ),
+                    (
+                        ("vc_seconds").to_string(),
+                        serde_json::to_value(&(23 * 3600)).unwrap(),
+                    ),
+                    (
+                        ("actives").to_string(),
+                        serde_json::to_value(&(58)).unwrap(),
+                    ),
+                    (("rank").to_string(), serde_json::to_value(&(2)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(3)).unwrap(),
+                    ),
+                    (
+                        ("points").to_string(),
+                        serde_json::to_value(&(1771)).unwrap(),
+                    ),
+                    (
+                        ("messages").to_string(),
+                        serde_json::to_value(&(493)).unwrap(),
+                    ),
+                    (
+                        ("vc_seconds").to_string(),
+                        serde_json::to_value(&(35 * 3600)).unwrap(),
+                    ),
+                    (
+                        ("actives").to_string(),
+                        serde_json::to_value(&(20)).unwrap(),
+                    ),
+                    (("rank").to_string(), serde_json::to_value(&(3)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("guild_id").to_string(),
+                        serde_json::to_value(&(4)).unwrap(),
+                    ),
+                    (
+                        ("points").to_string(),
+                        serde_json::to_value(&(976)).unwrap(),
+                    ),
+                    (
+                        ("messages").to_string(),
+                        serde_json::to_value(&(672)).unwrap(),
+                    ),
+                    (
+                        ("vc_seconds").to_string(),
+                        serde_json::to_value(&(3 * 3600)).unwrap(),
+                    ),
+                    (
+                        ("actives").to_string(),
+                        serde_json::to_value(&(21)).unwrap(),
+                    ),
+                    (("rank").to_string(), serde_json::to_value(&(4)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
-        let mut names = serde_json::Value::Object(
-            vec![
-                (
-                    (1).to_string(),
-                    serde_json::to_value(&("maison de vacancier#QS")).unwrap(),
-                ),
-                (
-                    (2).to_string(),
-                    serde_json::to_value(&("暇人の雑談広場")).unwrap(),
-                ),
-                (
-                    (3).to_string(),
-                    serde_json::to_value(&("うどんの広場(完全招待制)")).unwrap(),
-                ),
-                (
-                    (4).to_string(),
-                    serde_json::to_value(&(("とても長いサーバー名").repeat((6).max(0) as usize)))
-                        .unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        );
+        let mut names = HashMap::from([
+            (1, ("maison de vacancier#QS").to_string()),
+            (2, ("暇人の雑談広場").to_string()),
+            (3, ("うどんの広場(完全招待制)").to_string()),
+            (4, ("とても長いサーバー名").repeat((6).max(0) as usize)),
+        ]);
         let mut png = render_board_png(rows);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_cmp(
@@ -3803,25 +3862,61 @@ impl SnapshotServersTest {
     }
     pub fn test_build_snapshot_includes_servers(&mut self) {
         // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:247:8)
-        let mut boards = HashMap::from([(
-            "today".to_string(),
-            vec![
-                HashMap::from([
-                    ("guild_id".to_string(), 10),
-                    ("points".to_string(), 100),
-                    ("actives".to_string(), 5),
-                    ("messages".to_string(), 80),
-                    ("vc_seconds".to_string(), 600),
-                ]),
-                HashMap::from([
-                    ("guild_id".to_string(), 20),
-                    ("points".to_string(), 50),
-                    ("actives".to_string(), 2),
-                    ("messages".to_string(), 40),
-                    ("vc_seconds".to_string(), 0),
-                ]),
-            ],
-        )]);
+        let mut boards = serde_json::Value::Object(
+            vec![(
+                ("today").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("guild_id").to_string(),
+                                    serde_json::to_value(&(10)).unwrap(),
+                                ),
+                                (
+                                    ("points").to_string(),
+                                    serde_json::to_value(&(100)).unwrap(),
+                                ),
+                                (("actives").to_string(), serde_json::to_value(&(5)).unwrap()),
+                                (
+                                    ("messages").to_string(),
+                                    serde_json::to_value(&(80)).unwrap(),
+                                ),
+                                (
+                                    ("vc_seconds").to_string(),
+                                    serde_json::to_value(&(600)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("guild_id").to_string(),
+                                    serde_json::to_value(&(20)).unwrap(),
+                                ),
+                                (("points").to_string(), serde_json::to_value(&(50)).unwrap()),
+                                (("actives").to_string(), serde_json::to_value(&(2)).unwrap()),
+                                (
+                                    ("messages").to_string(),
+                                    serde_json::to_value(&(40)).unwrap(),
+                                ),
+                                (
+                                    ("vc_seconds").to_string(),
+                                    serde_json::to_value(&(0)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut info = serde_json::Value::Object(
             vec![
                 (
@@ -3908,16 +4003,36 @@ impl SnapshotServersTest {
     }
     pub fn test_unknown_guild_dropped(&mut self) {
         // UNIMPLEMENTED: project import `core.support.public_ranking.snapshot` has unresolved symbol(s): build_snapshot (tests/test_server_ranking.py:281:8)
-        let mut boards = HashMap::from([(
-            "today".to_string(),
-            vec![HashMap::from([
-                ("guild_id".to_string(), 99),
-                ("points".to_string(), 10),
-                ("actives".to_string(), 1),
-                ("messages".to_string(), 5),
-                ("vc_seconds".to_string(), 0),
-            ])],
-        )]);
+        let mut boards = serde_json::Value::Object(
+            vec![(
+                ("today").to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (
+                                ("guild_id").to_string(),
+                                serde_json::to_value(&(99)).unwrap(),
+                            ),
+                            (("points").to_string(), serde_json::to_value(&(10)).unwrap()),
+                            (("actives").to_string(), serde_json::to_value(&(1)).unwrap()),
+                            (
+                                ("messages").to_string(),
+                                serde_json::to_value(&(5)).unwrap(),
+                            ),
+                            (
+                                ("vc_seconds").to_string(),
+                                serde_json::to_value(&(0)).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut snap = build_snapshot(
             vec![],
             vec![],

@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 107,
  "full": 69,
- "partial": 7,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "core/game/nurupo_rta/cog.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
   {
    "src": "core/game/nurupo_rta/cog.py:23:0",
    "node": "Import",
@@ -83,12 +77,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `deque` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/nurupo_rta/cog.py:90:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:94:4",
@@ -225,6 +213,12 @@
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/nurupo_rta/cog.py:21:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/nurupo_rta/cog.py:38:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -235,11 +229,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:90:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

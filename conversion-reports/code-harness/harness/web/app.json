@@ -2,9 +2,9 @@
  "source": "code-harness/harness/web/app.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 133,
- "partial": 26,
+ "total": 526,
+ "full": 444,
+ "partial": 43,
  "unsupported": [
   {
    "src": "code-harness/harness/web/app.py:33:0",
@@ -73,10 +73,130 @@
    "reason": "starred unpacking expression is unsupported"
   },
   {
-   "src": "code-harness/harness/web/app.py:112:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `base_path` has no usable type annotation (from the __init__ parameter)"
+   "src": "code-harness/harness/web/app.py:123:50",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:123:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:116:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:116:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:117:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:117:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:118:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:118:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `mkdir` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:144:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `repo_units` has unannotated parameter(s): project"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:166:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `submit_job` has unannotated parameter(s): user, project"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:172:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_start_job` has unannotated parameter(s): job"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:255:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `poll` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:257:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:264:16",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:284:12",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (active, busy_projects, j, job, par_cache, user_counts) escape into enclosing scope"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:323:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exists` has no rule"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:326:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_job_units` has unannotated parameter(s): job, project"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:365:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_push_unit` has unannotated parameter(s): unit"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:385:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_create_pr` has unannotated parameter(s): conn, unit"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:405:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ship` has unannotated parameter(s): user, job"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:434:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `agent_git` has unannotated parameter(s): payload"
   },
   {
    "src": "code-harness/harness/web/app.py:486:0",
@@ -229,6 +349,78 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:115:25",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:121:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:124:30",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:130:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:131:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:122:13",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:254:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:345:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:349:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:357:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:358:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/web/app.py:360:20",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "code-harness/harness/web/app.py:807:44",

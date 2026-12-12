@@ -19,10 +19,37 @@
 //!   AGO_WEB_DAILY_TASKS     jobs per user per day (default 20)
 //!   AGO_HARNESS_FAKE_MODEL=1 scripted fake model (tests)
 
+use std::collections::HashMap;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __truediv(a: f64, b: f64) -> f64 {
+    if b == 0.0 {
+        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
+    }
+    a / b
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -126,10 +153,149 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_parse_int(s: &str) -> i64 {
     match s.trim().parse::<i64>() {
         Ok(v) => v,
         Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_monotonic() -> f64 {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_secs_f64()
+}
+fn __xlate_time_sleep(secs: f64) {
+    if secs < 0.0 {
+        __xlate_raise(
+            "ValueError",
+            "sleep length must be non-negative".to_string(),
+        );
+    }
+    std::thread::sleep(std::time::Duration::from_secs_f64(secs));
+}
+struct __XlateLock {
+    state: std::sync::Mutex<bool>,
+    cv: std::sync::Condvar,
+}
+impl __XlateLock {
+    fn new() -> std::sync::Arc<Self> {
+        std::sync::Arc::new(Self {
+            state: std::sync::Mutex::new(false),
+            cv: std::sync::Condvar::new(),
+        })
+    }
+    fn acquire(&self) -> bool {
+        let mut g = self.state.lock().unwrap();
+        while *g {
+            g = self.cv.wait(g).unwrap();
+        }
+        *g = true;
+        true
+    }
+    fn release(&self) {
+        let mut g = self.state.lock().unwrap();
+        if !*g {
+            __xlate_raise("RuntimeError", "release unlocked lock".to_string());
+        }
+        *g = false;
+        self.cv.notify_one();
+    }
+    fn locked(&self) -> bool {
+        *self.state.lock().unwrap()
     }
 }
 
@@ -269,6 +435,129 @@ fn __xlate_subprocess_run_uncaptured(
     }
 }
 
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 #[derive(Clone, Debug)]
 struct __XlateMatch {
     groups: Vec<Option<String>>,
@@ -583,8 +872,8 @@ pub fn _http_json(
 pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
     let mut proc = __xlate_subprocess_run(
         &vec![
-            "git".to_string(),
-            "-C".to_string(),
+            "git",
+            "-C",
             cwd.to_string_lossy().into_owned(),
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         ],
@@ -597,32 +886,340 @@ pub fn _git(cwd: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
     );
     (
         proc.returncode,
-        ({
-            let __v = (proc.stdout).clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                ""
+        format!(
+            "{}{}",
+            {
+                let __v = (proc.stdout).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "".to_string()
+                }
+            },
+            {
+                let __v = (proc.stderr).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "".to_string()
+                }
             }
-        }) + ({
-            let __v = (proc.stderr).clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                ""
-            }
-        }),
+        ),
     )
 }
 
-// UNIMPLEMENTED: class WebApp: field `base_path` has no usable type annotation (from the __init__ parameter) (code-harness/harness/web/app.py:112:0)
+pub struct WebApp {
+    pub port: i64,
+    pub data: PathBuf,
+    pub store: Store,
+    pub gateway: ModelGateway,
+    pub base_url: String,
+    pub base_path: String,
+    pub dev_login: bool,
+    pub max_concurrent: i64,
+    pub per_user: i64,
+    pub daily_tasks: i64,
+    pub config_file: String,
+    pub _procs: Value,
+    pub _tokens: HashMap<String, String>,
+    pub _oauth_states: HashMap<String, f64>,
+    pub _lock: std::sync::Arc<__XlateLock>,
+    pub _stop: bool,
+}
+impl WebApp {
+    pub fn new(port: i64) -> Self {
+        self.data.mkdir();
+        __truediv((self.data as f64), ("jobs" as f64)).mkdir();
+        __truediv((self.data as f64), ("projects" as f64)).mkdir();
+        let mut bp = {
+            let __d = "".to_string();
+            std::env::var(&"AGO_WEB_BASE_PATH").unwrap_or(__d)
+        }
+        .trim()
+        .to_string();
+        Self {
+            port,
+            data: std::path::PathBuf::from({
+                let __d = "./web-data".to_string();
+                std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
+            })
+            .canonicalize()
+            .unwrap_or_else(|_| {
+                std::path::PathBuf::from({
+                    let __d = "./web-data".to_string();
+                    std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
+                })
+                .clone()
+            }),
+            store: Store::new(__truediv((self.data as f64), ("app.db" as f64))),
+            gateway: ModelGateway::new(),
+            base_url: {
+                let __d = format!("http://127.0.0.1:{}", port).to_string();
+                std::env::var(&"AGO_WEB_BASE_URL").unwrap_or(__d)
+            },
+            base_path: if bp.strip("/") {
+                format!("{}{}", "/", bp.strip("/"))
+            } else {
+                "".to_string()
+            },
+            dev_login: (std::env::var(&"AGO_HARNESS_DEV_LOGIN").ok()).is_some(),
+            max_concurrent: _env_int("AGO_WEB_MAX_CONCURRENT".to_string(), 10),
+            per_user: _env_int("AGO_WEB_PER_USER".to_string(), 3),
+            daily_tasks: _env_int("AGO_WEB_DAILY_TASKS".to_string(), 20),
+            config_file: format!(
+                "{}",
+                __truediv((self.data as f64), ("harness-config.json" as f64))
+            ),
+            _procs: serde_json::Value::Object(vec![].into_iter().collect()),
+            _tokens: HashMap::new(),
+            _oauth_states: HashMap::new(),
+            _lock: __XlateLock::new(),
+            _stop: false,
+        }
+    }
+    pub fn public_url(&self, path: String) -> String {
+        format!("{}{}{}", self.base_url, self.base_path, path)
+    }
+    pub fn harness_config(&self) -> HarnessConfig {
+        let (mut cfg, _) = load_config(Some(self.config_file));
+        cfg
+    }
+    // UNIMPLEMENTED: function `repo_units` has unannotated parameter(s): project (code-harness/harness/web/app.py:144:4)
+    // UNIMPLEMENTED: function `submit_job` has unannotated parameter(s): user, project (code-harness/harness/web/app.py:166:4)
+    // UNIMPLEMENTED: function `_start_job` has unannotated parameter(s): job (code-harness/harness/web/app.py:172:4)
+    pub fn _poll_jobs(&self) {
+        for (jid, proc) in self
+            ._procs
+            .as_object()
+            .unwrap()
+            .iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            if proc.poll().is_none() {
+                continue;
+            }
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (code-harness/harness/web/app.py:257:12)
+            let mut token = self._tokens.remove(&jid).map(|__v| Some(__v)).unwrap_or({
+                let _ = (());
+                None
+            });
+            if (token).is_some() {
+                self.gateway.revoke((token).unwrap());
+            }
+            let mut result_path = self.data.join("jobs").join(&jid).join("result.json");
+            let mut result = serde_json::Value::Object(vec![].into_iter().collect());
+            if result_path.exists() {
+                // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (code-harness/harness/web/app.py:264:16)
+            }
+            if __get(&result, "status").as_str() == Some("completed") {
+                self.store.update_job(
+                    jid,
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("status").to_string(),
+                                serde_json::to_value(&("done")).unwrap(),
+                            ),
+                            (("run_dir").to_string(), (__get(&result, "run_dir")).clone()),
+                            (
+                                ("diff_stat").to_string(),
+                                (__get(&result, "diff_stat")).clone(),
+                            ),
+                            (
+                                ("final_text").to_string(),
+                                (__get(&result, "final_text")).clone(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                );
+            } else if __truthy(&(result)) {
+                let mut note = {
+                    let __v = (__get(&result, "error")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(
+                            &(format!("runner status: {}", __str_of(&__get(&result, "status")))),
+                        )
+                        .unwrap()
+                    }
+                };
+                self.store.update_job(
+                    jid,
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("status").to_string(),
+                                serde_json::to_value(
+                                    &(if __truthy(&(__get(&result, "final_text"))) {
+                                        serde_json::Value::String(("done").to_string())
+                                    } else {
+                                        serde_json::Value::String(("failed").to_string())
+                                    }),
+                                )
+                                .unwrap(),
+                            ),
+                            (("run_dir").to_string(), (__get(&result, "run_dir")).clone()),
+                            (
+                                ("diff_stat").to_string(),
+                                (__get(&result, "diff_stat")).clone(),
+                            ),
+                            (
+                                ("final_text").to_string(),
+                                (__get(&result, "final_text")).clone(),
+                            ),
+                            (("error").to_string(), (note).clone()),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                );
+            } else {
+                self.store.update_job(
+                    jid,
+                    serde_json::Value::Object(
+                        vec![
+                            (
+                                ("status").to_string(),
+                                serde_json::to_value(&("failed")).unwrap(),
+                            ),
+                            (
+                                ("error").to_string(),
+                                serde_json::to_value(
+                                    &("worker exited without a result (see worker.out)"),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ),
+                );
+            }
+        }
+    }
+    pub fn dispatcher(&self) {
+        while !(self._stop) {
+            // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (active, busy_projects, j, job, par_cache, user_counts) escape into enclosing scope (code-harness/harness/web/app.py:284:12)
+            __xlate_time_sleep(1.0);
+        }
+    }
+    pub fn _project_parallel_ok(&self, project_id: String) -> bool {
+        let mut project = self.store.project(project_id);
+        if !((project).is_some()) {
+            return false;
+        }
+        self.repo_units(project).iter().any(|u| {
+            __truediv(
+                ((*u)
+                    .get("dir")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "dir")))
+                    .clone() as f64),
+                (".git" as f64),
+            )
+            .exists()
+        })
+    }
+    // UNIMPLEMENTED: function `_job_units` has unannotated parameter(s): job, project (code-harness/harness/web/app.py:326:4)
+    pub fn _unit_changes(&self, d: &PathBuf) -> Vec<String> {
+        let (_, mut status_out) = _git(
+            d,
+            vec!["status".to_string(), "--porcelain".to_string()],
+            300,
+        );
+        __xlate_splitlines(&status_out)
+            .iter()
+            .filter(|ln| {
+                __truthy(
+                    &({
+                        let __v = (**ln.trim().to_string()).clone();
+                        if !__v.is_empty() {
+                            serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
+            })
+            .map(|ln| {
+                __xlate_slice_str(&*ln, Some(3 as i64), None, None)
+                    .trim()
+                    .to_string()
+            })
+            .collect::<Vec<_>>()
+    }
+    pub fn _guard_push(&self, d: &PathBuf, changed: Vec<String>) {
+        for path in changed {
+            if path.starts_with(&".github/workflows/") {
+                __xlate_raise(
+                    "ValueError",
+                    format!(
+                        "{}",
+                        format!("refused: {} is under .github/workflows/ (gate rule)", path)
+                    ),
+                );
+            }
+        }
+        let (_, mut default) = _git(
+            d,
+            vec![
+                "symbolic-ref".to_string(),
+                "--short".to_string(),
+                "refs/remotes/origin/HEAD".to_string(),
+            ],
+            300,
+        );
+        let mut base = {
+            let __s = &default.trim().to_string();
+            __s.strip_prefix(&"origin/").unwrap_or(__s).to_string()
+        };
+        let mut diffs = vec![(_git(d, vec!["diff".to_string(), "HEAD".to_string()], 300)).1];
+        if !(base).is_empty() {
+            diffs.push(
+                (_git(
+                    d,
+                    vec!["diff".to_string(), format!("origin/{}...HEAD", base)],
+                    300,
+                ))
+                .1,
+            );
+        }
+        for diff in diffs {
+            for ln in __xlate_splitlines(&diff) {
+                if ln.starts_with(&"+") && !(ln.starts_with(&"+++")) {
+                    for pat in __data_SECRET_PATTERNS() {
+                        if (pat.search(&ln)).is_some() {
+                            __xlate_raise(
+                                "ValueError",
+                                format!(
+                                    "{}",
+                                    "refused: the diff looks like it contains a secret (gate rule)"
+                                ),
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // UNIMPLEMENTED: function `_push_unit` has unannotated parameter(s): unit (code-harness/harness/web/app.py:365:4)
+    // UNIMPLEMENTED: function `_create_pr` has unannotated parameter(s): conn, unit (code-harness/harness/web/app.py:385:4)
+    // UNIMPLEMENTED: function `ship` has unannotated parameter(s): user, job (code-harness/harness/web/app.py:405:4)
+    // UNIMPLEMENTED: function `agent_git` has unannotated parameter(s): payload (code-harness/harness/web/app.py:434:4)
+}
 
 // UNIMPLEMENTED: return type of `make_handler` cannot be determined uniquely from its return statements (code-harness/harness/web/app.py:486:0)
 
 pub fn serve(port: i64) {
     let mut app = WebApp::new(port);
     threading.Thread().start();
-    let mut server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app));
+    let mut server = ThreadingHTTPServer(("127.0.0.1".to_string(), port), make_handler(app));
     println!(
         "AGO CODE HARNESS Web: http://127.0.0.1:{}{}/  (data: {})",
         port,

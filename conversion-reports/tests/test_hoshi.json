@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 382,
- "full": 360,
- "partial": 10,
+ "full": 361,
+ "partial": 9,
  "unsupported": [
   {
    "src": "tests/test_hoshi.py:18:8",
@@ -124,12 +124,6 @@
   },
   {
    "src": "tests/test_hoshi.py:80:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_hoshi.py:89:22",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

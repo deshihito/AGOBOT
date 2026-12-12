@@ -2861,29 +2861,29 @@ impl RankWeightsTest {
     }
     pub fn test_rank_boundaries(&mut self) {
         let mut boundaries = vec![
-            (1, "大吉"),
-            (12, "大吉"),
-            (13, "中吉"),
-            (30, "中吉"),
-            (31, "小吉"),
-            (46, "小吉"),
-            (47, "吉"),
-            (66, "吉"),
-            (67, "半吉"),
-            (72, "半吉"),
-            (73, "末吉"),
-            (81, "末吉"),
-            (82, "末小吉"),
-            (84, "末小吉"),
-            (85, "凶"),
-            (92, "凶"),
-            (93, "小凶"),
-            (95, "小凶"),
-            (96, "半凶"),
-            (97, "半凶"),
-            (98, "末凶"),
-            (99, "末凶"),
-            (100, "大凶"),
+            (1, "大吉".to_string()),
+            (12, "大吉".to_string()),
+            (13, "中吉".to_string()),
+            (30, "中吉".to_string()),
+            (31, "小吉".to_string()),
+            (46, "小吉".to_string()),
+            (47, "吉".to_string()),
+            (66, "吉".to_string()),
+            (67, "半吉".to_string()),
+            (72, "半吉".to_string()),
+            (73, "末吉".to_string()),
+            (81, "末吉".to_string()),
+            (82, "末小吉".to_string()),
+            (84, "末小吉".to_string()),
+            (85, "凶".to_string()),
+            (92, "凶".to_string()),
+            (93, "小凶".to_string()),
+            (95, "小凶".to_string()),
+            (96, "半凶".to_string()),
+            (97, "半凶".to_string()),
+            (98, "末凶".to_string()),
+            (99, "末凶".to_string()),
+            (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
             let __ut_label_1 = vec![format!(
@@ -2961,7 +2961,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in F.RANKS {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -3020,7 +3020,13 @@ impl PoolCoverageTest {
         }
     }
     pub fn test_bad_ranks_have_no_contradictory_texts(&mut self) {
-        let mut bad_ranks = ("凶", "小凶", "半凶", "末凶", "大凶");
+        let mut bad_ranks = (
+            "凶".to_string(),
+            "小凶".to_string(),
+            "半凶".to_string(),
+            "末凶".to_string(),
+            "大凶".to_string(),
+        );
         for rank in {
             let __t = (bad_ranks);
             vec![
@@ -3086,12 +3092,18 @@ impl PoolCoverageTest {
                     .to_string(),
                 ),
                 self.__base.long_message,
-                Some(format!("{}", (rank, "願望"))),
+                Some(format!("{}", (rank, "願望".to_string()))),
             );
         }
     }
     pub fn test_daikichi_has_no_negative_texts(&mut self) {
-        let mut negatives = ("叶わない", "来ない", "出ない", "控えよ", "諦め");
+        let mut negatives = (
+            "叶わない".to_string(),
+            "来ない".to_string(),
+            "出ない".to_string(),
+            "控えよ".to_string(),
+            "諦め".to_string(),
+        );
         for (name, texts) in F
             .ITEM_FORTUNES
             .get("大吉")
@@ -3182,18 +3194,25 @@ impl DailyFixTest {
     pub fn setUp(&mut self) {
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         self.store = OmikujiStore::new(
-            std::path::PathBuf::from(&self._tmp.name())
-                .join(&"omikuji.json")
-                .to_string_lossy()
-                .into_owned(),
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self._tmp.name())
+                    .join(&"omikuji.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
         );
     }
     pub fn tearDown(&mut self) {
         self._tmp.cleanup();
     }
     pub fn test_same_day_same_result(&mut self) {
-        let (mut first, mut created1) = self.store.get_or_draw(111, 222, "2026-11-09");
-        let (mut second, mut created2) = self.store.get_or_draw(111, 222, "2026-11-09");
+        let (mut first, mut created1) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
+        let (mut second, mut created2) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
         __xlate_assert_true(
             __XlatePyVal::Bool((created1)),
             self.__base.long_message,
@@ -3209,8 +3228,12 @@ impl DailyFixTest {
         );
     }
     pub fn test_next_day_redraws(&mut self) {
-        let (mut _first, _) = self.store.get_or_draw(111, 222, "2026-11-09");
-        let (mut _second, mut created) = self.store.get_or_draw(111, 222, "2026-11-10");
+        let (mut _first, _) = self
+            .store
+            .get_or_draw(111, 222, Some("2026-11-09".to_string()));
+        let (mut _second, mut created) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-10".to_string()));
         __xlate_assert_true(
             __XlatePyVal::Bool((created)),
             self.__base.long_message,
@@ -3218,9 +3241,15 @@ impl DailyFixTest {
         );
     }
     pub fn test_users_are_independent(&mut self) {
-        let (mut _a, mut created_a) = self.store.get_or_draw(111, 222, "2026-11-09");
-        let (mut _b, mut created_b) = self.store.get_or_draw(111, 333, "2026-11-09");
-        let (mut _c, mut created_c) = self.store.get_or_draw(999, 222, "2026-11-09");
+        let (mut _a, mut created_a) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
+        let (mut _b, mut created_b) =
+            self.store
+                .get_or_draw(111, 333, Some("2026-11-09".to_string()));
+        let (mut _c, mut created_c) =
+            self.store
+                .get_or_draw(999, 222, Some("2026-11-09".to_string()));
         __xlate_assert_true(
             __XlatePyVal::Bool((created_a && created_b && created_c)),
             self.__base.long_message,
@@ -3253,14 +3282,20 @@ impl DailyFixTest {
         );
     }
     pub fn test_store_survives_reload(&mut self) {
-        let (mut first, _) = self.store.get_or_draw(111, 222, "2026-11-09");
+        let (mut first, _) = self
+            .store
+            .get_or_draw(111, 222, Some("2026-11-09".to_string()));
         let mut reloaded = OmikujiStore::new(
-            std::path::PathBuf::from(&self._tmp.name())
-                .join(&"omikuji.json")
-                .to_string_lossy()
-                .into_owned(),
+            serde_json::to_value(
+                &(std::path::PathBuf::from(&self._tmp.name())
+                    .join(&"omikuji.json")
+                    .to_string_lossy()
+                    .into_owned()),
+            )
+            .unwrap(),
         );
-        let (mut second, mut created) = reloaded.get_or_draw(111, 222, "2026-11-09");
+        let (mut second, mut created) =
+            reloaded.get_or_draw(111, 222, Some("2026-11-09".to_string()));
         __xlate_assert_false(
             __XlatePyVal::Bool((created)),
             self.__base.long_message,
@@ -3334,7 +3369,7 @@ impl UnlimitedUserTest {
             .join(&"omikuji.json")
             .to_string_lossy()
             .into_owned();
-        self.store = OmikujiStore::new(self.path);
+        self.store = OmikujiStore::new(serde_json::to_value(&(self.path)).unwrap());
     }
     pub fn tearDown(&mut self) {
         self._tmp.cleanup();
@@ -3356,18 +3391,23 @@ impl UnlimitedUserTest {
     }
     pub fn test_exempt_user_is_never_fixed_within_a_day(&mut self) {
         for _ in 0..3 {
-            let (mut _fortune, mut created) =
-                self.store
-                    .get_or_draw(111, UnlimitedUserTest::EXEMPT_ID, "2026-11-09");
+            let (mut _fortune, mut created) = self.store.get_or_draw(
+                111,
+                UnlimitedUserTest::EXEMPT_ID,
+                Some("2026-11-09".to_string()),
+            );
             __xlate_assert_true(
                 __XlatePyVal::Bool((created)),
                 self.__base.long_message,
                 None,
             );
         }
-        let mut reloaded = OmikujiStore::new(self.path);
-        let (mut _fortune, mut created) =
-            reloaded.get_or_draw(111, UnlimitedUserTest::EXEMPT_ID, "2026-11-09");
+        let mut reloaded = OmikujiStore::new(serde_json::to_value(&(self.path)).unwrap());
+        let (mut _fortune, mut created) = reloaded.get_or_draw(
+            111,
+            UnlimitedUserTest::EXEMPT_ID,
+            Some("2026-11-09".to_string()),
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((created)),
             self.__base.long_message,
@@ -3377,9 +3417,11 @@ impl UnlimitedUserTest {
     pub fn test_exempt_draws_vary(&mut self) {
         let mut results = std::collections::HashSet::new();
         for _ in 0..30 {
-            let (mut fortune, mut _created) =
-                self.store
-                    .get_or_draw(111, UnlimitedUserTest::EXEMPT_ID, "2026-11-09");
+            let (mut fortune, mut _created) = self.store.get_or_draw(
+                111,
+                UnlimitedUserTest::EXEMPT_ID,
+                Some("2026-11-09".to_string()),
+            );
             {
                 results.insert((fortune.rank, fortune.number));
             };
@@ -3393,8 +3435,12 @@ impl UnlimitedUserTest {
         );
     }
     pub fn test_normal_user_stays_fixed_in_same_store(&mut self) {
-        let (mut first, mut created1) = self.store.get_or_draw(111, 222, "2026-11-09");
-        let (mut second, mut created2) = self.store.get_or_draw(111, 222, "2026-11-09");
+        let (mut first, mut created1) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
+        let (mut second, mut created2) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
         __xlate_assert_true(
             __XlatePyVal::Bool((created1)),
             self.__base.long_message,
@@ -3453,14 +3499,14 @@ impl RenderTest {
     }
     pub fn test_kanji_numbers(&mut self) {
         let mut cases = HashMap::from([
-            (1, "一"),
-            (7, "七"),
-            (10, "十"),
-            (11, "十一"),
-            (20, "二十"),
-            (23, "二十三"),
-            (99, "九十九"),
-            (100, "百"),
+            (1, ("一").to_string()),
+            (7, ("七").to_string()),
+            (10, ("十").to_string()),
+            (11, ("十一").to_string()),
+            (20, ("二十").to_string()),
+            (23, ("二十三").to_string()),
+            (99, ("九十九").to_string()),
+            (100, ("百").to_string()),
         ]);
         for (number, expected) in cases.iter() {
             let __ut_label_4 = vec![format!(
@@ -3938,7 +3984,7 @@ impl TriggerTest {
             self.__base.long_message,
             None,
         );
-        __xlate_index(&self.now, 0 as i64) += 31;
+        __xlate_index(&self.now, 0 as i64) += ((31) as f64);
         (self._dispatch(message, "ja".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((replies).len() as i64) as i128),
@@ -4049,7 +4095,7 @@ impl PanelTest {
             }
             pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
-                    kwargs.insert("content", __xlate_index(&args, 0 as i64));
+                    kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
                 }
                 sent.push(kwargs.clone());
             }
@@ -4111,7 +4157,7 @@ impl PanelTest {
             }
             pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
-                    kwargs.insert("content", __xlate_index(&args, 0 as i64));
+                    kwargs.insert("content".to_string(), __xlate_index(&args, 0 as i64));
                 }
                 sent.push(kwargs.clone());
             }
@@ -4245,14 +4291,14 @@ impl FormatWeightsTest {
     }
     pub fn test_format_boundaries(&mut self) {
         let mut boundaries = vec![
-            (1, "normal"),
-            (55, "normal"),
-            (56, "luxury"),
-            (70, "luxury"),
-            (71, "spicy"),
-            (95, "spicy"),
-            (96, "gaming"),
-            (100, "gaming"),
+            (1, "normal".to_string()),
+            (55, "normal".to_string()),
+            (56, "luxury".to_string()),
+            (70, "luxury".to_string()),
+            (71, "spicy".to_string()),
+            (95, "spicy".to_string()),
+            (96, "gaming".to_string()),
+            (100, "gaming".to_string()),
         ];
         for (roll, expected) in boundaries {
             let __ut_label_20 = vec![format!(
@@ -4352,23 +4398,23 @@ impl FormatWeightsTest {
     }
     pub fn test_luxury_rank_boundaries(&mut self) {
         let mut boundaries = vec![
-            (1, "大吉"),
-            (22, "大吉"),
-            (23, "中吉"),
-            (44, "中吉"),
-            (45, "小吉"),
-            (62, "小吉"),
-            (63, "吉"),
-            (84, "吉"),
-            (85, "半吉"),
-            (89, "半吉"),
-            (90, "末吉"),
-            (95, "末吉"),
-            (96, "末小吉"),
-            (97, "末小吉"),
-            (98, "凶"),
-            (99, "凶"),
-            (100, "小凶"),
+            (1, "大吉".to_string()),
+            (22, "大吉".to_string()),
+            (23, "中吉".to_string()),
+            (44, "中吉".to_string()),
+            (45, "小吉".to_string()),
+            (62, "小吉".to_string()),
+            (63, "吉".to_string()),
+            (84, "吉".to_string()),
+            (85, "半吉".to_string()),
+            (89, "半吉".to_string()),
+            (90, "末吉".to_string()),
+            (95, "末吉".to_string()),
+            (96, "末小吉".to_string()),
+            (97, "末小吉".to_string()),
+            (98, "凶".to_string()),
+            (99, "凶".to_string()),
+            (100, "小凶".to_string()),
         ];
         for (roll, expected) in boundaries {
             let __ut_label_33 = vec![format!(
@@ -4423,25 +4469,25 @@ impl FormatWeightsTest {
     }
     pub fn test_gaming_rank_boundaries(&mut self) {
         let mut boundaries = vec![
-            (1, "大吉"),
-            (18, "大吉"),
-            (19, "中吉"),
-            (38, "中吉"),
-            (39, "小吉"),
-            (54, "小吉"),
-            (55, "吉"),
-            (76, "吉"),
-            (77, "半吉"),
-            (82, "半吉"),
-            (83, "末吉"),
-            (90, "末吉"),
-            (91, "末小吉"),
-            (93, "末小吉"),
-            (94, "凶"),
-            (97, "凶"),
-            (98, "小凶"),
-            (99, "半凶"),
-            (100, "大凶"),
+            (1, "大吉".to_string()),
+            (18, "大吉".to_string()),
+            (19, "中吉".to_string()),
+            (38, "中吉".to_string()),
+            (39, "小吉".to_string()),
+            (54, "小吉".to_string()),
+            (55, "吉".to_string()),
+            (76, "吉".to_string()),
+            (77, "半吉".to_string()),
+            (82, "半吉".to_string()),
+            (83, "末吉".to_string()),
+            (90, "末吉".to_string()),
+            (91, "末小吉".to_string()),
+            (93, "末小吉".to_string()),
+            (94, "凶".to_string()),
+            (97, "凶".to_string()),
+            (98, "小凶".to_string()),
+            (99, "半凶".to_string()),
+            (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
             let __ut_label_35 = vec![format!(
@@ -4492,30 +4538,30 @@ impl FormatWeightsTest {
     }
     pub fn test_spicy_rank_boundaries(&mut self) {
         let mut boundaries = vec![
-            (1, "大吉"),
-            (4, "大吉"),
-            (5, "中吉"),
-            (12, "中吉"),
-            (13, "小吉"),
-            (22, "小吉"),
-            (23, "吉"),
-            (38, "吉"),
-            (39, "半吉"),
-            (46, "半吉"),
-            (47, "末吉"),
-            (58, "末吉"),
-            (59, "末小吉"),
-            (64, "末小吉"),
-            (65, "凶"),
-            (80, "凶"),
-            (81, "小凶"),
-            (87, "小凶"),
-            (88, "半凶"),
-            (92, "半凶"),
-            (93, "末凶"),
-            (96, "末凶"),
-            (97, "大凶"),
-            (100, "大凶"),
+            (1, "大吉".to_string()),
+            (4, "大吉".to_string()),
+            (5, "中吉".to_string()),
+            (12, "中吉".to_string()),
+            (13, "小吉".to_string()),
+            (22, "小吉".to_string()),
+            (23, "吉".to_string()),
+            (38, "吉".to_string()),
+            (39, "半吉".to_string()),
+            (46, "半吉".to_string()),
+            (47, "末吉".to_string()),
+            (58, "末吉".to_string()),
+            (59, "末小吉".to_string()),
+            (64, "末小吉".to_string()),
+            (65, "凶".to_string()),
+            (80, "凶".to_string()),
+            (81, "小凶".to_string()),
+            (87, "小凶".to_string()),
+            (88, "半凶".to_string()),
+            (92, "半凶".to_string()),
+            (93, "末凶".to_string()),
+            (96, "末凶".to_string()),
+            (97, "大凶".to_string()),
+            (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
             let __ut_label_37 = vec![format!(
@@ -4704,14 +4750,18 @@ impl FormatDailyFixTest {
             .join(&"omikuji.json")
             .to_string_lossy()
             .into_owned();
-        self.store = OmikujiStore::new(self.path);
+        self.store = OmikujiStore::new(serde_json::to_value(&(self.path)).unwrap());
     }
     pub fn tearDown(&mut self) {
         self._tmp.cleanup();
     }
     pub fn test_format_is_fixed_within_a_day(&mut self) {
-        let (mut first, _) = self.store.get_or_draw(111, 222, "2026-11-09");
-        let (mut second, mut created) = self.store.get_or_draw(111, 222, "2026-11-09");
+        let (mut first, _) = self
+            .store
+            .get_or_draw(111, 222, Some("2026-11-09".to_string()));
+        let (mut second, mut created) =
+            self.store
+                .get_or_draw(111, 222, Some("2026-11-09".to_string()));
         __xlate_assert_false(
             __XlatePyVal::Bool((created)),
             self.__base.long_message,
@@ -4720,8 +4770,9 @@ impl FormatDailyFixTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut reloaded = OmikujiStore::new(self.path);
-        let (mut third, mut created3) = reloaded.get_or_draw(111, 222, "2026-11-09");
+        let mut reloaded = OmikujiStore::new(serde_json::to_value(&(self.path)).unwrap());
+        let (mut third, mut created3) =
+            reloaded.get_or_draw(111, 222, Some("2026-11-09".to_string()));
         __xlate_assert_false(
             __XlatePyVal::Bool((created3)),
             self.__base.long_message,
@@ -4736,7 +4787,7 @@ impl FormatDailyFixTest {
         for _ in 0..60 {
             let (mut fortune, mut _created) =
                 self.store
-                    .get_or_draw(111, 1320705325686587408, "2026-11-09");
+                    .get_or_draw(111, 1320705325686587408, Some("2026-11-09".to_string()));
             {
                 formats.insert(fortune.format);
             };
@@ -4798,15 +4849,59 @@ impl RenderFormatTest {
         todo!("UNIMPLEMENTED: method `_fortune` has unannotated parameter `fmt`")
     }
     pub fn test_render_every_format(&mut self) {
-        let mut expected_paper = HashMap::from([
-            ("normal".to_string(), (247, 242, 231)),
-            ("luxury".to_string(), (36, 28, 20)),
-            ("spicy".to_string(), (252, 252, 250)),
-            ("gaming".to_string(), (247, 242, 231)),
-        ]);
+        let mut expected_paper = serde_json::Value::Object(
+            vec![
+                (
+                    ("normal").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(247)).unwrap(),
+                            serde_json::to_value(&(242)).unwrap(),
+                            serde_json::to_value(&(231)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("luxury").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(36)).unwrap(),
+                            serde_json::to_value(&(28)).unwrap(),
+                            serde_json::to_value(&(20)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("spicy").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(252)).unwrap(),
+                            serde_json::to_value(&(252)).unwrap(),
+                            serde_json::to_value(&(250)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("gaming").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(247)).unwrap(),
+                            serde_json::to_value(&(242)).unwrap(),
+                            serde_json::to_value(&(231)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         for fmt in F.FORMATS {
             for rank in {
-                let __t = (("大吉", "大凶"));
+                let __t = (("大吉".to_string(), "大凶".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
                 let mut data = crate::core::general::omikuji::render::render_omikuji_png(
@@ -4921,7 +5016,11 @@ impl RenderGamingTest {
     }
     pub fn test_other_formats_stay_png(&mut self) {
         for fmt in {
-            let __t = (("normal", "luxury", "spicy"));
+            let __t = ((
+                "normal".to_string(),
+                "luxury".to_string(),
+                "spicy".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let (mut data, mut filename) =
@@ -5042,7 +5141,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

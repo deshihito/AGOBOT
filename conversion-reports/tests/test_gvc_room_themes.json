@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 836,
- "full": 741,
- "partial": 35,
+ "full": 742,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_themes.py:38:8",
@@ -215,18 +215,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:234:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:238:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_gvc_room_themes.py:241:4",
@@ -489,6 +477,18 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_gvc_room_themes.py:234:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:238:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_gvc_room_themes.py:286:29",
    "node": "Call",
    "rule": "py-builtin-set",
@@ -517,12 +517,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:21:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_room_themes.py:21:0",

@@ -412,7 +412,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ECONOMY_POOL_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -444,7 +444,7 @@ pub fn shared_store() -> EconomyPoolStore {
         }
         __lock_0.release();
     }
-    __global__shared_store().lock().unwrap().clone().unwrap()
+    (__global__shared_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn main() {

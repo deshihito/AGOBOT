@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/warnings.py",
  "from": "python",
  "to": "rust",
- "total": 406,
- "full": 367,
- "partial": 19,
+ "total": 405,
+ "full": 368,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
@@ -16,31 +16,13 @@
    "src": "core/support/server_assist/features/warnings.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:43:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:50:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:57:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:65:0",
@@ -187,6 +169,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/warnings.py:43:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

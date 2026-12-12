@@ -2691,13 +2691,10 @@ impl CommentGachaCogTest {
         );
         let mut cog = self.make_cog();
         let mut message = FakeMessage::new(
-            "コメントガチャ <#200>".to_string(),
+            ("コメントガチャ <#200>").to_string(),
             here,
             false,
-            make_guild(vec![
-                serde_json::to_value(&(here)).unwrap(),
-                serde_json::to_value(&(there)).unwrap(),
-            ]),
+            make_guild(vec![here, there]),
             vec![there],
         );
         (cog.on_message(message)).await;
@@ -2721,10 +2718,7 @@ impl CommentGachaCogTest {
             "コメントガチャ#雑談".to_string(),
             here,
             false,
-            make_guild(vec![
-                serde_json::to_value(&(here)).unwrap(),
-                serde_json::to_value(&(there)).unwrap(),
-            ]),
+            make_guild(vec![here, there]),
             (),
         );
         (cog.on_message(message)).await;
@@ -2746,7 +2740,7 @@ impl CommentGachaCogTest {
             "コメントガチャ#存在しない".to_string(),
             here,
             false,
-            make_guild(vec![serde_json::to_value(&(here)).unwrap()]),
+            make_guild(vec![here]),
             (),
         );
         (cog.on_message(message)).await;
@@ -2888,7 +2882,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

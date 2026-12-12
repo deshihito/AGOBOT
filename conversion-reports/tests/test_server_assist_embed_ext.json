@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 159,
- "full": 144,
- "partial": 10,
+ "full": 147,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_embed_ext.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "tests/test_server_assist_embed_ext.py:48:8",
    "node": "Call",
@@ -55,18 +49,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:54:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_server_assist_embed_ext.py:59:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_server_assist_embed_ext.py:10:15",

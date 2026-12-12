@@ -2,9 +2,9 @@
  "source": "tests/test_jinrou_phase_summary.py",
  "from": "python",
  "to": "rust",
- "total": 267,
- "full": 223,
- "partial": 16,
+ "total": 271,
+ "full": 226,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_jinrou_phase_summary.py:9:0",

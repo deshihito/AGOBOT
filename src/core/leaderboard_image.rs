@@ -119,7 +119,7 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
 
 // import io (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/leaderboard_image.py:19:0)
+// import unicodedata (mapped)
 
 // import dataclasses (mapped)
 

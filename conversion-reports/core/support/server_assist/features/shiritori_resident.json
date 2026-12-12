@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/shiritori_resident.py",
  "from": "python",
  "to": "rust",
- "total": 635,
- "full": 595,
- "partial": 21,
+ "total": 644,
+ "full": 609,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:13:0",
@@ -34,19 +34,7 @@
    "src": "core/support/server_assist/features/shiritori_resident.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:65:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:65:46",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:76:12",
@@ -85,22 +73,10 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/shiritori_resident.py:255:8",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
-  },
-  {
    "src": "core/support/server_assist/features/shiritori_resident.py:257:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `reopen` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/server_assist/features/shiritori_resident.py:274:18",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/shiritori_resident.py:277:47",

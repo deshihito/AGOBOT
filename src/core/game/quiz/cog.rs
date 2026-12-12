@@ -10,6 +10,9 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -19,6 +22,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -675,7 +683,11 @@ pub fn standings_text(session: QuizSession, names: Option<Value>, limit: i64) ->
     if !(rows) {
         return "参加者がいませんでした。".to_string();
     }
-    let mut medals = HashMap::from([(1, "🥇"), (2, "🥈"), (3, "🥉")]);
+    let mut medals = HashMap::from([
+        (1, ("🥇").to_string()),
+        (2, ("🥈").to_string()),
+        (3, ("🥉").to_string()),
+    ]);
     let mut lines: Vec<String> = Vec::new();
     for (i, (uid, score, correct, answered)) in rows
         .into_iter()
@@ -685,15 +697,18 @@ pub fn standings_text(session: QuizSession, names: Option<Value>, limit: i64) ->
         lines.push(format!(
             "{} {} — {}点（正解 {}/{}）",
             medals.get(&i).cloned().unwrap_or(format!("{}.", i)),
-            {
-                let __v = (names).clone();
-                if __v.is_some() {
-                    __v
-                } else {
-                    serde_json::Value::Object(vec![].into_iter().collect())
-                }
-            }
-            .get(uid, format!("プレイヤー{}", uid)),
+            __str_of(&__get_or(
+                &{
+                    let __v = (names).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                },
+                uid,
+                serde_json::to_value(&(format!("プレイヤー{}", uid))).unwrap()
+            )),
             score,
             correct,
             answered

@@ -127,6 +127,12 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1303,7 +1309,7 @@ pub fn escrow_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"JANKEN_ESCROW_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             crate::core::support::data_paths::data_path("janken_escrow.json".to_string())
         }
@@ -1321,7 +1327,7 @@ impl EscrowLedger {
             path: std::path::PathBuf::new(),
             data: serde_json::Value::Null,
         };
-        __this.path = if __truthy(&path) {
+        __this.path = if __truthy(&(path)) {
             std::path::PathBuf::from(path)
         } else {
             escrow_path()
@@ -1368,14 +1374,16 @@ impl EscrowLedger {
                             .filter(|u| (u as i64) > 0)
                             .map(|u| (u as i64))
                             .collect::<Vec<_>>();
-                            if {
-                                let __v = (wager > 0).clone();
-                                if __v {
-                                    users
-                                } else {
-                                    __v
-                                }
-                            } {
+                            if __truthy(
+                                &({
+                                    let __v = (wager > 0).clone();
+                                    if __v {
+                                        serde_json::to_value(&(users)).unwrap()
+                                    } else {
+                                        serde_json::to_value(&(__v)).unwrap()
+                                    }
+                                }),
+                            ) {
                                 __this.data[format!("{}", ch)] = serde_json::to_value(
                                     &(serde_json::Value::Object(
                                         vec![
@@ -1556,26 +1564,69 @@ impl EscrowLedger {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (ch, e) = __comp_item.clone();
-                if e["users"] {
+                if __truthy(
+                    &((e)
+                        .get("users")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
+                        .clone()),
+                ) {
                     Some((
-                        (ch as i64),
+                        __xlate_parse_int(&ch),
                         serde_json::Value::Object(
                             vec![
                                 (
                                     ("guild_id").to_string(),
-                                    serde_json::to_value(&(e["guild_id"])).unwrap(),
+                                    ((e).get("guild_id")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "guild_id"))
+                                        })
+                                        .clone())
+                                    .clone(),
                                 ),
                                 (
                                     ("wager").to_string(),
-                                    serde_json::to_value(&(e["wager"])).unwrap(),
+                                    ((e).get("wager")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "wager"))
+                                        })
+                                        .clone())
+                                    .clone(),
                                 ),
                                 (
                                     ("users").to_string(),
                                     serde_json::to_value(
-                                        &(e["users"].into_iter().collect::<Vec<_>>()),
+                                        &({
+                                            let __v = ((e)
+                                                .get("users")
+                                                .unwrap_or_else(|| {
+                                                    __xlate_raise(
+                                                        "KeyError",
+                                                        format!("'{}'", "users"),
+                                                    )
+                                                })
+                                                .clone());
+                                            let mut __items: Vec<Value> = Vec::new();
+                                            if let Some(__o) = __v.as_object() {
+                                                __items = __o
+                                                    .keys()
+                                                    .map(|__k| Value::String(__k.clone()))
+                                                    .collect();
+                                            } else if let Some(__a) = __v.as_array() {
+                                                __items = __a.clone();
+                                            } else if let Some(__s) = __v.as_str() {
+                                                __items = __s
+                                                    .chars()
+                                                    .map(|__c| Value::String(__c.to_string()))
+                                                    .collect();
+                                            }
+                                            __items.into_iter()
+                                        }
+                                        .collect::<Vec<_>>()),
                                     )
                                     .unwrap(),
                                 ),
@@ -1699,7 +1750,16 @@ impl Janken {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: return type of `_wallet` cannot be determined uniquely from its return statements (core/game/janken/cog.py:243:4)
+    pub fn _wallet(&self) -> Option<Value> {
+        if hasattr(self.bot, "get_cog") {
+            self.bot.get_cog_meta("WalletCog")
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }
+    }
     // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/janken/cog.py:246:4)
     // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel, rng (core/game/janken/cog.py:277:4)
     // UNIMPLEMENTED: function `play_round` has unannotated parameter(s): channel, rng (core/game/janken/cog.py:294:4)

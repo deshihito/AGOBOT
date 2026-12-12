@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 317,
- "full": 285,
- "partial": 17,
+ "full": 286,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stats.py:9:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/stats.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, channel_permission_check, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): channel_permission_check, required_field"
   },
   {
    "src": "core/support/server_assist/features/stats.py:83:12",
@@ -151,12 +151,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/support/server_assist/features/stats.py:111:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_assist/features/stats.py:114:4",

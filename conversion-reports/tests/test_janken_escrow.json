@@ -2,9 +2,9 @@
  "source": "tests/test_janken_escrow.py",
  "from": "python",
  "to": "rust",
- "total": 362,
- "full": 322,
- "partial": 13,
+ "total": 360,
+ "full": 321,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_janken_escrow.py:13:0",

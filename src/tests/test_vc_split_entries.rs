@@ -2188,7 +2188,7 @@ impl GenreListTest {
                 ((fields)
                     .iter()
                     .cloned()
-                    .map(|f| ((f).0, (f).3))
+                    .map(|f| ((f).0.to_string(), (f).3))
                     .collect::<Vec<_>>())
                 .iter()
                 .map(|__pyv_4| {
@@ -2527,7 +2527,14 @@ impl DispatchTest {
             hub,
             _FakeInteraction::new(1, 10),
             "gvc_auto_connect",
-            HashMap::from([("name".to_string(), "room1")]),
+            serde_json::Value::Object(
+                vec![(
+                    ("name").to_string(),
+                    serde_json::to_value(&("room1")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         global_cog
@@ -2699,7 +2706,14 @@ impl ImplLandingTest {
     pub async fn test_autoplay_panel_impl_opens_history_view(&mut self) {
         use crate::core::vc::music::autoplay::AutoplayMixin;
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayHistoryView, AutoplayToggleButton (tests/test_vc_split_entries.py:220:8)
-        let mut state = HashMap::from([("autoplay_enabled".to_string(), true)]);
+        let mut state = serde_json::Value::Object(
+            vec![(
+                ("autoplay_enabled").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: class _Cog: inheritance from AutoplayMixin is not supported in v1 (tests/test_vc_split_entries.py:224:8)
         let mut responder = _FakeResponder::new(123);
         (_Cog()._autoplay_panel_impl(responder)).await;
@@ -2732,7 +2746,7 @@ impl ImplLandingTest {
         // UNIMPLEMENTED: project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView (tests/test_vc_split_entries.py:240:8)
         // UNIMPLEMENTED: class _Cog: inheritance from ManageMixin is not supported in v1 (tests/test_vc_split_entries.py:242:8)
         rooms_mod.ROOMS.insert(
-            "split-room",
+            "split-room".to_string(),
             crate::core::vc::globalvc::rooms::RoomConfig::new(),
         );
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_vc_split_entries.py:247:8)
@@ -2879,7 +2893,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

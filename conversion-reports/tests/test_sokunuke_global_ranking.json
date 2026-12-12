@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 306,
- "full": 258,
- "partial": 25,
+ "full": 259,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_global_ranking.py:14:0",
@@ -253,12 +253,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:21:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:21:0",

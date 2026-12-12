@@ -1128,7 +1128,7 @@ pub fn render_hourly_chart(profile: HourlyProfile, title: String) -> Vec<u8> {
             _BAR
         };
         if bar_h > 0.0 {
-            draw.rectangle(vec![x0, (base_y as f64) - bar_h, x1, base_y]);
+            draw.rectangle(vec![x0, (base_y as f64) - bar_h, x1, ((base_y) as f64)]);
             let mut value = format!("{}", __xlate_pyformat_f64(avg, ".1f"));
             let mut bbox = draw.textbbox((0, 0), value);
             draw.text(

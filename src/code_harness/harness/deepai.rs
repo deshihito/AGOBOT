@@ -16,8 +16,6 @@
 //! 2. Muse dynamic credential surrogate for `custom.deepai-code`, when the
 //!    Muse connector helpers are importable (running inside Muse).
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -664,7 +662,10 @@ impl std::fmt::Display for NotFreeModelError {
 
 pub fn _machine_fingerprint() -> String {
     for path in {
-        let __t = (("/sys/class/dmi/id/product_uuid", "/etc/machine-id"));
+        let __t = ((
+            "/sys/class/dmi/id/product_uuid".to_string(),
+            "/etc/machine-id".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (code-harness/harness/deepai.py:53:8)
@@ -703,12 +704,12 @@ impl DeepAIClient {
         __this._api_key = {
             let __v = (api_key).clone();
             if __v.is_some() {
-                __v
+                Some(__v.unwrap())
             } else {
                 {
                     let __v = (std::env::var(&"DEEPAI_CODE_API_KEY").ok()).clone();
                     if __v.is_some() {
-                        __v
+                        Some(__v.unwrap())
                     } else {
                         std::env::var(&"DEEPAI_API_KEY").ok()
                     }
@@ -751,7 +752,7 @@ impl DeepAIClient {
     }
     pub fn _resolve_lane(&mut self) -> String {
         if (self._lane).is_some() {
-            return self._lane.unwrap();
+            return (self._lane).unwrap();
         }
         for cand in {
             let __t = (LANE_CANDIDATES);
@@ -769,8 +770,8 @@ impl DeepAIClient {
             let (mut status, mut _body, mut _h) = self._call(
                 "/models".to_string(),
                 cand.to_string(),
-                None,
-                Some(30 as f64),
+                { None },
+                Some(((30) as f64)),
             );
             if status == 426 {
                 continue;
@@ -800,7 +801,7 @@ impl DeepAIClient {
     }
     pub fn catalog(&mut self, refresh: bool) -> Vec<Value> {
         if self._catalog.is_none() || refresh {
-            let (mut status, mut body) = self._request("/models".to_string(), None, None);
+            let (mut status, mut body) = self._request("/models".to_string(), { None }, { None });
             if status != 200
                 || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
             {
@@ -823,7 +824,7 @@ impl DeepAIClient {
                 },
             );
         }
-        self._catalog.unwrap()
+        (self._catalog).unwrap()
     }
     pub fn free_models(&mut self) -> Vec<Value> {
         let mut out: Vec<Value> = Vec::new();
@@ -867,10 +868,12 @@ impl DeepAIClient {
         for m in self.catalog(false) {
             if __get(&m, "id").as_str() == Some(model.as_str()) {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:215:16)
-                return Some(if value > 0 { value } else { () });
+                return if value > 0 { value } else { () };
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
         self._catalog_int(model, "maxTokens".to_string())
@@ -891,7 +894,7 @@ impl DeepAIClient {
             if cap.is_some() {
                 cap
             } else {
-                FALLBACK_MAX_TOKENS
+                Some(FALLBACK_MAX_TOKENS)
             }
         };
         let mut window = self.model_context_window(model);
@@ -946,7 +949,14 @@ impl GatewayClient {
     pub fn ensure_free(&mut self, model: String) {
         let mut body = self._post(
             "/internal/model/check".to_string(),
-            HashMap::from([("model".to_string(), model)]),
+            serde_json::Value::Object(
+                vec![(
+                    ("model").to_string(),
+                    serde_json::to_value(&(model)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         );
         if !(body.get("free")) {
             __xlate_raise(
@@ -965,16 +975,18 @@ impl GatewayClient {
                 .Request(format!("{}{}", self.base_url, "/internal/model/models"));
             // UNIMPLEMENTED: `with` context manager is unsupported (code-harness/harness/deepai.py:324:12)
         }
-        self._models_cache.unwrap()
+        (self._models_cache).unwrap()
     }
     pub fn _catalog_int(&mut self, model: String, field: String) -> Option<i64> {
         for m in self.free_models() {
             if __get(&m, "id").as_str() == Some(model.as_str()) {
                 // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (value) escape into enclosing scope (code-harness/harness/deepai.py:332:16)
-                return Some(if value > 0 { value } else { () });
+                return if value > 0 { value } else { () };
             }
         }
-        None
+        {
+            None
+        }
     }
     pub fn model_max_tokens(&mut self, model: String) -> Option<i64> {
         self._catalog_int(model, "maxTokens".to_string())
@@ -1006,7 +1018,7 @@ impl FakeDeepAIClient {
         Self { calls: 0 }
     }
     pub fn catalog(&self) -> Vec<Value> {
-        vec![(serde_json::Value::Object(
+        vec![serde_json::Value::Object(
             vec![
                 (
                     ("id").to_string(),
@@ -1023,8 +1035,7 @@ impl FakeDeepAIClient {
             ]
             .into_iter()
             .collect(),
-        ))
-        .clone()]
+        )]
     }
     pub fn free_models(&self) -> Vec<Value> {
         self.catalog()

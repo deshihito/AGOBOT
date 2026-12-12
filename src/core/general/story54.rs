@@ -338,11 +338,14 @@ pub fn _story54_font_path() -> Option<String> {
         (_MIQ_ASSET_FONTS as f64),
         ("ZenOldMincho-Regular.ttf" as f64),
     );
-    Some(if path.exists() {
-        format!("{}", path)
+    if path.exists() {
+        Some(format!("{}", path))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn normalize_story54_text(text: String) -> String {
@@ -351,12 +354,13 @@ pub fn normalize_story54_text(text: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .replace("\r", "")
-    .replace("\n", "")
-    .strip()
+    .replace(&"\r", &"")
+    .replace(&"\n", &"")
+    .trim()
+    .to_string()
 }
 
 pub fn story54_char_count(text: String) -> i64 {

@@ -2585,7 +2585,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_stickyroles.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2648,10 +2648,10 @@ impl FakeGuild {
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![(
             "top_role".to_string(),
-            serde_json::to_value(&(FakeRole::new(999, 999, false, false))).unwrap(),
+            serde_json::to_value(&(FakeRole::new(999, 999, ((false) as i64), false))).unwrap(),
         )]);
-        __this.normal = FakeRole::new(10, 10, false, false);
-        __this.high = FakeRole::new(20, 1000, false, false);
+        __this.normal = FakeRole::new(10, 10, ((false) as i64), false);
+        __this.high = FakeRole::new(20, 1000, ((false) as i64), false);
         __this.roles = Some(serde_json::to_value(&(vec![__this.normal, __this.high])).unwrap());
         __this
     }
@@ -2674,7 +2674,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

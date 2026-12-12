@@ -3,26 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 191,
- "full": 179,
- "partial": 8,
+ "full": 180,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_server_assist_automod_spam.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "tests/test_server_assist_automod_spam.py:19:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
-  },
-  {
-   "src": "tests/test_server_assist_automod_spam.py:41:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   },
   {
    "src": "tests/test_server_assist_automod_spam.py:42:8",
@@ -49,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `tempfile` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_server_assist_automod_spam.py:41:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_server_assist_automod_spam.py:10:15",

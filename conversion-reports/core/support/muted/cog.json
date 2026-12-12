@@ -2,9 +2,9 @@
  "source": "core/support/muted/cog.py",
  "from": "python",
  "to": "rust",
- "total": 22,
- "full": 12,
- "partial": 3,
+ "total": 276,
+ "full": 229,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/muted/cog.py:3:0",
@@ -31,22 +31,178 @@
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view"
   },
   {
-   "src": "core/support/muted/cog.py:9:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
    "src": "core/support/muted/cog.py:16:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `parse_guild` has unannotated parameter(s): value"
   },
   {
-   "src": "core/support/muted/cog.py:37:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/muted/cog.py:43:30",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/muted/cog.py:49:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
+  },
+  {
+   "src": "core/support/muted/cog.py:52:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/muted/cog.py:54:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_apply` has unannotated parameter(s): data"
+  },
+  {
+   "src": "core/support/muted/cog.py:69:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function guild_value: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/muted/cog.py:104:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `is_admin_role` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/muted/cog.py:115:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `get_or_create_muted_role` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "core/support/muted/cog.py:122:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(minutes=1)` is unsupported by default"
+  },
+  {
+   "src": "core/support/muted/cog.py:123:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/muted/cog.py:130:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@check_mute_expiry.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/support/muted/cog.py:131:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:133:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `wait` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:134:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/muted/cog.py:147:12",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/support/muted/cog.py:155:16",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/support/muted/cog.py:162:16",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_guild() is unsupported"
+  },
+  {
+   "src": "core/support/muted/cog.py:165:23",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:166:37",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `is_ready` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:167:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_member` has no rule"
+  },
+  {
+   "src": "core/support/muted/cog.py:172:27",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:173:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `callable` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/muted/cog.py:174:16",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/muted/cog.py:182:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/muted/cog.py:182:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/muted/cog.py:185:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/muted/cog.py:197:4",
+   "node": "Stmt",
+   "rule": null,
+   "reason": "class-level statements other than methods are not supported in v1"
+  },
+  {
+   "src": "core/support/muted/cog.py:260:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_muted_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/muted/cog.py:272:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `muted_setting` has unannotated parameter(s): interaction, target, admin_role, isolation_channel"
   }
  ],
  "partial_notes": [
@@ -67,6 +223,72 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/muted/cog.py:88:23",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/muted/cog.py:88:61",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/muted/cog.py:91:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/muted/cog.py:92:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/muted/cog.py:97:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/muted/cog.py:100:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/muted/cog.py:141:21",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/muted/cog.py:144:37",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/muted/cog.py:144:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/muted/cog.py:156:31",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/muted/cog.py:156:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

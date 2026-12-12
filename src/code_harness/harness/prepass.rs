@@ -522,16 +522,14 @@ pub const _MAX_COUNT_BYTES: i64 = 2000000;
 pub fn _git_files(root: &PathBuf) -> Option<Vec<String>> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/prepass.py:27:4)
     if proc.returncode != 0 {
-        return None;
+        return { None };
     }
-    Some(
-        proc.stdout
-            .splitlines()
-            .into_iter()
-            .filter(|line| line.strip())
-            .map(|line| line)
-            .collect::<Vec<_>>(),
-    )
+    proc.stdout
+        .splitlines()
+        .into_iter()
+        .filter(|line| line.strip())
+        .map(|line| line)
+        .collect::<Vec<_>>()
 }
 
 pub fn _walk_files(root: &PathBuf) -> Vec<String> {
@@ -625,22 +623,24 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
 pub fn _count_lines(path: &PathBuf) -> Option<i64> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (code-harness/harness/prepass.py:56:4)
     if todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").contains(&vec![0u8]) {
-        return None;
+        return { None };
     }
     if !(data) {
         return Some(0);
     }
-    Some(data.count(vec![10u8]) + (if data.endswith(vec![10u8]) { 0 } else { 1 }))
+    data.count(vec![10u8]) + (if data.endswith(vec![10u8]) { 0 } else { 1 })
 }
 
 pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
     let mut files = _git_files(root);
     if files.is_none() {
-        files = _walk_files(root);
+        files = Some(_walk_files(root));
     }
     files = files
         .into_iter()
-        .filter(|f| !(is_denied(&std::path::PathBuf::from(f))) && !(f.startswith(".ago-harness/")))
+        .filter(|f| {
+            !(is_denied(&(std::path::PathBuf::from(f)))) && !(f.startswith(".ago-harness/"))
+        })
         .map(|f| f)
         .collect::<Vec<_>>();
     let mut lines_by_file: HashMap<String, i64> = HashMap::new();
@@ -650,7 +650,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
         if n.is_none() {
             binary += 1;
         } else {
-            lines_by_file.insert(rel, n);
+            lines_by_file.insert(rel, (n).unwrap());
         }
     }
     let mut total_lines = lines_by_file
@@ -680,7 +680,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
         __xlate_index(&d, 1 as i64) += lines_by_file.get(&rel).cloned().unwrap_or(0);
     }
     if !(dirs).is_empty() {
-        out.push("by directory (files / lines):".to_string());
+        out.push(("by directory (files / lines):").to_string());
         for (name, (fc, lc)) in __xlate_slice_vec(
             &{
                 let mut __v = dirs
@@ -729,7 +729,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
         None,
     );
     if !(largest).is_empty() {
-        out.push("largest files (lines):".to_string());
+        out.push(("largest files (lines):").to_string());
         for (rel, n) in largest {
             out.push(format!("  {}  {}", __xlate_pyformat_i64(n, ">7"), rel));
         }
@@ -742,7 +742,7 @@ pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
             .collect::<std::collections::HashSet<_>>(),
     );
     if !(detected).is_empty() {
-        out.push("detected commands / entry points:".to_string());
+        out.push(("detected commands / entry points:").to_string());
         out.extend(detected.iter().cloned().map(|d| format!("  {}", d)));
     }
     out.join("\n")
@@ -764,13 +764,20 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                     let mut scripts = {
                         let __v = (__get(&pkg, "scripts")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
                             serde_json::Value::Object(vec![].into_iter().collect())
                         }
                     };
                     for key in {
-                        let __t = (("test", "build", "lint", "typecheck", "dev", "start"));
+                        let __t = ((
+                            "test".to_string(),
+                            "build".to_string(),
+                            "lint".to_string(),
+                            "typecheck".to_string(),
+                            "dev".to_string(),
+                            "start".to_string(),
+                        ));
                         vec![
                             __t.0.clone(),
                             __t.1.clone(),
@@ -781,11 +788,28 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                         ]
                         .into_iter()
                     } {
-                        if scripts.contains(&key) {
-                            found.push(format!("npm run {}: {}", key, __xlate_slice_str(&format!("{}", todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")), None, Some(80 as i64), None)));
+                        if scripts.get(&key).is_some() {
+                            found.push(format!(
+                                "npm run {}: {}",
+                                key,
+                                __xlate_slice_str(
+                                    &__str_of(
+                                        &(scripts)
+                                            .get(key.as_str())
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("'{}'", key.as_str())
+                                            ))
+                                            .clone()
+                                    ),
+                                    None,
+                                    Some(80 as i64),
+                                    None
+                                )
+                            ));
                         }
                     }
-                    if __truthy(&__get(&pkg, "main")) {
+                    if __truthy(&(__get(&pkg, "main"))) {
                         found.push(format!(
                             "package.json main: {}",
                             __str_of(
@@ -842,12 +866,24 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     }
     for (marker, note) in {
         let __t = ((
-            ("pyproject.toml", "python project (pyproject.toml)"),
-            ("pytest.ini", "pytest configured (pytest.ini)"),
-            ("setup.cfg", "python project (setup.cfg)"),
-            ("Cargo.toml", "rust project (Cargo.toml)"),
-            ("go.mod", "go project (go.mod)"),
-            ("Makefile", "Makefile present"),
+            (
+                "pyproject.toml".to_string(),
+                ("python project (pyproject.toml)").to_string(),
+            ),
+            (
+                "pytest.ini".to_string(),
+                ("pytest configured (pytest.ini)").to_string(),
+            ),
+            (
+                "setup.cfg".to_string(),
+                ("python project (setup.cfg)").to_string(),
+            ),
+            (
+                "Cargo.toml".to_string(),
+                ("rust project (Cargo.toml)").to_string(),
+            ),
+            ("go.mod".to_string(), ("go project (go.mod)").to_string()),
+            ("Makefile".to_string(), ("Makefile present").to_string()),
         ));
         vec![
             __t.0.clone(),
@@ -867,10 +903,15 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
         .iter()
         .any(|f| *f.starts_with(&"tests/") || *f.starts_with(&"test/"))
     {
-        found.push("tests directory present".to_string());
+        found.push(("tests directory present").to_string());
     }
     for readme in {
-        let __t = (("README.md", "README.rst", "README.txt", "README"));
+        let __t = ((
+            "README.md".to_string(),
+            "README.rst".to_string(),
+            "README.txt".to_string(),
+            "README".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
         if files.contains(&readme) {

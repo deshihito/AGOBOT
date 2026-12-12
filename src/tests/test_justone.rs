@@ -2009,7 +2009,7 @@ impl JustOneBankTest {
     }
     pub fn test_normalize(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((normalize("ＡＢＣ ".to_string())).to_string()),
+            __XlatePyVal::Str((normalize(("ＡＢＣ ").to_string())).to_string()),
             __XlatePyVal::Str((normalize("abc".to_string())).to_string()),
             self.__base.long_message,
             None,
@@ -2056,10 +2056,10 @@ impl EliminateTest {
     }
     pub fn test_duplicates_removed(&mut self) {
         let (mut kept, mut removed) = eliminate_duplicates(HashMap::from([
-            (1, "海"),
-            (2, "海"),
-            (3, "青い"),
-            (4, "波"),
+            (1, ("海").to_string()),
+            (2, ("海").to_string()),
+            (3, ("青い").to_string()),
+            (4, ("波").to_string()),
         ]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2069,7 +2069,10 @@ impl EliminateTest {
         );
     }
     pub fn test_fullwidth_duplicate_removed(&mut self) {
-        let (mut kept, _) = eliminate_duplicates(HashMap::from([(1, "abc"), (2, "ＡＢＣ")]));
+        let (mut kept, _) = eliminate_duplicates(HashMap::from([
+            (1, ("abc").to_string()),
+            (2, ("ＡＢＣ").to_string()),
+        ]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2143,7 +2146,7 @@ impl JustOneSessionTest {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((self.session.submit_hint(20, "かわいい 動物".to_string()))),
+            __XlatePyVal::Bool((self.session.submit_hint(20, ("かわいい 動物").to_string()))),
             self.__base.long_message,
             None,
         );

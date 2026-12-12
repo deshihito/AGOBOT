@@ -243,15 +243,29 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
     let mut out: Vec<String> = vec![];
     for items in lists {
         for item in {
-            let __v = (items).clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                vec![]
+            let __v = ({
+                let __v = (items).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
             }
+            __items.into_iter()
         } {
-            if !out.contains(&item) {
-                out.push(item);
+            if !out.contains(&(__str_of(&(item)))) {
+                out.push(__str_of(&(item.clone())));
             }
         }
     }
@@ -261,20 +275,26 @@ pub fn _merge_unique(lists: Vec<Value>) -> Vec<String> {
 // UNIMPLEMENTED: function `_slash_root` has unannotated parameter(s): command (core/help/help/command_catalog.py:126:0)
 
 pub fn _clean_description(text: Option<String>) -> String {
-    text = {
-        let __v = (text).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            ""
+    text = Some(
+        {
+            let __v = (text).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
         }
-    }
-    .strip();
-    if ("…", "...").contains(&text) {
-        ""
-    } else {
-        text
-    }
+        .trim()
+        .to_string(),
+    );
+    __str_of(
+        &((if ("…".to_string(), "...".to_string()).contains(&text) {
+            "".to_string()
+        } else {
+            (text).unwrap()
+        })
+        .unwrap()),
+    )
 }
 
 // UNIMPLEMENTED: function `_slash_option` has unannotated parameter(s): parameter (core/help/help/command_catalog.py:138:0)
@@ -307,10 +327,10 @@ pub fn _slash_usage(name: String, options: Vec<Value>) -> String {
         );
         parts.push(
             if __truthy(
-                &(option)
+                &((option)
                     .get("required")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "required")))
-                    .clone(),
+                    .clone()),
             ) {
                 label
             } else {

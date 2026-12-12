@@ -1833,7 +1833,7 @@ pub fn box_expected_value() -> f64 {
 }
 
 pub fn item_def(item_id: String) -> Option<Value> {
-    Some(__get(&ITEM_DEFS, item_id))
+    Some((__get(&ITEM_DEFS, &item_id)).clone())
 }
 
 pub fn resolve_item_id(text: String) -> Option<String> {
@@ -1842,10 +1842,11 @@ pub fn resolve_item_id(text: String) -> Option<String> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
+    .trim()
+    .to_string();
     if ITEM_DEFS.get(&text).is_some() {
         return Some(text);
     }
@@ -1854,12 +1855,15 @@ pub fn resolve_item_id(text: String) -> Option<String> {
             .get("name")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
             .clone()
-            == text
+            .as_str()
+            == Some(text.as_str())
         {
             return Some(item_id.to_string());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -1881,7 +1885,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ITEMS_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -1936,7 +1940,14 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("expires").to_string(),
                                 serde_json::to_value(
-                                    &(if (expires.is_string()) { expires } else { () }),
+                                    &(if (expires.is_string()) {
+                                        (expires).clone()
+                                    } else {
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    }),
                                 )
                                 .unwrap(),
                             ),
@@ -1947,7 +1958,7 @@ pub fn _clean_state(raw: &Value) -> Value {
                 )
                 .unwrap();
             }
-            if __truthy(&cleaned) {
+            if __truthy(&(cleaned)) {
                 (state)
                     .get("users")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
@@ -1966,18 +1977,20 @@ pub fn _clean_state(raw: &Value) -> Value {
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .filter_map(|__comp_item| {
                         let (k, v) = __comp_item.clone();
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                            Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                        if (v.is_string()) {
+                            Some((format!("{}", k), (v).clone()))
                         } else {
                             None
                         }
                     })
                     .collect::<serde_json::Map<_, _>>(),
             );
-            if __truthy(&cleaned) {
+            if __truthy(&(cleaned)) {
                 (state)
                     .get("effects")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "effects")))
@@ -2005,9 +2018,9 @@ pub fn _fee_discount_handler(
     let mut hours = {
         let __v = (__get(&definition, "duration_hours")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     };
     format!(
@@ -2018,7 +2031,7 @@ pub fn _fee_discount_handler(
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                 .clone()
         ),
-        hours
+        __str_of(&hours)
     )
 }
 
@@ -2032,9 +2045,9 @@ pub fn _timed_effect_handler(verb: String) -> EffectHandler {
         let mut hours = {
             let __v = (__get(&definition, "duration_hours")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         };
         format!(
@@ -2045,7 +2058,7 @@ pub fn _timed_effect_handler(verb: String) -> EffectHandler {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
                     .clone()
             ),
-            hours,
+            __str_of(&hours),
             verb
         )
     }
@@ -2085,10 +2098,7 @@ pub fn main() {
                 .join("items.py"),
             "items.json",
         );
-        let mut EffectHandler = Callable[(
-            vec!["ItemStore".to_string(), str, dict[(str, Any)], datetime],
-            str,
-        )];
+        let mut EffectHandler = Callable[(vec!["ItemStore", str, dict[(str, Any)], datetime], str)];
         (register_effect(MINING_BOOST_EFFECT.to_string()))(_timed_effect_handler(
             "採掘で追加でもう一掘りできます".to_string(),
         ));

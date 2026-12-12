@@ -2201,9 +2201,9 @@ impl RecordFormatTest {
     pub fn test_build_record_shape_matches_web_store(&mut self) {
         let mut record = crate::core::support::worldbox::link::build_union_settings_record(
             "channel".to_string(),
-            CID,
+            Some(CID.to_string()),
             NOW_MS,
-            None,
+            { None },
         );
         let mut data = serde_json::from_str::<serde_json::Value>(&record).unwrap();
         __xlate_assert_eq(
@@ -2254,12 +2254,15 @@ impl RecordFormatTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::support::worldbox::link::parse_union_events(
-                    crate::core::support::worldbox::link::build_union_settings_record(
-                        "channel".to_string(),
-                        CID,
-                        NOW_MS,
-                        None,
-                    ),
+                    &(serde_json::to_value(
+                        &(crate::core::support::worldbox::link::build_union_settings_record(
+                            "channel".to_string(),
+                            Some(CID.to_string()),
+                            NOW_MS,
+                            { None },
+                        )),
+                    )
+                    .unwrap()),
                 )),
             ),
             self.__base.long_message,
@@ -2267,12 +2270,16 @@ impl RecordFormatTest {
         );
         let mut muted = crate::core::support::worldbox::link::build_union_settings_record(
             "channel".to_string(),
-            CID,
+            Some(CID.to_string()),
             NOW_MS,
             Some(false),
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((crate::core::support::worldbox::link::parse_union_events(muted))),
+            __XlatePyVal::Bool(
+                (crate::core::support::worldbox::link::parse_union_events(
+                    &(serde_json::to_value(&(muted)).unwrap()),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -2290,12 +2297,15 @@ impl RecordFormatTest {
     }
     pub fn test_build_record_global_and_none_have_null_channel(&mut self) {
         for mode in {
-            let __t = (("global", "none"));
+            let __t = (("global".to_string(), "none".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut data = serde_json::from_str::<serde_json::Value>(
                 &crate::core::support::worldbox::link::build_union_settings_record(
-                    mode, CID, NOW_MS, None,
+                    mode,
+                    Some(CID.to_string()),
+                    NOW_MS,
+                    { None },
                 ),
             )
             .unwrap();
@@ -2331,9 +2341,9 @@ impl RecordFormatTest {
         let __ut_res_0 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "channel".to_string(),
-                None,
+                { None },
                 NOW_MS,
-                None,
+                { None },
             );
         });
         let _ = __xlate_check_raises(
@@ -2347,9 +2357,9 @@ impl RecordFormatTest {
         let __ut_res_1 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "channel".to_string(),
-                "123",
+                Some("123".to_string()),
                 NOW_MS,
-                None,
+                { None },
             );
         });
         let _ = __xlate_check_raises(
@@ -2363,9 +2373,9 @@ impl RecordFormatTest {
         let __ut_res_2 = __xlate_catch(|| {
             crate::core::support::worldbox::link::build_union_settings_record(
                 "bogus".to_string(),
-                None,
+                { None },
                 NOW_MS,
-                None,
+                { None },
             );
         });
         let _ = __xlate_check_raises(
@@ -2378,9 +2388,18 @@ impl RecordFormatTest {
         );
     }
     pub fn test_round_trip_through_both_parsers(&mut self) {
-        for (mode, channel_id) in (("channel", CID), ("global", ()), ("none", ())).into_iter() {
+        for (mode, channel_id) in (
+            ("channel".to_string(), CID.to_string()),
+            ("global".to_string(), ()),
+            ("none".to_string(), ()),
+        )
+            .into_iter()
+        {
             let mut record = crate::core::support::worldbox::link::build_union_settings_record(
-                mode, channel_id, NOW_MS, None,
+                mode,
+                channel_id,
+                NOW_MS,
+                { None },
             );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2408,7 +2427,9 @@ impl RecordFormatTest {
         .unwrap();
         __xlate_assert_eq(
             {
-                let __pyt_13 = (crate::core::support::worldbox::link::parse_union_link(web_record));
+                let __pyt_13 = (crate::core::support::worldbox::link::parse_union_link(
+                    &(serde_json::to_value(&(web_record)).unwrap()),
+                ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_13.0).to_string()),
                     match (&__pyt_13.1) {
@@ -2427,7 +2448,7 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             {
                 let __pyt_17 = (crate::core::support::worldbox::link::parse_union_link(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![
                             (
                                 ("mode").to_string(),
@@ -2444,7 +2465,7 @@ impl RecordFormatTest {
                         ]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_17.0).to_string()),
@@ -2466,14 +2487,14 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             {
                 let __pyt_21 = (crate::core::support::worldbox::link::parse_union_link(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("chatChannelId").to_string(),
                             serde_json::to_value(&(CID)).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_21.0).to_string()),
@@ -2493,14 +2514,14 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             {
                 let __pyt_25 = (crate::core::support::worldbox::link::parse_union_link(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("chatChannelId").to_string(),
                             serde_json::to_value(&("")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_25.0).to_string()),
@@ -2520,7 +2541,7 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             {
                 let __pyt_29 = (crate::core::support::worldbox::link::parse_union_link(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![
                             (
                                 ("mode").to_string(),
@@ -2533,7 +2554,7 @@ impl RecordFormatTest {
                         ]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_29.0).to_string()),
@@ -2588,7 +2609,9 @@ impl RecordFormatTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_41 = (crate::core::support::worldbox::link::parse_union_link(12345));
+                let __pyt_41 = (crate::core::support::worldbox::link::parse_union_link(
+                    &(serde_json::to_value(&(12345)).unwrap()),
+                ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_41.0).to_string()),
                     match (&__pyt_41.1) {
@@ -2645,10 +2668,12 @@ impl RecordFormatTest {
         .unwrap();
         __xlate_assert_eq(
             __XlatePyVal::Set(
-                (crate::core::support::worldbox::link::parse_nation_guild_ids(raw))
-                    .iter()
-                    .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
-                    .collect(),
+                (crate::core::support::worldbox::link::parse_nation_guild_ids(
+                    &(serde_json::to_value(&(raw)).unwrap()),
+                ))
+                .iter()
+                .map(|__pyv_44| __XlatePyVal::Str((__pyv_44).to_string()))
+                .collect(),
             ),
             __XlatePyVal::Set(vec![__XlatePyVal::Str((GID).to_string())]),
             self.__base.long_message,
@@ -2668,14 +2693,14 @@ impl RecordFormatTest {
         __xlate_assert_eq(
             __XlatePyVal::Set(
                 (crate::core::support::worldbox::link::parse_nation_guild_ids(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("nations").to_string(),
                             serde_json::to_value(&(vec![])).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .iter()
                 .map(|__pyv_48| __XlatePyVal::Str((__pyv_48).to_string()))
@@ -2785,7 +2810,17 @@ impl StatusFieldsTest {
             .into_iter()
             .collect(),
         );
-        base.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (base)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").into_iter().collect::<std::collections::HashMap<_, _>>()
     }
     pub fn test_none_state(&mut self) {
@@ -2804,11 +2839,24 @@ impl StatusFieldsTest {
         );
     }
     pub fn test_channel_state_with_name(&mut self) {
-        let mut fields = self.fields(HashMap::from([
-            ("mode".to_string(), "channel"),
-            ("channel_id".to_string(), CID),
-            ("channel_name".to_string(), "わーるど"),
-        ]));
+        let mut fields = self.fields(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("channel")).unwrap(),
+                ),
+                (
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(CID)).unwrap(),
+                ),
+                (
+                    ("channel_name").to_string(),
+                    serde_json::to_value(&("わーるど")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         __xlate_assert_in(
             __XlatePyVal::Str(("専用チャンネル連携中").to_string()),
             __XlatePyVal::Str(
@@ -2867,10 +2915,20 @@ impl StatusFieldsTest {
         );
     }
     pub fn test_global_state(&mut self) {
-        let mut fields = self.fields(HashMap::from([
-            ("mode".to_string(), "global"),
-            ("global_channel_name".to_string(), "ぐろーばる"),
-        ]));
+        let mut fields = self.fields(serde_json::Value::Object(
+            vec![
+                (
+                    ("mode").to_string(),
+                    serde_json::to_value(&("global")).unwrap(),
+                ),
+                (
+                    ("global_channel_name").to_string(),
+                    serde_json::to_value(&("ぐろーばる")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         __xlate_assert_in(
             __XlatePyVal::Str(("グローバルチャット流用中").to_string()),
             __XlatePyVal::Str(
@@ -2926,15 +2984,22 @@ impl StatusFieldsTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("WORLD BOX の国").to_string()),
             __XlatePyVal::Dict(
-                (self.fields(HashMap::from([("has_nation".to_string(), false)])))
-                    .iter()
-                    .map(|(__pyk_51, __pyv_52)| {
-                        (
-                            __XlatePyVal::Str((__pyk_51).to_string()),
-                            __XlatePyVal::Str((__pyv_52).to_string()),
-                        )
-                    })
+                (self.fields(serde_json::Value::Object(
+                    vec![(
+                        ("has_nation").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    )]
+                    .into_iter()
                     .collect(),
+                )))
+                .iter()
+                .map(|(__pyk_51, __pyv_52)| {
+                    (
+                        __XlatePyVal::Str((__pyk_51).to_string()),
+                        __XlatePyVal::Str((__pyv_52).to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -2942,15 +3007,22 @@ impl StatusFieldsTest {
         __xlate_assert_not_in(
             __XlatePyVal::Str(("WORLD BOX の国").to_string()),
             __XlatePyVal::Dict(
-                (self.fields(HashMap::from([("has_nation".to_string(), true)])))
-                    .iter()
-                    .map(|(__pyk_55, __pyv_56)| {
-                        (
-                            __XlatePyVal::Str((__pyk_55).to_string()),
-                            __XlatePyVal::Str((__pyv_56).to_string()),
-                        )
-                    })
+                (self.fields(serde_json::Value::Object(
+                    vec![(
+                        ("has_nation").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    )]
+                    .into_iter()
                     .collect(),
+                )))
+                .iter()
+                .map(|(__pyk_55, __pyv_56)| {
+                    (
+                        __XlatePyVal::Str((__pyk_55).to_string()),
+                        __XlatePyVal::Str((__pyv_56).to_string()),
+                    )
+                })
+                .collect(),
             ),
             self.__base.long_message,
             None,
@@ -2974,7 +3046,7 @@ impl StatusFieldsTest {
                 (
                     ("missing_bot_permissions").to_string(),
                     serde_json::to_value(
-                        &(vec![serde_json::to_value(&("メッセージを送信")).unwrap()]),
+                        &(vec![serde_json::Value::String(("メッセージを送信").to_string())]),
                     )
                     .unwrap(),
                 ),
@@ -3193,27 +3265,39 @@ impl ViewTest {
         ))
         .unwrap();
         let (mut view, mut _store, mut _guild_obj) = self._view(
-            HashMap::from([(GID.to_string(), record)]),
-            HashMap::from([(
-                "nations".to_string(),
-                serde_json::to_string(&serde_json::Value::Object(
-                    vec![(
-                        ("nations").to_string(),
-                        (serde_json::Value::Object(
+            serde_json::Value::Object(
+                vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("nations").to_string(),
+                    serde_json::to_value(
+                        &(serde_json::to_string(&serde_json::Value::Object(
                             vec![(
-                                (GID).to_string(),
-                                (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
+                                ("nations").to_string(),
+                                (serde_json::Value::Object(
+                                    vec![(
+                                        (GID).to_string(),
+                                        (serde_json::Value::Object(vec![].into_iter().collect()))
+                                            .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ))
+                                .clone(),
                             )]
                             .into_iter()
                             .collect(),
                         ))
-                        .clone(),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ))
-                .unwrap(),
-            )]),
+                        .unwrap()),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             (),
         );
         (view.load_state()).await;
@@ -3357,8 +3441,15 @@ impl ViewTest {
             .collect(),
         ))
         .unwrap();
-        let (mut view, mut store, mut _guild_obj) =
-            self._view(HashMap::from([(GID.to_string(), record)]), (), ());
+        let (mut view, mut store, mut _guild_obj) = self._view(
+            serde_json::Value::Object(
+                vec![((GID).to_string(), serde_json::to_value(&(record)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
+            (),
+            (),
+        );
         (view.load_state()).await;
         (view.on_unlink(_interaction(true))).await;
         __xlate_assert_eq(
@@ -3493,7 +3584,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

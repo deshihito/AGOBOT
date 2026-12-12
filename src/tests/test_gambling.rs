@@ -3593,7 +3593,7 @@ impl SlotStoreTest {
     pub fn test_start_validation_and_conflict(&mut self) {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = _store(tmp, (), None);
+        let mut store = _store(tmp, (), { None });
         let __ut_res_1 = __xlate_catch(|| {
             store.start_slot(
                 "1",
@@ -3651,7 +3651,7 @@ impl SlotStoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_slot("1", 10);
         let mut result = store.spin_slot("1");
         todo!(
@@ -3675,7 +3675,7 @@ impl SlotStoreTest {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![0, 1, 2, 3, 4, 5, 9]], (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_slot("1", 10);
         let mut result = store.spin_slot("1");
         todo!(
@@ -3741,7 +3741,7 @@ impl SlotStoreTest {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![7, 7, 7, 1, 2, 3, 4]], (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_slot("1", 10);
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3975,7 +3975,7 @@ impl SlotStoreTest {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 1, 2, 3, 4, 5]], (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_slot("1", 10);
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3988,7 +3988,7 @@ impl SlotStoreTest {
         let __td_14 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_14.name();
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_slot("1", 10);
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4152,7 +4152,7 @@ impl DoubleStoreTest {
     pub fn test_start_validation_and_conflict(&mut self) {
         let __td_17 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_17.name();
-        let mut store = _store(tmp, (), None);
+        let mut store = _store(tmp, (), { None });
         let __ut_res_18 = __xlate_catch(|| {
             store.start_double("1", 0);
         });
@@ -4193,7 +4193,7 @@ impl DoubleStoreTest {
         let __td_21 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_21.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_double("1", 1000);
         let mut result = store.double_go("1");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -4210,7 +4210,7 @@ impl DoubleStoreTest {
         let __td_22 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_22.name();
         let mut rng = _ScriptedRandom::new(vec![0.99], (), (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_double("1", 1000);
         let mut result = store.double_go("1");
         todo!(
@@ -4239,7 +4239,7 @@ impl DoubleStoreTest {
                                 serde_json::to_value(
                                     &(_user_state(HashMap::from([(
                                         "internal_mode".to_string(),
-                                        serde_json::to_value(&("FEVER")).unwrap(),
+                                        serde_json::Value::String(("FEVER").to_string()),
                                     )]))),
                                 )
                                 .unwrap(),
@@ -4249,7 +4249,7 @@ impl DoubleStoreTest {
                                 serde_json::to_value(
                                     &(_user_state(HashMap::from([(
                                         "internal_mode".to_string(),
-                                        serde_json::to_value(&("HELL")).unwrap(),
+                                        serde_json::Value::String(("HELL").to_string()),
                                     )]))),
                                 )
                                 .unwrap(),
@@ -4291,7 +4291,7 @@ impl DoubleStoreTest {
                             serde_json::to_value(
                                 &(_user_state(HashMap::from([(
                                     "internal_mode".to_string(),
-                                    serde_json::to_value(&("FEVER")).unwrap(),
+                                    serde_json::Value::String(("FEVER").to_string()),
                                 )]))),
                             )
                             .unwrap(),
@@ -4328,7 +4328,7 @@ impl DoubleStoreTest {
                             serde_json::to_value(
                                 &(_user_state(HashMap::from([(
                                     "internal_mode".to_string(),
-                                    serde_json::to_value(&("CHARGE")).unwrap(),
+                                    serde_json::Value::String(("CHARGE").to_string()),
                                 )]))),
                             )
                             .unwrap(),
@@ -4369,7 +4369,7 @@ impl DoubleStoreTest {
                                 &(_user_state(HashMap::from([
                                     (
                                         "internal_mode".to_string(),
-                                        serde_json::to_value(&("FEVER")).unwrap(),
+                                        serde_json::Value::String(("FEVER").to_string()),
                                     ),
                                     (
                                         "win_streak".to_string(),
@@ -4470,7 +4470,7 @@ impl DoubleStoreTest {
             (),
             (),
         );
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         for _ in 0..3 {
             store.start_double("1", 100);
             store.double_go("1");
@@ -4487,7 +4487,7 @@ impl DoubleStoreTest {
         let __td_29 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_29.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_double("1", 1000);
         store.double_go("1");
         let mut result = store.double_cashout("1");
@@ -4505,7 +4505,7 @@ impl DoubleStoreTest {
     pub fn test_cashout_small_payout_keeps_mode(&mut self) {
         let __td_30 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_30.name();
-        let mut store = _store(tmp, (), None);
+        let mut store = _store(tmp, (), { None });
         store.start_double("1", 100);
         let mut result = store.double_cashout("1");
         todo!(
@@ -4568,7 +4568,7 @@ impl BlackjackStoreTest {
         let __td_31 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_31.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9], ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         let __ut_res_32 = __xlate_catch(|| {
             store.start_blackjack(
                 "1",
@@ -4607,7 +4607,7 @@ impl BlackjackStoreTest {
         let __td_34 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_34.name();
         let mut rng = _ScriptedRandom::new((), (), vec![5, 6, 10, 9, 3], ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_blackjack("1", 100);
         let mut result = store.blackjack_hit("1");
         todo!(
@@ -4623,7 +4623,7 @@ impl BlackjackStoreTest {
         let __td_35 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_35.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 9, 5], ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_blackjack("1", 100);
         let mut result = store.blackjack_hit("1");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -4639,7 +4639,7 @@ impl BlackjackStoreTest {
         let __td_36 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_36.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_blackjack("1", 100);
         let mut result = store.blackjack_stand("1");
         todo!(
@@ -4660,7 +4660,7 @@ impl BlackjackStoreTest {
         let __td_37 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_37.name();
         let mut rng = _ScriptedRandom::new((), (), vec![10, 8, 10, 9, 10, 9, 10, 9], ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_blackjack("1", 100);
         let mut lose = store.blackjack_stand("1");
         todo!(
@@ -4722,7 +4722,7 @@ impl DiceStoreTest {
         let __td_38 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_38.name();
         let mut rng = _ScriptedRandom::new((), (), (), vec![7, 3]);
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         let mut result = store.play_dice(100, 7);
         todo!(
@@ -4736,7 +4736,7 @@ impl DiceStoreTest {
     pub fn test_validation(&mut self) {
         let __td_39 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_39.name();
-        let mut store = _store(tmp, (), None);
+        let mut store = _store(tmp, (), { None });
         let __ut_res_40 = __xlate_catch(|| {
             store.play_dice(crate::core::game::gambling::gambling::DICE_MIN_MAX - 1, 1);
         });
@@ -4826,7 +4826,7 @@ impl PersistenceTest {
         let __td_44 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_44.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
-        let mut store = _store(tmp, rng, None);
+        let mut store = _store(tmp, rng, { None });
         store.start_double("1", 1000);
         store.double_go("1");
         store.flush();
@@ -5520,14 +5520,19 @@ impl CogFlowTest {
             .collect(),
         );
         let mut store = _store(tmp, (), Some(state));
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         let mut cog = GamblingCog(bot);
         __xlate_block_on(cog._refund_orphaned());
         __xlate_assert_eq(
@@ -5761,7 +5766,7 @@ impl ViewEditTest {
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(_button(view, "🎰 回す".to_string()).callback(interaction));
+        __xlate_block_on(_button(view, ("🎰 回す").to_string()).callback(interaction));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (interaction.followup.sent)
@@ -5849,7 +5854,7 @@ impl ViewEditTest {
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(_button(view, "🎰 まとめて10回".to_string()).callback(interaction));
+        __xlate_block_on(_button(view, ("🎰 まとめて10回").to_string()).callback(interaction));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (interaction.followup.sent)
@@ -5939,7 +5944,7 @@ impl ViewEditTest {
         let mut view = SlotView(cog, 1);
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
-        __xlate_block_on(_button(view, "🎰 回す".to_string()).callback(interaction));
+        __xlate_block_on(_button(view, ("🎰 回す").to_string()).callback(interaction));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (interaction.followup.sent)
@@ -6046,15 +6051,22 @@ impl ViewEditTest {
             .collect(),
         );
         let mut store = _store(tmp, (), Some(state));
-        let mut bot = _FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(_FakeWallet::new(HashMap::from([("1".to_string(), 0)]))))
-                    .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut bot = _FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(
+                            &(_FakeWallet::new(HashMap::from([("1".to_string(), 0)]))),
+                        )
+                        .unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        );
         let mut cog = GamblingCog(bot);
         let mut embed = _slot_embed(cog, 1);
         let mut internal = _field(embed, "内部状態".to_string());
@@ -6587,7 +6599,12 @@ impl RegistryTest {
         })
         .collect::<std::collections::HashSet<_>>();
         for value in {
-            let __t = (("slot", "double", "blackjack", "dice"));
+            let __t = ((
+                "slot".to_string(),
+                "double".to_string(),
+                "blackjack".to_string(),
+                "dice".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             todo!(
@@ -6609,7 +6626,12 @@ impl RegistryTest {
     pub fn test_gambling_specs_are_blocked_risk(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
         for value in {
-            let __t = (("slot", "double", "blackjack", "dice"));
+            let __t = ((
+                "slot".to_string(),
+                "double".to_string(),
+                "blackjack".to_string(),
+                "dice".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             let mut spec = registry.by_id(format!("general:{}", value));

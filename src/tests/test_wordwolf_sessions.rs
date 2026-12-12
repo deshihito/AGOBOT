@@ -1987,20 +1987,20 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
         if !Vec::<String>::new().contains(
-            &std::env::current_exe()
+            &(std::env::current_exe()
                 .unwrap()
                 .parent()
                 .unwrap_or(std::path::Path::new(""))
                 .to_path_buf()
                 .to_string_lossy()
-                .into_owned(),
+                .into_owned()),
         ) {
             {
                 let _ = 0;

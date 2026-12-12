@@ -784,7 +784,7 @@ pub fn configured_default_model() -> String {
         if !__v.is_empty() {
             __v
         } else {
-            DEFAULT_MODEL
+            DEFAULT_MODEL.to_string()
         }
     }
 }
@@ -906,14 +906,17 @@ pub fn _base_url() -> String {
         if !__v.is_empty() {
             __v
         } else {
-            BASE_URL
+            BASE_URL.to_string()
         }
     }
 }
 
 pub fn _raw_machine_id() -> String {
     for path in {
-        let __t = (("/sys/class/dmi/id/product_uuid", "/etc/machine-id"));
+        let __t = ((
+            "/sys/class/dmi/id/product_uuid".to_string(),
+            "/etc/machine-id".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/ai_deepai_code.py:94:8)
@@ -967,25 +970,33 @@ pub fn build_headers(lane: Option<String>) -> HashMap<String, String> {
 }
 
 pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
-    if {
-        let __v = (messages).clone();
-        if !__v.is_empty() {
-            std::collections::HashSet::from(["system".to_string(), "developer".to_string()])
-                .contains(
-                    &format!(
-                        "{}",
-                        __get_str(&__xlate_index(&messages, 0 as i64), "role", "")
-                    )
-                    .to_lowercase(),
+    if __truthy(
+        &({
+            let __v = (messages).clone();
+            if !__v.is_empty() {
+                serde_json::to_value(
+                    &(std::collections::HashSet::from([
+                        "system".to_string(),
+                        "developer".to_string(),
+                    ])
+                    .contains(
+                        &format!(
+                            "{}",
+                            __get_str(&__xlate_index(&messages, 0 as i64), "role", "")
+                        )
+                        .to_lowercase(),
+                    )),
                 )
-        } else {
-            __v
-        }
-    } {
+                .unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         return messages;
     }
     vec![
-        (serde_json::Value::Object(
+        serde_json::Value::Object(
             vec![
                 (
                     ("role").to_string(),
@@ -998,12 +1009,8 @@ pub fn ensure_system_message(messages: Vec<Value>) -> Vec<Value> {
             ]
             .into_iter()
             .collect(),
-        ))
-        .clone(),
-        serde_json::to_value(
-            &(todo!("UNIMPLEMENTED: starred unpacking expression is unsupported")),
-        )
-        .unwrap(),
+        ),
+        todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
     ]
 }
 
@@ -1033,17 +1040,17 @@ pub fn _raise_for_status(status: i64, payload: &Value, headers: HashMap<String, 
     if status == 403 {
         let mut detail = "";
         if (payload.is_object()) {
-            detail = format!("{}", {
+            detail = __str_of(&{
                 let __v = (__get(&payload, "error")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
                     {
                         let __v = (__get(&payload, "detail")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            ""
+                            serde_json::Value::String(("").to_string())
                         }
                     }
                 }
@@ -1130,10 +1137,7 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
         let mut raw = __get_or(
             &payload,
             "data",
-            serde_json::to_value(
-                &(__get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap())),
-            )
-            .unwrap(),
+            __get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap()),
         );
     } else if (payload.is_array()) {
         let mut raw = payload;
@@ -1271,33 +1275,44 @@ pub async fn model_choices() -> Vec<HashMap<String, String>> {
     models
         .into_iter()
         .map(|model| {
-            HashMap::from([
-                ("id".to_string(), format!("{}{}", PREFIX, model["id"])),
-                (
-                    "name".to_string(),
-                    format!("DeepAI Code · {}", model["name"]),
-                ),
-            ])
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(&(format!("{}{}", PREFIX, model["id"]))).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&(format!("DeepAI Code · {}", model["name"])))
+                            .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
         })
         .collect::<Vec<_>>()
 }
 
 pub fn model_name(model_id: Option<String>) -> String {
     let mut bare = {
-        let __v = (model_id).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            ""
-        }
-    }
-    .removeprefix(PREFIX);
+        let __s = &{
+            let __v = (model_id).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                "".to_string()
+            }
+        };
+        __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string()
+    };
     for model in __global__models_cache().lock().unwrap().clone() {
         if (model)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
             .clone()
-            == bare
+            .as_str()
+            == Some(bare.as_str())
         {
             return __str_of(
                 &(model)
@@ -1307,36 +1322,50 @@ pub fn model_name(model_id: Option<String>) -> String {
             );
         }
     }
-    bare || !("DeepAI Code").is_empty()
+    {
+        let __v = (bare).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            ("DeepAI Code").to_string()
+        }
+    }
 }
 
 pub fn supports_images(model_id: String) -> bool {
     let mut bare = {
-        let __v = (model_id).clone();
-        if !__v.is_empty() {
-            __v
-        } else {
-            ""
-        }
-    }
-    .removeprefix(PREFIX);
+        let __s = &{
+            let __v = (model_id).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "".to_string()
+            }
+        };
+        __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string()
+    };
     __global__models_cache()
         .lock()
         .unwrap()
         .clone()
         .iter()
         .any(|model| {
-            let __v = ((*model)
-                .get("id")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                .clone()
-                == bare)
-                .clone();
-            if __v {
-                __get(&*model, "supports_images")
-            } else {
-                __v
-            }
+            __truthy(
+                &({
+                    let __v = ((*model)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()
+                        .as_str()
+                        == Some(bare.as_str()))
+                    .clone();
+                    if __v {
+                        (__get(&*model, "supports_images")).clone()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            )
         })
 }
 
@@ -1372,23 +1401,21 @@ pub async fn _ensure_free_model(bare: String) {
         .cloned()
         .next()
         .unwrap_or(());
-    if r#match.is_none() || !(__truthy(&__get(&r#match, "free"))) {
+    if r#match.is_none() || !(__truthy(&(__get(&r#match, "free")))) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }
 
 pub async fn fetch_theos() -> Option<Value> {
     if !(!(api_key()).is_empty()) {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_deepai_code.py:354:4)
-    Some(
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            payload
-        } else {
-            ()
-        },
-    )
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        payload
+    } else {
+        ()
+    }
 }
 
 // UNIMPLEMENTED: function `chat_completion` has unannotated parameter(s): tool_choice (core/general/ai/ai_deepai_code.py:361:0)
@@ -1403,15 +1430,17 @@ pub async fn chat(
         __xlate_raise("DeepAICodeAuthError|DeepAICodeError|RuntimeError|Exception", format!("{}", "DeepAI CodeのAPIキーが未設定です。Pi の `.env` に `DEEPAI_API_KEY` を設定してください。"));
     }
     let mut bare = {
-        let __v = (model_id).clone();
-        if !__v.is_empty() {
-            __v
-        } else {
-            ""
-        }
-    }
-    .removeprefix(PREFIX);
-    if !(bare) {
+        let __s = &{
+            let __v = (model_id).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "".to_string()
+            }
+        };
+        __s.strip_prefix(&PREFIX).unwrap_or(__s).to_string()
+    };
+    if !(!(bare).is_empty()) {
         __xlate_raise(
             "DeepAICodeError|RuntimeError|Exception",
             format!("{}", "DeepAI Codeのモデルが指定されていません。"),

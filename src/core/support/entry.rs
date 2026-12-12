@@ -691,7 +691,7 @@ pub use crate::core::support::commentgacha::CommentGachaSupportMixin;
 
 pub use crate::core::support::worldbox::link_panel::WorldBoxLinkSupportMixin;
 
-// UNIMPLEMENTED: import `html` has no Rust mapping (core/support/entry.py:50:0)
+// import html (mapped)
 
 pub use crate::core::support::common::_support_actions;
 // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): _SUPPORT_ACTION_BY_VALUE, _support_int (core/support/entry.py:52:0)

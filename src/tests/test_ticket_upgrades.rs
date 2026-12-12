@@ -1,7 +1,5 @@
 //! チケット高度化（種別振分・アサイン・トランスクリプト）のテスト。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 fn __truthy(v: &serde_json::Value) -> bool {
@@ -4172,7 +4170,7 @@ impl TicketTypesTests {
     }
     pub fn test_parse_lines(&mut self) {
         let mut parsed =
-            parse_ticket_types("質問 | 555 | 10,20\n不具合報告\n質問 | 777".to_string());
+            parse_ticket_types(("質問 | 555 | 10,20\n不具合報告\n質問 | 777").to_string());
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (parsed
@@ -4241,10 +4239,10 @@ impl TicketTypesTests {
             __XlatePyVal::Bool(
                 (parsed.iter().all(|item| {
                     __truthy(
-                        &(*item)
+                        &((*item)
                             .get("id")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                            .clone(),
+                            .clone()),
                     )
                 })),
             ),
@@ -4266,7 +4264,7 @@ impl TicketTypesTests {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (parse_ticket_types("\n  \n".to_string()))
+                (parse_ticket_types(("\n  \n").to_string()))
                     .iter()
                     .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
@@ -4277,7 +4275,7 @@ impl TicketTypesTests {
         );
     }
     pub fn test_format_roundtrip_names(&mut self) {
-        let mut parsed = parse_ticket_types("質問 | 555 | 10,20".to_string());
+        let mut parsed = parse_ticket_types(("質問 | 555 | 10,20").to_string());
         let mut text = format_ticket_types(parsed);
         __xlate_assert_in(
             __XlatePyVal::Str(("質問").to_string()),
@@ -4299,72 +4297,79 @@ impl TicketTypesTests {
         );
     }
     pub fn test_settings_normalizes_types_and_caps(&mut self) {
-        let mut raw = HashMap::from([(
-            "types".to_string(),
-            vec![
-                serde_json::Value::Object(
-                    vec![
-                        (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
-                        (
-                            ("name").to_string(),
-                            serde_json::to_value(&("質問")).unwrap(),
+        let mut raw = serde_json::Value::Object(
+            vec![(
+                ("types").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&("a")).unwrap()),
+                                (
+                                    ("name").to_string(),
+                                    serde_json::to_value(&("質問")).unwrap(),
+                                ),
+                                (
+                                    ("category_id").to_string(),
+                                    serde_json::to_value(&(5)).unwrap(),
+                                ),
+                                (
+                                    ("operator_role_ids").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![
+                                            serde_json::to_value(&(1)).unwrap(),
+                                            serde_json::Value::String(("x").to_string()),
+                                            serde_json::to_value(&(2)).unwrap(),
+                                        ]),
+                                    )
+                                    .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("category_id").to_string(),
-                            serde_json::to_value(&(5)).unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
+                                (
+                                    ("name").to_string(),
+                                    serde_json::to_value(&("質問")).unwrap(),
+                                ),
+                                (
+                                    ("category_id").to_string(),
+                                    serde_json::to_value(&(())).unwrap(),
+                                ),
+                                (
+                                    ("operator_role_ids").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("operator_role_ids").to_string(),
-                            serde_json::to_value(
-                                &(vec![
-                                    serde_json::to_value(&(1)).unwrap(),
-                                    serde_json::to_value(&("x")).unwrap(),
-                                    serde_json::to_value(&(2)).unwrap(),
-                                ]),
-                            )
-                            .unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&("c")).unwrap()),
+                                (("name").to_string(), serde_json::to_value(&("")).unwrap()),
+                                (
+                                    ("category_id").to_string(),
+                                    serde_json::to_value(&(())).unwrap(),
+                                ),
+                                (
+                                    ("operator_role_ids").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (("id").to_string(), serde_json::to_value(&("b")).unwrap()),
-                        (
-                            ("name").to_string(),
-                            serde_json::to_value(&("質問")).unwrap(),
-                        ),
-                        (
-                            ("category_id").to_string(),
-                            serde_json::to_value(&(())).unwrap(),
-                        ),
-                        (
-                            ("operator_role_ids").to_string(),
-                            serde_json::to_value(&(vec![])).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (("id").to_string(), serde_json::to_value(&("c")).unwrap()),
-                        (("name").to_string(), serde_json::to_value(&("")).unwrap()),
-                        (
-                            ("category_id").to_string(),
-                            serde_json::to_value(&(())).unwrap(),
-                        ),
-                        (
-                            ("operator_role_ids").to_string(),
-                            serde_json::to_value(&(vec![])).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-            ],
-        )]);
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut types_list = _settings(raw)["types"];
         __xlate_assert_eq(
             __XlatePyVal::Int(((types_list).len() as i64) as i128),
@@ -4463,15 +4468,12 @@ impl TranscriptTests {
     pub fn test_build_transcript_lines(&mut self) {
         let mut text = build_transcript(
             vec![
-                serde_json::to_value(&(self._message("あおい", "助けてください", ()))).unwrap(),
-                serde_json::to_value(
-                    &(self._message(
-                        "運営",
-                        "確認します",
-                        vec!["https://example.com/a.png".to_string()],
-                    )),
-                )
-                .unwrap(),
+                self._message("あおい", "助けてください", ()),
+                self._message(
+                    "運営",
+                    "確認します",
+                    vec!["https://example.com/a.png".to_string()],
+                ),
             ],
             12345,
         );
@@ -4535,8 +4537,28 @@ impl UpgradeViewShapeTests {
     }
     pub fn test_panel_view_with_types(&mut self) {
         let mut view = TicketPanelView::new(Some(vec![
-            HashMap::from([("id".to_string(), "t1"), ("name".to_string(), "質問")]),
-            HashMap::from([("id".to_string(), "t2"), ("name".to_string(), "不具合")]),
+            serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&("t1")).unwrap()),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&("t2")).unwrap()),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("不具合")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ]));
         let mut ids = view
             .clone()

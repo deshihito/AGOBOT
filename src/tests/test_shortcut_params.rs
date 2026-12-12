@@ -2178,10 +2178,17 @@ impl ShortcutStorageV2Test {
             1,
             2,
             "エコー3秒",
-            HashMap::from([
-                ("root".to_string(), "vc"),
-                ("value".to_string(), "echo_start"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("echo_start")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         todo!(
@@ -2202,10 +2209,20 @@ impl ShortcutStorageV2Test {
             1,
             2,
             "状態",
-            HashMap::from([
-                ("root".to_string(), "general"),
-                ("value".to_string(), "status"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&("general")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("status")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         todo!(
@@ -2219,10 +2236,17 @@ impl ShortcutStorageV2Test {
             1,
             2,
             "チェンジャー",
-            HashMap::from([
-                ("root".to_string(), "vc"),
-                ("value".to_string(), "changer_start"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("changer_start")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         (shortcuts.update(store, 1, 2, item["id"])).await;
@@ -2249,10 +2273,17 @@ impl ShortcutStorageV2Test {
                 1,
                 2,
                 "x",
-                HashMap::from([
-                    ("root".to_string(), "vc"),
-                    ("value".to_string(), "echo_start"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("echo_start")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         })
@@ -2271,10 +2302,17 @@ impl ShortcutStorageV2Test {
                 1,
                 2,
                 "x",
-                HashMap::from([
-                    ("root".to_string(), "vc"),
-                    ("value".to_string(), "echo_start"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("echo_start")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         })
@@ -2293,10 +2331,17 @@ impl ShortcutStorageV2Test {
                 1,
                 2,
                 "x",
-                HashMap::from([
-                    ("root".to_string(), "vc"),
-                    ("value".to_string(), "karaoke_start"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (("root").to_string(), serde_json::to_value(&("vc")).unwrap()),
+                        (
+                            ("value").to_string(),
+                            serde_json::to_value(&("karaoke_start")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ))
             .await;
         })
@@ -2320,10 +2365,20 @@ impl ShortcutStorageV2Test {
             1,
             2,
             "ウノ",
-            HashMap::from([
-                ("root".to_string(), "game"),
-                ("value".to_string(), "game:uno"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("root").to_string(),
+                        serde_json::to_value(&("game")).unwrap(),
+                    ),
+                    (
+                        ("value").to_string(),
+                        serde_json::to_value(&("game:uno")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         todo!(
@@ -2409,7 +2464,7 @@ impl EffectiveParamsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(crate::core::general::shortcut_settings::effective_params(&item)),
+                &(crate::core::general::shortcut_settings::effective_params(&(item))),
             ),
             __XlatePyVal::Dict(vec![(
                 __XlatePyVal::Str(("wordlist").to_string()),
@@ -2476,7 +2531,7 @@ impl EffectiveParamsTest {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(crate::core::general::shortcut_settings::effective_params(&item)),
+                &(crate::core::general::shortcut_settings::effective_params(&(item))),
             ),
             __XlatePyVal::Dict(vec![
                 (
@@ -2496,7 +2551,7 @@ impl EffectiveParamsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::shortcut_settings::effective_params(
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 )),
             ),
             __XlatePyVal::Dict(vec![]),
@@ -2506,14 +2561,14 @@ impl EffectiveParamsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::shortcut_settings::effective_params(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("action").to_string(),
                             (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             __XlatePyVal::Dict(vec![]),
@@ -2523,14 +2578,14 @@ impl EffectiveParamsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::shortcut_settings::effective_params(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("params").to_string(),
                             serde_json::to_value(&("broken")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             __XlatePyVal::Dict(vec![]),
@@ -3016,7 +3071,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

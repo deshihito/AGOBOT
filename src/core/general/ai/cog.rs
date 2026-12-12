@@ -3067,17 +3067,18 @@ pub fn _resolve_preferred(saved: Option<String>) -> String {
     let mut preferred = {
         let __v = (saved).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if !(preferred) {
+    .trim()
+    .to_string();
+    if !(!(preferred).is_empty()) {
         return crate::core::general::ai::ai_deepai_code::default_prefixed_model();
     }
     if preferred == crate::core::general::ai::ai_provider_router::AUTO_MODEL
-        || preferred.contains(&"::")
+        || preferred.contains("::")
     {
         return preferred;
     }
@@ -3158,23 +3159,23 @@ pub fn _first_json_object(text: String) -> Option<Value> {
             }
         }
         if end < 0 {
-            return None;
+            return { None };
         }
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/ai/cog.py:112:8)
-        return Some(
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                data
-            } else {
-                ()
-            },
-        );
+        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            data
+        } else {
+            ()
+        };
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _as_bool(value: &Value) -> Option<bool> {
     if (value.is_boolean()) {
-        return Some(value);
+        return value;
     }
     if (value.is_string()) {
         let mut lowered = value.strip().lower();
@@ -3198,12 +3199,14 @@ pub fn _as_bool(value: &Value) -> Option<bool> {
         {
             return Some(false);
         }
-        return None;
+        return { None };
     }
     if ((value.is_i64() || value.is_u64()) || value.is_f64()) {
-        return Some(__truthy(&value));
+        return Some(__truthy(&(value)));
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _parse_history_decision(text: String) -> i64 {
@@ -3212,7 +3215,7 @@ pub fn _parse_history_decision(text: String) -> i64 {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     };
     let mut data = _first_json_object(raw);

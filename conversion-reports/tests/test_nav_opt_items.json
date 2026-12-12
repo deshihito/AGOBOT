@@ -2,9 +2,9 @@
  "source": "tests/test_nav_opt_items.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 80,
- "partial": 5,
+ "total": 98,
+ "full": 78,
+ "partial": 4,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_items.py:7:0",

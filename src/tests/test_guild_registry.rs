@@ -2305,7 +2305,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_writes_summary(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.record(fake_guild(123, "テスト鯖", 7))).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((kv.set_calls).len() as i64) as i128),
@@ -2366,7 +2366,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_includes_structure_snapshot(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.record(rich_guild(123))).await;
         let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
             .get((1) as usize)
@@ -2500,7 +2500,7 @@ impl GuildRegistryTest {
     }
     pub async fn test_record_without_structure_attributes_is_safe(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.record(fake_guild(456, "サーバー", 42))).await;
         let mut value = (__xlate_index(&kv.set_calls, 0 as i64))
             .get((1) as usize)
@@ -2569,7 +2569,7 @@ impl GuildRegistryTest {
             .into_iter()
             .collect(),
         ));
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.remove(123)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2609,10 +2609,10 @@ impl GuildRegistryTest {
             .into_iter()
             .collect(),
         ));
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.sync_all(vec![
-            serde_json::to_value(&(fake_guild(111, "サーバー", 42))).unwrap(),
-            serde_json::to_value(&(fake_guild(222, "サーバー", 42))).unwrap(),
+            fake_guild(111, "サーバー", 42),
+            fake_guild(222, "サーバー", 42),
         ]))
         .await;
         __xlate_assert_in(
@@ -2645,33 +2645,27 @@ impl GuildRegistryTest {
     }
     pub async fn test_sync_all_skips_invalid_ids(&mut self) {
         let mut kv = FakeKV::new(serde_json::Value::Null);
-        let mut registry = GuildRegistry::new(kv, None);
+        let mut registry = GuildRegistry::new(kv, { None });
         (registry.sync_all(vec![
-            serde_json::to_value(
-                &(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::to_value(&(true)).unwrap()),
-                    ("name".to_string(), serde_json::to_value(&("bool")).unwrap()),
-                    (
-                        "member_count".to_string(),
-                        serde_json::to_value(&(1)).unwrap(),
-                    ),
-                    ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
-                ])),
-            )
-            .unwrap(),
-            serde_json::to_value(
-                &(__XlateNamespace::new(vec![
-                    ("id".to_string(), serde_json::to_value(&("abc")).unwrap()),
-                    ("name".to_string(), serde_json::to_value(&("str")).unwrap()),
-                    (
-                        "member_count".to_string(),
-                        serde_json::to_value(&(1)).unwrap(),
-                    ),
-                    ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
-                ])),
-            )
-            .unwrap(),
-            serde_json::to_value(&(fake_guild(333, "サーバー", 42))).unwrap(),
+            __XlateNamespace::new(vec![
+                ("id".to_string(), serde_json::to_value(&(true)).unwrap()),
+                ("name".to_string(), serde_json::to_value(&("bool")).unwrap()),
+                (
+                    "member_count".to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+            ]),
+            __XlateNamespace::new(vec![
+                ("id".to_string(), serde_json::to_value(&("abc")).unwrap()),
+                ("name".to_string(), serde_json::to_value(&("str")).unwrap()),
+                (
+                    "member_count".to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                ("icon".to_string(), serde_json::to_value(&(())).unwrap()),
+            ]),
+            fake_guild(333, "サーバー", 42),
         ]))
         .await;
         __xlate_assert_eq(
@@ -2698,7 +2692,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

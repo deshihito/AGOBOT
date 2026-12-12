@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 309,
- "full": 271,
+ "full": 272,
  "partial": 17,
  "unsupported": [
   {
@@ -16,13 +16,7 @@
    "src": "core/support/server_assist/features/autothread.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/autothread.py:60:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/autothread.py:64:4",

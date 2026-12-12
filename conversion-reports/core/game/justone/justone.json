@@ -3,45 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 336,
- "full": 325,
- "partial": 4,
+ "full": 329,
+ "partial": 6,
  "unsupported": [
-  {
-   "src": "core/game/justone/justone.py:11:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
-  {
-   "src": "core/game/justone/justone.py:37:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/justone/justone.py:37:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/game/justone/justone.py:37:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/game/justone/justone.py:37:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/justone/justone.py:37:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
   {
    "src": "core/game/justone/justone.py:40:0",
    "node": "Function",
@@ -50,6 +14,18 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "core/game/justone/justone.py:11:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/justone/justone.py:37:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
   {
    "src": "core/game/justone/justone.py:54:0",
    "node": "Class",
@@ -78,6 +54,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

@@ -7,8 +7,6 @@
 //! - boardNotify 共通設定パネルに広告枠のトグルボタンが無いこと
 //! Discord / DB には接続しない。
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -2621,10 +2619,15 @@ impl AdsFakeStore {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, v) = __comp_item.clone();
-                Some((format!("{}", k), serde_json::to_value(&(dict(v))).unwrap()))
+                Some((
+                    format!("{}", k),
+                    (serde_json::to_value(&(v)).unwrap_or(serde_json::Value::Null)).clone(),
+                ))
             })
             .collect::<serde_json::Map<_, _>>(),
         );
@@ -2943,7 +2946,7 @@ impl BumpRecordAdTest {
     }
     pub async fn test_record_embed_has_ad_field_by_default(&mut self) {
         use_ads_store(self, AdsFakeStore::new(serde_json::Value::Null));
-        let mut db = FakeDb::new(false, true, false);
+        let mut db = FakeDb::new(serde_json::to_value(&(false)).unwrap(), true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         let mut fields = ad_fields(sent_embed(cog));
@@ -2984,7 +2987,7 @@ impl BumpRecordAdTest {
                 .collect(),
             )),
         );
-        let mut db = FakeDb::new(false, true, false);
+        let mut db = FakeDb::new(serde_json::to_value(&(false)).unwrap(), true, false);
         let mut cog = make_cog(db);
         (self.record(cog, db)).await;
         __xlate_assert_eq(
@@ -3118,7 +3121,7 @@ impl SokunukeRecordAdTest {
                                             (
                                                 ("records").to_string(),
                                                 serde_json::to_value(
-                                                    &(vec![(serde_json::Value::Object(
+                                                    &(vec![serde_json::Value::Object(
                                                         vec![
                                                             (
                                                                 ("user_id").to_string(),
@@ -3133,8 +3136,7 @@ impl SokunukeRecordAdTest {
                                                         ]
                                                         .into_iter()
                                                         .collect(),
-                                                    ))
-                                                    .clone()]),
+                                                    )]),
                                                 )
                                                 .unwrap(),
                                             ),
@@ -3289,16 +3291,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

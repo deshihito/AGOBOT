@@ -15,6 +15,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -195,10 +197,7 @@ pub fn out_total(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> i64 {
         .cloned()
         .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
         .values()
-        .cloned()
-        .collect::<Vec<_>>()
-        .iter()
-        .cloned()
+        .into_iter()
         .sum::<i64>()
 }
 
@@ -219,7 +218,7 @@ pub fn pagerank(
     max_iter: i64,
 ) -> HashMap<i64, f64> {
     let mut nodes = {
-        let mut __v = nodes_of(edges).clone();
+        let mut __v = nodes_of(edges).iter().cloned().collect::<Vec<_>>();
         __v.sort();
         if false {
             __v.reverse();
@@ -240,10 +239,7 @@ pub fn pagerank(
                     .cloned()
                     .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()))
                     .values()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .iter()
-                    .cloned()
+                    .into_iter()
                     .sum::<i64>(),
             )
         })
@@ -256,13 +252,7 @@ pub fn pagerank(
     for _ in 0..max_iter {
         let mut dangling = nodes
             .iter()
-            .filter(|u| {
-                out_weight
-                    .get(&**u)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", **u)))
-                    .clone()
-                    == 0
-            })
+            .filter(|u| out_weight[**u as usize] == 0)
             .map(|u| {
                 rank.get(&*u)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *u)))
@@ -274,10 +264,7 @@ pub fn pagerank(
             .map(|v| (*v, base + __truediv(damping * dangling, (n as f64))))
             .collect::<std::collections::HashMap<_, _>>();
         for u in nodes {
-            let mut weight = out_weight
-                .get(&u)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", u)))
-                .clone();
+            let mut weight = out_weight[u as usize];
             if weight == 0 {
                 continue;
             }
@@ -297,7 +284,7 @@ pub fn pagerank(
             {
                 new.get(&v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", v)))
-                    .clone() += share * (w as f64);
+                    .clone() += share * w;
             }
         }
         let mut delta = nodes
@@ -327,7 +314,7 @@ pub fn betweenness(
 ) -> Option<HashMap<i64, f64>> {
     let mut nodes = nodes_of(edges);
     if ((nodes).len() as i64) > max_nodes {
-        return None;
+        return { None };
     }
     let mut adjacency = nodes
         .iter()
@@ -351,7 +338,7 @@ pub fn betweenness(
         .map(|v| (*v, 0.0))
         .collect::<std::collections::HashMap<_, _>>();
     for s in {
-        let mut __v = nodes.clone();
+        let mut __v = nodes.iter().cloned().collect::<Vec<_>>();
         __v.sort();
         if false {
             __v.reverse();
@@ -380,7 +367,7 @@ pub fn betweenness(
         while queue {
             let mut v = queue.popleft();
             stack.push(v);
-            for w in adjacency.get(&v).cloned().unwrap_or(()) {
+            for w in adjacency.get(v, ()) {
                 if dist
                     .get(&w)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", w)))
@@ -625,16 +612,28 @@ pub fn peak_hours(hist: Option<Vec<i64>>, limit: i64) -> Vec<i64> {
     let mut indexed = {
         let __v = (hist).clone();
         if __v.is_some() {
-            __v
+            {
+                let __src: Vec<i64> = (__v.unwrap());
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         } else {
-            vec![]
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         }
     }
-    .into_iter()
+    .iter()
     .enumerate()
     .map(|(__i, __x)| (__i as i64 + 0, __x.clone()))
     .collect::<Vec<_>>()
-    .into_iter()
+    .iter()
     .filter_map(|__comp_item| {
         let (hour, count) = __comp_item.clone();
         if count > 0 {
@@ -714,7 +713,23 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
     let mut ranks = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut centrality = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut clusters = components(edges);
-    let (mut label, mut size) = clusters.get(&user_id).cloned().unwrap_or(((), 0));
+    let (mut label, mut size) = clusters
+        .get(&user_id)
+        .cloned()
+        .map(|__v| {
+            let __t = (__v);
+            (Some(__t.0), __t.1)
+        })
+        .unwrap_or({
+            let __t = (((), 0));
+            (
+                {
+                    let _ = (__t.0);
+                    None
+                },
+                __t.1,
+            )
+        });
     PersonMetrics::new(
         out_total(edges, user_id),
         in_total(edges, user_id),
@@ -724,7 +739,7 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
         } else {
             ()
         },
-        Some(label),
+        label,
         size,
         top_partners(edges, user_id, 6),
     )

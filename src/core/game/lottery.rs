@@ -42,6 +42,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1423,7 +1428,7 @@ pub fn _empty_state() -> Value {
 
 pub fn _clean_round(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut round_id = __get(&raw, "id");
     let mut pool = __get(&raw, "pool");
@@ -1434,7 +1439,7 @@ pub fn _clean_round(raw: &Value) -> Option<Value> {
         && (closes_at.is_string())
         && (tickets_raw.is_object()))
     {
-        return None;
+        return { None };
     }
     let mut tickets = serde_json::Value::Object(vec![].into_iter().collect());
     for (uid, count) in tickets_raw.as_object().unwrap().iter() {
@@ -1456,9 +1461,9 @@ pub fn _clean_round(raw: &Value) -> Option<Value> {
                 ("boost").to_string(),
                 serde_json::to_value(
                     &(if (boost.is_i64() || boost.is_u64()) && boost > 0 {
-                        (boost as i64)
+                        serde_json::to_value(&(boost as i64)).unwrap()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -1494,31 +1499,68 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
         }
         let mut winners: Vec<Value> = Vec::new();
         for winner in {
-            let __v = (__get(&entry, "winners")).clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                vec![]
+            let __v = ({
+                let __v = (__get(&entry, "winners")).clone();
+                if __truthy(&__v) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
             }
+            __items.into_iter()
         } {
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            if (winner.is_object())
+                && (__get(&winner, "user_id").is_string())
+                && (__get(&winner, "prize").is_i64() || __get(&winner, "prize").is_u64())
             {
                 winners.push(serde_json::Value::Object(
                     vec![
                         (
                             ("user_id").to_string(),
-                            serde_json::to_value(&(winner["user_id"])).unwrap(),
+                            ((winner)
+                                .get("user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                })
+                                .clone())
+                            .clone(),
                         ),
                         (
                             ("tickets").to_string(),
-                            serde_json::to_value(&(winner.get("tickets") || (0 != 0) as i64))
-                                .unwrap(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&winner, "tickets")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
                         ),
                         (
                             ("prize").to_string(),
-                            serde_json::to_value(&(winner["prize"] as i64)).unwrap(),
+                            serde_json::to_value(
+                                &((winner)
+                                    .get("prize")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "prize"))
+                                    })
+                                    .clone() as i64),
+                            )
+                            .unwrap(),
                         ),
                     ]
                     .into_iter()
@@ -1534,9 +1576,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "round_id")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1545,12 +1587,12 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                 (
                     ("drawn_at").to_string(),
                     serde_json::to_value(
-                        &(format!("{}", {
+                        &(__str_of(&{
                             let __v = (__get(&entry, "drawn_at")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                ""
+                                serde_json::Value::String(("").to_string())
                             }
                         })),
                     )
@@ -1562,9 +1604,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "pool")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1576,9 +1618,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "payout")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1590,9 +1632,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "burned")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1604,9 +1646,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "carryover")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1618,9 +1660,9 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
                         &({
                             let __v = (__get(&entry, "boost")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                0
+                                serde_json::to_value(&(0)).unwrap()
                             }
                         } as i64),
                     )
@@ -1652,7 +1694,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"LOTTERY_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }

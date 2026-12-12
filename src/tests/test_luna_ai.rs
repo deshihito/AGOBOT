@@ -2779,7 +2779,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_luna_ai.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 pub use crate::core::support::server_assist::update_settings;
@@ -2861,7 +2861,7 @@ impl NormalizeSettingsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 )),
             ),
             __xlate_py_from_json(&(expected)),
@@ -2873,7 +2873,7 @@ impl NormalizeSettingsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![
                             (
                                 ("enabled").to_string(),
@@ -2886,7 +2886,7 @@ impl NormalizeSettingsTest {
                         ]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -2899,14 +2899,14 @@ impl NormalizeSettingsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("channel_id").to_string(),
                             serde_json::to_value(&("555")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -2919,14 +2919,14 @@ impl NormalizeSettingsTest {
         {
             let __v = __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("channel_id").to_string(),
                             serde_json::to_value(&("abc")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -2943,14 +2943,14 @@ impl NormalizeSettingsTest {
         {
             let __v = __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("channel_id").to_string(),
                             serde_json::to_value(&(0)).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -2967,7 +2967,7 @@ impl NormalizeSettingsTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("channel_ids").to_string(),
                             serde_json::to_value(
@@ -2980,7 +2980,7 @@ impl NormalizeSettingsTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -2992,19 +2992,32 @@ impl NormalizeSettingsTest {
         );
     }
     pub fn test_custom_kept_only_when_valid(&mut self) {
-        let mut custom = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "世話焼き"),
-            ("icon_url".to_string(), "https://example.com/i.png"),
-        ]);
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("世話焼き")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("https://example.com/i.png")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(("custom").to_string(), (custom).clone())]
                             .into_iter()
                             .collect(),
-                    ),
+                    )),
                 ))
                 .get("custom")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
@@ -3017,7 +3030,7 @@ impl NormalizeSettingsTest {
         {
             let __v = __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("custom").to_string(),
                             (serde_json::Value::Object(
@@ -3035,7 +3048,7 @@ impl NormalizeSettingsTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("custom")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
@@ -3052,14 +3065,14 @@ impl NormalizeSettingsTest {
         {
             let __v = __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![(
                             ("custom").to_string(),
                             serde_json::to_value(&("not-a-dict")).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .get("custom")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
@@ -3184,7 +3197,7 @@ impl CustomPersonaTest {
         {
             let __v =
                 match &((crate::core::support::server_assist::features::luna_ai::validate_custom(
-                    ("a").repeat((33).max(0) as usize),
+                    &(serde_json::to_value(&(("a").repeat((33).max(0) as usize))).unwrap()),
                     "x",
                     "",
                 ))
@@ -3261,7 +3274,7 @@ impl CustomPersonaTest {
             let __v =
                 match &((crate::core::support::server_assist::features::luna_ai::validate_custom(
                     "ミオ",
-                    ("x").repeat((2001).max(0) as usize),
+                    &(serde_json::to_value(&(("x").repeat((2001).max(0) as usize))).unwrap()),
                     "",
                 ))
                 .1)
@@ -3343,13 +3356,26 @@ impl CustomPersonaTest {
         };
     }
     pub fn test_effective_persona_custom(&mut self) {
-        let mut custom = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "カスタム人格"),
-            ("icon_url".to_string(), "https://example.com/i.png"),
-        ]);
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("カスタム人格")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("https://example.com/i.png")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut persona =
-            crate::core::support::server_assist::features::luna_ai::effective_persona(&custom);
+            crate::core::support::server_assist::features::luna_ai::effective_persona(&(custom));
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((persona)
@@ -3384,7 +3410,7 @@ impl CustomPersonaTest {
             None,
         );
         persona = crate::core::support::server_assist::features::luna_ai::effective_persona(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("name").to_string(),
@@ -3401,7 +3427,7 @@ impl CustomPersonaTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         {
             let __v = __xlate_py_from_json(
@@ -3516,7 +3542,17 @@ impl ClassifyMessageTest {
     pub fn classify(&mut self, overrides: HashMap<String, Value>) -> String {
         let mut kwargs = serde_json::to_value(&(ClassifyMessageTest::__classvar_BASE()))
             .unwrap_or(serde_json::Value::Null);
-        kwargs.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (kwargs)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
     }
     pub fn test_human_message_in_target_channel_triggers(&mut self) {
@@ -3533,7 +3569,15 @@ impl ClassifyMessageTest {
     pub fn test_bot_and_webhook_are_excluded(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("is_bot".to_string(), true)]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("is_bot").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("bot").to_string()),
             self.__base.long_message,
@@ -3541,7 +3585,15 @@ impl ClassifyMessageTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("is_webhook".to_string(), true)]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("is_webhook").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("webhook").to_string()),
             self.__base.long_message,
@@ -3551,7 +3603,15 @@ impl ClassifyMessageTest {
     pub fn test_disabled_and_other_channel(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("enabled".to_string(), false)]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("enabled").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("disabled").to_string()),
             self.__base.long_message,
@@ -3559,7 +3619,15 @@ impl ClassifyMessageTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("channel_id".to_string(), 99)]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(99)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("not_target").to_string()),
             self.__base.long_message,
@@ -3568,12 +3636,24 @@ impl ClassifyMessageTest {
     }
     pub fn test_commands_are_excluded(&mut self) {
         for content in {
-            let __t = (("!ai 質問", "/game", "！テスト"));
+            let __t = ((
+                ("!ai 質問").to_string(),
+                "/game".to_string(),
+                "！テスト".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (self.classify(HashMap::from([("content".to_string(), content)]))).to_string(),
+                    (self.classify(serde_json::Value::Object(
+                        vec![(
+                            ("content").to_string(),
+                            serde_json::to_value(&(content)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .to_string(),
                 ),
                 __XlatePyVal::Str(("command").to_string()),
                 self.__base.long_message,
@@ -3584,7 +3664,15 @@ impl ClassifyMessageTest {
     pub fn test_empty_is_ignored_but_image_only_triggers(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("content".to_string(), "")]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("content").to_string(),
+                        serde_json::to_value(&("")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("empty").to_string()),
             self.__base.long_message,
@@ -3616,7 +3704,15 @@ impl ClassifyMessageTest {
     pub fn test_mention_or_name_is_not_required(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (self.classify(HashMap::from([("content".to_string(), "ただの雑談")]))).to_string(),
+                (self.classify(serde_json::Value::Object(
+                    vec![(
+                        ("content").to_string(),
+                        serde_json::to_value(&("ただの雑談")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("trigger").to_string()),
             self.__base.long_message,
@@ -4211,9 +4307,9 @@ impl RagSearchTest {
     pub fn test_unrelated_chat_returns_nothing(&mut self) {
         for query in {
             let __t = ((
-                "今日の晩ごはん何にしようかな",
-                "昨日の野球の試合すごかったね",
-                "明日の天気はどうかな",
+                "今日の晩ごはん何にしようかな".to_string(),
+                "昨日の野球の試合すごかったね".to_string(),
+                "明日の天気はどうかな".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
@@ -4223,10 +4319,10 @@ impl RagSearchTest {
     pub fn test_budget_is_respected(&mut self) {
         for query in {
             let __t = ((
-                "人狼",
-                "ゲームのルール",
-                "機能の使い方",
-                "ワードウルフと人狼と大富豪",
+                "人狼".to_string(),
+                "ゲームのルール".to_string(),
+                "機能の使い方".to_string(),
+                "ワードウルフと人狼と大富豪".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -4603,7 +4699,7 @@ impl MemoryPureTest {
         let mut prompt =
             crate::core::support::server_assist::features::luna_ai::build_integration_prompt(
                 "既存の記憶",
-                turns,
+                &(serde_json::to_value(&(turns)).unwrap()),
             );
         __xlate_assert_in(
             __XlatePyVal::Str(("既存の記憶").to_string()),
@@ -4628,11 +4724,14 @@ impl MemoryPureTest {
     pub fn test_prune_keep_from_id(&mut self) {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::luna_ai::prune_keep_from_id(
-                vec![
-                    serde_json::to_value(&(30)).unwrap(),
-                    serde_json::to_value(&(29)).unwrap(),
-                    serde_json::to_value(&(28)).unwrap(),
-                ],
+                &(serde_json::to_value(
+                    &(vec![
+                        serde_json::to_value(&(30)).unwrap(),
+                        serde_json::to_value(&(29)).unwrap(),
+                        serde_json::to_value(&(28)).unwrap(),
+                    ]),
+                )
+                .unwrap()),
             )) {
                 Some(__pyv_37) => __XlatePyVal::Int((*(__pyv_37)) as i128),
                 None => __XlatePyVal::Null,
@@ -4644,7 +4743,7 @@ impl MemoryPureTest {
         {
             let __v =
                 match &(crate::core::support::server_assist::features::luna_ai::prune_keep_from_id(
-                    vec![],
+                    &(serde_json::to_value(&(vec![])).unwrap()),
                 )) {
                     Some(__pyv_39) => __XlatePyVal::Int((*(__pyv_39)) as i128),
                     None => __XlatePyVal::Null,
@@ -4700,7 +4799,8 @@ impl FakeWebhook {
         __this
     }
     pub async fn send(&mut self, kwargs: HashMap<String, Value>) -> __XlateNamespace {
-        self.sent.push(kwargs.clone());
+        self.sent
+            .push(serde_json::to_value(&(kwargs.clone())).unwrap());
         __XlateNamespace::new(vec![(
             "id".to_string(),
             serde_json::to_value(&(1)).unwrap(),
@@ -4745,7 +4845,8 @@ impl FakeTextChannel {
     }
     // UNIMPLEMENTED: return type of `webhooks` cannot be determined uniquely from its return statements (tests/test_luna_ai.py:428:4)
     pub async fn create_webhook(&mut self, kwargs: HashMap<String, Value>) -> FakeWebhook {
-        self.created.push(kwargs.clone());
+        self.created
+            .push(serde_json::to_value(&(kwargs.clone())).unwrap());
         let mut webhook = FakeWebhook::new(
             serde_json::to_value(
                 &(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME),
@@ -4941,9 +5042,7 @@ impl IconTest {
             .unwrap(),
             serde_json::Value::Null,
         );
-        let mut channel = FakeTextChannel::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap(),
-        );
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![webhook])).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:458:8)
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         webhook.edit.assert_awaited_once_with();
@@ -4967,9 +5066,7 @@ impl IconTest {
             .unwrap(),
             serde_json::to_value(&(__XlateObject::new())).unwrap(),
         );
-        let mut channel = FakeTextChannel::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap(),
-        );
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![webhook])).unwrap());
         channel.id = 424242;
         luna._webhook_cache.clear();
         let mut calls = 0;
@@ -4995,9 +5092,7 @@ impl IconTest {
             .unwrap(),
             serde_json::to_value(&(__XlateObject::new())).unwrap(),
         );
-        let mut channel = FakeTextChannel::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(webhook)).unwrap()])).unwrap(),
-        );
+        let mut channel = FakeTextChannel::new(serde_json::to_value(&(vec![webhook])).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:489:8)
         webhook.edit.assert_not_called();
     }
@@ -5013,13 +5108,12 @@ impl IconTest {
             "id".to_string(),
             serde_json::to_value(&(10)).unwrap(),
         )]);
-        let mut env_without = os
-            .environ
-            .items()
-            .into_iter()
+        let mut env_without = std::env::vars()
+            .collect::<Vec<(String, String)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (key, value) = __comp_item.clone();
-                if key != "LUNA_AI_ICON_URL" {
+                if key.as_str() != "LUNA_AI_ICON_URL" {
                     Some((key, value))
                 } else {
                     None
@@ -5128,49 +5222,70 @@ impl ReplyProbabilityTest {
     pub fn test_roll_boundaries(&mut self) {
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(0, || 0.0)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(0)).unwrap()),
+                    || 0.0,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(0, || 0.999)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(0)).unwrap()),
+                    || 0.999,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(100, || 0.999)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(100)).unwrap()),
+                    || 0.999,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(100, || 0.0)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(100)).unwrap()),
+                    || 0.0,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(50, || 0.49)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(50)).unwrap()),
+                    || 0.49,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(50, || 0.5)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(50)).unwrap()),
+                    || 0.5,
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::support::server_assist::features::luna_ai::roll_reply(50, || 0.99)),
+                (crate::core::support::server_assist::features::luna_ai::roll_reply(
+                    &(serde_json::to_value(&(50)).unwrap()),
+                    || 0.99,
+                )),
             ),
             self.__base.long_message,
             None,
@@ -5301,7 +5416,7 @@ impl PersonaKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::persona_key(
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 ))
                 .to_string(),
             ),
@@ -5312,7 +5427,7 @@ impl PersonaKeyTest {
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (crate::core::support::server_assist::features::luna_ai::persona_key(
-                    &serde_json::Value::Object(
+                    &(serde_json::Value::Object(
                         vec![
                             (("name").to_string(), serde_json::to_value(&("")).unwrap()),
                             (
@@ -5322,7 +5437,7 @@ impl PersonaKeyTest {
                         ]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 ))
                 .to_string(),
             ),
@@ -5332,15 +5447,31 @@ impl PersonaKeyTest {
         );
     }
     pub fn test_custom_key_uses_registration_id(&mut self) {
-        let mut custom = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "x"),
-            ("icon_url".to_string(), ""),
-            ("id".to_string(), "abc123def4567890"),
-        ]);
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&("abc123def4567890")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::server_assist::features::luna_ai::persona_key(&custom))
+                (crate::core::support::server_assist::features::luna_ai::persona_key(&(custom)))
                     .to_string(),
             ),
             __XlatePyVal::Str(("abc123def4567890").to_string()),
@@ -5350,7 +5481,7 @@ impl PersonaKeyTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((crate::core::support::server_assist::features::luna_ai::effective_persona(
-                    &custom,
+                    &(custom),
                 ))
                 .get("key")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
@@ -5362,14 +5493,27 @@ impl PersonaKeyTest {
         );
     }
     pub fn test_custom_without_id_uses_legacy_key_not_default(&mut self) {
-        let mut custom = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "x"),
-            ("icon_url".to_string(), ""),
-        ]);
+        let mut custom = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::server_assist::features::luna_ai::persona_key(&custom))
+                (crate::core::support::server_assist::features::luna_ai::persona_key(&(custom)))
                     .to_string(),
             ),
             __XlatePyVal::Str(
@@ -5381,7 +5525,7 @@ impl PersonaKeyTest {
         );
         __xlate_assert_ne(
             __XlatePyVal::Str(
-                (crate::core::support::server_assist::features::luna_ai::persona_key(&custom))
+                (crate::core::support::server_assist::features::luna_ai::persona_key(&(custom)))
                     .to_string(),
             ),
             __XlatePyVal::Str(("default").to_string()),
@@ -5390,13 +5534,26 @@ impl PersonaKeyTest {
         );
     }
     pub fn test_normalize_preserves_valid_id_only(&mut self) {
-        let mut base = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "x"),
-            ("icon_url".to_string(), ""),
-        ]);
+        let mut base = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut kept = (crate::core::support::server_assist::features::luna_ai::normalize_settings(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("custom").to_string(),
                     ({
@@ -5414,7 +5571,7 @@ impl PersonaKeyTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         ))
         .get("custom")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
@@ -5432,7 +5589,7 @@ impl PersonaKeyTest {
         );
         let mut dropped =
             (crate::core::support::server_assist::features::luna_ai::normalize_settings(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![(
                         ("custom").to_string(),
                         ({
@@ -5450,7 +5607,7 @@ impl PersonaKeyTest {
                     )]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             ))
             .get("custom")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
@@ -5463,12 +5620,28 @@ impl PersonaKeyTest {
         );
     }
     pub fn test_with_persona_id_inherits_on_edit(&mut self) {
-        let mut existing = HashMap::from([
-            ("name".to_string(), "ミオ"),
-            ("persona".to_string(), "x"),
-            ("icon_url".to_string(), ""),
-            ("id".to_string(), "keepme1234567890"),
-        ]);
+        let mut existing = serde_json::Value::Object(
+            vec![
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("ミオ")).unwrap(),
+                ),
+                (
+                    ("persona").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("icon_url").to_string(),
+                    serde_json::to_value(&("")).unwrap(),
+                ),
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&("keepme1234567890")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let (mut cleaned, _) =
             crate::core::support::server_assist::features::luna_ai::validate_custom(
                 "ミオ改",
@@ -5476,7 +5649,8 @@ impl PersonaKeyTest {
                 "",
             );
         let mut saved = crate::core::support::server_assist::features::luna_ai::with_persona_id(
-            cleaned, &existing,
+            &(serde_json::to_value(&(cleaned)).unwrap()),
+            &(existing),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -5506,10 +5680,14 @@ impl PersonaKeyTest {
             crate::core::support::server_assist::features::luna_ai::validate_custom(
                 "ミオ", "人格", "",
             );
-        let mut first =
-            crate::core::support::server_assist::features::luna_ai::with_persona_id(cleaned, ());
-        let mut second =
-            crate::core::support::server_assist::features::luna_ai::with_persona_id(cleaned, ());
+        let mut first = crate::core::support::server_assist::features::luna_ai::with_persona_id(
+            &(serde_json::to_value(&(cleaned)).unwrap()),
+            (),
+        );
+        let mut second = crate::core::support::server_assist::features::luna_ai::with_persona_id(
+            &(serde_json::to_value(&(cleaned)).unwrap()),
+            (),
+        );
         __xlate_assert_true(
             __xlate_py_from_json(
                 &((first)
@@ -5577,7 +5755,7 @@ impl PersonaKeyTest {
             ),
         ];
         let mut text = crate::core::support::server_assist::features::luna_ai::format_turn_lines(
-            turns,
+            &(serde_json::to_value(&(turns)).unwrap()),
             "Luna".to_string(),
         );
         __xlate_assert_in(
@@ -5648,7 +5826,9 @@ impl FakePostgrestQuery {
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .all(|(k, v)| r.get(k) == v)
             })
             .map(|r| r)
@@ -5668,16 +5848,14 @@ impl FakePostgrestQuery {
                     row.update(self.payload);
                     return __XlateNamespace::new(vec![(
                         "data".to_string(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&(row)).unwrap()]))
-                            .unwrap(),
+                        serde_json::to_value(&(vec![row])).unwrap(),
                     )]);
                 }
             }
             rows.push(dict(self.payload));
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(self.payload)).unwrap()]))
-                    .unwrap(),
+                serde_json::to_value(&(vec![(self.payload).unwrap()])).unwrap(),
             )]);
         }
         if self.op.as_str() == "delete" {
@@ -6272,7 +6450,7 @@ impl SpeakerAttributionTest {
             StubClient(),
             10,
             1,
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("author_name").to_string(),
@@ -6293,7 +6471,7 @@ impl SpeakerAttributionTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -6310,7 +6488,7 @@ impl SpeakerAttributionTest {
             StubClient(),
             10,
             1,
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("author_name").to_string(),
@@ -6327,7 +6505,7 @@ impl SpeakerAttributionTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         {
             let __v = __xlate_py_from_json(
@@ -6573,16 +6751,42 @@ impl WebSearchCueTest {
     }
     pub fn test_blocks_format_and_budget(&mut self) {
         let mut results = vec![
-            HashMap::from([
-                ("title".to_string(), "記事A"),
-                ("url".to_string(), "https://example.com/a"),
-                ("snippet".to_string(), "要約A"),
-            ]),
-            HashMap::from([
-                ("title".to_string(), "記事B"),
-                ("url".to_string(), "https://example.com/b"),
-                ("snippet".to_string(), "要約B"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&("記事A")).unwrap(),
+                    ),
+                    (
+                        ("url").to_string(),
+                        serde_json::to_value(&("https://example.com/a")).unwrap(),
+                    ),
+                    (
+                        ("snippet").to_string(),
+                        serde_json::to_value(&("要約A")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&("記事B")).unwrap(),
+                    ),
+                    (
+                        ("url").to_string(),
+                        serde_json::to_value(&("https://example.com/b")).unwrap(),
+                    ),
+                    (
+                        ("snippet").to_string(),
+                        serde_json::to_value(&("要約B")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
         let mut text = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         __xlate_assert_in(
@@ -6600,7 +6804,8 @@ impl WebSearchCueTest {
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 ((crate::core::support::server_assist::features::luna_ai::_search_blocks(
-                    results, 10,
+                    &(serde_json::to_value(&(results)).unwrap()),
+                    10,
                 ))
                 .chars()
                 .count() as i64) as i128,
@@ -7032,7 +7237,7 @@ impl SpeakerNameSanitizeTest {
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 ((crate::core::support::server_assist::features::luna_ai::sanitize_speaker_name(
-                    ("あ").repeat((100).max(0) as usize),
+                    &(serde_json::to_value(&(("あ").repeat((100).max(0) as usize))).unwrap()),
                     "不明".to_string(),
                 ))
                 .chars()
@@ -7529,7 +7734,7 @@ impl LoadingPlaceholderTest {
         );
         (crate::core::support::server_assist::features::luna_ai::_delete_loading(message)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        (crate::core::support::server_assist::features::luna_ai::_delete_loading(None)).await;
+        (crate::core::support::server_assist::features::luna_ai::_delete_loading({ None })).await;
     }
     pub async fn test_send_loading_failure_is_soft(&mut self) {
         #[derive(Clone, Debug)]
@@ -7860,10 +8065,20 @@ impl KiosapiTest {
         __errs
     }
     pub fn test_config_prefers_ai_prefixed_key_and_default_base(&mut self) {
-        let mut env = HashMap::from([
-            ("AI_KIOSAPI_API_KEY".to_string(), "key-a"),
-            ("KIOSAPI_API_KEY".to_string(), "key-b"),
-        ]);
+        let mut env = serde_json::Value::Object(
+            vec![
+                (
+                    ("AI_KIOSAPI_API_KEY").to_string(),
+                    serde_json::to_value(&("key-a")).unwrap(),
+                ),
+                (
+                    ("KIOSAPI_API_KEY").to_string(),
+                    serde_json::to_value(&("key-b")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1002:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -8380,7 +8595,7 @@ impl SarashinaTest {
     pub fn test_payload_thinking_model_widens_budget_and_sets_effort(&mut self) {
         let mut payload =
             crate::core::support::server_assist::features::luna_ai::_sarashina_payload(
-                vec![(serde_json::Value::Object(
+                vec![serde_json::Value::Object(
                     vec![
                         (
                             ("role").to_string(),
@@ -8393,8 +8608,7 @@ impl SarashinaTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone()],
+                )],
                 800,
                 "sarashina3.2-mini-thinking".to_string(),
             );
@@ -8444,7 +8658,7 @@ impl SarashinaTest {
     pub fn test_payload_non_thinking_model_has_no_reasoning_effort(&mut self) {
         let mut payload =
             crate::core::support::server_assist::features::luna_ai::_sarashina_payload(
-                vec![(serde_json::Value::Object(
+                vec![serde_json::Value::Object(
                     vec![
                         (
                             ("role").to_string(),
@@ -8457,8 +8671,7 @@ impl SarashinaTest {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone()],
+                )],
                 4000,
                 "sarashina3-nano".to_string(),
             );
@@ -8984,7 +9197,12 @@ impl DeepaiTest {
     }
     pub fn test_provider_name_selects_deepai_and_aliases(&mut self) {
         for raw in {
-            let __t = (("deepai", "DEEPAI", "deepaicode", "deepai_code"));
+            let __t = ((
+                "deepai".to_string(),
+                "DEEPAI".to_string(),
+                "deepaicode".to_string(),
+                "deepai_code".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1384:12)
@@ -9078,15 +9296,14 @@ impl DeepaiTest {
     }
     pub async fn test_images_supported_follows_deepai_catalog(&mut self) {
         async fn fake_fetch() -> Vec<Value> {
-            vec![(serde_json::Value::Object(
+            vec![serde_json::Value::Object(
                 vec![(
                     ("id").to_string(),
                     serde_json::to_value(&("muse-ember")).unwrap(),
                 )]
                 .into_iter()
                 .collect(),
-            ))
-            .clone()]
+            )]
         }
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1458:8)
     }
@@ -9105,21 +9322,51 @@ impl DeepaiTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1473:8)
     }
     pub fn test_deepai_budget_uses_catalog_cap(&mut self) {
-        let mut entry = HashMap::from([
-            ("maxTokens".to_string(), 131072),
-            ("contextWindow".to_string(), 320000),
-        ]);
-        let mut messages = vec![HashMap::from([
-            ("role".to_string(), "user"),
-            ("content".to_string(), "hi"),
-        ])];
+        let mut entry = serde_json::Value::Object(
+            vec![
+                (
+                    ("maxTokens").to_string(),
+                    serde_json::to_value(&(131072)).unwrap(),
+                ),
+                (
+                    ("contextWindow").to_string(),
+                    serde_json::to_value(&(320000)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut messages = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("hi")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(entry), messages, 800))) as i128), __XlatePyVal::Int(((131072)) as i128), self.__base.long_message, None);
     }
     pub fn test_deepai_budget_resizes_to_fit_window(&mut self) {
-        let mut entry = HashMap::from([
-            ("maxTokens".to_string(), 131072),
-            ("contextWindow".to_string(), 10000),
-        ]);
+        let mut entry = serde_json::Value::Object(
+            vec![
+                (
+                    ("maxTokens").to_string(),
+                    serde_json::to_value(&(131072)).unwrap(),
+                ),
+                (
+                    ("contextWindow").to_string(),
+                    serde_json::to_value(&(10000)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut messages = vec![serde_json::Value::Object(
             vec![
                 (
@@ -9164,14 +9411,14 @@ impl DeepaiTest {
             .into_iter()
             .collect(),
         )];
-        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(HashMap::from([("contextWindow".to_string(), 50000)])), messages, 800))) as i128), __XlatePyVal::Int(((50000 - 1000 - crate::core::support::server_assist::features::luna_ai::DEEPAI_CONTEXT_MARGIN_TOKENS)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(None, messages, 800))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::DEEPAI_MIN_COMPLETION_TOKENS)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(serde_json::Value::Object(vec![(("contextWindow").to_string(), serde_json::to_value(&(50000)).unwrap())].into_iter().collect())), messages, 800))) as i128), __XlatePyVal::Int(((50000 - 1000 - crate::core::support::server_assist::features::luna_ai::DEEPAI_CONTEXT_MARGIN_TOKENS)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog({ None }, messages, 800))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::DEEPAI_MIN_COMPLETION_TOKENS)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(serde_json::Value::Object(vec![].into_iter().collect())), messages, 9000))) as i128), __XlatePyVal::Int(((9000)) as i128), self.__base.long_message, None);
     }
     pub async fn test_deepai_stream_uses_catalog_budget_when_available(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
         async fn fake_fetch() -> Vec<Value> {
-            vec![(serde_json::Value::Object(
+            vec![serde_json::Value::Object(
                 vec![
                     (
                         ("id").to_string(),
@@ -9188,8 +9435,7 @@ impl DeepaiTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone()]
+            )]
         }
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_luna_ai.py:1513:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1517:8)
@@ -9265,13 +9511,13 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;
             };
         }
-        let mut SARASHINA_ENV_POP = ("SARASHINA_API_KEY",)
+        let mut SARASHINA_ENV_POP = ("SARASHINA_API_KEY".to_string(),)
             + (2..11)
                 .collect::<Vec<i64>>()
                 .iter()
@@ -9281,10 +9527,10 @@ pub fn main() {
                 .cloned()
                 .collect::<Vec<_>>()
             + (
-                "SARASHINA_API_KEYS",
-                "SARASHINA_BASE_URL",
-                "LUNA_AI_MODEL",
-                "LUNA_AI_INTEGRATION_MODEL",
+                "SARASHINA_API_KEYS".to_string(),
+                "SARASHINA_BASE_URL".to_string(),
+                "LUNA_AI_MODEL".to_string(),
+                "LUNA_AI_INTEGRATION_MODEL".to_string(),
             );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);

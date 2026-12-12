@@ -1503,16 +1503,19 @@ pub fn youtube_video_id(url: Option<String>) -> Option<String> {
     let mut r#match = __data__YT_ID_RE().search(&{
         let __v = (url).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     });
-    Some(if (r#match).is_some() {
-        r#match.as_ref().unwrap().group(1)
+    if (r#match).is_some() {
+        Some(r#match.as_ref().unwrap().group(1))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -1626,17 +1629,22 @@ impl AutoplayMixin {
                 ()
             })
             .clone();
-            if __v {
+            if false {
                 __v
             } else {
                 vec![]
             }
         }
-        .into_iter()
-        .filter(|m| !(getattr(m, "bot", false)))
-        .map(|m| m)
+        .iter()
+        .filter(|m| {
+            !({
+                let _ = &**m;
+                false
+            })
+        })
+        .map(|m| *m)
         .collect::<Vec<_>>();
-        if !(members) {
+        if !(!(members).is_empty()) {
             return false;
         }
         if state["queue"].full() {
@@ -1645,22 +1653,30 @@ impl AutoplayMixin {
         let mut store = crate::core::vc::music::history::get_store();
         store.maybe_flush();
         let mut histories = members
-            .into_iter()
-            .map(|m| (m.id, store.user_tracks(m.id)))
+            .iter()
+            .map(|m| ((*m).id, store.user_tracks((*m).id)))
             .collect::<std::collections::HashMap<_, _>>();
         let mut related = (self._fetch_related_tracks(guild_id, state)).await;
         let mut global_pool = store.all_tracks();
         let mut exclude = self._autoplay_exclude_keys(state);
         let mut member_names = members
-            .into_iter()
+            .iter()
             .map(|m| {
-                (m.id, {
-                    let __v = (getattr(m, "display_name", ())).clone();
-                    if __v {
+                ((*m).id, {
+                    let __v = ({
+                        let _ = &*m;
+                        ()
+                    })
+                    .clone();
+                    if false {
                         __v
                     } else {
                         {
-                            let __v = (getattr(m, "name", "")).clone();
+                            let __v = ({
+                                let _ = &*m;
+                                ""
+                            })
+                            .clone();
                             if !__v.is_empty() {
                                 __v
                             } else {

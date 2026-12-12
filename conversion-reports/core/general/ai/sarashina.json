@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 338,
- "full": 300,
- "partial": 19,
+ "full": 301,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/general/ai/sarashina.py:17:0",
@@ -187,12 +187,6 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
-  },
-  {
-   "src": "core/general/ai/sarashina.py:170:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/general/ai/sarashina.py:186:8",

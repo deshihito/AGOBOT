@@ -2549,7 +2549,12 @@ pub const BOARDS: &[(i64, (&str, &str, &str, &str))] = &[
 pub const DUMMY: (&str, &str, &str, &str) = ("た", "ち", "つ", "て");
 
 pub fn make_game() -> YotsubaGame {
-    YotsubaGame::new(vec![1, 2, 3], BOARDS, DUMMY, __XlateRandom::new_seeded(7))
+    YotsubaGame::new(
+        vec![1, 2, 3],
+        serde_json::to_value(&(BOARDS)).unwrap(),
+        serde_json::to_value(&(DUMMY)).unwrap(),
+        __XlateRandom::new_seeded(7),
+    )
 }
 
 pub struct YotsubaGameTest {
@@ -2633,7 +2638,12 @@ impl YotsubaGameTest {
         );
     }
     pub fn test_placed_words_rotations(&mut self) {
-        let mut words = ("あ", "い", "う", "え");
+        let mut words = (
+            "あ".to_string(),
+            "い".to_string(),
+            "う".to_string(),
+            "え".to_string(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2705,7 +2715,7 @@ impl YotsubaGameTest {
                 (game.submit_hints(
                     2,
                     vec![
-                        "a b".to_string(),
+                        ("a b").to_string(),
                         "x".to_string(),
                         "y".to_string(),
                         "z".to_string(),

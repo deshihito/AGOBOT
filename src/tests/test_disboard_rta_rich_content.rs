@@ -2194,10 +2194,9 @@ impl RichContentDetectionTest {
         let mut message = make_message(
             TAKASUMI_BOT_ID,
             (),
-            vec![container(vec![serde_json::to_value(
-                &(text_display("サーバーをUPしました！\n表示順位が更新されました")),
-            )
-            .unwrap()])],
+            vec![container(vec![text_display(
+                "サーバーをUPしました！\n表示順位が更新されました",
+            )])],
             "",
         );
         let mut event = detect_event(message);
@@ -2215,8 +2214,14 @@ impl RichContentDetectionTest {
             vec![make_embed(
                 (),
                 (
-                    ("結果", "🎉 サーバーがリストの最上段に更新されました！"),
-                    ("状態", "サーバーリストのトップに正常に表示されています。"),
+                    (
+                        "結果".to_string(),
+                        ("🎉 サーバーがリストの最上段に更新されました！").to_string(),
+                    ),
+                    (
+                        "状態".to_string(),
+                        "サーバーリストのトップに正常に表示されています。".to_string(),
+                    ),
                 ),
             )],
             (),
@@ -2290,7 +2295,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

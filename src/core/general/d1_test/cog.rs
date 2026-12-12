@@ -586,7 +586,7 @@ impl D1TestCog {
         let mut __this = Self::__xlate_placeholder();
         __this.bot = bot.clone();
         __this.endpoint = DEFAULT_D1_ENDPOINT.clone();
-        __this.service_name = "llama-d1-omni";
+        __this.service_name = "llama-d1-omni".to_string();
         __this
     }
     pub fn __xlate_cog_meta(&self) -> serde_json::Value {

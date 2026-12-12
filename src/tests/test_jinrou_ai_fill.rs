@@ -2742,8 +2742,15 @@ impl FillAndRolesTest {
                 .as_object()
                 .unwrap()
                 .values()
-                .into_iter()
-                .map(|p| p["strength"])
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
+                .iter()
+                .cloned()
+                .map(|p| {
+                    (p).get("strength")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "strength")))
+                        .clone()
+                })
                 .clone();
             __v.sort();
             if false {
@@ -2751,8 +2758,22 @@ impl FillAndRolesTest {
             }
             __v
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (strengths)
+                    .iter()
+                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("中").to_string()),
+                __XlatePyVal::Str(("中").to_string()),
+                __XlatePyVal::Str(("弱").to_string()),
+                __XlatePyVal::Str(("弱").to_string()),
+                __XlatePyVal::Str(("強").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_preset_roles(&mut self) {
@@ -2760,15 +2781,22 @@ impl FillAndRolesTest {
         // import collections (mapped)
         __xlate_assert_eq(
             __XlatePyVal::Dict(
-                (Counter(game.roles.as_object().unwrap().values()))
-                    .iter()
-                    .map(|(__k, __v)| {
-                        (
-                            __XlatePyVal::Str(__k.clone()),
-                            __XlatePyVal::Int(*__v as i128),
-                        )
-                    })
-                    .collect(),
+                (Counter(
+                    game.roles
+                        .as_object()
+                        .unwrap()
+                        .values()
+                        .cloned()
+                        .collect::<Vec<serde_json::Value>>(),
+                ))
+                .iter()
+                .map(|(__k, __v)| {
+                    (
+                        __XlatePyVal::Str(__k.clone()),
+                        __XlatePyVal::Int(*__v as i128),
+                    )
+                })
+                .collect(),
             ),
             __XlatePyVal::Dict(
                 (Counter(crate::core::game::jinrou::ai_fill::ROLE_PRESET))
@@ -2878,7 +2906,7 @@ impl ContextIsolationTest {
             __XlatePyVal::Set(
                 (self._all_keys(ctx))
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3297,7 +3325,7 @@ impl OrchestrationFallbackTest {
         );
         for p in game.players {
             if ai_fill.is_ai(game, p.id)
-                && ("占い師", "騎士").contains(
+                && ("占い師".to_string(), "騎士".to_string()).contains(
                     &(game.roles)
                         .get((p.id) as usize)
                         .unwrap_or_else(|| {
@@ -3325,7 +3353,7 @@ impl OrchestrationFallbackTest {
             __XlatePyVal::List(
                 (game.ai_fallbacks)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             self.__base.long_message,

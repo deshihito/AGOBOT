@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 272,
- "full": 252,
- "partial": 15,
+ "full": 253,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_gvc_official_rooms.py:32:8",
@@ -91,12 +91,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_gvc_official_rooms.py:20:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_official_rooms.py:20:0",

@@ -2,9 +2,9 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 454,
- "full": 385,
- "partial": 54,
+ "total": 452,
+ "full": 384,
+ "partial": 53,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:29:4",

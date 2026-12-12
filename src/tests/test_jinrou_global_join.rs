@@ -2041,7 +2041,7 @@ impl Chan {
         self.sent.push(if !(a).is_empty() {
             __xlate_index(&a, 0 as i64)
         } else {
-            k
+            serde_json::to_value(&(k)).unwrap()
         });
     }
 }
@@ -2094,7 +2094,14 @@ impl GlobalRelayLookupTest {
         g.is_global = true;
         g.is_running = true;
         g.channels = vec![origin, Chan::new(serde_json::to_value(&(2)).unwrap())];
-        cog.games = HashMap::from([(1, stale), ("global".to_string(), g)]);
+        cog.games = serde_json::Value::Object(
+            vec![
+                ((1).to_string(), serde_json::to_value(&(stale)).unwrap()),
+                (("global").to_string(), serde_json::to_value(&(g)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         g.is_dead_player = |uid| true;
         let mut deleted = vec![];
         async fn delete() {
@@ -2210,7 +2217,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

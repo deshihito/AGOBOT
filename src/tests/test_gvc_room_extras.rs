@@ -2590,15 +2590,29 @@ impl RoomStateTestCase {
         self._links = textlink_mod.ROOM_TEXT_LINKS.clone();
         self._chan = textlink_mod.CHANNEL_TO_ROOM.clone();
         rooms_mod.ROOMS.clear();
-        rooms_mod.GLOBAL_ROOMS.clear();
+        {
+            (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
+        };
         textlink_mod.ROOM_TEXT_LINKS.clear();
         textlink_mod.CHANNEL_TO_ROOM.clear();
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
         rooms_mod.ROOMS.extend(self._rooms);
-        rooms_mod.GLOBAL_ROOMS.clear();
-        rooms_mod.GLOBAL_ROOMS.update(self._global);
+        {
+            (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
+        };
+        {
+            let __src = self._global;
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (rooms_mod.GLOBAL_ROOMS)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         textlink_mod.ROOM_TEXT_LINKS.clear();
         textlink_mod.ROOM_TEXT_LINKS.extend(self._links);
         textlink_mod.CHANNEL_TO_ROOM.clear();
@@ -2821,16 +2835,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

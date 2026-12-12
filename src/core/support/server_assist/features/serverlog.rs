@@ -658,7 +658,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/serverlog.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/serverlog.py:12:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -676,11 +677,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -689,9 +688,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
                     {
-                        __get(&raw, "channel_id")
+                        (__get(&raw, "channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -699,55 +701,49 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("log_joins").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "log_joins",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "log_joins", serde_json::to_value(&(true)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("log_leaves").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "log_leaves",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "log_leaves", serde_json::to_value(&(true)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("log_message_delete").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "log_message_delete",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(
+                            &raw,
+                            "log_message_delete",
+                            serde_json::to_value(&(true)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("log_roles").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "log_roles",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "log_roles", serde_json::to_value(&(true)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("log_channels").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "log_channels",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "log_channels", serde_json::to_value(&(true)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -759,10 +755,10 @@ pub fn settings(guild_id: i64) -> Value {
 
 pub async fn _send(guild: &Value, current: &Value, embed: __XlateEmbed) {
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("channel_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -836,18 +832,34 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     }
-    .into_iter()
-    .filter(|role| !((getattr(role, "is_default", || false))()))
-    .map(|role| role)
+    .iter()
+    .filter(|role| {
+        !(({
+            let _ = &**role;
+            || false
+        })())
+    })
+    .map(|role| *role)
     .collect::<Vec<_>>();
-    if roles {
-        embed.add_field("ロール".to_string(), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|role| getattr(role, "mention", "")).join(" "), false);
+    if !(roles).is_empty() {
+        embed.add_field(
+            "ロール".to_string(),
+            __xlate_slice_vec(&roles, None, Some(10 as i64), None)
+                .iter()
+                .cloned()
+                .map(|role| {
+                    let _ = &role;
+                    ""
+                })
+                .join(" "),
+            false,
+        );
     }
     embed
 }
@@ -855,16 +867,16 @@ pub fn _member_embed(member: &Value, title: String, color: i64) -> __XlateEmbed 
 pub async fn on_member_join(cog: &Value, member: &Value) {
     let mut current = settings(member.guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_joins")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_joins")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
     (_send(
         member.guild,
-        &current,
+        &(current),
         _member_embed(member, "メンバー参加".to_string(), 16777215),
     ))
     .await;
@@ -873,16 +885,16 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
 pub async fn on_member_remove(cog: &Value, member: &Value) {
     let mut current = settings(member.guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_leaves")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_leaves")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
     (_send(
         member.guild,
-        &current,
+        &(current),
         _member_embed(member, "メンバー退出".to_string(), 16777215),
     ))
     .await;
@@ -898,10 +910,10 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_message_delete")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_message_delete")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -952,14 +964,14 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
     .to_string();
     embed.add_field(
         "内容".to_string(),
-        format!("{}", {
+        {
             let __v = (__xlate_slice_str(&content, None, Some(1500 as i64), None)).clone();
             if !__v.is_empty() {
                 __v
             } else {
-                "*本文なし*"
+                "*本文なし*".to_string()
             }
-        }),
+        },
         false,
     );
     let mut attachments = {
@@ -984,16 +996,16 @@ pub async fn on_message_delete(cog: &Value, message: &Value) {
             false,
         );
     }
-    (_send(guild, &current, embed)).await;
+    (_send(guild, &(current), embed)).await;
 }
 
 pub async fn on_guild_role_create(cog: &Value, role: &Value) {
     let mut current = settings(role.guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_roles")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_roles")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -1029,16 +1041,16 @@ pub async fn on_guild_role_create(cog: &Value, role: &Value) {
         ),
         true,
     );
-    (_send(role.guild, &current, embed)).await;
+    (_send(role.guild, &(current), embed)).await;
 }
 
 pub async fn on_guild_role_delete(cog: &Value, role: &Value) {
     let mut current = settings(role.guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_roles")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_roles")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -1069,17 +1081,17 @@ pub async fn on_guild_role_delete(cog: &Value, role: &Value) {
         ),
         true,
     );
-    (_send(role.guild, &current, embed)).await;
+    (_send(role.guild, &(current), embed)).await;
 }
 
 pub async fn on_guild_channel_create(cog: &Value, channel: &Value) {
     let mut guild = channel.guild;
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_channels")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channels")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -1112,17 +1124,17 @@ pub async fn on_guild_channel_create(cog: &Value, channel: &Value) {
         ),
         true,
     );
-    (_send(guild, &current, embed)).await;
+    (_send(guild, &(current), embed)).await;
 }
 
 pub async fn on_guild_channel_delete(cog: &Value, channel: &Value) {
     let mut guild = channel.guild;
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("log_channels")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channels")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -1149,7 +1161,7 @@ pub async fn on_guild_channel_delete(cog: &Value, channel: &Value) {
         ),
         true,
     );
-    (_send(guild, &current, embed)).await;
+    (_send(guild, &(current), embed)).await;
 }
 
 // UNIMPLEMENTED: class ServerLogSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/serverlog.py:147:0)

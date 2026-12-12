@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 924,
- "full": 823,
- "partial": 74,
+ "full": 849,
+ "partial": 49,
  "unsupported": [
   {
    "src": "tests/test_worldbox_discord.py:19:4",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_worker` has unannotated parameter(s): nations, settings, directory, board, guild_channels, global_ids"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:56:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_discord.py:92:28",
@@ -201,28 +195,16 @@
    "reason": "return type of `snapshot` inferred as `Value`"
   },
   {
-   "src": "tests/test_worldbox_discord.py:63:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:63:48",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_worldbox_discord.py:56:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_worldbox_discord.py:64:16",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:64:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_discord.py:65:47",
@@ -273,30 +255,6 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_worldbox_discord.py:86:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:88:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:88:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:89:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:91:89",
    "node": "SetLit",
    "rule": "py-set",
@@ -309,31 +267,13 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_worldbox_discord.py:111:42",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_discord.py:144:11",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_worldbox_discord.py:154:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:154:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:155:12",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -345,19 +285,7 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_discord.py:166:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:166:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:167:12",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -393,97 +321,13 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_discord.py:182:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:182:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:183:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:184:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:194:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:214:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:214:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:215:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:241:14",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_discord.py:242:10",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:265:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:267:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_discord.py:268:16",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

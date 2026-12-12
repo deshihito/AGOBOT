@@ -2265,7 +2265,17 @@ impl PlanTest {
             .into_iter()
             .collect(),
         );
-        settings.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (settings)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         settings
     }
     pub fn test_all_off_plans_nothing(&mut self) {
@@ -2282,7 +2292,11 @@ impl PlanTest {
     }
     pub fn test_active_feature_is_skipped_idempotently(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(HashMap::from([("tts".to_string(), true)])),
+            self.base(serde_json::Value::Object(
+                vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
             std::collections::HashSet::from(["tts".to_string()]),
         );
         todo!(
@@ -2294,7 +2308,14 @@ impl PlanTest {
     }
     pub fn test_music_panel_planned_even_when_music_is_owner(&mut self) {
         let (mut start, _) = plan_auto_start(
-            self.base(HashMap::from([("music_panel".to_string(), true)])),
+            self.base(serde_json::Value::Object(
+                vec![(
+                    ("music_panel").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             std::collections::HashSet::from(["music".to_string()]),
         );
         todo!(
@@ -2315,7 +2336,14 @@ impl PlanTest {
     }
     pub fn test_global_with_room_is_planned(&mut self) {
         let (mut start, mut skipped) = plan_auto_start(
-            self.base(HashMap::from([("global_room".to_string(), "r")])),
+            self.base(serde_json::Value::Object(
+                vec![(
+                    ("global_room").to_string(),
+                    serde_json::to_value(&("r")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             std::collections::HashSet::from(["music".to_string()]),
         );
         todo!(
@@ -2870,7 +2898,7 @@ impl RunnerTest {
         self.user = FakeMember::new(7, false);
     }
     pub async fn asyncTearDown(&mut self) {
-        crate::core::support::guild_settings::set_store(None);
+        crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn enable(&mut self, values: HashMap<String, Value>) {
         (self.store.update(42, VC_AUTO_START_SECTION)).await;
@@ -2912,10 +2940,17 @@ impl RunnerTest {
         );
     }
     pub async fn test_starts_enabled_features_and_reports(&mut self) {
-        (self.enable(HashMap::from([
-            ("tts".to_string(), true),
-            ("transcribe".to_string(), true),
-        ])))
+        (self.enable(serde_json::Value::Object(
+            vec![
+                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("transcribe").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -2950,10 +2985,17 @@ impl RunnerTest {
     }
     pub async fn test_failure_is_isolated(&mut self) {
         self.tts.fail = true;
-        (self.enable(HashMap::from([
-            ("tts".to_string(), true),
-            ("transcribe".to_string(), true),
-        ])))
+        (self.enable(serde_json::Value::Object(
+            vec![
+                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("transcribe").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -2977,11 +3019,18 @@ impl RunnerTest {
         );
     }
     pub async fn test_already_active_feature_not_restarted(&mut self) {
-        self.session.feature = "tts";
-        (self.enable(HashMap::from([
-            ("tts".to_string(), true),
-            ("transcribe".to_string(), true),
-        ])))
+        self.session.feature = "tts".to_string();
+        (self.enable(serde_json::Value::Object(
+            vec![
+                (("tts").to_string(), serde_json::to_value(&(true)).unwrap()),
+                (
+                    ("transcribe").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
         .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
@@ -2999,7 +3048,12 @@ impl RunnerTest {
     }
     pub async fn test_no_humans_in_vc_skips(&mut self) {
         self.guild.vc_channel.members = vec![FakeMember::new(1, true)];
-        (self.enable(HashMap::from([("tts".to_string(), true)]))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
+                .into_iter()
+                .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((self.tts.calls) as i128),
@@ -3009,8 +3063,13 @@ impl RunnerTest {
         );
     }
     pub async fn test_exclusive_session_skips(&mut self) {
-        self.session.feature = "record";
-        (self.enable(HashMap::from([("tts".to_string(), true)]))).await;
+        self.session.feature = "record".to_string();
+        (self.enable(serde_json::Value::Object(
+            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
+                .into_iter()
+                .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((self.tts.calls) as i128),
@@ -3020,7 +3079,12 @@ impl RunnerTest {
         );
     }
     pub async fn test_restore_suppression(&mut self) {
-        (self.enable(HashMap::from([("tts".to_string(), true)]))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(("tts").to_string(), serde_json::to_value(&(true)).unwrap())]
+                .into_iter()
+                .collect(),
+        )))
+        .await;
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_vc_auto_start.py:323:8)
         __xlate_assert_eq(
             __XlatePyVal::Int((self.tts.calls) as i128),
@@ -3051,7 +3115,15 @@ impl RunnerTest {
         );
     }
     pub async fn test_global_with_room_starts(&mut self) {
-        (self.enable(HashMap::from([("global_room".to_string(), "room1")]))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(
+                ("global_room").to_string(),
+                serde_json::to_value(&("room1")).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -3076,7 +3148,15 @@ impl RunnerTest {
     }
     pub async fn test_music_panel_self_started_is_not_duplicated(&mut self) {
         crate::core::vc::auto_start::note_self_started(42, "music_panel".to_string());
-        (self.enable(HashMap::from([("music_panel".to_string(), true)]))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(
+                ("music_panel").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((self.music.calls) as i128),
@@ -3086,7 +3166,15 @@ impl RunnerTest {
         );
     }
     pub async fn test_music_panel_posts_via_channel(&mut self) {
-        (self.enable(HashMap::from([("music_panel".to_string(), true)]))).await;
+        (self.enable(serde_json::Value::Object(
+            vec![(
+                ("music_panel").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        )))
+        .await;
         (self.run_hook()).await;
         __xlate_assert_eq(
             __XlatePyVal::Int((self.music.calls) as i128),
@@ -3216,16 +3304,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

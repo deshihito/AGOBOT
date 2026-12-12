@@ -2612,8 +2612,8 @@ impl PresetUnitTest {
     }
     pub fn test_command_control_self_excludes_new_bot_fixer_ids(&mut self) {
         // project import `core.support` resolved via crate::
-        let mut settings =
-            crate::core::support::command_control::normalize_settings(&serde_json::Value::Object(
+        let mut settings = crate::core::support::command_control::normalize_settings(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("mode").to_string(),
@@ -2623,10 +2623,10 @@ impl PresetUnitTest {
                         ("actions").to_string(),
                         serde_json::to_value(
                             &(vec![
-                                serde_json::to_value(&("support:bot_fixer")).unwrap(),
-                                serde_json::to_value(&("support:bot_fixer_bots")).unwrap(),
-                                serde_json::to_value(&("support:bot_fixer_rates")).unwrap(),
-                                serde_json::to_value(&("general:pay")).unwrap(),
+                                serde_json::Value::String(("support:bot_fixer").to_string()),
+                                serde_json::Value::String(("support:bot_fixer_bots").to_string()),
+                                serde_json::Value::String(("support:bot_fixer_rates").to_string()),
+                                serde_json::Value::String(("general:pay").to_string()),
                             ]),
                         )
                         .unwrap(),
@@ -2660,7 +2660,8 @@ impl PresetUnitTest {
                 ]
                 .into_iter()
                 .collect(),
-            ));
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((settings)
@@ -2685,16 +2686,16 @@ impl PresetUnitTest {
         );
         for action_id in {
             let __t = ((
-                "support:bot_fixer",
-                "support:bot_fixer_bots",
-                "support:bot_fixer_rates",
+                "support:bot_fixer".to_string(),
+                "support:bot_fixer_bots".to_string(),
+                "support:bot_fixer_rates".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_false(
                 __XlatePyVal::Bool(
                     (crate::core::support::command_control::mode_blocks(
-                        &serde_json::Value::Object(
+                        &(serde_json::Value::Object(
                             vec![
                                 (
                                     ("mode").to_string(),
@@ -2707,7 +2708,7 @@ impl PresetUnitTest {
                             ]
                             .into_iter()
                             .collect(),
-                        ),
+                        )),
                         action_id,
                     )),
                 ),
@@ -2748,7 +2749,7 @@ impl PresetUnitTest {
                     ("subs").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            (serde_json::Value::Object(
+                            serde_json::Value::Object(
                                 vec![
                                     (
                                         ("platform").to_string(),
@@ -2770,9 +2771,8 @@ impl PresetUnitTest {
                                 ]
                                 .into_iter()
                                 .collect(),
-                            ))
-                            .clone(),
-                            (serde_json::Value::Object(
+                            ),
+                            serde_json::Value::Object(
                                 vec![
                                     (
                                         ("platform").to_string(),
@@ -2794,8 +2794,7 @@ impl PresetUnitTest {
                                 ]
                                 .into_iter()
                                 .collect(),
-                            ))
-                            .clone(),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -2830,7 +2829,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

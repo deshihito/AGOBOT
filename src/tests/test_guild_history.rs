@@ -1,7 +1,5 @@
 //! 導入履歴（guild_history）と直近導入数の集計のテスト。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2830,12 +2828,29 @@ impl CountRecentJoinsTest {
                 .into_iter()
                 .collect(),
             ),
-            HashMap::from([
-                ("event".to_string(), "joined"),
-                ("at".to_string(), "not-a-date"),
-            ]),
-            HashMap::from([("event".to_string(), "joined")]),
-            "garbage".to_string(),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("event").to_string(),
+                        serde_json::to_value(&("joined")).unwrap(),
+                    ),
+                    (
+                        ("at").to_string(),
+                        serde_json::to_value(&("not-a-date")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("event").to_string(),
+                    serde_json::to_value(&("joined")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::String(("garbage").to_string()),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2861,7 +2876,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

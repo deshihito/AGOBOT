@@ -2923,7 +2923,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `core.general.items.items` has unresolved symbol(s): JST (tests/test_role_shop.py:25:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_role_shop.py:26:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `cogs` resolved via crate::
 

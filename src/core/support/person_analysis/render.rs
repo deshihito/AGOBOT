@@ -255,15 +255,15 @@ impl PersonCard {
 // UNIMPLEMENTED: function `_version_of` has unannotated parameter(s): avatars (core/support/person_analysis/render.py:77:0)
 
 pub fn render_person_card_png(card: PersonCard, avatars: Option<Value>) -> Vec<u8> {
-    avatars = {
+    avatars = Some({
         let __v = (avatars).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
-    };
-    let mut key = ("person_analysis", _version_of(card, avatars));
+    });
+    let mut key = ("person_analysis".to_string(), _version_of(card, avatars));
     render_cached(key, || _draw_card(card, avatars))
 }
 

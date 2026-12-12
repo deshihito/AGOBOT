@@ -712,12 +712,12 @@ pub fn status_text(game: MendouGame) -> String {
     }
     if game.last_result.is_some() {
         let mut r = game.last_result;
-        let mut truth_text = if __truthy(&r["truth"]) {
+        let mut truth_text = if __truthy(&(r["truth"])) {
             "本当"
         } else {
             "嘘"
         };
-        let mut guess_text = if __truthy(&r["guessed_right"]) {
+        let mut guess_text = if __truthy(&(r["guessed_right"])) {
             "見抜きました！"
         } else {
             "騙されました…"
@@ -798,10 +798,10 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
         }
     }
     if !(!(rows).is_empty()) {
-        return None;
+        return { None };
     }
     let mut key = (
-        "mendou-fronts",
+        "mendou-fronts".to_string(),
         rows.iter()
             .cloned()
             .filter_map(|__comp_item| {
@@ -811,7 +811,7 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
             .into_iter()
             .collect::<Vec<_>>(),
     );
-    Some(render_cached(key, || render_mendou_rows(rows)))
+    render_cached(key, || render_mendou_rows(rows))
 }
 
 pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
@@ -831,8 +831,13 @@ pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {
             }
         })
         .collect::<Vec<_>>();
-    let mut key = ("mendou-hand", kinds.into_iter().collect::<Vec<_>>());
-    render_cached(key, || render_mendou_rows(vec![("あなたの手札", kinds)]))
+    let mut key = (
+        "mendou-hand".to_string(),
+        kinds.into_iter().collect::<Vec<_>>(),
+    );
+    render_cached(key, || {
+        render_mendou_rows(vec![("あなたの手札".to_string(), kinds)])
+    })
 }
 
 pub struct Mendou {

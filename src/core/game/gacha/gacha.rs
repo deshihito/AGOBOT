@@ -1045,27 +1045,34 @@ pub fn roll_characters(rng: __XlateRandom, count: i64) -> Vec<Value> {
         .iter()
         .map(|_| _roll_one(rng))
         .collect::<Vec<_>>();
-    if {
-        let __v = (count == TEN_COUNT).clone();
-        if __v {
-            {
-                let __v = (results).clone();
-                if !__v.is_empty() {
-                    results.iter().all(|c| {
-                        (*c).get("rarity")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
-                            .clone()
-                            .as_str()
-                            == Some("N")
-                    })
-                } else {
-                    __v
+    if __truthy(
+        &({
+            let __v = (count == TEN_COUNT).clone();
+            if __v {
+                {
+                    let __v = (results).clone();
+                    if !__v.is_empty() {
+                        serde_json::to_value(
+                            &(results.iter().all(|c| {
+                                (*c).get("rarity")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "rarity"))
+                                    })
+                                    .clone()
+                                    .as_str()
+                                    == Some("N")
+                            })),
+                        )
+                        .unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
                 }
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
             }
-        } else {
-            __v
-        }
-    } {
+        }),
+    ) {
         let mut pool = ((_BY_RARITY
             .get("R")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
@@ -1127,27 +1134,34 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, pity: i64) -> (Vec<Value>, i64
             pity + 1
         };
     }
-    if {
-        let __v = (count == TEN_COUNT).clone();
-        if __v {
-            {
-                let __v = (results).clone();
-                if !__v.is_empty() {
-                    results.iter().all(|c| {
-                        (*c).get("rarity")
-                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))
-                            .clone()
-                            .as_str()
-                            == Some("N")
-                    })
-                } else {
-                    __v
+    if __truthy(
+        &({
+            let __v = (count == TEN_COUNT).clone();
+            if __v {
+                {
+                    let __v = (results).clone();
+                    if !__v.is_empty() {
+                        serde_json::to_value(
+                            &(results.iter().all(|c| {
+                                (*c).get("rarity")
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("'{}'", "rarity"))
+                                    })
+                                    .clone()
+                                    .as_str()
+                                    == Some("N")
+                            })),
+                        )
+                        .unwrap()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
                 }
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
             }
-        } else {
-            __v
-        }
-    } {
+        }),
+    ) {
         let mut pool = ((_BY_RARITY
             .get("R")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "R")))
@@ -1206,7 +1220,7 @@ pub fn party_power_of(party_ids: Vec<String>) -> i64 {
 }
 
 pub fn character_line(character: &Value) -> String {
-    let mut emoji = if __truthy(&__get(&character, "emoji")) {
+    let mut emoji = if __truthy(&(__get(&character, "emoji"))) {
         format!(
             "{} ",
             __str_of(
@@ -1217,7 +1231,7 @@ pub fn character_line(character: &Value) -> String {
             )
         )
     } else {
-        ""
+        "".to_string()
     };
     format!(
         "{}**{}**（{}／{}）",
@@ -1324,9 +1338,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("total_pulls").to_string(),
                             serde_json::to_value(
                                 &(if (pulls.is_i64() || pulls.is_u64()) && pulls > 0 {
-                                    (pulls as i64)
+                                    serde_json::to_value(&(pulls as i64)).unwrap()
                                 } else {
-                                    0
+                                    serde_json::to_value(&(0)).unwrap()
                                 }),
                             )
                             .unwrap(),
@@ -1335,9 +1349,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("pity").to_string(),
                             serde_json::to_value(
                                 &(if (pity.is_i64() || pity.is_u64()) && pity > 0 {
-                                    (pity as i64)
+                                    serde_json::to_value(&(pity as i64)).unwrap()
                                 } else {
-                                    0
+                                    serde_json::to_value(&(0)).unwrap()
                                 }),
                             )
                             .unwrap(),
@@ -1376,7 +1390,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GACHA_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
         }
@@ -1388,33 +1402,76 @@ pub fn default_path() -> PathBuf {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _EMOJI_BY_ID = HashMap::from([
-            (
-                "villager".to_string(),
-                crate::core::support::emojis::AGOMUNI,
-            ),
-            ("seer".to_string(), crate::core::support::emojis::URANAI),
-            ("medium".to_string(), crate::core::support::emojis::REIBAI),
-            (
-                "great-medium".to_string(),
-                crate::core::support::emojis::REIBAI,
-            ),
-            ("knight".to_string(), crate::core::support::emojis::KISHI),
-            ("nyurou".to_string(), crate::core::support::emojis::NYUROU),
-            ("baker".to_string(), crate::core::support::emojis::PANYA),
-            ("maasai".to_string(), crate::core::support::emojis::MASAI),
-            ("werewolf".to_string(), crate::core::support::emojis::JINROU),
-            ("big-wolf".to_string(), crate::core::support::emojis::JINROU),
-            ("madman".to_string(), crate::core::support::emojis::KYOJIN),
-            ("fanatic".to_string(), crate::core::support::emojis::KYOJIN),
-            ("hage".to_string(), crate::core::support::emojis::HAGE),
-            ("menhera".to_string(), crate::core::support::emojis::MENHERA),
-            ("yandere".to_string(), crate::core::support::emojis::MENHERA),
-            (
-                "agomuni-cannon".to_string(),
-                crate::core::support::emojis::AGOMUNIMUNI,
-            ),
-        ]);
+        let mut _EMOJI_BY_ID = serde_json::Value::Object(
+            vec![
+                (
+                    ("villager").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNI)).unwrap(),
+                ),
+                (
+                    ("seer").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::URANAI)).unwrap(),
+                ),
+                (
+                    ("medium").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
+                ),
+                (
+                    ("great-medium").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::REIBAI)).unwrap(),
+                ),
+                (
+                    ("knight").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KISHI)).unwrap(),
+                ),
+                (
+                    ("nyurou").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::NYUROU)).unwrap(),
+                ),
+                (
+                    ("baker").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::PANYA)).unwrap(),
+                ),
+                (
+                    ("maasai").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MASAI)).unwrap(),
+                ),
+                (
+                    ("werewolf").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
+                ),
+                (
+                    ("big-wolf").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::JINROU)).unwrap(),
+                ),
+                (
+                    ("madman").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
+                ),
+                (
+                    ("fanatic").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::KYOJIN)).unwrap(),
+                ),
+                (
+                    ("hage").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::HAGE)).unwrap(),
+                ),
+                (
+                    ("menhera").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
+                ),
+                (
+                    ("yandere").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::MENHERA)).unwrap(),
+                ),
+                (
+                    ("agomuni-cannon").to_string(),
+                    serde_json::to_value(&(crate::core::support::emojis::AGOMUNIMUNI)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut CHARACTERS: Vec<Value> = (_CAST)
             .iter()
             .cloned()

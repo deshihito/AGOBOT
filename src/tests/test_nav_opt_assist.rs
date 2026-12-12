@@ -4,8 +4,6 @@
 //! /support の既存ジャンルに配置される。ID とラベルは従来どおり
 //! （保存済みショートカット・利用履歴・統計の参照を壊さない）。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2033,20 +2031,60 @@ impl AssistRegistryTest {
         }
     }
     pub fn test_genre_spot_checks(&mut self) {
-        let mut expected = HashMap::from([
-            ("support:assist_automod".to_string(), "moderation"),
-            ("support:assist_warnings".to_string(), "moderation"),
-            ("support:assist_applications".to_string(), "moderation"),
-            ("support:assist_autorole".to_string(), "roles"),
-            ("support:assist_leveling".to_string(), "roles"),
-            ("support:assist_reactionroles".to_string(), "roles"),
-            ("support:assist_stickyroles".to_string(), "roles"),
-            ("support:assist_serverlog".to_string(), "logs"),
-            ("support:assist_invites".to_string(), "logs"),
-            ("support:assist_welcome".to_string(), "automation"),
-            ("support:assist_tempvoice".to_string(), "automation"),
-            ("support:assist_timed".to_string(), "automation"),
-        ]);
+        let mut expected = serde_json::Value::Object(
+            vec![
+                (
+                    ("support:assist_automod").to_string(),
+                    serde_json::to_value(&("moderation")).unwrap(),
+                ),
+                (
+                    ("support:assist_warnings").to_string(),
+                    serde_json::to_value(&("moderation")).unwrap(),
+                ),
+                (
+                    ("support:assist_applications").to_string(),
+                    serde_json::to_value(&("moderation")).unwrap(),
+                ),
+                (
+                    ("support:assist_autorole").to_string(),
+                    serde_json::to_value(&("roles")).unwrap(),
+                ),
+                (
+                    ("support:assist_leveling").to_string(),
+                    serde_json::to_value(&("roles")).unwrap(),
+                ),
+                (
+                    ("support:assist_reactionroles").to_string(),
+                    serde_json::to_value(&("roles")).unwrap(),
+                ),
+                (
+                    ("support:assist_stickyroles").to_string(),
+                    serde_json::to_value(&("roles")).unwrap(),
+                ),
+                (
+                    ("support:assist_serverlog").to_string(),
+                    serde_json::to_value(&("logs")).unwrap(),
+                ),
+                (
+                    ("support:assist_invites").to_string(),
+                    serde_json::to_value(&("logs")).unwrap(),
+                ),
+                (
+                    ("support:assist_welcome").to_string(),
+                    serde_json::to_value(&("automation")).unwrap(),
+                ),
+                (
+                    ("support:assist_tempvoice").to_string(),
+                    serde_json::to_value(&("automation")).unwrap(),
+                ),
+                (
+                    ("support:assist_timed").to_string(),
+                    serde_json::to_value(&("automation")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         for (action_id, genre) in expected.as_object().unwrap().iter() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }

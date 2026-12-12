@@ -2,6 +2,16 @@
 
 use std::collections::HashSet;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2593,16 +2603,20 @@ impl BankTest {
                         vec![__t.0.clone(), __t.1.clone()].into_iter()
                     }
                     .all(|x| {
-                        let __v = ({
-                            let _ = &*x;
-                            true
-                        })
-                        .clone();
-                        if __v {
-                            *x
-                        } else {
-                            __v
-                        }
+                        __truthy(
+                            &({
+                                let __v = ({
+                                    let _ = &*x;
+                                    true
+                                })
+                                .clone();
+                                if __v {
+                                    serde_json::Value::String((*x).to_string())
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        )
                     })),
                 ),
                 self.__base.long_message,

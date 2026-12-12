@@ -11,8 +11,6 @@
 
 use std::collections::HashMap;
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -821,7 +819,7 @@ pub const ROUNDS_DEFAULT: i64 = 3;
 pub struct ItoSession {
     pub players: Vec<i64>,
     pub themes: Vec<String>,
-    pub rng: Option<Value>,
+    pub rng: __XlateRandom,
     pub round_index: i64,
     pub numbers: HashMap<i64, i64>,
     pub played: Vec<i64>,
@@ -832,7 +830,7 @@ impl ItoSession {
         let mut __this = Self {
             players: Vec::new(),
             themes: Vec::new(),
-            rng: None,
+            rng: __XlateRandom::new_seeded(0),
             round_index: 0i64,
             numbers: std::collections::HashMap::new(),
             played: Vec::new(),
@@ -843,19 +841,14 @@ impl ItoSession {
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
         __this.themes = themes.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (rng).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        __XlateRandom::new_unseeded()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
         __this.round_index = -1;
         __this.numbers = HashMap::new();
         __this.played = vec![];
@@ -896,26 +889,27 @@ impl ItoSession {
         self.round_index += 1;
         self.played = vec![];
         if self.finished() {
-            return None;
+            return { None };
         }
         let mut values = self.rng.sample(
-            (1..101).collect::<Vec<i64>>(),
+            &(1..101).collect::<Vec<i64>>(),
             ((self.players).len() as i64),
         );
-        self.numbers = dict(
-            self.players
-                .iter()
-                .zip(values.into_iter())
-                .map(|(__a, __b)| (__a.clone(), __b.clone()))
-                .collect::<Vec<_>>(),
-        );
+        self.numbers = self
+            .players
+            .iter()
+            .zip(values.iter())
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+            .into_iter()
+            .collect::<std::collections::HashMap<_, _>>();
         Some(self.theme())
     }
     pub fn play(&mut self, user_id: i64) -> bool {
         if self.finished() || self.round_done() {
             return false;
         }
-        if !self.numbers.contains_key(&user_id) || self.played.contains(&user_id) {
+        if !self.numbers.contains_key(&user_id) || self.played.contains(&(user_id)) {
             return false;
         }
         self.played.push(user_id);

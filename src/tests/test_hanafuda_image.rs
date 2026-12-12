@@ -2855,7 +2855,11 @@ impl HanafudaRenderTest {
     }
     pub fn test_hikari_red_band(&mut self) {
         for tag in {
-            let __t = (("crane", "moon", "phoenix"));
+            let __t = ((
+                "crane".to_string(),
+                "moon".to_string(),
+                "phoenix".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let (mut r, mut g, mut b) = card_pixel(render_hanafuda(by_tag(tag)), 0.5, 0.04, 88);
@@ -2965,14 +2969,14 @@ impl HanafudaComposeTest {
     pub fn test_rows_render_and_wrap(&mut self) {
         let mut rows = vec![
             (
-                "場の札",
+                "場の札".to_string(),
                 (0..8)
                     .collect::<Vec<i64>>()
                     .iter()
                     .cloned()
                     .collect::<Vec<_>>(),
             ),
-            ("あいて のカス（3枚）", vec![10, 11, 46]),
+            (("あいて のカス（3枚）").to_string(), vec![10, 11, 46]),
         ];
         let mut data = render_hanafuda_rows(rows);
         todo!(
@@ -2983,16 +2987,16 @@ impl HanafudaComposeTest {
         );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
-                ((render_hanafuda_rows(vec![("場の札", vec![])])).len() as i64) as i128,
+                ((render_hanafuda_rows(vec![("場の札".to_string(), vec![])])).len() as i64) as i128,
             ),
             __XlatePyVal::Int((0) as i128),
             "greater",
             self.__base.long_message,
             None,
         );
-        let mut single = render_hanafuda_rows(vec![("カス（3枚）", vec![2, 6, 10])]);
+        let mut single = render_hanafuda_rows(vec![("カス（3枚）".to_string(), vec![2, 6, 10])]);
         let mut wrapped = render_hanafuda_rows(vec![(
-            "カス（24枚）",
+            "カス（24枚）".to_string(),
             (20..44)
                 .collect::<Vec<i64>>()
                 .iter()
@@ -3225,7 +3229,7 @@ impl KoikoiImageIntegrationTest {
             ],
             __XlateRandom::new_seeded(3),
         );
-        r#match.field = vec![];
+        r#match.field = Some(serde_json::to_value(&(vec![])).unwrap());
         r#match.captured = HashMap::from([(111, vec![]), (222, vec![])]);
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -3294,7 +3298,7 @@ impl KoikoiImageIntegrationTest {
                     .collect::<Vec<i64>>()
                     .iter()
                     .cloned()
-                    .filter(|i| !hand.contains(&i))
+                    .filter(|i| !hand.contains(&(serde_json::to_value(&(i)).unwrap())))
                     .map(|i| i)
                     .iter()
                     .cloned()

@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 753,
- "full": 575,
- "partial": 83,
+ "total": 749,
+ "full": 581,
+ "partial": 74,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:42:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:47:4",
@@ -633,54 +627,6 @@
    "reason": "return type of `ensure_loaded` inferred as `()`"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:74:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:74:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:74:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:82:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:82:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:82:54",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:89:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:89:36",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:116:18",
    "node": "MethodCall",
    "rule": "py-stdlib-datetime",
@@ -955,12 +901,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:22:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:22:0",

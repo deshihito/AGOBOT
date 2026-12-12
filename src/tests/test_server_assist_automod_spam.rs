@@ -2516,7 +2516,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_automod_spam.py:14:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2579,7 +2579,9 @@ impl DetectSpamTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        automod._spam_events.clear();
+        {
+            (automod._spam_events).as_object_mut().unwrap().clear();
+        };
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.current = serde_json::Value::Object(
             vec![(
@@ -2596,14 +2598,14 @@ impl DetectSpamTest {
                 let __v =
                     match &(crate::core::support::server_assist::features::automod::detect_spam(
                         "x".to_string(),
-                        &serde_json::Value::Object(
+                        &(serde_json::Value::Object(
                             vec![(
                                 ("spam_count").to_string(),
                                 serde_json::to_value(&(0)).unwrap(),
                             )]
                             .into_iter()
                             .collect(),
-                        ),
+                        )),
                         1,
                         7,
                         Some(100.0 + (i as f64) * 0.1),
@@ -2627,7 +2629,7 @@ impl DetectSpamTest {
                 let __v =
                     match &(crate::core::support::server_assist::features::automod::detect_spam(
                         format!("msg{}", i),
-                        &self.current,
+                        &(self.current),
                         1,
                         7,
                         Some(100.0 + (i as f64)),
@@ -2646,7 +2648,7 @@ impl DetectSpamTest {
         }
         let mut reason = crate::core::support::server_assist::features::automod::detect_spam(
             "msg4".to_string(),
-            &self.current,
+            &(self.current),
             1,
             7,
             Some(104.0),
@@ -2678,7 +2680,7 @@ impl DetectSpamTest {
         for i in 0..4 {
             crate::core::support::server_assist::features::automod::detect_spam(
                 format!("msg{}", i),
-                &self.current,
+                &(self.current),
                 1,
                 7,
                 Some(100.0 + (i as f64)),
@@ -2687,7 +2689,7 @@ impl DetectSpamTest {
         {
             let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(
                 "msg".to_string(),
-                &self.current,
+                &(self.current),
                 1,
                 7,
                 Some(111.0),
@@ -2708,7 +2710,7 @@ impl DetectSpamTest {
         {
             let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(
                 "同じ文".to_string(),
-                &self.current,
+                &(self.current),
                 1,
                 7,
                 Some(100.0),
@@ -2727,7 +2729,7 @@ impl DetectSpamTest {
         {
             let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(
                 "同じ文".to_string(),
-                &self.current,
+                &(self.current),
                 1,
                 7,
                 Some(120.0),
@@ -2745,7 +2747,7 @@ impl DetectSpamTest {
         };
         let mut reason = crate::core::support::server_assist::features::automod::detect_spam(
             "同じ文".to_string(),
-            &self.current,
+            &(self.current),
             1,
             7,
             Some(140.0),
@@ -2777,7 +2779,7 @@ impl DetectSpamTest {
         for i in 0..4 {
             crate::core::support::server_assist::features::automod::detect_spam(
                 format!("m{}", i),
-                &self.current,
+                &(self.current),
                 1,
                 7,
                 Some(100.0 + (i as f64)),
@@ -2786,7 +2788,7 @@ impl DetectSpamTest {
         {
             let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(
                 "m".to_string(),
-                &self.current,
+                &(self.current),
                 1,
                 8,
                 Some(104.0),
@@ -2805,7 +2807,7 @@ impl DetectSpamTest {
         {
             let __v = match &(crate::core::support::server_assist::features::automod::detect_spam(
                 "m".to_string(),
-                &self.current,
+                &(self.current),
                 2,
                 7,
                 Some(104.0),
@@ -2828,7 +2830,7 @@ impl DetectSpamTest {
                 let __v =
                     match &(crate::core::support::server_assist::features::automod::detect_spam(
                         "".to_string(),
-                        &self.current,
+                        &(self.current),
                         1,
                         7,
                         Some(100.0 + (i * 20 as f64)),
@@ -2860,7 +2862,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

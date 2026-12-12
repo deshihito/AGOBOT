@@ -2770,7 +2770,7 @@ impl SessionTest {
     }
     pub fn make_session(&mut self) -> QuizSession {
         QuizSession::new(vec![
-            (serde_json::Value::Object(
+            serde_json::Value::Object(
                 vec![
                     (
                         ("category").to_string(),
@@ -2781,10 +2781,10 @@ impl SessionTest {
                         ("choices").to_string(),
                         serde_json::to_value(
                             &(vec![
-                                serde_json::to_value(&("a")).unwrap(),
-                                serde_json::to_value(&("b")).unwrap(),
-                                serde_json::to_value(&("c")).unwrap(),
-                                serde_json::to_value(&("d")).unwrap(),
+                                serde_json::Value::String(("a").to_string()),
+                                serde_json::Value::String(("b").to_string()),
+                                serde_json::Value::String(("c").to_string()),
+                                serde_json::Value::String(("d").to_string()),
                             ]),
                         )
                         .unwrap(),
@@ -2793,9 +2793,8 @@ impl SessionTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
-            (serde_json::Value::Object(
+            ),
+            serde_json::Value::Object(
                 vec![
                     (
                         ("category").to_string(),
@@ -2806,10 +2805,10 @@ impl SessionTest {
                         ("choices").to_string(),
                         serde_json::to_value(
                             &(vec![
-                                serde_json::to_value(&("a")).unwrap(),
-                                serde_json::to_value(&("b")).unwrap(),
-                                serde_json::to_value(&("c")).unwrap(),
-                                serde_json::to_value(&("d")).unwrap(),
+                                serde_json::Value::String(("a").to_string()),
+                                serde_json::Value::String(("b").to_string()),
+                                serde_json::Value::String(("c").to_string()),
+                                serde_json::Value::String(("d").to_string()),
                             ]),
                         )
                         .unwrap(),
@@ -2818,8 +2817,7 @@ impl SessionTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
+            ),
         ])
     }
     pub fn test_full_flow_and_winners(&mut self) {

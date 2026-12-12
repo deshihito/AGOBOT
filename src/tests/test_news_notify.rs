@@ -2882,7 +2882,7 @@ pub use crate::core::general::news::feeds::NewsItem;
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_news_notify.py:21:0)
+pub use crate::core::support::storage::KVStore;
 
 pub const SAMPLE_DOC: &str = "{\"articles\": [\n{\"url\": \"https://example.com/a2\", \"title\": \"新しい記事\",\n \"seendate\": \"20261112T213000Z\", \"domain\": \"example.com\",\n \"language\": \"Japanese\", \"sourcecountry\": \"JA\"},\n{\"url\": \"https://example.com/a1\", \"title\": \"古い記事\",\n \"seendate\": \"20261112T200000Z\", \"domain\": \"example.com\",\n \"language\": \"Japanese\", \"sourcecountry\": \"JA\"},\n{\"url\": \"https://example.com/a2\", \"title\": \"重複記事\",\n \"seendate\": \"20261112T213000Z\"},\n{\"title\": \"リンクなし\", \"seendate\": \"20261112T190000Z\"}\n]}";
 
@@ -3333,7 +3333,7 @@ impl FakeBot {
 pub struct PollTest {
     pub __base: __XlateTestCase,
     pub channel: FakeChannel,
-    pub feed_items: Value,
+    pub feed_items: HashMap<String, Vec<NewsItem>>,
     pub cog: Option<Value>,
 }
 impl PollTest {
@@ -3341,7 +3341,7 @@ impl PollTest {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             channel: FakeChannel::new(),
-            feed_items: serde_json::Value::Null,
+            feed_items: std::collections::HashMap::new(),
             cog: None,
         };
         __this
@@ -3443,22 +3443,13 @@ impl PollTest {
     pub fn setUp(&mut self) {
         use_temp_settings(self);
         self.channel = FakeChannel::new();
-        self.feed_items = serde_json::Value::Object(
-            vec![(
-                ("top").to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(make_item("b".to_string(), 7, "top".to_string())))
-                            .unwrap(),
-                        serde_json::to_value(&(make_item("a".to_string(), 6, "top".to_string())))
-                            .unwrap(),
-                    ]),
-                )
-                .unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        );
+        self.feed_items = HashMap::from([(
+            "top".to_string(),
+            vec![
+                make_item("b".to_string(), 7, "top".to_string()),
+                make_item("a".to_string(), 6, "top".to_string()),
+            ],
+        )]);
         // UNIMPLEMENTED: function `fetcher` has unannotated parameter(s): session, feed_key (tests/test_news_notify.py:146:8)
         self.cog = Some(
             serde_json::to_value(
@@ -3505,14 +3496,14 @@ impl PollTest {
     }
     pub async fn test_new_article_posted_once(&mut self) {
         (self._enable(vec!["a".to_string(), "b".to_string()])).await;
-        self.feed_items["top"] = serde_json::to_value(
-            &(vec![
+        self.feed_items.insert(
+            "top".to_string(),
+            vec![
                 make_item("c".to_string(), 8, "top".to_string()),
                 make_item("b".to_string(), 7, "top".to_string()),
                 make_item("a".to_string(), 6, "top".to_string()),
-            ]),
-        )
-        .unwrap();
+            ],
+        );
         let mut posted = (self.cog.poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4765,13 +4756,27 @@ impl CustomFeedPanelTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_save_persists_custom_feeds(&mut self) {
-        let mut view = self._view(HashMap::from([(
-            "custom_feeds".to_string(),
-            vec![HashMap::from([
-                ("name".to_string(), "A"),
-                ("url".to_string(), "https://a.example/f"),
-            ])],
-        )]));
+        let mut view = self._view(serde_json::Value::Object(
+            vec![(
+                ("custom_feeds").to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
+                            (
+                                ("url").to_string(),
+                                serde_json::to_value(&("https://a.example/f")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         (view._on_save(self._edit_interaction())).await;
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(
@@ -4807,19 +4812,40 @@ impl CustomFeedPanelTest {
     }
     pub async fn test_remove_select_drops_feed(&mut self) {
         // UNIMPLEMENTED: project import `core.general.news.cog` has unresolved symbol(s): _CustomFeedRemoveSelect (tests/test_news_notify.py:485:8)
-        let mut view = self._view(HashMap::from([(
-            "custom_feeds".to_string(),
-            vec![
-                HashMap::from([
-                    ("name".to_string(), "A"),
-                    ("url".to_string(), "https://a.example/f"),
-                ]),
-                HashMap::from([
-                    ("name".to_string(), "B"),
-                    ("url".to_string(), "https://b.example/f"),
-                ]),
-            ],
-        )]));
+        let mut view = self._view(serde_json::Value::Object(
+            vec![(
+                ("custom_feeds").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::Object(
+                            vec![
+                                (("name").to_string(), serde_json::to_value(&("A")).unwrap()),
+                                (
+                                    ("url").to_string(),
+                                    serde_json::to_value(&("https://a.example/f")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                        serde_json::Value::Object(
+                            vec![
+                                (("name").to_string(), serde_json::to_value(&("B")).unwrap()),
+                                (
+                                    ("url").to_string(),
+                                    serde_json::to_value(&("https://b.example/f")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ),
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut select = _CustomFeedRemoveSelect(view);
         select._values = vec!["0".to_string()];
         (select.callback(self._edit_interaction())).await;

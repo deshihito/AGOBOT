@@ -2,8 +2,8 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 303,
- "full": 277,
+ "total": 315,
+ "full": 293,
  "partial": 17,
  "unsupported": [
   {
@@ -23,30 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/game/lottery.py:119:16",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/lottery.py:119:45",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/lottery.py:120:24",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/lottery.py:123:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/lottery.py:159:0",

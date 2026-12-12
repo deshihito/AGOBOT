@@ -2198,7 +2198,10 @@ impl GameHubOneStepTest {
         let mut ids = view
             .children
             .into_iter()
-            .filter(|c| getattr(c, "custom_id", ()))
+            .filter(|c| {
+                let _ = (getattr(c, "custom_id", ()));
+                false
+            })
             .map(|c| c.custom_id)
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

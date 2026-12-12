@@ -4,8 +4,6 @@
 //! それぞれの処理は各機能の cog にある実装関数（``_xxx_impl``）を呼ぶだけ。
 //! VC を誰が使っているかは core/vc/voice_session.py が持つ。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
@@ -848,7 +846,9 @@ pub fn vc_genre_for_action(value: String) -> Option<String> {
             return Some(genre.to_string());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub const GVC_ROOM_FORMS: &[(&str, (&str, &[(&str, &str, i64, bool, &str)]))] = &[
@@ -927,7 +927,7 @@ pub const COGS: &[(&str, &str)] = &[
 ];
 
 pub fn format_elapsed(seconds: f64) -> String {
-    seconds = std::cmp::max(0, (seconds as i64));
+    seconds = ((std::cmp::max(0, (seconds as i64))) as f64);
     let (mut hours, mut rest) = __xlate_divmod_i64(seconds, 3600);
     let (mut minutes, mut secs) = __xlate_divmod_i64(rest, 60);
     if (hours != 0) {
@@ -1085,126 +1085,388 @@ pub fn main() {
                 serde_json::to_value(&("stop")).unwrap(),
             ),
         ];
-        let mut VOICE_ACTIONS_BY_GENRE = HashMap::from([
-            (
-                "connection".to_string(),
-                vec![("参加", "join"), ("退出", "leave"), ("状態", "status")],
-            ),
-            (
-                "music".to_string(),
-                vec![
-                    ("音楽操作パネル", "music_panel"),
-                    ("プレイリスト管理", "music_playlist"),
-                    ("立体音響設定", "music_spatial"),
-                    ("自動再生・再生履歴管理", "music_autoplay"),
-                    ("キュー表示", "music_queue"),
-                    ("楽曲検索・追加", "music_search"),
-                    ("音声ファイルID一覧", "music_files"),
-                    ("ラジオ", "radio_panel"),
-                ],
-            ),
-            (
-                "studio".to_string(),
-                (({
-                    let __t = ((
-                        ("開始", "start"),
-                        ("停止", "stop"),
-                        ("状態", "status"),
-                        ("音程解析", "pitch"),
-                    ));
-                    vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-                }
-                .filter_map(|__comp_item| {
-                    let (label, value) = __comp_item.clone();
-                    Some((format!("録音: {}", label), format!("record_{}", value)))
-                })
-                .collect::<Vec<_>>())
-                .iter()
-                .cloned()
-                .chain(
-                    ({
-                        let __t = ((
-                            ("開始", "start"),
-                            ("停止", "stop"),
-                            ("状態", "status"),
-                            ("遅延変更", "delay"),
-                        ));
-                        vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
-                    }
-                    .filter_map(|__comp_item| {
-                        let (label, value) = __comp_item.clone();
-                        Some((format!("やまびこ: {}", label), format!("echo_{}", value)))
-                    })
-                    .collect::<Vec<_>>())
-                    .iter()
-                    .cloned(),
-                )
-                .collect::<Vec<_>>())
-                .iter()
-                .cloned()
-                .chain(
-                    (vec![
-                        ("文字起こし: 開始", "transcribe_start"),
-                        ("文字起こし: 停止", "transcribe_stop"),
-                        ("カラオケ: 開始", "karaoke_start"),
-                        ("カラオケ: 停止", "karaoke_stop"),
-                        ("カラオケ: 採点", "karaoke_score"),
-                    ])
-                    .iter()
-                    .cloned(),
-                )
-                .collect::<Vec<_>>(),
-            ),
-            (
-                "effects".to_string(),
-                vec![
-                    ("開始", "changer_start"),
-                    ("停止", "changer_stop"),
-                    ("状態/設定", "changer_status"),
-                ],
-            ),
-            (
-                "gvc_rooms".to_string(),
-                vec![
-                    ("グローバルVC: 開始/参加", "global_start"),
-                    ("グローバルVC: 終了/退出", "global_stop"),
-                    ("ルーム一覧（参加ボタン付き）", "gvc_room_list"),
-                    ("メンバー確認", "gvc_members"),
-                    ("ルーム作成", "gvc_room_create"),
-                    ("常設ルームのテーマ変更", "gvc_room_theme"),
-                    ("ルーム情報", "gvc_room_info"),
-                    ("ルーム削除", "gvc_room_delete"),
-                    ("言語設定", "gvc_lang_setting"),
-                    ("グロチャ: 接続（このチャンネル）", "gvc_chat_connect"),
-                    (
-                        "グロチャ: 接続解除（このチャンネル）",
-                        "gvc_chat_disconnect",
-                    ),
-                    ("グロチャ自動接続設定", "gvc_auto_connect"),
-                    ("ランダム通話: 開始/参加", "match_start"),
-                    ("ランダム通話: 終了/退出", "match_stop"),
-                ],
-            ),
-            (
-                "tts".to_string(),
-                vec![
-                    ("読み上げ: 開始（このチャンネルを読む）", "tts_start"),
-                    ("読み上げ: 停止", "tts_stop"),
-                    ("読み上げ: 話者・ピッチ・話速の設定", "tts_config"),
-                    ("読み上げ: 1回だけ読む", "tts_say"),
-                ],
-            ),
-            (
-                "trigger".to_string(),
-                vec![
-                    (
-                        "トリガー登録（このチャンネルの音声から選ぶ）",
-                        "trigger_register",
-                    ),
-                    ("トリガー一覧・削除", "trigger_panel"),
-                ],
-            ),
-        ]);
+        let mut VOICE_ACTIONS_BY_GENRE = serde_json::Value::Object(
+            vec![
+                (
+                    ("connection").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("参加").to_string()),
+                                    serde_json::Value::String(("join").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("退出").to_string()),
+                                    serde_json::Value::String(("leave").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("状態").to_string()),
+                                    serde_json::Value::String(("status").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("music").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("音楽操作パネル").to_string()),
+                                    serde_json::Value::String(("music_panel").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("プレイリスト管理").to_string()),
+                                    serde_json::Value::String(("music_playlist").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("立体音響設定").to_string()),
+                                    serde_json::Value::String(("music_spatial").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("自動再生・再生履歴管理").to_string(),
+                                    ),
+                                    serde_json::Value::String(("music_autoplay").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("キュー表示").to_string()),
+                                    serde_json::Value::String(("music_queue").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("楽曲検索・追加").to_string()),
+                                    serde_json::Value::String(("music_search").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("音声ファイルID一覧").to_string()),
+                                    serde_json::Value::String(("music_files").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("ラジオ").to_string()),
+                                    serde_json::Value::String(("radio_panel").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("studio").to_string(),
+                    serde_json::to_value(
+                        &((({
+                            let __t = ((
+                                ("開始".to_string(), "start".to_string()),
+                                ("停止".to_string(), "stop".to_string()),
+                                ("状態".to_string(), "status".to_string()),
+                                ("音程解析".to_string(), "pitch".to_string()),
+                            ));
+                            vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()]
+                                .into_iter()
+                        }
+                        .filter_map(|__comp_item| {
+                            let (label, value) = __comp_item.clone();
+                            Some((format!("録音: {}", label), format!("record_{}", value)))
+                        })
+                        .collect::<Vec<_>>())
+                        .iter()
+                        .cloned()
+                        .chain(
+                            ({
+                                let __t = ((
+                                    ("開始".to_string(), "start".to_string()),
+                                    ("停止".to_string(), "stop".to_string()),
+                                    ("状態".to_string(), "status".to_string()),
+                                    ("遅延変更".to_string(), "delay".to_string()),
+                                ));
+                                vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()]
+                                    .into_iter()
+                            }
+                            .filter_map(|__comp_item| {
+                                let (label, value) = __comp_item.clone();
+                                Some((format!("やまびこ: {}", label), format!("echo_{}", value)))
+                            })
+                            .collect::<Vec<_>>())
+                            .iter()
+                            .cloned(),
+                        )
+                        .collect::<Vec<_>>())
+                        .iter()
+                        .cloned()
+                        .chain(
+                            (vec![
+                                (
+                                    ("文字起こし: 開始").to_string(),
+                                    "transcribe_start".to_string(),
+                                ),
+                                (
+                                    ("文字起こし: 停止").to_string(),
+                                    "transcribe_stop".to_string(),
+                                ),
+                                (("カラオケ: 開始").to_string(), "karaoke_start".to_string()),
+                                (("カラオケ: 停止").to_string(), "karaoke_stop".to_string()),
+                                (("カラオケ: 採点").to_string(), "karaoke_score".to_string()),
+                            ])
+                            .iter()
+                            .cloned(),
+                        )
+                        .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("effects").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("開始").to_string()),
+                                    serde_json::Value::String(("changer_start").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("停止").to_string()),
+                                    serde_json::Value::String(("changer_stop").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("状態/設定").to_string()),
+                                    serde_json::Value::String(("changer_status").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("gvc_rooms").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("グローバルVC: 開始/参加").to_string(),
+                                    ),
+                                    serde_json::Value::String(("global_start").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("グローバルVC: 終了/退出").to_string(),
+                                    ),
+                                    serde_json::Value::String(("global_stop").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("ルーム一覧（参加ボタン付き）").to_string(),
+                                    ),
+                                    serde_json::Value::String(("gvc_room_list").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("メンバー確認").to_string()),
+                                    serde_json::Value::String(("gvc_members").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("ルーム作成").to_string()),
+                                    serde_json::Value::String(("gvc_room_create").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("常設ルームのテーマ変更").to_string(),
+                                    ),
+                                    serde_json::Value::String(("gvc_room_theme").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("ルーム情報").to_string()),
+                                    serde_json::Value::String(("gvc_room_info").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("ルーム削除").to_string()),
+                                    serde_json::Value::String(("gvc_room_delete").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("言語設定").to_string()),
+                                    serde_json::Value::String(("gvc_lang_setting").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("グロチャ: 接続（このチャンネル）").to_string(),
+                                    ),
+                                    serde_json::Value::String(("gvc_chat_connect").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("グロチャ: 接続解除（このチャンネル）").to_string(),
+                                    ),
+                                    serde_json::Value::String(("gvc_chat_disconnect").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("グロチャ自動接続設定").to_string()),
+                                    serde_json::Value::String(("gvc_auto_connect").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("ランダム通話: 開始/参加").to_string(),
+                                    ),
+                                    serde_json::Value::String(("match_start").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("ランダム通話: 終了/退出").to_string(),
+                                    ),
+                                    serde_json::Value::String(("match_stop").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("tts").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("読み上げ: 開始（このチャンネルを読む）").to_string(),
+                                    ),
+                                    serde_json::Value::String(("tts_start").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("読み上げ: 停止").to_string()),
+                                    serde_json::Value::String(("tts_stop").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("読み上げ: 話者・ピッチ・話速の設定").to_string(),
+                                    ),
+                                    serde_json::Value::String(("tts_config").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("読み上げ: 1回だけ読む").to_string(),
+                                    ),
+                                    serde_json::Value::String(("tts_say").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("trigger").to_string(),
+                    serde_json::to_value(
+                        &(vec![
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(
+                                        ("トリガー登録（このチャンネルの音声から選ぶ）")
+                                            .to_string(),
+                                    ),
+                                    serde_json::Value::String(("trigger_register").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                            serde_json::to_value(
+                                &((
+                                    serde_json::Value::String(("トリガー一覧・削除").to_string()),
+                                    serde_json::Value::String(("trigger_panel").to_string()),
+                                )),
+                            )
+                            .unwrap(),
+                        ]),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut GVC_ROOM_ACTIONS = std::collections::HashSet::from([
             "gvc_room_list".to_string(),
             "gvc_members".to_string(),

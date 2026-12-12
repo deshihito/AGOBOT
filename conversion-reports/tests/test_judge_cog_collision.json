@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 186,
- "full": 143,
- "partial": 18,
+ "full": 144,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -223,12 +223,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:25:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_judge_cog_collision.py:25:0",

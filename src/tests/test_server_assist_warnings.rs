@@ -2597,7 +2597,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_warnings.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2669,14 +2669,27 @@ impl FakeUser {
         __this.roles = Some(
             serde_json::to_value(
                 &({
-                    let __v = (roles).clone();
-                    if __truthy(&__v) {
-                        __v
-                    } else {
-                        vec![]
+                    let __v = ({
+                        let __v = (roles).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
                     }
+                    __items.into_iter()
                 }
-                .into_iter()
                 .collect::<Vec<_>>()),
             )
             .unwrap(),
@@ -2803,7 +2816,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

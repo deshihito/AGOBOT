@@ -2529,7 +2529,14 @@ impl SupportThinkingReactionTest {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(());
         store.get = |guild_id, section| {
             if section == BINJOU_SECTION {
-                HashMap::from([("thumbsup".to_string(), false)])
+                serde_json::Value::Object(
+                    vec![(
+                        ("thumbsup").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
@@ -2567,7 +2574,14 @@ impl SupportThinkingReactionTest {
             serde_json::to_value(
                 &(|guild_id, section| {
                     if section == THINKING_SECTION {
-                        HashMap::from([("enabled".to_string(), false)])
+                        serde_json::Value::Object(
+                            vec![(
+                                ("enabled").to_string(),
+                                serde_json::to_value(&(false)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )
                     } else {
                         serde_json::Value::Object(vec![].into_iter().collect())
                     }
@@ -2582,10 +2596,20 @@ impl SupportThinkingReactionTest {
     pub fn test_binjou_controls_are_separately_configurable(&mut self) {
         let mut view = EmojiBinjouView(
             SupportCog(()),
-            HashMap::from([
-                ("thinking".to_string(), true),
-                ("thumbsup".to_string(), false),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("thinking").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (
+                        ("thumbsup").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((view.children).len() as i64) as i128),
@@ -2607,13 +2631,30 @@ impl SupportThinkingReactionTest {
         let (mut cog, mut store, mut channel, mut message) = self.make_cog(());
         store.get = |guild_id, section| {
             if section == BINJOU_SECTION {
-                HashMap::from([(
-                    "custom".to_string(),
-                    vec![HashMap::from([
-                        ("source".to_string(), "✨"),
-                        ("target".to_string(), "🎉"),
-                    ])],
-                )])
+                serde_json::Value::Object(
+                    vec![(
+                        ("custom").to_string(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("source").to_string(),
+                                        serde_json::to_value(&("✨")).unwrap(),
+                                    ),
+                                    (
+                                        ("target").to_string(),
+                                        serde_json::to_value(&("🎉")).unwrap(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            )]),
+                        )
+                        .unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
@@ -2750,7 +2791,7 @@ impl SupportAutoReactTest {
     pub async fn test_adds_multiple_reactions_for_configured_channel(&mut self) {
         let mut cog = SupportCog(());
         let mut message = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(7)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(8)).unwrap())]))).unwrap()), ("author".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("bot".to_string(), serde_json::to_value(&(false)).unwrap())]))).unwrap()), ("add_reaction".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get".to_string(), serde_json::to_value(&(|guild_id, section| if section == AUTO_REACT_SECTION { serde_json::Value::Object(vec![(("channels").to_string(), (serde_json::Value::Object(vec![(("8").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&("🎉")).unwrap(), serde_json::to_value(&("✨")).unwrap()])).unwrap())].into_iter().collect())).clone())].into_iter().collect()) } else { serde_json::Value::Object(vec![].into_iter().collect()) })).unwrap())]);
+        let mut store = __XlateNamespace::new(vec![("ensure_loaded".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("get".to_string(), serde_json::to_value(&(|guild_id, section| if section == AUTO_REACT_SECTION { serde_json::Value::Object(vec![(("channels").to_string(), (serde_json::Value::Object(vec![(("8").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("🎉").to_string()), serde_json::Value::String(("✨").to_string())])).unwrap())].into_iter().collect())).clone())].into_iter().collect()) } else { serde_json::Value::Object(vec![].into_iter().collect()) })).unwrap())]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_support.py:271:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2768,8 +2809,10 @@ impl SupportAutoReactTest {
                 (serde_json::Value::Object(
                     vec![(
                         ("8").to_string(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&("🎉")).unwrap()]))
-                            .unwrap(),
+                        serde_json::to_value(
+                            &(vec![serde_json::Value::String(("🎉").to_string())]),
+                        )
+                        .unwrap(),
                     )]
                     .into_iter()
                     .collect(),

@@ -2620,8 +2620,10 @@ impl OmniRushCliTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::ai::ai_omnirush::model_name("omnirush::gpt-6-astra"))
-                    .to_string(),
+                (crate::core::general::ai::ai_omnirush::model_name(Some(
+                    "omnirush::gpt-6-astra".to_string(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("GPT 6 Astra").to_string()),
             self.__base.long_message,
@@ -2639,7 +2641,7 @@ impl OmniRushCliTest {
             (crate::core::general::ai::ai_omnirush::chat(
                 "omnirush::made-up-model".to_string(),
                 "質問".to_string(),
-                None,
+                { None },
             ))
             .await;
         })

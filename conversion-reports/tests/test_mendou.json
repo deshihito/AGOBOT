@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 686,
- "full": 631,
- "partial": 26,
+ "full": 632,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_mendou.py:4:0",
@@ -313,12 +313,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_mendou.py:110:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_mendou.py:123:24",

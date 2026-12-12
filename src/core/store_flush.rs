@@ -50,15 +50,16 @@ impl DirtyFlushMixin {
         }
     }
     pub fn maybe_flush(&self) {
-        if {
+        if ({
             let __v = (DirtyFlushMixin::_dirty).clone();
             if (__v != 0) {
-                __xlate_monotonic() - DirtyFlushMixin::_last_flush
-                    >= DirtyFlushMixin::_flush_interval
+                ((__xlate_monotonic() - DirtyFlushMixin::_last_flush
+                    >= DirtyFlushMixin::_flush_interval) as i64)
             } else {
                 __v
             }
-        } {
+        } != 0)
+        {
             self.flush();
         }
     }

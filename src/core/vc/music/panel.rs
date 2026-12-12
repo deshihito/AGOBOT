@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
     v.get(k)
         .and_then(|x| x.as_str())
@@ -2145,7 +2143,7 @@ impl PanelMixin {
             let mut duration_str = if duration {
                 format!("{}:{}", m, __xlate_pyformat_i64(s, "02d"))
             } else {
-                "不明"
+                "不明".to_string()
             };
             let mut elapsed = state.get("elapsed_offset", 0.0);
             if !(state.get("is_paused")) {
@@ -2206,7 +2204,7 @@ impl PanelMixin {
         let mut queue_info = if queue_size > 0 {
             format!("`{} 件` の楽曲が待機中", queue_size)
         } else {
-            "待機中の楽曲はありません"
+            "待機中の楽曲はありません".to_string()
         };
         let mut current_eq = state["eq"];
         let mut eq_label = if current_eq == "custom" {
@@ -2216,11 +2214,21 @@ impl PanelMixin {
         };
         let mut panel_text = format!("# {} ボイスコントロールパネル\n**状態:** {}\n**オーディオ:** {} `{}%`　{} `{}x`　🎬 `{}`\n**再生中:** {}\n**進捗:** {}\n", MUSIC, status_icon, VOL, (state["volume"] * 100 as i64), THU, state["speed"], eq_label, track_info, progress_info);
         let mut loop_label = __get_str(
-            &HashMap::from([
-                ("off".to_string(), "OFF"),
-                ("track".to_string(), "1曲"),
-                ("queue".to_string(), "キュー"),
-            ]),
+            &serde_json::Value::Object(
+                vec![
+                    (("off").to_string(), serde_json::to_value(&("OFF")).unwrap()),
+                    (
+                        ("track").to_string(),
+                        serde_json::to_value(&("1曲")).unwrap(),
+                    ),
+                    (
+                        ("queue").to_string(),
+                        serde_json::to_value(&("キュー")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             state.get("loop_mode"),
             "OFF",
         );
@@ -2293,14 +2301,11 @@ impl PanelMixin {
         );
         embed.add_field(
             "再生中".to_string(),
-            format!(
-                "{}",
-                if current_track {
-                    format!("**{}**", current_track[1 as usize])
-                } else {
-                    "なし"
-                }
-            ),
+            if current_track {
+                format!("**{}**", current_track[1 as usize])
+            } else {
+                "なし".to_string()
+            },
             false,
         );
         if queue_items {

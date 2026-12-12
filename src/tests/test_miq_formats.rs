@@ -3868,7 +3868,17 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: function `_avatar_bytes` has unannotated parameter(s): color (tests/test_miq_formats.py:31:0)
 
-// UNIMPLEMENTED: return type of `_font_path` cannot be determined uniquely from its return statements (tests/test_miq_formats.py:41:0)
+pub fn _font_path() -> Option<String> {
+    let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
+    if !(fonts).is_empty() {
+        (__xlate_index(&fonts, 0 as i64)).2
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
+}
 
 // UNIMPLEMENTED: function `_entry` has unannotated parameter(s): name, text, author_key, minute, avatar (tests/test_miq_formats.py:46:0)
 
@@ -3942,7 +3952,7 @@ impl MiqRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -3953,17 +3963,17 @@ impl MiqRendererTest {
             "これはテストのセリフです".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         self._check_png(data);
     }
     pub fn test_manga_renderer_without_avatar(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         self._check_png(data);
     }
@@ -3973,7 +3983,7 @@ impl MiqRendererTest {
             "再生中の曲みたいな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         self._check_png(data);
     }
@@ -3983,14 +3993,14 @@ impl MiqRendererTest {
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_music_png(
             Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         __xlate_assert_eq(
             __XlatePyVal::Bytes((a).clone()),
@@ -4179,29 +4189,29 @@ impl MiqFormatPrefsTest {
     pub fn test_each_format_roundtrips(&mut self) {
         for (i, fmt) in {
             let __t = ((
-                "quote",
-                "manga",
-                "music",
-                "line",
-                "news",
-                "xpost",
-                "rpg",
-                "random",
-                "blueprint",
-                "pixel",
-                "card",
-                "neon",
-                "dark",
-                "pop",
-                "pastel",
-                "ticket",
-                "note",
-                "pair",
-                "luxury",
-                "tate",
-                "novel",
-                "glass",
-                "versus",
+                "quote".to_string(),
+                "manga".to_string(),
+                "music".to_string(),
+                "line".to_string(),
+                "news".to_string(),
+                "xpost".to_string(),
+                "rpg".to_string(),
+                "random".to_string(),
+                "blueprint".to_string(),
+                "pixel".to_string(),
+                "card".to_string(),
+                "neon".to_string(),
+                "dark".to_string(),
+                "pop".to_string(),
+                "pastel".to_string(),
+                "ticket".to_string(),
+                "note".to_string(),
+                "pair".to_string(),
+                "luxury".to_string(),
+                "tate".to_string(),
+                "novel".to_string(),
+                "glass".to_string(),
+                "versus".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -4546,28 +4556,28 @@ impl MiqResolveFormatTest {
     pub fn test_concrete_formats_pass_through(&mut self) {
         for fmt in {
             let __t = ((
-                "quote",
-                "manga",
-                "music",
-                "line",
-                "news",
-                "xpost",
-                "rpg",
-                "blueprint",
-                "pixel",
-                "card",
-                "neon",
-                "dark",
-                "pop",
-                "pastel",
-                "ticket",
-                "note",
-                "pair",
-                "luxury",
-                "tate",
-                "novel",
-                "glass",
-                "versus",
+                "quote".to_string(),
+                "manga".to_string(),
+                "music".to_string(),
+                "line".to_string(),
+                "news".to_string(),
+                "xpost".to_string(),
+                "rpg".to_string(),
+                "blueprint".to_string(),
+                "pixel".to_string(),
+                "card".to_string(),
+                "neon".to_string(),
+                "dark".to_string(),
+                "pop".to_string(),
+                "pastel".to_string(),
+                "ticket".to_string(),
+                "note".to_string(),
+                "pair".to_string(),
+                "luxury".to_string(),
+                "tate".to_string(),
+                "novel".to_string(),
+                "glass".to_string(),
+                "versus".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -4680,7 +4690,7 @@ impl MiqNewRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -4691,7 +4701,7 @@ impl MiqNewRendererTest {
             "大きなニュースが入りました".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = self._check_png(data);
         let mut raw = img.convert("RGB").tobytes();
@@ -4700,11 +4710,11 @@ impl MiqNewRendererTest {
     }
     pub fn test_news_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_news_png(
-            None,
+            { None },
             "アバターなし速報".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_xpost_renderer(&mut self) {
@@ -4713,7 +4723,7 @@ impl MiqNewRendererTest {
             "これはX投稿風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         self._check_png(data);
     }
@@ -4723,14 +4733,14 @@ impl MiqNewRendererTest {
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_xpost_png(
             Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         __xlate_assert_eq(
             __XlatePyVal::Bytes((a).clone()),
@@ -4742,20 +4752,20 @@ impl MiqNewRendererTest {
     pub fn test_rpg_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_rpg_png(
             Some(self.avatar),
-            "ぼうけんの しょを開いた".to_string(),
+            ("ぼうけんの しょを開いた").to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         self._check_png(data);
     }
     pub fn test_rpg_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_rpg_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
 }
@@ -4854,7 +4864,7 @@ impl MiqExtraRendererTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -4865,8 +4875,8 @@ impl MiqExtraRendererTest {
             "設計図風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
-            "2026.11.05",
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            Some("2026.11.05".to_string()),
         );
         let mut img = self._check_png(data);
         __xlate_assert_true(
@@ -4878,12 +4888,12 @@ impl MiqExtraRendererTest {
     pub fn test_blueprint_renderer_without_avatar(&mut self) {
         self._check_png(
             crate::core::general::miq::miq_styles::render_miq_blueprint_png(
-                None,
+                { None },
                 "アバターなし".to_string(),
                 "名無し".to_string(),
                 "noname".to_string(),
-                self.font_path,
-                None,
+                (self.font_path).map(|__x| __str_of(&(__x))),
+                { None },
             ),
         );
     }
@@ -4893,7 +4903,7 @@ impl MiqExtraRendererTest {
             "レトロな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_pixel_renderer_is_deterministic(&mut self) {
@@ -4902,14 +4912,14 @@ impl MiqExtraRendererTest {
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_pixel_png(
             Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         __xlate_assert_eq(
             __XlatePyVal::Bytes((a).clone()),
@@ -4924,18 +4934,18 @@ impl MiqExtraRendererTest {
             "トレカ風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
-            "2026.11.05",
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            Some("2026.11.05".to_string()),
         ));
     }
     pub fn test_card_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
-            None,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            { None },
         ));
     }
     pub fn test_neon_renderer(&mut self) {
@@ -4944,7 +4954,7 @@ impl MiqExtraRendererTest {
             "ネオンな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_dark_renderer(&mut self) {
@@ -4953,16 +4963,16 @@ impl MiqExtraRendererTest {
             "ダークな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_dark_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_pop_renderer(&mut self) {
@@ -4971,7 +4981,7 @@ impl MiqExtraRendererTest {
             "ポップな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
         __xlate_assert_true(
             __XlatePyVal::Bool((_has_color(img, (255, 208, 40)))),
@@ -4985,7 +4995,7 @@ impl MiqExtraRendererTest {
             "パステルな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_ticket_renderer(&mut self) {
@@ -4994,8 +5004,8 @@ impl MiqExtraRendererTest {
             "チケット風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
-            "2026.11.05",
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            Some("2026.11.05".to_string()),
         ));
     }
     pub fn test_ticket_renderer_is_deterministic(&mut self) {
@@ -5004,16 +5014,16 @@ impl MiqExtraRendererTest {
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
-            None,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            { None },
         );
         let mut b = crate::core::general::miq::miq_cards::render_miq_ticket_png(
             Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
-            None,
+            (self.font_path).map(|__x| __str_of(&(__x))),
+            { None },
         );
         self._check_png(a);
         self._check_png(b);
@@ -5024,16 +5034,16 @@ impl MiqExtraRendererTest {
             "ノート風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_note_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_renderer_table_covers_all_single_formats(&mut self) {
@@ -5173,7 +5183,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn setUp(&mut self) {
         self.avatar = _avatar_bytes((200, 80, 120));
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -5281,10 +5291,10 @@ impl MiqMoreFormatsTest {
         let mut img = self._check_png(
             crate::core::general::miq::miq_styles::render_miq_luxury_png(
                 Some(self.avatar),
-                "あっ イク あう".to_string(),
+                ("あっ イク あう").to_string(),
                 "sahen".to_string(),
                 "lln_hen".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             ),
         );
         __xlate_assert_true(
@@ -5300,18 +5310,18 @@ impl MiqMoreFormatsTest {
                 ("長い文章も縦書きで収まるはずです。").repeat((6).max(0) as usize),
                 "sahen".to_string(),
                 "lln_hen".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             ),
         );
     }
     pub fn test_luxury_renderer_without_avatar(&mut self) {
         self._check_png(
             crate::core::general::miq::miq_styles::render_miq_luxury_png(
-                None,
+                { None },
                 "アバターなし".to_string(),
                 "名無し".to_string(),
                 "noname".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             ),
         );
     }
@@ -5321,28 +5331,28 @@ impl MiqMoreFormatsTest {
             "オイシマサヨシにもたまねこさんにも負けた".to_string(),
             "いる科のCちゃん".to_string(),
             "ciajo08".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_tate_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_novel_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(Some(self.avatar), "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), self.font_path));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(Some(self.avatar), "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), (self.font_path).map(|__x| __str_of(&(__x)))));
     }
     pub fn test_novel_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_glass_renderer(&mut self) {
@@ -5351,16 +5361,16 @@ impl MiqMoreFormatsTest {
             "イクぅぅぅ❤️❤️❤️❤️".to_string(),
             "sahen".to_string(),
             "karld114514".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_glass_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(
-            None,
+            { None },
             "アバターなし".to_string(),
             "名無し".to_string(),
             "noname".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_glass_renderer_long_text(&mut self) {
@@ -5369,7 +5379,7 @@ impl MiqMoreFormatsTest {
             ("長い本文でもカードの中に収まります。").repeat((8).max(0) as usize),
             "sahen".to_string(),
             "karld114514".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         ));
     }
     pub fn test_vertical_columns_split_into_columns(&mut self) {
@@ -5652,14 +5662,14 @@ impl MiqAgoOverlayTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
         g._MIQ_AGO_CACHE = ();
         self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(
             Some(_avatar_bytes((200, 80, 120))),
             "テスト本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
     }
     pub fn test_assets_are_five_transparent_pngs(&mut self) {
@@ -5769,7 +5779,7 @@ impl MiqLineMediaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn _check_png<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `_check_png` has unannotated parameter `data`")
@@ -5790,7 +5800,20 @@ impl MiqLineMediaTest {
         let mut entry = _entry("絵文字", "", 1, 39, ());
         entry["segments"] = serde_json::to_value(
             &(vec![
-                HashMap::from([("type".to_string(), "text"), ("text".to_string(), "すごい")]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("type").to_string(),
+                            serde_json::to_value(&("text")).unwrap(),
+                        ),
+                        (
+                            ("text").to_string(),
+                            serde_json::to_value(&("すごい")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
                 serde_json::Value::Object(
                     vec![
                         (
@@ -5809,7 +5832,17 @@ impl MiqLineMediaTest {
                     .into_iter()
                     .collect(),
                 ),
-                HashMap::from([("type".to_string(), "text"), ("text".to_string(), "！")]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("type").to_string(),
+                            serde_json::to_value(&("text")).unwrap(),
+                        ),
+                        (("text").to_string(), serde_json::to_value(&("！")).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ]),
         )
         .unwrap();
@@ -6276,7 +6309,9 @@ impl MiqFontPathRegressionTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(found))),
+            __XlatePyVal::Bool(
+                (crate::core::general::miq::miq::_font_covers_japanese((found).unwrap())),
+            ),
             self.__base.long_message,
             None,
         );
@@ -6441,7 +6476,10 @@ impl MiqBundledOnlyRenderTest {
             .into_iter()
             .collect::<Vec<_>>();
         _miq_mod._MIQ_SYMBOL_PATHS = ();
-        _miq_mod._MIQ_FONTS_CACHE = ();
+        _miq_mod._MIQ_FONTS_CACHE = {
+            let _ = (());
+            None
+        };
         self.__base
             .cleanups
             .push(__XlateCleanup::Named("_restore".to_string()));
@@ -6449,7 +6487,10 @@ impl MiqBundledOnlyRenderTest {
     pub fn _restore(&mut self) {
         _miq_mod._MIQ_FONT_DEFS = self._orig_defs;
         _miq_mod._MIQ_SYMBOL_PATHS = self._orig_symbols;
-        _miq_mod._MIQ_FONTS_CACHE = ();
+        _miq_mod._MIQ_FONTS_CACHE = {
+            let _ = (());
+            None
+        };
     }
     pub fn _dark_pixels<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `_dark_pixels` has unannotated parameter `img`")
@@ -6484,7 +6525,7 @@ impl MiqBundledOnlyRenderTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::general::miq::miq::_font_covers_japanese(
-                    (__xlate_index(&fonts, 0 as i64)).2,
+                    ((__xlate_index(&fonts, 0 as i64)).2).unwrap(),
                 )),
             ),
             self.__base.long_message,
@@ -6538,7 +6579,9 @@ impl MiqBundledOnlyRenderTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::miq::miq::_font_covers_japanese(font_path))),
+            __XlatePyVal::Bool(
+                (crate::core::general::miq::miq::_font_covers_japanese((font_path).unwrap())),
+            ),
             self.__base.long_message,
             None,
         );
@@ -6556,7 +6599,7 @@ impl MiqBundledOnlyRenderTest {
             "amino".to_string(),
             HashMap::from([(
                 "font_path".to_string(),
-                serde_json::to_value(&(font_path)).unwrap(),
+                serde_json::to_value(&((font_path).unwrap())).unwrap(),
             )]),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
@@ -6663,7 +6706,10 @@ impl MiqRegenerateDispatchTest {
         self._orig_data = _miq_mod._MIQ_DATA;
         self._tmp = __XlateTempDir::new(None, None, None, false, true);
         _miq_mod.MIQ_FILE = std::path::PathBuf::from(self._tmp.name()).join("miq.json");
-        _miq_mod._MIQ_DATA = ();
+        _miq_mod._MIQ_DATA = {
+            let _ = (());
+            None
+        };
         self.cog = _FakeCogForRegen::new();
     }
     pub fn tearDown(&mut self) {
@@ -6996,7 +7042,7 @@ impl _FakeCogForOutputView {
                 &(if regen_result.is_some() {
                     regen_result
                 } else {
-                    (__XlateObject::new(), "neon", ())
+                    (__XlateObject::new(), "neon".to_string(), ())
                 }),
             )
             .unwrap(),
@@ -7196,7 +7242,13 @@ impl MiqOutputViewTest {
                 )),
             )
             .unwrap(),
-            serde_json::to_value(&((sentinel, "neon", ()))).unwrap(),
+            serde_json::to_value(
+                &((sentinel, serde_json::Value::String(("neon").to_string()), {
+                    let _ = (());
+                    serde_json::Value::Null
+                })),
+            )
+            .unwrap(),
         );
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
@@ -7277,7 +7329,20 @@ impl MiqOutputViewTest {
                 )),
             )
             .unwrap(),
-            serde_json::to_value(&(((), (), "作れませんでした理由"))).unwrap(),
+            serde_json::to_value(
+                &((
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    {
+                        let _ = (());
+                        serde_json::Value::Null
+                    },
+                    serde_json::Value::String(("作れませんでした理由").to_string()),
+                )),
+            )
+            .unwrap(),
         );
         let mut view = self._view(cog, serde_json::Value::Object(vec![].into_iter().collect()));
         let mut msg = _FakeViewMessage::new();
@@ -7483,7 +7548,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

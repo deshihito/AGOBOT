@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 268,
- "full": 261,
- "partial": 5,
+ "full": 266,
+ "partial": 0,
  "unsupported": [
   {
    "src": "core/help/help/command_meta.py:159:0",
@@ -19,38 +19,7 @@
    "reason": "function `resolve_guide` has unannotated parameter(s): meta"
   }
  ],
- "partial_notes": [
-  {
-   "src": "core/help/help/command_meta.py:20:4",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/help/help/command_meta.py:34:4",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/help/help/command_meta.py:51:4",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/help/help/command_meta.py:63:4",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "core/help/help/command_meta.py:85:4",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
+ "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 563,
- "full": 461,
- "partial": 33,
+ "full": 468,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_shortcut_params.py:10:0",
@@ -445,48 +445,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:45:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:54:58",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:60:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:77:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:80:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:83:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shortcut_params.py:91:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_shortcut_params.py:223:14",

@@ -2854,7 +2854,7 @@ impl GomokuOrderTest {
     pub fn test_x_select_row0_y_select_row1(&mut self) {
         use crate::core::game::gomoku::cog::GomokuGame;
         // UNIMPLEMENTED: project import `core.game.gomoku.cog` has unresolved symbol(s): MoveView (tests/test_coordinate_order.py:88:8)
-        let mut view = MoveView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), GomokuGame::new(1, 1, 1, "human".to_string(), 5));
+        let mut view = MoveView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), GomokuGame::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "human".to_string(), 5));
         let mut selects = view
             .walk_children()
             .into_iter()
@@ -2929,7 +2929,7 @@ impl Connect4NotationTest {
     pub fn test_single_axis_is_x(&mut self) {
         use crate::core::game::connect4::cog::Connect4Game;
         // UNIMPLEMENTED: project import `core.game.connect4.cog` has unresolved symbol(s): MoveView (tests/test_coordinate_order.py:103:8)
-        let mut view = MoveView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), Connect4Game::new(1, 1, 1, "human".to_string(), 5));
+        let mut view = MoveView(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), Connect4Game::new(serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), serde_json::to_value(&(1)).unwrap(), "human".to_string(), 5));
         let mut selects = view
             .walk_children()
             .into_iter()

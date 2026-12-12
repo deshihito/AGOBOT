@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 #[derive(Debug, Clone)]
@@ -2132,7 +2130,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, source, drop_type, promote, game, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, move, dest, promote, drop_type, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -2173,7 +2171,7 @@ impl BoardAiTest {
             .collect::<Vec<_>>();
         game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
         __xlate_assert_true(
-            __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, None))),
+            __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, { None }))),
             self.__base.long_message,
             None,
         );
@@ -2216,7 +2214,7 @@ impl BoardAiTest {
         game.board[7 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.SENTE, false);
         game.board[0 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
         __xlate_assert_false(
-            __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, None))),
+            __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, { None }))),
             self.__base.long_message,
             None,
         );
@@ -2406,7 +2404,7 @@ impl ShogiMoveFlowTest {
         let mut destination = session.game._generate_moves(todo!(
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
         ))[0 as usize];
-        let mut labels = vec![("A", source), ("B", destination)];
+        let mut labels = vec![("A".to_string(), source), ("B".to_string(), destination)];
         #[derive(Clone, Debug)]
         pub struct Response {}
         impl Response {
@@ -2459,7 +2457,20 @@ impl ShogiMoveFlowTest {
         (cog.handle_select(
             interaction,
             session,
-            HashMap::from([("A".to_string(), (3, 3))]),
+            serde_json::Value::Object(
+                vec![(
+                    ("A").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(3)).unwrap(),
+                            serde_json::to_value(&(3)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             "A",
         ))
         .await;
@@ -2469,7 +2480,20 @@ impl ShogiMoveFlowTest {
         (cog.handle_select(
             interaction,
             session,
-            HashMap::from([("A".to_string(), (2, 3))]),
+            serde_json::Value::Object(
+                vec![(
+                    ("A").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(2)).unwrap(),
+                            serde_json::to_value(&(3)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             "A",
         ))
         .await;
@@ -2542,7 +2566,20 @@ impl ShogiMoveFlowTest {
         (cog.handle_select(
             interaction,
             session,
-            HashMap::from([("A".to_string(), (7, 4))]),
+            serde_json::Value::Object(
+                vec![(
+                    ("A").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(7)).unwrap(),
+                            serde_json::to_value(&(4)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             "A",
         ))
         .await;
@@ -2553,7 +2590,20 @@ impl ShogiMoveFlowTest {
         (cog.handle_select(
             interaction,
             session,
-            HashMap::from([("B".to_string(), (7, 3))]),
+            serde_json::Value::Object(
+                vec![(
+                    ("B").to_string(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::to_value(&(7)).unwrap(),
+                            serde_json::to_value(&(3)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             "B",
         ))
         .await;

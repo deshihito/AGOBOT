@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 291,
- "full": 224,
- "partial": 4,
+ "full": 225,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_zetamodoki.py:2:0",
@@ -386,12 +386,6 @@
   }
  ],
  "partial_notes": [
-  {
-   "src": "tests/test_zetamodoki.py:11:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
   {
    "src": "tests/test_zetamodoki.py:38:25",
    "node": "Slice",

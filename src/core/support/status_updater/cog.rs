@@ -785,7 +785,7 @@ pub fn truncate_text(text: String, limit: i64) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     });
     if ((text).chars().count() as i64) <= limit {

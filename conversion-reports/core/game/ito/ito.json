@@ -2,23 +2,10 @@
  "source": "core/game/ito/ito.py",
  "from": "python",
  "to": "rust",
- "total": 269,
- "full": 261,
+ "total": 268,
+ "full": 262,
  "partial": 6,
- "unsupported": [
-  {
-   "src": "core/game/ito/ito.py:75:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sample` has no rule"
-  },
-  {
-   "src": "core/game/ito/ito.py:76:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  }
- ],
+ "unsupported": [],
  "partial_notes": [
   {
    "src": "core/game/ito/ito.py:13:0",

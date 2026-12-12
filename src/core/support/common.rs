@@ -6,6 +6,11 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2946,7 +2951,7 @@ impl std::fmt::Display for __XlateModal {
 
 // import asyncio (mapped)
 
-// UNIMPLEMENTED: import `html` has no Rust mapping (core/support/common.py:10:0)
+// import html (mapped)
 
 // UNIMPLEMENTED: import `inspect` has no Rust mapping (core/support/common.py:11:0)
 
@@ -3052,7 +3057,9 @@ pub fn support_genre_for_action(value: String) -> Option<String> {
             return Some(genre.to_string());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Value)> {
@@ -3066,15 +3073,24 @@ pub fn __data__SUPPORT_ACTION_BY_VALUE() -> &'static HashMap<Value, (String, Val
 }
 
 pub fn _support_actions(values: Vec<String>) -> Vec<(String, String)> {
-    values
-        .iter()
-        .map(|value| {
-            __data__SUPPORT_ACTION_BY_VALUE()
-                .get(&*value)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
-                .clone()
-        })
-        .collect::<Vec<_>>()
+    {
+        let __src: Vec<(String, Value)> = (values
+            .iter()
+            .map(|value| {
+                __data__SUPPORT_ACTION_BY_VALUE()
+                    .get(&*value)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", *value)))
+                    .clone()
+            })
+            .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| {
+                let __t = (__x);
+                (__t.0, __str_of(&(__t.1)))
+            })
+            .collect::<Vec<(String, String)>>()
+    }
 }
 
 pub const THINKING_SECTION: &str = "thinking_reaction";
@@ -3500,134 +3516,162 @@ pub fn main() {
                 serde_json::to_value(&("server_analytics")).unwrap(),
             ),
         ];
-        let mut SUPPORT_ACTIONS_BY_GENRE = HashMap::from([
-            (
-                "moderation".to_string(),
-                _support_actions(vec![
-                    "muted".to_string(),
-                    "muted_settings".to_string(),
-                    "whisper".to_string(),
-                    "sticky".to_string(),
-                    "clear".to_string(),
-                    "honeypot".to_string(),
-                    "ticket".to_string(),
-                    "ticket_types".to_string(),
-                    "ticket_transcript".to_string(),
-                    "ticket_assign".to_string(),
-                    "giveaway".to_string(),
-                    "bot_fixer".to_string(),
-                    "bot_fixer_bots".to_string(),
-                    "bot_fixer_rates".to_string(),
-                    "assist_automod".to_string(),
-                    "assist_warnings".to_string(),
-                    "assist_applications".to_string(),
-                ]),
-            ),
-            (
-                "roles".to_string(),
-                _support_actions(vec![
-                    "role_bulk".to_string(),
-                    "auth_panel".to_string(),
-                    "auth_questions".to_string(),
-                    "role_panel".to_string(),
-                    "assist_autorole".to_string(),
-                    "assist_leveling".to_string(),
-                    "assist_reactionroles".to_string(),
-                    "assist_stickyroles".to_string(),
-                ]),
-            ),
-            (
-                "logs".to_string(),
-                _support_actions(vec![
-                    "vc_log".to_string(),
-                    "message_log".to_string(),
-                    "moderation_log".to_string(),
-                    "assist_serverlog".to_string(),
-                    "assist_invites".to_string(),
-                ]),
-            ),
-            (
-                "automation".to_string(),
-                _support_actions(vec![
-                    "assist_welcome".to_string(),
-                    "assist_goodbye".to_string(),
-                    "assist_starboard".to_string(),
-                    "assist_tempvoice".to_string(),
-                    "tempvoice_panel".to_string(),
-                    "assist_suggestions".to_string(),
-                    "assist_polls".to_string(),
-                    "assist_autothread".to_string(),
-                    "assist_stats".to_string(),
-                    "assist_embed".to_string(),
-                    "assist_embed_templates".to_string(),
-                    "assist_webhook".to_string(),
-                    "assist_timed".to_string(),
-                    "assist_reminder".to_string(),
-                    "assist_autoreact".to_string(),
-                    "commentgacha".to_string(),
-                    "assist_events".to_string(),
-                    "assist_events_link".to_string(),
-                    "assist_customreplies".to_string(),
-                    "assist_shiritori_resident".to_string(),
-                    "assist_luna_ai".to_string(),
-                    "assist_warning_escalation".to_string(),
-                    "assist_application_review".to_string(),
-                ]),
-            ),
-            (
-                "notices".to_string(),
-                _support_actions(vec![
-                    "binjou".to_string(),
-                    "binjou_custom".to_string(),
-                    "auto_react".to_string(),
-                    "levelup_notify".to_string(),
-                    "levelup_card_theme".to_string(),
-                    "voice_trigger".to_string(),
-                    "quest_notify".to_string(),
-                    "quest_manual".to_string(),
-                    "earthquake".to_string(),
-                    "news_notify".to_string(),
-                    "language".to_string(),
-                    "globalchat".to_string(),
-                    "globalchat_mod".to_string(),
-                    "worldbox_link".to_string(),
-                    "vc_auto_start".to_string(),
-                ]),
-            ),
-            (
-                "boardnotify".to_string(),
-                _support_actions(vec![
-                    "bumprta_bump".to_string(),
-                    "bumprta_up".to_string(),
-                    "bumprta_vote".to_string(),
-                    "bumprta_takasumi".to_string(),
-                    "bumprta_dicoall".to_string(),
-                    "bumprta_dcafe".to_string(),
-                    "bumprta_sharkbot".to_string(),
-                    "bumprta_dsio".to_string(),
-                    "bumprta_discom".to_string(),
-                    "bumprta_settings".to_string(),
-                    "sokunuke_settings".to_string(),
-                ]),
-            ),
-            (
-                "sns".to_string(),
-                _support_actions(vec![
-                    "sns_youtube".to_string(),
-                    "sns_x".to_string(),
-                    "sns_github".to_string(),
-                    "sns_rss".to_string(),
-                    "sns_youtube_live".to_string(),
-                ]),
-            ),
-            (
-                "analysis".to_string(),
-                _support_actions(vec![
-                    "person_analysis".to_string(),
-                    "server_analytics".to_string(),
-                ]),
-            ),
-        ]);
+        let mut SUPPORT_ACTIONS_BY_GENRE = serde_json::Value::Object(
+            vec![
+                (
+                    ("moderation").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "muted".to_string(),
+                            "muted_settings".to_string(),
+                            "whisper".to_string(),
+                            "sticky".to_string(),
+                            "clear".to_string(),
+                            "honeypot".to_string(),
+                            "ticket".to_string(),
+                            "ticket_types".to_string(),
+                            "ticket_transcript".to_string(),
+                            "ticket_assign".to_string(),
+                            "giveaway".to_string(),
+                            "bot_fixer".to_string(),
+                            "bot_fixer_bots".to_string(),
+                            "bot_fixer_rates".to_string(),
+                            "assist_automod".to_string(),
+                            "assist_warnings".to_string(),
+                            "assist_applications".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("roles").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "role_bulk".to_string(),
+                            "auth_panel".to_string(),
+                            "auth_questions".to_string(),
+                            "role_panel".to_string(),
+                            "assist_autorole".to_string(),
+                            "assist_leveling".to_string(),
+                            "assist_reactionroles".to_string(),
+                            "assist_stickyroles".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("logs").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "vc_log".to_string(),
+                            "message_log".to_string(),
+                            "moderation_log".to_string(),
+                            "assist_serverlog".to_string(),
+                            "assist_invites".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("automation").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "assist_welcome".to_string(),
+                            "assist_goodbye".to_string(),
+                            "assist_starboard".to_string(),
+                            "assist_tempvoice".to_string(),
+                            "tempvoice_panel".to_string(),
+                            "assist_suggestions".to_string(),
+                            "assist_polls".to_string(),
+                            "assist_autothread".to_string(),
+                            "assist_stats".to_string(),
+                            "assist_embed".to_string(),
+                            "assist_embed_templates".to_string(),
+                            "assist_webhook".to_string(),
+                            "assist_timed".to_string(),
+                            "assist_reminder".to_string(),
+                            "assist_autoreact".to_string(),
+                            "commentgacha".to_string(),
+                            "assist_events".to_string(),
+                            "assist_events_link".to_string(),
+                            "assist_customreplies".to_string(),
+                            "assist_shiritori_resident".to_string(),
+                            "assist_luna_ai".to_string(),
+                            "assist_warning_escalation".to_string(),
+                            "assist_application_review".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("notices").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "binjou".to_string(),
+                            "binjou_custom".to_string(),
+                            "auto_react".to_string(),
+                            "levelup_notify".to_string(),
+                            "levelup_card_theme".to_string(),
+                            "voice_trigger".to_string(),
+                            "quest_notify".to_string(),
+                            "quest_manual".to_string(),
+                            "earthquake".to_string(),
+                            "news_notify".to_string(),
+                            "language".to_string(),
+                            "globalchat".to_string(),
+                            "globalchat_mod".to_string(),
+                            "worldbox_link".to_string(),
+                            "vc_auto_start".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("boardnotify").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "bumprta_bump".to_string(),
+                            "bumprta_up".to_string(),
+                            "bumprta_vote".to_string(),
+                            "bumprta_takasumi".to_string(),
+                            "bumprta_dicoall".to_string(),
+                            "bumprta_dcafe".to_string(),
+                            "bumprta_sharkbot".to_string(),
+                            "bumprta_dsio".to_string(),
+                            "bumprta_discom".to_string(),
+                            "bumprta_settings".to_string(),
+                            "sokunuke_settings".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("sns").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "sns_youtube".to_string(),
+                            "sns_x".to_string(),
+                            "sns_github".to_string(),
+                            "sns_rss".to_string(),
+                            "sns_youtube_live".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("analysis").to_string(),
+                    serde_json::to_value(
+                        &(_support_actions(vec![
+                            "person_analysis".to_string(),
+                            "server_analytics".to_string(),
+                        ])),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut THINKING_EMOJI = {
             let __ui_0 = Some("🤔".to_string());
             __XlatePartialEmoji::new(__ui_0.unwrap(), false, None)

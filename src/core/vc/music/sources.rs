@@ -1342,7 +1342,11 @@ impl SourcesMixin {
     // UNIMPLEMENTED: function `get_yt_info` has unannotated parameter(s): url_or_search (core/vc/music/sources.py:41:4)
     pub fn _spotify_playlist_id(value: String) -> Option<String> {
         let mut r#match = SPOTIFY_PLAYLIST_RE.search(value.trim().to_string());
-        Some(if r#match { r#match.group(1) } else { () })
+        if r#match {
+            r#match.group(1)
+        } else {
+            ()
+        }
     }
     // UNIMPLEMENTED: return type of `get_spotify_playlist_entries` cannot be determined uniquely from its return statements (core/vc/music/sources.py:93:4)
     // UNIMPLEMENTED: function `_load_spotify_playlist_in_background` has unannotated parameter(s): interaction, status_message (core/vc/music/sources.py:129:4)

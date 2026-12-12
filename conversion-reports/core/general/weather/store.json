@@ -2,9 +2,9 @@
  "source": "core/general/weather/store.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 79,
- "partial": 18,
+ "total": 98,
+ "full": 76,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/general/weather/store.py:32:21",

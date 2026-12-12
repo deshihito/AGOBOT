@@ -1995,7 +1995,7 @@ pub fn _catalog() -> Value {
             (
                 ("categories").to_string(),
                 serde_json::to_value(
-                    &(vec![(serde_json::Value::Object(
+                    &(vec![serde_json::Value::Object(
                         vec![
                             (
                                 ("id").to_string(),
@@ -2013,15 +2013,14 @@ pub fn _catalog() -> Value {
                         ]
                         .into_iter()
                         .collect(),
-                    ))
-                    .clone()]),
+                    )]),
                 )
                 .unwrap(),
             ),
             (
                 ("commands").to_string(),
                 serde_json::to_value(
-                    &(vec![(serde_json::Value::Object(
+                    &(vec![serde_json::Value::Object(
                         vec![
                             (
                                 ("name").to_string(),
@@ -2071,8 +2070,7 @@ pub fn _catalog() -> Value {
                         ]
                         .into_iter()
                         .collect(),
-                    ))
-                    .clone()]),
+                    )]),
                 )
                 .unwrap(),
             ),
@@ -2256,8 +2254,15 @@ impl UnoLobbyFooterTest {
     }
     pub async fn test_recruit_embed_has_no_footer(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(200, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(200)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut cog = crate::core::game::uno::cog::Uno::new(FakeBot(channel));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_static_footers.py:84:8)
     }
@@ -2275,13 +2280,13 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        if !Vec::<String>::new().contains(&ROOT.join("tests").to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.join("tests").to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.join("tests").to_string_lossy().into_owned();

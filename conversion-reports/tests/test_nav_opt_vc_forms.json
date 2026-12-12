@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 272,
- "full": 234,
- "partial": 10,
+ "full": 236,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_vc_forms.py:31:12",
@@ -213,22 +213,10 @@
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_nav_opt_vc_forms.py:61:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_nav_opt_vc_forms.py:63:18",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:76:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_nav_opt_vc_forms.py:78:18",

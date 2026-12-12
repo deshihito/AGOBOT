@@ -149,7 +149,7 @@ pub fn load_hrtf_tables() {
     if __global__cache().lock().unwrap().clone().is_some() {
         return {
             let __v = (__global__cache().lock().unwrap().clone()).clone();
-            if __v {
+            if false {
                 __v
             } else {
                 ()
@@ -159,7 +159,7 @@ pub fn load_hrtf_tables() {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (_cache) escape into enclosing scope (core/vc/music/hrtf.py:34:4)
     {
         let __v = (__global__cache().lock().unwrap().clone()).clone();
-        if __v {
+        if false {
             __v
         } else {
             ()

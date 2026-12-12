@@ -662,7 +662,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/invites.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/invites.py:12:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -694,11 +695,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -707,9 +706,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
                     {
-                        __get(&raw, "channel_id")
+                        (__get(&raw, "channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -730,7 +732,12 @@ pub fn _remember(invites: Vec<Value>) {
             .get("code")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        if guild.is_none() || !(code) {
+        if guild.is_none()
+            || !({
+                let _ = (code);
+                false
+            })
+        {
             continue;
         }
         __data__invites().insert(
@@ -794,17 +801,26 @@ pub async fn on_invite_delete(cog: &Value, invite: &Value) {
         .get("code")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if {
+    if ({
         let __v = (guild.is_some()).clone();
         if __v {
-            code
+            {
+                let _ = (code);
+                None
+            }
         } else {
-            __v
+            Some(__v)
         }
-    } {
+    })
+    .is_some()
+    {
         __data__invites()
             .remove(&_key(guild.id, code))
-            .unwrap_or(());
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
     }
 }
 
@@ -837,24 +853,21 @@ pub fn build_embed(member: &Value, invite: Option<Value>) -> __XlateEmbed {
         let mut inviter = getattr(invite, "inviter", ());
         embed.add_field(
             "招待した人".to_string(),
-            format!(
-                "{}",
-                if inviter.is_some() {
-                    format!(
-                        "{} / ID {}",
-                        {
-                            let _ = &inviter;
-                            "不明"
-                        },
-                        {
-                            let _ = &inviter;
-                            "不明"
-                        }
-                    )
-                } else {
-                    "不明"
-                }
-            ),
+            if inviter.is_some() {
+                format!(
+                    "{} / ID {}",
+                    {
+                        let _ = &inviter;
+                        "不明"
+                    },
+                    {
+                        let _ = &inviter;
+                        "不明"
+                    }
+                )
+            } else {
+                "不明".to_string()
+            },
             false,
         );
         embed.add_field(
@@ -910,10 +923,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("channel_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -930,7 +943,10 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
     if primed && fetched {
         for invite in invites {
             let mut code = getattr(invite, "code", ());
-            if !(code) {
+            if !({
+                let _ = (code);
+                false
+            }) {
                 continue;
             }
             let mut old = __data__invites()

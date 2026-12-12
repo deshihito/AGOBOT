@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1300,7 +1298,7 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
                 if response.data && ((response.data).len() as i64) > 0 {
                     return Some((todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type") as f64));
                 } else {
-                    return Some((ELO_STARTING_RATING as f64));
+                    return Some(((ELO_STARTING_RATING) as f64));
                 }
                 None
             },
@@ -1321,7 +1319,7 @@ pub async fn get_player_rating(player_id: i64) -> f64 {
                                 let e: String = __exc.msg.clone();
                                 __data_logger()
                                     .exception(&format!("{}", "人狼のレート取得に失敗しました"));
-                                return Some((ELO_STARTING_RATING as f64));
+                                return Some(((ELO_STARTING_RATING) as f64));
                                 None
                             },
                         ));
@@ -1368,28 +1366,41 @@ pub async fn update_player_rating(player_id: i64, new_rating: f64, won: Option<b
                 } else {
                     ()
                 };
-                let mut values = HashMap::from([("rating".to_string(), new_rating)]);
+                let mut values = serde_json::Value::Object(
+                    vec![(
+                        ("rating").to_string(),
+                        serde_json::to_value(&(new_rating)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                );
                 if won.is_some() {
                     values["wins"] = serde_json::to_value(
                         &((row
-                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
-                                .get("wins")
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            )
+                            .get("wins")
                             || (0 != 0) as i64)
                             + (if (won).is_some() { 1 } else { 0 })),
                     )
                     .unwrap();
                     values["losses"] = serde_json::to_value(
                         &((row
-                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
-                                .get("losses")
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            )
+                            .get("losses")
                             || (0 != 0) as i64)
                             + (if (won).is_some() { 0 } else { 1 })),
                     )
                     .unwrap();
                     values["games_played"] = serde_json::to_value(
                         &((row
-                            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()))
-                                .get("games_played")
+                            || __truthy(
+                                &(serde_json::Value::Object(vec![].into_iter().collect())),
+                            )
+                            .get("games_played")
                             || (0 != 0) as i64)
                             + 1),
                     )

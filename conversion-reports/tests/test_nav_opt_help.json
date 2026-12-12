@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 96,
- "full": 86,
- "partial": 2,
+ "full": 87,
+ "partial": 1,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_help.py:8:8",
@@ -61,12 +61,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_nav_opt_help.py:36:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

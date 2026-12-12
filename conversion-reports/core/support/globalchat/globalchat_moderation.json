@@ -2,94 +2,10 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 365,
- "full": 327,
- "partial": 12,
+ "total": 366,
+ "full": 338,
+ "partial": 17,
  "unsupported": [
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:10:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:29:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:29:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isspace` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:54:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:57:26",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:64:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:65:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:66:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isdigit` has no rule"
-  },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:76:10",
    "node": "MethodCall",
@@ -155,12 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `popleft` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:126:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
   }
  ],
  "partial_notes": [
@@ -171,16 +81,34 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/globalchat/globalchat_moderation.py:10:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/support/globalchat/globalchat_moderation.py:11:0",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/support/globalchat/globalchat_moderation.py:29:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
    "src": "core/support/globalchat/globalchat_moderation.py:31:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:35:15",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:43:4",
@@ -205,6 +133,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:66:11",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:72:11",
@@ -235,11 +169,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/globalchat/globalchat_moderation.py:126:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

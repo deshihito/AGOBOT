@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 359,
- "full": 310,
- "partial": 22,
+ "total": 358,
+ "full": 314,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/applications.py:10:0",
@@ -16,31 +16,7 @@
    "src": "core/support/server_assist/features/applications.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:44:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:45:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:46:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/applications.py:50:0",
@@ -63,26 +39,8 @@
   {
    "src": "core/support/server_assist/features/applications.py:65:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:72:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:82:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/server_assist/features/applications.py:82:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/applications.py:136:4",
@@ -231,10 +189,22 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:95:11",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "core/support/server_assist/features/applications.py:44:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:45:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:46:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/server_assist/features/applications.py:145:12",

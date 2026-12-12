@@ -2,8 +2,8 @@
  "source": "core/general/exp/exp_board.py",
  "from": "python",
  "to": "rust",
- "total": 138,
- "full": 118,
+ "total": 139,
+ "full": 121,
  "partial": 3,
  "unsupported": [
   {
@@ -61,22 +61,10 @@
    "reason": "function `rival_info` has unannotated parameter(s): user_id"
   },
   {
-   "src": "core/general/exp/exp_board.py:163:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/exp/exp_board.py:165:27",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_as_int` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/exp/exp_board.py:165:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/exp/exp_board.py:165:63",

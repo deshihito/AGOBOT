@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 527,
- "full": 459,
- "partial": 32,
+ "full": 466,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_public_ranking_snapshot.py:17:0",
@@ -255,18 +255,6 @@
    "reason": "module-level data `NOW` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
-   "src": "tests/test_public_ranking_snapshot.py:30:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:31:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_public_ranking_snapshot.py:33:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -291,24 +279,6 @@
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
   },
   {
-   "src": "tests/test_public_ranking_snapshot.py:70:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:71:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:73:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_public_ranking_snapshot.py:74:16",
    "node": "DictLit",
    "rule": "py-dict",
@@ -327,22 +297,10 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_public_ranking_snapshot.py:138:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_public_ranking_snapshot.py:155:12",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_public_ranking_snapshot.py:163:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_public_ranking_snapshot.py:169:12",

@@ -1,5 +1,9 @@
 //! 人狼フェーズ境界スナップショット（core/game/jinrou/jinrou_snapshot.py）のテスト。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2031,7 +2035,13 @@ impl SnapshotTest {
     }
     pub fn test_apply_state_roundtrip(&mut self) {
         let mut game = make_game(5);
-        game.silenced_players = std::collections::HashSet::from([2, 3]);
+        game.silenced_players = {
+            let __src: HashSet<i64> = (std::collections::HashSet::from([2, 3]));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<HashSet<Value>>()
+        };
         game.chairman_ketsugu_used = true;
         let mut state = jinrou_snapshot.build_state(game, "day_start");
         let mut restored = JinrouGame::new();

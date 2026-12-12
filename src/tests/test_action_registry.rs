@@ -2472,7 +2472,7 @@ impl ShortcutRootsGenerationTest {
         );
     }
     pub fn test_generated_roots_equal_registry_generation(&mut self) {
-        let mut generated = crate::core::general::action_registry::build_shortcut_roots(None);
+        let mut generated = crate::core::general::action_registry::build_shortcut_roots({ None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2552,11 +2552,11 @@ impl AICandidatesTest {
         }
         for key in {
             let __t = ((
-                "support:clear",
-                "general:pay",
-                "vc:record_start",
-                "vc:transcribe_start",
-                "general:miq_settings",
+                "support:clear".to_string(),
+                "general:pay".to_string(),
+                "vc:record_start".to_string(),
+                "vc:transcribe_start".to_string(),
+                "general:miq_settings".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2585,21 +2585,21 @@ impl AICandidatesTest {
     pub fn test_previously_allowed_actions_remain(&mut self) {
         for key in {
             let __t = ((
-                "vc:join",
-                "vc:leave",
-                "support:bumprta_bump",
-                "support:vc_log",
-                "vc:record_status",
-                "vc:record_pitch",
-                "vc:echo_status",
-                "vc:karaoke_score",
-                "vc:changer_stop",
-                "vc:changer_status",
-                "vc:gvc_room_list",
-                "vc:gvc_chat_disconnect",
-                "vc:tts_stop",
-                "vc:trigger_panel",
-                "help:overview",
+                "vc:join".to_string(),
+                "vc:leave".to_string(),
+                "support:bumprta_bump".to_string(),
+                "support:vc_log".to_string(),
+                "vc:record_status".to_string(),
+                "vc:record_pitch".to_string(),
+                "vc:echo_status".to_string(),
+                "vc:karaoke_score".to_string(),
+                "vc:changer_stop".to_string(),
+                "vc:changer_status".to_string(),
+                "vc:gvc_room_list".to_string(),
+                "vc:gvc_chat_disconnect".to_string(),
+                "vc:tts_stop".to_string(),
+                "vc:trigger_panel".to_string(),
+                "help:overview".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -3059,7 +3059,7 @@ impl SpecValidationTest {
                 "economy".to_string(),
                 "経済".to_string(),
                 "".to_string(),
-                None,
+                { None },
                 "safe".to_string(),
                 "".to_string(),
             );
@@ -3160,9 +3160,12 @@ impl SpecValidationTest {
                 "遅延".to_string(),
                 "number".to_string(),
                 false,
-                (),
-                Some(10 as f64),
-                Some(1 as f64),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                Some(((10) as f64)),
+                Some(((1) as f64)),
                 "".to_string(),
             );
         });
@@ -3180,9 +3183,9 @@ impl SpecValidationTest {
                 "遅延".to_string(),
                 "int".to_string(),
                 false,
-                99,
-                Some(1 as f64),
-                Some(10 as f64),
+                serde_json::to_value(&(99)).unwrap(),
+                Some(((1) as f64)),
+                Some(((10) as f64)),
                 "".to_string(),
             );
         });
@@ -3202,9 +3205,12 @@ impl SpecValidationTest {
                 "x".to_string(),
                 "unknown".to_string(),
                 false,
-                (),
-                None,
-                None,
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                { None },
+                { None },
                 "".to_string(),
             );
         });
@@ -3223,7 +3229,7 @@ impl SpecValidationTest {
             "遅延".to_string(),
             "number".to_string(),
             false,
-            1.0,
+            serde_json::to_value(&(1.0)).unwrap(),
             Some(0.1),
             Some(30.0),
             "".to_string(),
@@ -3234,10 +3240,7 @@ impl SpecValidationTest {
             "やまびこ遅延".to_string(),
             "vc".to_string(),
             "/vc".to_string(),
-            HashMap::from([(
-                "params".to_string(),
-                serde_json::to_value(&((param,))).unwrap(),
-            )]),
+            HashMap::from([("params".to_string(), (param,))]),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3257,7 +3260,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

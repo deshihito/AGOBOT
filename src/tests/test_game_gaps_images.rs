@@ -2186,7 +2186,7 @@ impl TestRenderersDeterministic {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_bars(&mut self) {
-        let mut rows = vec![("A: 犬派", 3), ("B: 猫派", 5)];
+        let mut rows = vec![(("A: 犬派").to_string(), 3), (("B: 猫派").to_string(), 5)];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2196,8 +2196,11 @@ impl TestRenderersDeterministic {
     }
     pub fn test_mendou_rows(&mut self) {
         let mut rows = vec![
-            ("A の場", vec![("宿題", 2), ("残業", 1)]),
-            ("B の場", vec![("掃除当番", 1)]),
+            (
+                ("A の場").to_string(),
+                vec![("宿題".to_string(), 2), ("残業".to_string(), 1)],
+            ),
+            (("B の場").to_string(), vec![("掃除当番".to_string(), 1)]),
         ];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2205,7 +2208,7 @@ impl TestRenderersDeterministic {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
     }
     pub fn test_loveletter_cards(&mut self) {
-        let mut cards = vec![(1, "門番"), (8, "アゴ姫")];
+        let mut cards = vec![(1, "門番".to_string()), (8, "アゴ姫".to_string())];
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2257,7 +2260,7 @@ impl TestHoshiBoardPrivacy {
                 (("stack").to_string(), serde_json::to_value(&(3)).unwrap()),
                 (
                     ("flipped").to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&("star")).unwrap()]))
+                    serde_json::to_value(&(vec![serde_json::Value::String(("star").to_string())]))
                         .unwrap(),
                 ),
                 (

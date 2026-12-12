@@ -2856,7 +2856,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_onboarding_welcome.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.localization` resolved via crate::
 
@@ -3055,7 +3055,14 @@ impl WelcomeViewTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         for locale in {
-            let __t = (("zh", "ko", "id", "th", "ar", "hi"));
+            let __t = ((
+                "zh".to_string(),
+                "ko".to_string(),
+                "id".to_string(),
+                "th".to_string(),
+                "ar".to_string(),
+                "hi".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -3073,7 +3080,7 @@ impl WelcomeViewTest {
     }
     pub fn test_no_single_feature_spotlight(&mut self) {
         for locale in {
-            let __t = (("ja", "en"));
+            let __t = (("ja".to_string(), "en".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut joined =
@@ -3307,7 +3314,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

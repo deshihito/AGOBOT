@@ -2591,7 +2591,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_customreplies_match.py:16:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2782,7 +2782,7 @@ impl MatchReplyTest {
             let __v =
                 match &(crate::core::support::server_assist::features::customreplies::match_reply(
                     replies,
-                    "say hello   world please".to_string(),
+                    ("say hello   world please").to_string(),
                 )) {
                     Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                     None => __XlatePyVal::Null,
@@ -2841,7 +2841,7 @@ impl NormalizeMatchTest {
     pub fn test_defaults(&mut self) {
         let mut normalized =
             crate::core::support::server_assist::features::customreplies::_normalize(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("trigger").to_string(),
@@ -2854,7 +2854,7 @@ impl NormalizeMatchTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             );
         __xlate_assert_eq(
             __xlate_py_from_json(&(normalized["match"])),
@@ -2876,7 +2876,7 @@ impl NormalizeMatchTest {
     pub fn test_unknown_match_falls_back_to_exact(&mut self) {
         let mut normalized =
             crate::core::support::server_assist::features::customreplies::_normalize(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("trigger").to_string(),
@@ -2893,7 +2893,7 @@ impl NormalizeMatchTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             );
         __xlate_assert_eq(
             __xlate_py_from_json(&(normalized["match"])),
@@ -2905,7 +2905,7 @@ impl NormalizeMatchTest {
     pub fn test_reaction_is_trimmed_and_capped(&mut self) {
         let mut normalized =
             crate::core::support::server_assist::features::customreplies::_normalize(
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![
                         (
                             ("trigger").to_string(),
@@ -2922,7 +2922,7 @@ impl NormalizeMatchTest {
                     ]
                     .into_iter()
                     .collect(),
-                ),
+                )),
             );
         __xlate_assert_eq(
             __xlate_py_from_json(&(normalized["reaction"])),
@@ -2931,7 +2931,7 @@ impl NormalizeMatchTest {
             None,
         );
         let mut long = crate::core::support::server_assist::features::customreplies::_normalize(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("trigger").to_string(),
@@ -2948,7 +2948,7 @@ impl NormalizeMatchTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __XlatePyVal::Int((__len(&long["reaction"])) as i128),
@@ -3074,7 +3074,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

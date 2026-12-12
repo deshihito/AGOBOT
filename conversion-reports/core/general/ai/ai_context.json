@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_context.py",
  "from": "python",
  "to": "rust",
- "total": 923,
- "full": 834,
- "partial": 36,
+ "total": 921,
+ "full": 833,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/general/ai/ai_context.py:11:0",
@@ -197,18 +197,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:233:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_context.py:233:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decode` has no rule"
   },
   {
    "src": "core/general/ai/ai_context.py:236:0",
@@ -463,6 +451,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_context.py:233:11",
+   "node": "MethodCall",
+   "rule": "py-bytes-method",
+   "reason": "invalid-sequence grouping for errors='replace' may differ from CPython"
   },
   {
    "src": "core/general/ai/ai_context.py:325:4",

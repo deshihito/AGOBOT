@@ -21,6 +21,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3050,11 +3055,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/events.py:16:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/events.py:16:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/events.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -3100,7 +3106,9 @@ pub fn __data__last_refresh() -> &'static HashMap<i64, f64> {
 pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
-    _locks.clear();
+    {
+        (_locks).as_object_mut().unwrap().clear();
+    };
     __data__last_create().clear();
     __data__last_rsvp().clear();
     __data__last_refresh().clear();
@@ -3108,9 +3116,9 @@ pub fn reset_cache() {
 
 pub fn _store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_events"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _cache_data() -> Value {
@@ -3119,7 +3127,7 @@ pub async fn _cache_data() -> Value {
             serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _put_entry(message_id: i64, entry: &Value) {
@@ -3130,6 +3138,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
     (_store().set(
         format!("{}", message_id),
         serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        false,
     ))
     .await;
 }
@@ -3143,11 +3152,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -3158,11 +3165,13 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("sync_scheduled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "sync_scheduled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(
+                            &raw,
+                            "sync_scheduled",
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -3205,22 +3214,22 @@ pub fn parse_start_time(
     when_text: &Value,
     now: Option<__XlateDatetime>,
 ) -> Option<__XlateDatetime> {
-    let mut text = format!("{}", {
+    let mut text = __str_of(&{
         let __v = (when_text).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     });
-    now = {
+    now = Some({
         let __v = (now).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
-    };
+    });
     let mut r#match = __data__FULL_DATE_RE().search(&text);
     if (r#match).is_some() {
         let (mut year, mut month, mut day, mut hour, mut minute) = r#match
@@ -3234,13 +3243,13 @@ pub fn parse_start_time(
         r#match = {
             let __v = (__data__SHORT_DATE_RE().search(&text)).clone();
             if __v.is_some() {
-                __v
+                Some(__v.unwrap())
             } else {
                 __data__JP_DATE_RE().search(&text)
             }
         };
         if !((r#match).is_some()) {
-            return None;
+            return { None };
         }
         let (mut month, mut day, mut hour, mut minute) = r#match
             .as_ref()
@@ -3251,29 +3260,36 @@ pub fn parse_start_time(
             .map(|group| __xlate_parse_int(&group));
         let mut year = now.year;
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (candidate) escape into enclosing scope (core/support/server_assist/features/events.py:111:8)
-        if candidate < todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported") {
+        if candidate < todo!("UNIMPLEMENTED: binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported") {
             year += 1;
         }
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (start) escape into enclosing scope (core/support/server_assist/features/events.py:117:4)
-    Some(if start > now { start } else { () })
+    if start > now {
+        start
+    } else {
+        ()
+    }
 }
 
 pub async fn _sync_create(guild: &Value, entry: &Value) -> Option<i64> {
     if guild.is_none() || !(guild.get("create_scheduled_event").is_some()) {
-        return None;
+        return { None };
     }
-    let mut start = parse_start_time(__get(&entry, "when_text"), None);
+    let mut start = parse_start_time(__get(&entry, "when_text"), { None });
     if start.is_none() {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/events.py:131:4)
-    Some(getattr(scheduled, "id", ()))
+    {
+        let _ = (getattr(scheduled, "id", ()));
+        None
+    }
 }
 
 pub async fn _sync_delete(guild: &Value, entry: &Value) {
     let mut scheduled_id = __get(&entry, "scheduled_event_id");
-    if !(__truthy(&scheduled_id))
+    if !(__truthy(&(scheduled_id)))
         || guild.is_none()
         || !(guild.get("fetch_scheduled_event").is_some())
     {
@@ -3284,7 +3300,7 @@ pub async fn _sync_delete(guild: &Value, entry: &Value) {
 }
 
 pub fn _users(entry: &Value, field: String) -> Vec<i64> {
-    let mut raw = __get(&entry, field);
+    let mut raw = __get(&entry, &field);
     if !(raw.is_array()) {
         return vec![];
     }
@@ -3309,11 +3325,11 @@ pub fn _users(entry: &Value, field: String) -> Vec<i64> {
 }
 
 pub fn _status_label(entry: &Value) -> String {
-    if __get(&entry, "status").as_str() == Some("closed") {
-        "終了"
+    (if __get(&entry, "status").as_str() == Some("closed") {
+        "終了".to_string()
     } else {
-        "受付中"
-    }
+        "受付中".to_string()
+    })
     .to_string()
 }
 
@@ -3322,30 +3338,30 @@ pub fn build_panel_embed() -> __XlateEmbed {
 }
 
 pub fn build_embed(entry: &Value) -> __XlateEmbed {
-    let mut when_text = format!("{}", {
+    let mut when_text = __str_of(&{
         let __v = (__get(&entry, "when_text")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            "未設定"
+            serde_json::Value::String(("未設定").to_string())
         }
     });
-    let mut location = format!("{}", {
+    let mut location = __str_of(&{
         let __v = (__get(&entry, "location")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            "未設定"
+            serde_json::Value::String(("未設定").to_string())
         }
     });
     let mut embed = __XlateEmbed::new(
         Some(__xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "title")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    "イベント"
+                    serde_json::Value::String(("イベント").to_string())
                 }
             }),
             None,
@@ -3356,12 +3372,12 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
             &format!(
                 "{}\n\n**日時**: {}\n**場所**: {}",
                 __xlate_slice_str(
-                    &format!("{}", {
+                    &__str_of(&{
                         let __v = (__get(&entry, "description")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            ""
+                            serde_json::Value::String(("").to_string())
                         }
                     }),
                     None,
@@ -3395,19 +3411,22 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
         true,
     );
     embed.add_field("状態".to_string(), _status_label(entry), true);
-    if __truthy(&__get(&entry, "scheduled_event_id")) {
+    if __truthy(&(__get(&entry, "scheduled_event_id"))) {
         embed.add_field("Discordイベント".to_string(), "連携済み".to_string(), true);
     }
     embed.set_footer(
         Some(__xlate_slice_str(
-            &format!("作成: {}", {
-                let __v = (__get(&entry, "author_name")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    "メンバー"
-                }
-            }),
+            &format!(
+                "作成: {}",
+                __str_of(&{
+                    let __v = (__get(&entry, "author_name")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("メンバー").to_string())
+                    }
+                })
+            ),
             None,
             Some(2048 as i64),
             None,
@@ -3630,7 +3649,7 @@ impl EventRsvpView {
         };
         __this.clone().add_item(
             EventRsvpButton::new(
-                &cog,
+                &(cog),
                 "yes".to_string(),
                 "参加".to_string(),
                 3i64,
@@ -3641,7 +3660,7 @@ impl EventRsvpView {
         );
         __this.clone().add_item(
             EventRsvpButton::new(
-                &cog,
+                &(cog),
                 "no".to_string(),
                 "不参加".to_string(),
                 4i64,
@@ -3652,7 +3671,7 @@ impl EventRsvpView {
         );
         __this.clone().add_item(
             EventRsvpButton::new(
-                &cog,
+                &(cog),
                 "maybe".to_string(),
                 "未定".to_string(),
                 2i64,
@@ -3663,7 +3682,7 @@ impl EventRsvpView {
         );
         __this.clone().add_item(
             EventRsvpButton::new(
-                &cog,
+                &(cog),
                 "close".to_string(),
                 "終了".to_string(),
                 2i64,
@@ -3674,7 +3693,7 @@ impl EventRsvpView {
         );
         __this.clone().add_item(
             EventRsvpButton::new(
-                &cog,
+                &(cog),
                 "refresh".to_string(),
                 "表示を更新".to_string(),
                 2i64,
@@ -3727,10 +3746,7 @@ pub fn register_views(cog: &Value) {
     register_persistent_views(
         cog,
         "イベントの永続ビューを登録できませんでした".to_string(),
-        vec![
-            serde_json::to_value(&(EventPanelView)).unwrap(),
-            serde_json::to_value(&(EventRsvpView)).unwrap(),
-        ],
+        vec![EventPanelView, EventRsvpView],
     );
 }
 

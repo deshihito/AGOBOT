@@ -2262,10 +2262,16 @@ impl SupportActionPageButton {
             delta: 0i64,
         };
         if delta < 0 {
-            let (mut label, mut custom_id) = ("◀ 前へ", "panel:support:action_prev");
+            let (mut label, mut custom_id) = (
+                ("◀ 前へ").to_string(),
+                "panel:support:action_prev".to_string(),
+            );
             let mut disabled = page <= 0;
         } else {
-            let (mut label, mut custom_id) = ("次へ ▶", "panel:support:action_next");
+            let (mut label, mut custom_id) = (
+                ("次へ ▶").to_string(),
+                "panel:support:action_next".to_string(),
+            );
             let mut disabled = page >= total_pages - 1;
         }
         __this.__base =

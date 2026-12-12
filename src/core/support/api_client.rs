@@ -222,14 +222,17 @@ pub fn _json_default(value: &Value) -> Value {
         return value.isoformat();
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return if value == value.to_integral_value() {
-            (value as i64)
-        } else {
-            (value as f64)
-        };
+        return serde_json::to_value(
+            &(if value == value.to_integral_value() {
+                serde_json::to_value(&(value as i64)).unwrap()
+            } else {
+                serde_json::to_value(&(value as f64)).unwrap()
+            }),
+        )
+        .unwrap();
     }
     if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        return __str_of(&value);
+        return serde_json::to_value(&(__str_of(&value))).unwrap();
     }
     __xlate_raise(
         "TypeError",
@@ -307,7 +310,8 @@ impl _Query {
     // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
     // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
     pub fn execute(&self) -> APIResponse {
-        self.client._execute("/v1/query".to_string(), &self.payload)
+        self.client
+            ._execute("/v1/query".to_string(), &(self.payload))
     }
 }
 
@@ -315,7 +319,7 @@ impl _Query {
 pub struct _RPC {
     pub client: APIClient,
     pub name: String,
-    pub params: Option<Value>,
+    pub params: Value,
 }
 impl _RPC {
     pub fn new(client: APIClient, name: String, params: Option<Value>) -> Self {
@@ -327,42 +331,34 @@ impl _RPC {
                 0.0f64,
             ),
             name: String::new(),
-            params: None,
+            params: serde_json::Value::Null,
         };
         __this.client = client;
         __this.name = name;
-        __this.params = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (params).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        serde_json::Value::Object(vec![].into_iter().collect())
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.params = ({
+            let __v = (params).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        });
         __this
     }
     pub fn execute(&mut self) -> APIResponse {
         self.client._execute(
             "/v1/rpc".to_string(),
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("name").to_string(),
                         serde_json::to_value(&(self.name)).unwrap(),
                     ),
-                    (
-                        ("params").to_string(),
-                        serde_json::to_value(&(self.params)).unwrap(),
-                    ),
+                    (("params").to_string(), (self.params).clone()),
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         )
     }
 }
@@ -409,12 +405,15 @@ impl APIClient {
                     serde_json::Value::Object(vec![].into_iter().collect())
                 };
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                let (mut message, mut code) = (detail, "API_ERROR");
+                let (mut message, mut code) = (detail, "API_ERROR".to_string());
             } else if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
                 let mut message = format!("{}", detail.get("message", "DB API request failed"));
                 let mut code = format!("{}", detail.get("code", "API_ERROR"));
             } else {
-                let (mut message, mut code) = ("DB API request failed", "API_ERROR");
+                let (mut message, mut code) = (
+                    ("DB API request failed").to_string(),
+                    "API_ERROR".to_string(),
+                );
             }
             __xlate_raise("APIError|RuntimeError|Exception", format!("{}", message));
         }
@@ -445,7 +444,7 @@ pub fn create_client_from_env(env: Option<HashMap<String, String>>) -> Option<AP
     let mut base_url = env.get("BOT_API_BASE_URL") || !("").is_empty().strip();
     let mut api_key = env.get("BOT_API_KEY") || !("").is_empty().strip();
     if !(base_url) || !(api_key) {
-        return None;
+        return { None };
     }
     let mut timeout = (env.get("BOT_API_TIMEOUT", "10") as f64);
     Some(APIClient::new(base_url, api_key, timeout))
@@ -458,7 +457,7 @@ pub fn get_client() -> Option<APIClient> {
         __l
     };
     if !(_client_ready) {
-        *__global__client().lock().unwrap() = create_client_from_env(None);
+        *__global__client().lock().unwrap() = create_client_from_env({ None });
         let mut _client_ready = true;
     }
     return __global__client().lock().unwrap().clone();

@@ -1309,7 +1309,7 @@ impl GomokuGame {
         __this
     }
     pub fn current_user(&mut self) -> Value {
-        __get(&self.players, self.turn).clone()
+        (__get(&self.players, self.turn)).clone()
     }
 }
 

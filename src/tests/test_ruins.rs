@@ -1,3 +1,12 @@
+use std::collections::HashSet;
+
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2665,7 +2674,7 @@ impl RuinsFlowTest {
         __errs
     }
     pub fn test_treasure_split_and_path_remainder(&mut self) {
-        let mut g = forced_game(vec![("treasure", 7)]);
+        let mut g = forced_game(vec![("treasure".to_string(), 7)]);
         let mut event = g.reveal();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2691,7 +2700,10 @@ impl RuinsFlowTest {
         );
     }
     pub fn test_sole_leaver_gets_path_and_artifact(&mut self) {
-        let mut g = forced_game(vec![("artifact", 5), ("treasure", 8)]);
+        let mut g = forced_game(vec![
+            ("artifact".to_string(), 5),
+            ("treasure".to_string(), 8),
+        ]);
         g.reveal();
         __xlate_assert_true(
             __XlatePyVal::Bool((g.decide(10, true))),
@@ -2741,7 +2753,26 @@ impl RuinsFlowTest {
         );
     }
     pub fn test_hazard_burst_loses_carried_and_removes_hazard(&mut self) {
-        let mut g = forced_game(vec![("treasure", 9), ("hazard", "炎"), ("hazard", "炎")]);
+        let mut g = forced_game(vec![
+            {
+                let __t = (("treasure".to_string(), serde_json::to_value(&(9)).unwrap()));
+                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
+            },
+            {
+                let __t = ((
+                    "hazard".to_string(),
+                    serde_json::Value::String(("炎").to_string()),
+                ));
+                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
+            },
+            {
+                let __t = ((
+                    "hazard".to_string(),
+                    serde_json::Value::String(("炎").to_string()),
+                ));
+                (__t.0, serde_json::to_value(&(__t.1)).unwrap())
+            },
+        ]);
         g.reveal();
         for uid in g.players {
             g.decide(uid, true);
@@ -2788,7 +2819,7 @@ impl RuinsFlowTest {
         );
     }
     pub fn test_all_leave_ends_round_with_path_split(&mut self) {
-        let mut g = forced_game(vec![("treasure", 10)]);
+        let mut g = forced_game(vec![("treasure".to_string(), 10)]);
         g.reveal();
         for uid in g.players {
             g.decide(uid, false);
@@ -2812,8 +2843,17 @@ impl RuinsFlowTest {
         );
     }
     pub fn test_removed_hazard_stays_reduced_next_round(&mut self) {
-        let mut g = forced_game(vec![("hazard", "炎"), ("hazard", "炎")]);
-        g.removed_hazards = std::collections::HashSet::new();
+        let mut g = forced_game(vec![
+            ("hazard".to_string(), "炎".to_string()),
+            ("hazard".to_string(), "炎".to_string()),
+        ]);
+        g.removed_hazards = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
         g.reveal();
         for uid in g.players {
             g.decide(uid, true);
@@ -2824,7 +2864,7 @@ impl RuinsFlowTest {
         let mut flames = g
             .deck
             .into_iter()
-            .filter(|c| c == ("hazard", "炎"))
+            .filter(|c| c == ("hazard".to_string(), "炎".to_string()))
             .map(|c| c)
             .collect::<Vec<_>>();
         __xlate_assert_eq(

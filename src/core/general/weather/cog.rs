@@ -686,7 +686,7 @@ pub const CACHE_TTL_SECONDS: i64 = 600;
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(WeatherCog::new(bot, None, ()).__xlate_cog_meta())
+        __bot.add_cog(WeatherCog::new(bot, { None }, ()).__xlate_cog_meta())
     };
 }
 

@@ -2627,7 +2627,7 @@ impl ClassifyTest {
             {
                 let __pyt_2 = (crate::core::support::errorhandler::cog::classify(
                     commands.CommandNotFound("Command \"wwww\" is not found"),
-                    None,
+                    { None },
                 ));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_2.0) {
@@ -2645,7 +2645,7 @@ impl ClassifyTest {
             {
                 let __pyt_6 = (crate::core::support::errorhandler::cog::classify(
                     app_commands.CommandNotFound("x", vec![]),
-                    None,
+                    { None },
                 ));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_6.0) {
@@ -2664,7 +2664,9 @@ impl ClassifyTest {
         __xlate_assert_eq(
             {
                 let __pyt_10 =
-                    (crate::core::support::errorhandler::cog::classify(commands.NotOwner(), None));
+                    (crate::core::support::errorhandler::cog::classify(commands.NotOwner(), {
+                        None
+                    }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_10.0) {
                         Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
@@ -2682,7 +2684,7 @@ impl ClassifyTest {
         let mut cooldown = commands.Cooldown(1, 10);
         let (mut message, mut unexpected) = crate::core::support::errorhandler::cog::classify(
             commands.CommandOnCooldown(cooldown, 3.25, commands.BucketType.user),
-            None,
+            { None },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("3.2").to_string()),
@@ -2700,7 +2702,7 @@ impl ClassifyTest {
         );
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             app_commands.CommandOnCooldown(app_commands.Cooldown(1, 10), 5.0),
-            None,
+            { None },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("5.0").to_string()),
@@ -2715,7 +2717,7 @@ impl ClassifyTest {
     pub fn test_permissions_are_japanese(&mut self) {
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             commands.MissingPermissions(vec!["manage_messages".to_string()]),
-            None,
+            { None },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("メッセージの管理").to_string()),
@@ -2737,7 +2739,7 @@ impl ClassifyTest {
         );
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             commands.BotMissingPermissions(vec!["manage_roles".to_string()]),
-            None,
+            { None },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("Bot に").to_string()),
@@ -2750,7 +2752,7 @@ impl ClassifyTest {
         );
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             app_commands.MissingPermissions(vec!["administrator".to_string()]),
-            None,
+            { None },
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("管理者").to_string()),
@@ -2767,7 +2769,7 @@ impl ClassifyTest {
             __XlatePyVal::Str(("サーバーの中").to_string()),
             match &((crate::core::support::errorhandler::cog::classify(
                 commands.NoPrivateMessage(),
-                None,
+                { None },
             ))
             .0)
             {
@@ -2781,7 +2783,7 @@ impl ClassifyTest {
             __XlatePyVal::Str(("サーバーの中").to_string()),
             match &((crate::core::support::errorhandler::cog::classify(
                 app_commands.NoPrivateMessage("x"),
-                None,
+                { None },
             ))
             .0)
             {
@@ -2795,7 +2797,7 @@ impl ClassifyTest {
     pub fn test_arguments_show_usage(&mut self) {
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             commands.MissingRequiredArgument(fake_param("amount")),
-            "!sample <amount>",
+            Some(("!sample <amount>").to_string()),
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("`amount` が足りません").to_string()),
@@ -2817,7 +2819,7 @@ impl ClassifyTest {
         );
         let (mut message, _) = crate::core::support::errorhandler::cog::classify(
             commands.BadArgument("Converting to int failed"),
-            "!sample <amount>",
+            Some(("!sample <amount>").to_string()),
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("引数の形").to_string()),
@@ -2843,7 +2845,7 @@ impl ClassifyTest {
             __XlatePyVal::Str(("条件").to_string()),
             match &((crate::core::support::errorhandler::cog::classify(
                 commands.CheckFailure("secret"),
-                None,
+                { None },
             ))
             .0)
             {
@@ -2857,7 +2859,7 @@ impl ClassifyTest {
             __XlatePyVal::Str(("条件").to_string()),
             match &((crate::core::support::errorhandler::cog::classify(
                 app_commands.CheckFailure(),
-                None,
+                { None },
             ))
             .0)
             {
@@ -2872,7 +2874,7 @@ impl ClassifyTest {
         let mut error = commands.CommandInvokeError(ValueError("token=abc"));
         __xlate_assert_eq(
             {
-                let __pyt_42 = (crate::core::support::errorhandler::cog::classify(error, None));
+                let __pyt_42 = (crate::core::support::errorhandler::cog::classify(error, { None }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_42.0) {
                         Some(__pyv_43) => __XlatePyVal::Str((__pyv_43).to_string()),
@@ -2887,7 +2889,7 @@ impl ClassifyTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_46 = (crate::core::support::errorhandler::cog::classify(app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), KeyError("x")), None));
+                let __pyt_46 = (crate::core::support::errorhandler::cog::classify(app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), KeyError("x")), { None }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_46.0) {
                         Some(__pyv_47) => __XlatePyVal::Str((__pyv_47).to_string()),
@@ -2906,7 +2908,7 @@ impl ClassifyTest {
         __xlate_assert_eq(
             {
                 let __pyt_50 =
-                    (crate::core::support::errorhandler::cog::classify(not_found(10062), None));
+                    (crate::core::support::errorhandler::cog::classify(not_found(10062), { None }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_50.0) {
                         Some(__pyv_51) => __XlatePyVal::Str((__pyv_51).to_string()),
@@ -2922,7 +2924,8 @@ impl ClassifyTest {
         let mut wrapped = app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), not_found(10062));
         __xlate_assert_eq(
             {
-                let __pyt_54 = (crate::core::support::errorhandler::cog::classify(wrapped, None));
+                let __pyt_54 =
+                    (crate::core::support::errorhandler::cog::classify(wrapped, { None }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_54.0) {
                         Some(__pyv_55) => __XlatePyVal::Str((__pyv_55).to_string()),
@@ -2945,7 +2948,7 @@ impl ClassifyTest {
         __xlate_assert_eq(
             {
                 let __pyt_58 =
-                    (crate::core::support::errorhandler::cog::classify(not_found(10008), None));
+                    (crate::core::support::errorhandler::cog::classify(not_found(10008), { None }));
                 __XlatePyVal::Tuple(vec![
                     match (&__pyt_58.0) {
                         Some(__pyv_59) => __XlatePyVal::Str((__pyv_59).to_string()),
@@ -2975,7 +2978,7 @@ impl ClassifyTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

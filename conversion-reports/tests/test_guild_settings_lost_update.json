@@ -2,16 +2,10 @@
  "source": "tests/test_guild_settings_lost_update.py",
  "from": "python",
  "to": "rust",
- "total": 429,
- "full": 388,
- "partial": 20,
+ "total": 469,
+ "full": 440,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "tests/test_guild_settings_lost_update.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "tests/test_guild_settings_lost_update.py:39:4",
    "node": "Function",
@@ -73,36 +67,6 @@
    "reason": "method `store` has unannotated parameter `client`"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:127:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:136:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:136:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:140:14",
    "node": "MethodCall",
    "rule": null,
@@ -115,22 +79,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_guild_settings_lost_update.py:148:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_guild_settings_lost_update.py:150:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_guild_settings_lost_update.py:155:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -181,30 +133,6 @@
    "node": "Call",
    "rule": "py-stdlib-copy",
    "reason": "copy modelled as Clone; shared nested mutables are duplicated, not shared"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_guild_settings_lost_update.py:115:19",

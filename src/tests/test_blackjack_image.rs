@@ -2573,7 +2573,17 @@ pub fn _render(overrides: HashMap<String, Value>) -> Vec<u8> {
         .into_iter()
         .collect(),
     );
-    kwargs.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (kwargs)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
 }
 
@@ -2725,7 +2735,12 @@ impl RenderTest {
     }
     pub fn test_outcomes_render(&mut self) {
         for (outcome, delta) in {
-            let __t = ((("win", 700), ("lose", -700), ("push", 0), ("bust", -700)));
+            let __t = ((
+                ("win".to_string(), 700),
+                ("lose".to_string(), -700),
+                ("push".to_string(), 0),
+                ("bust".to_string(), -700),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             let mut png = _render(HashMap::from([

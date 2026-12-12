@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 216,
- "full": 161,
- "partial": 21,
+ "full": 162,
+ "partial": 23,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_extras.py:17:0",
@@ -53,24 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_store` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:82:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:89:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:90:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_gvc_room_extras.py:98:0",
@@ -249,6 +231,24 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_gvc_room_extras.py:82:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:89:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "tests/test_gvc_room_extras.py:90:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_gvc_room_extras.py:124:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -295,12 +295,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_gvc_room_extras.py:23:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_room_extras.py:23:0",

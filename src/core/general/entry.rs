@@ -1395,7 +1395,8 @@ pub async fn setup(bot: __XlateBot) {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut SHORTCUT_ROOTS = crate::core::general::action_registry::build_shortcut_roots(None);
+        let mut SHORTCUT_ROOTS =
+            crate::core::general::action_registry::build_shortcut_roots({ None });
         let mut RTA_BOARD_PRESETS = serde_json::Value::Object(
             vec![
                 (

@@ -2147,7 +2147,7 @@ impl CleanTextTests {
     }
     pub fn test_removes_spaces_and_punctuation(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((clean_text(" あ い、う。え!お? ".to_string())).to_string()),
+            __XlatePyVal::Str((clean_text((" あ い、う。え!お? ").to_string())).to_string()),
             __XlatePyVal::Str(("あいうえお").to_string()),
             self.__base.long_message,
             None,
@@ -2155,7 +2155,7 @@ impl CleanTextTests {
     }
     pub fn test_keeps_alnum_and_cjk(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((clean_text("abc 123 歌詞テスト".to_string())).to_string()),
+            __XlatePyVal::Str((clean_text(("abc 123 歌詞テスト").to_string())).to_string()),
             __XlatePyVal::Str(("abc123歌詞テスト").to_string()),
             self.__base.long_message,
             None,
@@ -2509,8 +2509,8 @@ impl ScoreTests {
                                 ("history").to_string(),
                                 serde_json::to_value(
                                     &(vec![
-                                        serde_json::to_value(&("あい")).unwrap(),
-                                        serde_json::to_value(&("うえお")).unwrap(),
+                                        serde_json::Value::String(("あい").to_string()),
+                                        serde_json::Value::String(("うえお").to_string()),
                                     ]),
                                 )
                                 .unwrap(),
@@ -2545,7 +2545,7 @@ impl ScoreTests {
                             (
                                 ("history").to_string(),
                                 serde_json::to_value(
-                                    &(vec![serde_json::to_value(&("あいうえお")).unwrap()]),
+                                    &(vec![serde_json::Value::String(("あいうえお").to_string())]),
                                 )
                                 .unwrap(),
                             ),
@@ -2577,7 +2577,7 @@ impl ScoreTests {
                             (
                                 ("history").to_string(),
                                 serde_json::to_value(
-                                    &(vec![serde_json::to_value(&("さしすせそ")).unwrap()]),
+                                    &(vec![serde_json::Value::String(("さしすせそ").to_string())]),
                                 )
                                 .unwrap(),
                             ),
@@ -2660,7 +2660,9 @@ impl ScoreTests {
                                 (
                                     ("history").to_string(),
                                     serde_json::to_value(
-                                        &(vec![serde_json::to_value(&("あいうえお")).unwrap()]),
+                                        &(vec![serde_json::Value::String(
+                                            ("あいうえお").to_string(),
+                                        )]),
                                     )
                                     .unwrap(),
                                 ),

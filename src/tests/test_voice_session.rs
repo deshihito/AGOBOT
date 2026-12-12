@@ -2624,7 +2624,7 @@ impl ManagerTest {
         let mut other = FakeVoiceChannel::new(
             serde_json::to_value(&(w.guild)).unwrap(),
             serde_json::to_value(&(999)).unwrap(),
-            serde_json::to_value(&(vec![serde_json::to_value(&(w.bob)).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![w.bob])).unwrap(),
         );
         let mut again = (self.manager.acquire(w.guild, other, "music", w.bob)).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -2637,7 +2637,11 @@ impl ManagerTest {
         let mut w = self.w;
         let mut vc = (self.manager.acquire(w.guild, w.voice, "music", w.alice)).await;
         for feature in {
-            let __t = (("global", "tts", "transcribe"));
+            let __t = ((
+                "global".to_string(),
+                "tts".to_string(),
+                "transcribe".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut shared = (self.manager.acquire(w.guild, w.voice, feature, w.bob)).await;
@@ -2689,7 +2693,7 @@ impl ManagerTest {
         let mut other = FakeVoiceChannel::new(
             serde_json::to_value(&(w.guild)).unwrap(),
             serde_json::to_value(&(999)).unwrap(),
-            serde_json::to_value(&(vec![serde_json::to_value(&(w.bob)).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![w.bob])).unwrap(),
         );
         let __ut_res_8 = __xlate_catch_future(async {
             (self.manager.acquire(w.guild, other, "music", w.bob)).await;
@@ -3664,16 +3668,26 @@ impl MusicTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

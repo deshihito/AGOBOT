@@ -3090,7 +3090,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (tests/test_giveaway.py:19:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_giveaway.py:20:0)
+pub use crate::core::support::storage::KVStore;
 
 #[derive(Debug)]
 pub struct FakeWallet {
@@ -3246,18 +3246,33 @@ impl Base {
             )
             .unwrap(),
         );
-        self.cogs = serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(self.wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        );
+        self.cogs = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![(
+                    ("WalletCog").to_string(),
+                    serde_json::to_value(&(self.wallet)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         self.bot = __XlateNamespace::new(vec![
             (
                 "get_channel".to_string(),
-                serde_json::to_value(&(|cid| if cid == 50 { self.channel } else { () })).unwrap(),
+                serde_json::to_value(
+                    &(|cid| {
+                        if cid == 50 {
+                            Some(self.channel)
+                        } else {
+                            {
+                                let _ = (());
+                                None
+                            }
+                        }
+                    }),
+                )
+                .unwrap(),
             ),
             (
                 "get_cog".to_string(),
@@ -3294,7 +3309,7 @@ pub fn main() {
             let __t = ((ROOT, ROOT.join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
+            if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {
                 {
                     let _ = 0;
                     let _ = p.to_string_lossy().into_owned();

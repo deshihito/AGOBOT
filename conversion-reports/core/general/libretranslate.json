@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 65,
- "full": 52,
+ "full": 53,
  "partial": 4,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/libretranslate.py:17:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   },
   {
    "src": "core/general/libretranslate.py:19:23",

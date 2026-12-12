@@ -851,7 +851,25 @@ impl LiarDiceGame {
     pub fn all_dice(&mut self) -> Vec<i64> {
         let mut out: Vec<i64> = vec![];
         for uid in self.alive() {
-            out.extend(self.hands.get(&uid).cloned().unwrap_or(vec![]));
+            out.extend(
+                self.hands
+                    .get(&uid)
+                    .cloned()
+                    .map(|__v| {
+                        let __src: Vec<i64> = (__v);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    })
+                    .unwrap_or({
+                        let __src: Vec<String> = (vec![]);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    }),
+            );
         }
         out
     }
@@ -924,12 +942,12 @@ impl LiarDiceGame {
             || user_id != self.current()
             || self.bidder == user_id
         {
-            return None;
+            return { None };
         }
         let (mut count, mut face) = self.bid;
         let mut actual = count_matching(self.all_dice(), face);
         let mut bid_true = actual >= count;
-        let mut loser = if bid_true { user_id } else { self.bidder };
+        let mut loser = if bid_true { Some(user_id) } else { self.bidder };
         let mut revealed = self
             .alive()
             .iter()
@@ -939,7 +957,20 @@ impl LiarDiceGame {
                     self.hands
                         .get(&*uid)
                         .cloned()
-                        .unwrap_or(vec![])
+                        .map(|__v| {
+                            let __src: Vec<i64> = (__v);
+                            __src
+                                .into_iter()
+                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                .collect::<Vec<Value>>()
+                        })
+                        .unwrap_or({
+                            let __src: Vec<String> = (vec![]);
+                            __src
+                                .into_iter()
+                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                .collect::<Vec<Value>>()
+                        })
                         .iter()
                         .cloned()
                         .collect::<Vec<_>>(),
@@ -1005,20 +1036,18 @@ impl LiarDiceGame {
         self.bid = None;
         self.bidder = None;
         self._roll_all();
-        self.round_starter = Some(
-            if self
-                .dice_count
-                .get(&loser)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
-                .clone()
-                > 0
-            {
-                loser
-            } else {
-                self._next_alive(loser)
-            },
-        );
-        self._set_turn_to(self.round_starter);
+        self.round_starter = if self
+            .dice_count
+            .get(&loser)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", loser)))
+            .clone()
+            > 0
+        {
+            loser
+        } else {
+            Some(self._next_alive((loser).unwrap()))
+        };
+        self._set_turn_to((self.round_starter).unwrap());
         Some(result)
     }
     pub fn _next_alive(&mut self, user_id: i64) -> i64 {

@@ -3418,10 +3418,12 @@ impl FakeWallet {
                 .as_object()
                 .unwrap()
                 .iter()
-                .into_iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                    Some((format!("{}", k), (v).clone()))
                 })
                 .collect::<serde_json::Map<_, _>>(),
         );

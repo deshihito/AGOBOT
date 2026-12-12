@@ -3111,7 +3111,14 @@ impl ReportLinesTest {
     pub fn test_sparse_status_only_balance(&mut self) {
         let mut text = report_core
             .build_report_lines(
-                HashMap::from([("balance".to_string(), 10)]),
+                serde_json::Value::Object(
+                    vec![(
+                        ("balance").to_string(),
+                        serde_json::to_value(&(10)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
                 __data_T_2100(),
             )
             .join("\n");

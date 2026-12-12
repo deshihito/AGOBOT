@@ -2326,9 +2326,16 @@ impl GameHubTest {
     }
     pub async fn asyncSetUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(400, self.guild, "game".to_string());
-        self.host = FakeMember::new(1, self.guild, ());
-        self.bot = HubBot::new(vec![serde_json::to_value(&(self.channel)).unwrap()]);
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(400)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
+        self.host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        self.bot = HubBot::new(vec![self.channel]);
         self.hub = Some(
             serde_json::to_value(
                 &(self
@@ -2443,7 +2450,18 @@ impl GameHubTest {
         );
     }
     pub async fn open_hub(&mut self) -> FakeMessage {
-        let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.hub.game.callback(self.hub, inter)).await;
         let mut sent = inter.followup.sent[0 as usize];
         let mut panel = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
@@ -2451,7 +2469,19 @@ impl GameHubTest {
         } else {
             sent.view
         };
-        FakeMessage::new(self.channel, (), panel.embed(), (), panel)
+        FakeMessage::new(
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            panel.embed(),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            panel,
+        )
     }
     pub async fn open_detail<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `open_detail` has unannotated parameter `game_id`")
@@ -2464,7 +2494,7 @@ impl GameHubTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         for (game_id, guide) in GAME_GUIDES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, command, heading) escape into enclosing scope (tests/test_game_hub.py:105:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (heading, key, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -2518,7 +2548,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, labels, back_panel, back, message, rules) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (rules, back_panel, back, labels, inter, message) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -2553,13 +2583,27 @@ impl GameHubTest {
         (choose(
             mode,
             "global",
-            FakeInteraction::new(self.host, self.channel, message, ()),
+            FakeInteraction::new(self.host, self.channel, message, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
         ))
         .await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(message.view, "recruit", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2567,16 +2611,10 @@ impl GameHubTest {
     pub async fn test_end_and_rating_buttons_only_where_needed(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
             let mut message = (self.open_detail(game_id)).await;
-            let mut ids = message
-                .view
-                .children
-                .into_iter()
-                .filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-                .map(|c| getattr(c, "callback", ()) && c.label)
-                .collect::<std::collections::HashSet<_>>();
+            let mut ids = message.view.children.into_iter().filter(|c| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|c| { let _ = (getattr(c, "callback", ())); false } && c.label).collect::<std::collections::HashSet<_>>();
             __xlate_assert_eq(
                 __XlatePyVal::Bool((ids.contains(&"ゲームを終了"))),
-                __XlatePyVal::Bool((("jinrou", "uno").contains(&game_id))),
+                __XlatePyVal::Bool((("jinrou".to_string(), "uno".to_string()).contains(&game_id))),
                 self.__base.long_message,
                 Some(format!("{}", game_id)),
             );
@@ -2593,12 +2631,34 @@ impl GameHubTest {
         (press(
             message.view,
             "recruit",
-            FakeInteraction::new(self.host, self.channel, (), ()),
+            FakeInteraction::new(
+                self.host,
+                self.channel,
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
         ))
         .await;
         let mut g = self.jinrou.games[self.channel.id];
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(message.view, "end_game", inter)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2610,15 +2670,26 @@ impl GameHubTest {
     }
     pub async fn test_jinrou_end_by_participant_and_admin(&mut self) {
         for kind in {
-            let __t = (("participant", "admin"));
+            let __t = (("participant".to_string(), "admin".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (g, user, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
         let (mut message, mut g) = (self.start_jinrou_for_end()).await;
-        let mut inter = FakeInteraction::new(self.plain_member(77), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.plain_member(77),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(message.view, "end_game", inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2628,7 +2699,18 @@ impl GameHubTest {
         (press(
             message.view,
             "end_game",
-            FakeInteraction::new(self.host, self.channel, (), ()),
+            FakeInteraction::new(
+                self.host,
+                self.channel,
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
         ))
         .await;
         todo!(
@@ -2637,15 +2719,32 @@ impl GameHubTest {
     }
     pub async fn test_guess_and_flash_open_forms(&mut self) {
         for (game_id, modal_cls) in (
-            ("guess", crate::core::game::guess::cog::GuessModal),
-            ("flash", crate::core::game::flash::cog::FlashModal),
+            (
+                "guess".to_string(),
+                crate::core::game::guess::cog::GuessModal,
+            ),
+            (
+                "flash".to_string(),
+                crate::core::game::flash::cog::FlashModal,
+            ),
         ) {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {
         let mut message = (self.open_detail("jinrou")).await;
-        let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(message.view, "recruit", inter)).await;
         let mut sent = inter.response.sent[0 as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -2690,7 +2789,10 @@ impl GameHubTest {
         (choose(
             wordlist,
             "genshin",
-            FakeInteraction::new(self.host, self.channel, message, ()),
+            FakeInteraction::new(self.host, self.channel, message, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
         ))
         .await;
         todo!(
@@ -2738,7 +2840,18 @@ impl GameHubTest {
     pub async fn test_missing_cog_is_reported(&mut self) {
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_game_hub.py:302:8)
         let mut message = (self.open_detail("uno")).await;
-        let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            self.host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(message.view, "recruit", inter)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

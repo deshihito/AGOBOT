@@ -2990,9 +2990,9 @@ impl ExtractEmojisTest {
         __errs
     }
     pub fn test_custom_and_unicode(&mut self) {
-        let mut keys = crate::core::support::server_analytics::store::extract_emojis(
-            "hi <:party:123> 🎉 <a:wave:456> 👍",
-        );
+        let mut keys = crate::core::support::server_analytics::store::extract_emojis(Some(
+            ("hi <:party:123> 🎉 <a:wave:456> 👍").to_string(),
+        ));
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ({
@@ -3041,10 +3041,12 @@ impl ExtractEmojisTest {
     pub fn test_plain_text_has_none(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (crate::core::support::server_analytics::store::extract_emojis("ただの文章です"))
-                    .iter()
-                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
-                    .collect(),
+                (crate::core::support::server_analytics::store::extract_emojis(Some(
+                    "ただの文章です".to_string(),
+                )))
+                .iter()
+                .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -3052,10 +3054,12 @@ impl ExtractEmojisTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (crate::core::support::server_analytics::store::extract_emojis(""))
-                    .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
-                    .collect(),
+                (crate::core::support::server_analytics::store::extract_emojis(Some(
+                    "".to_string(),
+                )))
+                .iter()
+                .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
@@ -3063,7 +3067,7 @@ impl ExtractEmojisTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (crate::core::support::server_analytics::store::extract_emojis(None))
+                (crate::core::support::server_analytics::store::extract_emojis({ None }))
                     .iter()
                     .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
                     .collect(),
@@ -3361,31 +3365,25 @@ impl MetricsTest {
                                         ),
                                         (
                                             "reacted".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (20).to_string(),
-                                                        serde_json::to_value(&(4)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (20).to_string(),
+                                                    serde_json::to_value(&(4)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "mentioned".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (30).to_string(),
-                                                        serde_json::to_value(&(1)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (30).to_string(),
+                                                    serde_json::to_value(&(1)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "new_members".to_string(),
@@ -3393,17 +3391,14 @@ impl MetricsTest {
                                         ),
                                         (
                                             "vc_seconds".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (10).to_string(),
-                                                        serde_json::to_value(&(7200)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (10).to_string(),
+                                                    serde_json::to_value(&(7200)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                     ]),
                                 ))
@@ -3435,31 +3430,25 @@ impl MetricsTest {
                                         ),
                                         (
                                             "reacted".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (10).to_string(),
-                                                        serde_json::to_value(&(2)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (10).to_string(),
+                                                    serde_json::to_value(&(2)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                         (
                                             "mentioned".to_string(),
-                                            serde_json::to_value(
-                                                &(serde_json::Value::Object(
-                                                    vec![(
-                                                        (30).to_string(),
-                                                        serde_json::to_value(&(2)).unwrap(),
-                                                    )]
-                                                    .into_iter()
-                                                    .collect(),
-                                                )),
-                                            )
-                                            .unwrap(),
+                                            serde_json::Value::Object(
+                                                vec![(
+                                                    (30).to_string(),
+                                                    serde_json::to_value(&(2)).unwrap(),
+                                                )]
+                                                .into_iter()
+                                                .collect(),
+                                            ),
                                         ),
                                     ]),
                                 ))
@@ -4354,7 +4343,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

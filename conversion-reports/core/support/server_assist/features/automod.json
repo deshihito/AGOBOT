@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/automod.py",
  "from": "python",
  "to": "rust",
- "total": 822,
- "full": 740,
- "partial": 34,
+ "total": 817,
+ "full": 739,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/automod.py:11:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/automod.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/automod.py:54:4",
@@ -55,12 +55,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (raid_users) escape into enclosing scope"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:102:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/automod.py:103:58",
    "node": "Call",
    "rule": null,
@@ -71,12 +65,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `deque` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:103:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
   },
   {
    "src": "core/support/server_assist/features/automod.py:105:8",
@@ -85,24 +73,6 @@
    "reason": "method `popleft` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:106:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:135:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:142:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/automod.py:143:62",
    "node": "Call",
    "rule": null,
@@ -115,40 +85,10 @@
    "reason": "unknown function `deque` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/automod.py:143:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `setdefault` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/automod.py:145:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `popleft` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:151:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:158:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:173:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isalpha` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/automod.py:175:49",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isupper` has no rule"
   },
   {
    "src": "core/support/server_assist/features/automod.py:201:17",
@@ -369,6 +309,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/server_assist/features/automod.py:102:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:103:13",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "core/support/server_assist/features/automod.py:140:19",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -379,6 +331,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:142:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:143:13",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/server_assist/features/automod.py:148:15",
@@ -393,16 +357,40 @@
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/support/server_assist/features/automod.py:151:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "core/support/server_assist/features/automod.py:156:16",
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/support/server_assist/features/automod.py:158:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "core/support/server_assist/features/automod.py:173:14",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:173:40",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
+  },
+  {
+   "src": "core/support/server_assist/features/automod.py:175:49",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   }
  ],
  "llm_filled": 0,

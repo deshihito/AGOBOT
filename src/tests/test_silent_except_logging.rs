@@ -2757,7 +2757,7 @@ impl JinrouGlobalProxyLoggingTests {
             ),
             (
                 "channels".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(chan)).unwrap()])).unwrap(),
+                serde_json::to_value(&(vec![chan])).unwrap(),
             ),
             (
                 "_original_channel".to_string(),
@@ -3021,10 +3021,10 @@ impl SupportBulkRoleLoggingTests {
             ("me".to_string(), serde_json::to_value(&(me)).unwrap()),
             (
                 "members".to_string(),
-                serde_json::to_value(&(vec![serde_json::to_value(&(member)).unwrap()])).unwrap(),
+                serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (skipped, affected, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (affected, skipped, failed) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3390,10 +3390,10 @@ impl MutedSyncLoggingTests {
         let mut view = muted_module.Muted.MuteSettingView(fake_cog);
         let mut raw_callback = view.children[0 as usize].callback.callback;
         let mut channel = __XlateNamespace::new(vec![("set_permissions".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(channel)).unwrap()])).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(vec![])).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channels".to_string(), serde_json::to_value(&(vec![channel])).unwrap()), ("text_channels".to_string(), serde_json::to_value(&(vec![])).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut select = __XlateNamespace::new(vec![(
             "values".to_string(),
-            serde_json::to_value(&(vec![serde_json::to_value(&("link")).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![serde_json::Value::String(("link").to_string())])).unwrap(),
         )]);
         __xlate_log_capture_begin(Some("cogs.muted".to_string()), 10i64);
         let __ut_res_0 = __xlate_catch_future(async {
@@ -3470,15 +3470,14 @@ impl _FakeGuessTable {
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
                 serde_json::to_value(
-                    &(vec![(serde_json::Value::Object(
+                    &(vec![serde_json::Value::Object(
                         vec![(
                             ("balance").to_string(),
                             serde_json::to_value(&(100)).unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    ))
-                    .clone()]),
+                    )]),
                 )
                 .unwrap(),
             )]);
@@ -3486,15 +3485,14 @@ impl _FakeGuessTable {
         __XlateNamespace::new(vec![(
             "data".to_string(),
             serde_json::to_value(
-                &(vec![(serde_json::Value::Object(
+                &(vec![serde_json::Value::Object(
                     vec![(
                         ("balance").to_string(),
                         serde_json::to_value(&(150)).unwrap(),
                     )]
                     .into_iter()
                     .collect(),
-                ))
-                .clone()]),
+                )]),
             )
             .unwrap(),
         )])
@@ -4121,31 +4119,19 @@ impl SioRecEchoCleanupLoggingTests {
     pub fn test_cleanup_failures_log_debug(&mut self) {
         let mut cog = object.__new__(rec_module.RecordingCog);
         let mut vc = __XlateNamespace::new(vec![("stop_listening".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("stop".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        cog.echo_sessions = serde_json::Value::Object(
-            vec![(
-                (7).to_string(),
-                (serde_json::Value::Object(
-                    vec![
-                        (("vc").to_string(), serde_json::to_value(&(vc)).unwrap()),
-                        (
-                            ("sink").to_string(),
-                            serde_json::to_value(
-                                &(__XlateNamespace::new(vec![(
-                                    "cleanup".to_string(),
-                                    serde_json::to_value(&(|| ())).unwrap(),
-                                )])),
-                            )
-                            .unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        );
+        cog.echo_sessions = HashMap::from([(
+            7,
+            HashMap::from([
+                ("vc".to_string(), vc),
+                (
+                    "sink".to_string(),
+                    __XlateNamespace::new(vec![(
+                        "cleanup".to_string(),
+                        serde_json::to_value(&(|| ())).unwrap(),
+                    )]),
+                ),
+            ]),
+        )]);
         let mut cleanup = cog._echo_cleanup(7);
         __xlate_log_capture_begin(Some("cogs.sio_rec".to_string()), 10i64);
         let __ut_res_11 = __xlate_catch(|| {

@@ -2,27 +2,15 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 506,
- "full": 459,
- "partial": 24,
+ "total": 505,
+ "full": 463,
+ "partial": 23,
  "unsupported": [
-  {
-   "src": "core/support/guild_settings.py:25:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "core/support/guild_settings.py:37:24",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/guild_settings.py:38:71",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_local` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/guild_settings.py:46:4",
@@ -41,18 +29,6 @@
    "node": "AsyncWith",
    "rule": null,
    "reason": "statement AsyncWith is not supported in v1"
-  },
-  {
-   "src": "core/support/guild_settings.py:84:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/guild_settings.py:82:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `copy.deepcopy` has no rule"
   },
   {
    "src": "core/support/guild_settings.py:94:8",
@@ -186,7 +162,7 @@
    "src": "core/support/guild_settings.py:81:15",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/support/guild_settings.py:105:12",

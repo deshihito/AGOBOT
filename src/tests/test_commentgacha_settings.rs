@@ -2219,7 +2219,7 @@ impl NormalizeTest {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::commentgacha::settings::normalize_settings(
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 )),
             ),
             __xlate_py_from_json(
@@ -2231,7 +2231,7 @@ impl NormalizeTest {
     }
     pub fn test_valid_values_kept(&mut self) {
         let mut result = crate::core::general::commentgacha::settings::normalize_settings(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("enabled").to_string(),
@@ -2259,7 +2259,7 @@ impl NormalizeTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(result)),
@@ -2290,7 +2290,7 @@ impl NormalizeTest {
     }
     pub fn test_invalid_values_fall_back(&mut self) {
         let mut result = crate::core::general::commentgacha::settings::normalize_settings(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("enabled").to_string(),
@@ -2305,10 +2305,13 @@ impl NormalizeTest {
                         serde_json::to_value(
                             &(vec![
                                 serde_json::to_value(&(10)).unwrap(),
-                                serde_json::to_value(&("20")).unwrap(),
+                                serde_json::Value::String(("20").to_string()),
                                 serde_json::to_value(&(true)).unwrap(),
                                 serde_json::to_value(&(10)).unwrap(),
-                                serde_json::to_value(&(())).unwrap(),
+                                {
+                                    let _ = (());
+                                    serde_json::Value::Null
+                                },
                             ]),
                         )
                         .unwrap(),
@@ -2320,7 +2323,7 @@ impl NormalizeTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(result)),
@@ -2348,7 +2351,7 @@ impl NormalizeTest {
     }
     pub fn test_blocked_cap_25(&mut self) {
         let mut result = crate::core::general::commentgacha::settings::normalize_settings(
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![(
                     ("blocked_source_channel_ids").to_string(),
                     serde_json::to_value(
@@ -2362,7 +2365,7 @@ impl NormalizeTest {
                 )]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -2602,7 +2605,17 @@ pub fn make_guild(channels: Vec<Value>) -> __XlateNamespace {
 
 pub fn settings_dict(overrides: HashMap<String, Value>) -> Value {
     let mut base = crate::core::general::commentgacha::settings::normalize_settings(());
-    base.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (base)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     base
 }
 
@@ -2811,10 +2824,7 @@ impl CogSettingsGateTest {
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
-            make_guild(vec![
-                serde_json::to_value(&(here)).unwrap(),
-                serde_json::to_value(&(there)).unwrap(),
-            ]),
+            make_guild(vec![here, there]),
             (),
         );
         (self.run_with(
@@ -2833,10 +2843,7 @@ impl CogSettingsGateTest {
         let mut message = FakeMessage::new(
             "コメントガチャ#雑談".to_string(),
             here,
-            make_guild(vec![
-                serde_json::to_value(&(here)).unwrap(),
-                serde_json::to_value(&(there)).unwrap(),
-            ]),
+            make_guild(vec![here, there]),
             (),
         );
         (self.run_with(
@@ -3164,7 +3171,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

@@ -3020,7 +3020,7 @@ impl std::fmt::Display for __XlateModal {
 
 pub use crate::core::general::common::*;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/bg_cutout.py:28:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_BG_CUTOUT_TTL_SECONDS() -> &'static i64 {
     static DATA: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
@@ -3096,13 +3096,21 @@ pub fn _bgcut_signing_key() -> Option<Vec<u8>> {
     let mut key = {
         let __v = (std::env::var(&"BOT_API_KEY").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    Some(if key { key.encode("utf-8") } else { () })
+    .trim()
+    .to_string();
+    if !(key).is_empty() {
+        Some(key.as_bytes().to_vec())
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn create_bgcut_token(
@@ -3115,13 +3123,15 @@ pub fn create_bgcut_token(
 ) -> Option<(String, i64)> {
     let mut key = _bgcut_signing_key();
     if key.is_none() {
-        return None;
+        return { None };
     }
     let mut issued = (if now.is_none() {
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_secs_f64()
+        Some(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64(),
+        )
     } else {
         now
     } as i64);
@@ -3147,7 +3157,7 @@ pub fn create_bgcut_token(
                     &({
                         let __v = (job_id).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
                             String::from_utf8(__xlate_b64encode(
                                 &__xlate_random_bytes(12 as usize),
@@ -3199,7 +3209,7 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
             true
         })
     {
-        return None;
+        return { None };
     }
     let mut parts = token
         .split(&".")
@@ -3208,7 +3218,7 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
     if ((parts).len() as i64) != 3
         || __xlate_index(&parts, 0 as i64).as_str() != BG_CUTOUT_TOKEN_VERSION
     {
-        return None;
+        return { None };
     }
     let mut expected = __XlateHash {
         algo: "sha256".to_string(),
@@ -3227,29 +3237,31 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
     .digest();
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (given, payload) escape into enclosing scope (core/general/bg_cutout.py:148:4)
     if ((given).len() as i64) != ((expected).len() as i64) || !(given == expected) {
-        return None;
+        return { None };
     }
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-        return None;
+        return { None };
     }
     let mut exp = payload.get("exp");
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
         || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
     {
-        return None;
+        return { None };
     }
     let mut current = if now.is_none() {
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_secs_f64()
+        Some(
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_secs_f64(),
+        )
     } else {
         now
     };
     if exp <= current {
-        return None;
+        return { None };
     }
-    Some(payload)
+    payload
 }
 
 pub fn bgcut_public_url(token: String) -> String {
@@ -3462,14 +3474,15 @@ impl BgCutoutMixin {
         }
         let (mut posts, mut discards) = bgcut_result_post_plan(
             records,
-            if now.is_none() {
+            (if now.is_none() {
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .unwrap()
                     .as_secs_f64()
             } else {
-                now
-            },
+                (now).unwrap()
+            })
+            .unwrap(),
         );
         for key in discards {
             // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/bg_cutout.py:367:12)
@@ -3497,14 +3510,18 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut BG_CUTOUT_PUBLIC_BASE = {
-            let __v = (std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok()).clone();
-            if __v.is_some() {
-                __v
-            } else {
-                "https://agobot.app"
+            let __chars = "/";
+            {
+                let __v = (std::env::var(&"BGCUT_PUBLIC_BASE_URL").ok()).clone();
+                if __v.is_some() {
+                    __v.unwrap()
+                } else {
+                    "https://agobot.app".to_string()
+                }
             }
-        }
-        .rstrip("/");
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+        };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

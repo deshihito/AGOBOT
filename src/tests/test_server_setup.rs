@@ -2516,7 +2516,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_setup.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
@@ -2585,7 +2585,7 @@ impl FakeChannel {
 
 #[derive(Debug)]
 pub struct FakeWebhook {
-    pub user: Option<Value>,
+    pub user: Option<__XlateNamespace>,
     pub send: Option<Value>,
 }
 impl FakeWebhook {
@@ -2594,16 +2594,14 @@ impl FakeWebhook {
             user: None,
             send: None,
         };
-        __this.user = Some(
-            serde_json::to_value(
-                &(if __truthy(&owner_id) {
-                    __XlateNamespace::new(vec![("id".to_string(), owner_id)])
-                } else {
-                    ()
-                }),
-            )
-            .unwrap(),
-        );
+        __this.user = if __truthy(&(owner_id)) {
+            Some(__XlateNamespace::new(vec![("id".to_string(), owner_id)]))
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        };
         __this.name = name.clone();
         __this.token = token.clone();
         __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
@@ -2774,7 +2772,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

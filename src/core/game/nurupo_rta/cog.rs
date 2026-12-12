@@ -636,7 +636,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // import logging (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/nurupo_rta/cog.py:21:0)
+// import unicodedata (mapped)
 
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/nurupo_rta/cog.py:23:0)
 
@@ -704,7 +704,12 @@ impl PendingNurupo {
         todo!("UNIMPLEMENTED: method `_prune` has unannotated parameter `queue`")
     }
     pub fn add(&mut self, channel_id: i64, user_id: i64, at: __XlateDatetime) {
-        let mut queue = self._queues.setdefault(channel_id, deque());
+        let mut queue = (self._queues)
+            .as_object_mut()
+            .unwrap()
+            .entry(channel_id)
+            .or_insert(serde_json::to_value(&(deque())).unwrap())
+            .clone();
         self._prune(queue, at);
         queue.push((user_id, at));
     }

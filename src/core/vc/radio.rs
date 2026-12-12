@@ -15,6 +15,23 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -728,38 +745,40 @@ pub const DEFAULT_STATION: &str = "groovesalad";
 
 pub fn clean_radio_settings(raw: &Value) -> Value {
     raw = if (raw.is_object()) {
-        raw
+        (raw).clone()
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
-    let mut station = raw.get("station");
+    let mut station = __get(&raw, "station");
     if !STATION_BY_ID.contains_key(&station) {
         station = DEFAULT_STATION;
     }
-    let mut channel_id = raw.get("channel_id");
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-        || channel_id <= 0
+    let mut channel_id = __get(&raw, "channel_id");
+    if !(channel_id.is_i64() || channel_id.is_u64()) || (channel_id.is_boolean()) || channel_id <= 0
     {
         channel_id = ();
     }
     serde_json::Value::Object(
         vec![
-            (
-                ("station").to_string(),
-                serde_json::to_value(&(station)).unwrap(),
-            ),
-            (
-                ("channel_id").to_string(),
-                serde_json::to_value(&(channel_id)).unwrap(),
-            ),
+            (("station").to_string(), (station).clone()),
+            (("channel_id").to_string(), (channel_id).clone()),
             (
                 ("always_on").to_string(),
-                serde_json::to_value(&(raw.get("always_on", false))).unwrap(),
+                serde_json::to_value(
+                    &(__truthy(
+                        &(__get_or(&raw, "always_on", serde_json::to_value(&(false)).unwrap())),
+                    )),
+                )
+                .unwrap(),
             ),
             (
                 ("playing").to_string(),
-                serde_json::to_value(&(raw.get("playing", false))).unwrap(),
+                serde_json::to_value(
+                    &(__truthy(
+                        &(__get_or(&raw, "playing", serde_json::to_value(&(false)).unwrap())),
+                    )),
+                )
+                .unwrap(),
             ),
         ]
         .into_iter()
@@ -835,37 +854,37 @@ pub fn main() {
         let mut STATIONS: Vec<Station> = (
             Station::new(
                 "groovesalad".to_string(),
-                "SomaFM Groove Salad".to_string(),
+                ("SomaFM Groove Salad").to_string(),
                 "アンビエント".to_string(),
                 "https://ice1.somafm.com/groovesalad-128-mp3".to_string(),
             ),
             Station::new(
                 "lush".to_string(),
-                "SomaFM Lush".to_string(),
+                ("SomaFM Lush").to_string(),
                 "チルアウト".to_string(),
                 "https://ice1.somafm.com/lush-128-mp3".to_string(),
             ),
             Station::new(
                 "dronezone".to_string(),
-                "SomaFM Drone Zone".to_string(),
+                ("SomaFM Drone Zone").to_string(),
                 "ドローン／作業用".to_string(),
                 "https://ice1.somafm.com/dronezone-128-mp3".to_string(),
             ),
             Station::new(
                 "poptron".to_string(),
-                "SomaFM PopTron".to_string(),
+                ("SomaFM PopTron").to_string(),
                 "エレクトロポップ".to_string(),
                 "https://ice1.somafm.com/poptron-128-mp3".to_string(),
             ),
             Station::new(
                 "secretagent".to_string(),
-                "SomaFM Secret Agent".to_string(),
+                ("SomaFM Secret Agent").to_string(),
                 "ラウンジ／スパイジャズ".to_string(),
                 "https://ice1.somafm.com/secretagent-128-mp3".to_string(),
             ),
             Station::new(
                 "nightride".to_string(),
-                "Nightride FM".to_string(),
+                ("Nightride FM").to_string(),
                 "シンセウェーブ".to_string(),
                 "https://stream.nightride.fm/nightride.mp3".to_string(),
             ),

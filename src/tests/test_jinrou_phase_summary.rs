@@ -12,6 +12,16 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2243,9 +2253,9 @@ impl ExileSummaryTest {
     pub async fn test_simple_exile_is_one_summary_panel(&mut self) {
         let (mut game, mut channel) = (self.run_exile(
             HashMap::from([
-                (1, "一般通過あごむに"),
-                (2, "一般通過あごむに"),
-                (3, "人狼"),
+                (1, ("一般通過あごむに").to_string()),
+                (2, ("一般通過あごむに").to_string()),
+                (3, ("人狼").to_string()),
             ]),
             2,
         ))
@@ -2294,7 +2304,11 @@ impl ExileSummaryTest {
         let mut game = make_game(
             channel,
             players,
-            HashMap::from([(1, "貴族"), (2, "奴隷"), (3, "一般通過あごむに")]),
+            HashMap::from([
+                (1, ("貴族").to_string()),
+                (2, ("奴隷").to_string()),
+                (3, ("一般通過あごむに").to_string()),
+            ]),
         );
         game.set_attr(
             "kizoku_slave",
@@ -2414,7 +2428,10 @@ impl VictorySummaryTest {
         let mut game = make_game(
             channel,
             players,
-            HashMap::from([(1, "一般通過あごむに"), (2, "占い師")]),
+            HashMap::from([
+                (1, ("一般通過あごむに").to_string()),
+                (2, ("占い師").to_string()),
+            ]),
         );
         game.set_attr("day_count", serde_json::to_value(&(2)).unwrap());
         let mut mixin = GameLoopMixin.__new__(GameLoopMixin);

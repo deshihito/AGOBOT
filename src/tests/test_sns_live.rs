@@ -1,7 +1,5 @@
 //! Tests for YouTube live notifications in SNS notify (feature gap #3).
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2066,7 +2064,7 @@ pub const UPLOAD_ENTRY: &str = "\n  <entry>\n    <yt:videoId>upload12345</yt:vid
 pub const LIVE_ENTRY: &str = "\n  <entry>\n    <yt:videoId>live1234567</yt:videoId>\n    <title>ライブ配信タイトル</title>\n    <link rel=\"alternate\" href=\"https://www.youtube.com/watch?v=live1234567\"/>\n    <published>2026-11-05T11:00:00+00:00</published>\n    <media:group>\n      <media:thumbnail url=\"https://i.ytimg.com/vi/live1234567/hqdefault_live.jpg\" width=\"480\" height=\"360\"/>\n      <media:community>\n        <media:statistics views=\"3\"/>\n      </media:community>\n    </media:group>\n  </entry>\n";
 
 pub fn feed(entries: Vec<String>) -> Vec<u8> {
-    FEED_TEMPLATE.format().encode("utf-8")
+    FEED_TEMPLATE.format().as_bytes().to_vec()
 }
 
 pub struct ParseYoutubeLiveTest {
@@ -2203,20 +2201,40 @@ impl KindFilterTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub fn test_live_only(&mut self) {
-        let mut settings = HashMap::from([
-            ("live_enabled".to_string(), true),
-            ("uploads_enabled".to_string(), false),
-        ]);
+        let mut settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("live_enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+                (
+                    ("uploads_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
     }
     pub fn test_uploads_only(&mut self) {
-        let mut settings = HashMap::from([
-            ("live_enabled".to_string(), false),
-            ("uploads_enabled".to_string(), true),
-        ]);
+        let mut settings = serde_json::Value::Object(
+            vec![
+                (
+                    ("live_enabled").to_string(),
+                    serde_json::to_value(&(false)).unwrap(),
+                ),
+                (
+                    ("uploads_enabled").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2363,21 +2381,31 @@ impl LiveMessageTest {
         todo!("UNIMPLEMENTED: method `_texts` has unannotated parameter `view`")
     }
     pub fn test_live_message_header_and_role(&mut self) {
-        let mut sub = HashMap::from([
-            ("platform".to_string(), "youtube"),
-            ("name".to_string(), "テストチャンネル"),
-        ]);
+        let mut sub = serde_json::Value::Object(
+            vec![
+                (
+                    ("platform").to_string(),
+                    serde_json::to_value(&("youtube")).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("テストチャンネル")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut item = SnsItem::new(
             "x".to_string(),
             "配信".to_string(),
             "https://example.com".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             true,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         let mut view = SnsNotifyMessage(sub, item, 777);
         let mut texts = self._texts(view);
@@ -2397,21 +2425,31 @@ impl LiveMessageTest {
         );
     }
     pub fn test_upload_message_header(&mut self) {
-        let mut sub = HashMap::from([
-            ("platform".to_string(), "youtube"),
-            ("name".to_string(), "テストチャンネル"),
-        ]);
+        let mut sub = serde_json::Value::Object(
+            vec![
+                (
+                    ("platform").to_string(),
+                    serde_json::to_value(&("youtube")).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("テストチャンネル")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut item = SnsItem::new(
             "x".to_string(),
             "動画".to_string(),
             "https://example.com".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         let mut view = SnsNotifyMessage(sub, item, ());
         let mut texts = self._texts(view);
@@ -2435,7 +2473,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

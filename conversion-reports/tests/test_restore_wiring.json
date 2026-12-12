@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 196,
- "full": 145,
- "partial": 25,
+ "full": 146,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tests/test_restore_wiring.py:20:0",
@@ -283,12 +283,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_restore_wiring.py:33:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_restore_wiring.py:33:0",

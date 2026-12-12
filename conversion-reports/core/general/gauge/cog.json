@@ -2,8 +2,8 @@
  "source": "core/general/gauge/cog.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 70,
+ "total": 72,
+ "full": 56,
  "partial": 5,
  "unsupported": [
   {
@@ -19,10 +19,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/gauge/cog.py:49:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "src": "core/general/gauge/cog.py:41:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
    "src": "core/general/gauge/cog.py:63:4",

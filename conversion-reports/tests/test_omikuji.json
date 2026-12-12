@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1664,
- "full": 1517,
- "partial": 57,
+ "full": 1518,
+ "partial": 56,
  "unsupported": [
   {
    "src": "tests/test_omikuji.py:18:0",
@@ -28,7 +28,7 @@
    "src": "tests/test_omikuji.py:65:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
   },
   {
    "src": "tests/test_omikuji.py:119:8",
@@ -811,12 +811,6 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
-  },
-  {
-   "src": "tests/test_omikuji.py:550:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_omikuji.py:556:8",

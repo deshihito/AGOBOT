@@ -2098,7 +2098,7 @@ impl LogPointerRemovalTest {
     pub fn test_no_user_facing_log_pointer_remains(&mut self) {
         let mut offenders = vec![];
         for base in {
-            let __t = (("cogs", "core"));
+            let __t = (("cogs".to_string(), "core".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             for (dirpath, _dirs, files) in os.walk(
@@ -2245,15 +2245,15 @@ impl CoinHelpTest {
             .clone();
         for keyword in {
             let __t = ((
-                "市場",
-                "アゴトークン",
-                "アイテム",
-                "宝箱",
-                "工房",
-                "合成",
-                "採掘",
-                "宝くじ",
-                "盗む",
+                "市場".to_string(),
+                "アゴトークン".to_string(),
+                "アイテム".to_string(),
+                "宝箱".to_string(),
+                "工房".to_string(),
+                "合成".to_string(),
+                "採掘".to_string(),
+                "宝くじ".to_string(),
+                "盗む".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2526,7 +2526,7 @@ impl LanguageNoteTest {
     }
     pub fn test_language_embed_shows_support_note(&mut self) {
         use crate::core::support::localization::cog::LocalizationCog;
-        let mut embed = LocalizationCog::new(()).language_embed("ja".to_string(), None);
+        let mut embed = LocalizationCog::new(()).language_embed("ja".to_string(), { None });
         __xlate_assert_in(
             __XlatePyVal::Str(("対応状況").to_string()),
             match &(embed.description) {
@@ -2551,7 +2551,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

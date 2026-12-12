@@ -1112,7 +1112,7 @@ pub fn format_card(card: BingoCard) -> String {
                 })
                 .clone();
             if value.is_none() {
-                cells.push(" ★ ".to_string());
+                cells.push((" ★ ").to_string());
             } else if __xlate_index(&__xlate_index(&card.marked, r as i64), c as i64) {
                 cells.push(format!("[{}]", todo!("UNIMPLEMENTED: f-string format spec `2d` on a value whose type is not statically known is unsupported")));
             } else {

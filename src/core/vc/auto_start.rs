@@ -274,10 +274,22 @@ pub fn __data_AUTO_START_FEATURES() -> &'static Vec<(String, String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            ("tts", "読み上げ", "tts"),
-            ("transcribe", "文字起こし", "transcribe"),
-            ("music_panel", "ミュージックパネル", "music"),
-            ("global", "グローバルVC", "global"),
+            ("tts".to_string(), "読み上げ".to_string(), "tts".to_string()),
+            (
+                "transcribe".to_string(),
+                "文字起こし".to_string(),
+                "transcribe".to_string(),
+            ),
+            (
+                "music_panel".to_string(),
+                "ミュージックパネル".to_string(),
+                "music".to_string(),
+            ),
+            (
+                "global".to_string(),
+                "グローバルVC".to_string(),
+                "global".to_string(),
+            ),
         )
     })
 }
@@ -339,7 +351,13 @@ pub fn _consume_self_started(guild_id: i64, key: String) -> bool {
     if noted_key != key || __xlate_monotonic() - noted_at > _SELF_STARTED_TTL {
         return false;
     }
-    __data__SELF_STARTED().remove(&guild_id).unwrap_or(());
+    __data__SELF_STARTED()
+        .remove(&guild_id)
+        .map(|__v| Some(__v))
+        .unwrap_or({
+            let _ = (());
+            None
+        });
     true
 }
 

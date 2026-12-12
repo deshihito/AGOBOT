@@ -3397,7 +3397,7 @@ impl LocalizationCatalogTest {
             self.__base.long_message,
             None,
         );
-        __xlate_assert_ne(__XlatePyVal::Str((crate::core::support::localization::localization::translate_text("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。".to_string(), "en".to_string())).to_string()), __XlatePyVal::Str(("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。").to_string()), self.__base.long_message, None);
+        __xlate_assert_ne(__XlatePyVal::Str((crate::core::support::localization::localization::translate_text(("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。").to_string(), "en".to_string())).to_string()), __XlatePyVal::Str(("このサーバーで AGOBOT が使用する言語を選択します。設定はサーバー全体で共有されます。").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -3569,7 +3569,7 @@ impl SinkSnapshotTest {
             (1, vec![49u8, 50u8, 51u8, 52u8, 53u8, 54u8, 55u8, 56u8]),
             (2, vec![97u8, 98u8, 99u8, 100u8]),
         ]);
-        sink.labels = HashMap::from([(1, "one"), (2, "two")]);
+        sink.labels = HashMap::from([(1, ("one").to_string()), (2, ("two").to_string())]);
         let mut result = sink.snapshot();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4104,7 +4104,19 @@ impl MusicImplGateTest {
                 ),
                 (
                     ("current_track").to_string(),
-                    serde_json::to_value(&(("u", "t", 10, (), false))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("u").to_string()),
+                            serde_json::Value::String(("t").to_string()),
+                            serde_json::to_value(&(10)).unwrap(),
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            },
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("elapsed_offset").to_string(),
@@ -4176,7 +4188,19 @@ impl MusicImplGateTest {
             vec![
                 (
                     ("current_track").to_string(),
-                    serde_json::to_value(&(("u", "t", 10, (), false))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("u").to_string()),
+                            serde_json::Value::String(("t").to_string()),
+                            serde_json::to_value(&(10)).unwrap(),
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            },
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("elapsed_offset").to_string(),
@@ -4198,7 +4222,7 @@ impl MusicImplGateTest {
             .get("queue")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "queue")))
             .clone()
-            .put(("u2", "t2", (), true));
+            .put(("u2".to_string(), "t2".to_string(), (), true));
         let mut cog = _MusicCog::new(state);
         let mut vc = _vc(vec![2]);
         let mut guild = __XlateNamespace::new(vec![
@@ -4327,14 +4351,20 @@ impl RoleShopDefenseTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
-        let mut plain = _Member::new(7, false);
+        let mut plain = _Member::new(
+            serde_json::to_value(&(7)).unwrap(),
+            serde_json::to_value(&(false)).unwrap(),
+        );
         let mut message = (cog.register_product(guild, role, 1000, 30)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut snapshot = (cog.snapshot(guild, 7)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut admin = _Member::new(8, true);
+        let mut admin = _Member::new(
+            serde_json::to_value(&(8)).unwrap(),
+            serde_json::to_value(&(true)).unwrap(),
+        );
         message = (cog.register_product(guild, role, 1000, 30)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         message = (cog.unregister_product(guild, role.id)).await;
@@ -4655,8 +4685,15 @@ impl JankenPrisonTest {
         // project import `core.game.hub` resolved via crate::
         // project import `core.game.janken.cog` resolved via crate::
         let mut guild = FakeGuild::new(77);
-        let mut channel = FakeChannel::new(700, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(700)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:437:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4672,9 +4709,19 @@ impl JankenPrisonTest {
         // project import `core.game.hub` resolved via crate::
         // project import `core.game.janken.cog` resolved via crate::
         let mut guild = FakeGuild::new(77);
-        let mut channel = FakeChannel::new(700, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
-        let mut other = FakeMember::new(2, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(700)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut other = FakeMember::new(serde_json::to_value(&(2)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
         let mut game =
             crate::core::game::janken::cog::JankenGame::new(channel.id, guild.id, host.id);
@@ -4693,7 +4740,19 @@ impl JankenPrisonTest {
         let mut wallet = __XlateNamespace::new(vec![("_change_balance".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "WalletCog" {
+                        Some(wallet)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = crate::core::game::janken::cog::Janken::new(bot);
         let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
@@ -4943,7 +5002,19 @@ impl RefundFailureTest {
         ));
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "WalletCog" {
+                        Some(wallet)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = WorkshopCog(bot);
         // UNIMPLEMENTED: function `fail_add` has unannotated parameter(s): uid, tier_id (tests/test_safety_misc.py:587:12)
@@ -4965,7 +5036,19 @@ impl RefundFailureTest {
         ));
         let mut bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "WalletCog" {
+                        Some(wallet)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
         let mut cog = ClanCog(bot);
         // UNIMPLEMENTED: function `fail_create` has unannotated parameter(s): uid, name (tests/test_safety_misc.py:607:12)
@@ -5185,7 +5268,12 @@ impl PanelCooldownTest {
     }
     pub async fn test_game_panel_view_enforces_cooldown(&mut self) {
         use crate::core::game::hub::game_v2::GamePanelView;
-        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), 600, None);
+        let mut panel = GamePanelView::new(
+            "t".to_string(),
+            "b".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
+        );
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_safety_misc.py:684:8)
         __xlate_assert_true(
             __XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)),

@@ -2241,7 +2241,8 @@ impl JinrouRolesExportTest {
                         .clone()),
                 ),
                 __XlatePyVal::Str(
-                    (crate::core::game::jinrou::jinrou_guide::role_id(r["name"], None)).to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_id(r["name"], { None }))
+                        .to_string(),
                 ),
                 self.__base.long_message,
                 None,

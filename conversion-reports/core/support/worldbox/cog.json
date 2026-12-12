@@ -2,9 +2,9 @@
  "source": "core/support/worldbox/cog.py",
  "from": "python",
  "to": "rust",
- "total": 34,
- "full": 28,
- "partial": 1,
+ "total": 178,
+ "full": 163,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/worldbox/cog.py:19:0",
@@ -19,22 +19,64 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/support/worldbox/cog.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
    "src": "core/support/worldbox/cog.py:23:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "core/support/worldbox/cog.py:42:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/worldbox/cog.py:45:25",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:46:25",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:47:21",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:48:24",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:52:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:55:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:62:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.check(lambda ctx: ctx.author.id in ALLOWED_USER_IDS)` is unsupported by default"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:66:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:92:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [
@@ -43,6 +85,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `json` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:51:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "core/support/worldbox/cog.py:65:15",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   }
  ],
  "llm_filled": 0,

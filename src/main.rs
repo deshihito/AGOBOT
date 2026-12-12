@@ -787,7 +787,7 @@ impl MyBot {
     pub async fn setup_hook(&self) {
         println!(
             "{}",
-            crate::defining::format_log("--- COGS LOADING PROCESS START ---".to_string())
+            crate::defining::format_log(("--- COGS LOADING PROCESS START ---").to_string())
         );
         if std::path::Path::new(&"./cogs").exists() {
             let mut files = std::fs::read_dir(&"./cogs")
@@ -815,7 +815,7 @@ impl MyBot {
         } else {
             println!(
                 "{}",
-                crate::defining::format_log("ERROR: './cogs' directory not found.".to_string())
+                crate::defining::format_log(("ERROR: './cogs' directory not found.").to_string())
             );
             __XlateLogger::new("main").error(&format!("{}", "'./cogs' directory not found."));
         }
@@ -839,7 +839,10 @@ impl MyBot {
                     .as_object()
                     .unwrap()
                     .keys()
-                    .into_iter()
+                    .cloned()
+                    .collect::<Vec<String>>()
+                    .iter()
+                    .cloned()
                     .collect::<Vec<_>>()
             ))
         );

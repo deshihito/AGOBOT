@@ -526,17 +526,20 @@ pub async fn _pick_model() -> Option<String> {
             return Some(model_id);
         }
     }
-    Some(if !(ids).is_empty() {
-        __xlate_index(&ids, 0 as i64)
+    if !(ids).is_empty() {
+        Some(__xlate_index(&ids, 0 as i64))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
     let mut model = (_pick_model()).await;
     if !((model).is_some()) {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/trpg/gm.py:45:4)
     unreachable!();
@@ -544,22 +547,20 @@ pub async fn _chat(messages: Vec<Value>, max_tokens: i64) -> Option<String> {
 
 pub fn parse_gm_json(text: Option<String>) -> Option<Value> {
     if !((text).is_some()) {
-        return None;
+        return { None };
     }
     let mut stripped = __XlatePattern::new(&"```(?:json)?").sub(&"", &text);
     let mut start = __xlate_str_find(&stripped, &"{");
     let mut end = __xlate_str_rfind(&stripped, &"}");
     if start < 0 || end <= start {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (core/game/trpg/gm.py:63:4)
-    Some(
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            data
-        } else {
-            ()
-        },
-    )
+    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+        data
+    } else {
+        ()
+    }
 }
 
 // UNIMPLEMENTED: function `_scenario_context` has unannotated parameter(s): pack (core/game/trpg/gm.py:74:0)

@@ -123,42 +123,36 @@ impl std::fmt::Display for LibreTranslateError {
 
 #[derive(Debug)]
 pub struct LibreTranslateClient {
-    pub base_url: Option<Value>,
-    pub api_key: Option<Value>,
+    pub base_url: String,
+    pub api_key: Option<String>,
     pub timeout: Option<Value>,
 }
 impl LibreTranslateClient {
     pub fn new(base_url: Option<String>, api_key: Option<String>, timeout: f64) -> Self {
         let mut __this = Self {
-            base_url: None,
+            base_url: String::new(),
             api_key: None,
             timeout: None,
         };
-        __this.base_url = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (base_url).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        std::env::var(&"LIBRETRANSLATE_URL")
-                            .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
-                    }
-                }
-                .rstrip("/")),
-            )
-            .unwrap(),
-        );
-        __this.api_key = Some(
-            serde_json::to_value(
-                &(if api_key.is_some() {
-                    api_key
+        __this.base_url = {
+            let __chars = "/";
+            {
+                let __v = (base_url).clone();
+                if __v.is_some() {
+                    __v.unwrap()
                 } else {
-                    std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string())
-                }),
-            )
-            .unwrap(),
-        );
+                    std::env::var(&"LIBRETRANSLATE_URL")
+                        .unwrap_or_else(|_| "http://127.0.0.1:18080".to_string())
+                }
+            }
+            .trim_end_matches(|__c: char| __chars.contains(__c))
+            .to_string()
+        };
+        __this.api_key = if api_key.is_some() {
+            api_key
+        } else {
+            Some(std::env::var(&"LIBRETRANSLATE_API_KEY").unwrap_or_else(|_| "".to_string()))
+        };
         __this.timeout = Some(serde_json::to_value(&(aiohttp.ClientTimeout())).unwrap());
         __this
     }

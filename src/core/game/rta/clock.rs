@@ -260,7 +260,11 @@ pub const _NTP_EPOCH_OFFSET: i64 = 2208988800;
 pub fn _query_ntp_offset() {
     let mut errors: Vec<String> = Vec::new();
     for host in {
-        let __t = (("time.google.com", "pool.ntp.org", "time.cloudflare.com"));
+        let __t = ((
+            "time.google.com".to_string(),
+            "pool.ntp.org".to_string(),
+            "time.cloudflare.com".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
     } {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (addr, best, last_error, sample) escape into enclosing scope (core/game/rta/clock.py:187:8)

@@ -2,9 +2,9 @@
  "source": "core/game/hub/elo.py",
  "from": "python",
  "to": "rust",
- "total": 190,
- "full": 156,
- "partial": 21,
+ "total": 188,
+ "full": 155,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/hub/elo.py:48:0",

@@ -2044,9 +2044,9 @@ impl DaifugoRulesTest {
         ]);
         game.phase = "playing";
         game.turn = 2;
-        game.table = ("S5",);
+        game.table = ("S5".to_string(),);
         game.last_player = 1;
-        let mut result = game.play(2, ("H8",));
+        let mut result = game.play(2, ("H8".to_string(),));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2124,7 +2124,7 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S9",);
+        g.table = ("S9".to_string(),);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2158,7 +2158,7 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S3",);
+        g.table = ("S3".to_string(),);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2187,7 +2187,7 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S9",);
+        g.table = ("S9".to_string(),);
         g.last_player = -1;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2207,7 +2207,7 @@ impl DaifugoAutoEndTest {
             ]),
             2,
         );
-        g.table = ("S5",);
+        g.table = ("S5".to_string(),);
         g.last_player = 1;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2278,7 +2278,7 @@ impl DaifugoRuleOptionsTest {
         ]));
         g.rule_eight_cut = false;
         g.turn = 1;
-        let mut result = g.play(1, ("H8",));
+        let mut result = g.play(1, ("H8".to_string(),));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2313,7 +2313,7 @@ impl DaifugoRuleOptionsTest {
             (3, vec!["S6".to_string()]),
         ]));
         g.rule_spade3 = true;
-        g.table = ("H2",);
+        g.table = ("H2".to_string(),);
         g.turn = 2;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"

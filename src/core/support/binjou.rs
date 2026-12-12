@@ -2241,7 +2241,7 @@ pub fn binjou_emoji_key(value: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     })
     .trim()
@@ -2250,9 +2250,12 @@ pub fn binjou_emoji_key(value: String) -> String {
         return format!("id:{}", value);
     }
     let mut parsed = if value.starts_with(&"<") {
-        __XlatePartialEmoji::from_str(value.clone())
+        Some(__XlatePartialEmoji::from_str(value.clone()))
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     };
     if parsed.is_some() && parsed.id.is_some() {
         return format!("id:{}", parsed.id);

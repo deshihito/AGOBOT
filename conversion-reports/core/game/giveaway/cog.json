@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 278,
- "full": 254,
+ "full": 255,
  "partial": 8,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "core/game/giveaway/cog.py:24:0",

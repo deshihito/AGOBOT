@@ -717,7 +717,7 @@ pub const TOTAL_ROUNDS: i64 = 5;
 #[derive(Debug)]
 pub struct RuinsGame {
     pub players: Vec<i64>,
-    pub rng: Option<Value>,
+    pub rng: __XlateRandom,
     pub banked: HashMap<i64, i64>,
     pub removed_hazards: HashSet<String>,
     pub round_index: i64,
@@ -736,7 +736,7 @@ impl RuinsGame {
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
         let mut __this = Self {
             players: Vec::new(),
-            rng: None,
+            rng: __XlateRandom::new_seeded(0),
             banked: std::collections::HashMap::new(),
             removed_hazards: std::collections::HashSet::new(),
             round_index: 0i64,
@@ -755,19 +755,14 @@ impl RuinsGame {
             __xlate_raise("ValueError", format!("{}", "3人以上必要です"));
         }
         __this.players = players.iter().cloned().collect::<Vec<_>>();
-        __this.rng = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (rng).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        __XlateRandom::new_unseeded()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = {
+            let __v = (rng).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                __XlateRandom::new_unseeded()
+            }
+        };
         __this.banked = players
             .iter()
             .map(|uid| (*uid, 0))
@@ -803,7 +798,7 @@ impl RuinsGame {
                 .enumerate()
                 .map(|(__i, __x)| (__i as i64 + 0, __x))
             {
-                if card == ("hazard", hazard) {
+                if card == ("hazard".to_string(), hazard) {
                     // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/ruins/ruins.py:70:20)
                     break;
                 }

@@ -2369,7 +2369,10 @@ impl AssistFeatureView {
         };
         __this.cog = cog.clone();
         __this.guild_id = guild_id;
-        __this.notice = ();
+        __this.notice = {
+            let _ = (());
+            None
+        };
         __this
             .clone()
             .add_item(BackToSupportButton::new(4).into_item());
@@ -2420,17 +2423,19 @@ impl AssistFeatureView {
 }
 
 pub fn channel_label(channel_id: &Value) -> String {
-    if {
-        let __v = (channel_id.is_i64() || channel_id.is_u64()).clone();
-        if __v {
-            channel_id
-        } else {
-            __v
-        }
-    } {
+    if __truthy(
+        &({
+            let __v = (channel_id.is_i64() || channel_id.is_u64()).clone();
+            if __v {
+                (channel_id).clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         format!("<#{}>", __str_of(&channel_id))
     } else {
-        "未設定"
+        "未設定".to_string()
     }
 }
 
@@ -2438,7 +2443,7 @@ pub fn notice_line(notice: Option<String>) -> String {
     if (notice).is_some() {
         format!("\n\n**{}**", notice)
     } else {
-        ""
+        "".to_string()
     }
 }
 
@@ -2626,7 +2631,127 @@ impl AssistChannelSelect {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/ui.py:128:4)
 }
 
-// UNIMPLEMENTED: class AssistToggleButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/ui.py:167:0)
+#[derive(Clone)]
+pub struct AssistToggleButton {
+    pub __base: __XlateButton,
+    pub key: String,
+    pub feature_label: Option<String>,
+    pub require: Value,
+    pub reopen: bool,
+    pub notice_text: Value,
+}
+impl AssistToggleButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+            key: String::new(),
+            feature_label: None,
+            require: serde_json::Value::Null,
+            reopen: false,
+            notice_text: serde_json::Value::Null,
+        }
+    }
+    pub fn new(
+        key: String,
+        label: String,
+        feature_label: Option<String>,
+        row: i64,
+        require: &Value,
+        reopen: bool,
+        notice: &Value,
+    ) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self {
+            __base,
+            key: String::new(),
+            feature_label: None,
+            require: serde_json::Value::Null,
+            reopen: false,
+            notice_text: serde_json::Value::Null,
+        };
+        __this.__base = {
+            let __ui_5 = Some(label.clone());
+            let __ui_6 = 2i64;
+            let __ui_7 = Some(row);
+            __XlateButton::new(__ui_6, __ui_5, false, None, None, None, __ui_7, None, None)
+        };
+        __this.key = key.clone();
+        __this.feature_label = if feature_label.is_some() {
+            feature_label
+        } else {
+            Some(label)
+        };
+        __this.require = require.clone();
+        __this.reopen = reopen;
+        __this.notice_text = notice.clone();
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/ui.py:194:4)
+}
 
 // UNIMPLEMENTED: return type of `required_field` cannot be determined uniquely from its return statements (core/support/server_assist/ui.py:218:0)
 

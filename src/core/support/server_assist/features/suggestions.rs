@@ -19,6 +19,19 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2473,11 +2486,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/suggestions.py:11:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/suggestions.py:11:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/suggestions.py:13:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2504,9 +2518,9 @@ pub fn reset_cache() {
 
 pub fn _entry_store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_suggestions"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
@@ -2516,7 +2530,7 @@ pub async fn _entries_cache() -> Value {
                 .unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _put_entry(message_id: i64, entry: &Value) {
@@ -2528,6 +2542,7 @@ pub async fn _put_entry(message_id: i64, entry: &Value) {
     (_entry_store().set(
         key,
         serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        true,
     ))
     .await;
 }
@@ -2540,11 +2555,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2553,9 +2566,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
                     {
-                        channel_id
+                        (channel_id).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2571,32 +2587,30 @@ pub fn build_panel_embed() -> __XlateEmbed {
 }
 
 pub fn build_embed(entry: &Value) -> __XlateEmbed {
-    let mut up = (({
+    let mut up = __len(&{
         let __v = (__get(&entry, "up")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            vec![]
+            serde_json::to_value(&(vec![])).unwrap()
         }
-    })
-    .len() as i64);
-    let mut down = (({
+    });
+    let mut down = __len(&{
         let __v = (__get(&entry, "down")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            vec![]
+            serde_json::to_value(&(vec![])).unwrap()
         }
-    })
-    .len() as i64);
+    });
     let mut embed = __XlateEmbed::new(
         Some(__xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "title")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    "提案"
+                    serde_json::Value::String(("提案").to_string())
                 }
             }),
             None,
@@ -2604,12 +2618,12 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
             None,
         )),
         Some(__xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&entry, "body")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    ""
+                    serde_json::Value::String(("").to_string())
                 }
             }),
             None,
@@ -2624,26 +2638,29 @@ pub fn build_embed(entry: &Value) -> __XlateEmbed {
     embed.add_field("反対".to_string(), format!("{}", down), true);
     embed.add_field(
         "状態".to_string(),
-        format!("{}", {
+        __str_of(&{
             let __v = (__get(&entry, "status")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                "受付中"
+                serde_json::Value::String(("受付中").to_string())
             }
         }),
         true,
     );
     embed.set_footer(
         Some(__xlate_slice_str(
-            &format!("提案者: {}", {
-                let __v = (__get(&entry, "author_name")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    "メンバー"
-                }
-            }),
+            &format!(
+                "提案者: {}",
+                __str_of(&{
+                    let __v = (__get(&entry, "author_name")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("メンバー").to_string())
+                    }
+                })
+            ),
             None,
             Some(2048 as i64),
             None,
@@ -2833,10 +2850,7 @@ pub fn register_views(cog: &Value) {
     register_persistent_views(
         cog,
         "提案箱の永続ビューを登録できませんでした".to_string(),
-        vec![
-            serde_json::to_value(&(SuggestionCreateView)).unwrap(),
-            serde_json::to_value(&(SuggestionVoteView)).unwrap(),
-        ],
+        vec![SuggestionCreateView, SuggestionVoteView],
     );
 }
 

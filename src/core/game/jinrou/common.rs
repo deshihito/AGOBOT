@@ -866,20 +866,20 @@ pub fn __data_BLACK_ROLES_REIBAI() -> &'static HashSet<String> {
 }
 
 pub fn uranai_color(role: String) -> String {
-    if __data_BLACK_ROLES_URANAI().contains(&role) {
-        "黒"
+    (if __data_BLACK_ROLES_URANAI().contains(&role) {
+        "黒".to_string()
     } else {
-        "白"
-    }
+        "白".to_string()
+    })
     .to_string()
 }
 
 pub fn reibai_color(role: String) -> String {
-    if __data_BLACK_ROLES_REIBAI().contains(&role) {
-        "黒"
+    (if __data_BLACK_ROLES_REIBAI().contains(&role) {
+        "黒".to_string()
     } else {
-        "白"
-    }
+        "白".to_string()
+    })
     .to_string()
 }
 
@@ -901,23 +901,53 @@ pub fn main() {
             vec![
                 (
                     ("入狼").to_string(),
-                    serde_json::to_value(&(("end", "一般通過あごむに"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("end").to_string()),
+                            serde_json::Value::String(("一般通過あごむに").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("もくもく").to_string(),
-                    serde_json::to_value(&(("death_or_end", "一般通過あごむに"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("death_or_end").to_string()),
+                            serde_json::Value::String(("一般通過あごむに").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("ビー玉ブレイカー").to_string(),
-                    serde_json::to_value(&(("end", "一般通過あごむに"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("end").to_string()),
+                            serde_json::Value::String(("一般通過あごむに").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("タフむに").to_string(),
-                    serde_json::to_value(&(("death_or_end", "一般通過あごむに"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("death_or_end").to_string()),
+                            serde_json::Value::String(("一般通過あごむに").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("アホ").to_string(),
-                    serde_json::to_value(&(("end", ()))).unwrap(),
+                    serde_json::to_value(
+                        &((serde_json::Value::String(("end").to_string()), {
+                            let _ = (());
+                            serde_json::Value::Null
+                        })),
+                    )
+                    .unwrap(),
                 ),
             ]
             .into_iter()

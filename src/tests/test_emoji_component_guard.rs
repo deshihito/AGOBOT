@@ -2287,7 +2287,7 @@ impl ChessShogiPageOptionsEmojiTest {
     }
     pub fn test_chess_page_options_use_emoji_arg(&mut self) {
         // UNIMPLEMENTED: project import `core.game.chess.cog` has unresolved symbol(s): page_options (tests/test_emoji_component_guard.py:113:8)
-        let mut first = page_options(vec![("1", ())], 0, 2);
+        let mut first = page_options(vec![("1".to_string(), ())], 0, 2);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2295,7 +2295,7 @@ impl ChessShogiPageOptionsEmojiTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut second = page_options(vec![("2", ())], 1, 2);
+        let mut second = page_options(vec![("2".to_string(), ())], 1, 2);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2447,7 +2447,10 @@ impl SpatialControlViewEmojiTest {
         let mut selects = view
             .children
             .into_iter()
-            .filter(|child| getattr(child, "placeholder", ()))
+            .filter(|child| {
+                let _ = (getattr(child, "placeholder", ()));
+                false
+            })
             .map(|child| child)
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

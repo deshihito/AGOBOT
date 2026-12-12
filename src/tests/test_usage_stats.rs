@@ -3135,12 +3135,16 @@ impl UsageStatsHelpersTest {
         __errs
     }
     pub fn test_top_items_order_and_tiebreak(&mut self) {
-        let mut counts = HashMap::from([
-            ("b".to_string(), 5),
-            ("a".to_string(), 5),
-            ("c".to_string(), 9),
-            ("d".to_string(), 1),
-        ]);
+        let mut counts = serde_json::Value::Object(
+            vec![
+                (("b").to_string(), serde_json::to_value(&(5)).unwrap()),
+                (("a").to_string(), serde_json::to_value(&(5)).unwrap()),
+                (("c").to_string(), serde_json::to_value(&(9)).unwrap()),
+                (("d").to_string(), serde_json::to_value(&(1)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::usage_stats::usage_stats::top_items(counts, 3))
@@ -3231,7 +3235,10 @@ impl UsageStatsHelpersTest {
                 if key == "general:miq" {
                     "引用画像"
                 } else {
-                    ()
+                    {
+                        let _ = (());
+                        None
+                    }
                 }
             },
         );

@@ -841,7 +841,7 @@ impl MendouGame {
         if !(self.chain_active()) {
             return false;
         }
-        !(!(self.pass_targets(self.holder)).is_empty())
+        !(!(self.pass_targets((self.holder).unwrap())).is_empty())
     }
     pub fn pass_targets(&mut self, user_id: i64) -> Vec<i64> {
         self.players
@@ -879,7 +879,7 @@ impl MendouGame {
         {
             return false;
         }
-        if target_id == user_id || !self.players.contains(&target_id) {
+        if target_id == user_id || !self.players.contains(&(target_id)) {
             return false;
         }
         if !KINDS.contains(&declaration) {
@@ -918,7 +918,9 @@ impl MendouGame {
         if self.chain_active() && user_id == self.holder {
             return self.card.clone();
         }
-        None
+        {
+            None
+        }
     }
     pub fn pass_on(&mut self, user_id: i64, target_id: i64, declaration: String) -> bool {
         if !(self.chain_active()) || user_id != self.holder {
@@ -927,7 +929,7 @@ impl MendouGame {
         if !KINDS.contains(&declaration) {
             return false;
         }
-        if !self.pass_targets(user_id).contains(&target_id) {
+        if !self.pass_targets(user_id).contains(&(target_id)) {
             return false;
         }
         {
@@ -940,7 +942,7 @@ impl MendouGame {
     }
     pub fn accept(&mut self, user_id: i64, guess_true: bool) -> Option<Value> {
         if !(self.chain_active()) || user_id != self.holder {
-            return None;
+            return { None };
         }
         let mut truth = self.declaration == self.card;
         let mut guessed_right = guess_true == truth;

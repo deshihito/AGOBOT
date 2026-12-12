@@ -689,7 +689,7 @@ pub fn _start_run(
                     let mut profile = {
                         let __v = (cfg.profile(profile_name)).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
                             cfg.main
                         }
@@ -726,10 +726,17 @@ pub fn _start_run(
                                     let exc: String = __exc.msg.clone();
                                     state["status"] = serde_json::to_value(&("failed")).unwrap();
                                     state["result"] = serde_json::to_value(
-                                        &(HashMap::from([(
-                                            "error".to_string(),
-                                            format!("{}: {}", r#type(exc).__name__, exc),
-                                        )])),
+                                        &(serde_json::Value::Object(
+                                            vec![(
+                                                ("error").to_string(),
+                                                serde_json::to_value(
+                                                    &(format!("{}: {}", r#type(exc).__name__, exc)),
+                                                )
+                                                .unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        )),
                                     )
                                     .unwrap();
                                     None
@@ -776,7 +783,7 @@ pub fn serve(cfg: HarnessConfig, cfg_path: &PathBuf, project: &PathBuf, port: i6
         .collect(),
     );
     // UNIMPLEMENTED: class Handler: inheritance from BaseHTTPRequestHandler is not supported in v1 (code-harness/harness/ui.py:51:4)
-    let mut server = ThreadingHTTPServer(("127.0.0.1", port), Handler);
+    let mut server = ThreadingHTTPServer(("127.0.0.1".to_string(), port), Handler);
     println!(
         "AGO CODE HARNESS UI: http://127.0.0.1:{}/  (project: {}, config: {})",
         port,

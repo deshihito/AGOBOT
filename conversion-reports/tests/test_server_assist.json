@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 507,
- "full": 389,
- "partial": 66,
+ "full": 391,
+ "partial": 65,
  "unsupported": [
   {
    "src": "tests/test_server_assist.py:9:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_server_assist.py:20:0",
@@ -367,12 +361,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_server_assist.py:158:26",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_server_assist.py:172:8",

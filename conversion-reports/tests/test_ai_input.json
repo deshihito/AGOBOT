@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 151,
- "full": 128,
- "partial": 6,
+ "full": 129,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_ai_input.py:5:0",
@@ -139,12 +139,6 @@
    "node": "With",
    "rule": "py-with-zipfile",
    "reason": "zipfile.ZipFile lowered to zip::ZipArchive"
-  },
-  {
-   "src": "tests/test_ai_input.py:62:70",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

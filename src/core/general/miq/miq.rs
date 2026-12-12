@@ -8,6 +8,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -718,95 +728,233 @@ pub fn __data_MIQ_FORMATS() -> &'static Value {
             vec![
                 (
                     ("random").to_string(),
-                    serde_json::to_value(&(("ランダム", DICE))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ランダム").to_string()),
+                            serde_json::to_value(&(DICE)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("quote").to_string(),
-                    serde_json::to_value(&(("引用 (従来)", "🖼️"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("引用 (従来)").to_string()),
+                            serde_json::Value::String(("🖼️").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("manga").to_string(),
-                    serde_json::to_value(&(("漫画風", "💥"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("漫画風").to_string()),
+                            serde_json::Value::String(("💥").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("music").to_string(),
-                    serde_json::to_value(&(("音楽再生風", MUSIC))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("音楽再生風").to_string()),
+                            serde_json::to_value(&(MUSIC)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("line").to_string(),
-                    serde_json::to_value(&(("LINE風", "💬"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("LINE風").to_string()),
+                            serde_json::Value::String(("💬").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("news").to_string(),
-                    serde_json::to_value(&(("ニュース速報風", "📺"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ニュース速報風").to_string()),
+                            serde_json::Value::String(("📺").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("xpost").to_string(),
-                    serde_json::to_value(&(("X投稿風", "🐦"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("X投稿風").to_string()),
+                            serde_json::Value::String(("🐦").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("rpg").to_string(),
-                    serde_json::to_value(&(("RPG風", GAME))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("RPG風").to_string()),
+                            serde_json::to_value(&(GAME)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("blueprint").to_string(),
-                    serde_json::to_value(&(("設計図風", "📐"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("設計図風").to_string()),
+                            serde_json::Value::String(("📐").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("pixel").to_string(),
-                    serde_json::to_value(&(("レトロゲーム風", "👾"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("レトロゲーム風").to_string()),
+                            serde_json::Value::String(("👾").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("card").to_string(),
-                    serde_json::to_value(&(("トレカ風", "🎴"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("トレカ風").to_string()),
+                            serde_json::Value::String(("🎴").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("neon").to_string(),
-                    serde_json::to_value(&(("ネオン風", "🌃"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ネオン風").to_string()),
+                            serde_json::Value::String(("🌃").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("dark").to_string(),
-                    serde_json::to_value(&(("ダーク風", "🎬"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ダーク風").to_string()),
+                            serde_json::Value::String(("🎬").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("pop").to_string(),
-                    serde_json::to_value(&(("ポップ風", "💛"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ポップ風").to_string()),
+                            serde_json::Value::String(("💛").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("pastel").to_string(),
-                    serde_json::to_value(&(("パステル風", "🌸"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("パステル風").to_string()),
+                            serde_json::Value::String(("🌸").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("ticket").to_string(),
-                    serde_json::to_value(&(("チケット風", AGO_TICKET))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("チケット風").to_string()),
+                            serde_json::to_value(&(AGO_TICKET)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("note").to_string(),
-                    serde_json::to_value(&(("ノート風", "📓"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ノート風").to_string()),
+                            serde_json::Value::String(("📓").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("pair").to_string(),
-                    serde_json::to_value(&(("ペアハート風", "💞"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ペアハート風").to_string()),
+                            serde_json::Value::String(("💞").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("versus").to_string(),
-                    serde_json::to_value(&(("VS対決風", "⚔️"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("VS対決風").to_string()),
+                            serde_json::Value::String(("⚔️").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("luxury").to_string(),
-                    serde_json::to_value(&(("ゴールド縦書き風", "👑"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("ゴールド縦書き風").to_string()),
+                            serde_json::Value::String(("👑").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("tate").to_string(),
-                    serde_json::to_value(&(("和風縦書き風", "🎋"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("和風縦書き風").to_string()),
+                            serde_json::Value::String(("🎋").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("novel").to_string(),
-                    serde_json::to_value(&(("小説風", BOOK))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("小説風").to_string()),
+                            serde_json::to_value(&(BOOK)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("glass").to_string(),
-                    serde_json::to_value(&(("グラスカード風", "💠"))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("グラスカード風").to_string()),
+                            serde_json::Value::String(("💠").to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
             ]
             .into_iter()
@@ -1045,7 +1193,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
         __v
     } {
         if !(entry.is_file())
-            || !(".ttf", ".otf", ".ttc").contains(
+            || !(".ttf".to_string(), ".otf".to_string(), ".ttc".to_string()).contains(
                 &entry
                     .extension()
                     .map(|__s| format!(".{}", __s.to_string_lossy()))
@@ -1079,7 +1227,7 @@ pub fn _miq_discover_asset_fonts() -> Vec<(String, String, String)> {
             if !__v.is_empty() {
                 __v
             } else {
-                "asset"
+                "asset".to_string()
             }
         };
         discovered.push((
@@ -1101,7 +1249,7 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         .clone()
         .is_some()
     {
-        return __global__MIQ_FONTS_CACHE().lock().unwrap().clone().unwrap();
+        return (__global__MIQ_FONTS_CACHE().lock().unwrap().clone()).unwrap();
     }
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq.py:218:4)
     let mut found: Vec<(String, String, Option<String>)> = vec![];
@@ -1140,20 +1288,25 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         if _seen_paths.contains(&path) || _seen_keys.contains(&key) {
             continue;
         }
-        found.push((key, label, path));
+        found.push({
+            let __t = ((key, label, path));
+            (__t.0, __t.1, Some(__t.2))
+        });
         _seen_paths.add(path);
         _seen_keys.add(key);
     }
     if !(!(found).is_empty()) {
         let mut repo = __data__MIQ_REPO_FONT();
-        if {
-            let __v = (repo).clone();
-            if !__v.is_empty() {
-                std::path::Path::new(&repo).exists()
-            } else {
-                __v
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (repo).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(std::path::Path::new(&repo).exists())).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             {
                 __xlate_install_exc_hook();
                 let mut __try_ret_9: Option<Vec<(String, String, Option<String>)>> = None;
@@ -1162,7 +1315,14 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
                     || -> Option<Vec<(String, String, Option<String>)>> {
                         ImageFont.truetype(repo, 20);
                         if _font_covers_japanese(repo) {
-                            found.push(("hachi", "Hachi Maru Pop (リポジトリ同梱)", repo));
+                            found.push({
+                                let __t = ((
+                                    "hachi".to_string(),
+                                    ("Hachi Maru Pop (リポジトリ同梱)").to_string(),
+                                    repo,
+                                ));
+                                (__t.0, __t.1, Some(__t.2))
+                            });
                         }
                         None
                     },
@@ -1212,7 +1372,11 @@ pub fn _miq_available_fonts() -> Vec<(String, String, Option<String>)> {
         }
     }
     if !(!(found).is_empty()) {
-        found.push(("default", "Default", (_levelup_pick_font()).0));
+        found.push((
+            "default".to_string(),
+            "Default".to_string(),
+            (_levelup_pick_font()).0,
+        ));
     }
     *__global__MIQ_FONTS_CACHE().lock().unwrap() = Some(found);
     found
@@ -1248,7 +1412,10 @@ pub fn _miq_emoji_font_path() -> Option<String> {
         .clone()
         .is_some()
     {
-        return Some(__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone());
+        return {
+            let _ = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone());
+            None
+        };
     }
     *__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap() = "";
     let mut root = _MIQ_REPO_ROOT;
@@ -1259,20 +1426,23 @@ pub fn _miq_emoji_font_path() -> Option<String> {
         let mut p = if !(cand.starts_with(&"/")) {
             root.join(cand).to_string_lossy().into_owned()
         } else {
-            cand
+            cand.to_string()
         };
         if std::path::Path::new(&p).exists() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/miq/miq.py:304:12)
         }
     }
-    Some({
-        let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone();
-        if __v {
-            __v
-        } else {
-            ()
-        }
-    })
+    {
+        let _ = ({
+            let __v = (__global__MIQ_EMOJI_PATH_CACHE().lock().unwrap().clone()).clone();
+            if false {
+                __v
+            } else {
+                ()
+            }
+        });
+        None
+    }
 }
 
 pub fn _miq_font_cmap(path: String) -> Option<Value> {
@@ -1337,7 +1507,10 @@ pub fn _miq_font_cmap(path: String) -> Option<Value> {
         }
     }
     _MIQ_FONT_CMAP_CACHE[path] = serde_json::to_value(&(cmap)).unwrap();
-    Some(cmap)
+    {
+        let _ = (cmap);
+        None
+    }
 }
 
 pub fn _miq_font_has_char(path: String, ch: String) -> bool {
@@ -1412,7 +1585,7 @@ pub fn _miq_is_emoji_unit(unit: String, emoji_path: Option<String>) -> bool {
     if o < 8192 && !"©®".contains(&__xlate_str_index(&bases, 0 as i64)) {
         return false;
     }
-    _miq_font_has_char(emoji_path, __xlate_str_index(&bases, 0 as i64))
+    _miq_font_has_char((emoji_path).unwrap(), __xlate_str_index(&bases, 0 as i64))
 }
 
 pub fn _miq_fallback_fonts(primary_path: Option<String>, size: i64) -> Vec<String> {
@@ -1586,14 +1759,14 @@ pub fn __data__MIQ_CUSTOM_EMOJI() -> &'static __XlatePattern {
 }
 
 pub fn _miq_clean_text(text: Option<String>) -> String {
-    text = __data__MIQ_CUSTOM_EMOJI().sub(&"", &{
+    text = Some(__data__MIQ_CUSTOM_EMOJI().sub(&"", &{
         let __v = (text).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
-    });
+    }));
     {
         __xlate_install_exc_hook();
         let mut __try_ret_27: Option<String> = None;
@@ -1644,16 +1817,16 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
         }
     }
     let mut out: Vec<String> = vec![];
-    for ch in text.chars().map(|__c| __c.to_string()) {
+    for ch in text.into_iter() {
         let mut o = __xlate_ord(&ch);
-        if ch.as_str() == "\n" {
-            out.push(ch.clone());
-        } else if ch.as_str() == "\t" || o < 32 {
-            out.push(" ".to_string());
+        if ch == "\n" {
+            out.push(ch);
+        } else if ch == "\t" || o < 32 {
+            out.push((" ").to_string());
         } else if (8203, 65279).contains(&o) {
             continue;
         } else {
-            out.push(ch.clone());
+            out.push(ch);
         }
     }
     let mut cleaned = __XlatePattern::new(&"\\n{3,}")
@@ -1716,7 +1889,7 @@ pub fn render_miq_png(
         false,
         false,
         false,
-        None,
+        { None },
         "bw".to_string(),
     )[0 as usize];
     let mut buf = __XlateBytesIO::new(Vec::new());
@@ -1847,7 +2020,7 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
     if user_id.is_none() {
         return false;
     }
-    miq_get_prefs(user_id)["refuse"]
+    miq_get_prefs((user_id).unwrap())["refuse"]
 }
 
 // UNIMPLEMENTED: function `miq_save_prefs` has unannotated parameter(s): prefs (core/general/miq/miq.py:1076:0)
@@ -1907,25 +2080,25 @@ pub fn main() {
         let mut _MIQ_REPO_ROOT = _miq_repo_root();
         let mut _MIQ_FONT_DEFS = (
             (
-                "mplus",
-                "M PLUS Rounded 1c",
+                "mplus".to_string(),
+                ("M PLUS Rounded 1c").to_string(),
                 (
                     {
                         let __v = (std::env::var(&"MIQ_FONT_MPLUS").ok()).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
-                            ""
+                            "".to_string()
                         }
                     },
                     _miq_af("MPLUSRounded1c-Medium.ttf".to_string()),
                     _miq_af("MPLUSRounded1c-Regular.ttf".to_string()),
                     _miq_af("MPLUSRounded1c-Bold.ttf".to_string()),
                     _miq_af("mplus.ttf".to_string()),
-                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf",
-                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf",
-                    "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf",
-                    "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
+                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Medium.ttf".to_string(),
+                    "/usr/share/fonts/truetype/mplus/MPLUSRounded1c-Regular.ttf".to_string(),
+                    "/usr/share/fonts/truetype/google-fonts/MPLUSRounded1c-Medium.ttf".to_string(),
+                    "C:/Windows/Fonts/MPLUSRounded1c-Medium.ttf".to_string(),
                     __xlate_expandvars(
                         &"%LOCALAPPDATA%/Microsoft/Windows/Fonts/MPLUSRounded1c-Medium.ttf",
                     ),
@@ -1933,77 +2106,81 @@ pub fn main() {
                 ),
             ),
             (
-                "notosans",
-                "Noto Sans JP",
+                "notosans".to_string(),
+                ("Noto Sans JP").to_string(),
                 (
                     {
                         let __v = (std::env::var(&"MIQ_FONT_NOTOSANS").ok()).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
-                            ""
+                            "".to_string()
                         }
                     },
                     _miq_af("NotoSansJP-Regular.ttf".to_string()),
                     _miq_af("NotoSansJP-Medium.ttf".to_string()),
                     _miq_af("NotoSansJP[wght].ttf".to_string()),
-                    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-                    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-                    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
-                    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
-                    "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf",
+                    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf".to_string(),
                 ),
             ),
             (
-                "notoserif",
-                "Noto Serif JP",
+                "notoserif".to_string(),
+                ("Noto Serif JP").to_string(),
                 (
                     {
                         let __v = (std::env::var(&"MIQ_FONT_NOTOSERIF").ok()).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
-                            ""
+                            "".to_string()
                         }
                     },
                     _miq_af("NotoSerifJP-Regular.ttf".to_string()),
                     _miq_af("NotoSerifJP-Medium.ttf".to_string()),
                     _miq_af("NotoSerifJP[wght].ttf".to_string()),
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-                    "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc",
-                    "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc",
-                    "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf",
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc".to_string(),
+                    "/usr/share/fonts/truetype/noto/NotoSerifCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc".to_string(),
+                    "/usr/share/fonts/opentype/noto/NotoSerifCJKjp-Regular.otf".to_string(),
                 ),
             ),
             (
-                "yugothic",
-                "游ゴシック",
+                "yugothic".to_string(),
+                "游ゴシック".to_string(),
                 (
-                    "C:/Windows/Fonts/YuGothM.ttc",
-                    "C:/Windows/Fonts/YuGothR.ttc",
-                    "/System/Library/Fonts/Supplemental/YuGothic.ttc",
+                    "C:/Windows/Fonts/YuGothM.ttc".to_string(),
+                    "C:/Windows/Fonts/YuGothR.ttc".to_string(),
+                    "/System/Library/Fonts/Supplemental/YuGothic.ttc".to_string(),
                 ),
             ),
-            ("meiryo", "メイリオ", ("C:/Windows/Fonts/meiryo.ttc",)),
             (
-                "hiragino",
-                "ヒラギノ角ゴ",
+                "meiryo".to_string(),
+                "メイリオ".to_string(),
+                ("C:/Windows/Fonts/meiryo.ttc".to_string(),),
+            ),
+            (
+                "hiragino".to_string(),
+                "ヒラギノ角ゴ".to_string(),
                 (
-                    "/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc",
-                    "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc",
+                    ("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc").to_string(),
+                    ("/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc").to_string(),
                 ),
             ),
             (
-                "hachi",
-                "Hachi Maru Pop (リポジトリ同梱)",
+                "hachi".to_string(),
+                ("Hachi Maru Pop (リポジトリ同梱)").to_string(),
                 (
                     {
                         let __v = (std::env::var(&"MIQ_FONT_HACHI").ok()).clone();
                         if __v.is_some() {
-                            __v
+                            __v.unwrap()
                         } else {
-                            ""
+                            "".to_string()
                         }
                     },
                     __data__MIQ_REPO_FONT(),
@@ -2015,7 +2192,7 @@ pub fn main() {
         let mut MIQ_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"MIQ_DATA_PATH").ok()).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 _MIQ_REPO_ROOT.join("data").join("miq.json")
             }

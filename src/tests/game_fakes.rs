@@ -2132,21 +2132,47 @@ impl FakeMessage {
         __this.content = Some(content);
         __this.embeds = Some(
             serde_json::to_value(
-                &({
-                    let __v = (embeds).clone();
-                    if __truthy(&__v) {
-                        __v
-                    } else {
-                        vec![]
+                &(({
+                    let __v = ({
+                        let __v = (embeds).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
                     }
+                    __items.into_iter()
                 }
-                .into_iter()
-                .collect::<Vec<_>>()
-                    + (if __truthy(&embed) {
+                .collect::<Vec<_>>())
+                .iter()
+                .cloned()
+                .chain(
+                    (if __truthy(&(embed)) {
                         vec![embed]
                     } else {
-                        vec![]
-                    })),
+                        {
+                            let __src: Vec<String> = (vec![]);
+                            __src
+                                .into_iter()
+                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                .collect::<Vec<Value>>()
+                        }
+                    })
+                    .iter()
+                    .cloned(),
+                )
+                .collect::<Vec<_>>()),
             )
             .unwrap(),
         );
@@ -2155,14 +2181,23 @@ impl FakeMessage {
         __this.edits = vec![];
         __this
     }
-    // UNIMPLEMENTED: return type of `embed` cannot be determined uniquely from its return statements (tests/game_fakes.py:56:4)
+    pub fn embed(&mut self) -> Option<Value> {
+        if (self.embeds).is_some() {
+            Some(self.embeds[0 as usize])
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }
+    }
     pub fn text(&mut self) -> String {
         let mut parts = vec![{
             let __v = (self.content).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         }];
         for e in self.embeds.into_iter() {
@@ -2176,7 +2211,12 @@ impl FakeMessage {
                 .collect::<Vec<_>>();
         }
         parts += _view_texts(self.view);
-        parts.into_iter().filter(|p| p).map(|p| p).join(" ")
+        parts
+            .iter()
+            .cloned()
+            .filter(|p| __truthy(&(p)))
+            .map(|p| p)
+            .join(" ")
     }
     pub async fn delete(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.deleted = true;
@@ -2203,17 +2243,23 @@ impl FakeMessage {
             self.embeds = Some(
                 serde_json::to_value(
                     &(if __truthy(
-                        &kwargs
+                        &(kwargs
                             .get("embed")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
-                            .clone(),
+                            .clone()),
                     ) {
                         vec![kwargs
                             .get("embed")
                             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
                             .clone()]
                     } else {
-                        vec![]
+                        {
+                            let __src: Vec<String> = (vec![]);
+                            __src
+                                .into_iter()
+                                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                                .collect::<Vec<Value>>()
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2264,7 +2310,17 @@ impl FakeGuild {
         );
         __this
     }
-    // UNIMPLEMENTED: return type of `members` cannot be determined uniquely from its return statements (tests/game_fakes.py:108:4)
+    pub fn members(&mut self) -> Vec<Value> {
+        self._members
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
+    }
     pub fn get_member<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `get_member` has unannotated parameter `user_id`")
     }
@@ -2321,7 +2377,7 @@ impl FakeMember {
                 &(self
                     .roles
                     .into_iter()
-                    .filter(|r| !roles.contains(&r))
+                    .filter(|r| !roles.contains(&(r)))
                     .map(|r| r)
                     .collect::<Vec<_>>()),
             )
@@ -2557,16 +2613,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

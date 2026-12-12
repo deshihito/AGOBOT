@@ -4,8 +4,6 @@
 //! - パネル系ビューは PanelLayoutView で包める（embed() を持つ）
 //! - グロチャ切替ビューはネイティブ LayoutView
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -2483,10 +2481,20 @@ impl PanelWrapTest {
             __XlateNamespace::new(vec![]),
             1,
             __XlateNamespace::new(vec![]),
-            vec![HashMap::from([
-                ("title".to_string(), "曲"),
-                ("url".to_string(), "https://example.com"),
-            ])],
+            vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&("曲")).unwrap(),
+                    ),
+                    (
+                        ("url").to_string(),
+                        serde_json::to_value(&("https://example.com")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
             embed,
         );
         let mut wrapper = wrap_panel_view(view);
@@ -2609,16 +2617,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

@@ -2,22 +2,10 @@
  "source": "core/general/circulation/worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 608,
- "full": 573,
- "partial": 28,
+ "total": 602,
+ "full": 571,
+ "partial": 26,
  "unsupported": [
-  {
-   "src": "core/general/circulation/worldbox_economy.py:82:80",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/circulation/worldbox_economy.py:84:82",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
   {
    "src": "core/general/circulation/worldbox_economy.py:149:12",
    "node": "MethodCall",

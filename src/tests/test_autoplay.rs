@@ -2431,7 +2431,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.hub` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_autoplay.py:11:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::game_fakes::FakeChannel;
 pub use crate::tests::game_fakes::FakeGuild;
@@ -2643,8 +2643,21 @@ impl ChooseActionTest {
         );
     }
     pub async fn test_endpoint_is_configurable(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((crate::core::game::hub::autoplay::d1_endpoint()).to_string()),
+            __XlatePyVal::Str(
+                ({
+                    let __v = (std::env::var(&"D1_ENDPOINT").ok()).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        crate::core::game::hub::autoplay::DEFAULT_D1_ENDPOINT
+                    }
+                })
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:74:8)
     }
@@ -2747,7 +2760,11 @@ impl TakeIdleTurnTest {
     }
     pub async fn asyncSetUp(&mut self) {
         use_temp_settings(self);
-        self.channel = FakeChannel::new(1, FakeGuild::new(1), "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(1)).unwrap(),
+            FakeGuild::new(1),
+            "game".to_string(),
+        );
     }
     pub async fn test_posts_notice(&mut self) {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:90:8)
@@ -2904,11 +2921,20 @@ impl JinrouAutoplayTest {
     pub async fn asyncSetUp(&mut self) {
         use_temp_settings(self);
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.players = (1..5)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
         self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         let mut p = todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)");
@@ -2921,10 +2947,10 @@ impl JinrouAutoplayTest {
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
         game.alive_players = self.players.iter().cloned().collect::<Vec<_>>();
         game.roles = HashMap::from([
-            (1, "人狼"),
-            (2, "騎士"),
-            (3, "一般通過あごむに"),
-            (4, "あごむに破道砲"),
+            (1, ("人狼").to_string()),
+            (2, ("騎士").to_string()),
+            (3, ("一般通過あごむに").to_string()),
+            (4, ("あごむに破道砲").to_string()),
         ]);
         game.day_count = 3;
         self.game = Some(serde_json::to_value(&(game)).unwrap());
@@ -2949,10 +2975,11 @@ impl JinrouAutoplayTest {
         );
     }
     pub async fn test_vote_falls_back_to_skip_and_uses_d1_answer(&mut self) {
-        self.game.voted_count = HashMap::from([(1, "skip"), (2, "skip")]);
+        self.game.voted_count =
+            HashMap::from([(1, ("skip").to_string()), (2, ("skip").to_string())]);
         let mut answers = iter(vec![
             __xlate_index(&self.players, 0 as i64).display_name,
-            "わからない".to_string(),
+            "わからない",
         ]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_autoplay.py:182:8)
         todo!(

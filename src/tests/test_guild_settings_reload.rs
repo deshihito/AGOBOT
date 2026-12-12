@@ -2276,7 +2276,7 @@ impl ReloadTest {
             .into_iter()
             .collect(),
         ));
-        store.reload_interval = 3600;
+        store.reload_interval = ((3600) as f64);
         (store.ensure_loaded()).await;
         (store.ensure_loaded()).await;
         __xlate_assert_eq(
@@ -2325,7 +2325,7 @@ impl ReloadTest {
             None,
         );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_guild_settings_reload.py:61:8)
-        store.reload_interval = 0;
+        store.reload_interval = ((0) as f64);
         (store.ensure_loaded()).await;
         __xlate_assert_true(
             __xlate_py_from_json(
@@ -2369,7 +2369,7 @@ impl ReloadTest {
             .collect(),
         ));
         (store.ensure_loaded()).await;
-        store.reload_interval = 0;
+        store.reload_interval = ((0) as f64);
         kv.fail_loads = true;
         (store.ensure_loaded()).await;
         __xlate_assert_eq(
@@ -2384,7 +2384,7 @@ impl ReloadTest {
     }
     pub async fn test_update_still_saves_after_change(&mut self) {
         let (mut store, mut kv) = self.make_store(());
-        store.reload_interval = 0;
+        store.reload_interval = ((0) as f64);
         (store.update(
             456,
             "assist_invites".to_string(),
@@ -2453,7 +2453,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

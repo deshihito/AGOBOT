@@ -1105,7 +1105,7 @@ impl Game2048 {
         };
         __this.rng = {
             let __v = (rng).clone();
-            if __v {
+            if true {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -1113,7 +1113,7 @@ impl Game2048 {
         };
         __this.board = Some(
             serde_json::to_value(
-                &(if __truthy(&board) {
+                &(if __truthy(&(board)) {
                     {
                         let __v = (board);
                         let mut __items: Vec<Value> = Vec::new();
@@ -1132,20 +1132,26 @@ impl Game2048 {
                     .map(|row| __xlate_slice_value(&row, None, None, None))
                     .collect::<Vec<_>>()
                 } else {
-                    (0..SIZE)
-                        .collect::<Vec<i64>>()
-                        .iter()
-                        .map(|_| {
-                            let __seq = (vec![0]);
-                            let __n = (SIZE).max(0) as usize;
-                            __seq
-                                .iter()
-                                .cloned()
-                                .cycle()
-                                .take(__seq.len() * __n)
-                                .collect::<Vec<_>>()
-                        })
-                        .collect::<Vec<_>>()
+                    {
+                        let __src: Vec<Vec<i64>> = ((0..SIZE)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .map(|_| {
+                                let __seq = (vec![0]);
+                                let __n = (SIZE).max(0) as usize;
+                                __seq
+                                    .iter()
+                                    .cloned()
+                                    .cycle()
+                                    .take(__seq.len() * __n)
+                                    .collect::<Vec<_>>()
+                            })
+                            .collect::<Vec<_>>());
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<Vec<Value>>()
+                    }
                 }),
             )
             .unwrap(),
@@ -1282,7 +1288,7 @@ impl Game2048 {
     pub fn text(&mut self) -> String {
         let mut rows: Vec<String> = Vec::new();
         for row in self.board.into_iter() {
-            rows.push(row.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>5` on a value whose type is not statically known is unsupported")) } else { "    ·" }).join(" "));
+            rows.push(row.into_iter().map(|v| if v { format!("{}", todo!("UNIMPLEMENTED: f-string format spec `>5` on a value whose type is not statically known is unsupported")) } else { ("    ·").to_string() }).join(" "));
         }
         rows.join("\n")
     }

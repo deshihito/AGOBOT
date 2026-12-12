@@ -2773,14 +2773,14 @@ pub fn install_discord_localization() {
     // UNIMPLEMENTED: import `discord` has no Rust mapping (core/support/localization/cog.py:27:4)
     // UNIMPLEMENTED: import `discord.abc` has no Rust mapping (core/support/localization/cog.py:28:4)
     let mut targets = (
-        (discord.abc.Messageable, "send"),
-        (discord.InteractionResponse, "send_message"),
-        (discord.InteractionResponse, "edit_message"),
-        (discord.InteractionResponse, "send_modal"),
-        (discord.Webhook, "send"),
-        (discord.Webhook, "edit_message"),
-        (discord.Message, "edit"),
-        (discord.Interaction, "edit_original_response"),
+        (discord.abc.Messageable, "send".to_string()),
+        (discord.InteractionResponse, "send_message".to_string()),
+        (discord.InteractionResponse, "edit_message".to_string()),
+        (discord.InteractionResponse, "send_modal".to_string()),
+        (discord.Webhook, "send".to_string()),
+        (discord.Webhook, "edit_message".to_string()),
+        (discord.Message, "edit".to_string()),
+        (discord.Interaction, "edit_original_response".to_string()),
     );
     for (cls, method_name) in targets {
         let mut original = getattr(cls, method_name, ());
@@ -3086,10 +3086,14 @@ impl LocalizationCog {
                 );
             }
         }
-        None
+        {
+            None
+        }
     }
     pub async fn set_locale(&self, guild_id: i64, locale: String) -> String {
-        locale = crate::core::support::localization::localization::normalize_locale(locale);
+        locale = crate::core::support::localization::localization::normalize_locale(
+            &(serde_json::to_value(&(locale)).unwrap()),
+        );
         ((_get_store())().update(
             guild_id,
             crate::core::support::localization::localization::LANGUAGE_SECTION,

@@ -2,9 +2,9 @@
  "source": "core/vc/rec/pitch.py",
  "from": "python",
  "to": "rust",
- "total": 207,
- "full": 168,
- "partial": 13,
+ "total": 204,
+ "full": 165,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/vc/rec/pitch.py:9:0",
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink"
-  },
-  {
-   "src": "core/vc/rec/pitch.py:41:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `math.log2` has no rule"
   },
   {
    "src": "core/vc/rec/pitch.py:51:17",

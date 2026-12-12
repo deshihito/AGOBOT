@@ -2229,7 +2229,7 @@ impl SokuNukeRtaFixTest {
             vec![(
                 ("records").to_string(),
                 serde_json::to_value(
-                    &(vec![(serde_json::Value::Object(
+                    &(vec![serde_json::Value::Object(
                         vec![
                             (
                                 ("user_id").to_string(),
@@ -2242,8 +2242,7 @@ impl SokuNukeRtaFixTest {
                         ]
                         .into_iter()
                         .collect(),
-                    ))
-                    .clone()]),
+                    )]),
                 )
                 .unwrap(),
             )]

@@ -1,5 +1,10 @@
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1751,7 +1756,13 @@ impl PlaylistsMixin {
                 .collect(),
             ));
         }
-        tracks
+        {
+            let __src: Vec<Value> = (tracks);
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<Vec<String>>()
+        }
     }
     pub fn _server_playlist_key(guild_id: i64, name: String) -> String {
         format!("{}:{}", guild_id, name)

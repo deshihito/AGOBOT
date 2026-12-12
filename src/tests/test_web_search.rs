@@ -1,7 +1,5 @@
 //! core/general/web_search.py の SSRF 防御（IP/ポート/リダイレクト/サイズ）のテスト。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
@@ -388,6 +386,27 @@ fn __xlate_bytes_decode(__b: &[u8]) -> String {
             "UnicodeDecodeError",
             format!("'utf-8' codec can't decode bytes: {}", __e),
         ),
+    }
+}
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
     }
 }
 fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
@@ -2785,15 +2804,24 @@ impl UrlValidationTest {
     }
     pub fn test_rejects_private_loopback_link_local_and_unsafe_urls(&mut self) {
         let mut cases = vec![
-            ("http://127.0.0.1/", "127.0.0.1"),
+            ("http://127.0.0.1/".to_string(), "127.0.0.1".to_string()),
             (
-                "http://169.254.169.254/latest/meta-data/",
-                "169.254.169.254",
+                "http://169.254.169.254/latest/meta-data/".to_string(),
+                "169.254.169.254".to_string(),
             ),
-            ("http://[::1]/", "::1"),
-            ("http://example.com:8080/", "93.184.216.34"),
-            ("http://user:pass@example.com/", "93.184.216.34"),
-            ("file:///etc/passwd", "93.184.216.34"),
+            ("http://[::1]/".to_string(), "::1".to_string()),
+            (
+                "http://example.com:8080/".to_string(),
+                "93.184.216.34".to_string(),
+            ),
+            (
+                "http://user:pass@example.com/".to_string(),
+                "93.184.216.34".to_string(),
+            ),
+            (
+                "file:///etc/passwd".to_string(),
+                "93.184.216.34".to_string(),
+            ),
         ];
         for (url, address) in cases {
             // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:88:12)
@@ -2802,9 +2830,9 @@ impl UrlValidationTest {
     pub fn test_allows_public_http_and_https_on_default_ports(&mut self) {
         for url in {
             let __t = ((
-                "http://example.com/",
-                "https://example.com/",
-                "https://example.com:443/",
+                "http://example.com/".to_string(),
+                "https://example.com/".to_string(),
+                "https://example.com:443/".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
@@ -2928,10 +2956,8 @@ impl RedirectTest {
     }
     // UNIMPLEMENTED: function `_resolver` has unannotated parameter(s): host (tests/test_web_search.py:105:4)
     pub async fn test_redirect_to_private_is_rejected_before_second_request(&mut self) {
-        let mut session = FakeSession::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(FakeResponse::new())).unwrap()]))
-                .unwrap(),
-        );
+        let mut session =
+            FakeSession::new(serde_json::to_value(&(vec![FakeResponse::new()])).unwrap());
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:120:8)
         __xlate_assert_eq(
             __XlatePyVal::Int(((session.requested).len() as i64) as i128),
@@ -2955,13 +2981,7 @@ impl RedirectTest {
     }
     pub async fn test_public_relative_redirect_is_followed(&mut self) {
         let mut session = FakeSession::new(
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(FakeResponse::new())).unwrap(),
-                    serde_json::to_value(&(FakeResponse::new())).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![FakeResponse::new(), FakeResponse::new()])).unwrap(),
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_web_search.py:140:8)
         todo!(
@@ -3004,27 +3024,31 @@ impl RedirectTest {
     pub async fn test_oversized_body_is_rejected(&mut self) {
         let mut session = FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(FakeResponse::new(
-                        200,
-                        HashMap::from([("Content-Type".to_string(), "text/html")]),
-                        "https://example.com/",
-                        {
-                            let __seq = (vec![120u8]);
-                            let __n = (crate::core::general::web_search::MAX_BODY_BYTES + 1).max(0)
-                                as usize;
-                            __seq
-                                .iter()
-                                .cloned()
-                                .cycle()
-                                .take(__seq.len() * __n)
-                                .collect::<Vec<_>>()
-                        },
-                        (),
-                        crate::core::general::web_search::MAX_BODY_BYTES + 1,
-                    )),
-                )
-                .unwrap()]),
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("Content-Type").to_string(),
+                            serde_json::to_value(&("text/html")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    "https://example.com/",
+                    {
+                        let __seq = (vec![120u8]);
+                        let __n =
+                            (crate::core::general::web_search::MAX_BODY_BYTES + 1).max(0) as usize;
+                        __seq
+                            .iter()
+                            .cloned()
+                            .cycle()
+                            .take(__seq.len() * __n)
+                            .collect::<Vec<_>>()
+                    },
+                    (),
+                    crate::core::general::web_search::MAX_BODY_BYTES + 1,
+                )]),
             )
             .unwrap(),
         );
@@ -3033,24 +3057,28 @@ impl RedirectTest {
     pub async fn test_partial_chunks_are_read_to_eof(&mut self) {
         let mut session = FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(FakeResponse::new(
-                        200,
-                        HashMap::from([("Content-Type".to_string(), "text/html")]),
-                        "https://example.com/",
-                        Vec::<u8>::new(),
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("Content-Type").to_string(),
+                            serde_json::to_value(&("text/html")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    "https://example.com/",
+                    Vec::<u8>::new(),
+                    vec![
+                        vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8],
+                        vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8],
                         vec![
-                            vec![60u8, 104u8, 116u8, 109u8, 108u8, 62u8],
-                            vec![60u8, 98u8, 111u8, 100u8, 121u8, 62u8, 111u8, 107u8],
-                            vec![
-                                60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8,
-                                116u8, 109u8, 108u8, 62u8,
-                            ],
+                            60u8, 47u8, 98u8, 111u8, 100u8, 121u8, 62u8, 60u8, 47u8, 104u8, 116u8,
+                            109u8, 108u8, 62u8,
                         ],
-                        (),
-                    )),
-                )
-                .unwrap()]),
+                    ],
+                    (),
+                )]),
             )
             .unwrap(),
         );
@@ -3066,38 +3094,42 @@ impl RedirectTest {
         let mut half = __floordiv(crate::core::general::web_search::MAX_BODY_BYTES, 2) + 1;
         let mut session = FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(FakeResponse::new(
-                        200,
-                        HashMap::from([("Content-Type".to_string(), "text/html")]),
-                        "https://example.com/",
-                        Vec::<u8>::new(),
-                        vec![
-                            {
-                                let __seq = (vec![120u8]);
-                                let __n = (half).max(0) as usize;
-                                __seq
-                                    .iter()
-                                    .cloned()
-                                    .cycle()
-                                    .take(__seq.len() * __n)
-                                    .collect::<Vec<_>>()
-                            },
-                            {
-                                let __seq = (vec![120u8]);
-                                let __n = (half).max(0) as usize;
-                                __seq
-                                    .iter()
-                                    .cloned()
-                                    .cycle()
-                                    .take(__seq.len() * __n)
-                                    .collect::<Vec<_>>()
-                            },
-                        ],
-                        (),
-                    )),
-                )
-                .unwrap()]),
+                &(vec![FakeResponse::new(
+                    200,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("Content-Type").to_string(),
+                            serde_json::to_value(&("text/html")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                    "https://example.com/",
+                    Vec::<u8>::new(),
+                    vec![
+                        {
+                            let __seq = (vec![120u8]);
+                            let __n = (half).max(0) as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        },
+                        {
+                            let __seq = (vec![120u8]);
+                            let __n = (half).max(0) as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        },
+                    ],
+                    (),
+                )]),
             )
             .unwrap(),
         );

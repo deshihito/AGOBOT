@@ -16,8 +16,6 @@
 //!
 //! を13ストア分確認する。
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -2682,7 +2680,7 @@ impl DataPathsHelperTest {
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
                 None => __XlatePyVal::Null,
             },
@@ -2694,7 +2692,7 @@ impl DataPathsHelperTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) {
                 Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
                 None => __XlatePyVal::Null,
             },
@@ -2712,8 +2710,8 @@ impl DataPathsHelperTest {
         let tmp = __td_5.name();
         {
             let __v = match &(crate::core::support::data_paths::load_migrated(
-                &std::path::PathBuf::from(tmp).join("a.json"),
-                &std::path::PathBuf::from(tmp).join("b.json"),
+                &(std::path::PathBuf::from(tmp).join("a.json")),
+                &(std::path::PathBuf::from(tmp).join("b.json")),
                 true,
             )) {
                 Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
@@ -2736,7 +2734,7 @@ impl DataPathsHelperTest {
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
                 None => __XlatePyVal::Null,
             },
@@ -2748,7 +2746,7 @@ impl DataPathsHelperTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) {
                 Some(__pyv_12) => __xlate_py_from_json((__pyv_12)),
                 None => __XlatePyVal::Null,
             },
@@ -2769,7 +2767,7 @@ impl DataPathsHelperTest {
         std::fs::write(&canon, &"{\"x\": 1}").unwrap();
         std::fs::write(&stray, &"{\"x\": 2}").unwrap();
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, true)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             },
@@ -2781,7 +2779,7 @@ impl DataPathsHelperTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) {
                 Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
                 None => __XlatePyVal::Null,
             },
@@ -2811,7 +2809,7 @@ impl DataPathsHelperTest {
         std::fs::write(&stray, &"{\"pool\": 100000, \"treasury\": 50000}").unwrap();
         std::fs::write(&canon, &"{\"pool\": 5000, \"treasury\": 1200}").unwrap();
         __xlate_assert_eq(
-            match &(crate::core::support::data_paths::load_migrated(&canon, &stray, false)) {
+            match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) {
                 Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
                 None => __XlatePyVal::Null,
             },
@@ -2850,8 +2848,8 @@ impl DataPathsHelperTest {
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
                     let __ut_res_25 = __xlate_catch(|| {
-                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
-                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
+                        crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
+                        crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                     });
                     let __ut_records_26 = __xlate_log_capture_end();
                     let logs = __xlate_check_logs(
@@ -2870,7 +2868,7 @@ impl DataPathsHelperTest {
                     );
                     __xlate_log_capture_begin(Some(data_paths.logger.name.clone()), 30i64);
                     let __ut_res_27 = __xlate_catch(|| {
-                        crate::core::support::data_paths::load_migrated(&canon, &stray, false);
+                        crate::core::support::data_paths::load_migrated(&(canon), &(stray), false);
                     });
                     let __ut_records_28 = __xlate_log_capture_end();
                     let _ = __xlate_check_logs(
@@ -2967,7 +2965,7 @@ impl DataPathsHelperTest {
             .into_iter()
             .collect(),
         );
-        let mut merged = crate::core::support::data_paths::fill_merge(&canon, &stray);
+        let mut merged = crate::core::support::data_paths::fill_merge(&(canon), &(stray));
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(((merged)
@@ -3117,32 +3115,49 @@ impl ZetaMigrationTest {
     pub fn test_both_paths_canonical_wins(&mut self) {
         self.write(
             self.stray,
-            HashMap::from([(
-                "111".to_string(),
-                vec![{
-                    let _ = &self;
-                    ZetaMigrationTest::_entry("aaa", "Stray")
-                }],
-            )]),
+            serde_json::Value::Object(
+                vec![(
+                    ("111").to_string(),
+                    serde_json::to_value(
+                        &(vec![{
+                            let _ = &self;
+                            ZetaMigrationTest::_entry("aaa", "Stray")
+                        }]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         );
         self.write(
             self.canon,
-            HashMap::from([
-                (
-                    "111".to_string(),
-                    vec![{
-                        let _ = &self;
-                        ZetaMigrationTest::_entry("bbb", "Canon")
-                    }],
-                ),
-                (
-                    "222".to_string(),
-                    vec![{
-                        let _ = &self;
-                        ZetaMigrationTest::_entry("ccc", "Canon2")
-                    }],
-                ),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("111").to_string(),
+                        serde_json::to_value(
+                            &(vec![{
+                                let _ = &self;
+                                ZetaMigrationTest::_entry("bbb", "Canon")
+                            }]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("222").to_string(),
+                        serde_json::to_value(
+                            &(vec![{
+                                let _ = &self;
+                                ZetaMigrationTest::_entry("ccc", "Canon2")
+                            }]),
+                        )
+                        .unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         todo!(
@@ -3155,13 +3170,20 @@ impl ZetaMigrationTest {
     pub fn test_stray_only_is_loaded(&mut self) {
         self.write(
             self.stray,
-            HashMap::from([(
-                "111".to_string(),
-                vec![{
-                    let _ = &self;
-                    ZetaMigrationTest::_entry("aaa", "Stray")
-                }],
-            )]),
+            serde_json::Value::Object(
+                vec![(
+                    ("111").to_string(),
+                    serde_json::to_value(
+                        &(vec![{
+                            let _ = &self;
+                            ZetaMigrationTest::_entry("aaa", "Stray")
+                        }]),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
         todo!(
@@ -3187,21 +3209,65 @@ pub fn main() {
                 .into_owned();
         };
         let mut STORES = vec![
-            (items, "items.json", "ITEMS_DATA_PATH"),
-            (market, "market.json", "MARKET_DATA_PATH"),
-            (economy_pool, "economy_pool.json", "ECONOMY_POOL_DATA_PATH"),
-            (gambling, "gambling.json", "GAMBLING_DATA_PATH"),
-            (elo, "elo_ratings.json", "ELO_RATINGS_PATH"),
-            (game_records, "game_records.json", "GAME_RECORDS_PATH"),
-            (game_restore, "game_restore.json", "GAME_RESTORE_DATA_PATH"),
-            (lottery, "lottery.json", "LOTTERY_DATA_PATH"),
-            (mining, "mining.json", "MINING_DATA_PATH"),
-            (prison, "prison.json", "PRISON_DATA_PATH"),
-            (usage_stats, "usage_stats.json", "USAGE_STATS_PATH"),
+            (
+                items,
+                "items.json".to_string(),
+                "ITEMS_DATA_PATH".to_string(),
+            ),
+            (
+                market,
+                "market.json".to_string(),
+                "MARKET_DATA_PATH".to_string(),
+            ),
+            (
+                economy_pool,
+                "economy_pool.json".to_string(),
+                "ECONOMY_POOL_DATA_PATH".to_string(),
+            ),
+            (
+                gambling,
+                "gambling.json".to_string(),
+                "GAMBLING_DATA_PATH".to_string(),
+            ),
+            (
+                elo,
+                "elo_ratings.json".to_string(),
+                "ELO_RATINGS_PATH".to_string(),
+            ),
+            (
+                game_records,
+                "game_records.json".to_string(),
+                "GAME_RECORDS_PATH".to_string(),
+            ),
+            (
+                game_restore,
+                "game_restore.json".to_string(),
+                "GAME_RESTORE_DATA_PATH".to_string(),
+            ),
+            (
+                lottery,
+                "lottery.json".to_string(),
+                "LOTTERY_DATA_PATH".to_string(),
+            ),
+            (
+                mining,
+                "mining.json".to_string(),
+                "MINING_DATA_PATH".to_string(),
+            ),
+            (
+                prison,
+                "prison.json".to_string(),
+                "PRISON_DATA_PATH".to_string(),
+            ),
+            (
+                usage_stats,
+                "usage_stats.json".to_string(),
+                "USAGE_STATS_PATH".to_string(),
+            ),
             (
                 voice_restore,
-                "voice_restore.json",
-                "VOICE_RESTORE_DATA_PATH",
+                "voice_restore.json".to_string(),
+                "VOICE_RESTORE_DATA_PATH".to_string(),
             ),
         ];
         let mut ALL_ENV_NAMES = STORES

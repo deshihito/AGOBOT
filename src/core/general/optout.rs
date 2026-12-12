@@ -13,13 +13,11 @@
 //! 保存は他の個人設定（翻訳・AIモデル）と同じ KVStore 方式:
 //! 読み取りは load_local からの同期参照、書き込みは set。
 
-use std::collections::HashMap;
-
 // from __future__ import annotations (compile-time only)
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/optout.py:21:0)
+pub use crate::core::support::storage::KVStore;
 
 pub const OPTOUT_NAMESPACE: &str = "optout_preferences";
 
@@ -52,12 +50,19 @@ pub async fn ensure_loaded() {
 // UNIMPLEMENTED: function `set_store_for_tests` has unannotated parameter(s): store (core/general/optout.py:80:0)
 
 pub fn main() {
-    let mut FEATURE_LABELS = HashMap::from([
-        (
-            FEATURE_COMMENTGACHA.to_string(),
-            "コメントガチャで掘り返さない",
-        ),
-        (FEATURE_IMAKITA.to_string(), "今北産業の要約に使わない"),
-    ]);
-    let mut _store = KVStore(OPTOUT_NAMESPACE);
+    let mut FEATURE_LABELS = serde_json::Value::Object(
+        vec![
+            (
+                (FEATURE_COMMENTGACHA).to_string(),
+                serde_json::to_value(&("コメントガチャで掘り返さない")).unwrap(),
+            ),
+            (
+                (FEATURE_IMAKITA).to_string(),
+                serde_json::to_value(&("今北産業の要約に使わない")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
+    let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
 }

@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2025,7 +2023,10 @@ impl MendouGameTest {
         __errs
     }
     pub fn test_deck_composition_and_deal(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut total = Vec::<(String, i64)>::new();
         for hand in game.hands.values().cloned().collect::<Vec<_>>() {
             total.update(hand);
@@ -2073,7 +2074,10 @@ impl MendouGameTest {
                     .iter()
                     .cloned()
                     .collect::<Vec<_>>(),
-                (),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
             );
             for hand in game.hands.values().cloned().collect::<Vec<_>>() {
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2087,7 +2091,10 @@ impl MendouGameTest {
         }
     }
     pub fn test_last_result_recorded_on_accept(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         {
             let __v = match &(game.last_result) {
                 Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
@@ -2146,7 +2153,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_chain_start_and_peek(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut starter = game.starter;
         let mut kind = game
             .hands
@@ -2212,7 +2222,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_pass_on_excludes_visited(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut starter = game.starter;
         let mut kind = game
             .hands
@@ -2276,7 +2289,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_accept_truth_correct_guess_passer_takes(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut starter = game.starter;
         let mut kind = game
             .hands
@@ -2348,7 +2364,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_accept_lie_caught_passer_takes(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut starter = game.starter;
         let mut kind = game
             .hands
@@ -2429,7 +2448,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_accept_wrong_guess_holder_takes(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut starter = game.starter;
         let mut kind = game
             .hands
@@ -2486,7 +2508,10 @@ impl MendouGameTest {
     }
     pub fn test_four_of_a_kind_loses(&mut self) {
         // import collections (mapped)
-        let mut game = MendouGame::new(vec![1, 2], ());
+        let mut game = MendouGame::new(vec![1, 2], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         {
             let __k = "宿題".to_string();
             if let Some(__e) = game
@@ -2506,8 +2531,14 @@ impl MendouGameTest {
                     .push((__k, 3));
             }
         }
-        game.hands
-            .insert(1, _Counter(HashMap::from([("宿題".to_string(), 1)])));
+        game.hands.insert(
+            1,
+            _Counter(serde_json::Value::Object(
+                vec![(("宿題").to_string(), serde_json::to_value(&(1)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
         game.starter = 1;
         __xlate_assert_true(
             __XlatePyVal::Bool((game.start_chain(1, "宿題".to_string(), 2, "宿題".to_string()))),
@@ -2552,7 +2583,10 @@ impl MendouGameTest {
         );
     }
     pub fn test_starter_without_cards_loses(&mut self) {
-        let mut game = MendouGame::new(vec![1, 2], ());
+        let mut game = MendouGame::new(vec![1, 2], {
+            let _ = (());
+            serde_json::Value::Null
+        });
         game.starter = 1;
         game.hands.insert(1, Vec::<(String, i64)>::new());
         __xlate_assert_false(
@@ -2639,8 +2673,11 @@ impl MendouPanelTest {
         use crate::core::game::mendou::cog::status_text;
         use crate::core::game::mendou::cog::Mendou;
         let mut cog = Mendou::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
-        let mut game = MendouGame::new(vec![1, 2, 3], ());
-        cog.channels.insert(99, game);
+        let mut game = MendouGame::new(vec![1, 2, 3], {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        cog.channels.insert(99, Some(game));
         let mut panel_msg = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         panel_msg.edit = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         cog.messages[99] = serde_json::to_value(&(panel_msg)).unwrap();

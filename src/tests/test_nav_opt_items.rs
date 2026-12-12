@@ -2,6 +2,16 @@
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2089,10 +2099,19 @@ impl ItemPickOptionsTest {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (i, d) = __comp_item.clone();
-                if d["purchasable"] {
+                if __truthy(
+                    &((d)
+                        .get("purchasable")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "purchasable"))
+                        })
+                        .clone()),
+                ) {
                     Some(i)
                 } else {
                     None

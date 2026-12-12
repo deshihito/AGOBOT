@@ -925,7 +925,7 @@ pub fn make_action(
     if __data_AI_BLOCKED_IDS().contains(&action_id) {
         kwargs
             .entry("risk".to_string())
-            .or_insert("blocked")
+            .or_insert(serde_json::Value::String(("blocked").to_string()))
             .clone();
         let mut surfaces = {
             let __v = (kwargs
@@ -951,16 +951,19 @@ pub fn make_action(
             surfaces.remove("aitools");
         };
         kwargs.insert(
-            "surfaces",
-            surfaces
-                .iter()
-                .cloned()
-                .collect::<std::collections::HashSet<_>>(),
+            "surfaces".to_string(),
+            serde_json::to_value(
+                &(surfaces
+                    .iter()
+                    .cloned()
+                    .collect::<std::collections::HashSet<_>>()),
+            )
+            .unwrap(),
         );
     } else if __data_AI_CONFIRM_IDS().contains(&action_id) {
         kwargs
             .entry("risk".to_string())
-            .or_insert("confirm")
+            .or_insert(serde_json::Value::String(("confirm").to_string()))
             .clone();
     }
     ActionSpec::new(
@@ -971,7 +974,7 @@ pub fn make_action(
         genre,
         genre_label,
         "".to_string(),
-        None,
+        { None },
         "safe".to_string(),
         "".to_string(),
     )
@@ -1030,7 +1033,11 @@ impl ActionRegistry {
             .clone()
     }
     pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
-        Some(self._by_id.get(&action_id).cloned().unwrap_or(default))
+        self._by_id
+            .get(&action_id)
+            .cloned()
+            .map(|__v| Some(__v))
+            .unwrap_or(default)
     }
     pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
         self._by_id
@@ -1066,53 +1073,95 @@ pub fn __data_VC_SHORTCUT_ACTIONS() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            ("VC参加", "join"),
-            ("VC退出", "leave"),
-            ("VC状態", "status"),
-            ("音楽操作パネル", "music_panel"),
-            ("ラジオ", "radio_panel"),
-            ("プレイリスト管理", "music_playlist"),
-            ("立体音響設定", "music_spatial"),
-            ("自動再生・再生履歴管理", "music_autoplay"),
-            ("キュー表示", "music_queue"),
-            ("楽曲検索・追加", "music_search"),
-            ("音声ファイルID一覧", "music_files"),
-            ("グロチャ自動接続設定", "gvc_auto_connect"),
-            ("録音開始", "record_start"),
-            ("録音停止", "record_stop"),
-            ("やまびこ開始", "echo_start"),
-            ("やまびこ停止", "echo_stop"),
-            ("文字起こし開始", "transcribe_start"),
-            ("文字起こし停止", "transcribe_stop"),
-            ("カラオケ開始", "karaoke_start"),
-            ("カラオケ停止", "karaoke_stop"),
-            ("ランダム通話開始", "match_start"),
-            ("ランダム通話終了", "match_stop"),
-            ("グローバルVC開始", "global_start"),
-            ("グローバルVC終了", "global_stop"),
-            ("録音状態", "record_status"),
-            ("録音音程解析", "record_pitch"),
-            ("やまびこ状態", "echo_status"),
-            ("カラオケ採点", "karaoke_score"),
-            ("ボイスチェンジャー開始", "changer_start"),
-            ("ボイスチェンジャー停止", "changer_stop"),
-            ("ボイスチェンジャー状態", "changer_status"),
-            ("グローバルVCルーム一覧", "gvc_room_list"),
-            ("メンバー確認", "gvc_members"),
-            ("グロチャ接続解除", "gvc_chat_disconnect"),
-            ("グローバルVC言語設定", "gvc_lang_setting"),
-            ("読み上げ停止", "tts_stop"),
-            ("音声トリガー一覧・削除", "trigger_panel"),
-            ("グローバルVCルーム作成", "gvc_room_create"),
-            ("グローバルVC常設ルームテーマ変更", "gvc_room_theme"),
-            ("グローバルVCルーム情報", "gvc_room_info"),
-            ("グローバルVCルーム削除", "gvc_room_delete"),
-            ("グロチャ接続", "gvc_chat_connect"),
-            ("読み上げ開始", "tts_start"),
-            ("読み上げ: 1回だけ読む", "tts_say"),
-            ("読み上げ設定", "tts_config"),
-            ("音声トリガー登録", "trigger_register"),
-            ("やまびこ遅延変更", "echo_delay"),
+            ("VC参加".to_string(), "join".to_string()),
+            ("VC退出".to_string(), "leave".to_string()),
+            ("VC状態".to_string(), "status".to_string()),
+            ("音楽操作パネル".to_string(), "music_panel".to_string()),
+            ("ラジオ".to_string(), "radio_panel".to_string()),
+            ("プレイリスト管理".to_string(), "music_playlist".to_string()),
+            ("立体音響設定".to_string(), "music_spatial".to_string()),
+            (
+                "自動再生・再生履歴管理".to_string(),
+                "music_autoplay".to_string(),
+            ),
+            ("キュー表示".to_string(), "music_queue".to_string()),
+            ("楽曲検索・追加".to_string(), "music_search".to_string()),
+            ("音声ファイルID一覧".to_string(), "music_files".to_string()),
+            (
+                "グロチャ自動接続設定".to_string(),
+                "gvc_auto_connect".to_string(),
+            ),
+            ("録音開始".to_string(), "record_start".to_string()),
+            ("録音停止".to_string(), "record_stop".to_string()),
+            ("やまびこ開始".to_string(), "echo_start".to_string()),
+            ("やまびこ停止".to_string(), "echo_stop".to_string()),
+            ("文字起こし開始".to_string(), "transcribe_start".to_string()),
+            ("文字起こし停止".to_string(), "transcribe_stop".to_string()),
+            ("カラオケ開始".to_string(), "karaoke_start".to_string()),
+            ("カラオケ停止".to_string(), "karaoke_stop".to_string()),
+            ("ランダム通話開始".to_string(), "match_start".to_string()),
+            ("ランダム通話終了".to_string(), "match_stop".to_string()),
+            ("グローバルVC開始".to_string(), "global_start".to_string()),
+            ("グローバルVC終了".to_string(), "global_stop".to_string()),
+            ("録音状態".to_string(), "record_status".to_string()),
+            ("録音音程解析".to_string(), "record_pitch".to_string()),
+            ("やまびこ状態".to_string(), "echo_status".to_string()),
+            ("カラオケ採点".to_string(), "karaoke_score".to_string()),
+            (
+                "ボイスチェンジャー開始".to_string(),
+                "changer_start".to_string(),
+            ),
+            (
+                "ボイスチェンジャー停止".to_string(),
+                "changer_stop".to_string(),
+            ),
+            (
+                "ボイスチェンジャー状態".to_string(),
+                "changer_status".to_string(),
+            ),
+            (
+                "グローバルVCルーム一覧".to_string(),
+                "gvc_room_list".to_string(),
+            ),
+            ("メンバー確認".to_string(), "gvc_members".to_string()),
+            (
+                "グロチャ接続解除".to_string(),
+                "gvc_chat_disconnect".to_string(),
+            ),
+            (
+                "グローバルVC言語設定".to_string(),
+                "gvc_lang_setting".to_string(),
+            ),
+            ("読み上げ停止".to_string(), "tts_stop".to_string()),
+            (
+                "音声トリガー一覧・削除".to_string(),
+                "trigger_panel".to_string(),
+            ),
+            (
+                "グローバルVCルーム作成".to_string(),
+                "gvc_room_create".to_string(),
+            ),
+            (
+                "グローバルVC常設ルームテーマ変更".to_string(),
+                "gvc_room_theme".to_string(),
+            ),
+            (
+                "グローバルVCルーム情報".to_string(),
+                "gvc_room_info".to_string(),
+            ),
+            (
+                "グローバルVCルーム削除".to_string(),
+                "gvc_room_delete".to_string(),
+            ),
+            ("グロチャ接続".to_string(), "gvc_chat_connect".to_string()),
+            ("読み上げ開始".to_string(), "tts_start".to_string()),
+            (("読み上げ: 1回だけ読む").to_string(), "tts_say".to_string()),
+            ("読み上げ設定".to_string(), "tts_config".to_string()),
+            (
+                "音声トリガー登録".to_string(),
+                "trigger_register".to_string(),
+            ),
+            ("やまびこ遅延変更".to_string(), "echo_delay".to_string()),
         )
     })
 }
@@ -1149,7 +1198,7 @@ pub fn build_vc_actions() -> Vec<ActionSpec> {
                 ("params").to_string(),
                 (__get_or(
                     &VC_ACTION_PARAMS,
-                    value,
+                    &value,
                     serde_json::to_value(&(())).unwrap(),
                 ))
                 .clone(),
@@ -1252,18 +1301,14 @@ pub fn default_registry() -> ActionRegistry {
         *__global__default_registry().lock().unwrap() =
             Some(ActionRegistry::new(default_action_specs()));
     }
-    __global__default_registry()
-        .lock()
-        .unwrap()
-        .clone()
-        .unwrap()
+    (__global__default_registry().lock().unwrap().clone()).unwrap()
 }
 
 pub fn build_shortcut_roots(
     specs: Option<Vec<ActionSpec>>,
 ) -> HashMap<String, (String, Vec<Value>)> {
     if specs.is_none() {
-        specs = default_registry().all();
+        specs = Some(default_registry().all());
     }
     let mut by_root: HashMap<String, Vec<Value>> = {
         let __t = (ROOT_ORDER);
@@ -1306,7 +1351,8 @@ pub fn build_shortcut_roots(
                     .iter()
                     .find(|(__k, _)| *__k == root)
                     .map(|(_, __v)| *__v)
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root))),
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))
+                    .to_string(),
                 by_root
                     .get(root)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", root)))

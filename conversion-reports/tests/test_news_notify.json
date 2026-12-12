@@ -3,20 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 997,
- "full": 883,
- "partial": 26,
+ "full": 888,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_news_notify.py:18:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.news.cog` has unresolved symbol(s): NewsCog"
-  },
-  {
-   "src": "tests/test_news_notify.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_news_notify.py:36:0",
@@ -603,6 +597,12 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "tests/test_news_notify.py:144:26",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "tests/test_news_notify.py:238:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -643,36 +643,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_news_notify.py:476:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_news_notify.py:477:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_news_notify.py:486:35",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_news_notify.py:487:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_news_notify.py:488:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_news_notify.py:15:0",

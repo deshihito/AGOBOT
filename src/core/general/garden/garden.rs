@@ -1087,18 +1087,25 @@ pub fn __data__STAGE_LABELS() -> &'static Value {
 
 pub fn __data_BONSAI_TRAITS() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| ("直幹", "斜幹", "曲幹", "懸崖"))
+    DATA.get_or_init(|| {
+        (
+            "直幹".to_string(),
+            "斜幹".to_string(),
+            "曲幹".to_string(),
+            "懸崖".to_string(),
+        )
+    })
 }
 
 pub fn __data_BONSAI_FORM_BANDS() -> &'static Vec<(f64, String)> {
     static DATA: std::sync::OnceLock<Vec<(f64, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            (100.0, "国宝級"),
-            (60.0, "逸品"),
-            (30.0, "名品"),
-            (10.0, "佳作"),
-            (0.0, "若木"),
+            (100.0, "国宝級".to_string()),
+            (60.0, "逸品".to_string()),
+            (30.0, "名品".to_string()),
+            (10.0, "佳作".to_string()),
+            (0.0, "若木".to_string()),
         )
     })
 }
@@ -1122,14 +1129,14 @@ pub fn new_plant(species_id: String, now: i64, rng: Option<__XlateRandom>) -> Va
             format!("{}", format!("unknown species: {}", species_id)),
         );
     }
-    rng = {
+    rng = Some({
         let __v = (rng).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __XlateRandom::new_unseeded()
         }
-    };
+    });
     serde_json::Value::Object(
         vec![
             (
@@ -1258,10 +1265,10 @@ pub fn stage_label(plant: &Value, now: i64) -> String {
         return "成木".to_string();
     }
     __str_of(
-        &(__data__STAGE_LABELS())
+        &((__data__STAGE_LABELS())
             .get(stage.as_str())
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", stage.as_str())))
-            .clone(),
+            .clone()),
     )
 }
 
@@ -1315,7 +1322,7 @@ pub fn seconds_to_next_stage(plant: &Value, now: i64) -> Option<i64> {
     let mut growth = effective_growth(plant, now);
     let mut cap = mature_seconds(plant);
     if growth >= cap {
-        return None;
+        return { None };
     }
     let mut ratio = if cap > 0.0 {
         __truediv(growth, cap)
@@ -1330,7 +1337,9 @@ pub fn seconds_to_next_stage(plant: &Value, now: i64) -> Option<i64> {
             return Some(std::cmp::max(0, (threshold * cap - growth as i64)));
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn can_water(plant: &Value, now: i64) -> bool {
@@ -1429,17 +1438,17 @@ pub fn form_band(points: f64) -> (String, Option<f64>) {
     {
         if points >= threshold {
             if index == 0 {
-                return (label, None);
+                return (label, { None });
             }
             return (
                 label,
-                (__xlate_index(&__data_BONSAI_FORM_BANDS(), index - 1 as i64)).0 - points,
+                Some((__xlate_index(&__data_BONSAI_FORM_BANDS(), index - 1 as i64)).0 - points),
             );
         }
     }
     (
         (__xlate_index(&__data_BONSAI_FORM_BANDS(), -1 as i64)).1,
-        (__xlate_index(&__data_BONSAI_FORM_BANDS(), -2 as i64)).0 - points,
+        Some((__xlate_index(&__data_BONSAI_FORM_BANDS(), -2 as i64)).0 - points),
     )
 }
 
@@ -1499,7 +1508,7 @@ pub fn _implied_matured_at(plant: &Value, now: i64) -> Option<i64> {
     }
     let mut cap = mature_seconds(plant);
     if effective_growth(plant, now) < cap {
-        return None;
+        return { None };
     }
     let mut growth = ((plant)
         .get("growth")
@@ -1550,13 +1559,13 @@ pub fn fruit_in_seconds(plant: &Value, now: i64) -> Option<i64> {
         != Some("tree")
         || fruit_ready(plant, now)
     {
-        return None;
+        return { None };
     }
     let mut ready_at = _fruit_ready_at(plant, now);
     if ready_at.is_none() {
-        return None;
+        return { None };
     }
-    Some(std::cmp::max(0, ready_at - (now as i64)))
+    std::cmp::max(0, ready_at - (now as i64))
 }
 
 pub fn apply_pick_fruit(plant: &Value, now: i64) -> bool {
@@ -1724,20 +1733,35 @@ pub fn plant_status(plant: &Value, now: i64) -> PlantStatus {
         .clone();
     let mut points = form_points(plant, now);
     let (mut band, mut to_next) = if species.as_str() == Some("bonsai") {
-        form_band(points)
+        {
+            let __t = (form_band(points));
+            (Some(__t.0), __t.1)
+        }
     } else {
-        ((), ())
+        {
+            let __t = (((), ()));
+            (
+                {
+                    let _ = (__t.0);
+                    None
+                },
+                {
+                    let _ = (__t.1);
+                    None
+                },
+            )
+        }
     };
     PlantStatus::new(
-        __str_of(&species),
+        __str_of(&(species)),
         __str_of(
-            &((SPECIES)
+            &(((SPECIES)
                 .get((species).as_str().unwrap_or(""))
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", species)))
                 .clone())
             .get("name")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-            .clone(),
+            .clone()),
         ),
         stage_of(plant, now),
         stage_label(plant, now),
@@ -1761,13 +1785,14 @@ pub fn default_path() -> PathBuf {
     let mut r#override = {
         let __v = (std::env::var(&"GARDEN_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if r#override {
+    .trim()
+    .to_string();
+    if !(r#override).is_empty() {
         return std::path::PathBuf::from(r#override);
     }
     crate::core::support::data_paths::data_path("garden.json".to_string())
@@ -1820,11 +1845,11 @@ pub fn _empty_user() -> Value {
 
 pub fn _clean_plant(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut species = __get(&raw, "species");
     if !SPECIES.get(&species).is_some() {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (plant) escape into enclosing scope (core/general/garden/garden.py:432:4)
     if species.as_str() == Some("bonsai") {
@@ -1832,10 +1857,10 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
     }
     for key in {
         let __t = ((
-            "last_watered_at",
-            "matured_at",
-            "fruit_ready_at",
-            "last_prune_at",
+            "last_watered_at".to_string(),
+            "matured_at".to_string(),
+            "fruit_ready_at".to_string(),
+            "last_prune_at".to_string(),
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
@@ -1892,7 +1917,7 @@ pub fn _clean_plant(raw: &Value) -> Option<Value> {
             }
         }
     }
-    Some(plant)
+    plant
 }
 
 pub fn _clean_user(raw: &Value) -> Value {
@@ -1917,7 +1942,7 @@ pub fn _clean_user(raw: &Value) -> Value {
             }
             __items.into_iter()
         }
-        .map(|p| _clean_plant(&p))
+        .map(|p| _clean_plant(&(p)))
         .collect::<Vec<_>>();
         cleaned += {
             let __seq = (vec![()]);
@@ -1961,9 +1986,9 @@ pub fn _clean_user(raw: &Value) -> Value {
                                 ({
                                     let __v = (__get(&records, key)).clone();
                                     if __truthy(&__v) {
-                                        __v
+                                        (__v).clone()
                                     } else {
-                                        0
+                                        serde_json::to_value(&(0)).unwrap()
                                     }
                                 } as i64),
                             )),
@@ -2119,9 +2144,9 @@ pub fn main() {
             .collect(),
         );
         let mut _STAGE_THRESHOLDS: Vec<(f64, String)> = (
-            (0.45, STAGE_GROWING),
-            (0.12, STAGE_SPROUT),
-            (0.0, STAGE_SEED),
+            (0.45, STAGE_GROWING.to_string()),
+            (0.12, STAGE_SPROUT.to_string()),
+            (0.0, STAGE_SEED.to_string()),
         );
         let mut _DEFAULT_PATH = default_path();
     })) {

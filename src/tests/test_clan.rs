@@ -2811,12 +2811,12 @@ impl ContributionHookTest {
                     crate::core::game::clan::clan::award_points(
                         "1".to_string(),
                         crate::core::game::clan::clan::POINTS_MINING,
-                        None,
+                        { None },
                     );
                     crate::core::game::clan::clan::award_points(
                         "9".to_string(),
                         crate::core::game::clan::clan::POINTS_MINING,
-                        None,
+                        { None },
                     );
                     None
                 }));

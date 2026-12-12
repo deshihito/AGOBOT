@@ -977,7 +977,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"SERVER_ANALYTICS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -1065,11 +1065,12 @@ pub fn _clean_counter(raw: &Value) -> HashMap<String, i64> {
     raw.as_object()
         .unwrap()
         .iter()
-        .into_iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
         .filter_map(|__comp_item| {
             let (key, value) = __comp_item.clone();
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && value > 0
-            {
+            if (value.is_i64() || value.is_u64()) && value > 0 {
                 Some((format!("{}", key), (value as i64)))
             } else {
                 None
@@ -1114,7 +1115,13 @@ pub fn _clean_day(raw: &Value) -> Value {
         .unwrap();
     }
     for key in {
-        let __t = (("users", "vc_seconds", "emojis", "reacted", "mentioned"));
+        let __t = ((
+            "users".to_string(),
+            "vc_seconds".to_string(),
+            "emojis".to_string(),
+            "reacted".to_string(),
+            "mentioned".to_string(),
+        ));
         vec![
             __t.0.clone(),
             __t.1.clone(),
@@ -1124,7 +1131,7 @@ pub fn _clean_day(raw: &Value) -> Value {
         ]
         .into_iter()
     } {
-        day[key] = serde_json::to_value(&(_clean_counter(__get(&raw, key)))).unwrap();
+        day[key] = serde_json::to_value(&(_clean_counter(__get(&raw, &key)))).unwrap();
     }
     let mut hours = __get(&raw, "hours");
     if (hours.is_array()) {
@@ -1202,10 +1209,12 @@ pub fn _clean_data(raw: &Value, today: __XlateDate) -> Value {
                         .as_object()
                         .unwrap()
                         .iter()
-                        .into_iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<(String, serde_json::Value)>>()
+                        .iter()
                         .filter_map(|__comp_item| {
                             let (k, v) = __comp_item.clone();
-                            Some((format!("{}", k), (_clean_day(v)).clone()))
+                            Some((format!("{}", k), (_clean_day(&(v))).clone()))
                         })
                         .collect::<serde_json::Map<_, _>>(),
                 );
@@ -1215,16 +1224,14 @@ pub fn _clean_data(raw: &Value, today: __XlateDate) -> Value {
                     vec![
                         (
                             ("started_at").to_string(),
-                            serde_json::to_value(
-                                &(if (started_at.is_string()) {
-                                    started_at
-                                } else {
-                                    ""
-                                }),
-                            )
-                            .unwrap(),
+                            (if (started_at.is_string()) {
+                                (started_at).clone()
+                            } else {
+                                serde_json::Value::String(("").to_string())
+                            })
+                            .clone(),
                         ),
-                        (("days").to_string(), (_prune_days(&days, today)).clone()),
+                        (("days").to_string(), (_prune_days(&(days), today)).clone()),
                     ]
                     .into_iter()
                     .collect(),
@@ -1252,7 +1259,7 @@ pub fn get_store() -> ServerAnalyticsStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
         *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__default_store().lock().unwrap().clone().unwrap()
+    (__global__default_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn set_store(store: Option<ServerAnalyticsStore>) {

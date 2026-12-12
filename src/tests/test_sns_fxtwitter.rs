@@ -2239,12 +2239,19 @@ impl ParseFxStatusesTest {
                 (
                     ("results").to_string(),
                     serde_json::to_value(
-                        &(vec![(_status(
+                        &(vec![_status(
                             2001,
-                            HashMap::from([
-                                ("screen_name".to_string(), "Jack"),
-                                ("name".to_string(), "j"),
-                            ]),
+                            serde_json::Value::Object(
+                                vec![
+                                    (
+                                        ("screen_name").to_string(),
+                                        serde_json::to_value(&("Jack")).unwrap(),
+                                    ),
+                                    (("name").to_string(), serde_json::to_value(&("j")).unwrap()),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ),
                             "hello",
                             1794030109,
                             (),
@@ -2253,8 +2260,7 @@ impl ParseFxStatusesTest {
                             "Sat Nov 07 08:41:49 +0000 2026",
                             (),
                             (),
-                        ))
-                        .clone()]),
+                        )]),
                     )
                     .unwrap(),
                 ),
@@ -2510,8 +2516,8 @@ impl SnsMetricsTextTest {
             "t".to_string(),
             "u".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
             Some(131668),
             Some(333),
@@ -2533,8 +2539,8 @@ impl SnsMetricsTextTest {
             "t".to_string(),
             "u".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
             Some(5),
             Some(0),
@@ -2556,12 +2562,12 @@ impl SnsMetricsTextTest {
             "t".to_string(),
             "u".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
             Some(12),
-            None,
-            None,
+            { None },
+            { None },
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2580,12 +2586,12 @@ impl SnsMetricsTextTest {
                 "t".to_string(),
                 "u".to_string(),
                 "".to_string(),
-                None,
-                None,
+                { None },
+                { None },
                 false,
-                None,
-                None,
-                None,
+                { None },
+                { None },
+                { None },
             ))) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
@@ -2605,8 +2611,8 @@ impl SnsMetricsTextTest {
             "t".to_string(),
             "u".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
             Some(0),
             Some(0),
@@ -2774,15 +2780,15 @@ impl XNotifyMessageTest {
     pub fn test_plain_message_unchanged(&mut self) {
         let mut item = SnsItem::new(
             "1".to_string(),
-            "plain post".to_string(),
+            ("plain post").to_string(),
             "https://x.com/jack/status/1".to_string(),
             "".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             false,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         let mut view = SnsNotifyMessage(XNotifyMessageTest::__classvar_SUB(), item, ());
         __xlate_assert_eq(
@@ -3096,8 +3102,22 @@ impl FxFetcherTest {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(&(("/statuses", 200, STATUSES_PAYLOAD))).unwrap(),
-                    serde_json::to_value(&(("/2/profile/", 200, PROFILE_PAYLOAD))).unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("/statuses").to_string()),
+                            serde_json::to_value(&(200)).unwrap(),
+                            STATUSES_PAYLOAD,
+                        )),
+                    )
+                    .unwrap(),
+                    serde_json::to_value(
+                        &((
+                            serde_json::Value::String(("/2/profile/").to_string()),
+                            serde_json::to_value(&(200)).unwrap(),
+                            serde_json::to_value(&(PROFILE_PAYLOAD)).unwrap(),
+                        )),
+                    )
+                    .unwrap(),
                 ]),
             )
             .unwrap(),
@@ -3135,14 +3155,31 @@ impl FxFetcherTest {
     pub async fn test_poll_uses_statuses(&mut self) {
         let mut fetcher = SnsFetcher::new(_FakeSession::new(
             serde_json::to_value(
-                &(vec![serde_json::to_value(&(("/statuses", 200, STATUSES_PAYLOAD))).unwrap()]),
+                &(vec![serde_json::to_value(
+                    &((
+                        serde_json::Value::String(("/statuses").to_string()),
+                        serde_json::to_value(&(200)).unwrap(),
+                        STATUSES_PAYLOAD,
+                    )),
+                )
+                .unwrap()]),
             )
             .unwrap(),
         ));
-        let (mut items, mut uid) = (fetcher.poll(HashMap::from([
-            ("platform".to_string(), "x"),
-            ("key".to_string(), "jack"),
-        ])))
+        let (mut items, mut uid) = (fetcher.poll(serde_json::Value::Object(
+            vec![
+                (
+                    ("platform").to_string(),
+                    serde_json::to_value(&("x")).unwrap(),
+                ),
+                (
+                    ("key").to_string(),
+                    serde_json::to_value(&("jack")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )))
         .await;
         {
             let __v = match &(uid) {
@@ -3179,8 +3216,8 @@ impl FxFetcherTest {
             serde_json::to_value(
                 &(vec![serde_json::to_value(
                     &((
-                        "/statuses",
-                        429,
+                        serde_json::Value::String(("/statuses").to_string()),
+                        serde_json::to_value(&(429)).unwrap(),
                         serde_json::Value::Object(
                             vec![
                                 (("code").to_string(), serde_json::to_value(&(429)).unwrap()),
@@ -3222,8 +3259,8 @@ impl FxFetcherTest {
             serde_json::to_value(
                 &(vec![serde_json::to_value(
                     &((
-                        "/2/profile/",
-                        200,
+                        serde_json::Value::String(("/2/profile/").to_string()),
+                        serde_json::to_value(&(200)).unwrap(),
                         serde_json::Value::Object(
                             vec![
                                 (("code").to_string(), serde_json::to_value(&(404)).unwrap()),
@@ -3314,7 +3351,7 @@ impl FxBaseTest {
                         self.__base.long_message,
                         None,
                     );
-                    // UNIMPLEMENTED: assignment target is unsupported (tests/test_sns_fxtwitter.py:390:12)
+                    std::env::set_var(&"FXTWITTER_API_BASE", &"http://localhost:8787/");
                     __xlate_assert_eq(
                         __XlatePyVal::Str((_sns_fx_base()).to_string()),
                         __XlatePyVal::Str(("http://localhost:8787").to_string()),
@@ -3347,7 +3384,7 @@ impl FxBaseTest {
                     }
                 };
             } else {
-                // UNIMPLEMENTED: assignment target is unsupported (tests/test_sns_fxtwitter.py:396:16)
+                std::env::set_var(&"FXTWITTER_API_BASE", &old);
             }
             if let Some(__p) = __try_pend_32 {
                 std::panic::resume_unwind(__p);
@@ -3371,7 +3408,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;
@@ -3384,7 +3421,7 @@ pub fn main() {
                     ("results").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            (_status(
+                            _status(
                                 3001,
                                 OWNER,
                                 "with photos",
@@ -3393,18 +3430,52 @@ pub fn main() {
                                 (),
                                 (),
                                 "Sat Nov 07 08:41:49 +0000 2026",
-                                HashMap::from([
-                                    ("views".to_string(), 131668),
-                                    ("likes".to_string(), 333),
-                                    ("reposts".to_string(), 32),
-                                ]),
-                                HashMap::from([
-                                    ("all".to_string(), vec![FX_PHOTO1, FX_PHOTO2]),
-                                    ("photos".to_string(), vec![FX_PHOTO1, FX_PHOTO2]),
-                                ]),
-                            ))
-                            .clone(),
-                            (_status(
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("views").to_string(),
+                                            serde_json::to_value(&(131668)).unwrap(),
+                                        ),
+                                        (
+                                            ("likes").to_string(),
+                                            serde_json::to_value(&(333)).unwrap(),
+                                        ),
+                                        (
+                                            ("reposts").to_string(),
+                                            serde_json::to_value(&(32)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("all").to_string(),
+                                            serde_json::to_value(
+                                                &(vec![
+                                                    serde_json::to_value(&(FX_PHOTO1)).unwrap(),
+                                                    serde_json::to_value(&(FX_PHOTO2)).unwrap(),
+                                                ]),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                        (
+                                            ("photos").to_string(),
+                                            serde_json::to_value(
+                                                &(vec![
+                                                    serde_json::to_value(&(FX_PHOTO1)).unwrap(),
+                                                    serde_json::to_value(&(FX_PHOTO2)).unwrap(),
+                                                ]),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                            ),
+                            _status(
                                 3002,
                                 OWNER,
                                 "with video",
@@ -3413,18 +3484,46 @@ pub fn main() {
                                 (),
                                 (),
                                 "Sat Nov 07 08:41:49 +0000 2026",
-                                HashMap::from([
-                                    ("views".to_string(), 5),
-                                    ("likes".to_string(), 0),
-                                    ("reposts".to_string(), 0),
-                                ]),
-                                HashMap::from([
-                                    ("all".to_string(), vec![FX_VIDEO]),
-                                    ("videos".to_string(), vec![FX_VIDEO]),
-                                ]),
-                            ))
-                            .clone(),
-                            (_status(
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("views").to_string(),
+                                            serde_json::to_value(&(5)).unwrap(),
+                                        ),
+                                        (
+                                            ("likes").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                        (
+                                            ("reposts").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("all").to_string(),
+                                            serde_json::to_value(
+                                                &(vec![serde_json::to_value(&(FX_VIDEO)).unwrap()]),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                        (
+                                            ("videos").to_string(),
+                                            serde_json::to_value(
+                                                &(vec![serde_json::to_value(&(FX_VIDEO)).unwrap()]),
+                                            )
+                                            .unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                            ),
+                            _status(
                                 3003,
                                 OWNER,
                                 "with gif",
@@ -3433,15 +3532,37 @@ pub fn main() {
                                 (),
                                 (),
                                 "Sat Nov 07 08:41:49 +0000 2026",
-                                HashMap::from([
-                                    ("views".to_string(), 0),
-                                    ("likes".to_string(), 0),
-                                    ("reposts".to_string(), 0),
-                                ]),
-                                HashMap::from([("all".to_string(), vec![FX_GIF])]),
-                            ))
-                            .clone(),
-                            (_status(
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("views").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                        (
+                                            ("likes").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                        (
+                                            ("reposts").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                                serde_json::Value::Object(
+                                    vec![(
+                                        ("all").to_string(),
+                                        serde_json::to_value(
+                                            &(vec![serde_json::to_value(&(FX_GIF)).unwrap()]),
+                                        )
+                                        .unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                            ),
+                            _status(
                                 3004,
                                 OWNER,
                                 "quoting",
@@ -3479,15 +3600,27 @@ pub fn main() {
                                     .collect(),
                                 ),
                                 "Sat Nov 07 08:41:49 +0000 2026",
-                                HashMap::from([
-                                    ("views".to_string(), 42),
-                                    ("likes".to_string(), 1),
-                                    ("reposts".to_string(), 0),
-                                ]),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("views").to_string(),
+                                            serde_json::to_value(&(42)).unwrap(),
+                                        ),
+                                        (
+                                            ("likes").to_string(),
+                                            serde_json::to_value(&(1)).unwrap(),
+                                        ),
+                                        (
+                                            ("reposts").to_string(),
+                                            serde_json::to_value(&(0)).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 3005,
                                 OWNER,
                                 "plain",
@@ -3498,9 +3631,8 @@ pub fn main() {
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 serde_json::Value::Object(vec![].into_iter().collect()),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 3006,
                                 OWNER,
                                 "weird",
@@ -3527,22 +3659,54 @@ pub fn main() {
                                     .into_iter()
                                     .collect(),
                                 ),
-                                HashMap::from([(
-                                    "all".to_string(),
-                                    vec![
-                                        HashMap::from([
-                                            ("type".to_string(), "photo"),
-                                            ("url".to_string(), "not-a-url"),
-                                        ]),
-                                        HashMap::from([
-                                            ("type".to_string(), "poll"),
-                                            ("url".to_string(), "https://example.com/x"),
-                                        ]),
-                                        "junk".to_string(),
-                                    ],
-                                )]),
-                            ))
-                            .clone(),
+                                serde_json::Value::Object(
+                                    vec![(
+                                        ("all").to_string(),
+                                        serde_json::to_value(
+                                            &(vec![
+                                                serde_json::Value::Object(
+                                                    vec![
+                                                        (
+                                                            ("type").to_string(),
+                                                            serde_json::to_value(&("photo"))
+                                                                .unwrap(),
+                                                        ),
+                                                        (
+                                                            ("url").to_string(),
+                                                            serde_json::to_value(&("not-a-url"))
+                                                                .unwrap(),
+                                                        ),
+                                                    ]
+                                                    .into_iter()
+                                                    .collect(),
+                                                ),
+                                                serde_json::Value::Object(
+                                                    vec![
+                                                        (
+                                                            ("type").to_string(),
+                                                            serde_json::to_value(&("poll"))
+                                                                .unwrap(),
+                                                        ),
+                                                        (
+                                                            ("url").to_string(),
+                                                            serde_json::to_value(
+                                                                &("https://example.com/x"),
+                                                            )
+                                                            .unwrap(),
+                                                        ),
+                                                    ]
+                                                    .into_iter()
+                                                    .collect(),
+                                                ),
+                                                serde_json::Value::String(("junk").to_string()),
+                                            ]),
+                                        )
+                                        .unwrap(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                ),
+                            ),
                         ]),
                     )
                     .unwrap(),
@@ -3558,7 +3722,7 @@ pub fn main() {
                     ("results").to_string(),
                     serde_json::to_value(
                         &(vec![
-                            (_status(
+                            _status(
                                 1001,
                                 OWNER,
                                 "first post",
@@ -3569,9 +3733,8 @@ pub fn main() {
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1002,
                                 OTHER,
                                 "hello",
@@ -3582,9 +3745,8 @@ pub fn main() {
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1001,
                                 OWNER,
                                 "hello",
@@ -3595,57 +3757,83 @@ pub fn main() {
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1003,
                                 OWNER,
                                 "hello",
                                 1794030109,
                                 (),
-                                HashMap::from([
-                                    ("screen_name".to_string(), "willemaw"),
-                                    ("status".to_string(), "1000"),
-                                ]),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("screen_name").to_string(),
+                                            serde_json::to_value(&("willemaw")).unwrap(),
+                                        ),
+                                        (
+                                            ("status").to_string(),
+                                            serde_json::to_value(&("1000")).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
                                 (),
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1004,
                                 OWNER,
                                 "hello",
                                 1794030109,
                                 (),
-                                HashMap::from([
-                                    ("screen_name".to_string(), "jack"),
-                                    ("status".to_string(), "1001"),
-                                ]),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("screen_name").to_string(),
+                                            serde_json::to_value(&("jack")).unwrap(),
+                                        ),
+                                        (
+                                            ("status").to_string(),
+                                            serde_json::to_value(&("1001")).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
                                 (),
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1005,
                                 OWNER,
                                 "hello",
                                 1794030109,
                                 (),
                                 (),
-                                HashMap::from([
-                                    ("id".to_string(), "999"),
-                                    ("text".to_string(), "quoted"),
-                                ]),
+                                serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("id").to_string(),
+                                            serde_json::to_value(&("999")).unwrap(),
+                                        ),
+                                        (
+                                            ("text").to_string(),
+                                            serde_json::to_value(&("quoted")).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                ),
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
-                            (_status(
+                            ),
+                            _status(
                                 1006,
                                 OWNER,
                                 "hello",
@@ -3656,8 +3844,7 @@ pub fn main() {
                                 "Sat Nov 07 08:41:49 +0000 2026",
                                 (),
                                 (),
-                            ))
-                            .clone(),
+                            ),
                         ]),
                     )
                     .unwrap(),

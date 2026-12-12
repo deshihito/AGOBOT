@@ -19,6 +19,16 @@
 
 use std::collections::HashSet;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -731,7 +741,7 @@ pub fn __data__RED_SUITS() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         {
-            let __t = (("heart", "diamond"));
+            let __t = (("heart".to_string(), "diamond".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         }
         .cloned()
@@ -821,7 +831,7 @@ pub fn player_badge_text(player_hand: Vec<i64>) -> String {
 pub fn format_delta(delta: i64) -> String {
     delta = (delta as i64);
     if delta == 0 {
-        return "±0 AGO".to_string();
+        return ("±0 AGO").to_string();
     }
     format!("{} AGO", __xlate_pyformat_i64(delta, "+,"))
 }
@@ -941,7 +951,7 @@ pub fn render_blackjack_png(
             .map(|(_, __v)| *__v)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", outcome)));
         if delta.is_some() {
-            text = format!("{}  {}", text, format_delta(delta));
+            text = format!("{}  {}", text, format_delta((delta).unwrap()));
         }
         let mut font = _font(40);
         bbox = draw.textbbox((0, 0), text);
@@ -973,7 +983,7 @@ pub fn render_blackjack_png(
             if !__v.is_empty() {
                 __v
             } else {
-                "あなた"
+                "あなた".to_string()
             }
         },
         avatar_bytes,
@@ -987,19 +997,21 @@ pub fn render_blackjack_png(
         if !__v.is_empty() {
             __v
         } else {
-            "あなた"
+            "あなた".to_string()
         }
     });
     bbox = draw.textbbox((0, 0), name);
     if bbox[2 as usize] - bbox[0 as usize] > 380 {
-        while {
-            let __v = (name).clone();
-            if !__v.is_empty() {
-                bbox[2 as usize] - bbox[0 as usize] > 380
-            } else {
-                __v
-            }
-        } {
+        while __truthy(
+            &({
+                let __v = (name).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(bbox[2 as usize] - bbox[0 as usize] > 380)).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             name = __xlate_slice_str(&name, None, Some(-1 as i64), None);
             bbox = draw.textbbox((0, 0), format!("{}{}", name, "…"));
         }

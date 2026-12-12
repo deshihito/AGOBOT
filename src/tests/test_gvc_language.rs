@@ -2704,28 +2704,37 @@ impl RoomVisibleTest {
     pub fn test_rules(&mut self) {
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::vc::globalvc::lang::room_visible("ja".to_string(), None)),
+                (crate::core::vc::globalvc::lang::room_visible("ja".to_string(), { None })),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::vc::globalvc::lang::room_visible("".to_string(), "en")),
+                (crate::core::vc::globalvc::lang::room_visible(
+                    "".to_string(),
+                    Some("en".to_string()),
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::vc::globalvc::lang::room_visible("en".to_string(), "en")),
+                (crate::core::vc::globalvc::lang::room_visible(
+                    "en".to_string(),
+                    Some("en".to_string()),
+                )),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (crate::core::vc::globalvc::lang::room_visible("ja".to_string(), "en")),
+                (crate::core::vc::globalvc::lang::room_visible(
+                    "ja".to_string(),
+                    Some("en".to_string()),
+                )),
             ),
             self.__base.long_message,
             None,
@@ -2873,7 +2882,7 @@ impl EffectiveFilterTest {
     }
     pub fn test_no_guild_means_no_filter(&mut self) {
         {
-            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang(None)) {
+            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang({ None })) {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2908,16 +2917,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

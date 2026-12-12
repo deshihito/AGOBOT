@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 197,
- "full": 162,
- "partial": 23,
+ "full": 165,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_gvc_language.py:37:4",
@@ -159,18 +159,6 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
-   "src": "tests/test_gvc_language.py:127:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_gvc_language.py:131:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_gvc_language.py:19:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -181,12 +169,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_gvc_language.py:22:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_gvc_language.py:22:0",

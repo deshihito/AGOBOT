@@ -219,6 +219,198 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
+}
+fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    match __form {
+        "NFC" => __s.nfc().collect(),
+        "NFD" => __s.nfd().collect(),
+        "NFKC" => __s.nfkc().collect(),
+        "NFKD" => __s.nfkd().collect(),
+        _ => __xlate_raise(
+            "ValueError",
+            format!("invalid normalization form {:?}", __form),
+        ),
+    }
+}
+fn __xlate_html_unescape(__s: &str) -> String {
+    fn named(__name: &str) -> Option<&'static str> {
+        Some(match __name {
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
+            _ => return None,
+        })
+    }
+    let mut __out = String::new();
+    let mut __rest = __s;
+    while let Some(__amp) = __rest.find('&') {
+        __out.push_str(&__rest[..__amp]);
+        let __tail = &__rest[__amp + 1..];
+        let __semi = __tail.find(';').filter(|__i| *__i <= 32);
+        match __semi {
+            Some(__i) => {
+                let __ent = &__tail[..__i];
+                let __decoded: Option<String> = if let Some(__num) = __ent.strip_prefix('#') {
+                    let __cp = if let Some(__hex) = __num.strip_prefix(['x', 'X']) {
+                        u32::from_str_radix(__hex, 16).ok()
+                    } else {
+                        __num.parse::<u32>().ok()
+                    };
+                    __cp.and_then(char::from_u32).map(|__c| __c.to_string())
+                } else {
+                    named(__ent).map(|__v| __v.to_string())
+                };
+                match __decoded {
+                    Some(__d) => {
+                        __out.push_str(&__d);
+                        __rest = &__tail[__i + 1..];
+                    }
+                    None => {
+                        __out.push('&');
+                        __rest = __tail;
+                    }
+                }
+            }
+            None => {
+                __out.push('&');
+                __rest = __tail;
+            }
+        }
+    }
+    __out.push_str(__rest);
+    __out
+}
+fn __xlate_html_escape(__s: &str, __quote: bool) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '&' => __out.push_str("&amp;"),
+            '<' => __out.push_str("&lt;"),
+            '>' => __out.push_str("&gt;"),
+            '"' if __quote => __out.push_str("&quot;"),
+            '\'' if __quote => __out.push_str("&#x27;"),
+            _ => __out.push(__c),
+        }
+    }
+    __out
+}
 fn __xlate_round_f64(__v: f64, __ndigits: Option<i64>) -> f64 {
     // Python round(): ties to even on the exact binary value.
     match __ndigits {
@@ -279,7 +471,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/support/globalchat/globalchat_moderation.py:10:0)
+// import unicodedata (mapped)
 
 // import collections (mapped)
 
@@ -306,18 +498,17 @@ pub const DEFAULT_NG_WORDS: (&str, &str, &str, &str, &str, &str, &str, &str, &st
 );
 
 pub fn normalize(text: String) -> String {
-    text = unicodedata
-        .normalize("NFKC", {
-            let __v = (text).clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                ""
-            }
-        })
-        .lower();
+    text = __xlate_unicode_normalize(&"NFKC", &{
+        let __v = (text).clone();
+        if !__v.is_empty() {
+            __v
+        } else {
+            "".to_string()
+        }
+    })
+    .to_lowercase();
     let mut out: Vec<String> = Vec::new();
-    for ch in text {
+    for ch in text.chars().map(|__c| __c.to_string()) {
         let mut code = __xlate_ord(&ch);
         if {
             let __cmp_0 = code;
@@ -325,8 +516,8 @@ pub fn normalize(text: String) -> String {
         } {
             ch = __xlate_chr(code - 96);
         }
-        if !(ch.isspace()) {
-            out.push(ch);
+        if !(!ch.is_empty() && ch.chars().all(|__c| __c.is_whitespace())) {
+            out.push(ch.clone());
         }
     }
     out.join("")
@@ -336,18 +527,22 @@ pub fn find_ng_word(text: String, words: Vec<String>) -> Option<String> {
     let mut body = normalize(text);
     for word in words {
         let mut w = normalize(word);
-        if {
-            let __v = (w).clone();
-            if !__v.is_empty() {
-                body.contains(&w)
-            } else {
-                __v
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (w).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(body.contains(&w))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             return Some(word);
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn parse_words(text: String) -> Vec<String> {
@@ -357,19 +552,30 @@ pub fn parse_words(text: String) -> Vec<String> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .replace("、", ",")
-    .replace("\n", ",")
-    .split(",")
+    .replace(&"、", &",")
+    .replace(&"\n", &",")
+    .split(&",")
+    .map(|__s| __s.to_string())
+    .collect::<Vec<String>>()
     {
-        part = part.strip();
-        if part && !seen.contains(&normalize(part)) {
+        part = part.trim().to_string();
+        if __truthy(
+            &({
+                let __v = (part).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(!seen.contains(&normalize(part)))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             {
-                seen.insert(normalize(part));
+                seen.insert(serde_json::to_value(&(normalize(part))).unwrap());
             };
-            result.push(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+            result.push(__xlate_slice_str(&part, None, Some(50 as i64), None));
         }
     }
     __xlate_slice_vec(&result, None, Some(MAX_WORDS as i64), None)
@@ -382,16 +588,24 @@ pub fn parse_ids(text: String) -> Vec<i64> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .replace(",", " ")
-    .replace("、", " ")
-    .split()
+    .replace(&",", &" ")
+    .replace(&"、", &" ")
+    .split_whitespace()
+    .map(|__s| __s.to_string())
+    .collect::<Vec<String>>()
     {
-        part = part.strip("<@!&>#");
-        if part.isdigit() && !result.contains(&(part as i64)) {
-            result.push((part as i64));
+        part = {
+            let __chars = "<@!&>#";
+            part.trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
+        if (!part.is_empty() && part.chars().all(|__c| __c.is_numeric()))
+            && !result.contains(&(__xlate_parse_int(&part)))
+        {
+            result.push(__xlate_parse_int(&part));
         }
     }
     __xlate_slice_vec(&result, None, Some(MAX_BLOCKS as i64), None)
@@ -418,7 +632,13 @@ pub fn _int_list(value: &Value) -> Vec<i64> {
         .map(|v| v)
         .collect::<Vec<_>>()
     } else {
-        vec![]
+        {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }
     }
 }
 
@@ -440,14 +660,20 @@ pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
                 vec![]
             },
         ),
-        (
-            "blocked_users".to_string(),
-            _int_list(raw.get("blocked_users")),
-        ),
-        (
-            "blocked_guilds".to_string(),
-            _int_list(raw.get("blocked_guilds")),
-        ),
+        ("blocked_users".to_string(), {
+            let __src: Vec<i64> = (_int_list(raw.get("blocked_users")));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }),
+        ("blocked_guilds".to_string(), {
+            let __src: Vec<i64> = (_int_list(raw.get("blocked_guilds")));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        }),
     ])
 }
 
@@ -458,11 +684,11 @@ pub fn is_blocked_by(target_guild_id: i64, user_id: i64, source_guild_id: i64) -
     s.get("blocked_users")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_users")))
         .clone()
-        .contains(&user_id)
+        .contains(&(serde_json::to_value(&(user_id)).unwrap()))
         || s.get("blocked_guilds")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "blocked_guilds")))
             .clone()
-            .contains(&source_guild_id)
+            .contains(&(serde_json::to_value(&(source_guild_id)).unwrap()))
 }
 
 #[derive(Debug)]
@@ -512,20 +738,29 @@ impl RateLimiter {
             );
         }
         let mut hits = self._hits[user_id as usize];
-        while {
-            let __v = (hits).clone();
-            if __truthy(&__v) {
-                now - (hits)
-                    .get((0) as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()
-                    > self.window
-            } else {
-                __v
-            }
-        } {
+        while __truthy(
+            &({
+                let __v = (hits).clone();
+                if __truthy(&__v) {
+                    serde_json::to_value(
+                        &(now
+                            - (hits)
+                                .get((0) as usize)
+                                .unwrap_or_else(|| {
+                                    __xlate_raise(
+                                        "IndexError",
+                                        "list index out of range".to_string(),
+                                    )
+                                })
+                                .clone()
+                            > self.window),
+                    )
+                    .unwrap()
+                } else {
+                    __v
+                }
+            }),
+        ) {
             hits.popleft();
         }
         if __len(&hits) >= self.limit {
@@ -543,11 +778,19 @@ impl RateLimiter {
                 self.max_cooldown,
             );
             self._until.insert(user_id, now + length);
-            hits.clear();
+            {
+                (hits).as_object_mut().unwrap().clear();
+            };
             return (false, length, true);
         }
-        if !(__truthy(&hits)) && now - until > self.max_cooldown {
-            self._strikes.remove(&user_id).unwrap_or(());
+        if !(__truthy(&(hits))) && now - until > self.max_cooldown {
+            self._strikes
+                .remove(&user_id)
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
         }
         hits.push(now);
         (true, 0.0, false)

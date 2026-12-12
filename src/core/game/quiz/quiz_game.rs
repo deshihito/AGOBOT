@@ -91,14 +91,16 @@ impl QuizSession {
         } {
             return Some(self.questions[self.index as usize]);
         }
-        None
+        {
+            None
+        }
     }
     // UNIMPLEMENTED: return type of `next_question` cannot be determined uniquely from its return statements (core/game/quiz/quiz_game.py:45:4)
     pub fn submit<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) -> bool {
         todo!("UNIMPLEMENTED: method `submit` has unannotated parameter `user_id`")
     }
     pub fn all_answered(&mut self) -> bool {
-        __truthy(&self.players) && {
+        __truthy(&(self.players)) && {
             let __v = (self.players);
             let mut __items: Vec<Value> = Vec::new();
             if let Some(__o) = __v.as_object() {

@@ -2809,7 +2809,7 @@ impl CharLogicTest {
                 (g.words
                     .values()
                     .into_iter()
-                    .all(|w| ngword.NG_CHARS.contains(&*w))),
+                    .all(|w| ngword.NG_CHARS.contains(&(*w)))),
             ),
             self.__base.long_message,
             None,
@@ -2905,12 +2905,21 @@ impl CharModeFlowTest {
     }
     pub async fn test_char_mode_elimination_and_time(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(510, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(510)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut members = {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
-        .map(|i| FakeMember::new(i, guild, ()))
+        .map(|i| {
+            FakeMember::new(serde_json::to_value(&(i)).unwrap(), guild, {
+                let _ = (());
+                serde_json::Value::Null
+            })
+        })
         .collect::<Vec<_>>();
         let mut cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_options.py:59:8)
@@ -2989,8 +2998,15 @@ impl HubOptionsTest {
     }
     pub async fn test_hub_passes_time_and_mode(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(520, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(520)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
         #[derive(Clone, Debug)]
         pub struct FakeNG {}
@@ -3005,7 +3021,22 @@ impl HubOptionsTest {
             serde_json::to_value(&(|name| if name == "NGWord" { FakeNG() } else { () })).unwrap(),
         )]));
         let mut view = game.GameDetailView(hub, "ngword");
-        let mut message = FakeMessage::new(channel, (), (), (), view);
+        let mut message = FakeMessage::new(
+            channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            view,
+        );
         let mut time_select = view
             .children
             .into_iter()
@@ -3022,7 +3053,23 @@ impl HubOptionsTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (press(view, "recruit", FakeInteraction::new(host, channel, (), ()))).await;
+        (press(
+            view,
+            "recruit",
+            FakeInteraction::new(
+                host,
+                channel,
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(seen)),
             __XlatePyVal::Dict(vec![
@@ -3041,16 +3088,38 @@ impl HubOptionsTest {
         (choose(
             time_select,
             "10",
-            FakeInteraction::new(host, channel, message, ()),
+            FakeInteraction::new(host, channel, message, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
         ))
         .await;
         (choose(
             mode_select,
             "char",
-            FakeInteraction::new(host, channel, message, ()),
+            FakeInteraction::new(host, channel, message, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
         ))
         .await;
-        (press(view, "recruit", FakeInteraction::new(host, channel, (), ()))).await;
+        (press(
+            view,
+            "recruit",
+            FakeInteraction::new(
+                host,
+                channel,
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+            ),
+        ))
+        .await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(seen)),
             __XlatePyVal::Dict(vec![

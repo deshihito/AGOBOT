@@ -2672,17 +2672,48 @@ impl ParseDeclarationTest {
         __errs
     }
     pub fn test_matches(&mut self) {
-        let mut cases = HashMap::from([
-            ("1ニョッキ！".to_string(), 1),
-            ("2にょっき".to_string(), 2),
-            ("3 ニョッキ".to_string(), 3),
-            ("４ニョッキ".to_string(), 4),
-            ("12ニョッキ。".to_string(), 12),
-            ("1ニョッキ".to_string(), 1),
-            ("７にょっき！".to_string(), 7),
-            (" 5ニョッキ！ ".to_string(), 5),
-            ("8ニョッキ！！".to_string(), 8),
-        ]);
+        let mut cases = serde_json::Value::Object(
+            vec![
+                (
+                    ("1ニョッキ！").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                (
+                    ("2にょっき").to_string(),
+                    serde_json::to_value(&(2)).unwrap(),
+                ),
+                (
+                    ("3 ニョッキ").to_string(),
+                    serde_json::to_value(&(3)).unwrap(),
+                ),
+                (
+                    ("４ニョッキ").to_string(),
+                    serde_json::to_value(&(4)).unwrap(),
+                ),
+                (
+                    ("12ニョッキ。").to_string(),
+                    serde_json::to_value(&(12)).unwrap(),
+                ),
+                (
+                    ("1ニョッキ").to_string(),
+                    serde_json::to_value(&(1)).unwrap(),
+                ),
+                (
+                    ("７にょっき！").to_string(),
+                    serde_json::to_value(&(7)).unwrap(),
+                ),
+                (
+                    (" 5ニョッキ！ ").to_string(),
+                    serde_json::to_value(&(5)).unwrap(),
+                ),
+                (
+                    ("8ニョッキ！！").to_string(),
+                    serde_json::to_value(&(8)).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         for (text, expected) in cases.as_object().unwrap().iter() {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -2698,7 +2729,7 @@ impl ParseDeclarationTest {
             "".to_string(),
             "100ニョッキ".to_string(),
             "ニョッキ1".to_string(),
-            "1 ニョッキ だ".to_string(),
+            ("1 ニョッキ だ").to_string(),
         ];
         for text in cases {
             todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
@@ -3297,7 +3328,7 @@ impl CpuTest {
                 serde_json::to_value(&(2)).unwrap(),
                 serde_json::to_value(&(3)).unwrap(),
             ],
-            std::collections::HashSet::from([1, 2, 3]),
+            serde_json::to_value(&(std::collections::HashSet::from([1, 2, 3]))).unwrap(),
             Some(__XlateRandom::new_seeded(3)),
         );
         let mut t = 0.0;
@@ -3547,13 +3578,29 @@ impl CogMessageTest {
     }
     pub async fn asyncSetUp(&mut self) {
         __this.guild = FakeGuild::new(1);
-        __this.channel = FakeChannel::new(400, __this.guild, "game".to_string());
-        __this.other_channel = FakeChannel::new(401, __this.guild, "game".to_string());
+        __this.channel = FakeChannel::new(
+            serde_json::to_value(&(400)).unwrap(),
+            __this.guild,
+            "game".to_string(),
+        );
+        __this.other_channel = FakeChannel::new(
+            serde_json::to_value(&(401)).unwrap(),
+            __this.guild,
+            "game".to_string(),
+        );
         __this.members = {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
-        .map(|uid| (uid, FakeMember::new(uid, __this.guild, ())))
+        .map(|uid| {
+            (
+                uid,
+                FakeMember::new(serde_json::to_value(&(uid)).unwrap(), __this.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                }),
+            )
+        })
         .collect::<std::collections::HashMap<_, _>>();
         __this.cog = Some(serde_json::to_value(&(Nyokki(__XlateNamespace::new(vec![])))).unwrap());
         __this.clock = vec![0.0];
@@ -3608,12 +3655,15 @@ impl CogMessageTest {
         );
     }
     pub async fn test_non_participant_and_other_channel_ignored(&mut self) {
-        let mut outsider = FakeMember::new(99, __this.guild, ());
+        let mut outsider = FakeMember::new(serde_json::to_value(&(99)).unwrap(), __this.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut message = ReactableMessage::new(
             vec![
-                serde_json::to_value(&(outsider)).unwrap(),
-                serde_json::to_value(&(__this.channel)).unwrap(),
-                serde_json::to_value(&("1ニョッキ！")).unwrap(),
+                outsider,
+                __this.channel,
+                serde_json::Value::String(("1ニョッキ！").to_string()),
             ],
             HashMap::new(),
         );
@@ -3638,13 +3688,16 @@ impl CogMessageTest {
         );
     }
     pub async fn test_bot_author_ignored(&mut self) {
-        let mut bot_member = FakeMember::new(50, __this.guild, ());
+        let mut bot_member = FakeMember::new(serde_json::to_value(&(50)).unwrap(), __this.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         bot_member.bot = true;
         let mut message = ReactableMessage::new(
             vec![
-                serde_json::to_value(&(bot_member)).unwrap(),
-                serde_json::to_value(&(__this.channel)).unwrap(),
-                serde_json::to_value(&("1ニョッキ！")).unwrap(),
+                bot_member,
+                __this.channel,
+                serde_json::Value::String(("1ニョッキ！").to_string()),
             ],
             HashMap::new(),
         );
@@ -3792,7 +3845,11 @@ impl CogMatchFlowTest {
     }
     pub async fn test_match_with_cpus_runs_to_final_result(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(400, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(400)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut cog = Nyokki(__XlateNamespace::new(vec![]));
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
@@ -3803,7 +3860,7 @@ impl CogMatchFlowTest {
                 serde_json::to_value(&(-1001)).unwrap(),
                 serde_json::to_value(&(-1002)).unwrap(),
             ],
-            std::collections::HashSet::from([-1001, -1002]),
+            serde_json::to_value(&(std::collections::HashSet::from([-1001, -1002]))).unwrap(),
             Some(__XlateRandom::new_seeded(7)),
         );
         let mut r#match = _Match(channel, session);
@@ -3834,14 +3891,35 @@ impl CogMatchFlowTest {
     }
     pub async fn test_lobby_to_match_end_to_end(&mut self) {
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(400, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
-        let mut guest = FakeMember::new(2, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(400)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut guest = FakeMember::new(serde_json::to_value(&(2)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut cog = Nyokki(__XlateNamespace::new(vec![]));
         let mut clock = VirtualClock::new();
         cog._now = clock.now;
         cog._sleep = clock.sleep;
-        let mut inter = FakeInteraction::new(host, channel, (), ());
+        let mut inter = FakeInteraction::new(
+            host,
+            channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (cog.start_recruit(inter)).await;
         let mut panel = inter.response.sent[0 as usize].view;
         let mut buttons = panel

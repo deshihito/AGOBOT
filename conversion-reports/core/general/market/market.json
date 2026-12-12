@@ -2,16 +2,10 @@
  "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total": 479,
- "full": 443,
- "partial": 31,
+ "total": 478,
+ "full": 444,
+ "partial": 30,
  "unsupported": [
-  {
-   "src": "core/general/market/market.py:180:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
   {
    "src": "core/general/market/market.py:202:0",
    "node": "Class",
@@ -22,7 +16,7 @@
    "src": "core/general/market/market.py:530:13",
    "node": "BinOp",
    "rule": "py-stdlib-datetime",
-   "reason": "binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported"
+   "reason": "binary operator `-` on datetime types (Some(\"Option<__XlateDatetime>\"), Some(\"__XlateTimedelta\")) is unsupported"
   },
   {
    "src": "core/general/market/market.py:533:8",

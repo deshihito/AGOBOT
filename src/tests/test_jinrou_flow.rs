@@ -2155,11 +2155,20 @@ impl JinrouFlowTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.players = (1..6)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
         self.cog = Some(serde_json::to_value(&(jinrou.JinrouCog(FakeBot(self.channel)))).unwrap());
         self.db_api = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
@@ -2199,7 +2208,10 @@ impl JinrouFlowTest {
     }
     pub async fn test_spectators_and_recruitment_are_not_affected(&mut self) {
         let mut game = self.started_game(std::collections::HashSet::from([1]));
-        let mut outsider = FakeMember::new(99, self.guild, ());
+        let mut outsider = FakeMember::new(serde_json::to_value(&(99)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         __xlate_assert_false(
             __XlatePyVal::Bool(((self.say(outsider, "こんにちは".to_string())).await)),
             self.__base.long_message,
@@ -2254,13 +2266,24 @@ impl JinrouFlowTest {
         game.yandere_targets = HashMap::from([(2, 3)]);
         game.mokumoku_turns = 3;
         game.game_mode = "ベーシック";
-        game.night_actions = HashMap::from([(4, ("占い", 5))]);
+        game.night_actions = HashMap::from([(4, ("占い".to_string(), 5))]);
         game.voted_count = HashMap::from([(5, 2)]);
         game.chairman_skip_event = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
         game.is_running = false;
         game.started = false;
         let mut host = __xlate_index(&self.players, 1 as i64);
-        let mut inter = FakeInteraction::new(host, self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            host,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.cog.start_recruit(inter, "local")).await;
         let mut new = self.cog.games[self.channel.id];
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
@@ -2269,7 +2292,7 @@ impl JinrouFlowTest {
             if crate::core::game::jinrou::game::JinrouGame
                 ._KEEP_ON_RESET
                 .contains(&name)
-                || ("is_running", "host_id").contains(&name)
+                || ("is_running".to_string(), "host_id".to_string()).contains(&name)
             {
                 continue;
             }
@@ -2292,11 +2315,32 @@ impl JinrouFlowTest {
         game.is_running = false;
         game.started = false;
         let mut view = jinrou.ReplayView(game, self.cog);
-        let mut inter =
-            FakeInteraction::new(__xlate_index(&self.players, 1 as i64), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&self.players, 1 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(view, "replay", inter)).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        inter = FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
+        inter = FakeInteraction::new(
+            __xlate_index(&self.players, 0 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(view, "replay", inter)).await;
         let mut new = self.cog.games[self.channel.id];
         todo!(
@@ -2325,8 +2369,18 @@ impl JinrouFlowTest {
         let mut other = crate::core::game::jinrou::game::JinrouGame::new();
         other.is_running = true;
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_flow.py:155:8)
-        let mut inter =
-            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&self.players, 0 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(jinrou.ReplayView(old, self.cog), "replay", inter)).await;
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

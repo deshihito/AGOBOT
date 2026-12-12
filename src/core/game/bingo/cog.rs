@@ -671,7 +671,7 @@ pub const MAX_PLAYERS: i64 = 99;
 
 pub fn board_png(session: BingoSession) -> Vec<u8> {
     let mut key = (
-        "bingo-board",
+        "bingo-board".to_string(),
         {
             let mut __v = session.drawn.clone();
             __v.sort();

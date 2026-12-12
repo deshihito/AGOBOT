@@ -10,6 +10,26 @@
 //! スラッシュコマンドは増やさない（既存の管理者向けテキストコマンド
 //! !all_stats / !logs と同じ許可リストでゲートする）。
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2647,7 +2667,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/support/worldbox/cog.py:20:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/cog.py:22:0)
+pub use crate::core::support::storage::KVStore;
 
 // UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS (core/support/worldbox/cog.py:23:0)
 
@@ -2721,7 +2741,174 @@ impl WorldBoxStateView {
     }
 }
 
-// UNIMPLEMENTED: class WorldBoxStateCog: inheritance from commands.Cog is not supported in v1 (core/support/worldbox/cog.py:42:0)
+#[derive(Clone)]
+pub struct WorldBoxStateCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub _profiles: KVStore,
+    pub _presence: KVStore,
+    pub _save: KVStore,
+    pub _nations: KVStore,
+}
+impl WorldBoxStateCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("WorldBoxStateCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert(
+                    "commands".to_string(),
+                    serde_json::Value::Array(vec![{
+                        let mut __c = serde_json::Map::new();
+                        __c.insert(
+                            "name".to_string(),
+                            serde_json::Value::String("wbstate".to_string()),
+                        );
+                        __c.insert("aliases".to_string(), serde_json::Value::Array(vec![]));
+                        __c.insert(
+                            "help".to_string(),
+                            serde_json::Value::String(
+                                "!wbstate <ユーザーID>: WORLD BOX のプレイヤー状態を表示する。"
+                                    .to_string(),
+                            ),
+                        );
+                        __c.insert("brief".to_string(), serde_json::Value::Null);
+                        __c.insert(
+                            "description".to_string(),
+                            serde_json::Value::String("".to_string()),
+                        );
+                        __c.insert("usage".to_string(), serde_json::Value::Null);
+                        __c.insert("hidden".to_string(), serde_json::json!(true));
+                        __c.insert("enabled".to_string(), serde_json::json!(true));
+                        __c.insert(
+                            "params".to_string(),
+                            serde_json::Value::Array(vec![{
+                                let mut __p = serde_json::Map::new();
+                                __p.insert(
+                                    "name".to_string(),
+                                    serde_json::Value::String("user_id".to_string()),
+                                );
+                                __p.insert(
+                                    "annotation".to_string(),
+                                    serde_json::Value::String("str".to_string()),
+                                );
+                                __p.insert("required".to_string(), serde_json::json!(false));
+                                __p.insert("has_default".to_string(), serde_json::json!(true));
+                                __p.insert(
+                                    "default".to_string(),
+                                    serde_json::Value::String("".to_string()),
+                                );
+                                serde_json::Value::Object(__p)
+                            }]),
+                        );
+                        serde_json::Value::Object(__c)
+                    }]),
+                );
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            _profiles: KVStore::__xlate_placeholder(),
+            _presence: KVStore::__xlate_placeholder(),
+            _save: KVStore::__xlate_placeholder(),
+            _nations: KVStore::__xlate_placeholder(),
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this._profiles = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __this._presence = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __this._save = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __this._nations = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "WorldBoxStateCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn _balance(&self, user_id: String) -> Option<i64> {
+        let mut cog = self.bot.get_cog_meta("CirculationCog");
+        let mut reader = getattr(cog, "_balance", ());
+        if reader.is_none() {
+            return { None };
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/worldbox/cog.py:55:8)
+        unreachable!();
+    }
+    // UNIMPLEMENTED: decorator `@commands.check(lambda ctx: ctx.author.id in ALLOWED_USER_IDS)` is unsupported by default (core/support/worldbox/cog.py:62:4)
+    pub async fn wbstate(&self, ctx: __XlateContext, user_id: String) {
+        let mut uid = {
+            let __chars = "<@!>";
+            user_id
+                .trim()
+                .to_string()
+                .trim_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        };
+        if !(!uid.is_empty() && uid.chars().all(|__c| __c.is_numeric())) {
+            (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+            return;
+        }
+        let mut owner_key = format!("discord:{}", uid);
+        let mut profile = _as_dict(&((self._profiles.load_one(owner_key)).await));
+        let mut presence = _as_dict(&((self._presence.load_one(owner_key)).await));
+        let mut save = _as_dict(&((self._save.load_one(owner_key)).await));
+        let mut balance = (self._balance(uid)).await;
+        let mut nation_name: Option<String> = { None };
+        let mut nation_role: Option<String> = { None };
+        let mut members = {
+            let __v = (_as_dict(&((self._nations.load_one("members".to_string())).await))).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut nations = {
+            let __v = (_as_dict(&((self._nations.load_one("nations".to_string())).await))).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut membership = __get(&members, &owner_key);
+        if (membership.is_object()) {
+            nation_role = Some(format!("{}", __get_str(&membership, "role", "")));
+            let mut nation = __get(
+                &nations,
+                &format!("{}", __get_str(&membership, "nationId", "")),
+            );
+            if (nation.is_object()) {
+                nation_name = Some(format!("{}", __get_str(&nation, "name", "")));
+            }
+        }
+        let mut lines = build_state_lines(
+            uid,
+            balance,
+            profile,
+            presence,
+            save,
+            nation_name,
+            nation_role,
+        );
+        (todo!("UNIMPLEMENTED: discord transport method .send() is unsupported")).await;
+    }
+}
 
 pub async fn setup(bot: __XlateBot) {
     {

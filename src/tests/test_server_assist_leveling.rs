@@ -1,7 +1,5 @@
 //! Tests for level role rewards.
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2587,7 +2585,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_leveling.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2697,11 +2695,11 @@ impl FakeGuild {
         __this.name = "テストサーバー".to_string();
         __this.me = __XlateNamespace::new(vec![(
             "top_role".to_string(),
-            serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false))).unwrap(),
+            serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, ((false) as i64)))).unwrap(),
         )]);
-        __this.role = FakeRole::new(50, "Lv5", 10, false);
-        __this.high_role = FakeRole::new(60, "Lv10", 20, false);
-        __this.too_high = FakeRole::new(70, "上すぎ", 1000, false);
+        __this.role = FakeRole::new(50, "Lv5", 10, ((false) as i64));
+        __this.high_role = FakeRole::new(60, "Lv10", 20, ((false) as i64));
+        __this.too_high = FakeRole::new(70, "上すぎ", 1000, ((false) as i64));
         __this.roles = Some(
             serde_json::to_value(&(vec![__this.role, __this.high_role, __this.too_high])).unwrap(),
         );
@@ -2845,7 +2843,17 @@ impl LevelingGeneralIntegrationTest {
                 serde_json::to_value(&("hello")).unwrap(),
             ),
         ]);
-        let mut user = HashMap::from([("chat_exp".to_string(), 0), ("vc_exp".to_string(), 0)]);
+        let mut user = serde_json::Value::Object(
+            vec![
+                (
+                    ("chat_exp").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (("vc_exp").to_string(), serde_json::to_value(&(0)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_server_assist_leveling.py:194:8)
         cog._notify_level_rewards.assert_awaited_once();
     }
@@ -2861,9 +2869,12 @@ impl LevelingGeneralIntegrationTest {
             serde_json::to_value(
                 &(|name| {
                     if name == "ServerAssistCog" {
-                        assist
+                        Some(assist)
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            None
+                        }
                     }
                 }),
             )
@@ -2898,7 +2909,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 438,
  "full": 374,
- "partial": 10,
+ "partial": 11,
  "unsupported": [
   {
    "src": "tests/test_ticket.py:9:0",
@@ -199,12 +199,6 @@
    "reason": "method `_interaction` has unannotated parameter `role_ids`"
   },
   {
-   "src": "tests/test_ticket.py:143:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_ticket.py:150:19",
    "node": "MethodCall",
    "rule": null,
@@ -361,6 +355,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_settings` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_ticket.py:143:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_ticket.py:146:4",

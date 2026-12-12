@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 99,
- "full": 78,
- "partial": 4,
+ "full": 79,
+ "partial": 3,
  "unsupported": [
   {
    "src": "tests/test_nav_opt_assist.py:11:0",
@@ -115,12 +115,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:51:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_nav_opt_assist.py:65:8",

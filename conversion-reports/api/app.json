@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 308,
- "full": 208,
+ "full": 210,
  "partial": 58,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from BaseModel is not supported in v1"
-  },
-  {
-   "src": "api/app.py:102:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "api/app.py:102:85",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "api/app.py:115:0",

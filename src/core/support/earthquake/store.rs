@@ -285,7 +285,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"EARTHQUAKE_FEED_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -323,7 +323,7 @@ impl PostedEvents {
             __l
         };
         if self._state.is_none() {
-            self._state = self._read();
+            self._state = Some(self._read());
         }
         return self
             ._state
@@ -366,21 +366,23 @@ impl PostedEvents {
             __l.acquire();
             __l
         };
-        self._state = serde_json::Value::Object(
+        self._state = Some(serde_json::Value::Object(
             state
                 .as_object()
                 .unwrap()
                 .iter()
-                .into_iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (key, value) = __comp_item.clone();
                     Some((
                         format!("{}", key),
-                        serde_json::to_value(&(dict(value))).unwrap(),
+                        (serde_json::to_value(&(value)).unwrap_or(serde_json::Value::Null)).clone(),
                     ))
                 })
                 .collect::<serde_json::Map<_, _>>(),
-        );
+        ));
         {
             __xlate_install_exc_hook();
             let mut __try_ret_3: Option<()> = None;
@@ -403,10 +405,14 @@ impl PostedEvents {
                     let mut tmp = self._path.with_extension(".tmp".trim_start_matches('.'));
                     std::fs::write(
                         &tmp,
-                        &serde_json::to_string(&HashMap::from([(
-                            "posted".to_string(),
-                            self._state,
-                        )]))
+                        &serde_json::to_string(&serde_json::Value::Object(
+                            vec![(
+                                ("posted").to_string(),
+                                serde_json::to_value(&(self._state)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
                         .unwrap(),
                     )
                     .unwrap();

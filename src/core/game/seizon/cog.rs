@@ -1871,9 +1871,9 @@ pub fn altitude_band(altitude: f64) -> (String, i64) {
 
 pub fn hours_until_crash(altitude: f64) -> Option<f64> {
     if altitude < ALTITUDE_CRASH_FLOOR {
-        return None;
+        return { None };
     }
-    Some(ALTITUDE_HALF_LIFE_HOURS * math.log2(__truediv(altitude, ALTITUDE_CRASH_FLOOR)))
+    Some(ALTITUDE_HALF_LIFE_HOURS * (__truediv(altitude, ALTITUDE_CRASH_FLOOR) as f64).log2())
 }
 
 // UNIMPLEMENTED: class FujoAnalysisView: inheritance from discord.ui.View is not supported in v1 (core/game/seizon/cog.py:254:0)

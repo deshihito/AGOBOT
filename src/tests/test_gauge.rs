@@ -2727,7 +2727,14 @@ impl GaugeGameTest {
             self.__base.long_message,
             None,
         );
-        let mut result = g.settle(if g.center > guess { "right" } else { "left" });
+        let mut result = g.settle(Some(
+            (if g.center > guess {
+                Some("right".to_string())
+            } else {
+                Some("left".to_string())
+            })
+            .to_string(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2761,8 +2768,8 @@ impl GaugeGameTest {
         let mut g = self.game;
         g.next_round();
         g.set_hint(g.psychic, "ど真ん中".to_string());
-        g.set_guess(g.center);
-        let mut result = g.settle("left");
+        g.set_guess((g.center).unwrap());
+        let mut result = g.settle(Some("left".to_string()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2775,8 +2782,8 @@ impl GaugeGameTest {
         g.scores["A"] = serde_json::to_value(&(9)).unwrap();
         g.next_round();
         g.set_hint(g.psychic, "x".to_string());
-        g.set_guess(g.center);
-        g.settle(None);
+        g.set_guess((g.center).unwrap());
+        g.settle({ None });
         __xlate_assert_true(
             __XlatePyVal::Bool((g.finished)),
             self.__base.long_message,

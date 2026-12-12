@@ -2733,7 +2733,12 @@ impl DailyAnswerTest {
     }
     pub fn test_answer_is_from_answers(&mut self) {
         for key in {
-            let __t = (("2026-11-06", "2026-11-07", "2027-01-01", "2026-02-28"));
+            let __t = ((
+                "2026-11-06".to_string(),
+                "2026-11-07".to_string(),
+                "2027-01-01".to_string(),
+                "2026-02-28".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             todo!(

@@ -304,7 +304,7 @@
    "src": "tests/test_transient_log_and_panel_autodelete.py:228:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView, GameHubView"
+   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView"
   },
   {
    "src": "tests/test_transient_log_and_panel_autodelete.py:229:8",

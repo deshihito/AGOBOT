@@ -69,6 +69,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -442,10 +447,12 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .filter_map(|__comp_item| {
                         let (k, v) = __comp_item.clone();
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        if ((v.is_i64() || v.is_u64()) || v.is_f64()) {
                             Some((format!("{}", k), (v as i64)))
                         } else {
                             None
@@ -464,10 +471,12 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .filter_map(|__comp_item| {
                         let (k, v) = __comp_item.clone();
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+                        if ((v.is_i64() || v.is_u64()) || v.is_f64()) {
                             Some((format!("{}", k), (v as i64)))
                         } else {
                             None
@@ -479,12 +488,12 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
         }
     }
     let mut kind = __get(&op, "kind");
-    let mut reason = format!("{}", {
+    let mut reason = __str_of(&{
         let __v = (__get(&op, "reason")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            "unknown"
+            serde_json::Value::String(("unknown").to_string())
         }
     });
     if kind.as_str() == Some("earn") {
@@ -497,7 +506,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     .get("earn")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "earn")))
                     .clone(),
-                reason,
+                &reason,
                 serde_json::to_value(&(0)).unwrap(),
             ) + (applied as i64)),
         )
@@ -512,7 +521,7 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
                     .get("spend")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
                     .clone(),
-                reason,
+                &reason,
                 serde_json::to_value(&(0)).unwrap(),
             ) + (applied as i64)),
         )
@@ -532,9 +541,9 @@ pub fn apply_metric(record: &Value, op: &Value, applied: i64, bankroll: Option<i
             ) + ({
                 let __v = (__get(&op, "amount")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64)),
         )
@@ -698,7 +707,7 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
                         if __xlate_exc_matches(&__exc, "ValueError|TypeError") {
                             let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Value>> {
-                                    return Some(None);
+                                    return Some({ None });
                                     None
                                 },
                             ));
@@ -727,7 +736,7 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
         }
     }
     if !(value.is_object()) {
-        return None;
+        return { None };
     }
     let mut op_id = __get(&value, "id");
     let mut kind = __get(&value, "kind");
@@ -735,23 +744,23 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
     let mut amount = __get(&value, "amount");
     let mut reason = __get(&value, "reason");
     let mut created_at = __get(&value, "createdAt");
-    if !(op_id.is_string()) || !(__truthy(&op_id)) {
-        return None;
+    if !(op_id.is_string()) || !(__truthy(&(op_id))) {
+        return { None };
     }
     if !__data_OP_KINDS().contains(&kind) {
-        return None;
+        return { None };
     }
     if !(_is_discord_id(discord_id)) {
-        return None;
+        return { None };
     }
     if (amount.is_boolean()) || !(amount.is_i64() || amount.is_u64()) {
-        return None;
+        return { None };
     }
     if !({
         let __cmp_5 = amount;
         (AMOUNT_MIN <= __cmp_5) && (__cmp_5 <= AMOUNT_MAX)
     }) {
-        return None;
+        return { None };
     }
     if !(reason.is_string())
         || !({
@@ -759,12 +768,12 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
             (1 <= __cmp_6) && (__cmp_6 <= REASON_MAX)
         })
     {
-        return None;
+        return { None };
     }
     if (created_at.is_boolean())
         || !((created_at.is_i64() || created_at.is_u64()) || created_at.is_f64())
     {
-        return None;
+        return { None };
     }
     let mut op: Value = serde_json::Value::Object(
         vec![
@@ -772,14 +781,12 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
             (("kind").to_string(), (kind).clone()),
             (
                 ("userKey").to_string(),
-                serde_json::to_value(
-                    &(if (__get(&value, "userKey").is_string()) {
-                        __get(&value, "userKey")
-                    } else {
-                        ""
-                    }),
-                )
-                .unwrap(),
+                (if (__get(&value, "userKey").is_string()) {
+                    (__get(&value, "userKey")).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                })
+                .clone(),
             ),
             (("discordId").to_string(), (discord_id).clone()),
             (("amount").to_string(), (amount).clone()),
@@ -799,27 +806,27 @@ pub fn parse_op(raw: &Value) -> Option<Value> {
     if kind.as_str() == Some("transfer") {
         let mut to_id = __get(&value, "toDiscordId");
         if !(_is_discord_id(to_id)) || to_id == discord_id {
-            return None;
+            return { None };
         }
         op["toDiscordId"] = serde_json::to_value(&(to_id)).unwrap();
     }
     if kind.as_str() == Some("steal") {
         let mut from_id = __get(&value, "fromDiscordId");
         if !(_is_discord_id(from_id)) || from_id == discord_id {
-            return None;
+            return { None };
         }
         op["fromDiscordId"] = serde_json::to_value(&(from_id)).unwrap();
     }
     if kind.as_str() == Some("gamble") {
         let mut payout = __get(&value, "payout");
         if (payout.is_boolean()) || !(payout.is_i64() || payout.is_u64()) {
-            return None;
+            return { None };
         }
         if !({
             let __cmp_7 = payout;
             (0 <= __cmp_7) && (__cmp_7 <= PAYOUT_MAX)
         }) {
-            return None;
+            return { None };
         }
         op["payout"] = serde_json::to_value(&(payout)).unwrap();
         if __get(&value, "prepaid") == true {
@@ -887,7 +894,10 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
             }
         }
         if !(value.is_object()) {
-            candidates.push((key, raw, 0));
+            candidates.push({
+                let __t = ((key.to_string(), raw, 0));
+                (__t.0, (__t.1).clone(), __t.2)
+            });
             continue;
         }
         if __get(&value, "status").as_str() != Some("pending") {
@@ -910,7 +920,10 @@ pub fn select_pending(records: &Value, now_ms: i64, limit: i64) -> Vec<(String, 
         } else {
             0
         };
-        candidates.push((key, raw, sort_key));
+        candidates.push({
+            let __t = ((key.to_string(), raw, sort_key));
+            (__t.0, (__t.1).clone(), __t.2)
+        });
     }
     candidates.sort_by_cached_key(|item| ((*item).2, (*item).0));
     __xlate_slice_vec(&candidates, None, Some(limit as i64), None)

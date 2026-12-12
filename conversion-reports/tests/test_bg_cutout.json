@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 613,
  "full": 512,
- "partial": 32,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_bg_cutout.py:19:0",
@@ -253,12 +253,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bg_cutout.py:240:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_bg_cutout.py:249:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -505,6 +499,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_record` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_bg_cutout.py:240:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_bg_cutout.py:244:0",

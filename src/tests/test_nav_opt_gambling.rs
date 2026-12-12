@@ -2012,7 +2012,11 @@ impl GamblingPanelTextTest {
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         for game in {
-            let __t = (("double", "blackjack", "dice"));
+            let __t = ((
+                "double".to_string(),
+                "blackjack".to_string(),
+                "dice".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

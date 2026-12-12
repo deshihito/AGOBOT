@@ -2807,7 +2807,12 @@ impl MoveTest {
             None,
         );
         for direction in {
-            let __t = (("up", "down", "left", "right"));
+            let __t = ((
+                "up".to_string(),
+                "down".to_string(),
+                "left".to_string(),
+                "right".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             __xlate_assert_false(
@@ -2832,11 +2837,19 @@ impl MoveTest {
         );
     }
     pub fn test_random_play_terminates(&mut self) {
-        let mut game = Game2048::new(__XlateRandom::new_seeded(42), ());
+        let mut game = Game2048::new(__XlateRandom::new_seeded(42), {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut moves = 0;
         while !(game.game_over()) && moves < 10000 {
             for direction in {
-                let __t = (("left", "up", "right", "down"));
+                let __t = ((
+                    "left".to_string(),
+                    "up".to_string(),
+                    "right".to_string(),
+                    "down".to_string(),
+                ));
                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
             } {
                 if game.r#move(direction) {

@@ -2,9 +2,9 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 265,
- "partial": 29,
+ "total": 325,
+ "full": 274,
+ "partial": 30,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:24:0",
@@ -85,10 +85,10 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/janken/cog.py:243:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
+   "src": "core/game/janken/cog.py:244:48",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/janken/cog.py:246:4",
@@ -229,6 +229,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/janken/cog.py:243:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_wallet` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/janken/cog.py:244:15",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
   },
   {
    "src": "core/game/janken/cog.py:399:15",

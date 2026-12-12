@@ -3,44 +3,14 @@
  "from": "python",
  "to": "rust",
  "total": 503,
- "full": 463,
- "partial": 32,
+ "full": 465,
+ "partial": 35,
  "unsupported": [
-  {
-   "src": "core/game/clan/clan.py:30:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
   {
    "src": "core/game/clan/clan.py:35:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "core/game/clan/clan.py:124:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:124:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:124:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `casefold` has no rule"
-  },
-  {
-   "src": "core/game/clan/clan.py:125:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
   },
   {
    "src": "core/game/clan/clan.py:212:0",
@@ -99,6 +69,12 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/clan/clan.py:30:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/clan/clan.py:31:0",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -139,6 +115,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/clan/clan.py:124:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
+   "src": "core/game/clan/clan.py:124:17",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "casefold covers common full-fold mappings; rare codepoints may differ"
   },
   {
    "src": "core/game/clan/clan.py:134:12",
@@ -222,6 +210,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

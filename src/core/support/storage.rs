@@ -15,9 +15,30 @@
 //!     await store.set("123", {"a": 1})
 //!     await store.delete("123")
 
+use std::collections::HashMap;
+
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -113,6 +134,23 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
 }
 
 #[allow(dead_code)]
@@ -830,7 +868,9 @@ pub fn _value_matches(value: &Value, r#match: &Value) -> bool {
         .as_object()
         .unwrap()
         .iter()
-        .into_iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
         .all(|(key, expected)| __get(&value, key) == expected)
 }
 
@@ -843,12 +883,12 @@ pub fn is_missing_table(error: Exception) -> bool {
     );
     {
         let __t = ((
-            "TABLE_NOT_FOUND",
-            "TABLE_NOT_ALLOWED",
-            "PGRST205",
-            "42P01",
-            "does not exist",
-            "Could not find the table",
+            "TABLE_NOT_FOUND".to_string(),
+            "TABLE_NOT_ALLOWED".to_string(),
+            "PGRST205".to_string(),
+            "42P01".to_string(),
+            ("does not exist").to_string(),
+            ("Could not find the table").to_string(),
         ));
         vec![
             __t.0.clone(),
@@ -863,7 +903,589 @@ pub fn is_missing_table(error: Exception) -> bool {
     .any(|s| text.contains(&*s))
 }
 
-// UNIMPLEMENTED: class KVStore: field `path` has no usable type annotation (from the __init__ parameter) (core/support/storage.py:71:0)
+#[derive(Clone)]
+pub struct KVStore {
+    pub namespace: String,
+    pub client: Value,
+    pub path: String,
+    pub timeout: f64,
+    pub retry_delay: f64,
+    pub max_retry_delay: f64,
+    pub _remote_only: bool,
+    pub _remote_disabled: bool,
+    pub _warned: bool,
+    pub _remote_down: bool,
+    pub _pending: Value,
+    pub _locks: Value,
+    pub _tasks: HashSet<Value>,
+    pub _retry_task: (),
+    pub _local_versions: HashMap<String, i64>,
+}
+impl KVStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            namespace: String::new(),
+            client: serde_json::Value::Null,
+            path: String::new(),
+            timeout: 0.0f64,
+            retry_delay: 0.0f64,
+            max_retry_delay: 0.0f64,
+            _remote_only: false,
+            _remote_disabled: false,
+            _warned: false,
+            _remote_down: false,
+            _pending: serde_json::Value::Null,
+            _locks: serde_json::Value::Null,
+            _tasks: std::collections::HashSet::new(),
+            _retry_task: (),
+            _local_versions: std::collections::HashMap::new(),
+        }
+    }
+    pub fn new(
+        namespace: String,
+        client: &Value,
+        path: Option<String>,
+        timeout: f64,
+        retry_delay: f64,
+        max_retry_delay: f64,
+        remote_only: bool,
+    ) -> Self {
+        if client == __data__MISSING() {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_5: Option<Self> = None;
+                let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_4 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Self> {
+                        // project import `config` resolved via crate::
+                        client = getattr(config, "db_api", ());
+                        None
+                    }));
+                match __try_res_4 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_5 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_7 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<Self> {
+                                        client = ();
+                                        None
+                                    }),
+                                );
+                                match __h_res_7 {
+                                    Ok(__hr) => {
+                                        __try_ret_5 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_6 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_6 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_6 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_6 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_5 {
+                    return __v;
+                }
+            }
+        }
+        _instances.add(self);
+        Self {
+            namespace,
+            client,
+            path: {
+                let __v = (path).clone();
+                if __v.is_some() {
+                    __v.unwrap()
+                } else {
+                    {
+                        let __v = (std::env::var(&"BOT_KV_FILE").ok()).clone();
+                        if __v.is_some() {
+                            __v.unwrap()
+                        } else {
+                            DEFAULT_PATH.to_string()
+                        }
+                    }
+                }
+            },
+            timeout,
+            retry_delay,
+            max_retry_delay,
+            _remote_only: remote_only,
+            _remote_disabled: false,
+            _warned: false,
+            _remote_down: false,
+            _pending: if remote_only {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            } else {
+                self._load_pending()
+            },
+            _locks: serde_json::Value::Object(vec![].into_iter().collect()),
+            _tasks: std::collections::HashSet::new(),
+            _retry_task: (),
+            _local_versions: HashMap::new(),
+        }
+    }
+    pub fn remote_enabled(&self) -> bool {
+        self.client.is_some() && !(self._remote_disabled)
+    }
+    pub fn has_pending(&self) -> bool {
+        __truthy(&(self._pending))
+    }
+    pub fn _remote_failed(&self, action: String, error: Exception) {
+        if is_missing_table(error) {
+            self._remote_disabled = true;
+        }
+        if !(self._remote_down) {
+            self._remote_down = true;
+            self._warned = true;
+            __data_logger().warning(&format!(
+                "自前API の {} を {} できませんでした。ローカルのファイル（{}）を使います{}: {}",
+                TABLE,
+                action,
+                self.path,
+                if self._remote_disabled {
+                    "（テーブルがありません。docs/sql/bot_kv.sql を実行してください）"
+                } else {
+                    ""
+                },
+                error
+            ));
+        } else {
+            __data_logger().debug(&format!(
+                "自前API の {} を {} できませんでした: {}",
+                TABLE, action, error
+            ));
+        }
+    }
+    pub fn _remote_recovered(&self, action: String) {
+        if self._remote_down {
+            self._remote_down = false;
+            __data_logger().info(&format!(
+                "自前API の {} への接続が復旧しました（{}）",
+                TABLE, action
+            ));
+        }
+    }
+    // UNIMPLEMENTED: function `_wait_for_thread` has unannotated parameter(s): future (core/support/storage.py:137:4)
+    // UNIMPLEMENTED: function `_run` has unannotated parameter(s): build (core/support/storage.py:162:4)
+    pub fn _row(&self, key: String, value: &Value) -> Value {
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("namespace").to_string(),
+                    serde_json::to_value(&(self.namespace)).unwrap(),
+                ),
+                (("key").to_string(), serde_json::to_value(&(key)).unwrap()),
+                (("value").to_string(), (value).clone()),
+                (
+                    ("updated_at").to_string(),
+                    serde_json::to_value(
+                        &(datetime.datetime.now(datetime.timezone.utc).isoformat()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    }
+    pub async fn _upsert_remote(&self, key: String, value: &Value) {
+        let mut row = self._row(key, value);
+        (self._run(|| self.client.table(TABLE).upsert(row))).await;
+    }
+    pub async fn _fetch_remote(&self, r#match: Option<Value>) -> Value {
+        let mut result: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        let mut start = 0;
+        while true {
+            // UNIMPLEMENTED: return type of `build` cannot be determined uniquely from its return statements (core/support/storage.py:193:12)
+            let mut response = (self._run(build)).await;
+            let mut rows = {
+                let __v = (getattr(response, "data", ())).clone();
+                if false {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+            for row in rows {
+                result[format!("{}", __xlate_str_index(&row, "key" as i64))] =
+                    serde_json::to_value(&(row.get("value"))).unwrap();
+            }
+            if ((rows).len() as i64) < PAGE_SIZE {
+                break;
+            }
+            start += PAGE_SIZE;
+        }
+        result
+    }
+    pub async fn _load_remote_only(&self, r#match: Option<Value>) -> Value {
+        if !(self.remote_enabled()) {
+            __xlate_raise(
+                "RuntimeError",
+                format!("{}", "remote_only の KVStore は自前APIが使えません"),
+            );
+        }
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:212:8)
+        self._remote_recovered("読み込み".to_string());
+        result
+    }
+    pub async fn _delete_remote(&self, key: String) {
+        (self._run(|| {
+            self.client
+                .table(TABLE)
+                .delete()
+                .eq("namespace", self.namespace)
+                .eq("key", key)
+        }))
+        .await;
+    }
+    // UNIMPLEMENTED: function _lock_for_key: return type annotation has no Rust equivalent in v1 (core/support/storage.py:226:4)
+    // UNIMPLEMENTED: function `_spawn` has unannotated parameter(s): coro (core/support/storage.py:232:4)
+    pub async fn _write_key(&self, key: String) -> bool {
+        while true {
+            // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/storage.py:245:12)
+        }
+    }
+    pub async fn _write_in_background(&self, key: String) {
+        if !((self._write_key(key)).await) {
+            self._schedule_retry();
+        }
+    }
+    pub fn _schedule_retry(&self) {
+        if !(__truthy(&(self._pending))) || !(self.remote_enabled()) {
+            return;
+        }
+        if self._retry_task.is_some() && !(self._retry_task.done()) {
+            return;
+        }
+        self._retry_task = self._spawn(self._retry_loop());
+    }
+    pub async fn _retry_loop(&self) {
+        let mut delay = self.retry_delay;
+        while __truthy(
+            &({
+                let __v = (self._pending).clone();
+                if __truthy(&__v) {
+                    serde_json::to_value(&(self.remote_enabled())).unwrap()
+                } else {
+                    __v
+                }
+            }),
+        ) {
+            (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+            delay = (delay * 2.0).min(self.max_retry_delay);
+            for key in {
+                let __v = (self._pending);
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>()
+            {
+                if !(self.remote_enabled()) {
+                    return;
+                }
+                if !((self._write_key(__str_of(&(key)))).await) {
+                    break;
+                }
+            }
+        }
+    }
+    pub async fn flush(&self, timeout: f64) -> bool {
+        if !(__truthy(&(self._pending))) {
+            return true;
+        }
+        if !(self.remote_enabled()) {
+            return false;
+        }
+        let mut tasks = {
+            let __v = (self._pending);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>()
+        .iter()
+        .map(|key| self._spawn(self._write_key(__str_of(&(*key)))))
+        .collect::<Vec<_>>();
+        let (mut done, mut pending) = (todo!("UNIMPLEMENTED: `asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        if pending {
+            return false;
+        }
+        !(__truthy(&(self._pending)))
+            && done.into_iter().all(|task| {
+                *task.cancelled() == false && *task.exception().is_none() && *task.result() == true
+            })
+    }
+    pub async fn aclose(&self) {
+        let mut tasks = self._tasks.iter().cloned().collect::<Vec<_>>();
+        for task in tasks {
+            task.cancel();
+        }
+        if !(tasks).is_empty() {
+            (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        }
+    }
+    // UNIMPLEMENTED: function _read_file: return type annotation has no Rust equivalent in v1 (core/support/storage.py:318:4)
+    // UNIMPLEMENTED: function `_write_file` has unannotated parameter(s): data (core/support/storage.py:329:4)
+    pub fn load_local(&self) -> Value {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:340:8)
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            dict(section)
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    }
+    // UNIMPLEMENTED: function `_update_local` has unannotated parameter(s): change (core/support/storage.py:344:4)
+    pub fn _load_pending(&self) -> Value {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:358:8)
+        let mut group = data.get(PENDING_SECTION);
+        let mut raw = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            group.get(self.namespace)
+        } else {
+            ()
+        };
+        let mut pending: Value = serde_json::Value::Object(vec![].into_iter().collect());
+        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            for (key, item) in raw.iter() {
+                if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+                    continue;
+                }
+                if item.get("deleted") == true {
+                    pending[format!("{}", key)] = serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("deleted").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap();
+                } else if item.contains(&"value") {
+                    pending[format!("{}", key)] = serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                ("value").to_string(),
+                                serde_json::to_value(&(item["value"])).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap();
+                }
+            }
+        }
+        pending
+    }
+    pub fn _persist_pending(&self) {
+        // UNIMPLEMENTED: `with` context manager is unsupported (core/support/storage.py:374:8)
+    }
+    pub fn _record_pending(&self, key: String, item: &Value) -> bool {
+        if self.client.is_none() && !(__truthy(&(self._pending))) {
+            return false;
+        }
+        self._pending[key] = serde_json::to_value(&(item)).unwrap();
+        true
+    }
+    pub async fn _persist_pending_async(&self) {
+        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+    }
+    // UNIMPLEMENTED: function `_update_local_async` has unannotated parameter(s): change (core/support/storage.py:409:4)
+    // UNIMPLEMENTED: function `_write_local_state` has unannotated parameter(s): change (core/support/storage.py:412:4)
+    pub fn _bump(&self, key: String) {
+        self._local_versions.insert(
+            key,
+            self._local_versions.get(&key).cloned().unwrap_or(0) + 1,
+        );
+    }
+    pub async fn load_all(&self) -> Value {
+        if self._remote_only {
+            return (self._load_remote_only({ None })).await;
+        }
+        if self.remote_enabled() {
+            let mut snapshot =
+                serde_json::to_value(&(self._pending)).unwrap_or(serde_json::Value::Null);
+            let mut versions = self._local_versions.clone();
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:430:12)
+        }
+        if __truthy(&(self._pending)) {
+            self._schedule_retry();
+        }
+        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await
+    }
+    pub async fn load_matching(&self, r#match: &Value) -> Value {
+        if self._remote_only {
+            return (self._load_remote_only(Some((r#match).clone()))).await;
+        }
+        let mut records = (self.load_all()).await;
+        serde_json::Value::Object(
+            records
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    if _value_matches(&(v), r#match) {
+                        Some((k, (v).clone()))
+                    } else {
+                        None
+                    }
+                })
+                .collect::<serde_json::Map<_, _>>(),
+        )
+    }
+    pub async fn load_one(&self, key: String) -> Value {
+        key = format!("{}", key);
+        if self._remote_only {
+            if !(self.remote_enabled()) {
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:497:12)
+            self._remote_recovered("読み込み".to_string());
+            let mut rows = {
+                let __v = (getattr(response, "data", ())).clone();
+                if false {
+                    __v
+                } else {
+                    vec![]
+                }
+            }
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
+            return if !(rows).is_empty() {
+                __xlate_index(&rows, 0 as i64).get("value")
+            } else {
+                ()
+            };
+        }
+        if self.remote_enabled() {
+            let mut snapshot = __get(&self._pending, &key);
+            let mut version = self._local_versions.get(&key).cloned().unwrap_or(0);
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:511:12)
+        }
+        if __truthy(&(self._pending)) {
+            self._schedule_retry();
+        }
+        let mut local = (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        local.get(key)
+    }
+    pub async fn set(&self, key: String, value: &Value, wait: bool) {
+        key = format!("{}", key);
+        if self._remote_only {
+            if !(self.remote_enabled()) {
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:550:12)
+            self._remote_recovered("保存".to_string());
+            return;
+        }
+        self._bump(key);
+        let mut recorded = self._record_pending(
+            key,
+            &(serde_json::Value::Object(
+                vec![(("value").to_string(), (value).clone())]
+                    .into_iter()
+                    .collect(),
+            )),
+        );
+        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        if !(self.remote_enabled()) {
+            return;
+        }
+        if wait {
+            if !((self._write_key(key)).await) {
+                self._schedule_retry();
+            }
+        } else {
+            self._spawn(self._write_in_background(key));
+        }
+    }
+    pub async fn delete(&self, key: String, wait: bool) {
+        key = format!("{}", key);
+        if self._remote_only {
+            if !(self.remote_enabled()) {
+                __xlate_raise(
+                    "RuntimeError",
+                    format!("{}", "remote_only の KVStore は自前APIが使えません"),
+                );
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/storage.py:577:12)
+            self._remote_recovered("削除".to_string());
+            return;
+        }
+        self._bump(key);
+        let mut recorded = self._record_pending(
+            key,
+            &(serde_json::Value::Object(
+                vec![(
+                    ("deleted").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+        );
+        (todo!("UNIMPLEMENTED: `asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported")).await;
+        if !(self.remote_enabled()) {
+            return;
+        }
+        if wait {
+            if !((self._write_key(key)).await) {
+                self._schedule_retry();
+            }
+        } else {
+            self._spawn(self._write_in_background(key));
+        }
+    }
+}
 
 pub async fn flush_all(timeout: f64) -> bool {
     let mut stores = _instances

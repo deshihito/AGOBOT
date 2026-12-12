@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 434,
- "full": 385,
+ "full": 386,
  "partial": 19,
  "unsupported": [
   {
@@ -83,12 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `upper` has no rule"
-  },
-  {
-   "src": "core/game/wordle/cog.py:139:46",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/game/wordle/cog.py:147:0",

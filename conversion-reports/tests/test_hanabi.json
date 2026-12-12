@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 317,
- "full": 294,
- "partial": 10,
+ "full": 296,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_hanabi.py:14:16",
@@ -129,22 +129,10 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
-   "src": "tests/test_hanabi.py:26:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_hanabi.py:26:18",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "tests/test_hanabi.py:83:18",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -2549,7 +2549,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/shiritori_resident.py:20:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/shiritori_resident.py:20:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -2595,17 +2596,22 @@ pub fn _normalize_state(raw: &Value) -> Value {
     }
     let mut last_word = __get(&raw, "last_word");
     state["last_word"] = serde_json::to_value(
-        &(if {
-            let __v = (last_word.is_string()).clone();
-            if __v {
-                last_word
-            } else {
-                __v
-            }
-        } {
-            __str_of(&last_word)
+        &(if __truthy(
+            &({
+                let __v = (last_word.is_string()).clone();
+                if __v {
+                    (last_word).clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
+            Some(__str_of(&last_word))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }),
     )
     .unwrap();
@@ -2634,15 +2640,19 @@ pub fn _normalize_state(raw: &Value) -> Value {
         .unwrap();
     }
     for field in {
-        let __t = (("chain", "best", "breaks"));
+        let __t = ((
+            "chain".to_string(),
+            "best".to_string(),
+            "breaks".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
     } {
-        let mut value = __get(&raw, field);
+        let mut value = __get(&raw, &field);
         state[field] = serde_json::to_value(
             &(if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) && value >= 0 {
-                value
+                (value).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }),
         )
         .unwrap();
@@ -2655,19 +2665,14 @@ pub fn _normalize_state(raw: &Value) -> Value {
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .filter_map(|__comp_item| {
                         let (user_id, count) = __comp_item.clone();
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                            && !(todo!(
-                                "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            ))
-                            && count > 0
+                        if (count.is_i64() || count.is_u64()) && !(count.is_boolean()) && count > 0
                         {
-                            Some((
-                                format!("{}", user_id),
-                                serde_json::to_value(&(count)).unwrap(),
-                            ))
+                            Some((format!("{}", user_id), (count).clone()))
                         } else {
                             None
                         }
@@ -2694,11 +2699,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2753,12 +2756,12 @@ pub async fn _save_channels(guild_id: i64, channels: HashMap<i64, Value>) {
 }
 
 pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, String, i64) {
-    let mut text = format!("{}", {
+    let mut text = __str_of(&{
         let __v = (word).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
@@ -2896,7 +2899,7 @@ pub fn _count_player(state: &Value, user_id: &Value) {
                 .get("players")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
                 .clone(),
-            key,
+            &key,
             serde_json::to_value(&(0)).unwrap(),
         ) as i64)
             + 1),
@@ -2920,29 +2923,34 @@ pub async fn on_message(cog: &Value, message: &Value) {
     if guild.is_none() || author.is_none() || channel.is_none() {
         return;
     }
-    if {
+    if ({
         let __v = ({
             let _ = &author;
             false
         })
         .clone();
         if __v {
-            __v
+            Some(__v)
         } else {
             {
-                let _ = &author;
-                ()
+                let _ = ({
+                    let _ = &author;
+                    ()
+                });
+                None
             }
         }
-    } {
+    })
+    .is_some()
+    {
         return;
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -2965,10 +2973,13 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("content")
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()),
-        {
-            let _ = &author;
-            0
-        },
+        &(serde_json::to_value(
+            &({
+                let _ = &author;
+                0
+            }),
+        )
+        .unwrap()),
     );
     if kind.as_str() == "ignore" {
         return;
@@ -3337,8 +3348,11 @@ impl ShiritoriResidentSettingsView {
     pub fn new(cog: &Value, guild_id: i64) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.settings = settings(guild_id);
-        __this.selected_channel_id = ();
-        __this.__base = AssistFeatureView::new(&cog, guild_id);
+        __this.selected_channel_id = {
+            let _ = (());
+            None
+        };
+        __this.__base = AssistFeatureView::new(&(cog), guild_id);
         __this
             .clone()
             .add_item(ShiritoriChannelSelect::new(__this).into_item());
@@ -3348,7 +3362,21 @@ impl ShiritoriResidentSettingsView {
         __this
             .clone()
             .add_item(ShiritoriResetButton::new().into_item());
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.clone().add_item(
+            AssistToggleButton::new(
+                "enabled".to_string(),
+                "常駐しりとり".to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                1,
+                (),
+                serde_json::to_value(&(true)).unwrap(),
+                (),
+            )
+            .into_item(),
+        );
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -3408,10 +3436,10 @@ impl ShiritoriResidentSettingsView {
                 ""
             };
             let mut last = if __truthy(
-                &(state)
+                &((state)
                     .get("last_word")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "last_word")))
-                    .clone(),
+                    .clone()),
             ) {
                 format!(
                     "最終: 「{}」",
@@ -3426,7 +3454,7 @@ impl ShiritoriResidentSettingsView {
                     )
                 )
             } else {
-                "チェーン未開始"
+                "チェーン未開始".to_string()
             };
             lines.push(format!(
                 "{}<#{}> — {} / 現在 {} 連 / 最長 {} 連",
@@ -3456,29 +3484,58 @@ impl ShiritoriResidentSettingsView {
             {
                 let __v = (self.selected_channel_id).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     0
                 }
             },
         );
-        if {
-            let __v = (selected).clone();
-            if __truthy(&__v) {
-                (selected)
-                    .get("players")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
-                    .clone()
-            } else {
-                __v
-            }
-        } {
-            let mut top = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported");
+        if __truthy(
+            &({
+                let __v = (selected).clone();
+                if __truthy(&__v) {
+                    (selected)
+                        .get("players")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                        .clone()
+                } else {
+                    (__v).clone()
+                }
+            }),
+        ) {
+            let mut top = __xlate_slice_vec(
+                &{
+                    let mut __v = (selected)
+                        .get("players")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "players")))
+                        .clone()
+                        .as_object()
+                        .unwrap()
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<(String, serde_json::Value)>>()
+                        .clone();
+                    let __kf = |item| -item[1 as usize];
+                    __v.sort_by(|__a, __b| {
+                        __kf(__a)
+                            .partial_cmp(&__kf(__b))
+                            .unwrap_or(std::cmp::Ordering::Equal)
+                    });
+                    if false {
+                        __v.reverse();
+                    }
+                    __v
+                },
+                None,
+                Some(5 as i64),
+                None,
+            );
             ranking = format!(
                 "{}{}",
                 "\n\n**参加者ランキング（選択中チャンネル）**\n",
                 enumerate(top)
-                    .into_iter()
+                    .iter()
+                    .cloned()
                     .filter_map(|__comp_item| {
                         let (index, (user_id, count)) = __comp_item.clone();
                         Some(format!(
@@ -3491,7 +3548,7 @@ impl ShiritoriResidentSettingsView {
                     .join("\n")
             );
         }
-        __XlateEmbed::new(Some("常駐しりとり".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("指定チャンネルでは、かなの言葉の発言がそのまましりとりの手になります。つながっている間は静かに記録し、途切れた時だけお知らせします。\n\n**状態**: {}\n**対象チャンネル**: {}/{}\n\n{}{}", if __truthy(&(self.settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()) { "オン" } else { "オフ" }, __len(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone()), MAX_CHANNELS, if !(lines).is_empty() { lines.join(&__xlate_chr(10)) } else { "対象チャンネルは未登録です。" }, ranking), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
+        __XlateEmbed::new(Some("常駐しりとり".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("指定チャンネルでは、かなの言葉の発言がそのまましりとりの手になります。つながっている間は静かに記録し、途切れた時だけお知らせします。\n\n**状態**: {}\n**対象チャンネル**: {}/{}\n\n{}{}", if __truthy(&((self.settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) { "オン" } else { "オフ" }, __len(&(self.settings).get("channels").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channels"))).clone()), MAX_CHANNELS, if !(lines).is_empty() { lines.join(&__xlate_chr(10)) } else { "対象チャンネルは未登録です。".to_string() }, ranking), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
     }
 }
 

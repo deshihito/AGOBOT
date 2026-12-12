@@ -2874,7 +2874,7 @@ impl LogicTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        let mut on_pair = d.legal_plays(hand, ("S4", "H4"), false);
+        let mut on_pair = d.legal_plays(hand, ("S4".to_string(), "H4".to_string()), false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2883,11 +2883,11 @@ impl LogicTest {
             self.__base.long_message,
             None,
         );
-        let mut on_two = d.legal_plays(hand, ("S2",), false);
+        let mut on_two = d.legal_plays(hand, ("S2".to_string(),), false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut on_k_rev = d.legal_plays(hand, ("SK",), true);
+        let mut on_k_rev = d.legal_plays(hand, ("SK".to_string(),), true);
         __xlate_assert_in(
             __XlatePyVal::Str(("3").to_string()),
             __XlatePyVal::List(
@@ -2972,7 +2972,7 @@ impl LogicTest {
             ]),
             1,
         );
-        g.play(1, ("S9",));
+        g.play(1, ("S9".to_string(),));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2981,12 +2981,12 @@ impl LogicTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        g.play(2, ("S5",));
-        g.play(3, ("S6",));
+        g.play(2, ("S5".to_string(),));
+        g.play(3, ("S6".to_string(),));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        g.play(2, ("H7",));
+        g.play(2, ("H7".to_string(),));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

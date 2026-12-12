@@ -4850,7 +4850,7 @@ impl GamePanelViewOnErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_auto_defer.py:255:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_auto_defer.py:255:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {

@@ -2614,7 +2614,7 @@ impl CardRenderTest {
         __errs
     }
     pub fn test_all_53_cards_render(&mut self) {
-        let mut specs = full_deck_specs() + vec![CARD_JOKER, ()];
+        let mut specs = full_deck_specs() + vec![Some(CARD_JOKER), { None }];
         __xlate_assert_eq(
             __XlatePyVal::Int(((specs).len() as i64) as i128),
             __XlatePyVal::Int((54) as i128),
@@ -2701,7 +2701,7 @@ impl CardRenderTest {
         );
     }
     pub fn test_rows_and_pile(&mut self) {
-        let mut rows = vec![("P1", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), ("P2", todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))];
+        let mut rows = vec![("P1".to_string(), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")), ("P2".to_string(), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))];
         let mut data = render_card_rows(rows);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"

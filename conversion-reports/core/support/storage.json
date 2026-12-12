@@ -2,9 +2,9 @@
  "source": "core/support/storage.py",
  "from": "python",
  "to": "rust",
- "total": 125,
- "full": 102,
- "partial": 14,
+ "total": 870,
+ "full": 774,
+ "partial": 27,
  "unsupported": [
   {
    "src": "core/support/storage.py:27:0",
@@ -31,10 +31,370 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/storage.py:71:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `path` has no usable type annotation (from the __init__ parameter)"
+   "src": "core/support/storage.py:97:74",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `_load_pending` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:78:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:102:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:137:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_wait_for_thread` has unannotated parameter(s): future"
+  },
+  {
+   "src": "core/support/storage.py:162:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): build"
+  },
+  {
+   "src": "core/support/storage.py:180:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `now` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:180:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `isoformat` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:185:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:185:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/storage.py:185:32",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `upsert` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:193:12",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `build` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/support/storage.py:200:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:202:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:212:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:222:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:222:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `delete` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:222:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:222:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _lock_for_key: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/storage.py:232:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_spawn` has unannotated parameter(s): coro"
+  },
+  {
+   "src": "core/support/storage.py:245:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
+  },
+  {
+   "src": "core/support/storage.py:277:48",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `done` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:284:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:301:30",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.wait()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:305:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancelled` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:305:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `exception` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:305:71",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `result` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:313:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:315:33",
+   "node": "Starred",
+   "rule": "py-starred",
+   "reason": "starred unpacking expression is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:315:18",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:318:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _read_file: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/support/storage.py:329:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_write_file` has unannotated parameter(s): data"
+  },
+  {
+   "src": "core/support/storage.py:340:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:342:32",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/storage.py:342:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `dict` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:344:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_update_local` has unannotated parameter(s): change"
+  },
+  {
+   "src": "core/support/storage.py:358:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:360:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:361:43",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/storage.py:361:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:363:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/storage.py:365:23",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/storage.py:367:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:374:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:407:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:409:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_update_local_async` has unannotated parameter(s): change"
+  },
+  {
+   "src": "core/support/storage.py:412:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_write_local_state` has unannotated parameter(s): change"
+  },
+  {
+   "src": "core/support/storage.py:430:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:474:21",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:497:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:506:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/storage.py:507:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:511:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:540:22",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:541:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:550:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:561:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `__setitem__` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:559:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/storage.py:577:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/storage.py:588:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pop` has no rule"
+  },
+  {
+   "src": "core/support/storage.py:586:14",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
    "src": "core/support/storage.py:605:35",
@@ -121,6 +481,72 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "core/support/storage.py:99:41",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/storage.py:101:47",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/storage.py:122:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/storage.py:129:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/storage.py:135:12",
+   "node": "MethodCall",
+   "rule": "py-stdlib-logging",
+   "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "core/support/storage.py:201:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:286:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:300:16",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/storage.py:312:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:364:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/storage.py:485:15",
+   "node": "DictComp",
+   "rule": "py-dictcomp",
+   "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
    "src": "core/support/storage.py:602:13",

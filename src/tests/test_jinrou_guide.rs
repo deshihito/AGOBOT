@@ -2310,7 +2310,8 @@ impl RoleIdTest {
         if true {
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (crate::core::game::jinrou::jinrou_guide::role_url("ハゲ")).to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_url(Some("ハゲ".to_string())))
+                        .to_string(),
                 ),
                 __XlatePyVal::Str(
                     (format!(
@@ -2324,7 +2325,8 @@ impl RoleIdTest {
             );
             __xlate_assert_eq(
                 __XlatePyVal::Str(
-                    (crate::core::game::jinrou::jinrou_guide::role_url("人狼")).to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_url(Some("人狼".to_string())))
+                        .to_string(),
                 ),
                 __XlatePyVal::Str(("https://agobot.app/jinrou/roles/werewolf").to_string()),
                 self.__base.long_message,
@@ -2380,7 +2382,7 @@ impl RoleIdTest {
         }
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::game::jinrou::jinrou_guide::role_url(None)).to_string(),
+                (crate::core::game::jinrou::jinrou_guide::role_url({ None })).to_string(),
             ),
             __XlatePyVal::Str(
                 (crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL).to_string(),
@@ -2390,13 +2392,12 @@ impl RoleIdTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::game::jinrou::jinrou_guide::role_url("未知の役職").starts_with(
-                    &format!(
+                (crate::core::game::jinrou::jinrou_guide::role_url(Some("未知の役職".to_string()))
+                    .starts_with(&format!(
                         "{}{}",
                         crate::core::game::jinrou::jinrou_guide::ROLE_GUIDE_BASE_URL,
                         "/%E6"
-                    ),
-                )),
+                    ))),
             ),
             self.__base.long_message,
             None,
@@ -2510,11 +2511,11 @@ impl GuideTextTest {
             None,
         );
         guide.register_roles(vec![(
-            "新しい役職",
-            "人狼陣営",
-            "テスト",
-            "X.PNG",
-            "new-role",
+            "新しい役職".to_string(),
+            "人狼陣営".to_string(),
+            "テスト".to_string(),
+            "X.PNG".to_string(),
+            "new-role".to_string(),
         )]);
         {
             __xlate_install_exc_hook();
@@ -2540,8 +2541,10 @@ impl GuideTextTest {
                     );
                     __xlate_assert_true(
                         __XlatePyVal::Bool(
-                            (crate::core::game::jinrou::jinrou_guide::role_url("新しい役職")
-                                .ends_with(&"/new-role")),
+                            (crate::core::game::jinrou::jinrou_guide::role_url(Some(
+                                "新しい役職".to_string(),
+                            ))
+                            .ends_with(&"/new-role")),
                         ),
                         self.__base.long_message,
                         None,
@@ -2585,8 +2588,22 @@ impl GuideTextTest {
                     __try_pend_2 = Some(__payload);
                 }
             }
-            guide._roles.remove("新しい役職").unwrap_or(());
-            guide.ROLE_IDS.remove("新しい役職").unwrap_or(());
+            guide
+                ._roles
+                .remove("新しい役職")
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
+            guide
+                .ROLE_IDS
+                .remove("新しい役職")
+                .map(|__v| Some(__v))
+                .unwrap_or({
+                    let _ = (());
+                    None
+                });
             if let Some(__p) = __try_pend_2 {
                 std::panic::resume_unwind(__p);
             }
@@ -2719,7 +2736,7 @@ impl RoleNoticeTest {
         todo!("UNIMPLEMENTED: method `game` has unannotated parameter `roles`")
     }
     pub async fn test_role_notice_includes_guide_in_same_message(&mut self) {
-        let mut game = self.game(HashMap::from([(1, "占い師")]));
+        let mut game = self.game(HashMap::from([(1, ("占い師").to_string())]));
         let mut cog = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         cog.get_wolves_names.return_value = "なし";
         let mut it = interaction(1);
@@ -2737,7 +2754,8 @@ impl RoleNoticeTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (crate::core::game::jinrou::jinrou_guide::role_url("占い師")).to_string(),
+                (crate::core::game::jinrou::jinrou_guide::role_url(Some("占い師".to_string())))
+                    .to_string(),
             ),
             __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
@@ -2745,14 +2763,15 @@ impl RoleNoticeTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (crate::core::game::jinrou::jinrou_guide::role_url("占い師").ends_with(&"/seer")),
+                (crate::core::game::jinrou::jinrou_guide::role_url(Some("占い師".to_string()))
+                    .ends_with(&"/seer")),
             ),
             self.__base.long_message,
             None,
         );
     }
     pub async fn test_hidden_role_is_not_leaked(&mut self) {
-        let mut game = self.game(HashMap::from([(1, "入狼")]));
+        let mut game = self.game(HashMap::from([(1, ("入狼").to_string())]));
         let mut cog = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         cog.get_wolves_names.return_value = "なし";
         let mut it = interaction(1);
@@ -2772,7 +2791,10 @@ impl RoleNoticeTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(
-                (crate::core::game::jinrou::jinrou_guide::role_url("一般通過あごむに")).to_string(),
+                (crate::core::game::jinrou::jinrou_guide::role_url(Some(
+                    "一般通過あごむに".to_string(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str((text).to_string()),
             self.__base.long_message,
@@ -2857,9 +2879,9 @@ impl PhaseButtonTest {
     }
     pub async fn test_button_sends_ephemeral_phase_help(&mut self) {
         let mut game = crate::core::game::jinrou::game::JinrouGame::new();
-        game.roles = HashMap::from([(1, "騎士")]);
+        game.roles = HashMap::from([(1, ("騎士").to_string())]);
         for phase in {
-            let __t = (("night", "day", "vote"));
+            let __t = (("night".to_string(), "day".to_string(), "vote".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut button = guide.PhaseHelpButton(phase, jinrou._guide_role_lookup(game));
@@ -2885,7 +2907,8 @@ impl PhaseButtonTest {
             );
             __xlate_assert_in(
                 __XlatePyVal::Str(
-                    (crate::core::game::jinrou::jinrou_guide::role_url("騎士")).to_string(),
+                    (crate::core::game::jinrou::jinrou_guide::role_url(Some("騎士".to_string())))
+                        .to_string(),
                 ),
                 __XlatePyVal::Str((text).to_string()),
                 self.__base.long_message,
@@ -3066,7 +3089,10 @@ impl YandereTeamTest {
     }
     // UNIMPLEMENTED: return type of `cog` cannot be determined uniquely from its return statements (tests/test_jinrou_guide.py:201:4)
     pub fn test_yandere_is_wolf_side(&mut self) {
-        let mut game = self.game(HashMap::from([(1, "ヤンデレ"), (2, "占い師")]), ());
+        let mut game = self.game(
+            HashMap::from([(1, ("ヤンデレ").to_string()), (2, ("占い師").to_string())]),
+            (),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -3083,7 +3109,12 @@ impl YandereTeamTest {
     }
     pub async fn test_parity_counts_yandere(&mut self) {
         let mut game = self.game(
-            HashMap::from([(1, "人狼"), (2, "ヤンデレ"), (3, "占い師"), (4, "騎士")]),
+            HashMap::from([
+                (1, ("人狼").to_string()),
+                (2, ("ヤンデレ").to_string()),
+                (3, ("占い師").to_string()),
+                (4, ("騎士").to_string()),
+            ]),
             (),
         );
         let mut cog = self.cog();
@@ -3096,7 +3127,12 @@ impl YandereTeamTest {
     }
     pub async fn test_yandere_alone_does_not_keep_game_going(&mut self) {
         let mut game = self.game(
-            HashMap::from([(1, "人狼"), (2, "ヤンデレ"), (3, "占い師"), (4, "騎士")]),
+            HashMap::from([
+                (1, ("人狼").to_string()),
+                (2, ("ヤンデレ").to_string()),
+                (3, ("占い師").to_string()),
+                (4, ("騎士").to_string()),
+            ]),
             std::collections::HashSet::from([2, 3, 4]),
         );
         let mut cog = self.cog();
@@ -3115,7 +3151,7 @@ pub fn main() {
             let __t = ((__data_ROOT(), __data_ROOT().join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
+            if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {
                 {
                     let _ = 0;
                     let _ = p.to_string_lossy().into_owned();

@@ -2779,7 +2779,7 @@ impl BigBoardTest {
     }
     pub fn test_first_open_safe_on_big_boards(&mut self) {
         for key in {
-            let __t = (("wide", "expert"));
+            let __t = (("wide".to_string(), "expert".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             for seed in 0..10 {

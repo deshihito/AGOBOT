@@ -3280,7 +3280,10 @@ impl SnapshotRoundtripTest {
             __l.acquire();
             __l
         };
-        game_restore._store = ();
+        game_restore._store = {
+            let _ = (());
+            None
+        };
         __lock_0.release();
     }
     pub fn test_jinrou_in_game_ids(&mut self) {
@@ -3313,7 +3316,7 @@ impl SnapshotRoundtripTest {
             "jinrou".to_string(),
             123,
             Some(456),
-            &serde_json::Value::Object(
+            &(serde_json::Value::Object(
                 vec![
                     (
                         ("boundary").to_string(),
@@ -3326,7 +3329,7 @@ impl SnapshotRoundtripTest {
                 ]
                 .into_iter()
                 .collect(),
-            ),
+            )),
         );
         __xlate_assert_true(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
         __xlate_assert_true(
@@ -3409,7 +3412,7 @@ impl SnapshotRoundtripTest {
                     "no_such_game".to_string(),
                     1,
                     Some(1),
-                    &serde_json::Value::Object(vec![].into_iter().collect()),
+                    &(serde_json::Value::Object(vec![].into_iter().collect())),
                 )),
             ),
             self.__base.long_message,
@@ -3458,7 +3461,7 @@ impl SnapshotRoundtripTest {
             .iter()
             .map(|i| (*i, "一般通過あごむに"))
             .collect::<std::collections::HashMap<_, _>>();
-        game.host_id = 1;
+        game.host_id = Some(serde_json::to_value(&(1)).unwrap());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         game_restore.reset_store(self.path);
         let mut entries =
@@ -3593,7 +3596,11 @@ impl RecruitCapTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
     }
     pub fn make_game<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `n`")
@@ -3615,8 +3622,22 @@ impl RecruitCapTest {
     pub async fn test_25th_join_is_rejected(&mut self) {
         let mut game = self.make_game(24);
         let mut view = RecruitView(game);
-        let mut newcomer = FakeMember::new(25, self.guild, ());
-        let mut inter = FakeInteraction::new(newcomer, self.channel, (), ());
+        let mut newcomer = FakeMember::new(serde_json::to_value(&(25)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut inter = FakeInteraction::new(
+            newcomer,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(view, "join", inter)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((game.players).len() as i64) as i128),
@@ -3632,8 +3653,22 @@ impl RecruitCapTest {
     pub async fn test_24th_join_is_accepted(&mut self) {
         let mut game = self.make_game(23);
         let mut view = RecruitView(game);
-        let mut newcomer = FakeMember::new(24, self.guild, ());
-        let mut inter = FakeInteraction::new(newcomer, self.channel, (), ());
+        let mut newcomer = FakeMember::new(serde_json::to_value(&(24)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut inter = FakeInteraction::new(
+            newcomer,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (press(view, "join", inter)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((game.players).len() as i64) as i128),
@@ -3740,7 +3775,11 @@ impl SetupRolesTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.game = JinrouGame::new();
     }
     pub fn test_all_roles_reachable_in_exclude_selects(&mut self) {
@@ -3798,7 +3837,7 @@ impl SetupRolesTest {
     }
     pub async fn test_yandere_selectable_via_second_exclude_select(&mut self) {
         let mut view = SetupView(self.game);
-        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&("ヤンデレ")).unwrap()])).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
+        let mut inter = __XlateNamespace::new(vec![("data".to_string(), serde_json::Value::Object(vec![(("values").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("ヤンデレ").to_string())])).unwrap())].into_iter().collect())), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         (view._exc_callback_b(inter)).await;
         __xlate_assert_in(
             __XlatePyVal::Str(("ヤンデレ").to_string()),
@@ -3821,7 +3860,13 @@ impl SetupRolesTest {
             self.__base.long_message,
             None,
         );
-        self.game.required_roles = vec![];
+        self.game.required_roles = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
         let mut view = AdvancedSetupView(self.game);
         let mut selects = view
             .walk_children()
@@ -4018,11 +4063,20 @@ impl NightActionGuardTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.players = (1..6)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
     }
     pub fn make_game(&mut self) -> JinrouGame {
@@ -4034,11 +4088,11 @@ impl NightActionGuardTest {
             .cloned()
             .collect::<Vec<_>>();
         game.roles = HashMap::from([
-            (1, "占い師"),
-            (2, "人狼"),
-            (3, "騎士"),
-            (4, "一般通過あごむに"),
-            (5, "占い師"),
+            (1, ("占い師").to_string()),
+            (2, ("人狼").to_string()),
+            (3, ("騎士").to_string()),
+            (4, ("一般通過あごむに").to_string()),
+            (5, ("占い師").to_string()),
         ]);
         game.started = true;
         game.is_running = true;
@@ -4315,11 +4369,20 @@ impl ForceEndSurrenderTest {
     }
     pub fn setUp(&mut self) {
         self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(300, self.guild, "game".to_string());
+        self.channel = FakeChannel::new(
+            serde_json::to_value(&(300)).unwrap(),
+            self.guild,
+            "game".to_string(),
+        );
         self.players = (1..6)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -4341,14 +4404,27 @@ impl ForceEndSurrenderTest {
             __l.acquire();
             __l
         };
-        game_restore._store = ();
+        game_restore._store = {
+            let _ = (());
+            None
+        };
         __lock_17.release();
     }
     // UNIMPLEMENTED: return type of `started_game` cannot be determined uniquely from its return statements (tests/test_safety_jinrou.py:256:4)
     pub async fn test_villager_surrender_records_wolf_win(&mut self) {
         let mut game = self.started_game();
-        let mut inter =
-            FakeInteraction::new(__xlate_index(&self.players, 1 as i64), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&self.players, 1 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.cog.force_end(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -4359,8 +4435,18 @@ impl ForceEndSurrenderTest {
     }
     pub async fn test_wolf_surrender_records_village_win(&mut self) {
         let mut game = self.started_game();
-        let mut inter =
-            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&self.players, 0 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.cog.force_end(inter)).await;
         self.cog._process_elo_ratings.assert_awaited_once_with(game);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -4383,8 +4469,18 @@ impl ForceEndSurrenderTest {
         let mut game = self.started_game();
         game.started = false;
         game.roles = serde_json::Value::Object(vec![].into_iter().collect());
-        let mut inter =
-            FakeInteraction::new(__xlate_index(&self.players, 0 as i64), self.channel, (), ());
+        let mut inter = FakeInteraction::new(
+            __xlate_index(&self.players, 0 as i64),
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.cog.force_end(inter)).await;
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -4397,8 +4493,22 @@ impl ForceEndSurrenderTest {
     }
     pub async fn test_outsider_cannot_force_end(&mut self) {
         let mut game = self.started_game();
-        let mut outsider = FakeMember::new(99, self.guild, ());
-        let mut inter = FakeInteraction::new(outsider, self.channel, (), ());
+        let mut outsider = FakeMember::new(serde_json::to_value(&(99)).unwrap(), self.guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
+        let mut inter = FakeInteraction::new(
+            outsider,
+            self.channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         (self.cog.force_end(inter)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         self.cog._process_elo_ratings.assert_not_awaited();
@@ -4451,7 +4561,12 @@ impl AssignRolesSystemRandomTest {
         self.players = (1..9)
             .collect::<Vec<i64>>()
             .iter()
-            .map(|i| FakeMember::new(*i, self.guild, ()))
+            .map(|i| {
+                FakeMember::new(serde_json::to_value(&(*i)).unwrap(), self.guild, {
+                    let _ = (());
+                    serde_json::Value::Null
+                })
+            })
             .collect::<Vec<_>>();
     }
     pub fn test_assign_roles_does_not_use_global_random(&mut self) {
@@ -4459,7 +4574,7 @@ impl AssignRolesSystemRandomTest {
         let mut cog = jinrou.JinrouCog.__new__(jinrou.JinrouCog);
         let mut game = JinrouGame::new();
         game.players = self.players.iter().cloned().collect::<Vec<_>>();
-        game.game_mode = "プロ";
+        game.game_mode = "プロ".to_string();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_jinrou.py:322:8)
         __xlate_assert_eq(
             __xlate_py_set_of(__xlate_py_from_json(&(game.roles))),
@@ -4486,7 +4601,10 @@ impl AssignRolesSystemRandomTest {
                     .as_object()
                     .unwrap()
                     .values()
-                    .into_iter()
+                    .cloned()
+                    .collect::<Vec<serde_json::Value>>()
+                    .iter()
+                    .cloned()
                     .all(|__x| __x)),
             ),
             self.__base.long_message,
@@ -4497,7 +4615,7 @@ impl AssignRolesSystemRandomTest {
             .as_object()
             .unwrap()
             .values()
-            .filter(|r| ("人狼", "デカ狼").contains(&r))
+            .filter(|r| ("人狼".to_string(), "デカ狼".to_string()).contains(&r))
             .map(|r| r)
             .collect::<Vec<_>>();
         __xlate_assert_cmp(
@@ -4526,7 +4644,7 @@ pub fn main() {
             let __t = ((ROOT, ROOT.join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
+            if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {
                 {
                     let _ = 0;
                     let _ = p.to_string_lossy().into_owned();

@@ -2589,7 +2589,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_panel_refresh.py:34:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
@@ -2711,8 +2711,10 @@ impl FakeGuild {
             ("id".to_string(), serde_json::to_value(&(999)).unwrap()),
             (
                 "top_role".to_string(),
-                serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false, false)))
-                    .unwrap(),
+                serde_json::to_value(
+                    &(FakeRole::new(999, "role".to_string(), 999, ((false) as i64), false)),
+                )
+                .unwrap(),
             ),
             (
                 "guild_permissions".to_string(),
@@ -2725,9 +2727,9 @@ impl FakeGuild {
                 .unwrap(),
             ),
         ]);
-        __this.normal = FakeRole::new(10, "normal".to_string(), 10, false, false);
-        __this.reaction = FakeRole::new(50, "reaction".to_string(), 10, false, false);
-        __this.default_role = FakeRole::new(1, "everyone".to_string(), 10, false, true);
+        __this.normal = FakeRole::new(10, "normal".to_string(), 10, ((false) as i64), false);
+        __this.reaction = FakeRole::new(50, "reaction".to_string(), 10, ((false) as i64), false);
+        __this.default_role = FakeRole::new(1, "everyone".to_string(), 10, ((false) as i64), true);
         __this.roles = Some(
             serde_json::to_value(&(vec![__this.default_role, __this.normal, __this.reaction]))
                 .unwrap(),
@@ -2772,7 +2774,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

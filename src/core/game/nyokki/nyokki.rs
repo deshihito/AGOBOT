@@ -858,7 +858,7 @@ impl __XlatePattern {
 
 // import re (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/nyokki/nyokki.py:26:0)
+// import unicodedata (mapped)
 
 pub const MIN_PLAYERS: i64 = 2;
 
@@ -887,7 +887,7 @@ pub fn __data__DECLARATION_RE() -> &'static __XlatePattern {
 pub struct NyokkiSession {
     pub players: Option<Value>,
     pub cpu_ids: Option<Value>,
-    pub rng: Option<Value>,
+    pub rng: Option<__XlateRandom>,
     pub outs: Option<Value>,
     pub eliminated: HashSet<Value>,
     pub round_no: i64,
@@ -969,16 +969,11 @@ impl NyokkiSession {
             )
             .unwrap(),
         );
-        __this.rng = Some(
-            serde_json::to_value(
-                &(if rng.is_some() {
-                    rng
-                } else {
-                    __XlateRandom::new_unseeded()
-                }),
-            )
-            .unwrap(),
-        );
+        __this.rng = if rng.is_some() {
+            rng
+        } else {
+            Some(__XlateRandom::new_unseeded())
+        };
         __this.outs = Some(
             serde_json::to_value(
                 &(__this

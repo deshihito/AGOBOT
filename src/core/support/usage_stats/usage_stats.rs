@@ -1090,7 +1090,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"USAGE_STATS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -1137,13 +1137,12 @@ pub fn _clean_counts(raw: &Value) -> HashMap<String, i64> {
     raw.as_object()
         .unwrap()
         .iter()
-        .into_iter()
+        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+        .collect::<Vec<(String, serde_json::Value)>>()
+        .iter()
         .filter_map(|__comp_item| {
             let (k, v) = __comp_item.clone();
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                || (todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && v.isdigit())
-            {
+            if (v.is_i64() || v.is_u64()) || ((v.is_string()) && v.isdigit()) {
                 Some((format!("{}", k), (v as i64)))
             } else {
                 None
@@ -1161,30 +1160,40 @@ pub fn _clean_hourly(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (bucket.is_object()) {
             hourly.insert(
                 format!("{}", hour),
-                HashMap::from([
-                    (
-                        "commands".to_string(),
-                        ({
-                            let __v = (__get(&bucket, "commands")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "actions".to_string(),
-                        ({
-                            let __v = (__get(&bucket, "actions")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("commands").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&bucket, "commands")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("actions").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&bucket, "actions")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -1200,30 +1209,40 @@ pub fn _clean_daily(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (bucket.is_object()) {
             daily.insert(
                 format!("{}", day),
-                HashMap::from([
-                    (
-                        "commands".to_string(),
-                        ({
-                            let __v = (__get(&bucket, "commands")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "actions".to_string(),
-                        ({
-                            let __v = (__get(&bucket, "actions")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("commands").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&bucket, "commands")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("actions").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&bucket, "actions")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -1243,9 +1262,9 @@ impl UsageStatsStore {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/support/usage_stats/usage_stats.py:105:4)
     pub fn _read_raw(&self) -> Value {
         if self._path != _DEFAULT_PATH {
-            return crate::core::support::data_paths::read_json(&self._path).unwrap();
+            return (crate::core::support::data_paths::read_json(&(self._path))).unwrap();
         }
-        crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true).unwrap()
+        (crate::core::support::data_paths::load_migrated(&(self._path), _STRAY_PATH, true)).unwrap()
     }
     pub fn _load(&self) -> Value {
         let mut raw = self._read_raw();
@@ -1253,17 +1272,19 @@ impl UsageStatsStore {
             return _empty_data(__XlateDatetime::now(Some(__data_JST())));
         }
         let mut data = _empty_data(__XlateDatetime::now(Some(__data_JST())));
-        if {
-            let __v = (__get(&raw, "started_at").is_string()).clone();
-            if __v {
-                (raw)
-                    .get("started_at")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at")))
-                    .clone()
-            } else {
-                __v
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (__get(&raw, "started_at").is_string()).clone();
+                if __v {
+                    (raw)
+                        .get("started_at")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "started_at")))
+                        .clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             data["started_at"] = serde_json::to_value(
                 &((raw)
                     .get("started_at")
@@ -1375,14 +1396,14 @@ impl UsageStatsStore {
         if !(!(key).is_empty()) {
             return;
         }
-        now = {
+        now = Some({
             let __v = (now).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(__data_JST()))
             }
-        };
+        });
         let __lock_5 = {
             let __l = self._lock;
             __l.acquire();
@@ -1400,19 +1421,34 @@ impl UsageStatsStore {
                 .clone()
         };
         bucket[key] = serde_json::to_value(
-            &(__get_or(&bucket, key, serde_json::to_value(&(0)).unwrap()) + 1),
+            &(__get_or(&bucket, &key, serde_json::to_value(&(0)).unwrap()) + 1),
         )
         .unwrap();
-        let mut day = _today_key(now);
+        let mut day = _today_key((now).unwrap());
         let mut daily = (self._data)
             .get("daily")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "daily")))
             .clone();
-        let mut entry = daily.setdefault(
-            day,
-            HashMap::from([("commands".to_string(), 0), ("actions".to_string(), 0)]),
-        );
-        entry[kind] += 1;
+        let mut entry = (daily)
+            .as_object_mut()
+            .unwrap()
+            .entry(day)
+            .or_insert(serde_json::Value::Object(
+                vec![
+                    (
+                        ("commands").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                    (("actions").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone();
+        (entry)
+            .get(kind.as_str())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str())))
+            .clone() += 1;
         let mut cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").isoformat();
         for old in {
             let __v = (daily);
@@ -1440,11 +1476,26 @@ impl UsageStatsStore {
             .get("hourly")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "hourly")))
             .clone();
-        let mut hentry = hourly.setdefault(
-            hour,
-            HashMap::from([("commands".to_string(), 0), ("actions".to_string(), 0)]),
-        );
-        hentry[kind] += 1;
+        let mut hentry = (hourly)
+            .as_object_mut()
+            .unwrap()
+            .entry(hour)
+            .or_insert(serde_json::Value::Object(
+                vec![
+                    (
+                        ("commands").to_string(),
+                        serde_json::to_value(&(0)).unwrap(),
+                    ),
+                    (("actions").to_string(), serde_json::to_value(&(0)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .clone();
+        (hentry)
+            .get(kind.as_str())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", kind.as_str())))
+            .clone() += 1;
         let mut hour_cutoff = todo!("UNIMPLEMENTED: binary operator `-` on datetime types (None, Some(\"__XlateTimedelta\")) is unsupported").strftime("%Y-%m-%dT%H");
         for old in {
             let __v = (hourly);
@@ -1486,7 +1537,7 @@ impl UsageStatsStore {
         self._data = _empty_data({
             let __v = (now).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(__data_JST()))
             }
@@ -1585,7 +1636,7 @@ pub fn get_store() -> UsageStatsStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
         *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__default_store().lock().unwrap().clone().unwrap()
+    (__global__default_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn record_command_safely(name: String) {

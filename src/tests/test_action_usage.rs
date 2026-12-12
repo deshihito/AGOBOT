@@ -2215,7 +2215,7 @@ impl RecordTest {
         ))
         .await;
         (crate::core::general::action_usage::record_safely(
-            None,
+            { None },
             Some(USER),
             "general:status".to_string(),
             self.store,
@@ -2223,7 +2223,7 @@ impl RecordTest {
         .await;
         (crate::core::general::action_usage::record_safely(
             Some(GUILD),
-            None,
+            { None },
             "general:status".to_string(),
             self.store,
         ))
@@ -2441,8 +2441,8 @@ impl PanelHistorySelectTest {
     pub fn test_general_panel_with_history_shows_star_select_on_top(&mut self) {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralHistorySelect, GeneralPanel (tests/test_action_usage.py:143:8)
         let mut specs = self._specs(vec![
-            serde_json::to_value(&("general:status")).unwrap(),
-            serde_json::to_value(&("general:pay")).unwrap(),
+            serde_json::Value::String(("general:status").to_string()),
+            serde_json::Value::String(("general:pay").to_string()),
         ]);
         let mut panel = GeneralPanel(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
@@ -2461,7 +2461,9 @@ impl PanelHistorySelectTest {
         // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): SupportGenreSelect, SupportHistorySelect, SupportPanelView (tests/test_action_usage.py:154:8)
         let mut panel = SupportPanelView(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
-        let mut specs = self._specs(vec![serde_json::to_value(&("support:muted")).unwrap()]);
+        let mut specs = self._specs(vec![serde_json::Value::String(
+            ("support:muted").to_string(),
+        )]);
         panel = SupportPanelView(());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

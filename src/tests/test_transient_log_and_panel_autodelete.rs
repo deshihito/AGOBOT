@@ -4319,13 +4319,7 @@ impl TransientLogDeleteAfterTest {
                 .unwrap(),
             ),
         ]);
-        let mut ctx = _ctx(
-            (),
-            HashMap::from([(
-                "author".to_string(),
-                serde_json::to_value(&(author)).unwrap(),
-            )]),
-        );
+        let mut ctx = _ctx((), HashMap::from([("author".to_string(), author)]));
         (cog._join_impl(Responder::new(ctx))).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4888,7 +4882,8 @@ impl RootPanelTimeoutDeleteTest {
         // UNIMPLEMENTED: project import `core.general.panel` has unresolved symbol(s): GeneralPanel (tests/test_transient_log_and_panel_autodelete.py:225:8)
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_transient_log_and_panel_autodelete.py:226:8)
         // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoicePanelView (tests/test_transient_log_and_panel_autodelete.py:227:8)
-        // UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView, GameHubView (tests/test_transient_log_and_panel_autodelete.py:228:8)
+        use crate::core::game::hub::cog::GameHubView;
+        // UNIMPLEMENTED: project import `core.game.hub.cog` has unresolved symbol(s): GameDetailView (tests/test_transient_log_and_panel_autodelete.py:228:8)
         // UNIMPLEMENTED: project import `core.help.help.cog` has unresolved symbol(s): BackView, CommandView, HelpView (tests/test_transient_log_and_panel_autodelete.py:229:8)
         for cls in (
             GeneralPanel,

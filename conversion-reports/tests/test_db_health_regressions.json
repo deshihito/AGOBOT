@@ -2,8 +2,8 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 420,
- "full": 344,
+ "total": 424,
+ "full": 356,
  "partial": 28,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `ast` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:28:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_db_health_regressions.py:37:8",
@@ -29,12 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:42:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_db_health_regressions.py:44:12",
@@ -73,12 +61,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_db_health_regressions.py:66:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_db_health_regressions.py:71:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
@@ -91,34 +73,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_db_health_regressions.py:74:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_db_health_regressions.py:79:42",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_db_health_regressions.py:82:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
    "src": "tests/test_db_health_regressions.py:93:17",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:93:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_db_health_regressions.py:110:8",
@@ -131,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:121:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_db_health_regressions.py:127:12",
@@ -275,12 +233,6 @@
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:237:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_db_health_regressions.py:240:12",

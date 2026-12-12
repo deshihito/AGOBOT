@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 325,
- "full": 285,
- "partial": 10,
+ "full": 288,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_web_search.py:3:0",
@@ -223,24 +223,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_web_search.py:152:24",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_web_search.py:165:24",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_web_search.py:181:24",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_web_search.py:220:8",

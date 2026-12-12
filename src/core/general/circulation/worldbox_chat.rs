@@ -583,7 +583,7 @@ pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
                         if __xlate_exc_matches(&__exc, "Exception") {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Value>> {
-                                    return Some(None);
+                                    return Some({ None });
                                     None
                                 },
                             ));
@@ -612,28 +612,28 @@ pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
         }
     }
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let mut entry_id = __get(&raw, "id");
     let mut channel_id = __get(&raw, "channelId");
     let mut name = __get(&raw, "name");
     let mut text = __get(&raw, "text");
     let mut at = __get(&raw, "at");
-    if !(entry_id.is_string()) || !(__truthy(&entry_id)) {
-        return None;
+    if !(entry_id.is_string()) || !(__truthy(&(entry_id))) {
+        return { None };
     }
     if !(channel_id.is_string()) || !((__data__CHANNEL_ID_RE().match_(&channel_id)).is_some()) {
-        return None;
+        return { None };
     }
-    if !(name.is_string()) || !(text.is_string()) || !(__truthy(&text)) {
-        return None;
+    if !(name.is_string()) || !(text.is_string()) || !(__truthy(&(text))) {
+        return { None };
     }
     if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
-        return None;
+        return { None };
     }
     let mut status = __get(&raw, "status");
-    if !((), "pending", "sending").contains(&status) {
-        return None;
+    if !((), "pending".to_string(), "sending".to_string()).contains(&status) {
+        return { None };
     }
     let mut kind = if __get(&raw, "kind").as_str() == Some("event") {
         "event"
@@ -665,21 +665,29 @@ pub fn parse_outbox_entry(raw: &Value) -> Option<Value> {
             (("kind").to_string(), serde_json::to_value(&(kind)).unwrap()),
             (
                 ("status").to_string(),
+                ({
+                    let __v = (status).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("pending").to_string())
+                    }
+                })
+                .clone(),
+            ),
+            (
+                ("claim").to_string(),
                 serde_json::to_value(
-                    &({
-                        let __v = (status).clone();
-                        if __truthy(&__v) {
-                            __v
-                        } else {
-                            "pending"
+                    &(if (claim.is_object()) {
+                        (claim).clone()
+                    } else {
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
                         }
                     }),
                 )
                 .unwrap(),
-            ),
-            (
-                ("claim").to_string(),
-                serde_json::to_value(&(if (claim.is_object()) { claim } else { () })).unwrap(),
             ),
         ]
         .into_iter()
@@ -715,27 +723,45 @@ pub fn select_pending(
     for (key, raw) in records.as_object().unwrap().iter() {
         let mut entry = parse_outbox_entry(raw);
         if entry.is_none() {
-            chosen.push((key, ()));
+            chosen.push({
+                let __t = ((key.to_string(), ()));
+                (__t.0, {
+                    let _ = (__t.1);
+                    None
+                })
+            });
             continue;
         }
         if entry.get("status") == "sending" {
             if claim_is_fresh(entry.get("claim"), now_seconds) {
                 continue;
             }
-            chosen.push((key, ()));
+            chosen.push({
+                let __t = ((key.to_string(), ()));
+                (__t.0, {
+                    let _ = (__t.1);
+                    None
+                })
+            });
             continue;
         }
         if now_seconds - __truediv((entry["at"] as f64), 1000.0) > __data_ENTRY_MAX_AGE_SECONDS() {
-            chosen.push((key, ()));
+            chosen.push({
+                let __t = ((key.to_string(), ()));
+                (__t.0, {
+                    let _ = (__t.1);
+                    None
+                })
+            });
             continue;
         }
-        chosen.push((key, entry));
+        chosen.push((key.to_string(), entry));
     }
     chosen.sort_by_cached_key(|kv| {
         if ((*kv).1).is_some() {
             (*kv).1["at"]
         } else {
-            0.0
+            serde_json::to_value(&(0.0)).unwrap()
         }
     });
     __xlate_slice_vec(&chosen, None, Some(limit as i64), None)

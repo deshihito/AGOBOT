@@ -2634,7 +2634,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_exp_save.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn _user(overrides: HashMap<String, Value>) -> Value {
     let mut user = serde_json::Value::Object(
@@ -2660,7 +2660,17 @@ pub fn _user(overrides: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    user.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (user)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     user
 }
 
@@ -2873,22 +2883,19 @@ impl ExpVcTickSaveTests {
         let mut guild = _FakeGuild::new(
             1,
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(_FakeChannel::new(
-                        serde_json::to_value(
-                            &(serde_json::Value::Object(
-                                vec![(
-                                    (42).to_string(),
-                                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            )),
-                        )
-                        .unwrap(),
-                    )),
-                )
-                .unwrap()]),
+                &(vec![_FakeChannel::new(
+                    serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (42).to_string(),
+                                serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap(),
+                )]),
             )
             .unwrap(),
         );
@@ -2949,22 +2956,19 @@ impl ExpVcTickSaveTests {
         let mut guild = _FakeGuild::new(
             1,
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(_FakeChannel::new(
-                        serde_json::to_value(
-                            &(serde_json::Value::Object(
-                                vec![(
-                                    (42).to_string(),
-                                    serde_json::to_value(&(__XlateObject::new())).unwrap(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            )),
-                        )
-                        .unwrap(),
-                    )),
-                )
-                .unwrap()]),
+                &(vec![_FakeChannel::new(
+                    serde_json::to_value(
+                        &(serde_json::Value::Object(
+                            vec![(
+                                (42).to_string(),
+                                serde_json::to_value(&(__XlateObject::new())).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )),
+                    )
+                    .unwrap(),
+                )]),
             )
             .unwrap(),
         );
@@ -2998,12 +3002,7 @@ impl ExpVcTickSaveTests {
         );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![_FakeChannel::new(serde_json::Value::Null)])).unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_not_awaited();
@@ -3032,12 +3031,7 @@ impl ExpVcTickSaveTests {
         );
         let mut guild = _FakeGuild::new(
             1,
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(_FakeChannel::new(serde_json::Value::Null))).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![_FakeChannel::new(serde_json::Value::Null)])).unwrap(),
         );
         let mut save = (self._run_tick(data, guild)).await;
         save.assert_awaited_once();

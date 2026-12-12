@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 308,
- "full": 262,
+ "full": 264,
  "partial": 26,
  "unsupported": [
   {
@@ -89,18 +89,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:138:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/__init__.py:139:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/__init__.py:151:4",

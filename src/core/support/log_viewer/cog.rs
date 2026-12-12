@@ -1300,17 +1300,23 @@ impl LogViewer {
         let mut requested_text = requested_lines.join("\n");
         let mut all_text = filtered_lines.join("\n");
         let mut timestamp = __XlateDatetime::now(None).strftime(&"%Y%m%d_%H%M%S");
-        let mut prefix = if filter_level {
+        let mut prefix = if {
+            let _ = (filter_level);
+            false
+        } {
             format!("{}_", filter_level)
         } else {
-            ""
+            "".to_string()
         };
         let mut all_file = discord.File(__XlateBytesIO::new(all_text.as_bytes().to_vec()));
         let mut safe_requested_text = requested_text.replace(&"```", &"｀｀｀");
-        let mut level_info = if filter_level {
+        let mut level_info = if {
+            let _ = (filter_level);
+            false
+        } {
             format!(" (重要度: {})", filter_level)
         } else {
-            ""
+            "".to_string()
         };
         let mut content = format!(
             "📜 ログ{}（最新 {} 件 / 保持 {} 件）\n```log\n{}\n```",

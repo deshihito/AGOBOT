@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 298,
- "full": 254,
- "partial": 14,
+ "full": 256,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_voice_recv_patch.py:14:0",
@@ -225,12 +225,6 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
-   "src": "tests/test_voice_recv_patch.py:114:64",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_voice_recv_patch.py:21:20",
    "node": "Attribute",
    "rule": "py-import-stdlib",
@@ -241,12 +235,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_voice_recv_patch.py:24:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_voice_recv_patch.py:24:0",

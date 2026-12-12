@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 899,
- "full": 663,
- "partial": 73,
+ "full": 670,
+ "partial": 66,
  "unsupported": [
   {
    "src": "tests/test_safety_circulation.py:29:0",
@@ -1095,12 +1095,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_safety_circulation.py:171:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_safety_circulation.py:190:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -1111,12 +1105,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:191:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_safety_circulation.py:208:8",
@@ -1257,12 +1245,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_safety_circulation.py:393:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_safety_circulation.py:421:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -1273,12 +1255,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:423:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_safety_circulation.py:423:59",
@@ -1299,12 +1275,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_safety_circulation.py:435:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_safety_circulation.py:447:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -1317,12 +1287,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_safety_circulation.py:448:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_safety_circulation.py:466:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -1333,12 +1297,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_safety_circulation.py:467:33",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_safety_circulation.py:21:0",

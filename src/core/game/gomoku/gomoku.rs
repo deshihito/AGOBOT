@@ -43,5 +43,5 @@ pub fn opponent(player: String) -> String {
 // UNIMPLEMENTED: function `choose_ai_move` has unannotated parameter(s): board (core/game/gomoku/gomoku.py:106:0)
 
 pub fn main() {
-    let (mut EMPTY, mut BLACK, mut WHITE) = (".", "●", "○");
+    let (mut EMPTY, mut BLACK, mut WHITE) = (".".to_string(), "●".to_string(), "○".to_string());
 }

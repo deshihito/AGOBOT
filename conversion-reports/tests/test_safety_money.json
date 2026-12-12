@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1049,
- "full": 880,
- "partial": 60,
+ "full": 881,
+ "partial": 59,
  "unsupported": [
   {
    "src": "tests/test_safety_money.py:21:0",
@@ -550,7 +550,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (kwargs, modal, interaction, cog, args) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (args, modal, interaction, kwargs, cog) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:467:20",
@@ -895,12 +895,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_safety_money.py:479:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_safety_money.py:502:8",

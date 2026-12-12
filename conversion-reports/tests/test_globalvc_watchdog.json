@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 182,
- "full": 136,
- "partial": 14,
+ "full": 138,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_globalvc_watchdog.py:13:0",
@@ -219,12 +219,6 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "tests/test_globalvc_watchdog.py:33:56",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_globalvc_watchdog.py:36:56",
    "node": "DictLit",
    "rule": "py-dict",
@@ -253,12 +247,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_globalvc_watchdog.py:19:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_globalvc_watchdog.py:19:0",

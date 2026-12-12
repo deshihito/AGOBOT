@@ -1409,7 +1409,7 @@ impl RestoreMixin {
     pub fn _serialize_music_state(&self, guild_id: i64) -> Option<Value> {
         let mut state = self.states.get(guild_id);
         if state.is_none() {
-            return None;
+            return { None };
         }
         let mut queue_items = vec![];
         for item in state["queue"]._queue.into_iter().collect::<Vec<_>>() {
@@ -1471,7 +1471,7 @@ impl RestoreMixin {
             }
         }
         if current.is_none() && !(!(queue_items).is_empty()) && !(state.get("autoplay_enabled")) {
-            return None;
+            return { None };
         }
         let mut session = self.voice_sessions.get(guild_id);
         let mut panel = state.get("panel_message");
@@ -1511,9 +1511,15 @@ impl RestoreMixin {
                     ("text_channel_id").to_string(),
                     serde_json::to_value(
                         &(if session {
-                            getattr(session.text_channel, "id", ())
+                            {
+                                let _ = (getattr(session.text_channel, "id", ()));
+                                serde_json::Value::Null
+                            }
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            }
                         }),
                     )
                     .unwrap(),

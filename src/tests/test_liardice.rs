@@ -2593,12 +2593,12 @@ impl RaiseRuleTest {
     }
     pub fn test_first_bid_rules(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise(None, (1, 2)))),
+            __XlatePyVal::Bool((is_legal_raise({ None }, (1, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise(None, (3, 1)))),
+            __XlatePyVal::Bool((is_legal_raise({ None }, (3, 1)))),
             self.__base.long_message,
             None,
         );
@@ -2844,7 +2844,7 @@ impl LiarDiceGameTest {
                 );
             }
         };
-        let mut loser = if __truthy(&result["bid_true"]) {
+        let mut loser = if __truthy(&(result["bid_true"])) {
             challenger
         } else {
             bidder
@@ -2900,8 +2900,8 @@ impl LiarDiceGameTest {
     pub fn test_winner_when_one_remains(&mut self) {
         let mut game = self.make();
         game.dice_count = HashMap::from([(1, 0), (2, 3), (3, 0)]);
-        game.bid = (99, 6);
-        game.bidder = 1;
+        game.bid = Some((99, 6));
+        game.bidder = Some(1);
         game._set_turn_to(2);
         let mut result = game.challenge(2);
         {

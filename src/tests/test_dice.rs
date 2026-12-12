@@ -2665,7 +2665,14 @@ impl DiceParsingTest {
     }
     pub fn test_non_matching_messages_are_ignored(&mut self) {
         for content in {
-            let __t = (("d100", "-1d10", "1D100", "1dany please", "hello1d6", "1d"));
+            let __t = ((
+                "d100".to_string(),
+                "-1d10".to_string(),
+                "1D100".to_string(),
+                ("1dany please").to_string(),
+                "hello1d6".to_string(),
+                "1d".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),

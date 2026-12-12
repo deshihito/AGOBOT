@@ -721,7 +721,7 @@ fn __xlate_chr(__n: i64) -> String {
 
 // typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/bot_status/snapshot.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -883,7 +883,7 @@ pub fn _process_rss_mb() -> Option<i64> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_11 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<i64>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -943,7 +943,7 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
                 let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
                     .snapshot()
                     .get("hourly")
-                    || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+                    || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
                 return Some(
                     hourly
                         .items()

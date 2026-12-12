@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/ui.py",
  "from": "python",
  "to": "rust",
- "total": 112,
- "full": 100,
+ "total": 137,
+ "full": 125,
  "partial": 0,
  "unsupported": [
   {
@@ -67,10 +67,10 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/ui.py:167:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/ui.py:194:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/ui.py:218:0",

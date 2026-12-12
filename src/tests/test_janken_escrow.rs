@@ -2512,10 +2512,12 @@ impl FakeWallet {
                 .as_object()
                 .unwrap()
                 .iter()
-                .into_iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                    Some((format!("{}", k), (v).clone()))
                 })
                 .collect::<serde_json::Map<_, _>>(),
         );
@@ -2704,8 +2706,19 @@ impl JankenEscrowTest {
         );
         self.bot = __XlateNamespace::new(vec![(
             "get_cog".to_string(),
-            serde_json::to_value(&(|name| if name == "WalletCog" { self.wallet } else { () }))
-                .unwrap(),
+            serde_json::to_value(
+                &(|name| {
+                    if name == "WalletCog" {
+                        Some(self.wallet)
+                    } else {
+                        {
+                            let _ = (());
+                            None
+                        }
+                    }
+                }),
+            )
+            .unwrap(),
         )]);
     }
     pub fn make_cog(&mut self) -> Janken {
@@ -2953,10 +2966,20 @@ impl JankenEscrowTest {
     }
     pub async fn test_no_wager_game_writes_nothing(&mut self) {
         let mut guild = FakeGuild::new(77);
-        let mut channel = FakeChannel::new(700, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(700)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut cog = self.make_cog();
         let mut game = self.make_game(0, (1,));
-        game.players = HashMap::from([(1, FakeMember::new(1, guild, ()))]);
+        game.players = HashMap::from([(
+            1,
+            FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+                let _ = (());
+                serde_json::Value::Null
+            }),
+        )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_janken_escrow.py:141:8)
         __xlate_assert_false(
             __XlatePyVal::Bool((self.path.exists())),

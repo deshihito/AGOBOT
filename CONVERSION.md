@@ -2,7 +2,7 @@
 
 変換元：deshihito/BOT main `efb87c4`（Python 922 本。
 前回変換元 `0b5528a` との差分は web の tsx 3 件のみで、Python は同一）
-エンジン：deshihito/code-xlate main `eaabfa0`（PR #29 マージ済み）、
+エンジン：deshihito/code-xlate main `ac6a97b`（PR #30 マージ済み）、
 Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 変換時間：9.76 秒（922 本）
 
@@ -12,51 +12,51 @@ Rust コア `xlate 4.5.0`、`convert-project --from python --to rust`
 |---|---|---|
 | Python ファイル | 922 | 922 |
 | 変換成功 | 922（失敗 0） | 922（失敗 0） |
-| 総ノード数 | 245,897 | 76,737 |
-| 変換済みノード | 223,317（90.82%） | 57,646（75.12%） |
-| うち full | 210,500 | 51,489 |
-| うち partial | 12,817 | 6,157 |
-| 未対応ノード | 22,580（9.18%） | 19,091（24.88%） |
+| 総ノード数 | 247,713 | 76,737 |
+| 変換済みノード | 225,540（91.05%） | 57,646（75.12%） |
+| うち full | 212,952 | 51,489 |
+| うち partial | 12,588 | 6,157 |
+| 未対応ノード | 22,173（8.95%） | 19,091（24.88%） |
 | LLM が埋めた箇所 | 0 | 0 |
 
 総ノード数の減少はエンジン側の会計統一（code-xlate PR #11）によるもので、
-PR #29 でdiscord Cog登録・setup(bot)・ユーザー基底クラス継承を追加。
+PR #30 で分岐型統一・標準メソッド規則・E0308削減を追加。
 
 ### 未対応ノードの上位カテゴリ（ノード種別）
 
 | ノード | 件数 |
 |---|---|
-| Call | 9,157 |
-| MethodCall | 5,161 |
-| Function | 3,223 |
-| Import | 2,761 |
-| Class | 777 |
-| With | 374 |
-| Try | 310 |
-| Assign | 239 |
-| Slice | 126 |
+| Call | 9,079 |
+| MethodCall | 4,909 |
+| Function | 3,239 |
+| Import | 2,673 |
+| Class | 772 |
+| With | 377 |
+| Try | 325 |
+| Assign | 236 |
+| Slice | 104 |
 | JoinedStr | 72 |
 | AnnAssign | 70 |
-| Decorator | 56 |
+| Decorator | 59 |
 
 ### 未対応の理由 上位
 
 | 件数 | 理由 |
 |---|---|
-| 4,915 | argument type cannot be proven for assertion comparison |
-| 1,394 | keyword arguments are not supported |
-| 401 | method `get` has no rule |
+| 4,902 | argument type cannot be proven for assertion comparison |
+| 1,392 | keyword arguments are not supported |
 | 399 | import `discord` has no Rust mapping |
-| 328 | `with` context manager is unsupported |
+| 361 | method `get` has no rule |
+| 331 | `with` context manager is unsupported |
 | 314 | unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model) |
-| 279 | isinstance target/class is not statically known |
 | 268 | import `discord.ext` has no Rust mapping |
-| 166 | assignment target is unsupported |
+| 236 | isinstance target/class is not statically known |
+| 162 | assignment target is unsupported |
 | 160 | unittest.mock is unsupported (mock patching requires indirection the converter does not model) |
-| 144 | unknown function `getattr` (no rule; not defined in this module) |
-| 134 | default argument requires non-literal expression or unsupported parameter signature |
-| 126 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
-| 99 | method `strip` has no rule |
+| 159 | default argument requires non-literal expression or unsupported parameter signature |
+| 134 | unknown function `getattr` (no rule; not defined in this module) |
+| 104 | slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported |
+| 102 | `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) |
 
 ファイル単位の全内訳は `conversion-reports/` と `conversion-summary.json`。
 
@@ -68,7 +68,7 @@ PR #29 でdiscord Cog登録・setup(bot)・ユーザー基底クラス継承を�
 
 ## 3. ビルド到達点（cargo check）
 
-- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）19,909、較正推定 約17,000件、エラー密度8.92%。
+- 結果：失敗。フル cargo check はVMで完走不可。シャード指数（K=16、batch13較正比1.169）19,025、較正推定 約16,300件、エラー密度8.44%。
 - エラーのあるファイル 664 本、エラー 0 は 265 本（前回 198 本）。
 - `cargo test` はビルドが通らないため実行段階に未到達。
 - 依存はエンジン生成の `Cargo.toml` 通り：regex / serde_json / zip。

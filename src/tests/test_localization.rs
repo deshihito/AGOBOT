@@ -4264,7 +4264,7 @@ impl LocalizationTest {
         }
     }
     pub fn test_language_view_contains_every_supported_locale(&mut self) {
-        let mut view = LanguageView::new(LocalizationCog::new(()), "en".to_string(), None);
+        let mut view = LanguageView::new(LocalizationCog::new(()), "en".to_string(), { None });
         let mut select = __xlate_index(&view.clone().get_children(), 0 as i64);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4281,7 +4281,7 @@ impl LocalizationTest {
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("AGOBOT").to_string()),
-            match &(cog.language_embed("ja".to_string(), None).description) {
+            match &(cog.language_embed("ja".to_string(), { None }).description) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                 None => __XlatePyVal::Null,
             },

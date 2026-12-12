@@ -1343,7 +1343,10 @@ impl StateMixin {
         self._snapshot_loop.cancel();
         for state in self.states.values() {
             for task_name in {
-                let __t = (("playlist_load_task", "progress_task"));
+                let __t = ((
+                    "playlist_load_task".to_string(),
+                    "progress_task".to_string(),
+                ));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
                 let mut task = state.get(task_name);
@@ -1358,7 +1361,10 @@ impl StateMixin {
     pub fn _reset_playback(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);
         for task_name in {
-            let __t = (("playlist_load_task", "progress_task"));
+            let __t = ((
+                "playlist_load_task".to_string(),
+                "progress_task".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut task = state.get(task_name);

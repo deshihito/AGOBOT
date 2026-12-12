@@ -2507,11 +2507,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/tempvoice.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/tempvoice.py:12:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/tempvoice.py:14:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2547,16 +2548,29 @@ pub fn _claim_channel_edit(channel_id: i64) -> bool {
     let mut claims = __data__channel_edit_claims()
         .get(&channel_id)
         .cloned()
-        .unwrap_or(vec![])
+        .map(|__v| {
+            let __src: Vec<f64> = (__v);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        })
+        .unwrap_or({
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        })
         .iter()
-        .filter(|ts| now - **ts < (_CHANNEL_EDIT_WINDOW_SECONDS as f64))
+        .filter(|ts| now - **ts < _CHANNEL_EDIT_WINDOW_SECONDS)
         .map(|ts| *ts)
         .collect::<Vec<_>>();
     if ((claims).len() as i64) >= _CHANNEL_EDIT_MAX_PER_WINDOW {
         __data__channel_edit_claims().insert(channel_id, claims);
         return false;
     }
-    claims.push(now);
+    claims.push(serde_json::to_value(&(now)).unwrap());
     __data__channel_edit_claims().insert(channel_id, claims);
     true
 }
@@ -2568,9 +2582,9 @@ pub fn reset_cache() {
 
 pub fn _entry_store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_tempvoice"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
@@ -2580,7 +2594,7 @@ pub async fn _entries_cache() -> Value {
                 .unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _put_entry(channel_id: i64, entry: &Value) {
@@ -2592,6 +2606,7 @@ pub async fn _put_entry(channel_id: i64, entry: &Value) {
     (_entry_store().set(
         key,
         serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        true,
     ))
     .await;
 }
@@ -2599,9 +2614,13 @@ pub async fn _put_entry(channel_id: i64, entry: &Value) {
 pub async fn _pop_entry(channel_id: i64) -> Option<Value> {
     let mut cache = (_entries_cache()).await;
     let mut key = format!("{}", channel_id);
-    let mut entry = cache.pop(key, ());
+    let mut entry = (cache)
+        .as_object_mut()
+        .unwrap()
+        .shift_remove(&key)
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
     if entry.is_some() {
-        (_entry_store().delete(key)).await;
+        (_entry_store().delete(key, true)).await;
     }
     Some(entry)
 }
@@ -2609,10 +2628,12 @@ pub async fn _pop_entry(channel_id: i64) -> Option<Value> {
 pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
     for entry in (_entries_cache()).await.as_object().unwrap().values() {
         if __get(&entry, "guild_id") == guild_id && __get(&entry, "owner_id") == owner_id {
-            return Some(entry);
+            return Some((entry).clone());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -2627,11 +2648,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2641,9 +2660,12 @@ pub fn settings(guild_id: i64) -> Value {
                     &(if (__get(&raw, "join_channel_id").is_i64()
                         || __get(&raw, "join_channel_id").is_u64())
                     {
-                        __get(&raw, "join_channel_id")
+                        (__get(&raw, "join_channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2668,16 +2690,16 @@ pub fn _build_name(template: String, member: &Value) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            DEFAULT_TEMPLATE
+            DEFAULT_TEMPLATE.to_string()
         }
     };
-    name = name.replace("{user}", {
+    name = name.replace(&"{user}", &{
         let __v = (member
             .get("display_name")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             member
@@ -2686,21 +2708,21 @@ pub fn _build_name(template: String, member: &Value) -> String {
                 .unwrap_or(serde_json::to_value(&("メンバー")).unwrap())
         }
     });
-    name = name.replace("{name}", {
+    name = name.replace(&"{name}", &{
         let __v = (member
             .get("display_name")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             "メンバー"
         }
     });
     name = name.replace(
-        "{id}",
-        format!(
+        &"{id}",
+        &format!(
             "{}",
             member
                 .get("id")
@@ -2708,7 +2730,19 @@ pub fn _build_name(template: String, member: &Value) -> String {
                 .unwrap_or(serde_json::to_value(&("")).unwrap())
         ),
     );
-    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    __xlate_slice_str(
+        &{
+            let __v = (name.trim().to_string()).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "VC".to_string()
+            }
+        },
+        None,
+        Some(100 as i64),
+        None,
+    )
 }
 
 pub fn build_panel_embed(channel: &Value, owner_id: i64) -> __XlateEmbed {
@@ -2879,7 +2913,7 @@ pub fn register_views(cog: &Value) {
     register_persistent_views(
         cog,
         "一時VCの操作パネルを永続登録できませんでした".to_string(),
-        vec![serde_json::to_value(&(TempVoiceControlView)).unwrap()],
+        vec![TempVoiceControlView],
     );
 }
 
@@ -2887,14 +2921,14 @@ pub fn register_views(cog: &Value) {
 
 pub async fn _update_panel(guild: &Value, channel: &Value, entry: &Value, cog: &Value) {
     let mut panel_id = __get(&entry, "panel_id");
-    if !(__truthy(&panel_id)) {
+    if !(__truthy(&(panel_id))) {
         return;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:187:4)
 }
 
 pub async fn _delete_temp(guild: &Value, channel: &Value) {
-    let mut entry = __get(&(_entries_cache()).await, format!("{}", channel.id));
+    let mut entry = __get(&(_entries_cache()).await, &format!("{}", channel.id));
     if entry.is_none() {
         return;
     }
@@ -2932,7 +2966,7 @@ pub async fn _create_temp(
     if category.is_some() {
         kwargs["category"] = serde_json::to_value(&(category)).unwrap();
     }
-    if __truthy(&__get(&current, "user_limit")) {
+    if __truthy(&(__get(&current, "user_limit"))) {
         kwargs["user_limit"] = serde_json::to_value(
             &((current)
                 .get("user_limit")
@@ -2946,7 +2980,7 @@ pub async fn _create_temp(
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/tempvoice.py:236:4)
     (_put_entry(
         channel.id,
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("channel_id").to_string(),
@@ -2967,7 +3001,7 @@ pub async fn _create_temp(
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
     ))
     .await;
 }
@@ -2989,10 +3023,10 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("join_channel_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "join_channel_id")))
@@ -3008,8 +3042,11 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if before_channel.is_some() && cache.get(&format!("{}", before_channel.id)).is_some() {
         if !({
-            let _ = &before_channel;
-            ()
+            let _ = ({
+                let _ = &before_channel;
+                ()
+            });
+            false
         }) {
             (_delete_temp(guild, before_channel)).await;
         }
@@ -3029,7 +3066,7 @@ pub async fn on_voice_state_update(cog: &Value, member: &Value, before: &Value, 
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if after_channel.is_some() && after_channel.id == join_channel.id {
         if before_channel.is_none() || before_channel.id != join_channel.id {
-            (_create_temp(cog, guild, member, join_channel, &current)).await;
+            (_create_temp(cog, guild, member, join_channel, &(current))).await;
         }
     }
 }

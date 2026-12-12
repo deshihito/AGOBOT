@@ -2,8 +2,8 @@
  "source": "core/game/liequiz/cog.py",
  "from": "python",
  "to": "rust",
- "total": 61,
- "full": 49,
+ "total": 47,
+ "full": 35,
  "partial": 4,
  "unsupported": [
   {
@@ -25,10 +25,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/liequiz/cog.py:40:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+   "src": "core/game/liequiz/cog.py:32:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
    "src": "core/game/liequiz/cog.py:57:4",

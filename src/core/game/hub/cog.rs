@@ -6,6 +6,8 @@
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -100,6 +102,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -3155,7 +3249,7 @@ impl GameSelect {
         let mut __this = Self { __base };
         let mut pages = game_select_pages(genre);
         if page.is_none() {
-            page = 0;
+            page = Some(0);
             if selected.is_some() {
                 for (i, chunk) in pages
                     .into_iter()
@@ -3163,7 +3257,7 @@ impl GameSelect {
                     .map(|(__i, __x)| (__i as i64 + 0, __x))
                 {
                     if chunk.contains(&selected) {
-                        page = i;
+                        page = Some(i);
                         break;
                     }
                 }
@@ -3315,10 +3409,12 @@ impl GamePageButton {
             delta: 0i64,
         };
         if delta < 0 {
-            let (mut label, mut custom_id) = ("◀ 前へ", "panel:game:page_prev");
+            let (mut label, mut custom_id) =
+                (("◀ 前へ").to_string(), "panel:game:page_prev".to_string());
             let mut disabled = page <= 0;
         } else {
-            let (mut label, mut custom_id) = ("次へ ▶", "panel:game:page_next");
+            let (mut label, mut custom_id) =
+                (("次へ ▶").to_string(), "panel:game:page_next".to_string());
             let mut disabled = page >= total_pages - 1;
         }
         __this.__base =
@@ -3394,7 +3490,238 @@ impl GamePageButton {
 
 // UNIMPLEMENTED: class GameHistorySelect: inheritance from discord.ui.Select is not supported in v1 (core/game/hub/cog.py:378:0)
 
-// UNIMPLEMENTED: class GameHubView: inheritance from discord.ui.View is not supported in v1 (core/game/hub/cog.py:403:0)
+#[derive(Clone)]
+pub struct GameHubView {
+    pub __base: __XlateView,
+    pub cog: GameHub,
+    pub owner_id: Option<i64>,
+    pub shortcut_mode: bool,
+    pub shortcut_item: Option<Value>,
+    pub history_specs: Vec<Value>,
+    pub genre: (),
+    pub page: i64,
+}
+impl GameHubView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: GameHub::__xlate_placeholder(),
+            owner_id: None,
+            shortcut_mode: false,
+            shortcut_item: None,
+            history_specs: Vec::new(),
+            genre: (),
+            page: 0i64,
+        }
+    }
+    pub fn new(
+        cog: GameHub,
+        shortcut_mode: bool,
+        shortcut_item: Option<Value>,
+        owner_id: Option<i64>,
+        history_specs: Option<Vec<Value>>,
+        page: i64,
+    ) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: GameHub::__xlate_placeholder(),
+            owner_id: None,
+            shortcut_mode: false,
+            shortcut_item: None,
+            history_specs: Vec::new(),
+            genre: (),
+            page: 0i64,
+        };
+        __this.__base = {
+            let __ui_8 = Some(600 as f64);
+            __XlateView::new(__ui_8)
+        };
+        __this.cog = cog.clone();
+        __this.owner_id = owner_id.clone();
+        __this.shortcut_mode = shortcut_mode;
+        __this.shortcut_item = shortcut_item.clone();
+        __this.history_specs = {
+            let __v = (history_specs).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
+            }
+        }
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>();
+        __this.genre = ();
+        __this.page = page;
+        __this.refresh();
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    pub const delete_message_on_timeout: bool = true;
+    pub fn refresh(&self) {
+        self.clone().clear_items();
+        let mut offset = 0;
+        let mut history_select = ();
+        if !(self.history_specs).is_empty() {
+            history_select = GameHistorySelect::new(self.history_specs, 0);
+            if history_select.options {
+                todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+                offset = 1;
+            }
+        }
+        let mut genre_select = GameGenreSelect::new(self.genre);
+        genre_select.clone().set_row(Some(offset));
+        self.clone().add_item(genre_select.into_item());
+        let mut pages = game_select_pages({
+            let _ = (self.genre);
+            None
+        });
+        self.page = std::cmp::min(std::cmp::max(self.page, 0), ((pages).len() as i64) - 1);
+        let mut game_select = GameSelect::new(
+            {
+                let _ = (self.genre);
+                None
+            },
+            (),
+            Some(self.page),
+        );
+        game_select.clone().set_row(Some(offset + 1));
+        self.clone().add_item(game_select.into_item());
+        let mut next_row = offset + 2;
+        if ((pages).len() as i64) > 1 {
+            self.clone().add_item(
+                GamePageButton::new(-1, self.page, ((pages).len() as i64), next_row).into_item(),
+            );
+            self.clone().add_item(
+                {
+                    let __ui_9 = Some(format!(
+                        "{} / {}ページ",
+                        self.page + 1,
+                        ((pages).len() as i64)
+                    ));
+                    let __ui_10 = 2i64;
+                    let __ui_11 = Some("panel:game:page_indicator".to_string());
+                    let __ui_12 = Some(next_row);
+                    let __ui_13 = true;
+                    __XlateButton::new(
+                        __ui_10, __ui_9, __ui_13, __ui_11, None, None, __ui_12, None, None,
+                    )
+                }
+                .into_item(),
+            );
+            self.clone().add_item(
+                GamePageButton::new(1, self.page, ((pages).len() as i64), next_row).into_item(),
+            );
+            next_row += 1;
+        }
+        let mut worldbox = {
+            let __ui_14 = Some("WORLD BOX".to_string());
+            let __ui_15 = 5i64;
+            let __ui_16 = Some(WORLDBOX_URL.to_string());
+            let __ui_17 = Some(next_row);
+            __XlateButton::new(
+                __ui_15, __ui_14, false, None, __ui_16, None, __ui_17, None, None,
+            )
+        };
+        self.clone().add_item(worldbox.clone().into_item());
+        let mut monthly = {
+            let __ui_18 = Some("👑 今月のゲーム王".to_string());
+            let __ui_19 = 1i64;
+            let __ui_20 = Some("panel:game:monthly".to_string());
+            let __ui_21 = Some(next_row);
+            __XlateButton::new(
+                __ui_19, __ui_18, false, __ui_20, None, None, __ui_21, None, None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/game/hub/cog.py:455:8)
+        self.clone().add_item(monthly.clone().into_item());
+        use crate::core::panel_warps::warps_from;
+        // UNIMPLEMENTED: project import `core.panel_warps` has unresolved symbol(s): make_warp_button (core/game/hub/cog.py:458:8)
+        for warp in __xlate_slice_vec(
+            &warps_from("game".to_string(), { None }, "genre".to_string()),
+            None,
+            Some(2 as i64),
+            None,
+        ) {
+            todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        }
+        if self.shortcut_mode {
+            use crate::core::general::shortcuts::ShortcutCommitButton;
+            self.clone()
+                .add_item(ShortcutCommitButton::new("game".to_string()).into_item());
+        }
+    }
+    // UNIMPLEMENTED: function `_monthly_callback` has unannotated parameter(s): interaction (core/game/hub/cog.py:466:4)
+    pub fn shortcut_action(&self) {
+        ()
+    }
+    pub fn embed(&self) -> __XlateEmbed {
+        if {
+            let _ = (self.genre);
+            false
+        } {
+            return __XlateEmbed::new(
+                Some("パーティーゲーム".to_string()),
+                Some(format!(
+                    "**{}** のゲームを選んでください。",
+                    (GAME_GENRES
+                        .iter()
+                        .find(|(__k, _)| *__k == self.genre)
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", self.genre))))
+                    .0
+                )),
+                None,
+                Some(HUB_COLOR),
+                None,
+            );
+        }
+        hub_embed()
+    }
+    // UNIMPLEMENTED: function `interaction_check` has unannotated parameter(s): interaction (core/game/hub/cog.py:483:4)
+}
 
 #[derive(Clone)]
 pub struct WordlistSelect {
@@ -3450,22 +3777,22 @@ impl WordlistSelect {
             })
             .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_8 = Some("お題のリスト".to_string());
-            let __ui_9 = options.clone();
-            let __ui_10 = Some("panel:game:wordlist".to_string());
-            let __ui_11 = Some(1);
+            let __ui_22 = Some("お題のリスト".to_string());
+            let __ui_23 = options.clone();
+            let __ui_24 = Some("panel:game:wordlist".to_string());
+            let __ui_25 = Some(1);
             __XlateSelect::new(
                 3i64,
-                __ui_10,
-                __ui_8,
+                __ui_24,
+                __ui_22,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_9,
+                __ui_23,
                 Vec::new(),
                 Vec::new(),
-                __ui_11,
+                __ui_25,
                 None,
             )
         };
@@ -3616,22 +3943,22 @@ impl NGTimeSelect {
         })
         .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_12 = Some("制限時間".to_string());
-            let __ui_13 = options.clone();
-            let __ui_14 = Some("panel:game:ng_time".to_string());
-            let __ui_15 = Some(1);
+            let __ui_26 = Some("制限時間".to_string());
+            let __ui_27 = options.clone();
+            let __ui_28 = Some("panel:game:ng_time".to_string());
+            let __ui_29 = Some(1);
             __XlateSelect::new(
                 3i64,
-                __ui_14,
-                __ui_12,
+                __ui_28,
+                __ui_26,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_13,
+                __ui_27,
                 Vec::new(),
                 Vec::new(),
-                __ui_15,
+                __ui_29,
                 None,
             )
         };
@@ -3774,22 +4101,22 @@ impl NGModeSelect {
             })
             .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_16 = Some("モード".to_string());
-            let __ui_17 = options.clone();
-            let __ui_18 = Some("panel:game:ng_mode".to_string());
-            let __ui_19 = Some(2);
+            let __ui_30 = Some("モード".to_string());
+            let __ui_31 = options.clone();
+            let __ui_32 = Some("panel:game:ng_mode".to_string());
+            let __ui_33 = Some(2);
             __XlateSelect::new(
                 3i64,
-                __ui_18,
-                __ui_16,
+                __ui_32,
+                __ui_30,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_17,
+                __ui_31,
                 Vec::new(),
                 Vec::new(),
-                __ui_19,
+                __ui_33,
                 None,
             )
         };
@@ -3940,22 +4267,22 @@ impl WordleModeSelect {
         })
         .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_20 = Some("モード".to_string());
-            let __ui_21 = options.clone();
-            let __ui_22 = Some("panel:game:wordle_mode".to_string());
-            let __ui_23 = Some(1);
+            let __ui_34 = Some("モード".to_string());
+            let __ui_35 = options.clone();
+            let __ui_36 = Some("panel:game:wordle_mode".to_string());
+            let __ui_37 = Some(1);
             __XlateSelect::new(
                 3i64,
-                __ui_22,
-                __ui_20,
+                __ui_36,
+                __ui_34,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_21,
+                __ui_35,
                 Vec::new(),
                 Vec::new(),
-                __ui_23,
+                __ui_37,
                 None,
             )
         };
@@ -4108,22 +4435,22 @@ impl JinrouModeSelect {
             })
             .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_24 = Some("モード".to_string());
-            let __ui_25 = options.clone();
-            let __ui_26 = Some("panel:game:jinrou_mode".to_string());
-            let __ui_27 = Some(1);
+            let __ui_38 = Some("モード".to_string());
+            let __ui_39 = options.clone();
+            let __ui_40 = Some("panel:game:jinrou_mode".to_string());
+            let __ui_41 = Some(1);
             __XlateSelect::new(
                 3i64,
-                __ui_26,
-                __ui_24,
+                __ui_40,
+                __ui_38,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_25,
+                __ui_39,
                 Vec::new(),
                 Vec::new(),
-                __ui_27,
+                __ui_41,
                 None,
             )
         };
@@ -4269,22 +4596,22 @@ impl ChessModeSelect {
             ),
         ];
         __this.__base = {
-            let __ui_28 = Some("チェスの対戦モード".to_string());
-            let __ui_29 = options.clone();
-            let __ui_30 = Some("panel:game:chess_mode".to_string());
-            let __ui_31 = Some(1);
+            let __ui_42 = Some("チェスの対戦モード".to_string());
+            let __ui_43 = options.clone();
+            let __ui_44 = Some("panel:game:chess_mode".to_string());
+            let __ui_45 = Some(1);
             __XlateSelect::new(
                 3i64,
-                __ui_30,
-                __ui_28,
+                __ui_44,
+                __ui_42,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_29,
+                __ui_43,
                 Vec::new(),
                 Vec::new(),
-                __ui_31,
+                __ui_45,
                 None,
             )
         };
@@ -4389,7 +4716,7 @@ impl BoardGameModeSelect {
     pub fn new(selected: String) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.__base = ChessModeSelect::new(selected);
-        __this.placeholder = "対戦モード";
+        __this.placeholder = "対戦モード".to_string();
         __this
     }
     pub fn to_component_dict(&self) -> serde_json::Value {
@@ -4522,22 +4849,22 @@ impl ChessDifficultySelect {
             })
             .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_32 = Some("CPU難易度（1〜10）".to_string());
-            let __ui_33 = options.clone();
-            let __ui_34 = Some("panel:game:chess_difficulty".to_string());
-            let __ui_35 = Some(2);
+            let __ui_46 = Some("CPU難易度（1〜10）".to_string());
+            let __ui_47 = options.clone();
+            let __ui_48 = Some("panel:game:chess_difficulty".to_string());
+            let __ui_49 = Some(2);
             __XlateSelect::new(
                 3i64,
-                __ui_34,
-                __ui_32,
+                __ui_48,
+                __ui_46,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_33,
+                __ui_47,
                 Vec::new(),
                 Vec::new(),
-                __ui_35,
+                __ui_49,
                 None,
             )
         };
@@ -4694,22 +5021,22 @@ impl DaifugoRuleSelect {
             ),
         ];
         __this.__base = {
-            let __ui_36 = Some(label.to_string());
-            let __ui_37 = options.clone();
-            let __ui_38 = Some(format!("panel:game:daifugo_{}", kind));
-            let __ui_39 = Some(if kind.as_str() == "eight_cut" { 1 } else { 2 });
+            let __ui_50 = Some(label.to_string());
+            let __ui_51 = options.clone();
+            let __ui_52 = Some(format!("panel:game:daifugo_{}", kind));
+            let __ui_53 = Some(if kind.as_str() == "eight_cut" { 1 } else { 2 });
             __XlateSelect::new(
                 3i64,
-                __ui_38,
-                __ui_36,
+                __ui_52,
+                __ui_50,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_37,
+                __ui_51,
                 Vec::new(),
                 Vec::new(),
-                __ui_39,
+                __ui_53,
                 None,
             )
         };
@@ -5013,7 +5340,7 @@ impl GameHub {
         let mut view = GameHubView::new(
             self,
             false,
-            None,
+            { None },
             todo!("UNIMPLEMENTED: discord transport attribute .user is unsupported").id,
             history_specs,
             0,

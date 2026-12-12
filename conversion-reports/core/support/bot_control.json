@@ -2,8 +2,8 @@
  "source": "core/support/bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 160,
- "full": 146,
+ "total": 163,
+ "full": 149,
  "partial": 5,
  "unsupported": [
   {

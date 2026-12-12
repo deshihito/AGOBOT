@@ -1480,9 +1480,9 @@ impl PlaybackMixin {
         desc.push_str(&if !(lines).is_empty() {
             lines.join("\n")
         } else {
-            "音声ファイルは見つかりませんでした。"
+            "音声ファイルは見つかりませんでした。".to_string()
         });
-        embed.description = __xlate_slice_str(&desc, None, Some(4000 as i64), None);
+        embed.description = Some(__xlate_slice_str(&desc, None, Some(4000 as i64), None));
         (r.send(
             (),
             (),

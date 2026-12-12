@@ -2620,7 +2620,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/webhookbuilder.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): channel_permission_check, required_field (core/support/server_assist/features/webhookbuilder.py:14:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -2653,11 +2654,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2666,9 +2665,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
                     {
-                        channel_id
+                        (channel_id).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2683,57 +2685,66 @@ pub fn sanitize_username(name: Option<String>) -> Option<String> {
     let mut text = {
         let __v = (name).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if !(text) {
-        return None;
+    .trim()
+    .to_string();
+    if !(!(text).is_empty()) {
+        return { None };
     }
     text = __XlatePattern::new(&"(?i)discord").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
     text = __XlatePattern::new(&"(?i)clyde").sub(&|m| todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported") + "​" + todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), &text);
-    if ("everyone", "here").contains(&text.to_lowercase()) {
+    if ("everyone".to_string(), "here".to_string()).contains(&text.to_lowercase()) {
         text = format!("{}さん", text);
     }
-    Some({
+    {
         let __v = (__xlate_slice_str(&text, None, Some(80 as i64), None)
             .trim()
             .to_string())
         .clone();
         if !__v.is_empty() {
-            __v
+            Some(__v)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }
-    })
+    }
 }
 
 pub fn valid_avatar_url(value: Option<String>) -> Option<String> {
     let mut text = {
         let __v = (value).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if text.startswith(("http://", "https://")) && ((text).len() as i64) > 10 {
-        return Some(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"));
+    .trim()
+    .to_string();
+    if (text.starts_with(&"http://") || text.starts_with(&"https://"))
+        && ((text).chars().count() as i64) > 10
+    {
+        return Some(__xlate_slice_str(&text, None, Some(1000 as i64), None));
     }
-    None
+    {
+        None
+    }
 }
 
 pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) -> Value {
     let mut cached = __data__webhook_cache().get(&channel.id).cloned();
     if cached.is_some() {
-        return cached.unwrap();
+        return (cached).unwrap();
     }
     for webhook in (channel.webhooks()).await {
         let mut owner = getattr(webhook, "user", ());
-        if {
+        if ({
             let __v = (getattr(webhook, "name", ()) == WEBHOOK_NAME).clone();
             if __v {
                 {
@@ -2741,15 +2752,20 @@ pub async fn get_or_create_webhook(channel: &Value, bot_user_id: Option<i64>) ->
                         || (owner.is_some() && owner.id == bot_user_id))
                         .clone();
                     if __v {
-                        getattr(webhook, "token", ())
+                        {
+                            let _ = (getattr(webhook, "token", ()));
+                            None
+                        }
                     } else {
-                        __v
+                        Some(__v)
                     }
                 }
             } else {
-                __v
+                Some(__v)
             }
-        } {
+        })
+        .is_some()
+        {
             __data__webhook_cache().insert(channel.id, webhook);
             return webhook;
         }

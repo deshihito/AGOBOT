@@ -1997,11 +1997,14 @@ impl BasicTest {
         );
         let __ut_res_1 = __xlate_catch(|| {
             ThirtyOneGame::new(
-                (0..9)
-                    .collect::<Vec<i64>>()
-                    .iter()
-                    .cloned()
-                    .collect::<Vec<_>>(),
+                serde_json::to_value(
+                    &((0..9)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>()),
+                )
+                .unwrap(),
             );
         });
         let _ = __xlate_check_raises(
@@ -2017,11 +2020,14 @@ impl BasicTest {
             serde_json::to_value(&(2)).unwrap(),
         ]);
         ThirtyOneGame::new(
-            (0..8)
-                .collect::<Vec<i64>>()
-                .iter()
-                .cloned()
-                .collect::<Vec<_>>(),
+            serde_json::to_value(
+                &((0..8)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .cloned()
+                    .collect::<Vec<_>>()),
+            )
+            .unwrap(),
         );
     }
     pub fn test_step_validation(&mut self) {
@@ -2128,7 +2134,7 @@ impl EliminationTest {
             serde_json::to_value(&(3)).unwrap(),
         ]);
         game.total = 29;
-        game.turn_index = 0;
+        game.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         let mut ev = game.apply(2);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(

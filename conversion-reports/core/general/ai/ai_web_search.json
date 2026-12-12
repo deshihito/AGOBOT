@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 226,
- "full": 206,
- "partial": 7,
+ "full": 208,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/ai/ai_web_search.py:78:22",
@@ -105,22 +105,10 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "core/general/ai/ai_web_search.py:68:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "core/general/ai/ai_web_search.py:105:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/ai/ai_web_search.py:108:25",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

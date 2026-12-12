@@ -26,6 +26,16 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1687,13 +1697,22 @@ pub fn _eligible(message: &Value, exclude_id: &Value) -> bool {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     };
-    !(format!("{}", content).trim().to_string()).is_empty() || attachments
+    __truthy(
+        &({
+            let __v = (format!("{}", content).trim().to_string()).clone();
+            if !__v.is_empty() {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                serde_json::to_value(&(attachments)).unwrap()
+            }
+        }),
+    )
 }
 
 pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {
@@ -1702,7 +1721,7 @@ pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if !(callable(history)) {
-        return None;
+        return { None };
     }
     let mut kwargs: Value = serde_json::Value::Object(
         vec![(("limit").to_string(), serde_json::to_value(&(1)).unwrap())]
@@ -1713,7 +1732,9 @@ pub async fn _edge_message(channel: &Value, oldest: bool) -> Option<Value> {
         kwargs["oldest_first"] = serde_json::to_value(&(true)).unwrap();
     }
     // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/commentgacha/cog.py:88:4)
-    None
+    {
+        None
+    }
 }
 
 pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<Value> {
@@ -1724,7 +1745,7 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
     if latest_id.is_none() {
         let mut latest = (_edge_message(channel, false)).await;
         if latest.is_none() {
-            return None;
+            return { None };
         }
         latest_id = latest.id;
     }
@@ -1733,7 +1754,7 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if !(callable(history)) {
-        return None;
+        return { None };
     }
     let mut floor = {
         let __v = (channel
@@ -1755,14 +1776,16 @@ pub async fn draw_random_message(channel: &Value, exclude_id: &Value) -> Option<
         let mut window = vec![];
         // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/general/commentgacha/cog.py:124:8)
         if !(window).is_empty() {
-            return Some(__xlate_with_global_random(|__r| __r.choice(&window)));
+            return __xlate_with_global_random(|__r| __r.choice(&window));
         }
     }
     let mut first = (_edge_message(channel, true)).await;
-    if first.is_some() && _eligible(first, exclude_id) {
+    if first.is_some() && _eligible(&(serde_json::to_value(&(first)).unwrap()), exclude_id) {
         return first;
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn __data__USER_MENTION_RE() -> &'static __XlatePattern {
@@ -1792,14 +1815,14 @@ pub fn _neutralize_mentions(content: String, source: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     }
-    .into_iter()
-    .map(|m| (m.id, m))
+    .iter()
+    .map(|m| ((*m).id, (*m).clone()))
     .collect::<std::collections::HashMap<_, _>>();
     let mut roles = {
         let __v = (source
@@ -1807,14 +1830,14 @@ pub fn _neutralize_mentions(content: String, source: &Value) -> String {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     }
-    .into_iter()
-    .map(|r| (r.id, r))
+    .iter()
+    .map(|r| ((*r).id, (*r).clone()))
     .collect::<std::collections::HashMap<_, _>>();
     // UNIMPLEMENTED: function `user_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:159:4)
     // UNIMPLEMENTED: function `role_sub` has unannotated parameter(s): match (core/general/commentgacha/cog.py:165:4)
@@ -1847,7 +1870,7 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
             None,
         )
     } else {
-        ""
+        "".to_string()
     };
     for mentioned in {
         let __v = (message
@@ -1855,59 +1878,74 @@ pub fn _resolve_source_channel(message: &Value) -> Option<Value> {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     } {
         if tail.contains(&format!("<#{}>", mentioned.id)) {
-            return Some(mentioned);
+            return Some(serde_json::to_value(&(mentioned)).unwrap());
         }
     }
     let mut r#match = __data__TRAILING_CHANNEL_RE().search(&tail);
     if r#match.is_none() {
-        return Some(message.channel);
+        return message.channel;
     }
     let mut guild = message
         .get("guild")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut name = r#match.as_ref().unwrap().group(1);
-    let mut candidates = {
+    let mut candidates = ({
         let __v = ({
             let _ = &guild;
             ()
         })
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     }
-    .into_iter()
-    .collect::<Vec<_>>()
-        + {
+    .iter()
+    .cloned()
+    .collect::<Vec<_>>())
+    .iter()
+    .cloned()
+    .chain(
+        ({
             let __v = ({
                 let _ = &guild;
                 ()
             })
             .clone();
-            if __v {
+            if false {
                 __v
             } else {
                 vec![]
             }
         }
-        .into_iter()
-        .collect::<Vec<_>>();
+        .iter()
+        .cloned()
+        .collect::<Vec<_>>())
+        .iter()
+        .cloned(),
+    )
+    .collect::<Vec<_>>();
     for candidate in candidates {
-        if getattr(candidate, "name", ()) == name {
-            return Some(candidate);
+        if {
+            let _ = &candidate;
+            ()
+        } == name
+        {
+            return Some(serde_json::to_value(&(candidate)).unwrap());
         }
     }
-    None
+    {
+        None
+    }
 }
 
 // UNIMPLEMENTED: class CommentGachaCog: inheritance from commands.Cog is not supported in v1 (core/general/commentgacha/cog.py:206:0)

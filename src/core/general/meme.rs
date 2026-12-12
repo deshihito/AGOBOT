@@ -254,33 +254,48 @@ pub fn _meme_font_path() -> Option<String> {
         return Some(format!("{}", bold_file));
     }
     for needle in {
-        let __t = (("delagothic", "mplus", "rocknroll", "reggae"));
+        let __t = ((
+            "delagothic".to_string(),
+            "mplus".to_string(),
+            "rocknroll".to_string(),
+            "reggae".to_string(),
+        ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
         for (_key, _label, path) in fonts {
-            if {
+            if ({
                 let __v = (path).clone();
                 if __v.is_some() {
-                    std::path::PathBuf::from(path)
-                        .file_name()
-                        .map(|__s| __s.to_string_lossy().into_owned())
-                        .unwrap_or_default()
-                        .to_lowercase()
-                        .replace(&"_", &"")
-                        .contains(&needle)
+                    Some(
+                        serde_json::to_value(
+                            &(std::path::PathBuf::from(path)
+                                .file_name()
+                                .map(|__s| __s.to_string_lossy().into_owned())
+                                .unwrap_or_default()
+                                .to_lowercase()
+                                .replace(&"_", &"")
+                                .contains(&needle)),
+                        )
+                        .unwrap(),
+                    )
                 } else {
-                    __v
+                    (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
                 }
-            } {
+            })
+            .is_some()
+            {
                 return path;
             }
         }
     }
-    Some(if !(fonts).is_empty() {
+    if !(fonts).is_empty() {
         (__xlate_index(&fonts, 0 as i64)).2
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 // UNIMPLEMENTED: function `_meme_fit` has unannotated parameter(s): draw (core/general/meme.py:35:0)
@@ -401,8 +416,14 @@ impl MemeMixin {
                 .into_iter()
                 .next()
                 .unwrap_or(());
-            if path {
-                return Some(path);
+            if {
+                let _ = (path);
+                false
+            } {
+                return {
+                    let _ = (path);
+                    None
+                };
             }
         }
         _meme_font_path()
@@ -438,7 +459,7 @@ impl MemeMixin {
                             let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                                 || -> Option<Option<Vec<u8>>> {
                                     logger.debug("meme: URLからの画像取得に失敗しました");
-                                    return Some(None);
+                                    return Some({ None });
                                     None
                                 },
                             ));

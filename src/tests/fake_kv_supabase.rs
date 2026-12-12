@@ -224,10 +224,7 @@ impl _Query {
                 .map(|r| r)
                 .collect::<Vec<_>>()
                 + vec![dict(self.payload)];
-            return _Result::new(
-                serde_json::to_value(&(vec![serde_json::to_value(&(self.payload)).unwrap()]))
-                    .unwrap(),
-            );
+            return _Result::new(serde_json::to_value(&(vec![self.payload])).unwrap());
         }
         if self.op.as_str() == "delete" {
             self.db.rows = rows
@@ -248,7 +245,7 @@ pub struct FakeKVSupabase {
     pub calls: Vec<Value>,
     pub gate: Option<Value>,
     pub gate_used: bool,
-    pub gate_ops: Option<Value>,
+    pub gate_ops: Value,
     pub gate_started: Option<Value>,
 }
 impl FakeKVSupabase {
@@ -259,20 +256,33 @@ impl FakeKVSupabase {
             calls: Vec::new(),
             gate: None,
             gate_used: false,
-            gate_ops: None,
+            gate_ops: serde_json::Value::Null,
             gate_started: None,
         };
         __this.rows = Some(
             serde_json::to_value(
                 &({
-                    let __v = (rows).clone();
-                    if __truthy(&__v) {
-                        __v
-                    } else {
-                        vec![]
+                    let __v = ({
+                        let __v = (rows).clone();
+                        if __truthy(&__v) {
+                            __v
+                        } else {
+                            serde_json::to_value(&(vec![])).unwrap()
+                        }
+                    });
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
                     }
+                    __items.into_iter()
                 }
-                .into_iter()
                 .collect::<Vec<_>>()),
             )
             .unwrap(),
@@ -281,23 +291,18 @@ impl FakeKVSupabase {
         __this.calls = vec![];
         __this.gate = None;
         __this.gate_used = true;
-        __this.gate_ops = Some(serde_json::to_value(&(())).unwrap());
+        __this.gate_ops = serde_json::to_value(&(())).unwrap();
         __this.gate_started = Some(serde_json::to_value(&(threading.Event())).unwrap());
         __this
     }
     pub fn block_next(&mut self, op: String) {
         self.gate = Some(serde_json::to_value(&(threading.Event())).unwrap());
         self.gate_used = false;
-        self.gate_ops = Some(
-            serde_json::to_value(
-                &(if op.as_str() == "write" {
-                    ("upsert", "delete")
-                } else {
-                    (op,)
-                }),
-            )
-            .unwrap(),
-        );
+        self.gate_ops = if op.as_str() == "write" {
+            serde_json::to_value(&(("upsert".to_string(), "delete".to_string()))).unwrap()
+        } else {
+            serde_json::to_value(&((op,))).unwrap()
+        };
         self.gate_started = Some(serde_json::to_value(&(threading.Event())).unwrap());
     }
     pub fn block_next_write(&mut self) {

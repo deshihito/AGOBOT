@@ -7,8 +7,6 @@
 //! - リスナー配線（執行リスナーが on_message イベントに登録されていること）
 //! Discord には接続しない。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -248,6 +246,69 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -2118,43 +2179,47 @@ impl SettingsTest {
         );
     }
     pub fn test_entry_without_channels_is_dropped(&mut self) {
-        let mut cleaned = normalize_settings(&serde_json::Value::Object(
-            vec![
-                (
-                    (format!("{}", TARGET_ID)).to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
-                                ("allowed_channel_ids").to_string(),
-                                serde_json::to_value(&(vec![])).unwrap(),
-                            ),
-                            (("rate").to_string(), serde_json::to_value(&(())).unwrap()),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    ("3333").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
-                                ("allowed_channel_ids").to_string(),
-                                serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()]))
+        let mut cleaned = normalize_settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        (format!("{}", TARGET_ID)).to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("allowed_channel_ids").to_string(),
+                                    serde_json::to_value(&(vec![])).unwrap(),
+                                ),
+                                (("rate").to_string(), serde_json::to_value(&(())).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        ("3333").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("allowed_channel_ids").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::to_value(&(10)).unwrap()]),
+                                    )
                                     .unwrap(),
-                            ),
-                            (("rate").to_string(), serde_json::to_value(&(())).unwrap()),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+                                ),
+                                (("rate").to_string(), serde_json::to_value(&(())).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_not_in(
             __XlatePyVal::Str((format!("{}", TARGET_ID)).to_string()),
             __xlate_py_from_json(&(cleaned)),
@@ -2169,64 +2234,66 @@ impl SettingsTest {
         );
     }
     pub fn test_broken_values_dropped(&mut self) {
-        let mut cleaned = normalize_settings(&serde_json::Value::Object(
-            vec![
-                (
-                    ("not-a-number").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            ("allowed_channel_ids").to_string(),
-                            serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()]))
-                                .unwrap(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-                (
-                    (format!("{}", TARGET_ID)).to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
+        let mut cleaned = normalize_settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("not-a-number").to_string(),
+                        (serde_json::Value::Object(
+                            vec![(
                                 ("allowed_channel_ids").to_string(),
-                                serde_json::to_value(
-                                    &(vec![
-                                        serde_json::to_value(&("20")).unwrap(),
-                                        serde_json::to_value(&("x")).unwrap(),
-                                        serde_json::to_value(&(20)).unwrap(),
-                                    ]),
-                                )
-                                .unwrap(),
-                            ),
-                            (
-                                ("rate").to_string(),
-                                (serde_json::Value::Object(
-                                    vec![
-                                        (
-                                            ("count").to_string(),
-                                            serde_json::to_value(&(0)).unwrap(),
-                                        ),
-                                        (
-                                            ("window_seconds").to_string(),
-                                            serde_json::to_value(&(60)).unwrap(),
-                                        ),
-                                    ]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+                                serde_json::to_value(&(vec![serde_json::to_value(&(10)).unwrap()]))
+                                    .unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                    (
+                        (format!("{}", TARGET_ID)).to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("allowed_channel_ids").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![
+                                            serde_json::Value::String(("20").to_string()),
+                                            serde_json::Value::String(("x").to_string()),
+                                            serde_json::to_value(&(20)).unwrap(),
+                                        ]),
+                                    )
+                                    .unwrap(),
+                                ),
+                                (
+                                    ("rate").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("count").to_string(),
+                                                serde_json::to_value(&(0)).unwrap(),
+                                            ),
+                                            (
+                                                ("window_seconds").to_string(),
+                                                serde_json::to_value(&(60)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_list_of(__xlate_py_from_json(&(cleaned))),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -2374,7 +2441,7 @@ impl PlanTest {
     }
     pub fn test_unregistered_bot_not_targeted(&mut self) {
         {
-            let __v = match &(plan(&self.settings, 1, 9999, 99, None, None)) {
+            let __v = match &(plan(&(self.settings), 1, 9999, 99, { None }, { None })) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2389,7 +2456,7 @@ impl PlanTest {
     }
     pub fn test_outside_allowed_channel(&mut self) {
         __xlate_assert_eq(
-            match &(plan(&self.settings, 1, TARGET_ID, 99, None, None)) {
+            match &(plan(&(self.settings), 1, TARGET_ID, 99, { None }, { None })) {
                 Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2401,7 +2468,7 @@ impl PlanTest {
     pub fn test_inside_allowed_channel_ok(&mut self) {
         let mut counter = RateCounter::new(|| 0.0);
         {
-            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, Some(counter), Some(0.0))) {
+            let __v = match &(plan(&(self.settings), 1, TARGET_ID, 10, Some(counter), Some(0.0))) {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2436,7 +2503,7 @@ impl PlanTest {
             .collect(),
         );
         {
-            let __v = match &(plan(&self.settings)) {
+            let __v = match &(plan(&(self.settings))) {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2449,7 +2516,7 @@ impl PlanTest {
             }
         };
         {
-            let __v = match &(plan(&self.settings)) {
+            let __v = match &(plan(&(self.settings))) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2462,7 +2529,7 @@ impl PlanTest {
             }
         };
         __xlate_assert_eq(
-            match &(plan(&self.settings)) {
+            match &(plan(&(self.settings))) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2471,7 +2538,7 @@ impl PlanTest {
             None,
         );
         {
-            let __v = match &(plan(&self.settings)) {
+            let __v = match &(plan(&(self.settings))) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2540,7 +2607,7 @@ impl PlanTest {
             .collect(),
         );
         {
-            let __v = match &(plan(&settings)) {
+            let __v = match &(plan(&(settings))) {
                 Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2553,7 +2620,7 @@ impl PlanTest {
             }
         };
         __xlate_assert_eq(
-            match &(plan(&settings)) {
+            match &(plan(&(settings))) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2562,7 +2629,7 @@ impl PlanTest {
             None,
         );
         __xlate_assert_eq(
-            match &(plan(&settings)) {
+            match &(plan(&(settings))) {
                 Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2571,7 +2638,7 @@ impl PlanTest {
             None,
         );
         {
-            let __v = match &(plan(&settings)) {
+            let __v = match &(plan(&(settings))) {
                 Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2591,7 +2658,7 @@ impl PlanTest {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_eq(
-                match &(plan(&self.settings, 1, TARGET_ID, 99, Some(counter), Some(t))) {
+                match &(plan(&(self.settings), 1, TARGET_ID, 99, Some(counter), Some(t))) {
                     Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -2601,7 +2668,7 @@ impl PlanTest {
             );
         }
         {
-            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, Some(counter), Some(3.0))) {
+            let __v = match &(plan(&(self.settings), 1, TARGET_ID, 10, Some(counter), Some(3.0))) {
                 Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2616,7 +2683,65 @@ impl PlanTest {
     }
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `guild` has no usable type annotation (from the __init__ parameter) (tests/test_bot_control.py:139:0)
+#[derive(Debug)]
+pub struct FakeMessage {
+    pub guild: Option<__XlateNamespace>,
+    pub channel: __XlateNamespace,
+    pub author: __XlateNamespace,
+    pub webhook_id: i64,
+    pub application_id: i64,
+    pub fail_delete: bool,
+    pub deleted: bool,
+}
+impl FakeMessage {
+    pub fn new(
+        guild_id: i64,
+        channel_id: i64,
+        author_id: i64,
+        author_bot: bool,
+        webhook_id: i64,
+        application_id: i64,
+        fail_delete: bool,
+    ) -> Self {
+        Self {
+            guild: if guild_id.is_some() {
+                Some(__XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(guild_id)).unwrap(),
+                )]))
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            },
+            channel: __XlateNamespace::new(vec![(
+                "id".to_string(),
+                serde_json::to_value(&(channel_id)).unwrap(),
+            )]),
+            author: __XlateNamespace::new(vec![
+                (
+                    "id".to_string(),
+                    serde_json::to_value(&(author_id)).unwrap(),
+                ),
+                (
+                    "bot".to_string(),
+                    serde_json::to_value(&(author_bot)).unwrap(),
+                ),
+            ]),
+            webhook_id,
+            application_id,
+            fail_delete,
+            deleted: false,
+        }
+    }
+    pub async fn delete(&self) {
+        if self.fail_delete {
+            __xlate_raise("RuntimeError", format!("{}", "no permission"));
+        }
+        self.deleted = true;
+    }
+}
 
 pub struct EnforceTest {
     pub __base: __XlateTestCase,
@@ -3160,16 +3285,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

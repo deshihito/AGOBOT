@@ -3510,7 +3510,7 @@ pub fn history_text(game: CipherGame) -> String {
                         .map(|h| format!("「{}」", h))
                         .join("、")
                 } else {
-                    "―"
+                    "―".to_string()
                 }
             ));
         }

@@ -719,7 +719,9 @@ pub fn main() {
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "category")))
                 })
                 .collect::<std::collections::HashSet<_>>()
-                .clone();
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>();
             __v.sort();
             if false {
                 __v.reverse();

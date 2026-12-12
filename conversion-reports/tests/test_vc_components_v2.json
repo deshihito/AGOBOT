@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 208,
- "full": 154,
- "partial": 22,
+ "full": 156,
+ "partial": 20,
  "unsupported": [
   {
    "src": "tests/test_vc_components_v2.py:22:0",
@@ -255,12 +255,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_vc_components_v2.py:68:13",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_vc_components_v2.py:78:35",
    "node": "Call",
    "rule": "py-import-types",
@@ -301,12 +295,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_vc_components_v2.py:19:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_vc_components_v2.py:19:0",

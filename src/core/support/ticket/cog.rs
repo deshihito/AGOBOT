@@ -120,6 +120,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -211,6 +219,12 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_parse_int(s: &str) -> i64 {
+    match s.trim().parse::<i64>() {
+        Ok(v) => v,
+        Err(_) => __xlate_raise("ValueError", format!("invalid literal for int(): '{}'", s)),
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct __XlateColor {
@@ -3922,11 +3936,11 @@ pub fn __data_TICKET_DELETE_LABELS() -> &'static HashMap<i64, String> {
     static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            (0, "無効"),
-            (3600, "1時間"),
-            (86400, "1日"),
-            (3 * 86400, "3日"),
-            (7 * 86400, "7日"),
+            (0, "無効".to_string()),
+            (3600, "1時間".to_string()),
+            (86400, "1日".to_string()),
+            (3 * 86400, "3日".to_string()),
+            (7 * 86400, "7日".to_string()),
         ])
     })
 }
@@ -3958,7 +3972,7 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
         if (item.is_i64() || item.is_u64())
             && !(item.is_boolean())
             && item > 0
-            && !result.contains(&item)
+            && !result.contains(&(item))
         {
             result.push(item.clone());
         }
@@ -3974,7 +3988,13 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
         return vec![];
     }
     let mut result: Vec<Value> = vec![];
-    let mut seen_names: HashSet<String> = std::collections::HashSet::new();
+    let mut seen_names: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
     for item in {
         let __v = (value);
         let mut __items: Vec<Value> = Vec::new();
@@ -3994,12 +4014,12 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             continue;
         }
         let mut name = __xlate_slice_str(
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (__get(&item, "name")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    ""
+                    serde_json::Value::String(("").to_string())
                 }
             })
             .trim()
@@ -4015,7 +4035,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             seen_names.insert(__xlate_casefold(&name));
         };
         let mut category_id = __get(&item, "category_id");
-        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&__get(&item, "id")) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if ((category_id.is_i64() || category_id.is_u64())) && !((category_id.is_boolean())) && category_id > 0 { category_id } else { () })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
+        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if ((category_id.is_i64() || category_id.is_u64())) && !((category_id.is_boolean())) && category_id > 0 { (category_id).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
         if ((result).len() as i64) >= MAX_TICKET_TYPES {
             break;
         }
@@ -4025,48 +4045,61 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
 
 pub fn parse_ticket_types(text: String) -> Vec<Value> {
     let mut parsed: Vec<Value> = Vec::new();
-    for line in {
+    for line in __xlate_splitlines(&{
         let __v = (text).clone();
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
-    }
-    .splitlines()
-    {
-        line = line.strip();
-        if !(line) {
+    }) {
+        line = line.trim().to_string();
+        if !(!(line).is_empty()) {
             continue;
         }
         let mut parts = line
-            .split("|")
-            .into_iter()
-            .map(|part| part.strip())
+            .split(&"|")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>()
+            .iter()
+            .map(|part| *part.trim().to_string())
             .collect::<Vec<_>>();
-        let mut name = parts[0 as usize];
+        let mut name = __xlate_index(&parts, 0 as i64);
         let mut category_id = ();
         let mut role_ids: Vec<i64> = vec![];
-        if ((parts).len() as i64) > 1 && parts[1 as usize].isdigit() {
-            category_id = (parts[1 as usize] as i64);
+        if ((parts).len() as i64) > 1
+            && (!__xlate_index(&parts, 1 as i64).is_empty()
+                && __xlate_index(&parts, 1 as i64)
+                    .chars()
+                    .all(|__c| __c.is_numeric()))
+        {
+            category_id = __xlate_parse_int(&__xlate_index(&parts, 1 as i64));
         }
         if ((parts).len() as i64) > 2 {
-            for token in parts[2 as usize].replace("、", ",").split(",") {
-                token = token.strip();
-                if token.isdigit() && (token as i64) > 0 && !role_ids.contains(&(token as i64)) {
-                    role_ids.push((token as i64));
+            for token in __xlate_index(&parts, 2 as i64)
+                .replace(&"、", &",")
+                .split(&",")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>()
+            {
+                token = token.trim().to_string();
+                if (!token.is_empty() && token.chars().all(|__c| __c.is_numeric()))
+                    && __xlate_parse_int(&token) > 0
+                    && !role_ids.contains(&(__xlate_parse_int(&token)))
+                {
+                    role_ids.push(__xlate_parse_int(&token));
                 }
             }
         }
         parsed.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(category_id)).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(role_ids)).unwrap())].into_iter().collect()));
     }
-    _normalize_types(parsed)
+    _normalize_types(&(serde_json::to_value(&(parsed)).unwrap()))
 }
 
 pub fn format_ticket_types(types: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
     for item in types {
-        let mut category = if __truthy(&__get(&item, "category_id")) {
+        let mut category = if __truthy(&(__get(&item, "category_id"))) {
             __str_of(
                 &(item)
                     .get("category_id")
@@ -4074,18 +4107,31 @@ pub fn format_ticket_types(types: Vec<Value>) -> String {
                     .clone(),
             )
         } else {
-            ""
+            "".to_string()
         };
         let mut roles = {
-            let __v = (__get(&item, "operator_role_ids")).clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                vec![]
+            let __v = ({
+                let __v = (__get(&item, "operator_role_ids")).clone();
+                if __truthy(&__v) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
             }
+            __items.into_iter()
         }
-        .into_iter()
-        .map(|role_id| format!("{}", role_id))
+        .map(|role_id| __str_of(&role_id))
         .join(",");
         lines.push(
             (
@@ -4136,7 +4182,10 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
             .get("created_at")
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap());
-        let mut stamp = if created {
+        let mut stamp = if {
+            let _ = (created);
+            false
+        } {
             created
                 .astimezone(__XlateTimezone::utc())
                 .strftime("%Y-%m-%d %H:%M UTC")
@@ -4153,7 +4202,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                 ()
             })
             .clone();
-            if __v {
+            if false {
                 __v
             } else {
                 {
@@ -4162,7 +4211,7 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
                         ()
                     })
                     .clone();
-                    if __v {
+                    if false {
                         __v
                     } else {
                         format!("{}", {
@@ -4219,15 +4268,19 @@ pub fn build_transcript(messages: Vec<Value>, room_id: i64) -> String {
             .map(|url| *url)
             .collect::<Vec<_>>();
         if !(attachments).is_empty() {
-            content = (if !(content).is_empty() {
-                format!("{}{}", content, " ")
-            } else {
-                ""
-            }) + attachments
-                .iter()
-                .cloned()
-                .map(|url| format!("[添付: {}]", url))
-                .join(" ");
+            content = format!(
+                "{}{}",
+                if !(content).is_empty() {
+                    format!("{}{}", content, " ")
+                } else {
+                    "".to_string()
+                },
+                attachments
+                    .iter()
+                    .cloned()
+                    .map(|url| format!("[添付: {}]", url))
+                    .join(" ")
+            );
         }
         lines.push(format!("[{}] {}: {}", stamp, name, content));
     }
@@ -4248,7 +4301,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
     } else {
         "専用チャンネル"
     };
-    let mut channel = if __truthy(&__get(&settings, "panel_channel_id")) {
+    let mut channel = if __truthy(&(__get(&settings, "panel_channel_id"))) {
         format!(
             "<#{}>",
             __str_of(
@@ -4262,9 +4315,9 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
             )
         )
     } else {
-        "未設定"
+        "未設定".to_string()
     };
-    let mut category = if __truthy(&__get(&settings, "category_id")) {
+    let mut category = if __truthy(&(__get(&settings, "category_id"))) {
         format!(
             "<#{}>",
             __str_of(
@@ -4275,9 +4328,9 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
             )
         )
     } else {
-        "未設定"
+        "未設定".to_string()
     };
-    let mut transcript = if __truthy(&__get(&settings, "transcript_channel_id")) {
+    let mut transcript = if __truthy(&(__get(&settings, "transcript_channel_id"))) {
         format!(
             "<#{}>",
             __str_of(
@@ -4291,7 +4344,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
             )
         )
     } else {
-        "なし"
+        "なし".to_string()
     };
     let mut viewer_roles = {
         let __v = ({
@@ -4318,7 +4371,7 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         if !__v.is_empty() {
             __v
         } else {
-            "なし"
+            "なし".to_string()
         }
     };
     let mut operator_roles = {
@@ -4346,107 +4399,169 @@ pub fn _ticket_embed(settings: &Value, notice: Option<String>) -> __XlateEmbed {
         if !__v.is_empty() {
             __v
         } else {
-            "なし"
+            "なし".to_string()
         }
     };
-    let mut description = (if (notice).is_some() {
-        format!("{}\n\n", notice)
-    } else {
-        ""
-    }) + format!(
-        "状態: **{}**\n",
-        if __truthy(
-            &(settings)
-                .get("enabled")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-                .clone()
-        ) {
-            "オン"
-        } else {
-            "オフ"
-        }
-    ) + format!("パネル設置先: {}\n", channel)
-        + format!("設営タイプ: **{}**\n", mode)
-        + format!(
-            "チャンネルカテゴリ: {}\n",
-            if (settings)
-                .get("mode")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
-                .clone()
-                .as_str()
-                == Some(TICKET_MODE_CHANNEL)
-            {
-                category
-            } else {
-                "不要"
-            }
-        )
-        + format!("閲覧ロール: {}\n", viewer_roles)
-        + format!("操作ロール: {}\n", operator_roles)
-        + format!(
-            "自動削除: **{}**\n",
-            __data_TICKET_DELETE_LABELS()
-                .get(
-                    &(settings)
-                        .get("delete_after")
-                        .unwrap_or_else(|| __xlate_raise(
-                            "KeyError",
-                            format!("'{}'", "delete_after")
-                        ))
-                        .clone()
-                )
-                .unwrap_or_else(|| __xlate_raise(
-                    "KeyError",
+    let mut description = format!(
+        "{}{}",
+        format!(
+            "{}{}",
+            format!(
+                "{}{}",
+                format!(
+                    "{}{}",
                     format!(
-                        "{:?}",
-                        (settings)
-                            .get("delete_after")
-                            .unwrap_or_else(|| __xlate_raise(
-                                "KeyError",
-                                format!("'{}'", "delete_after")
-                            ))
-                            .clone()
+                        "{}{}",
+                        format!(
+                            "{}{}",
+                            format!(
+                                "{}{}",
+                                format!(
+                                    "{}{}",
+                                    format!(
+                                        "{}{}",
+                                        format!(
+                                            "{}{}",
+                                            format!(
+                                                "{}{}",
+                                                if (notice).is_some() {
+                                                    format!("{}\n\n", notice)
+                                                } else {
+                                                    "".to_string()
+                                                },
+                                                format!(
+                                                    "状態: **{}**\n",
+                                                    if __truthy(
+                                                        &((settings)
+                                                            .get("enabled")
+                                                            .unwrap_or_else(|| __xlate_raise(
+                                                                "KeyError",
+                                                                format!("'{}'", "enabled")
+                                                            ))
+                                                            .clone())
+                                                    ) {
+                                                        "オン"
+                                                    } else {
+                                                        "オフ"
+                                                    }
+                                                )
+                                            ),
+                                            format!("パネル設置先: {}\n", channel)
+                                        ),
+                                        format!("設営タイプ: **{}**\n", mode)
+                                    ),
+                                    format!(
+                                        "チャンネルカテゴリ: {}\n",
+                                        if (settings)
+                                            .get("mode")
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("'{}'", "mode")
+                                            ))
+                                            .clone()
+                                            .as_str()
+                                            == Some(TICKET_MODE_CHANNEL)
+                                        {
+                                            category
+                                        } else {
+                                            "不要".to_string()
+                                        }
+                                    )
+                                ),
+                                format!("閲覧ロール: {}\n", viewer_roles)
+                            ),
+                            format!("操作ロール: {}\n", operator_roles)
+                        ),
+                        format!(
+                            "自動削除: **{}**\n",
+                            __data_TICKET_DELETE_LABELS()
+                                .get(
+                                    &(settings)
+                                        .get("delete_after")
+                                        .unwrap_or_else(|| __xlate_raise(
+                                            "KeyError",
+                                            format!("'{}'", "delete_after")
+                                        ))
+                                        .clone()
+                                )
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!(
+                                        "{:?}",
+                                        (settings)
+                                            .get("delete_after")
+                                            .unwrap_or_else(|| __xlate_raise(
+                                                "KeyError",
+                                                format!("'{}'", "delete_after")
+                                            ))
+                                            .clone()
+                                    )
+                                ))
+                                .clone()
+                        )
+                    ),
+                    format!(
+                        "作成者のルーム操作: **{}**\n",
+                        if __truthy(
+                            &((settings)
+                                .get("user_manage")
+                                .unwrap_or_else(|| __xlate_raise(
+                                    "KeyError",
+                                    format!("'{}'", "user_manage")
+                                ))
+                                .clone())
+                        ) {
+                            "許可"
+                        } else {
+                            "禁止"
+                        }
                     )
-                ))
-                .clone()
-        )
-        + format!(
-            "作成者のルーム操作: **{}**\n",
-            if __truthy(
-                &(settings)
-                    .get("user_manage")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_manage")))
-                    .clone()
-            ) {
-                "許可"
-            } else {
-                "禁止"
-            }
-        )
-        + format!("種別: {}\n", {
-            let __v = ({
-                let __v = (__get(&settings, "types")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    vec![]
-                }
-            }
-            .into_iter()
-            .map(|item| item["name"])
-            .join(", "))
-            .clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                "なし"
-            }
-        })
-        + format!("記録の保存先: {}\n\n", transcript)
-        + "チケット作成者には必ず閲覧・発言権限が付与されます。";
+                ),
+                format!("種別: {}\n", {
+                    let __v = ({
+                        let __v = ({
+                            let __v = (__get(&settings, "types")).clone();
+                            if __truthy(&__v) {
+                                (__v).clone()
+                            } else {
+                                serde_json::to_value(&(vec![])).unwrap()
+                            }
+                        });
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .map(|item| {
+                        (item)
+                            .get("name")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                            .clone()
+                    })
+                    .join(", "))
+                    .clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        "なし".to_string()
+                    }
+                })
+            ),
+            format!("記録の保存先: {}\n\n", transcript)
+        ),
+        "チケット作成者には必ず閲覧・発言権限が付与されます。"
+    );
     __XlateEmbed::new(
         Some("チケットツールの設定".to_string()),
-        Some(format!("{}", description)),
+        Some(description),
         None,
         Some(16777215),
         None,
@@ -5421,7 +5536,7 @@ impl TicketSettingsView {
     }
     // UNIMPLEMENTED: function `can_manage` has unannotated parameter(s): interaction (core/support/ticket/cog.py:323:4)
     pub fn embed(&self) -> __XlateEmbed {
-        _ticket_embed(&self.settings, self.notice)
+        _ticket_embed(&(self.settings), self.notice)
     }
     // UNIMPLEMENTED: function `save_and_refresh` has unannotated parameter(s): interaction (core/support/ticket/cog.py:329:4)
 }
@@ -5584,9 +5699,9 @@ impl TicketTypesModal {
                 &format_ticket_types({
                     let __v = (__get(&parent.settings, "types")).clone();
                     if __truthy(&__v) {
-                        __v
+                        (__v).clone()
                     } else {
-                        vec![]
+                        serde_json::to_value(&(vec![])).unwrap()
                     }
                 }),
                 None,
@@ -5969,7 +6084,7 @@ impl TicketAdvancedSettingsView {
         self.__base.get_id()
     }
     pub fn embed(&self) -> __XlateEmbed {
-        _ticket_embed(&self.settings, "詳細設定")
+        _ticket_embed(&(self.settings), Some("詳細設定".to_string()))
     }
     // UNIMPLEMENTED: function `save_and_refresh` has unannotated parameter(s): interaction (core/support/ticket/cog.py:421:4)
 }

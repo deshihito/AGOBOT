@@ -2738,7 +2738,7 @@ impl InsiderGameTest {
     pub fn test_question_limit_ends_game(&mut self) {
         let mut g = InsiderGame::new(
             vec![10, 20, 30, 40],
-            "ねこ",
+            Some("ねこ".to_string()),
             Some(__XlateRandom::new_seeded(2)),
             3,
         );

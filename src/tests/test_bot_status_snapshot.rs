@@ -3094,22 +3094,16 @@ impl CollectSnapshotTest {
         let mut bot = FakeBot::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(
-                        &(FakeGuild::new(
-                            serde_json::to_value(&(111111111111111111)).unwrap(),
-                            serde_json::to_value(&("ひみつのサーバーA")).unwrap(),
-                            serde_json::to_value(&(100)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
-                    serde_json::to_value(
-                        &(FakeGuild::new(
-                            serde_json::to_value(&(222222222222222222)).unwrap(),
-                            serde_json::to_value(&("ひみつのサーバーB")).unwrap(),
-                            serde_json::to_value(&(250)).unwrap(),
-                        )),
-                    )
-                    .unwrap(),
+                    FakeGuild::new(
+                        serde_json::to_value(&(111111111111111111)).unwrap(),
+                        serde_json::to_value(&("ひみつのサーバーA")).unwrap(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ),
+                    FakeGuild::new(
+                        serde_json::to_value(&(222222222222222222)).unwrap(),
+                        serde_json::to_value(&("ひみつのサーバーB")).unwrap(),
+                        serde_json::to_value(&(250)).unwrap(),
+                    ),
                 ]),
             )
             .unwrap(),
@@ -3165,8 +3159,7 @@ impl CollectSnapshotTest {
             }
         }
         let mut bot = FakeBot::new(
-            serde_json::to_value(&(vec![serde_json::to_value(&(NoCountGuild())).unwrap()]))
-                .unwrap(),
+            serde_json::to_value(&(vec![NoCountGuild()])).unwrap(),
             serde_json::to_value(&(0.1)).unwrap(),
         );
         let mut snapshot = collect_snapshot(bot);
@@ -3191,7 +3184,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

@@ -2589,7 +2589,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_polls.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2729,8 +2729,8 @@ pub fn entry(overrides: HashMap<String, Value>) -> Value {
                 ("options").to_string(),
                 serde_json::to_value(
                     &(vec![
-                        serde_json::to_value(&("ラーメン")).unwrap(),
-                        serde_json::to_value(&("カレー")).unwrap(),
+                        serde_json::Value::String(("ラーメン").to_string()),
+                        serde_json::Value::String(("カレー").to_string()),
                     ]),
                 )
                 .unwrap(),
@@ -2757,7 +2757,17 @@ pub fn entry(overrides: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    data.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (data)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     data
 }
 
@@ -2775,7 +2785,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

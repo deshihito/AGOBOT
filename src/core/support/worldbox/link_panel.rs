@@ -146,7 +146,7 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 pub use crate::core::support::panel_v2::as_panel_v2;
 // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2 (core/support/worldbox/link_panel.py:29:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/worldbox/link_panel.py:30:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::worldbox::link::build_link_status_fields;
 pub use crate::core::support::worldbox::link::build_union_settings_record;

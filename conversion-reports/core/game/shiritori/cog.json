@@ -2,16 +2,10 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 405,
+ "total": 402,
  "full": 359,
- "partial": 17,
+ "partial": 19,
  "unsupported": [
-  {
-   "src": "core/game/shiritori/cog.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
   {
    "src": "core/game/shiritori/cog.py:24:0",
    "node": "Import",
@@ -31,34 +25,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/shiritori/cog.py:70:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:77:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "core/game/shiritori/cog.py:77:13",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `translate` has no rule"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:90:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:91:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `unicodedata.normalize` has no rule"
   },
   {
    "src": "core/game/shiritori/cog.py:102:0",
@@ -201,6 +171,12 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/shiritori/cog.py:22:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/shiritori/cog.py:33:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -211,6 +187,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:91:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:90:11",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "unicode-normalization crate tables may differ from CPython's Unicode version"
   },
   {
    "src": "core/game/shiritori/cog.py:119:0",
@@ -276,6 +264,7 @@
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

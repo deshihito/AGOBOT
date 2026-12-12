@@ -2384,7 +2384,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/stats.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): channel_permission_check, required_field (core/support/server_assist/features/stats.py:13:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -2406,18 +2407,16 @@ pub const RATE_LIMIT_BLOCK_SECONDS: i64 = 3600;
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     fn channel_id(name: String) -> Option<i64> {
-        as_int(__get(&raw, name))
+        as_int(__get(&raw, &name))
     }
     serde_json::Value::Object(
         vec![
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2539,10 +2538,10 @@ pub async fn _record_renames(guild_id: i64, renames: HashMap<i64, f64>, now: f64
 
 pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
@@ -2551,11 +2550,24 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut counts = _counts(guild);
-    let mut labels = HashMap::from([
-        ("member".to_string(), "メンバー"),
-        ("online".to_string(), "オンライン"),
-        ("boost".to_string(), "ブースト"),
-    ]);
+    let mut labels = serde_json::Value::Object(
+        vec![
+            (
+                ("member").to_string(),
+                serde_json::to_value(&("メンバー")).unwrap(),
+            ),
+            (
+                ("online").to_string(),
+                serde_json::to_value(&("オンライン")).unwrap(),
+            ),
+            (
+                ("boost").to_string(),
+                serde_json::to_value(&("ブースト")).unwrap(),
+            ),
+        ]
+        .into_iter()
+        .collect(),
+    );
     let mut renames = if {
         let _ = &guild_id;
         false
@@ -2569,8 +2581,8 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         .unwrap()
         .as_secs_f64();
     for (key, label) in labels.as_object().unwrap().iter() {
-        let mut channel_id = __get(&current, format!("{}_channel_id", key));
-        let mut channel = if __truthy(&channel_id) {
+        let mut channel_id = __get(&current, &format!("{}_channel_id", key));
+        let mut channel = if __truthy(&(channel_id)) {
             guild.get_channel(channel_id)
         } else {
             ()
@@ -2620,12 +2632,17 @@ pub async fn _runner(cog: &Value) {
         {
             let mut current = settings(guild.id);
             if __truthy(
-                &(current)
+                &((current)
                     .get("enabled")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-                    .clone(),
+                    .clone()),
             ) {
-                (update_stats(guild, &current, false)).await;
+                (update_stats(
+                    &(serde_json::to_value(&(guild)).unwrap()),
+                    &(current),
+                    false,
+                ))
+                .await;
             }
         }
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;

@@ -1990,10 +1990,10 @@ impl FakeResponse {
         false
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
-        self.calls.push(("edit_message", kwargs));
+        self.calls.push(("edit_message".to_string(), kwargs));
     }
     pub async fn send_message(&mut self, kwargs: HashMap<String, Value>) {
-        self.calls.push(("send_message", kwargs));
+        self.calls.push(("send_message".to_string(), kwargs));
     }
 }
 

@@ -2522,7 +2522,7 @@ impl SabachaDetectionTest {
             "x",
             "voted",
             ((
-                "次回",
+                "次回".to_string(),
                 format!("<t:{}:R> に投票できます", (due.timestamp() as i64)),
             ),),
             123,
@@ -2535,16 +2535,13 @@ impl SabachaDetectionTest {
         let mut embeds = vec![__XlateNamespace::new(vec![(
             "fields".to_string(),
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(__XlateNamespace::new(vec![
-                        ("name".to_string(), serde_json::to_value(&("次回")).unwrap()),
-                        (
-                            "value".to_string(),
-                            serde_json::to_value(&("2026/10/13 19:00 に投票可能")).unwrap(),
-                        ),
-                    ])),
-                )
-                .unwrap()]),
+                &(vec![__XlateNamespace::new(vec![
+                    ("name".to_string(), serde_json::to_value(&("次回")).unwrap()),
+                    (
+                        "value".to_string(),
+                        serde_json::to_value(&("2026/10/13 19:00 に投票可能")).unwrap(),
+                    ),
+                ])]),
             )
             .unwrap(),
         )])];
@@ -2556,32 +2553,26 @@ impl SabachaDetectionTest {
         let mut past = vec![__XlateNamespace::new(vec![(
             "fields".to_string(),
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(__XlateNamespace::new(vec![
-                        ("name".to_string(), serde_json::to_value(&("n")).unwrap()),
-                        (
-                            "value".to_string(),
-                            serde_json::to_value(&("2020/01/01 00:00")).unwrap(),
-                        ),
-                    ])),
-                )
-                .unwrap()]),
+                &(vec![__XlateNamespace::new(vec![
+                    ("name".to_string(), serde_json::to_value(&("n")).unwrap()),
+                    (
+                        "value".to_string(),
+                        serde_json::to_value(&("2020/01/01 00:00")).unwrap(),
+                    ),
+                ])]),
             )
             .unwrap(),
         )])];
         let mut far = vec![__XlateNamespace::new(vec![(
             "fields".to_string(),
             serde_json::to_value(
-                &(vec![serde_json::to_value(
-                    &(__XlateNamespace::new(vec![
-                        ("name".to_string(), serde_json::to_value(&("n")).unwrap()),
-                        (
-                            "value".to_string(),
-                            serde_json::to_value(&("2030/01/01 00:00")).unwrap(),
-                        ),
-                    ])),
-                )
-                .unwrap()]),
+                &(vec![__XlateNamespace::new(vec![
+                    ("name".to_string(), serde_json::to_value(&("n")).unwrap()),
+                    (
+                        "value".to_string(),
+                        serde_json::to_value(&("2030/01/01 00:00")).unwrap(),
+                    ),
+                ])]),
             )
             .unwrap(),
         )])];

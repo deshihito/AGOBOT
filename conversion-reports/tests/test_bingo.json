@@ -2,8 +2,8 @@
  "source": "tests/test_bingo.py",
  "from": "python",
  "to": "rust",
- "total": 479,
- "full": 412,
+ "total": 477,
+ "full": 411,
  "partial": 17,
  "unsupported": [
   {
@@ -290,12 +290,6 @@
   },
   {
    "src": "tests/test_bingo.py:173:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_bingo.py:174:44",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

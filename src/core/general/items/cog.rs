@@ -3203,10 +3203,10 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
     let mut consumables: Vec<PanelRow> = vec![];
     for (item_id, definition) in items_core.ITEM_DEFS.as_object().unwrap().iter() {
         if !(__truthy(
-            &(definition)
+            &((definition)
                 .get("purchasable")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
-                .clone(),
+                .clone()),
         )) {
             continue;
         }
@@ -3227,9 +3227,9 @@ pub fn _shop_rows() -> (Vec<PanelRow>, Vec<PanelRow>) {
                         .clone()
                 )
             ));
-            consumables.push(PanelRow::new(__str_of(&(definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, None));
+            consumables.push(PanelRow::new(__str_of(&((definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, { None }));
         } else {
-            plain.push(PanelRow::new(__str_of(&(definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, None));
+            plain.push(PanelRow::new(__str_of(&((definition).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), sub, { None }));
         }
     }
     (plain, consumables)
@@ -3248,10 +3248,10 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
     if action.as_str() == "buy" {
         for (item_id, definition) in items_core.ITEM_DEFS.as_object().unwrap().iter() {
             if !(__truthy(
-                &(definition)
+                &((definition)
                     .get("purchasable")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
-                    .clone(),
+                    .clone()),
             )) {
                 continue;
             }
@@ -3270,7 +3270,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
             let mut definition = {
                 let __v = (__get(&items_core.ITEM_DEFS, item_id)).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
                     serde_json::Value::Object(vec![].into_iter().collect())
                 }
@@ -3278,7 +3278,7 @@ pub fn _item_pick_options(cog: ItemsCog, user_id: i64, action: String) -> Vec<__
             let mut suffix = if action.as_str() == "sell" {
                 format!("（売却 {} AGO）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))
             } else {
-                ""
+                "".to_string()
             };
             options.push(__XlateSelectOption::new(
                 format!("{} ×{}{}", _item_name(item_id), count, suffix),

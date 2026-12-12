@@ -3865,9 +3865,10 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
                 ("zero_ratio").to_string(),
                 serde_json::to_value(
                     &(if (count != 0) {
-                        __truediv((zero_count as f64), (count as f64))
+                        serde_json::to_value(&(__truediv((zero_count as f64), (count as f64))))
+                            .unwrap()
                     } else {
-                        0.0
+                        serde_json::to_value(&(0.0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -3880,9 +3881,9 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
                 ("mean").to_string(),
                 serde_json::to_value(
                     &(if (count != 0) {
-                        __truediv((total as f64), (count as f64))
+                        serde_json::to_value(&(__truediv((total as f64), (count as f64)))).unwrap()
                     } else {
-                        0.0
+                        serde_json::to_value(&(0.0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -3903,9 +3904,9 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
                 ("max").to_string(),
                 serde_json::to_value(
                     &(if !(ordered).is_empty() {
-                        __xlate_index(&ordered, -1 as i64)
+                        serde_json::to_value(&(__xlate_index(&ordered, -1 as i64))).unwrap()
                     } else {
-                        0
+                        serde_json::to_value(&(0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -3914,9 +3915,9 @@ pub fn compute_distribution(values: Vec<i64>) -> Value {
                 ("top10_share").to_string(),
                 serde_json::to_value(
                     &(if (total != 0) {
-                        __truediv((top10 as f64), (total as f64))
+                        serde_json::to_value(&(__truediv((top10 as f64), (total as f64)))).unwrap()
                     } else {
-                        0.0
+                        serde_json::to_value(&(0.0)).unwrap()
                     }),
                 )
                 .unwrap(),
@@ -3931,20 +3932,20 @@ pub fn suggest_constants(balance_dist: &Value, token_holders: i64) -> Value {
     let mut total = ({
         let __v = (__get(&balance_dist, "total")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut p90 = ({
         let __v = (__get(&balance_dist, "p90")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
-    serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((((p90 as f64) * 0.2 as i64), ((p90 as f64) * 0.3 as i64)))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&((token_holders as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
+    serde_json::Value::Object(vec![(("pool_seed_ago_cap").to_string(), serde_json::to_value(&(std::cmp::min(1000000, __floordiv(total, 10)))).unwrap()), (("starter_coins_guide").to_string(), serde_json::to_value(&(1400 + 3000)).unwrap()), (("clan_create_cost_range").to_string(), serde_json::to_value(&((serde_json::to_value(&(((p90 as f64) * 0.2 as i64))).unwrap(), serde_json::to_value(&(((p90 as f64) * 0.3 as i64))).unwrap()))).unwrap()), (("token_holders").to_string(), serde_json::to_value(&((token_holders as i64))).unwrap()), (("note").to_string(), serde_json::to_value(&("ガチャ単発の確定には中央値ユーザーの日次獲得額の実測が別途必要（このツールでは残高分布のみを測る）。")).unwrap())].into_iter().collect())
 }
 
 pub fn fetch_balances() -> Vec<i64> {
@@ -4020,7 +4021,7 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
         .map(|amount| (*amount as i64))
         .collect::<Vec<_>>();
     let mut token_dist = compute_distribution(token_values);
-    let mut suggestions = suggest_constants(&dist, ((tokens).len() as i64));
+    let mut suggestions = suggest_constants(&(dist), ((tokens).len() as i64));
     println!("{}", "=== コイン残高の分布 ===");
     println!("総ユーザー数: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     println!("総残高: {} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
@@ -4032,10 +4033,10 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
     println!("{}", "=== トークン保有の分布 ===");
     println!("保有者数: {}", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     if __truthy(
-        &(token_dist)
+        &((token_dist)
             .get("users")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))
-            .clone(),
+            .clone()),
     ) {
         println!("中央値: {} AGA / 最大: {} AGA", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"), todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"));
     }
@@ -4066,13 +4067,13 @@ pub fn __py_main(argv: Option<Vec<String>>) -> i64 {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();
             };
         }
-        std::process::exit((__py_main(None)) as i32);
+        std::process::exit((__py_main({ None })) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

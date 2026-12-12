@@ -780,7 +780,7 @@ pub fn _default_path() -> PathBuf {
 
 #[derive(Debug)]
 pub struct DailyBonusStore {
-    pub path: Option<Value>,
+    pub path: PathBuf,
     pub _lock: Option<Value>,
     pub _state: Value,
     pub _dirty: bool,
@@ -790,26 +790,21 @@ pub struct DailyBonusStore {
 impl DailyBonusStore {
     pub fn new(path: Option<PathBuf>) -> Self {
         let mut __this = Self {
-            path: None,
+            path: std::path::PathBuf::new(),
             _lock: None,
             _state: serde_json::Value::Null,
             _dirty: false,
             _events_since_flush: 0i64,
             _last_flush: 0.0f64,
         };
-        __this.path = Some(
-            serde_json::to_value(
-                &({
-                    let __v = (path).clone();
-                    if __v.is_some() {
-                        __v
-                    } else {
-                        _default_path()
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        __this.path = {
+            let __v = (path).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                _default_path()
+            }
+        };
         __this._lock = Some(serde_json::to_value(&(threading.RLock())).unwrap());
         __this._state = __this._load();
         __this._dirty = false;
@@ -910,14 +905,14 @@ impl DailyBonusStore {
         }
     }
     pub fn _day(now: Option<__XlateDatetime>) -> String {
-        now = {
+        now = Some({
             let __v = (now).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 __XlateDatetime::now(Some(JST))
             }
-        };
+        });
         now.astimezone(JST).date().isoformat()
     }
     pub fn claimed_today(&mut self, user_id: String, now: Option<__XlateDatetime>) -> bool {
@@ -954,7 +949,7 @@ pub fn shared_store() -> DailyBonusStore {
         }
         __lock_5.release();
     }
-    __global__SHARED_STORE().lock().unwrap().clone().unwrap()
+    (__global__SHARED_STORE().lock().unwrap().clone()).unwrap()
 }
 
 fn main() {}

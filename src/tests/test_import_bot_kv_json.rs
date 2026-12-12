@@ -2625,7 +2625,7 @@ impl ImportBotKVTest {
     }
     pub fn test_snapshot_parses_namespaces_and_pending_journal(&mut self) {
         let (mut normal, mut pending) =
-            crate::tools::import_bot_kv_json::read_snapshot(&self.snapshot);
+            crate::tools::import_bot_kv_json::read_snapshot(&(self.snapshot));
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (normal)
@@ -2705,8 +2705,13 @@ impl ImportBotKVTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (sql.into_iter()
-                    .any(|statement| *statement.startswith(("INSERT", "UPDATE", "DELETE")))),
+                (sql.into_iter().any(|statement| {
+                    *statement.startswith((
+                        "INSERT".to_string(),
+                        "UPDATE".to_string(),
+                        "DELETE".to_string(),
+                    ))
+                })),
             ),
             self.__base.long_message,
             None,
@@ -2721,7 +2726,11 @@ impl ImportBotKVTest {
             .iter()
             .filter_map(|__comp_item| {
                 let (statement, _params) = __comp_item.clone();
-                if statement.lstrip().upper().startswith(("INSERT", "DELETE")) {
+                if statement
+                    .lstrip()
+                    .upper()
+                    .startswith(("INSERT".to_string(), "DELETE".to_string()))
+                {
                     Some(statement)
                 } else {
                     None

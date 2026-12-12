@@ -4,8 +4,6 @@ use std::collections::HashSet;
 
 use std::path::PathBuf;
 
-use serde_json::Value;
-
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -2526,7 +2524,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general.exp` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_levelup_card.py:14:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
@@ -2599,14 +2597,22 @@ impl LevelupCardThemeTest {
 pub struct LevelupCardPrefsTest {
     pub __base: __XlateTestCase,
     pub tmp: __XlateTempDir,
-    pub store: Option<Value>,
+    pub store: KVStore,
 }
 impl LevelupCardPrefsTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
             tmp: __XlateTempDir::new(None, None, None, true, true),
-            store: None,
+            store: crate::core::support::storage::KVStore::new(
+                String::new(),
+                serde_json::Value::Null,
+                None,
+                0.0f64,
+                0.0f64,
+                0.0f64,
+                false,
+            ),
         };
         __this
     }
@@ -2694,7 +2700,7 @@ impl LevelupCardPrefsTest {
     pub fn setUp(&mut self) {
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.store = Some(serde_json::to_value(&(KVStore("levelup_card_prefs"))).unwrap());
+        self.store = KVStore::new("levelup_card_prefs".to_string());
         levelup_card.set_store_for_tests(self.store);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
@@ -2792,28 +2798,28 @@ impl LevelupCardRenderThemeTest {
     pub fn test_render_uses_theme_palette(&mut self) {
         use crate::core::general::exp::levelup::render_levelup_card;
         let mut default_png = render_levelup_card(
-            None,
+            { None },
             "aoi".to_string(),
             4,
             5,
             1,
-            None,
+            { None },
             "default".to_string(),
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         let mut midnight_png = render_levelup_card(
-            None,
+            { None },
             "aoi".to_string(),
             4,
             5,
             1,
-            None,
+            { None },
             "midnight".to_string(),
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((default_png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2837,31 +2843,31 @@ impl LevelupCardRenderThemeTest {
         __xlate_assert_eq(
             __XlatePyVal::Bytes(
                 (render_levelup_card(
-                    None,
+                    { None },
                     "aoi".to_string(),
                     4,
                     5,
                     1,
-                    None,
+                    { None },
                     "bogus".to_string(),
-                    None,
-                    None,
-                    None,
+                    { None },
+                    { None },
+                    { None },
                 ))
                 .clone(),
             ),
             __XlatePyVal::Bytes(
                 (render_levelup_card(
-                    None,
+                    { None },
                     "aoi".to_string(),
                     4,
                     5,
                     1,
-                    None,
+                    { None },
                     "default".to_string(),
-                    None,
-                    None,
-                    None,
+                    { None },
+                    { None },
+                    { None },
                 ))
                 .clone(),
             ),
@@ -2955,24 +2961,24 @@ impl LevelupCardXpBarTest {
     pub fn test_render_with_xp_bar(&mut self) {
         use crate::core::general::exp::levelup::render_levelup_card;
         let mut plain = render_levelup_card(
-            None,
+            { None },
             "aoi".to_string(),
             8,
             9,
             1,
-            None,
+            { None },
             "default".to_string(),
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         );
         let mut barred = render_levelup_card(
-            None,
+            { None },
             "aoi".to_string(),
             8,
             9,
             1,
-            None,
+            { None },
             "default".to_string(),
             Some(0.25),
             Some(120),
@@ -3004,7 +3010,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

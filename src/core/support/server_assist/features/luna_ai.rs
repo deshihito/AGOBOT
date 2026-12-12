@@ -57,6 +57,14 @@ fn __str_of(v: &serde_json::Value) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -4330,7 +4338,7 @@ pub use crate::core::support::server_assist::Feature;
 pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton (core/support/server_assist/features/luna_ai.py:53:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -4454,10 +4462,16 @@ pub fn provider_name() -> String {
         .trim()
         .to_string()
         .to_lowercase();
-    if ("deepai", "deepaicode", "deepai_code").contains(&raw) {
+    if (
+        "deepai".to_string(),
+        "deepaicode".to_string(),
+        "deepai_code".to_string(),
+    )
+        .contains(&raw)
+    {
         return "deepai".to_string();
     }
-    if ("kiosapi", "sarashina").contains(&raw) {
+    if ("kiosapi".to_string(), "sarashina".to_string()).contains(&raw) {
         return raw;
     }
     DEFAULT_PROVIDER.to_string()
@@ -4599,7 +4613,7 @@ pub fn _sarashina_api_keys() -> Vec<String> {
             continue;
         }
         let mut key = candidate.strip();
-        if key && !keys.contains(&key) {
+        if key && !keys.contains(&(key)) {
             keys.push(key);
         }
     }
@@ -4707,12 +4721,12 @@ pub async fn _sarashina_chat_stream(messages: Vec<Value>, max_tokens: i64, model
     let mut payload = _sarashina_payload(messages, max_tokens, {
         let __v = (model).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             model_name()
         }
     });
-    let mut last_error: Option<SarashinaHTTPError> = None;
+    let mut last_error: Option<SarashinaHTTPError> = { None };
     for (pos, (index, key)) in order
         .iter()
         .cloned()
@@ -4767,14 +4781,18 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
     let mut entry = ();
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/features/luna_ai.py:453:4)
     let mut bare = {
-        let __v = (model).clone();
-        if !__v.is_empty() {
-            __v
-        } else {
-            ""
-        }
-    }
-    .removeprefix(crate::core::general::ai::ai_deepai_code::PREFIX);
+        let __s = &{
+            let __v = (model).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "".to_string()
+            }
+        };
+        __s.strip_prefix(&crate::core::general::ai::ai_deepai_code::PREFIX)
+            .unwrap_or(__s)
+            .to_string()
+    };
     entry = models
         .into_iter()
         .filter(|m| m.get("id") == bare)
@@ -4782,14 +4800,21 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
         .into_iter()
         .next()
         .unwrap_or(());
-    _deepai_budget_from_catalog(entry, messages, max_tokens)
+    _deepai_budget_from_catalog(
+        {
+            let _ = (entry);
+            None
+        },
+        messages,
+        max_tokens,
+    )
 }
 
 pub async fn _deepai_chat_stream(messages: Vec<Value>, max_tokens: i64, model: Option<String>) {
     let mut resolved_model = {
         let __v = (model).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             model_name()
         }
@@ -4821,15 +4846,19 @@ pub async fn _chat_text(
     }
     let mut parts: Vec<String> = vec![];
     let mut started = __xlate_monotonic();
-    let mut first_token_at: Option<f64> = None;
+    let mut first_token_at: Option<f64> = { None };
     // UNIMPLEMENTED: statement AsyncFor is not supported in v1 (core/support/server_assist/features/luna_ai.py:507:4)
     let mut finished = __xlate_monotonic();
     let mut ttft = if first_token_at.is_some() {
         first_token_at - started
     } else {
-        finished - started
+        Some(finished - started)
     };
-    (parts.join("").trim().to_string(), ttft, finished - started)
+    (
+        parts.join("").trim().to_string(),
+        (ttft).unwrap(),
+        finished - started,
+    )
 }
 
 pub fn validate_custom(
@@ -4837,86 +4866,93 @@ pub fn validate_custom(
     persona: &Value,
     icon_url: &Value,
 ) -> (Option<Value>, Option<String>) {
-    name = format!("{}", {
+    name = __str_of(&{
         let __v = (name).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
     .to_string();
-    persona = format!("{}", {
+    persona = __str_of(&{
         let __v = (persona).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
     .to_string();
-    icon_url = format!("{}", {
+    icon_url = __str_of(&{
         let __v = (icon_url).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
     .to_string();
-    if !(!(name).is_empty()) {
-        return (None, "名前を入力してください。");
+    if !(__truthy(&(name))) {
+        return ({ None }, Some("名前を入力してください。".to_string()));
     }
-    if ((name).chars().count() as i64) > CUSTOM_NAME_MAX_CHARS {
+    if __len(&name) > CUSTOM_NAME_MAX_CHARS {
         return (
-            None,
-            format!("名前は{}文字以内にしてください。", CUSTOM_NAME_MAX_CHARS),
+            { None },
+            Some(format!(
+                "名前は{}文字以内にしてください。",
+                CUSTOM_NAME_MAX_CHARS
+            )),
         );
     }
-    let mut lowered = name.to_lowercase();
+    let mut lowered = name.lower();
     if {
         let __t = (FORBIDDEN_NAME_WORDS);
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     }
-    .any(|word| lowered.contains(*word))
+    .any(|word| lowered.contains(&*word))
     {
         return (
-            None,
-            "名前に「discord」「clyde」は使用できません（Discordの制限）。",
+            { None },
+            Some("名前に「discord」「clyde」は使用できません（Discordの制限）。".to_string()),
         );
     }
-    if !(!(persona).is_empty()) {
-        return (None, "人格テキストを入力してください。");
-    }
-    if ((persona).chars().count() as i64) > CUSTOM_PERSONA_MAX_CHARS {
+    if !(__truthy(&(persona))) {
         return (
-            None,
-            format!(
+            { None },
+            Some("人格テキストを入力してください。".to_string()),
+        );
+    }
+    if __len(&persona) > CUSTOM_PERSONA_MAX_CHARS {
+        return (
+            { None },
+            Some(format!(
                 "人格テキストは{}文字以内にしてください。",
                 CUSTOM_PERSONA_MAX_CHARS
-            ),
+            )),
         );
     }
-    if !(icon_url).is_empty() {
-        if ((icon_url).chars().count() as i64) > CUSTOM_ICON_URL_MAX_CHARS
-            || !(icon_url.starts_with(&"https://") || icon_url.starts_with(&"http://"))
+    if __truthy(&(icon_url)) {
+        if __len(&icon_url) > CUSTOM_ICON_URL_MAX_CHARS
+            || !(icon_url.startswith(("https://".to_string(), "http://".to_string())))
         {
-            return (
-                None,
-                "アイコンURLは http(s):// から始まるURLにしてください（空欄なら既定アイコン）。",
-            );
+            return ({ None }, Some(("アイコンURLは http(s):// から始まるURLにしてください（空欄なら既定アイコン）。").to_string()));
         }
     }
     (
-        HashMap::from([
-            ("name".to_string(), name),
-            ("persona".to_string(), persona),
-            ("icon_url".to_string(), icon_url),
-        ]),
-        None,
+        Some(serde_json::Value::Object(
+            vec![
+                (("name").to_string(), (name).clone()),
+                (("persona").to_string(), (persona).clone()),
+                (("icon_url").to_string(), (icon_url).clone()),
+            ]
+            .into_iter()
+            .collect(),
+        )),
+        { None },
     )
 }
 
@@ -4931,7 +4967,7 @@ pub const PERSONA_KEY_LEGACY: &str = "custom-legacy";
 
 pub fn _normalize_custom(raw: &Value) -> Option<Value> {
     if !(raw.is_object()) {
-        return None;
+        return { None };
     }
     let (mut cleaned, mut error) = validate_custom(
         __get(&raw, "name"),
@@ -4939,7 +4975,7 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
         __get(&raw, "icon_url"),
     );
     if error.is_some() || cleaned.is_none() {
-        return None;
+        return { None };
     }
     let mut persona_id = __get(&raw, "id");
     if {
@@ -4994,7 +5030,7 @@ pub fn roll_reply(probability: &Value, rng: &Value) -> bool {
     if percent >= 100 {
         return true;
     }
-    let mut draw = (__truthy(&rng) || random.random)();
+    let mut draw = (__truthy(&(rng)) || random.random)();
     draw * 100 < percent
 }
 
@@ -5002,28 +5038,30 @@ pub fn normalize_settings(raw: &Value) -> Value {
     if !(raw.is_object()) {
         raw = serde_json::Value::Object(vec![].into_iter().collect());
     }
-    let mut channel_id: Option<i64> = None;
+    let mut channel_id: Option<i64> = { None };
     let mut raw_channel = __get(&raw, "channel_id");
-    if {
-        let __v = (raw_channel.is_none()).clone();
-        if __v {
-            {
-                let __v = (__get(&raw, "channel_ids").is_array()).clone();
-                if __v {
-                    (raw)
-                        .get("channel_ids")
-                        .unwrap_or_else(|| {
-                            __xlate_raise("KeyError", format!("'{}'", "channel_ids"))
-                        })
-                        .clone()
-                } else {
-                    __v
+    if __truthy(
+        &({
+            let __v = (raw_channel.is_none()).clone();
+            if __v {
+                {
+                    let __v = (__get(&raw, "channel_ids").is_array()).clone();
+                    if __v {
+                        (raw)
+                            .get("channel_ids")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "channel_ids"))
+                            })
+                            .clone()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
                 }
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
             }
-        } else {
-            __v
-        }
-    } {
+        }),
+    ) {
         raw_channel = ((raw)
             .get("channel_ids")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_ids")))
@@ -5040,7 +5078,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
                 let mut parsed = (raw_channel as i64);
                 if parsed > 0 {
-                    channel_id = parsed;
+                    channel_id = Some(parsed);
                 }
                 None
             }));
@@ -5057,7 +5095,10 @@ pub fn normalize_settings(raw: &Value) -> Value {
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Value> {
-                                channel_id = ();
+                                channel_id = {
+                                    let _ = (());
+                                    None
+                                };
                                 None
                             },
                         ));
@@ -5089,11 +5130,9 @@ pub fn normalize_settings(raw: &Value) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -5108,11 +5147,13 @@ pub fn normalize_settings(raw: &Value) -> Value {
             (
                 ("reply_probability").to_string(),
                 serde_json::to_value(
-                    &(_normalize_probability(&__get_or(
-                        &raw,
-                        "reply_probability",
-                        serde_json::to_value(&(100)).unwrap(),
-                    ))),
+                    &(_normalize_probability(
+                        &(__get_or(
+                            &raw,
+                            "reply_probability",
+                            serde_json::to_value(&(100)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -5123,7 +5164,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
 }
 
 pub fn settings(guild_id: i64) -> Value {
-    normalize_settings(&get_settings(guild_id, KEY.to_string()))
+    normalize_settings(&(get_settings(guild_id, KEY.to_string())))
 }
 
 pub fn effective_persona(custom: &Value) -> Value {
@@ -5162,9 +5203,12 @@ pub fn effective_persona(custom: &Value) -> Value {
                     &({
                         let __v = (cleaned["icon_url"]).clone();
                         if __truthy(&__v) {
-                            __v
+                            Some(__v)
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                None
+                            }
                         }
                     }),
                 )
@@ -5187,7 +5231,7 @@ pub async fn _save_channel(guild_id: i64, channel_id: Option<i64>) {
         KEY.to_string(),
         HashMap::from([(
             "channel_id".to_string(),
-            serde_json::to_value(&(channel_id)).unwrap(),
+            serde_json::to_value(&((channel_id).unwrap())).unwrap(),
         )]),
     ))
     .await;
@@ -5214,12 +5258,12 @@ pub fn classify_message(
     if target_channel_id.is_none() || channel_id != target_channel_id {
         return "not_target".to_string();
     }
-    let mut text = format!("{}", {
+    let mut text = __str_of(&{
         let __v = (content).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim_start()
@@ -5235,14 +5279,27 @@ pub fn classify_message(
 
 pub fn prune_reply_times(reply_times: &Value, now: f64, window: f64) -> Vec<f64> {
     {
-        let __v = (reply_times).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            vec![]
+        let __v = ({
+            let __v = (reply_times).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
         }
+        __items.into_iter()
     }
-    .into_iter()
     .filter(|t| now - (t as f64) < window)
     .map(|t| t)
     .collect::<Vec<_>>()
@@ -5316,7 +5373,10 @@ pub fn _reply_prefix(message: &Value) -> String {
         return "".to_string();
     }
     let mut name = sanitize_speaker_name(
-        crate::core::general::ai::ai_context::_sanitize(raw.to_string()),
+        &(serde_json::to_value(
+            &(crate::core::general::ai::ai_context::_sanitize(raw.to_string())),
+        )
+        .unwrap()),
         "不明".to_string(),
     );
     let mut snippet = "";
@@ -5385,28 +5445,31 @@ pub fn _reply_prefix(message: &Value) -> String {
 pub fn message_to_turn(message: &Value) -> Option<Value> {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (text) escape into enclosing scope (core/support/server_assist/features/luna_ai.py:761:4)
     if !(text) {
-        return None;
+        return { None };
     }
     let mut author = message
         .get("author")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut name = sanitize_speaker_name(
-        crate::core::general::ai::ai_context::_sanitize(
-            {
-                let __v = ({
-                    let _ = &author;
-                    ""
-                })
-                .clone();
-                if !__v.is_empty() {
-                    __v
-                } else {
-                    "不明"
+        &(serde_json::to_value(
+            &(crate::core::general::ai::ai_context::_sanitize(
+                {
+                    let __v = ({
+                        let _ = &author;
+                        ""
+                    })
+                    .clone();
+                    if !__v.is_empty() {
+                        __v
+                    } else {
+                        "不明"
+                    }
                 }
-            }
-            .to_string(),
-        ),
+                .to_string(),
+            )),
+        )
+        .unwrap()),
         "不明".to_string(),
     );
     let mut is_luna = name.as_str() == PERSONA_NAME
@@ -5444,45 +5507,52 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
 pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
     let mut ids_by_name: HashMap<String, HashSet<i64>> = HashMap::new();
     for turn in turns {
-        if {
-            let __v = (!(turn.is_object())).clone();
-            if __v {
-                __v
-            } else {
-                __get(&turn, "is_luna")
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (!(turn.is_object())).clone();
+                if __v {
+                    serde_json::to_value(&(__v)).unwrap()
+                } else {
+                    (__get(&turn, "is_luna")).clone()
+                }
+            }),
+        ) {
             continue;
         }
         let mut name = sanitize_speaker_name(
-            format!("{}", {
-                let __v = (__get(&turn, "author_name")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    ""
-                }
-            })
-            .trim()
-            .to_string(),
+            &(serde_json::to_value(
+                &(__str_of(&{
+                    let __v = (__get(&turn, "author_name")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::String(("").to_string())
+                    }
+                })
+                .trim()
+                .to_string()),
+            )
+            .unwrap()),
             "不明".to_string(),
         );
         let mut author_id = __get(&turn, "author_id");
-        if {
-            let __v = (name).clone();
-            if !__v.is_empty() {
-                {
-                    let __v = (author_id.is_i64() || author_id.is_u64()).clone();
-                    if __v {
-                        !(author_id.is_boolean())
-                    } else {
-                        __v
+        if __truthy(
+            &({
+                let __v = (name).clone();
+                if !__v.is_empty() {
+                    {
+                        let __v = (author_id.is_i64() || author_id.is_u64()).clone();
+                        if __v {
+                            serde_json::to_value(&(!(author_id.is_boolean()))).unwrap()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
                     }
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
                 }
-            } else {
-                __v
-            }
-        } {
+            }),
+        ) {
             {
                 ids_by_name
                     .entry(name)
@@ -5510,44 +5580,74 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
 
 pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
     let mut rows = {
-        let __v = (turns).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            vec![]
+        let __v = ({
+            let __v = (turns).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
         }
+        __items.into_iter()
     }
-    .into_iter()
     .collect::<Vec<_>>();
     let mut dup_names = _dup_speaker_names(rows);
     let mut lines: Vec<String> = vec![];
     for turn in rows {
-        let mut name = format!("{}", turn.get("author_name") || !("").is_empty())
-            .trim()
-            .to_string();
+        let mut name = __str_of(&{
+            let __v = (__get(&turn, "author_name")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
         if !(!(name).is_empty()) {
-            name = if turn.get("is_luna") {
+            name = if __truthy(&(__get(&turn, "is_luna"))) {
                 luna_name
             } else {
-                "不明"
+                "不明".to_string()
             };
         }
-        name = sanitize_speaker_name(name, "不明".to_string());
-        let mut author_id = turn.get("author_id");
-        if !(turn.get("is_luna"))
+        name = sanitize_speaker_name(
+            &(serde_json::to_value(&(name)).unwrap()),
+            "不明".to_string(),
+        );
+        let mut author_id = __get(&turn, "author_id");
+        if !(__truthy(&(__get(&turn, "is_luna"))))
             && dup_names.contains(&name)
-            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
+            && (author_id.is_i64() || author_id.is_u64())
+            && !(author_id.is_boolean())
         {
             name = format!(
                 "{}#{}",
                 name,
-                __xlate_slice_str(&format!("{}", author_id), Some(-4 as i64), None, None)
+                __xlate_slice_str(&__str_of(&author_id), Some(-4 as i64), None, None)
             );
         }
-        let mut content = format!("{}", turn.get("content") || !("").is_empty())
-            .trim()
-            .to_string();
+        let mut content = __str_of(&{
+            let __v = (__get(&turn, "content")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
         if !(content).is_empty() {
             lines.push(format!("{}: {}", name, content));
         }
@@ -5562,12 +5662,12 @@ pub fn build_context_text(
     luna_name: String,
 ) -> String {
     let mut sections: Vec<String> = vec![];
-    let mut memory = format!("{}", {
+    let mut memory = __str_of(&{
         let __v = (memory_text).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
@@ -5576,20 +5676,60 @@ pub fn build_context_text(
         sections.push(format!("【Lunaの記憶】\n{}", memory));
     }
     let mut recent = if recent_limit > 0 {
-        todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+        __xlate_slice_vec(
+            &{
+                let __v = ({
+                    let __v = (turns).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(vec![])).unwrap()
+                    }
+                });
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            }
+            .collect::<Vec<_>>(),
+            Some(-recent_limit as i64),
+            None,
+            None,
+        )
     } else {
         {
-            let __v = (turns).clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                vec![]
+            let __v = ({
+                let __v = (turns).clone();
+                if __truthy(&__v) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
             }
+            __items.into_iter()
         }
-        .into_iter()
         .collect::<Vec<_>>()
     };
-    let mut lines = format_turn_lines(recent, luna_name);
+    let mut lines = format_turn_lines(&(serde_json::to_value(&(recent)).unwrap()), luna_name);
     if !(lines).is_empty() {
         sections.push(format!("【直近の会話（古い順）】\n{}", lines));
     }
@@ -5598,12 +5738,12 @@ pub fn build_context_text(
 
 pub fn build_integration_prompt(memory_text: &Value, turns: &Value) -> String {
     let mut memory = {
-        let __v = (format!("{}", {
+        let __v = (__str_of(&{
             let __v = (memory_text).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         })
         .trim()
@@ -5612,7 +5752,7 @@ pub fn build_integration_prompt(memory_text: &Value, turns: &Value) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "（まだ記憶はありません）"
+            "（まだ記憶はありません）".to_string()
         }
     };
     let mut lines = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
@@ -5636,23 +5776,36 @@ pub fn integration_due(
 
 pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
     let mut ids = {
-        let __v = (recent_ids_desc).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            vec![]
+        let __v = ({
+            let __v = (recent_ids_desc).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
         }
+        __items.into_iter()
     }
-    .into_iter()
     .filter(|value| {
-        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            || (!format!("{}", value).is_empty()
-                && format!("{}", value).chars().all(|__c| __c.is_numeric()))
+        ((value.is_i64() || value.is_u64()) || value.is_f64())
+            || (!__str_of(&value).is_empty()
+                && __str_of(&value).chars().all(|__c| __c.is_numeric()))
     })
     .map(|value| (value as i64))
     .collect::<Vec<_>>();
     if !(!(ids).is_empty()) {
-        return None;
+        return { None };
     }
     Some(
         ids.iter()
@@ -5766,12 +5919,12 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                 (
                     ("author_name").to_string(),
                     serde_json::to_value(
-                        &(format!("{}", {
+                        &(__str_of(&{
                             let __v = (__get(&turn, "author_name")).clone();
                             if __truthy(&__v) {
-                                __v
+                                (__v).clone()
                             } else {
-                                "不明"
+                                serde_json::Value::String(("不明").to_string())
                             }
                         })),
                     )
@@ -5781,27 +5934,30 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                     ("author_id").to_string(),
                     serde_json::to_value(
                         &(if (raw_id.is_i64() || raw_id.is_u64()) && !(raw_id.is_boolean()) {
-                            raw_id
+                            (raw_id).clone()
                         } else {
-                            ()
+                            {
+                                let _ = (());
+                                serde_json::Value::Null
+                            }
                         }),
                     )
                     .unwrap(),
                 ),
                 (
                     ("is_luna").to_string(),
-                    serde_json::to_value(&(__truthy(&__get(&turn, "is_luna")))).unwrap(),
+                    serde_json::to_value(&(__truthy(&(__get(&turn, "is_luna"))))).unwrap(),
                 ),
                 (
                     ("content").to_string(),
                     serde_json::to_value(
                         &(__xlate_slice_str(
-                            &format!("{}", {
+                            &__str_of(&{
                                 let __v = (__get(&turn, "content")).clone();
                                 if __truthy(&__v) {
-                                    __v
+                                    (__v).clone()
                                 } else {
-                                    ""
+                                    serde_json::Value::String(("").to_string())
                                 }
                             }),
                             None,
@@ -5864,7 +6020,14 @@ pub fn _count_unintegrated_sync(client: &Value, channel_id: i64) -> i64 {
 pub fn _mark_integrated_and_prune_sync(client: &Value, channel_id: i64, up_to_id: i64) {
     client
         .table("luna_ai_turns")
-        .update(HashMap::from([("integrated".to_string(), true)]))
+        .update(serde_json::Value::Object(
+            vec![(
+                ("integrated").to_string(),
+                serde_json::to_value(&(true)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ))
         .eq("channel_id", channel_id)
         .eq("integrated", false)
         .lte("id", up_to_id)
@@ -5929,12 +6092,12 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     })) {
         if line.starts_with(&"## ") {
             if !(body).is_empty() {
-                sections.push((heading, body.join("\n").trim().to_string()));
+                sections.push((heading.to_string(), body.join("\n").trim().to_string()));
             }
             heading = {
                 let __v = (__xlate_slice_str(&line, Some(3 as i64), None, None)
@@ -5944,7 +6107,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "概要"
+                    "概要".to_string()
                 }
             };
             let mut body: Vec<String> = Vec::new();
@@ -5953,7 +6116,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
         }
     }
     if !(body).is_empty() {
-        sections.push((heading, body.join("\n").trim().to_string()));
+        sections.push((heading.to_string(), body.join("\n").trim().to_string()));
     }
     sections
         .iter()
@@ -5978,7 +6141,7 @@ pub fn __global__rag_corpus() -> &'static std::sync::Mutex<Option<Vec<Value>>> {
 
 pub fn build_rag_corpus() -> Vec<Value> {
     if __global__rag_corpus().lock().unwrap().clone().is_some() {
-        return __global__rag_corpus().lock().unwrap().clone().unwrap();
+        return (__global__rag_corpus().lock().unwrap().clone()).unwrap();
     }
     let mut chunks: Vec<Value> = vec![];
     for (game_id, guide) in GAME_GUIDES.iter() {
@@ -6002,7 +6165,13 @@ pub fn build_rag_corpus() -> Vec<Value> {
                     ),
                     (
                         ("keys").to_string(),
-                        serde_json::to_value(&((name, format!("{}", game_id)))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::to_value(&(name)).unwrap(),
+                                serde_json::to_value(&(format!("{}", game_id))).unwrap(),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("source").to_string(),
@@ -6029,7 +6198,13 @@ pub fn build_rag_corpus() -> Vec<Value> {
                     ),
                     (
                         ("keys").to_string(),
-                        serde_json::to_value(&((name, format!("{}", game_id)))).unwrap(),
+                        serde_json::to_value(
+                            &((
+                                serde_json::to_value(&(name)).unwrap(),
+                                serde_json::to_value(&(format!("{}", game_id))).unwrap(),
+                            )),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("source").to_string(),
@@ -6140,13 +6315,13 @@ pub fn build_rag_corpus() -> Vec<Value> {
                 ("keys").to_string(),
                 serde_json::to_value(
                     &((
-                        "/general",
-                        "/vc",
-                        "/game",
-                        "/support",
-                        "/help",
-                        "/quick",
-                        "コマンド",
+                        serde_json::Value::String(("/general").to_string()),
+                        serde_json::Value::String(("/vc").to_string()),
+                        serde_json::Value::String(("/game").to_string()),
+                        serde_json::Value::String(("/support").to_string()),
+                        serde_json::Value::String(("/help").to_string()),
+                        serde_json::Value::String(("/quick").to_string()),
+                        serde_json::Value::String(("コマンド").to_string()),
                     )),
                 )
                 .unwrap(),
@@ -6169,7 +6344,13 @@ pub fn _is_content_term(term: String) -> bool {
 
 pub fn _query_terms(query: String) -> HashSet<String> {
     let mut text = query.to_lowercase();
-    let mut terms: HashSet<String> = std::collections::HashSet::new();
+    let mut terms: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
     for word in __XlatePattern::new(&"[a-z0-9_]{2,}").findall(&text) {
         {
             terms.insert(word);
@@ -6197,29 +6378,36 @@ pub fn _query_terms(query: String) -> HashSet<String> {
 }
 
 pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) -> (i64, bool) {
-    let mut title = format!("{}", {
+    let mut title = __str_of(&{
         let __v = (__get(&chunk, "title")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     });
-    let mut haystack = format!("{}\n{}", title, {
-        let __v = (__get(&chunk, "text")).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            ""
-        }
-    })
+    let mut haystack = format!(
+        "{}\n{}",
+        title,
+        __str_of(&{
+            let __v = (__get(&chunk, "text")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+    )
     .to_lowercase();
     let mut boosted = {
         let __v = (__get(&chunk, "keys")).clone();
         if __truthy(&__v) {
-            __v
+            Some((__v).clone())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }
     }
     .into_iter()
@@ -6239,12 +6427,12 @@ pub fn _chunk_score(chunk: &Value, query_lower: String, terms: HashSet<String>) 
 }
 
 pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> String {
-    let mut text = format!("{}", {
+    let mut text = __str_of(&{
         let __v = (query).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })
     .trim()
@@ -6258,7 +6446,7 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     for (index, chunk) in if corpus.is_some() {
         corpus
     } else {
-        build_rag_corpus()
+        Some(build_rag_corpus())
     }
     .into_iter()
     .enumerate()
@@ -6276,12 +6464,12 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
     let mut out: Vec<String> = vec![];
     let mut used = 0;
     for (_score, _index, chunk) in scored {
-        let mut piece = format!("{}", {
+        let mut piece = __str_of(&{
             let __v = (__get(&chunk, "text")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         });
         if !(!(piece).is_empty()) {
@@ -6354,19 +6542,19 @@ pub fn search_query_for(text: &Value) -> Option<String> {
     let mut cleaned = __XlatePattern::new(&"\\s+")
         .sub(
             &" ",
-            &format!("{}", {
+            &__str_of(&{
                 let __v = (text).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    ""
+                    serde_json::Value::String(("").to_string())
                 }
             }),
         )
         .trim()
         .to_string();
     if !(!(cleaned).is_empty()) {
-        return None;
+        return { None };
     }
     if {
         let __t = (SEARCH_CUES_STRONG);
@@ -6413,19 +6601,82 @@ pub fn search_query_for(text: &Value) -> Option<String> {
     {
         return Some(cleaned);
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _search_blocks(results: &Value, budget: i64) -> String {
     let mut blocks: Vec<String> = vec![];
-    for (index, result) in todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().enumerate().map(|(__i, __x)| (__i as i64 + 1, __x)) {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    for (index, result) in __xlate_slice_vec(
+        &{
+            let __v = ({
+                let __v = (results).clone();
+                if __truthy(&__v) {
+                    (__v).clone()
+                } else {
+                    serde_json::to_value(&(vec![])).unwrap()
+                }
+            });
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .collect::<Vec<_>>(),
+        None,
+        Some(SEARCH_MAX_RESULTS as i64),
+        None,
+    )
+    .iter()
+    .cloned()
+    .enumerate()
+    .map(|(__i, __x)| (__i as i64 + 1, __x))
+    {
+        if !(result.is_object()) {
             continue;
         }
-        let mut title = format!("{}", result.get("title") || !("").is_empty()).trim().to_string();
-        let mut url = format!("{}", result.get("url") || !("").is_empty()).trim().to_string();
-        let mut snippet = format!("{}", result.get("snippet") || !("").is_empty()).trim().to_string();
-        let mut block = format!("【検索結果{}】{}\n{}\n{}", index, title, url, snippet).trim().to_string();
+        let mut title = __str_of(&{
+            let __v = (__get(&result, "title")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        let mut url = __str_of(&{
+            let __v = (__get(&result, "url")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        let mut snippet = __str_of(&{
+            let __v = (__get(&result, "snippet")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        let mut block = format!("【検索結果{}】{}\n{}\n{}", index, title, url, snippet)
+            .trim()
+            .to_string();
         if !(block).is_empty() {
             blocks.push(block.clone());
         }
@@ -6434,7 +6685,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
 }
 
 pub async fn _fetch_web_search_text(prompt_text: String) -> String {
-    let mut query = search_query_for(prompt_text);
+    let mut query = search_query_for(&(serde_json::to_value(&(prompt_text)).unwrap()));
     if query.is_none() {
         return "".to_string();
     }
@@ -6455,7 +6706,7 @@ pub fn __data__MENTION_ID_RE() -> &'static __XlatePattern {
 }
 
 pub fn sanitize_output(text: &Value) -> String {
-    if !(__truthy(&text)) {
+    if !(__truthy(&(text))) {
         return "".to_string();
     }
     let mut out = __data__EVERYONE_RE().sub(
@@ -6482,12 +6733,12 @@ pub fn __data__NAME_BRACKET_RE() -> &'static __XlatePattern {
 pub fn sanitize_speaker_name(name: &Value, fallback: String) -> String {
     let mut cleaned = __data__NAME_CONTROL_RE().sub(
         &" ",
-        &format!("{}", {
+        &__str_of(&{
             let __v = (name).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         }),
     );
@@ -6509,7 +6760,7 @@ pub fn sanitize_speaker_name(name: &Value, fallback: String) -> String {
     if {
         let __v = (re.r#match("system", cleaned, re.IGNORECASE)).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             cleaned.starts_with(&"システム")
         }
@@ -6531,12 +6782,12 @@ pub fn build_system_prompt(persona_prompt: String, has_materials: bool) -> Strin
 
 pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
     let mut units: Vec<String> = vec![];
-    for line in __xlate_splitlines(&format!("{}", {
+    for line in __xlate_splitlines(&__str_of(&{
         let __v = (text).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })) {
         let mut unit = line.trim().to_string();
@@ -6672,7 +6923,11 @@ impl _Runtime {
 // UNIMPLEMENTED: function `_cancel` has unannotated parameter(s): task (core/support/server_assist/features/luna_ai.py:1356:0)
 
 pub fn reset_runtime(channel_id: i64) -> bool {
-    let mut runtime = _runtimes.pop(channel_id, ());
+    let mut runtime = (_runtimes)
+        .as_object_mut()
+        .unwrap()
+        .shift_remove(&channel_id)
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
     if runtime.is_none() {
         return false;
     }
@@ -6728,10 +6983,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
             .clone(),
-        &(current)
+        &((current)
             .get("channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
-            .clone(),
+            .clone()),
         {
             let _ = &channel;
             ()
@@ -6749,10 +7004,13 @@ pub async fn on_message(cog: &Value, message: &Value) {
             .get("content")
             .cloned()
             .unwrap_or(serde_json::to_value(&("")).unwrap()),
-        message
-            .get("attachments")
-            .cloned()
-            .unwrap_or(serde_json::to_value(&(())).unwrap()),
+        {
+            let _ = (message
+                .get("attachments")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap()));
+            false
+        },
     );
     if kind.as_str() != "trigger" {
         return;
@@ -6764,9 +7022,9 @@ pub async fn on_message(cog: &Value, message: &Value) {
             (guild.id as i64),
             channel,
             Vec::new(),
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
             false,
         );
         _runtimes[channel_id] = serde_json::to_value(&(runtime)).unwrap();
@@ -6809,7 +7067,7 @@ pub async fn clear_persona_memory(guild_id: i64, key: String) {
         return;
     }
     (_db_call("記憶削除".to_string(), || {
-        _delete_memory_sync(&client, guild_id, key)
+        _delete_memory_sync(&(client), guild_id, key)
     }))
     .await;
 }
@@ -6819,7 +7077,7 @@ pub async fn reset_conversation(guild_id: i64, channel_id: i64) {
     let mut client = _client();
     if client.is_some() {
         (_db_call("会話リセット".to_string(), || {
-            _clear_turns_sync(&client, channel_id)
+            _clear_turns_sync(&(client), channel_id)
         }))
         .await;
     }
@@ -6833,7 +7091,10 @@ pub async fn delete_custom_persona(guild_id: i64) {
     (update_settings(
         guild_id,
         KEY.to_string(),
-        HashMap::from([("custom".to_string(), serde_json::to_value(&(())).unwrap())]),
+        HashMap::from([("custom".to_string(), {
+            let _ = (());
+            serde_json::Value::Null
+        })]),
     ))
     .await;
 }
@@ -6851,14 +7112,17 @@ pub async fn _images_supported() -> bool {
 
 pub async fn _build_user_content(prompt: String, attachments: Vec<Value>) -> Value {
     if !(!(attachments).is_empty()) {
-        return prompt;
+        return serde_json::to_value(&(prompt)).unwrap();
     }
     let mut has_images = crate::core::general::ai::ai_input::has_image_attachment(attachments);
     if has_images && !((_images_supported()).await) {
-        return format!(
-            "{}{}",
-            prompt, "\n（画像が添付された。ただし Luna は画像そのものを見ることはできない）"
-        );
+        return serde_json::to_value(
+            &(format!(
+                "{}{}",
+                prompt, "\n（画像が添付された。ただし Luna は画像そのものを見ることはできない）"
+            )),
+        )
+        .unwrap();
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `ai_input.AttachmentInputError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/luna_ai.py:1630:4)
     unreachable!();
@@ -6882,7 +7146,7 @@ pub fn _link_blocks(links: Vec<Value>) -> String {
         let mut title = if link.title {
             format!("タイトル: {}\n", link.title)
         } else {
-            ""
+            "".to_string()
         };
         blocks.push(format!(
             "【参照リンク {}: {}】\n{}{}",
@@ -6930,18 +7194,21 @@ pub fn icon_bytes() -> Option<Vec<u8>> {
 }
 
 pub fn icon_url() -> Option<String> {
-    Some({
+    {
         let __v = (std::env::var(&"LUNA_AI_ICON_URL")
             .unwrap_or_else(|_| "".to_string())
             .trim()
             .to_string())
         .clone();
         if !__v.is_empty() {
-            __v
+            Some(__v)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }
-    })
+    }
 }
 
 pub async fn _ensure_webhook_avatar(webhook: &Value, avatar: Option<Vec<u8>>) {
@@ -6978,7 +7245,11 @@ pub fn _evict_webhook(channel: &Value) {
     if parent_id.is_some() {
         __data__webhook_cache()
             .remove(&(parent_id as i64))
-            .unwrap_or(());
+            .map(|__v| Some(__v))
+            .unwrap_or({
+                let _ = (());
+                None
+            });
     }
 }
 
@@ -6996,7 +7267,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", url)))
             .clone();
     }
-    let mut data: Option<Vec<u8>> = None;
+    let mut data: Option<Vec<u8>> = { None };
     // UNIMPLEMENTED: except handler for unmodeled exception `aiohttp.ClientError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/luna_ai.py:1860:4)
     if data.is_none() {
         __data_logger().warning(&format!(
@@ -7010,7 +7281,7 @@ pub async fn _fetch_icon_bytes(url: String) -> Option<Vec<u8>> {
 
 pub async fn _resolve_avatar_bytes(persona: &Value) -> Option<Vec<u8>> {
     let mut url = __get(&persona, "icon_url");
-    if __truthy(&url) {
+    if __truthy(&(url)) {
         let mut fetched = (_fetch_icon_bytes(__str_of(&url))).await;
         if fetched.is_some() {
             return fetched;
@@ -7049,7 +7320,7 @@ pub async fn _send_reply(
     let mut url = {
         let __v = (persona_icon_url).clone();
         if __v.is_some() {
-            __v
+            Some(__v.unwrap())
         } else {
             icon_url()
         }
@@ -7110,14 +7381,14 @@ impl LunaCustomModal {
         let mut custom = {
             let __v = (__get(&settings(view.__base.guild_id), "custom")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
         };
         __this.__base = {
             let __ui_14 = Some(
-                if custom {
+                if __truthy(&(custom)) {
                     "カスタム人格を編集"
                 } else {
                     "カスタム人格を登録"
@@ -7653,31 +7924,48 @@ impl LunaSettingsView {
     pub fn new(cog: &Value, guild_id: i64) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.settings = settings(guild_id);
-        __this.__base = AssistFeatureView::new(&cog, guild_id);
+        __this.__base = AssistFeatureView::new(&(cog), guild_id);
         __this.clone().add_item(
             AssistChannelSelect::new(
                 __this,
-                "channel_id",
-                "Luna を設置するチャンネル".to_string(),
+                serde_json::Value::String(("channel_id").to_string()),
+                ("Luna を設置するチャンネル").to_string(),
                 |cid| {
                     if cid {
                         format!("<#{}> を Luna の設置チャンネルにしました。", cid)
                     } else {
-                        "Luna の設置を取り消しました。"
+                        ("Luna の設置を取り消しました。").to_string()
                     }
                 },
-                (),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
                 0,
                 0,
                 "send",
-                "そのチャンネルには送信できません。",
+                serde_json::Value::String(("そのチャンネルには送信できません。").to_string()),
                 (),
-                None,
-                true,
+                { None },
+                Some(serde_json::to_value(&(true)).unwrap()),
             )
             .into_item(),
         );
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.clone().add_item(
+            AssistToggleButton::new(
+                "enabled".to_string(),
+                ("Luna AI").to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                1,
+                (),
+                serde_json::to_value(&(true)).unwrap(),
+                (),
+            )
+            .into_item(),
+        );
         __this.clone().add_item(LunaResetButton::new().into_item());
         __this.clone().add_item(LunaCustomButton::new().into_item());
         __this.clone().add_item(
@@ -7747,10 +8035,10 @@ impl LunaSettingsView {
     pub fn embed(&self) -> __XlateEmbed {
         let mut current = self.settings;
         let mut channel_line = if __truthy(
-            &(current)
+            &((current)
                 .get("channel_id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
-                .clone(),
+                .clone()),
         ) {
             format!(
                 "<#{}>",
@@ -7762,13 +8050,13 @@ impl LunaSettingsView {
                 )
             )
         } else {
-            "未設定"
+            "未設定".to_string()
         };
         let mut custom = (current)
             .get("custom")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
             .clone();
-        let mut persona_line = if __truthy(&custom) {
+        let mut persona_line = if __truthy(&(custom)) {
             format!(
                 "カスタム「{}」",
                 __str_of(
@@ -7779,9 +8067,9 @@ impl LunaSettingsView {
                 )
             )
         } else {
-            "既定（Luna）"
+            "既定（Luna）".to_string()
         };
-        __XlateEmbed::new(Some("Luna AI".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("設置したチャンネルで人が話すと、Luna が会話に応答します。\n\n**状態**: {}\n**設置チャンネル**: {}\n**人格**: {}\n**返信確率**: {}%", if __truthy(&(current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()) { "オン" } else { "オフ" }, channel_line, persona_line, __str_of(&(current).get("reply_probability").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reply_probability"))).clone())), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
+        __XlateEmbed::new(Some("Luna AI".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("設置したチャンネルで人が話すと、Luna が会話に応答します。\n\n**状態**: {}\n**設置チャンネル**: {}\n**人格**: {}\n**返信確率**: {}%", if __truthy(&((current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) { "オン" } else { "オフ" }, channel_line, persona_line, __str_of(&(current).get("reply_probability").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reply_probability"))).clone())), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
     }
 }
 
@@ -7797,7 +8085,7 @@ pub fn main() {
         let mut ICON_B64_PATH = ICON_PATH.with_file_name(&"luna_ai_icon.jpg.b64");
         let mut FEATURE = Feature::new(
             KEY.to_string(),
-            "Luna AI".to_string(),
+            ("Luna AI").to_string(),
             "指定チャンネルの会話に応答する常駐AIです。".to_string(),
             148,
             "core.support.server_assist.features.luna_ai".to_string(),

@@ -2178,17 +2178,34 @@ impl GetLevelupSettingsTests {
     }
     pub fn test_invalid_types_fall_back_to_defaults(&mut self) {
         let mut cfg = get_levelup_settings(
-            store_with(HashMap::from([
-                ("enabled".to_string(), "off"),
-                ("channel_id".to_string(), "555"),
-            ])),
+            store_with(serde_json::Value::Object(
+                vec![
+                    (
+                        ("enabled").to_string(),
+                        serde_json::to_value(&("off")).unwrap(),
+                    ),
+                    (
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&("555")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
             GUILD_ID,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         cfg = get_levelup_settings(
-            store_with(HashMap::from([("channel_id".to_string(), true)])),
+            store_with(serde_json::Value::Object(
+                vec![(
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             GUILD_ID,
         );
         todo!(
@@ -2409,7 +2426,14 @@ impl NotifyLevelupRoutingTests {
         let mut fallback = fake_channel(200, true, true, false);
         let mut guild = fake_guild(HashMap::from([(555, custom)]));
         (self._notify(
-            store_with(HashMap::from([("channel_id".to_string(), 555)])),
+            store_with(serde_json::Value::Object(
+                vec![(
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
             guild,
             fallback,
         ))
@@ -2423,7 +2447,14 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_0 = __xlate_catch_future(async {
             (self._notify(
-                store_with(HashMap::from([("channel_id".to_string(), 555)])),
+                store_with(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
                 guild,
                 fallback,
             ))
@@ -2468,7 +2499,14 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_2 = __xlate_catch_future(async {
             (self._notify(
-                store_with(HashMap::from([("channel_id".to_string(), 555)])),
+                store_with(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
                 guild,
                 fallback,
             ))
@@ -2504,7 +2542,14 @@ impl NotifyLevelupRoutingTests {
         __xlate_log_capture_begin(Some("cogs.general".to_string()), 30i64);
         let __ut_res_4 = __xlate_catch_future(async {
             (self._notify(
-                store_with(HashMap::from([("channel_id".to_string(), 555)])),
+                store_with(serde_json::Value::Object(
+                    vec![(
+                        ("channel_id").to_string(),
+                        serde_json::to_value(&(555)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
                 guild,
                 fallback,
             ))
@@ -2792,7 +2837,14 @@ impl LevelUpPanelTests {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_reset_button_clears_channel(&mut self) {
-        let mut store = store_with(HashMap::from([("channel_id".to_string(), 555)]));
+        let mut store = store_with(serde_json::Value::Object(
+            vec![(
+                ("channel_id").to_string(),
+                serde_json::to_value(&(555)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut panel = self._panel(store, ());
         let mut button = LevelUpResetChannelButton(panel);
         todo!(

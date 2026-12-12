@@ -1239,14 +1239,15 @@ pub fn normalize_kana(text: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .into_iter()
+    .chars()
+    .map(|__c| __c.to_string())
     .map(|c| {
         if {
             let __cmp_0 = c;
-            ("ァ" <= __cmp_0) && (__cmp_0 <= "ヶ")
+            ("ァ" <= __cmp_0.as_str()) && (__cmp_0.as_str() <= "ヶ")
         } {
             __xlate_chr(__xlate_ord(&c) - 96)
         } else {
@@ -1267,10 +1268,10 @@ pub fn contains_ng(text: String, word: String) -> bool {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .lower()
+    .to_lowercase()
     .contains(&word.to_lowercase())
 }
 
@@ -1278,7 +1279,7 @@ pub fn contains_ng(text: String, word: String) -> bool {
 pub struct NGGame {
     pub minutes: i64,
     pub seconds: Option<Value>,
-    pub mode: Option<Value>,
+    pub mode: String,
     pub channel_id: i64,
     pub guild_id: i64,
     pub host_id: i64,
@@ -1292,7 +1293,7 @@ impl NGGame {
         let mut __this = Self {
             minutes: 0i64,
             seconds: None,
-            mode: None,
+            mode: String::new(),
             channel_id: 0i64,
             guild_id: 0i64,
             host_id: 0i64,
@@ -1307,16 +1308,11 @@ impl NGGame {
             DEFAULT_MINUTES
         };
         __this.seconds = Some(serde_json::to_value(&(__this.minutes * 60)).unwrap());
-        __this.mode = Some(
-            serde_json::to_value(
-                &(if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) {
-                    mode
-                } else {
-                    "word"
-                }),
-            )
-            .unwrap(),
-        );
+        __this.mode = if MODES.iter().any(|(__k, _)| *__k == mode.as_str()) {
+            mode
+        } else {
+            "word".to_string()
+        };
         __this.channel_id = channel_id;
         __this.guild_id = guild_id;
         __this.host_id = host_id;
@@ -1342,7 +1338,7 @@ impl NGGame {
             }
             __items.into_iter()
         }
-        .filter(|uid| !self.out.contains(&uid))
+        .filter(|uid| !self.out.contains(&(uid)))
         .map(|uid| uid)
         .collect::<Vec<_>>()
     }

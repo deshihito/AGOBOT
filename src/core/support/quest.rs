@@ -6,6 +6,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -2723,9 +2728,9 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     let mut code = format!("{}", {
         let __v = (language).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     })
     .trim()
@@ -2733,24 +2738,49 @@ pub fn quest_language_countries(language: Option<String>) -> HashSet<String> {
     .to_lowercase()
     .replace(&"_", &"-");
     if !((__data__QUEST_LANG_RE().fullmatch(&code)).is_some()) {
-        return std::collections::HashSet::new();
+        return {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     }
     {
-        let __v = (QUEST_LANGUAGE_COUNTRIES.get(&code).cloned()).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            QUEST_LANGUAGE_COUNTRIES
-                .get(&__xlate_index(
-                    &code
-                        .split(&"-")
-                        .map(|__s| __s.to_string())
-                        .collect::<Vec<String>>(),
-                    0 as i64,
-                ))
-                .cloned()
-                .unwrap_or(std::collections::HashSet::new())
-        }
+        let __src: HashSet<Value> = ({
+            let __v = (QUEST_LANGUAGE_COUNTRIES.get(&code).cloned()).clone();
+            if __v.is_some() {
+                {
+                    let __src: HashSet<String> = (__v.unwrap());
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<HashSet<Value>>()
+                }
+            } else {
+                QUEST_LANGUAGE_COUNTRIES
+                    .get(&__xlate_index(
+                        &code
+                            .split(&"-")
+                            .map(|__s| __s.to_string())
+                            .collect::<Vec<String>>(),
+                        0 as i64,
+                    ))
+                    .cloned()
+                    .map(|__v| {
+                        let __src: HashSet<String> = (__v);
+                        __src
+                            .into_iter()
+                            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                            .collect::<HashSet<Value>>()
+                    })
+                    .unwrap_or(std::collections::HashSet::new())
+            }
+        });
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
     }
 }
 
@@ -2846,7 +2876,7 @@ pub fn _quest_feed_url() -> String {
     {
         url
     } else {
-        ""
+        "".to_string()
     }
 }
 
@@ -2995,17 +3025,17 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
             if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) || !(!(format!("{}", raw_id).trim().to_string()).is_empty()) {
                 continue;
             }
-            items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v } else { "" } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { format!("{}", row["ends_at"]) } else { () }, _quest_http_url(row.get("image"))));
+            items.push(QuestItem::new(__xlate_slice_str(&format!("{}", raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("title") || row.get("name") || row.get("quest_name") || !("").is_empty()).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(row.get("url"))).clone(); if __v.is_some() { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&format!("{}", row.get("reward") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&format!("{}", row.get("reward_type") || !("").is_empty()).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&format!("{}", row.get("game") || !("").is_empty()).trim().to_string(), None, Some(100 as i64), None), if row.get("ends_at") { Some(format!("{}", row["ends_at"])) } else { { let _ = (()); None } }, _quest_http_url(row.get("image"))));
         }
         if rows && !(!(items).is_empty()) {
             let mut sample = rows.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).into_iter().next().unwrap_or(());
-            let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?" };
+            let mut keys = if { let _ = (sample); false } { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?".to_string() };
             __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
         return items;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `SnsError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/quest.py:242:4)
-    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v } else { "" } }, "".to_string(), "".to_string(), "".to_string(), None, None)).collect::<Vec<_>>()
+    rss_items.into_iter().map(|i| QuestItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (_quest_http_url(i.url)).clone(); if __v.is_some() { __v.unwrap() } else { "".to_string() } }, "".to_string(), "".to_string(), "".to_string(), { None }, { None })).collect::<Vec<_>>()
 }
 
 #[derive(Debug)]
@@ -3072,13 +3102,23 @@ impl QuestFetcher {
         if __xlate_monotonic() < self._next_allowed {
             return self._items.iter().cloned().collect::<Vec<_>>();
         }
-        let mut headers = HashMap::from([
-            ("User-Agent".to_string(), QUEST_USER_AGENT),
-            (
-                "Accept".to_string(),
-                "application/json, application/rss+xml;q=0.9, */*;q=0.1",
-            ),
-        ]);
+        let mut headers = serde_json::Value::Object(
+            vec![
+                (
+                    ("User-Agent").to_string(),
+                    serde_json::to_value(&(QUEST_USER_AGENT)).unwrap(),
+                ),
+                (
+                    ("Accept").to_string(),
+                    serde_json::to_value(
+                        &("application/json, application/rss+xml;q=0.9, */*;q=0.1"),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         if (self._etag).is_some() {
             headers["If-None-Match"] = serde_json::to_value(&(self._etag)).unwrap();
         }
@@ -3103,10 +3143,20 @@ impl QuestFetcher {
         self._items.iter().cloned().collect::<Vec<_>>()
     }
     pub async fn _fetch_regions(&mut self) {
-        let mut headers = HashMap::from([
-            ("User-Agent".to_string(), QUEST_USER_AGENT),
-            ("Accept".to_string(), "application/json"),
-        ]);
+        let mut headers = serde_json::Value::Object(
+            vec![
+                (
+                    ("User-Agent").to_string(),
+                    serde_json::to_value(&(QUEST_USER_AGENT)).unwrap(),
+                ),
+                (
+                    ("Accept").to_string(),
+                    serde_json::to_value(&("application/json")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         if {
             let __v = (self._regions_etag).clone();
             if __v.is_some() {
@@ -3253,11 +3303,11 @@ impl QuestSupportMixin {
     }
     // UNIMPLEMENTED: function quest_lock: return type annotation has no Rust equivalent in v1 (core/support/quest.py:661:4)
     pub fn quest_last_error(&self) -> Option<String> {
-        Some(if self._quest.is_some() {
+        if self._quest.is_some() {
             self._quest.last_error
         } else {
             ()
-        })
+        }
     }
     // UNIMPLEMENTED: function `quest_guild_language` has unannotated parameter(s): guild (core/support/quest.py:669:4)
     // UNIMPLEMENTED: function `quest_language_label` has unannotated parameter(s): guild (core/support/quest.py:704:4)
@@ -3296,61 +3346,118 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut QUEST_MAX_BODY = 16 * 1024 * 1024;
-        let mut QUEST_LANGUAGE_COUNTRIES: HashMap<String, HashSet<String>> = HashMap::from([
-            ("ja".to_string(), "JP"),
-            ("ko".to_string(), "KR"),
-            ("zh".to_string(), "CN TW HK"),
-            ("zh-cn".to_string(), "CN"),
-            ("zh-tw".to_string(), "TW HK"),
-            ("en".to_string(), "US GB CA AU NZ IE"),
-            ("en-us".to_string(), "US"),
-            ("en-gb".to_string(), "GB"),
-            ("fr".to_string(), "FR BE CH CA"),
-            ("de".to_string(), "DE AT CH"),
-            ("it".to_string(), "IT"),
-            ("nl".to_string(), "NL"),
-            ("es".to_string(), "ES MX AR CL CO"),
-            ("es-es".to_string(), "ES"),
-            ("es-419".to_string(), "MX AR CL CO"),
-            ("pt".to_string(), "BR PT"),
-            ("pt-br".to_string(), "BR"),
-            ("ru".to_string(), "RU"),
-            ("uk".to_string(), "UA"),
-            ("pl".to_string(), "PL"),
-            ("tr".to_string(), "TR"),
-            ("id".to_string(), "ID"),
-            ("th".to_string(), "TH"),
-            ("vi".to_string(), "VN"),
-            ("hi".to_string(), "IN"),
-            ("sv".to_string(), "SE"),
-            ("sv-se".to_string(), "SE"),
-            ("da".to_string(), "DK"),
-            ("fi".to_string(), "FI"),
-            ("no".to_string(), "NO"),
-            ("cs".to_string(), "CZ"),
-            ("hu".to_string(), "HU"),
-            ("el".to_string(), "GR"),
-            ("ro".to_string(), "RO"),
-            ("bg".to_string(), "BG"),
-            ("hr".to_string(), "HR"),
-            ("lt".to_string(), "LT"),
-            ("ar".to_string(), "SA AE EG"),
-        ])
-        .as_object()
-        .unwrap()
-        .iter()
-        .into_iter()
-        .filter_map(|__comp_item| {
-            let (k, v) = __comp_item.clone();
-            Some((
-                k,
-                v.split()
+        let mut QUEST_LANGUAGE_COUNTRIES: HashMap<String, HashSet<String>> =
+            serde_json::Value::Object(
+                serde_json::Value::Object(
+                    vec![
+                        (("ja").to_string(), serde_json::to_value(&("JP")).unwrap()),
+                        (("ko").to_string(), serde_json::to_value(&("KR")).unwrap()),
+                        (
+                            ("zh").to_string(),
+                            serde_json::to_value(&("CN TW HK")).unwrap(),
+                        ),
+                        (
+                            ("zh-cn").to_string(),
+                            serde_json::to_value(&("CN")).unwrap(),
+                        ),
+                        (
+                            ("zh-tw").to_string(),
+                            serde_json::to_value(&("TW HK")).unwrap(),
+                        ),
+                        (
+                            ("en").to_string(),
+                            serde_json::to_value(&("US GB CA AU NZ IE")).unwrap(),
+                        ),
+                        (
+                            ("en-us").to_string(),
+                            serde_json::to_value(&("US")).unwrap(),
+                        ),
+                        (
+                            ("en-gb").to_string(),
+                            serde_json::to_value(&("GB")).unwrap(),
+                        ),
+                        (
+                            ("fr").to_string(),
+                            serde_json::to_value(&("FR BE CH CA")).unwrap(),
+                        ),
+                        (
+                            ("de").to_string(),
+                            serde_json::to_value(&("DE AT CH")).unwrap(),
+                        ),
+                        (("it").to_string(), serde_json::to_value(&("IT")).unwrap()),
+                        (("nl").to_string(), serde_json::to_value(&("NL")).unwrap()),
+                        (
+                            ("es").to_string(),
+                            serde_json::to_value(&("ES MX AR CL CO")).unwrap(),
+                        ),
+                        (
+                            ("es-es").to_string(),
+                            serde_json::to_value(&("ES")).unwrap(),
+                        ),
+                        (
+                            ("es-419").to_string(),
+                            serde_json::to_value(&("MX AR CL CO")).unwrap(),
+                        ),
+                        (
+                            ("pt").to_string(),
+                            serde_json::to_value(&("BR PT")).unwrap(),
+                        ),
+                        (
+                            ("pt-br").to_string(),
+                            serde_json::to_value(&("BR")).unwrap(),
+                        ),
+                        (("ru").to_string(), serde_json::to_value(&("RU")).unwrap()),
+                        (("uk").to_string(), serde_json::to_value(&("UA")).unwrap()),
+                        (("pl").to_string(), serde_json::to_value(&("PL")).unwrap()),
+                        (("tr").to_string(), serde_json::to_value(&("TR")).unwrap()),
+                        (("id").to_string(), serde_json::to_value(&("ID")).unwrap()),
+                        (("th").to_string(), serde_json::to_value(&("TH")).unwrap()),
+                        (("vi").to_string(), serde_json::to_value(&("VN")).unwrap()),
+                        (("hi").to_string(), serde_json::to_value(&("IN")).unwrap()),
+                        (("sv").to_string(), serde_json::to_value(&("SE")).unwrap()),
+                        (
+                            ("sv-se").to_string(),
+                            serde_json::to_value(&("SE")).unwrap(),
+                        ),
+                        (("da").to_string(), serde_json::to_value(&("DK")).unwrap()),
+                        (("fi").to_string(), serde_json::to_value(&("FI")).unwrap()),
+                        (("no").to_string(), serde_json::to_value(&("NO")).unwrap()),
+                        (("cs").to_string(), serde_json::to_value(&("CZ")).unwrap()),
+                        (("hu").to_string(), serde_json::to_value(&("HU")).unwrap()),
+                        (("el").to_string(), serde_json::to_value(&("GR")).unwrap()),
+                        (("ro").to_string(), serde_json::to_value(&("RO")).unwrap()),
+                        (("bg").to_string(), serde_json::to_value(&("BG")).unwrap()),
+                        (("hr").to_string(), serde_json::to_value(&("HR")).unwrap()),
+                        (("lt").to_string(), serde_json::to_value(&("LT")).unwrap()),
+                        (
+                            ("ar").to_string(),
+                            serde_json::to_value(&("SA AE EG")).unwrap(),
+                        ),
+                    ]
                     .into_iter()
-                    .copied()
-                    .collect::<std::collections::HashSet<_>>(),
-            ))
-        })
-        .collect::<std::collections::HashMap<_, _>>();
+                    .collect(),
+                )
+                .as_object()
+                .unwrap()
+                .iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
+                .filter_map(|__comp_item| {
+                    let (k, v) = __comp_item.clone();
+                    Some((
+                        k,
+                        serde_json::to_value(
+                            &(v.split()
+                                .into_iter()
+                                .copied()
+                                .collect::<std::collections::HashSet<_>>()),
+                        )
+                        .unwrap(),
+                    ))
+                })
+                .collect::<serde_json::Map<_, _>>(),
+            );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

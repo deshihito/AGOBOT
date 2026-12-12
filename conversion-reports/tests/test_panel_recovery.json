@@ -489,12 +489,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_panel_recovery.py:114:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_panel_recovery.py:115:22",
    "node": "SetLit",
    "rule": "py-set",
@@ -571,6 +565,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `catalog` inferred as `Option<Value>`"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:325:20",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_panel_recovery.py:325:35",

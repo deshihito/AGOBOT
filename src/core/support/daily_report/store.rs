@@ -306,15 +306,18 @@ pub fn _clean_state(raw: &Value) -> Value {
                     vec![
                         (
                             ("opt_in").to_string(),
-                            serde_json::to_value(&(__truthy(&__get(&entry, "opt_in")))).unwrap(),
+                            serde_json::to_value(&(__truthy(&(__get(&entry, "opt_in"))))).unwrap(),
                         ),
                         (
                             ("last_sent").to_string(),
                             serde_json::to_value(
                                 &(if (last_sent.is_string()) {
-                                    last_sent
+                                    (last_sent).clone()
                                 } else {
-                                    ()
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
                                 }),
                             )
                             .unwrap(),
@@ -353,7 +356,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"DAILY_REPORT_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
         }

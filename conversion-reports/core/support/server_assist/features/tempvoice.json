@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/tempvoice.py",
  "from": "python",
  "to": "rust",
- "total": 547,
- "full": 478,
- "partial": 30,
+ "total": 548,
+ "full": 488,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/tempvoice.py:8:0",
@@ -16,43 +16,13 @@
    "src": "core/support/server_assist/features/tempvoice.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:14:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:63:19",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:70:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load_all` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:78:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:84:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:86:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `delete` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:100:44",
@@ -65,36 +35,6 @@
    "node": "Try",
    "rule": "py-try-var-escape",
    "reason": "variable(s) assigned inside `try`/`except` (limit) escape into enclosing scope"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:116:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:117:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:118:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:119:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:119:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:144:4",
@@ -289,6 +229,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/tempvoice.py:84:12",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:91:4",

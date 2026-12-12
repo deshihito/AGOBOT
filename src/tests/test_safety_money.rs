@@ -3800,14 +3800,17 @@ impl PayConfirmFlowTest {
         let mut wallet = _RecordingWalletCog::new();
         let mut receiver = _user(2, false, "受取太郎");
         let mut bot = _FakeBot::new(
-            serde_json::Value::Object(
-                vec![(
-                    ("WalletCog").to_string(),
-                    serde_json::to_value(&(wallet)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ),
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
             serde_json::to_value(
                 &(serde_json::Value::Object(
                     vec![((2).to_string(), serde_json::to_value(&(receiver)).unwrap())]
@@ -3936,19 +3939,14 @@ impl PayConfirmFlowTest {
                     .get("content")
                     .cloned()
                     .unwrap_or(
-                        serde_json::to_value(
-                            &(if !((__xlate_index(&interaction.response.edited, 0 as i64)).0)
-                                .is_empty()
-                            {
-                                __xlate_index(
-                                    &(__xlate_index(&interaction.response.edited, 0 as i64)).0,
-                                    0 as i64,
-                                )
-                            } else {
-                                ""
-                            }),
-                        )
-                        .unwrap(),
+                        if !((__xlate_index(&interaction.response.edited, 0 as i64)).0).is_empty() {
+                            __xlate_index(
+                                &(__xlate_index(&interaction.response.edited, 0 as i64)).0,
+                                0 as i64,
+                            )
+                        } else {
+                            serde_json::Value::String(("").to_string())
+                        },
                     )),
             ),
             self.__base.long_message,
@@ -4044,14 +4042,17 @@ impl FlushBeforeWalletTest {
         // UNIMPLEMENTED: return type of `tracked_change` cannot be determined uniquely from its return statements (tests/test_safety_money.py:391:12)
         wallet._change_balance = tracked_change;
         let mut bot = _FakeBot::new(
-            serde_json::Value::Object(
-                vec![(
-                    ("WalletCog").to_string(),
-                    serde_json::to_value(&(wallet)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ),
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
         let mut cog = ItemsCog(bot);
@@ -4088,14 +4089,17 @@ impl FlushBeforeWalletTest {
         // UNIMPLEMENTED: return type of `tracked_change` cannot be determined uniquely from its return statements (tests/test_safety_money.py:421:12)
         wallet._change_balance = tracked_change;
         let mut bot = _FakeBot::new(
-            serde_json::Value::Object(
-                vec![(
-                    ("WalletCog").to_string(),
-                    serde_json::to_value(&(wallet)).unwrap(),
-                )]
-                .into_iter()
-                .collect(),
-            ),
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
             serde_json::Value::Null,
         );
         let mut cog = MarketCog(bot);
@@ -4162,7 +4166,13 @@ impl TradeModalFiniteTest {
     }
     pub fn test_nan_and_inf_rejected_without_state_change(&mut self) {
         for raw in {
-            let __t = (("nan", "inf", "-inf", "NaN", "Infinity"));
+            let __t = ((
+                "nan".to_string(),
+                "inf".to_string(),
+                "-inf".to_string(),
+                "NaN".to_string(),
+                "Infinity".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -4173,10 +4183,10 @@ impl TradeModalFiniteTest {
             .into_iter()
         } {
             for side in {
-                let __t = (("buy", "sell"));
+                let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (kwargs, modal, interaction, cog, args) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (args, modal, interaction, kwargs, cog) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }
@@ -4229,7 +4239,11 @@ impl ItemBuyRefundFailureTest {
         let __td_37 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_37.name();
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        let mut calls = HashMap::from([("n".to_string(), 0)]);
+        let mut calls = serde_json::Value::Object(
+            vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        );
         #[derive(Clone, Debug)]
         pub struct _Wallet {}
         impl _Wallet {

@@ -2,6 +2,10 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -11,6 +15,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -126,7 +135,7 @@ pub use crate::core::support::guild_settings::get_store as get_guild_store;
 
 pub use crate::core::general::libretranslate::LibreTranslateClient;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/translation_settings.py:9:0)
+pub use crate::core::support::storage::KVStore;
 
 pub const TRANSLATION_NAMESPACE: &str = "translation_preferences";
 
@@ -136,12 +145,12 @@ pub async fn ensure_loaded() {
 
 pub fn normalize_source_locale(value: &Value) -> String {
     value = __xlate_index(
-        &format!("{}", {
+        &__str_of(&{
             let __v = (value).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                "auto"
+                serde_json::Value::String(("auto").to_string())
             }
         })
         .to_lowercase()
@@ -151,11 +160,13 @@ pub fn normalize_source_locale(value: &Value) -> String {
         .collect::<Vec<String>>(),
         0 as i64,
     );
-    if SOURCE_LOCALES.contains(&value) {
-        value
-    } else {
-        "auto"
-    }
+    __str_of(
+        &(if SOURCE_LOCALES.contains(&value) {
+            (value).clone()
+        } else {
+            serde_json::Value::String(("auto").to_string())
+        }),
+    )
 }
 
 // UNIMPLEMENTED: function `translation_settings` has unannotated parameter(s): store (core/general/translation_settings.py:29:0)
@@ -167,9 +178,9 @@ pub async fn update_translation_settings(
     target_locale: Option<String>,
 ) -> Value {
     let mut key = format!("{}", user_id);
-    let mut current = _store.load_local().get(key);
-    let mut values = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        dict(current)
+    let mut current = __get(&_store.load_local(), &key);
+    let mut values = if (current.is_object()) {
+        serde_json::to_value(&(current)).unwrap_or(serde_json::Value::Null)
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
     };
@@ -182,7 +193,7 @@ pub async fn update_translation_settings(
     if target_locale.is_some() {
         // UNIMPLEMENTED: assignment target is unsupported (core/general/translation_settings.py:65:8)
     }
-    (_store.set(key, values)).await;
+    (_store.set(key, values, true)).await;
     values
 }
 
@@ -199,20 +210,21 @@ pub async fn translate_message(
     {
         return text;
     }
-    source_locale = normalize_source_locale(source_locale);
-    target_locale =
-        crate::core::support::localization::localization::normalize_locale(target_locale);
+    source_locale = normalize_source_locale(&(serde_json::to_value(&(source_locale)).unwrap()));
+    target_locale = crate::core::support::localization::localization::normalize_locale(
+        &(serde_json::to_value(&(target_locale)).unwrap()),
+    );
     if source_locale.as_str() != "auto" && source_locale == target_locale {
         return text;
     }
-    client = {
+    client = Some({
         let __v = (client).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            LibreTranslateClient::new(None, None, 30.0)
+            LibreTranslateClient::new({ None }, { None }, 30.0)
         }
-    };
+    });
     (client.translate(text)).await
 }
 
@@ -220,7 +232,7 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut SOURCE_LOCALES = {
-            let __l = (("auto",));
+            let __l = (("auto".to_string(),));
             let __r = (crate::core::support::localization::localization::SUPPORTED_LOCALES);
             (
                 __l.0.clone(),
@@ -238,7 +250,7 @@ pub fn main() {
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         let mut SOURCE_LOCALE_FLAGS =
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-        let mut _store = KVStore(TRANSLATION_NAMESPACE);
+        let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -2639,7 +2639,11 @@ impl RenderTest {
     pub fn setUp(&mut self) {
         self.rows =
             Some(serde_json::to_value(&(board.build_rows(sample_data(), "general", 100))).unwrap());
-        self.names = HashMap::from([(1, "さくら"), (2, "たろう"), (3, "さん")]);
+        self.names = HashMap::from([
+            (1, "さくら".to_string()),
+            (2, "たろう".to_string()),
+            (3, "さん".to_string()),
+        ]);
     }
     pub fn test_board_first_page_has_podium_layout(&mut self) {
         let mut png = board.render_board_png(self.rows);
@@ -2714,11 +2718,11 @@ impl RenderTest {
         let mut png = crate::core::general::exp::exp_board::render_card_png(
             42,
             "名無し".to_string(),
-            None,
+            { None },
             1234,
             567,
             Some(2),
-            None,
+            { None },
         );
         let mut img = Image.open(__XlateBytesIO::new(png));
         todo!(
@@ -2734,8 +2738,8 @@ impl RenderTest {
             Some(buf.getvalue()),
             0,
             0,
-            None,
-            None,
+            { None },
+            { None },
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2981,14 +2985,14 @@ impl RankingViewWiringTest {
             .collect::<Vec<_>>();
         for expected in {
             let __t = ((
-                "総合",
-                "チャット",
-                "VC",
-                "サーバー内",
-                "全体",
-                "更新",
-                "自分の順位",
-                "活動ボード",
+                "総合".to_string(),
+                "チャット".to_string(),
+                "VC".to_string(),
+                "サーバー内".to_string(),
+                "全体".to_string(),
+                "更新".to_string(),
+                "自分の順位".to_string(),
+                "活動ボード".to_string(),
             ));
             vec![
                 __t.0.clone(),

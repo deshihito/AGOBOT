@@ -3331,7 +3331,7 @@ fn __xlate_arg_format_action(
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tools/worldbox_backup.py:24:0)
+pub use crate::core::support::storage::KVStore;
 
 pub const NAMESPACES: &[&str] = &[
     "worldbox_arena",

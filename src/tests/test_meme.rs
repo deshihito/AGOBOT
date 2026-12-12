@@ -11,6 +11,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -105,6 +110,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_slice_indices(
     __len: i64,
@@ -2304,7 +2317,21 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: function `_image_bytes` has unannotated parameter(s): size, color (tests/test_meme.py:22:0)
 
-// UNIMPLEMENTED: return type of `_font_path` cannot be determined uniquely from its return statements (tests/test_meme.py:32:0)
+pub fn _font_path() -> Option<String> {
+    let mut path = crate::core::general::meme::_meme_font_path();
+    if (path).is_some() {
+        return path;
+    }
+    let mut fonts = crate::core::general::miq::miq::_miq_available_fonts();
+    if !(fonts).is_empty() {
+        (__xlate_index(&fonts, 0 as i64)).2
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
+}
 
 pub struct RenderMemeTest {
     pub __base: __XlateTestCase,
@@ -2370,7 +2397,7 @@ impl RenderMemeTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
+        self.font_path = (_font_path()).map(|__v| serde_json::to_value(&(__v)).unwrap());
     }
     pub fn test_returns_png_and_draws_text(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
@@ -2378,7 +2405,7 @@ impl RenderMemeTest {
             Some(base),
             "上テキスト".to_string(),
             "下テキスト".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
@@ -2402,14 +2429,17 @@ impl RenderMemeTest {
     pub fn test_top_only_and_bottom_only(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         for (top, bottom) in {
-            let __t = ((("上だけ", ""), ("", "下だけ")));
+            let __t = ((
+                ("上だけ".to_string(), "".to_string()),
+                ("".to_string(), "下だけ".to_string()),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut data = crate::core::general::meme::render_meme_png(
                 Some(base),
                 top,
                 bottom,
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
@@ -2421,7 +2451,7 @@ impl RenderMemeTest {
                 Some(base),
                 "".to_string(),
                 "".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             );
         });
         let _ = __xlate_check_raises(
@@ -2435,9 +2465,9 @@ impl RenderMemeTest {
         let __ut_res_1 = __xlate_catch(|| {
             crate::core::general::meme::render_meme_png(
                 Some(base),
-                "  ".to_string(),
+                ("  ").to_string(),
                 (),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             );
         });
         let _ = __xlate_check_raises(
@@ -2457,7 +2487,7 @@ impl RenderMemeTest {
                 ]),
                 "上".to_string(),
                 "".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             );
         });
         let _ = __xlate_check_raises(
@@ -2470,10 +2500,10 @@ impl RenderMemeTest {
         );
         let __ut_res_3 = __xlate_catch(|| {
             crate::core::general::meme::render_meme_png(
-                None,
+                { None },
                 "上".to_string(),
                 "".to_string(),
-                self.font_path,
+                (self.font_path).map(|__x| __str_of(&(__x))),
             );
         });
         let _ = __xlate_check_raises(
@@ -2491,7 +2521,7 @@ impl RenderMemeTest {
             Some(base),
             "大きい画像".to_string(),
             "縮小される".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
@@ -2506,7 +2536,7 @@ impl RenderMemeTest {
             Some(base),
             "小さい".to_string(),
             "".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
@@ -2521,7 +2551,7 @@ impl RenderMemeTest {
             Some(base),
             long_top,
             long_bottom,
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
@@ -2551,7 +2581,7 @@ impl RenderMemeTest {
             Some(_image_bytes((800, 600), (70, 130, 200))),
             ("あ").repeat((300).max(0) as usize),
             "".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2566,7 +2596,7 @@ impl RenderMemeTest {
             Some(buf.getvalue()),
             "GIF".to_string(),
             "".to_string(),
-            self.font_path,
+            (self.font_path).map(|__x| __str_of(&(__x))),
         );
         let mut img = Image.open(__XlateBytesIO::new(data));
         todo!(
@@ -2814,7 +2844,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

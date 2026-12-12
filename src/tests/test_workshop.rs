@@ -3802,7 +3802,7 @@ impl TierDefinitionTest {
             __items.into_iter()
         } {
             let mut total = crate::core::general::workshop::workshop::lifetime_expected_value(
-                __str_of(&tier_id),
+                __str_of(&(tier_id)),
             );
             let mut price = ((workshop.MACHINE_TIERS)
                 .get((tier_id).as_str().unwrap_or(""))
@@ -4924,9 +4924,9 @@ impl RegistryTest {
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         for action_id in {
             let __t = ((
-                "general:machine_buy",
-                "general:workshop_claim",
-                "general:craft",
+                "general:machine_buy".to_string(),
+                "general:workshop_claim".to_string(),
+                "general:craft".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {

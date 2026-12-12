@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 933,
- "full": 872,
+ "total": 947,
+ "full": 890,
  "partial": 31,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/support/server_assist/features/customreplies.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:49:35",
@@ -91,12 +91,6 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:269:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/customreplies.py:263:0",
    "node": "Call",
    "rule": "py-discord-ui",
@@ -157,28 +151,10 @@
    "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:488:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:495:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "core/support/server_assist/features/customreplies.py:502:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `on_submit` has unannotated parameter(s): interaction"
-  },
-  {
-   "src": "core/support/server_assist/features/customreplies.py:570:8",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:582:4",

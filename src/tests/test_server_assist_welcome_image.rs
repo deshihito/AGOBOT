@@ -2683,7 +2683,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_welcome_image.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2753,11 +2753,11 @@ impl WelcomeCardRenderTest {
         } {
             let mut png =
                 crate::core::support::server_assist::features::welcome::render_welcome_card(
-                    None,
+                    { None },
                     "あおい".to_string(),
                     "テストサーバー".to_string(),
                     Some(42),
-                    __str_of(&theme),
+                    __str_of(&(theme)),
                 );
             __xlate_assert_true(
                 __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2775,10 +2775,10 @@ impl WelcomeCardRenderTest {
     }
     pub fn test_render_unknown_theme_falls_back(&mut self) {
         let mut png = crate::core::support::server_assist::features::welcome::render_welcome_card(
-            None,
+            { None },
             "aoi".to_string(),
             "guild".to_string(),
-            None,
+            { None },
             "bogus".to_string(),
         );
         __xlate_assert_true(
@@ -2789,14 +2789,14 @@ impl WelcomeCardRenderTest {
     }
     pub fn test_themes_differ(&mut self) {
         let mut white = crate::core::support::server_assist::features::welcome::render_welcome_card(
-            None,
+            { None },
             "aoi".to_string(),
             "guild".to_string(),
             Some(1),
             "white".to_string(),
         );
         let mut dark = crate::core::support::server_assist::features::welcome::render_welcome_card(
-            None,
+            { None },
             "aoi".to_string(),
             "guild".to_string(),
             Some(1),
@@ -3034,7 +3034,7 @@ impl WelcomeCardFontTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (crate::core::support::server_assist::features::welcome::_font_covers_japanese(
-                    picked,
+                    (picked).unwrap(),
                 )),
             ),
             self.__base.long_message,
@@ -3106,7 +3106,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

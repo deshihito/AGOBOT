@@ -2502,7 +2502,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_support_globalchat.py:22:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.globalchat` resolved via crate::
 
@@ -2729,7 +2729,9 @@ impl _StoreTestCase {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         crate::core::support::guild_settings::set_store(Some(
-            crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings")),
+            crate::core::support::guild_settings::GuildSettings::new(KVStore::new(
+                "guild_settings".to_string(),
+            )),
         ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
@@ -2836,7 +2838,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

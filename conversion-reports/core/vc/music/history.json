@@ -2,34 +2,10 @@
  "source": "core/vc/music/history.py",
  "from": "python",
  "to": "rust",
- "total": 363,
- "full": 321,
+ "total": 362,
+ "full": 328,
  "partial": 23,
  "unsupported": [
-  {
-   "src": "core/vc/music/history.py:58:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:68:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:75:63",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:77:7",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
   {
    "src": "core/vc/music/history.py:82:0",
    "node": "Class",
@@ -92,30 +68,6 @@
   },
   {
    "src": "core/vc/music/history.py:355:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:364:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:364:46",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:370:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/music/history.py:370:47",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"

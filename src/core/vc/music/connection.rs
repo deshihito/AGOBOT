@@ -1764,7 +1764,7 @@ impl ConnectionMixin {
             return Some("サーバーの中で実行してください。".to_string());
         }
         if todo!("UNIMPLEMENTED: expression NamedExpr is not supported in v1") {
-            return Some(busy);
+            return busy;
         }
         let mut vc = guild.voice_client;
         if vc.is_some() && vc.is_connected() {
@@ -1775,7 +1775,7 @@ impl ConnectionMixin {
             {
                 // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/connection.py:144:16)
             }
-            return None;
+            return { None };
         }
         let mut voice = getattr(r.user, "voice", ());
         let mut channel = {
@@ -1786,7 +1786,9 @@ impl ConnectionMixin {
             return Some("先にボイスチャンネルに参加してください。".to_string());
         }
         // UNIMPLEMENTED: except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically) (core/vc/music/connection.py:156:8)
-        None
+        {
+            None
+        }
     }
 }
 

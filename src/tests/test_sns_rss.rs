@@ -1,7 +1,5 @@
 //! Tests for generic RSS subscriptions in SNS notify (feature gap #4).
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2161,7 +2159,7 @@ impl NormalizeRssUrlTest {
     pub fn test_accepts_http_https(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (normalize_rss_url(" https://example.com/feed ".to_string())).to_string(),
+                (normalize_rss_url((" https://example.com/feed ").to_string())).to_string(),
             ),
             __XlatePyVal::Str(("https://example.com/feed").to_string()),
             self.__base.long_message,
@@ -2179,10 +2177,10 @@ impl NormalizeRssUrlTest {
     pub fn test_rejects_bad_urls(&mut self) {
         for bad in {
             let __t = ((
-                "",
-                "example.com/feed",
-                "ftp://example.com/feed",
-                "javascript:alert(1)",
+                "".to_string(),
+                "example.com/feed".to_string(),
+                "ftp://example.com/feed".to_string(),
+                "javascript:alert(1)".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -2242,7 +2240,7 @@ impl ParseGenericFeedTest {
         __errs
     }
     pub fn test_rss20(&mut self) {
-        let (mut title, mut items) = parse_generic_feed(RSS20);
+        let (mut title, mut items) = parse_generic_feed((RSS20).to_vec());
         __xlate_assert_eq(
             __XlatePyVal::Str((title).to_string()),
             __XlatePyVal::Str(("テストブログ").to_string()),
@@ -2266,7 +2264,7 @@ impl ParseGenericFeedTest {
         );
     }
     pub fn test_atom(&mut self) {
-        let (mut title, mut items) = parse_generic_feed(ATOM);
+        let (mut title, mut items) = parse_generic_feed((ATOM).to_vec());
         __xlate_assert_eq(
             __XlatePyVal::Str((title).to_string()),
             __XlatePyVal::Str(("Atom Blog").to_string()),
@@ -2357,32 +2355,41 @@ impl RssSettingsTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rss_sub_round_trip(&mut self) {
-        let mut raw = HashMap::from([(
-            "subs".to_string(),
-            vec![serde_json::Value::Object(
-                vec![
-                    (
-                        ("platform").to_string(),
-                        serde_json::to_value(&("rss")).unwrap(),
-                    ),
-                    (
-                        ("key").to_string(),
-                        serde_json::to_value(&("https://example.com/feed")).unwrap(),
-                    ),
-                    (
-                        ("name").to_string(),
-                        serde_json::to_value(&("Blog")).unwrap(),
-                    ),
-                    (
-                        ("seen").to_string(),
-                        serde_json::to_value(&(vec![serde_json::to_value(&("a")).unwrap()]))
-                            .unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            )],
-        )]);
+        let mut raw = serde_json::Value::Object(
+            vec![(
+                ("subs").to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![
+                            (
+                                ("platform").to_string(),
+                                serde_json::to_value(&("rss")).unwrap(),
+                            ),
+                            (
+                                ("key").to_string(),
+                                serde_json::to_value(&("https://example.com/feed")).unwrap(),
+                            ),
+                            (
+                                ("name").to_string(),
+                                serde_json::to_value(&("Blog")).unwrap(),
+                            ),
+                            (
+                                ("seen").to_string(),
+                                serde_json::to_value(
+                                    &(vec![serde_json::Value::String(("a").to_string())]),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut settings = get_sns_settings(FakeStore::new(raw), 1);
         __xlate_assert_eq(
             __XlatePyVal::Int(((settings["subs"]).len() as i64) as i128),
@@ -2411,7 +2418,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

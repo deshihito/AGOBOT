@@ -4887,7 +4887,12 @@ impl PreviewSourceTest {
             );
         }
         for game_id in {
-            let __t = (("quiz", "jinrou", "cipher", "insider"));
+            let __t = ((
+                "quiz".to_string(),
+                "jinrou".to_string(),
+                "cipher".to_string(),
+                "insider".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             {
@@ -4977,7 +4982,11 @@ impl GuideNoticeTest {
     }
     pub fn test_guide_unchanged_for_normal_games(&mut self) {
         for game_id in {
-            let __t = (("quiz", "jinrou", "cipher"));
+            let __t = ((
+                "quiz".to_string(),
+                "jinrou".to_string(),
+                "cipher".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_not_in(__XlatePyVal::Str((PREVIEW_NOTICE).to_string()), __XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")).to_string()), self.__base.long_message, None);
@@ -5036,7 +5045,7 @@ impl HubDisplayTest {
         let mut options = serde_json::Value::Object(vec![].into_iter().collect());
         let mut pages = game_select_pages();
         for i in 0..((pages).len() as i64) {
-            let mut select = GameSelect::new(None, (), Some(i));
+            let mut select = GameSelect::new({ None }, (), Some(i));
             for option in select.clone().get_options() {
                 options[option.value] = serde_json::to_value(&(option.label)).unwrap();
             }
@@ -5135,7 +5144,12 @@ impl PanelNoticeTest {
         __errs
     }
     pub fn test_panel_without_notice_is_legacy_format(&mut self) {
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), 600, None);
+        let mut view = GamePanelView::new(
+            "題".to_string(),
+            "本文".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((panel_text(view)).to_string()),
             __XlatePyVal::Str(("## 題\n本文").to_string()),
@@ -5145,7 +5159,12 @@ impl PanelNoticeTest {
     }
     pub fn test_panel_with_notice(&mut self) {
         let mut line = preview_notice_line("wirecut".to_string());
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), 600, line);
+        let mut view = GamePanelView::new(
+            "題".to_string(),
+            "本文".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            line,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Str((panel_text(view)).to_string()),
             __XlatePyVal::Str((format!("## 題\n{}\n本文", line)).to_string()),
@@ -5155,8 +5174,13 @@ impl PanelNoticeTest {
     }
     pub fn test_notice_survives_set_content(&mut self) {
         let mut line = preview_notice_line("ito".to_string());
-        let mut view = GamePanelView::new("題".to_string(), "本文".to_string(), 600, line);
-        view.set_content(None, "差し替え");
+        let mut view = GamePanelView::new(
+            "題".to_string(),
+            "本文".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            line,
+        );
+        view.set_content({ None }, Some("差し替え".to_string()));
         let mut text = panel_text(view);
         __xlate_assert_in(
             match &(line) {
@@ -5259,7 +5283,10 @@ impl CogPanelTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): LiarDice (tests/test_game_preview.py:152:8)
         use crate::core::game::liardice::liardice::LiarDiceGame;
         let mut cog = LiarDice(FakeBot());
-        let mut panel = cog._panel(LiarDiceGame::new(vec![1, 2], ()));
+        let mut panel = cog._panel(LiarDiceGame::new(vec![1, 2], {
+            let _ = (());
+            serde_json::Value::Null
+        }));
         __xlate_assert_in(
             match &(preview_notice_line("liardice".to_string())) {
                 Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
@@ -5274,7 +5301,7 @@ impl CogPanelTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Hanabi (tests/test_game_preview.py:159:8)
         use crate::core::game::hanabi::hanabi::HanabiGame;
         let mut cog = Hanabi(FakeBot());
-        let mut panel = cog._panel(123, HanabiGame::new(vec![1, 2], None));
+        let mut panel = cog._panel(123, HanabiGame::new(vec![1, 2], { None }));
         __xlate_assert_in(
             match &(preview_notice_line("hanabi".to_string())) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
@@ -5375,10 +5402,28 @@ impl CogPanelAsyncTest {
     pub async fn test_wirecut_recruit_panel(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): WireCut (tests/test_game_preview.py:168:8)
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(777, guild, "game".to_string());
-        let mut host = FakeMember::new(1, guild, ());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(777)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
+        let mut host = FakeMember::new(serde_json::to_value(&(1)).unwrap(), guild, {
+            let _ = (());
+            serde_json::Value::Null
+        });
         let mut cog = WireCut(FakeBot(channel));
-        let mut inter = FakeInteraction::new(host, channel, (), ());
+        let mut inter = FakeInteraction::new(
+            host,
+            channel,
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_game_preview.py:174:8)
         let mut view = inter.response.sent[0 as usize].view;
         __xlate_assert_in(
@@ -5395,9 +5440,13 @@ impl CogPanelAsyncTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Ito (tests/test_game_preview.py:181:8)
         use crate::core::game::ito::ito::ItoSession;
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(778, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(778)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut cog = Ito(FakeBot(channel));
-        let mut session = ItoSession::new(vec![1, 2], vec!["テーマ".to_string()], None);
+        let mut session = ItoSession::new(vec![1, 2], vec!["テーマ".to_string()], { None });
         session.next_round();
         (cog._round_panel(channel, session)).await;
         __xlate_assert_in(
@@ -5416,7 +5465,11 @@ impl CogPanelAsyncTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): Hoshi (tests/test_game_preview.py:192:8)
         use crate::core::game::hoshi::hoshi::HoshiGame;
         let mut guild = FakeGuild::new(1);
-        let mut channel = FakeChannel::new(779, guild, "game".to_string());
+        let mut channel = FakeChannel::new(
+            serde_json::to_value(&(779)).unwrap(),
+            guild,
+            "game".to_string(),
+        );
         let mut cog = Hoshi(FakeBot(channel));
         let mut game = HoshiGame::new(vec![1, 2, 3], Some(__XlateRandom::new_seeded(0)));
         (cog._phase_panel(channel, game)).await;

@@ -2461,11 +2461,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/stickyroles.py:11:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/stickyroles.py:11:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/stickyroles.py:13:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2495,9 +2496,9 @@ pub fn reset_cache() {
 
 pub fn _store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_stickyroles"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _cache_data() -> HashMap<String, Vec<i64>> {
@@ -2506,7 +2507,7 @@ pub async fn _cache_data() -> HashMap<String, Vec<i64>> {
             serde_json::to_value(&((_store().load_all()).await)).unwrap_or(serde_json::Value::Null),
         );
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 pub fn _key(guild_id: i64, user_id: i64) -> String {
@@ -2520,22 +2521,18 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("ignore_bots").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "ignore_bots",
-                        serde_json::to_value(&(true)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "ignore_bots", serde_json::to_value(&(true)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2570,7 +2567,7 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
         if top.is_some() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/features/stickyroles.py:71:12)
         }
-        if !result.contains(&role) {
+        if !result.contains(&(role)) {
             result.push(role.clone());
         }
     }
@@ -2579,31 +2576,45 @@ pub fn _assignable_roles(guild: &Value, roles: Vec<Value>) -> Vec<Value> {
 
 pub async fn on_member_remove(cog: &Value, member: &Value) {
     let mut current = settings(member.guild.id);
-    if !(__truthy(
-        &(current)
-            .get("enabled")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
-    )) || ({
-        let __v = ((current)
-            .get("ignore_bots")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots")))
-            .clone())
-        .clone();
-        if __truthy(&__v) {
-            member
-                .get("bot")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(false)).unwrap())
-        } else {
-            __v
-        }
-    }) {
+    if __truthy(
+        &({
+            let __v = (!(__truthy(
+                &((current)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            )))
+            .clone();
+            if __v {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                {
+                    let __v = ((current)
+                        .get("ignore_bots")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))
+                        })
+                        .clone())
+                    .clone();
+                    if __truthy(&__v) {
+                        serde_json::to_value(
+                            &(member
+                                .get("bot")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(false)).unwrap())),
+                        )
+                        .unwrap()
+                    } else {
+                        __v
+                    }
+                }
+            }
+        }),
+    ) {
         return;
     }
-    let mut roles = _assignable_roles(
-        member.guild,
-        {
+    let mut roles = _assignable_roles(member.guild, {
+        let __src: Vec<String> = ({
             let __v = (member
                 .get("roles")
                 .cloned()
@@ -2617,8 +2628,12 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
         }
         .iter()
         .cloned()
-        .collect::<Vec<_>>(),
-    );
+        .collect::<Vec<_>>());
+        __src
+            .into_iter()
+            .map(|__x| serde_json::to_value(&(__x)).unwrap())
+            .collect::<Vec<Value>>()
+    });
     let mut role_ids = roles
         .iter()
         .map(|role| ((*role).id as i64))
@@ -2627,35 +2642,53 @@ pub async fn on_member_remove(cog: &Value, member: &Value) {
     let mut key = _key(member.guild.id, member.id);
     if !(role_ids).is_empty() {
         cache.insert(key, role_ids);
-        (_store().set(key, role_ids)).await;
+        (_store().set(key, &(serde_json::to_value(&(role_ids)).unwrap()), true)).await;
     } else {
-        cache.remove(&key).unwrap_or(());
-        (_store().delete(key)).await;
+        cache.remove(&key).map(|__v| Some(__v)).unwrap_or({
+            let _ = (());
+            None
+        });
+        (_store().delete(key, true)).await;
     }
 }
 
 pub async fn on_member_join(cog: &Value, member: &Value) {
     let mut current = settings(member.guild.id);
-    if !(__truthy(
-        &(current)
-            .get("enabled")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
-    )) || ({
-        let __v = ((current)
-            .get("ignore_bots")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots")))
-            .clone())
-        .clone();
-        if __truthy(&__v) {
-            member
-                .get("bot")
-                .cloned()
-                .unwrap_or(serde_json::to_value(&(false)).unwrap())
-        } else {
-            __v
-        }
-    }) {
+    if __truthy(
+        &({
+            let __v = (!(__truthy(
+                &((current)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            )))
+            .clone();
+            if __v {
+                serde_json::to_value(&(__v)).unwrap()
+            } else {
+                {
+                    let __v = ((current)
+                        .get("ignore_bots")
+                        .unwrap_or_else(|| {
+                            __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))
+                        })
+                        .clone())
+                    .clone();
+                    if __truthy(&__v) {
+                        serde_json::to_value(
+                            &(member
+                                .get("bot")
+                                .cloned()
+                                .unwrap_or(serde_json::to_value(&(false)).unwrap())),
+                        )
+                        .unwrap()
+                    } else {
+                        __v
+                    }
+                }
+            }
+        }),
+    ) {
         return;
     }
     let mut cache = (_cache_data()).await;
@@ -2670,8 +2703,11 @@ pub async fn on_member_join(cog: &Value, member: &Value) {
         .collect::<Vec<_>>();
     roles = _assignable_roles(member.guild, roles);
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/stickyroles.py:108:4)
-    cache.remove(&key).unwrap_or(());
-    (_store().delete(key)).await;
+    cache.remove(&key).map(|__v| Some(__v)).unwrap_or({
+        let _ = (());
+        None
+    });
+    (_store().delete(key, true)).await;
 }
 
 #[derive(Clone)]
@@ -2689,9 +2725,37 @@ impl StickySettingsView {
     pub fn new(cog: &Value, guild_id: i64) -> Self {
         let mut __this = Self::__xlate_placeholder();
         __this.settings = settings(guild_id);
-        __this.__base = AssistFeatureView::new(&cog, guild_id);
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
-        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.__base = AssistFeatureView::new(&(cog), guild_id);
+        __this.clone().add_item(
+            AssistToggleButton::new(
+                "enabled".to_string(),
+                "ロール復元".to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                2,
+                (),
+                serde_json::to_value(&(false)).unwrap(),
+                (),
+            )
+            .into_item(),
+        );
+        __this.clone().add_item(
+            AssistToggleButton::new(
+                "ignore_bots".to_string(),
+                "BOTを除外".to_string(),
+                {
+                    let _ = (());
+                    serde_json::Value::Null
+                },
+                2,
+                (),
+                serde_json::to_value(&(false)).unwrap(),
+                (),
+            )
+            .into_item(),
+        );
         __this
     }
     pub fn add_item(&self, __item: __XlateUiItem) -> Self {
@@ -2735,7 +2799,7 @@ impl StickySettingsView {
         DATA.get_or_init(|| KEY).clone()
     }
     pub fn embed(&self) -> __XlateEmbed {
-        __XlateEmbed::new(Some("ロール復元".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("退出したメンバーのロールを保存し、再参加時に戻します。\n\n**状態**: {}\n**BOTを除外**: {}\n\nBotの最上位ロール以上、managedロール、@everyoneは復元しません。ロールを戻すには「ロールの管理」権限が必要です。", if __truthy(&(self.settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()) { "オン" } else { "オフ" }, if __truthy(&(self.settings).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone()) { "オン" } else { "オフ" }), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
+        __XlateEmbed::new(Some("ロール復元".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("退出したメンバーのロールを保存し、再参加時に戻します。\n\n**状態**: {}\n**BOTを除外**: {}\n\nBotの最上位ロール以上、managedロール、@everyoneは復元しません。ロールを戻すには「ロールの管理」権限が必要です。", if __truthy(&((self.settings).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone())) { "オン" } else { "オフ" }, if __truthy(&((self.settings).get("ignore_bots").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ignore_bots"))).clone())) { "オン" } else { "オフ" }), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
     }
 }
 

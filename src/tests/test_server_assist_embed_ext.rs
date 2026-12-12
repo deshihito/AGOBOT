@@ -1,7 +1,5 @@
 //! Tests for embed builder extensions: image/fields/templates (feature gap #7).
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 fn __len(v: &serde_json::Value) -> i64 {
@@ -2524,7 +2522,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_embed_ext.py:14:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.support.server_assist.features` resolved via crate::
 
@@ -2568,7 +2566,7 @@ impl ParseExtraTest {
         __errs
     }
     pub fn test_parse_image_thumbnail_fields(&mut self) {
-        let mut extra = crate::core::support::server_assist::features::embedbuilder::parse_extra_lines("画像: https://example.com/a.png\nサムネ: https://example.com/b.png\nF: 見出し | 内容\nF: 横 | 並び | inline\n関係ない行".to_string());
+        let mut extra = crate::core::support::server_assist::features::embedbuilder::parse_extra_lines(("画像: https://example.com/a.png\nサムネ: https://example.com/b.png\nF: 見出し | 内容\nF: 横 | 並び | inline\n関係ない行").to_string());
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((extra)
@@ -2719,7 +2717,7 @@ impl BuildEmbedTest {
                 (
                     ("fields").to_string(),
                     serde_json::to_value(
-                        &(vec![(serde_json::Value::Object(
+                        &(vec![serde_json::Value::Object(
                             vec![
                                 (("name").to_string(), serde_json::to_value(&("n")).unwrap()),
                                 (("value").to_string(), serde_json::to_value(&("v")).unwrap()),
@@ -2730,8 +2728,7 @@ impl BuildEmbedTest {
                             ]
                             .into_iter()
                             .collect(),
-                        ))
-                        .clone()]),
+                        )]),
                     )
                     .unwrap(),
                 ),
@@ -2741,7 +2738,7 @@ impl BuildEmbedTest {
         );
         let mut embed =
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
-                &spec,
+                &(spec),
             );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2760,14 +2757,24 @@ impl BuildEmbedTest {
         );
     }
     pub fn test_build_rejects_bad_url(&mut self) {
-        let mut spec = HashMap::from([
-            ("title".to_string(), "t"),
-            ("description".to_string(), "d"),
-            ("image_url".to_string(), "javascript:alert(1)"),
-        ]);
+        let mut spec = serde_json::Value::Object(
+            vec![
+                (("title").to_string(), serde_json::to_value(&("t")).unwrap()),
+                (
+                    ("description").to_string(),
+                    serde_json::to_value(&("d")).unwrap(),
+                ),
+                (
+                    ("image_url").to_string(),
+                    serde_json::to_value(&("javascript:alert(1)")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let __ut_res_0 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
-                &spec,
+                &(spec),
             );
         });
         let _ = __xlate_check_raises(
@@ -2780,17 +2787,27 @@ impl BuildEmbedTest {
         );
     }
     pub fn test_build_rejects_overlong(&mut self) {
-        let mut spec = HashMap::from([
-            ("title".to_string(), ("t").repeat((256).max(0) as usize)),
-            (
-                "description".to_string(),
-                ("d").repeat((4000).max(0) as usize),
-            ),
-            ("footer".to_string(), ("f").repeat((2048).max(0) as usize)),
-        ]);
+        let mut spec = serde_json::Value::Object(
+            vec![
+                (
+                    ("title").to_string(),
+                    serde_json::to_value(&(("t").repeat((256).max(0) as usize))).unwrap(),
+                ),
+                (
+                    ("description").to_string(),
+                    serde_json::to_value(&(("d").repeat((4000).max(0) as usize))).unwrap(),
+                ),
+                (
+                    ("footer").to_string(),
+                    serde_json::to_value(&(("f").repeat((2048).max(0) as usize))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let __ut_res_1 = __xlate_catch(|| {
             crate::core::support::server_assist::features::embedbuilder::build_embed_from_spec(
-                &spec,
+                &(spec),
             );
         });
         let _ = __xlate_check_raises(
@@ -2818,7 +2835,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

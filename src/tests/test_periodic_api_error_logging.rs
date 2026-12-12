@@ -2086,7 +2086,11 @@ impl IsConnectionErrorTests {
         );
         __xlate_assert_false(
             __XlatePyVal::Bool(
-                (is_connection_error(APIError::new("x".to_string(), "API_ERROR", ()))),
+                (is_connection_error(APIError::new(
+                    "x".to_string(),
+                    serde_json::Value::String(("API_ERROR").to_string()),
+                    (),
+                ))),
             ),
             self.__base.long_message,
             None,
@@ -2631,12 +2635,15 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut CONN_ERROR = APIError::new(
-            "自前DB APIに接続できません".to_string(),
-            "API_CONNECTION_ERROR",
+            ("自前DB APIに接続できません").to_string(),
+            serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
             (),
         );
-        let mut OTHER_API_ERROR =
-            APIError::new("DB API request failed".to_string(), "TABLE_NOT_FOUND", 404);
+        let mut OTHER_API_ERROR = APIError::new(
+            ("DB API request failed").to_string(),
+            serde_json::Value::String(("TABLE_NOT_FOUND").to_string()),
+            404,
+        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

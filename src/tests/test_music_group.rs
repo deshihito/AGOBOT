@@ -2338,7 +2338,16 @@ impl Base {
         };
         self.w = Some(serde_json::to_value(&(make_world())).unwrap());
         self.cog = Some(serde_json::to_value(&(sio_music.VoiceCog(self.bot))).unwrap());
-        self.bot.get_cog = |name| if name == "VoiceCog" { self.cog } else { () };
+        self.bot.get_cog = |name| {
+            if name == "VoiceCog" {
+                self.cog
+            } else {
+                {
+                    let _ = (());
+                    None
+                }
+            }
+        };
         self.hub = Some(serde_json::to_value(&(sio_voice.VoiceHub(self.bot))).unwrap());
     }
     pub async fn asyncTearDown(&mut self) {
@@ -2410,16 +2419,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

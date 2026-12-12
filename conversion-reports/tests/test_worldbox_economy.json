@@ -2,9 +2,9 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 1760,
- "full": 1621,
- "partial": 45,
+ "total": 1766,
+ "full": 1647,
+ "partial": 29,
  "unsupported": [
   {
    "src": "tests/test_worldbox_economy.py:33:4",
@@ -65,12 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `WorldBoxEconomyWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:162:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_economy.py:193:42",
@@ -167,12 +161,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `WorldBoxEconomyWorker` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:741:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_economy.py:755:8",
@@ -511,12 +499,6 @@
    "reason": "method `WorldBoxEconomyWorker` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1109:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1121:24",
    "node": "MethodCall",
    "rule": null,
@@ -563,12 +545,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_flush_metrics` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -633,6 +609,12 @@
    "reason": "return type of `add_op` inferred as `Value`"
   },
   {
+   "src": "tests/test_worldbox_economy.py:162:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
    "src": "tests/test_worldbox_economy.py:166:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -643,60 +625,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `json` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:189:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:189:30",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:189:45",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:190:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:190:29",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:190:47",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:191:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:191:28",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:191:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_economy.py:188:8",
@@ -711,10 +639,10 @@
    "reason": "return type of `add_op` inferred as `Value`"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_worldbox_economy.py:741:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_worldbox_economy.py:754:40",
@@ -729,48 +657,6 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:855:45",
    "node": "SetLit",
    "rule": "py-set",
@@ -783,22 +669,10 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:937:8",
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `asyncio` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:939:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_economy.py:942:12",
@@ -823,6 +697,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `add_op` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:1109:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

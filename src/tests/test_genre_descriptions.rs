@@ -3,8 +3,6 @@
 //! - パネルは説明文なし（タイトルだけ）で構築できること
 //! - ジャンル説明は「機能名の列挙」を書かず、ラベルから読み取れない情報だけを残すこと
 
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2034,7 +2032,14 @@ impl PanelEmbedTest {
         self.assert_title_only(ShortcutRootPanel(), "ショートカット登録");
     }
     pub fn test_help_overview_keeps_only_useful_lines(&mut self) {
-        let mut embed = overview_embed(HashMap::from([("categories".to_string(), vec![])]));
+        let mut embed = overview_embed(serde_json::Value::Object(
+            vec![(
+                ("categories").to_string(),
+                serde_json::to_value(&(vec![])).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2268,12 +2273,12 @@ impl GenreDescriptionPolicyTest {
     pub fn test_support_genres(&mut self) {
         for genre in {
             let __t = ((
-                "moderation",
-                "roles",
-                "logs",
-                "automation",
-                "notices",
-                "boardnotify",
+                "moderation".to_string(),
+                "roles".to_string(),
+                "logs".to_string(),
+                "automation".to_string(),
+                "notices".to_string(),
+                "boardnotify".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2379,7 +2384,13 @@ impl GenreDescriptionPolicyTest {
     }
     pub fn test_voice_genres(&mut self) {
         for genre in {
-            let __t = (("connection", "music", "studio", "trigger", "gvc_rooms"));
+            let __t = ((
+                "connection".to_string(),
+                "music".to_string(),
+                "studio".to_string(),
+                "trigger".to_string(),
+                "gvc_rooms".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2464,12 +2475,8 @@ impl GenreDescriptionPolicyTest {
                     continue;
                 }
                 let mut labels = actions_by_genre
-                    .iter()
-                    .find(|(__k, _)| *__k == genre)
-                    .map(|(_, __v)| *__v)
-                    .unwrap_or(vec![])
-                    .chars()
-                    .map(|__c| __c.to_string())
+                    .get(genre, vec![])
+                    .into_iter()
                     .filter_map(|__comp_item| {
                         let (label, _value) = __comp_item.clone();
                         Some(label)

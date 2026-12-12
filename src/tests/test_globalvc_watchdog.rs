@@ -2063,7 +2063,14 @@ impl IntervalDecisionTest {
         __xlate_assert_eq(
             __XlatePyVal::Float(
                 (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(Some(
-                    HashMap::from([("room".to_string(), vec![])]),
+                    serde_json::Value::Object(
+                        vec![(
+                            ("room").to_string(),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
                 ))),
             ),
             __XlatePyVal::Float(
@@ -2076,9 +2083,10 @@ impl IntervalDecisionTest {
     pub fn test_room_with_client_is_active(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(Some(
-                    HashMap::from([("room".to_string(), vec![__XlateObject::new()])]),
-                ))),
+                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(HashMap::from([(
+                    "room".to_string(),
+                    vec![__XlateObject::new()],
+                )]))),
             ),
             __XlatePyVal::Float((crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS)),
             self.__base.long_message,
@@ -2096,7 +2104,9 @@ impl IntervalDecisionTest {
                     gvc.GLOBAL_ROOMS.clear();
                     __xlate_assert_eq(
                         __XlatePyVal::Float(
-                            (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(None)),
+                            (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds({
+                                None
+                            })),
                         ),
                         __XlatePyVal::Float(
                             (crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_IDLE_SECONDS),
@@ -2107,7 +2117,9 @@ impl IntervalDecisionTest {
                     // UNIMPLEMENTED: assignment target is unsupported (tests/test_globalvc_watchdog.py:43:12)
                     __xlate_assert_eq(
                         __XlatePyVal::Float(
-                            (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(None)),
+                            (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds({
+                                None
+                            })),
                         ),
                         __XlatePyVal::Float(
                             (crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS),
@@ -2314,16 +2326,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

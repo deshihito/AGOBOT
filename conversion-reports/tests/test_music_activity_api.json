@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 270,
- "full": 210,
- "partial": 19,
+ "full": 211,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_music_activity_api.py:4:0",
@@ -355,12 +355,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_music_activity_api.py:96:50",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_music_activity_api.py:121:4",

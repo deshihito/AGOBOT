@@ -2,9 +2,9 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 528,
- "full": 418,
- "partial": 45,
+ "total": 526,
+ "full": 417,
+ "partial": 44,
  "unsupported": [
   {
    "src": "tests/test_poker_table.py:20:0",

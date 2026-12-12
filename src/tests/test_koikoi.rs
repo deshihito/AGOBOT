@@ -2691,7 +2691,12 @@ impl EvaluateTest {
     }
     pub fn test_four_and_five_lights(&mut self) {
         let mut four = {
-            let __t = (("crane", "curtain", "moon", "phoenix"));
+            let __t = ((
+                "crane".to_string(),
+                "curtain".to_string(),
+                "moon".to_string(),
+                "phoenix".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         }
         .map(|t| by_tag(t))
@@ -2700,7 +2705,12 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut four_rain = {
-            let __t = (("crane", "curtain", "moon", "rain"));
+            let __t = ((
+                "crane".to_string(),
+                "curtain".to_string(),
+                "moon".to_string(),
+                "rain".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         }
         .map(|t| by_tag(t))
@@ -2709,7 +2719,13 @@ impl EvaluateTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let mut five = {
-            let __t = (("crane", "curtain", "moon", "rain", "phoenix"));
+            let __t = ((
+                "crane".to_string(),
+                "curtain".to_string(),
+                "moon".to_string(),
+                "rain".to_string(),
+                "phoenix".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2727,7 +2743,11 @@ impl EvaluateTest {
     }
     pub fn test_inoshikacho_and_extra_tane(&mut self) {
         let mut base = {
-            let __t = (("boar", "butterfly", "deer"));
+            let __t = ((
+                "boar".to_string(),
+                "butterfly".to_string(),
+                "deer".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
         .map(|t| by_tag(t))
@@ -2926,7 +2946,12 @@ impl MatchFlowTest {
                     r#match.start_round();
                 } else if r#match.phase.as_str() == "play" {
                     r#match.play_hand(r#match.current, cpu_choose_play(r#match, r#match.current));
-                } else if ("choose_hand_capture", "choose_draw_capture").contains(&r#match.phase) {
+                } else if (
+                    "choose_hand_capture".to_string(),
+                    "choose_draw_capture".to_string(),
+                )
+                    .contains(&r#match.phase)
+                {
                     r#match.choose_capture(
                         r#match.current,
                         cpu_choose_capture(

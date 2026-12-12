@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 447,
- "full": 393,
+ "full": 396,
  "partial": 29,
  "unsupported": [
   {
@@ -107,24 +107,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.music_activity` has unresolved symbol(s): build_music_activity_snapshot"
-  },
-  {
-   "src": "core/vc/music/common.py:76:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:79:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `split` has no rule"
-  },
-  {
-   "src": "core/vc/music/common.py:91:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/vc/music/common.py:126:0",

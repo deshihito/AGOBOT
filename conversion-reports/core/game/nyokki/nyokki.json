@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 157,
  "full": 127,
- "partial": 15,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/game/nyokki/nyokki.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `unicodedata` has no Rust mapping"
-  },
   {
    "src": "core/game/nyokki/nyokki.py:42:0",
    "node": "Function",
@@ -111,6 +105,12 @@
    "reason": "Python `re` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/nyokki/nyokki.py:26:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `unicodedata` mapped to Rust std/crate equivalent"
+  },
+  {
    "src": "core/game/nyokki/nyokki.py:39:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -193,6 +193,7 @@
  "elapsed_ms": 0.0,
  "dependencies": [
   "regex = \"1\"",
-  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
+  "unicode-normalization = \"0.1\""
  ]
 }

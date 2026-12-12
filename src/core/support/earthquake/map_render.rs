@@ -16,7 +16,9 @@ pub use crate::core::support::earthquake::feed::QuakeEvent;
 pub const MAP_FILENAME: &str = "earthquake_map.png";
 
 pub fn render_map_png(event: QuakeEvent) -> Option<Vec<u8>> {
-    None
+    {
+        None
+    }
 }
 
 fn main() {}

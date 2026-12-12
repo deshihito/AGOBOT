@@ -2058,7 +2058,14 @@ impl MoneyPanelCleanupTest {
     }
     pub fn test_no_refresh_only_button(&mut self) {
         for category in {
-            let __t = (("home", "market", "items", "craft", "play", "more"));
+            let __t = ((
+                "home".to_string(),
+                "market".to_string(),
+                "items".to_string(),
+                "craft".to_string(),
+                "play".to_string(),
+                "more".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),

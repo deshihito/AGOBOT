@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 334,
+ "total": 331,
  "full": 287,
- "partial": 39,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:81:0",
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `server_ranking_opted_out` has unannotated parameter(s): store, guild_id"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:173:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/server_analytics/store.py:201:8",

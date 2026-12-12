@@ -1265,29 +1265,50 @@ pub fn parse_dice_message(content: String) -> Option<(i64, String, Option<i64>, 
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .strip(),
+        .trim()
+        .to_string(),
     );
     if !((r#match).is_some()) {
-        return None;
+        return { None };
     }
     let (mut count_text, mut operator, mut sides_text, mut int8_text) =
         r#match.as_ref().unwrap().groups();
     let mut int8 = int8_text.as_str() == "int8";
     let mut count = __xlate_parse_int(&count_text);
     if count < 1 || count > MAX_DICE_COUNT {
-        return Some((count, operator, -1, int8));
+        return Some({
+            let __t = ((count, operator, -1, int8));
+            (__t.0, __t.1, Some(__t.2), __t.3)
+        });
     }
     if sides_text.as_str() == "any" {
-        return Some((count, operator, (), int8));
+        return Some({
+            let __t = ((count, operator, (), int8));
+            (
+                __t.0,
+                __t.1,
+                {
+                    let _ = (__t.2);
+                    None
+                },
+                __t.3,
+            )
+        });
     }
     let mut sides = __xlate_parse_int(&sides_text);
     if sides < 1 || ((sides_text).chars().count() as i64) > MAX_SIDES_DIGITS {
-        return Some((count, operator, -1, int8));
+        return Some({
+            let __t = ((count, operator, -1, int8));
+            (__t.0, __t.1, Some(__t.2), __t.3)
+        });
     }
-    Some((count, operator, sides, int8))
+    Some({
+        let __t = ((count, operator, sides, int8));
+        (__t.0, __t.1, Some(__t.2), __t.3)
+    })
 }
 
 // UNIMPLEMENTED: function `roll_dice` has unannotated parameter(s): rng (core/game/dice/cog.py:43:0)

@@ -2056,7 +2056,7 @@ impl FakeHttp {
     pub fn auths(&mut self) -> Vec<Value> {
         self.requests
             .iter()
-            .filter(|r| __truthy(&__get(&**r, "headers")))
+            .filter(|r| __truthy(&(__get(&**r, "headers"))))
             .map(|r| {
                 ((*r)
                     .get("headers")
@@ -2113,7 +2113,7 @@ impl SarashinaTestCase {
                     }
                 };
             } else {
-                // UNIMPLEMENTED: assignment target is unsupported (tests/test_sarashina_ai.py:108:16)
+                std::env::set_var(&name, &value);
             }
         }
         sarashina._key_cooldown_until.clear();
@@ -2133,7 +2133,7 @@ impl SarashinaTestCase {
                     }
                 };
             } else {
-                // UNIMPLEMENTED: assignment target is unsupported (tests/test_sarashina_ai.py:116:16)
+                std::env::set_var(&name, &value);
             }
         }
     }

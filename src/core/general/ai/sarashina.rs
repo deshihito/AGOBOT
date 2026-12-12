@@ -273,13 +273,63 @@ pub fn __data_VOICES() -> &'static Vec<String> {
     static DATA: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            "aiku", "aika", "aoi", "arisa", "ayumi", "daichi", "haruka", "hiroto", "ichika", "kai",
-            "kazuki", "keita", "kenji", "kenya", "kenta", "kentaro", "kotaro", "kyoka", "mai",
-            "mana", "megu", "mikoto", "mizuki", "nagi", "nanami", "nana", "naoki", "nao",
-            "natsumi", "nonoka", "nozomi", "osamu", "rei", "ren", "riku", "rina", "rinka", "ryuji",
-            "ryota", "saki", "sakura", "satoshi", "sayaka", "shiori", "shota", "shun", "soma",
-            "sotaro", "takumi", "tamaki", "tatsuya", "tsuyoshi", "yuki", "yuto", "yuma", "yuna",
-            "yuya",
+            "aiku".to_string(),
+            "aika".to_string(),
+            "aoi".to_string(),
+            "arisa".to_string(),
+            "ayumi".to_string(),
+            "daichi".to_string(),
+            "haruka".to_string(),
+            "hiroto".to_string(),
+            "ichika".to_string(),
+            "kai".to_string(),
+            "kazuki".to_string(),
+            "keita".to_string(),
+            "kenji".to_string(),
+            "kenya".to_string(),
+            "kenta".to_string(),
+            "kentaro".to_string(),
+            "kotaro".to_string(),
+            "kyoka".to_string(),
+            "mai".to_string(),
+            "mana".to_string(),
+            "megu".to_string(),
+            "mikoto".to_string(),
+            "mizuki".to_string(),
+            "nagi".to_string(),
+            "nanami".to_string(),
+            "nana".to_string(),
+            "naoki".to_string(),
+            "nao".to_string(),
+            "natsumi".to_string(),
+            "nonoka".to_string(),
+            "nozomi".to_string(),
+            "osamu".to_string(),
+            "rei".to_string(),
+            "ren".to_string(),
+            "riku".to_string(),
+            "rina".to_string(),
+            "rinka".to_string(),
+            "ryuji".to_string(),
+            "ryota".to_string(),
+            "saki".to_string(),
+            "sakura".to_string(),
+            "satoshi".to_string(),
+            "sayaka".to_string(),
+            "shiori".to_string(),
+            "shota".to_string(),
+            "shun".to_string(),
+            "soma".to_string(),
+            "sotaro".to_string(),
+            "takumi".to_string(),
+            "tamaki".to_string(),
+            "tatsuya".to_string(),
+            "tsuyoshi".to_string(),
+            "yuki".to_string(),
+            "yuto".to_string(),
+            "yuma".to_string(),
+            "yuna".to_string(),
+            "yuya".to_string(),
         )
     })
 }
@@ -301,7 +351,7 @@ pub fn _base_url() -> String {
         if !__v.is_empty() {
             __v
         } else {
-            DEFAULT_BASE_URL
+            DEFAULT_BASE_URL.to_string()
         }
     }
 }
@@ -352,7 +402,7 @@ pub fn api_keys() -> Vec<String> {
             continue;
         }
         let mut key = candidate.strip();
-        if key && !keys.contains(&key) {
+        if key && !keys.contains(&(key)) {
             keys.push(key);
         }
     }
@@ -361,11 +411,14 @@ pub fn api_keys() -> Vec<String> {
 
 pub fn api_key() -> Option<String> {
     let mut keys = api_keys();
-    Some(if !(keys).is_empty() {
-        __xlate_index(&keys, 0 as i64)
+    if !(keys).is_empty() {
+        Some(__xlate_index(&keys, 0 as i64))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn _retry_after_seconds(retry_after: Option<String>) -> f64 {
@@ -434,7 +487,14 @@ pub fn _note_key_429(
 pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
     let mut timeout = aiohttp.ClientTimeout();
     async fn _attempt(key: String) -> String {
-        let mut headers = HashMap::from([("Authorization".to_string(), format!("Bearer {}", key))]);
+        let mut headers = serde_json::Value::Object(
+            vec![(
+                ("Authorization").to_string(),
+                serde_json::to_value(&(format!("Bearer {}", key))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         let mut form = _transcription_form(audio, filename);
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/sarashina.py:172:8)
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
@@ -454,11 +514,11 @@ pub async fn transcribe_audio(audio: Vec<u8>, filename: String) -> String {
             ),
         );
     }
-    __str_of(&(_with_key_failover(_attempt)).await)
+    __str_of(&((_with_key_failover(_attempt)).await))
 }
 
 pub async fn synthesize_speech(text: String, voice: String, speed: f64) -> Vec<u8> {
-    if !__data_VOICES().contains(&voice) {
+    if !__data_VOICES().contains(&(voice)) {
         __xlate_raise(
             "ValueError",
             format!("{}", format!("Sarashina の声 '{}' は使えません。", voice)),
@@ -535,7 +595,7 @@ pub fn main() {
             if !__v.is_empty() {
                 __v
             } else {
-                "sarashina3.2-asr"
+                "sarashina3.2-asr".to_string()
             }
         };
         let mut TTS_MODEL = {
@@ -547,7 +607,7 @@ pub fn main() {
             if !__v.is_empty() {
                 __v
             } else {
-                "sarashina3.2-tts"
+                "sarashina3.2-tts".to_string()
             }
         };
         let mut DEFAULT_VOICE = __xlate_index(&__data_VOICES(), 0 as i64);

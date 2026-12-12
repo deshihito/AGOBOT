@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 150,
- "full": 120,
+ "full": 124,
  "partial": 14,
  "unsupported": [
   {
@@ -31,12 +31,6 @@
    "reason": "function `fast_html_attachment_error` has unannotated parameter(s): att"
   },
   {
-   "src": "core/general/fast_html.py:82:11",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
    "src": "core/general/fast_html.py:88:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -53,18 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `decode` has no rule"
-  },
-  {
-   "src": "core/general/fast_html.py:98:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/fast_html.py:99:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `encode` has no rule"
   },
   {
    "src": "core/general/fast_html.py:119:13",
@@ -95,12 +77,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_fast_html_wait_for_file` has unannotated parameter(s): interaction, key, event"
-  },
-  {
-   "src": "core/general/fast_html.py:41:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rstrip` has no rule"
   }
  ],
  "partial_notes": [

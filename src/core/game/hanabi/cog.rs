@@ -20,6 +20,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2829,7 +2834,7 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
                             .clone()
                     )
                 } else {
-                    "―"
+                    "―".to_string()
                 },
                 TILE_COLORS
                     .iter()
@@ -2860,7 +2865,7 @@ pub fn board_png(game: HanabiGame, names: HashMap<i64, String>) -> Vec<u8> {
                 .collect::<Vec<_>>(),
         );
     }
-    render_tiles(rows, 52, "花火の場（1行目=完成状況）")
+    render_tiles(rows, 52, Some("花火の場（1行目=完成状況）".to_string()))
 }
 
 pub fn board_text(game: HanabiGame) -> String {
@@ -2875,7 +2880,7 @@ pub fn board_text(game: HanabiGame) -> String {
                     .find(|(__k, _)| *__k == c)
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", c))),
-                {
+                __str_of(&{
                     let __v = (game
                         .piles
                         .get(c)
@@ -2883,11 +2888,11 @@ pub fn board_text(game: HanabiGame) -> String {
                         .clone())
                     .clone();
                     if (__v != 0) {
-                        __v
+                        serde_json::to_value(&(__v)).unwrap()
                     } else {
-                        "―"
+                        serde_json::Value::String(("―").to_string())
                     }
-                }
+                })
             )
         })
         .join(" ");
@@ -2913,7 +2918,7 @@ pub fn board_text(game: HanabiGame) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "なし"
+            "なし".to_string()
         }
     };
     format!("場: {}（スコア {}/25）\nヒント ⭐×{}／導火線 💥残り{}／山札 {}枚\n捨て札: {}\n手番: <@{}> ／ 手札の並びは画像の2行目以降が参加順です", piles, game.score, game.hints, game.fuse, ((game.deck).len() as i64), discards, game.current)
@@ -2970,7 +2975,7 @@ impl ActionSelectView {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    "？"
+                    serde_json::Value::String(("？").to_string())
                 }
             };
             let mut number = {
@@ -2982,11 +2987,16 @@ impl ActionSelectView {
                 if __truthy(&__v) {
                     __v
                 } else {
-                    "？"
+                    serde_json::Value::String(("？").to_string())
                 }
             };
             options.push(__XlateSelectOption::new(
-                format!("{}枚目（色:{} 数字:{}）", i + 1, color, number),
+                format!(
+                    "{}枚目（色:{} 数字:{}）",
+                    i + 1,
+                    __str_of(&color),
+                    __str_of(&number)
+                ),
                 format!("{}", i),
                 None,
                 None,
@@ -3094,9 +3104,9 @@ impl Hanabi {
     // UNIMPLEMENTED: function `_watchdog` has unannotated parameter(s): channel (core/game/hanabi/cog.py:184:4)
     pub fn _panel(&self, channel_id: i64, game: HanabiGame) -> GamePanelView {
         let mut panel = GamePanelView::new(
-            "🎆 花火大会".to_string(),
+            ("🎆 花火大会").to_string(),
             board_text(game),
-            600,
+            serde_json::to_value(&(600)).unwrap(),
             preview_notice_line(GAME_ID.to_string()),
         );
         panel.add_extra(__XlateMediaGallery::new(

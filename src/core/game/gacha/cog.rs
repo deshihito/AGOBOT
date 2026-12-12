@@ -1592,11 +1592,11 @@ pub fn summary_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
             .filter(|char_id| gacha_core.CHARACTER_BY_ID.contains_key(&char_id))
             .map(|char_id| {
                 crate::core::game::gacha::gacha::character_line(
-                    &gacha_core
+                    &(gacha_core
                         .CHARACTER_BY_ID
                         .get(&char_id)
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", char_id)))
-                        .clone(),
+                        .clone()),
                 )
             })
             .collect::<Vec<_>>();
@@ -1618,7 +1618,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
         crate::core::game::gacha::gacha::PITY_LIMIT - cog.store.pity(format!("{}", user_id));
     let mut pity_line = format!("天井まで あと{}回", remaining);
     if !(owned) {
-        embed.description = format!("まだキャラを持っていません。\n{}", pity_line);
+        embed.description = Some(format!("まだキャラを持っていません。\n{}", pity_line));
         return embed;
     }
     embed.set_footer(Some(pity_line), None);
@@ -1662,7 +1662,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
             .map(|c| {
                 format!(
                     "{} ×{}",
-                    crate::core::game::gacha::gacha::character_line(&*c),
+                    crate::core::game::gacha::gacha::character_line(&(*c)),
                     owned[(*c)
                         .get("id")
                         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -1684,7 +1684,7 @@ pub fn collection_embed(cog: GachaCog, user_id: i64) -> __XlateEmbed {
 pub async fn setup(bot: __XlateBot) {
     {
         let __bot = bot.clone();
-        __bot.add_cog(GachaCog::new(bot, (), None).__xlate_cog_meta())
+        __bot.add_cog(GachaCog::new(bot, (), { None }).__xlate_cog_meta())
     };
 }
 

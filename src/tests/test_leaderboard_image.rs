@@ -2668,39 +2668,46 @@ impl SokunukeBoardTest {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
         use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         // UNIMPLEMENTED: class FakeStore: field `value` has no usable type annotation (from the __init__ parameter) (tests/test_leaderboard_image.py:119:8)
-        let mut store = FakeStore(HashMap::from([(
-            "records".to_string(),
-            vec![
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("user_id").to_string(),
-                            serde_json::to_value(&("2")).unwrap(),
+        let mut store = FakeStore(serde_json::Value::Object(
+            vec![(
+                ("records").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("user_id").to_string(),
+                                    serde_json::to_value(&("2")).unwrap(),
+                                ),
+                                (
+                                    ("elapsed").to_string(),
+                                    serde_json::to_value(&(1.5)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("elapsed").to_string(),
-                            serde_json::to_value(&(1.5)).unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("user_id").to_string(),
+                                    serde_json::to_value(&("3")).unwrap(),
+                                ),
+                                (
+                                    ("elapsed").to_string(),
+                                    serde_json::to_value(&(2.5)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("user_id").to_string(),
-                            serde_json::to_value(&("3")).unwrap(),
-                        ),
-                        (
-                            ("elapsed").to_string(),
-                            serde_json::to_value(&(2.5)).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-            ],
-        )]));
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         let mut old = crate::core::support::guild_settings::get_store;
         module.guild_settings.get_store = || store;
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -2815,7 +2822,17 @@ impl PublicShareFileTest {
                 Self {}
             }
             pub async fn send(&self, kwargs: HashMap<String, Value>) {
-                sent.update(kwargs);
+                {
+                    let __src = serde_json::to_value(&(kwargs)).unwrap();
+                    if let Some(__o) = __src.as_object() {
+                        for (__k, __v) in __o {
+                            (sent)
+                                .as_object_mut()
+                                .unwrap()
+                                .insert(__k.clone(), __v.clone());
+                        }
+                    }
+                };
             }
         }
         let mut view = PublicShareView(

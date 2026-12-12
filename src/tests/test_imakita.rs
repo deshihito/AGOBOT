@@ -2163,15 +2163,7 @@ impl ImakitaSummaryTest {
         let mut oldest = FakeMessage::new(1, "最初の話題", "bob".to_string(), false);
         let mut bot_message = FakeMessage::new(4, "bot output", "bot".to_string(), true);
         let mut channel = FakeChannel::new(
-            serde_json::to_value(
-                &(vec![
-                    serde_json::to_value(&(trigger)).unwrap(),
-                    serde_json::to_value(&(newest)).unwrap(),
-                    serde_json::to_value(&(oldest)).unwrap(),
-                    serde_json::to_value(&(bot_message)).unwrap(),
-                ]),
-            )
-            .unwrap(),
+            serde_json::to_value(&(vec![trigger, newest, oldest, bot_message])).unwrap(),
         );
         trigger.channel = channel.clone();
         let (mut client, mut create) = self.make_client(
@@ -2210,11 +2202,8 @@ impl ImakitaSummaryTest {
         trigger.channel = FakeChannel::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(&(trigger)).unwrap(),
-                    serde_json::to_value(
-                        &(FakeMessage::new(1, "最近の会話", "user".to_string(), false)),
-                    )
-                    .unwrap(),
+                    trigger,
+                    FakeMessage::new(1, "最近の会話", "user".to_string(), false),
                 ]),
             )
             .unwrap(),
@@ -2245,7 +2234,7 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, response, client, error, _, trigger) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, _, trigger, error, client, response) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {
@@ -2276,11 +2265,8 @@ impl ImakitaSummaryTest {
         trigger.channel = FakeChannel::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(&(trigger)).unwrap(),
-                    serde_json::to_value(
-                        &(FakeMessage::new(1, "recent English chat", "user".to_string(), false)),
-                    )
-                    .unwrap(),
+                    trigger,
+                    FakeMessage::new(1, "recent English chat", "user".to_string(), false),
                 ]),
             )
             .unwrap(),
@@ -2303,11 +2289,8 @@ impl ImakitaSummaryTest {
         trigger.channel = FakeChannel::new(
             serde_json::to_value(
                 &(vec![
-                    serde_json::to_value(&(trigger)).unwrap(),
-                    serde_json::to_value(
-                        &(FakeMessage::new(1, "最近の会話", "user".to_string(), false)),
-                    )
-                    .unwrap(),
+                    trigger,
+                    FakeMessage::new(1, "最近の会話", "user".to_string(), false),
                 ]),
             )
             .unwrap(),

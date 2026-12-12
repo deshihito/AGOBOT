@@ -1252,7 +1252,7 @@ pub fn board_png(game: CodenamesGame, key_view: bool) -> Vec<u8> {
         let mut cells = codenames_public_cells(game.key, game.revealed);
     }
     let mut key = (
-        "codenames-board",
+        "codenames-board".to_string(),
         game.words.into_iter().collect::<Vec<_>>(),
         cells.into_iter().collect::<Vec<_>>(),
         key_view,

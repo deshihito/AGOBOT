@@ -4,19 +4,13 @@
  "to": "rust",
  "total": 554,
  "full": 495,
- "partial": 26,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_blackjack_image.py:18:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:78:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_blackjack_image.py:79:11",
@@ -265,6 +259,12 @@
    "node": "Call",
    "rule": "py-builtin-dict",
    "reason": "dict(**kwargs) modelled as serde_json::Value object"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:78:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": ":0:0",

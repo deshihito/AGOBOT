@@ -13,6 +13,13 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+use serde_json::Value;
+
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -905,15 +912,15 @@ pub fn __data_SCALE_LABELS() -> &'static HashMap<i64, String> {
     static DATA: std::sync::OnceLock<HashMap<i64, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            (10, "1"),
-            (20, "2"),
-            (30, "3"),
-            (40, "4"),
-            (45, "5弱"),
-            (50, "5強"),
-            (55, "6弱"),
-            (60, "6強"),
-            (70, "7"),
+            (10, "1".to_string()),
+            (20, "2".to_string()),
+            (30, "3".to_string()),
+            (40, "4".to_string()),
+            (45, "5弱".to_string()),
+            (50, "5強".to_string()),
+            (55, "6弱".to_string()),
+            (60, "6強".to_string()),
+            (70, "7".to_string()),
         ])
     })
 }
@@ -939,14 +946,26 @@ pub fn __data_TSUNAMI_TEXTS() -> &'static HashMap<String, String> {
     static DATA: std::sync::OnceLock<HashMap<String, String>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         HashMap::from([
-            ("None".to_string(), "この地震による津波の心配はありません。"),
-            ("Checking".to_string(), "津波の有無については調査中です。"),
+            (
+                "None".to_string(),
+                "この地震による津波の心配はありません。".to_string(),
+            ),
+            (
+                "Checking".to_string(),
+                "津波の有無については調査中です。".to_string(),
+            ),
             (
                 "NonEffective".to_string(),
-                "若干の海面変動が予想されますが、被害の心配はありません。",
+                "若干の海面変動が予想されますが、被害の心配はありません。".to_string(),
             ),
-            ("Watch".to_string(), "津波注意報が発表されています。"),
-            ("Warning".to_string(), "津波警報が発表されています。"),
+            (
+                "Watch".to_string(),
+                "津波注意報が発表されています。".to_string(),
+            ),
+            (
+                "Warning".to_string(),
+                "津波警報が発表されています。".to_string(),
+            ),
         ])
     })
 }
@@ -966,7 +985,10 @@ pub fn __data_REPORT_LEVELS() -> &'static HashMap<String, i64> {
 pub const POST_LEVEL: i64 = 2;
 
 pub fn scale_label(scale: i64) -> String {
-    __data_SCALE_LABELS().get(&scale).cloned().unwrap_or("不明")
+    __data_SCALE_LABELS()
+        .get(&scale)
+        .cloned()
+        .unwrap_or("不明".to_string())
 }
 
 pub fn scale_color(scale: i64) -> (i64, i64, i64) {
@@ -982,7 +1004,10 @@ pub fn tsunami_text(value: Option<String>) -> String {
     if !((value).is_some()) {
         return "".to_string();
     }
-    __data_TSUNAMI_TEXTS().get(&value).cloned().unwrap_or("")
+    __data_TSUNAMI_TEXTS()
+        .get(&value)
+        .cloned()
+        .unwrap_or("".to_string())
 }
 
 // UNIMPLEMENTED: function `_parse_jst` has unannotated parameter(s): value (core/support/earthquake/feed.py:104:0)
@@ -1217,7 +1242,13 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", scale)))
             .clone();
         let mut names: Vec<String> = vec![];
-        let mut seen: HashSet<String> = std::collections::HashSet::new();
+        let mut seen: HashSet<String> = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
         for point in members {
             if point.is_area || scale == top_scale {
                 let mut name = {

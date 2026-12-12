@@ -1,7 +1,5 @@
 //! SNS新着通知 (X / YouTube / GitHub / 汎用RSS) の取得・UI。元 cogs/support.py から分割。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -103,6 +101,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_slice_indices(
     __len: i64,
     __lo: Option<i64>,
@@ -194,6 +200,76 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
+}
+fn __xlate_bytes_hex(__b: &[u8]) -> String {
+    __b.iter().map(|__c| format!("{:02x}", __c)).collect()
+}
+fn __xlate_bytes_decode(__b: &[u8]) -> String {
+    match std::str::from_utf8(__b) {
+        Ok(__s) => __s.to_string(),
+        Err(__e) => __xlate_raise(
+            "UnicodeDecodeError",
+            format!("'utf-8' codec can't decode bytes: {}", __e),
+        ),
+    }
+}
+fn __xlate_bytes_decode_replace(__b: &[u8]) -> String {
+    String::from_utf8_lossy(__b).into_owned()
+}
+fn __xlate_bytes_decode_ignore(__b: &[u8]) -> String {
+    let mut __out = String::new();
+    let mut __rest = __b;
+    loop {
+        match std::str::from_utf8(__rest) {
+            Ok(__s) => {
+                __out.push_str(__s);
+                return __out;
+            }
+            Err(__e) => {
+                let __valid = __e.valid_up_to();
+                __out.push_str(unsafe { std::str::from_utf8_unchecked(&__rest[..__valid]) });
+                let __skip = __e.error_len().unwrap_or(__rest.len() - __valid);
+                __rest = &__rest[__valid + __skip..];
+            }
+        }
+    }
+}
+fn __xlate_bytes_pad(__b: &[u8], __width: i64, __fill: &[u8], __mode: &str) -> Vec<u8> {
+    let __fill_b = __fill.first().copied().unwrap_or(b' ');
+    if __width <= __b.len() as i64 {
+        return __b.to_vec();
+    }
+    let __pad = (__width - __b.len() as i64) as usize;
+    match __mode {
+        "ljust" => {
+            let mut __out = __b.to_vec();
+            __out.extend(std::iter::repeat(__fill_b).take(__pad));
+            __out
+        }
+        "rjust" => {
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__pad).collect();
+            __out.extend_from_slice(__b);
+            __out
+        }
+        "zfill" => {
+            let __sign_len = if __b.first().is_some_and(|__c| *__c == b'+' || *__c == b'-') {
+                1
+            } else {
+                0
+            };
+            let mut __out = __b[..__sign_len].to_vec();
+            __out.extend(std::iter::repeat(b'0').take(__pad));
+            __out.extend_from_slice(&__b[__sign_len..]);
+            __out
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let mut __out: Vec<u8> = std::iter::repeat(__fill_b).take(__left).collect();
+            __out.extend_from_slice(__b);
+            __out.extend(std::iter::repeat(__fill_b).take(__pad - __left));
+            __out
+        }
+    }
 }
 fn __xlate_group_digits(__int_part: &str, __sep: char) -> String {
     let __neg = __int_part.starts_with('-');
@@ -638,9 +714,9 @@ pub fn _sns_env_int(name: String, default: i64, minimum: i64) -> i64 {
                     ({
                         let __v = (std::env::var(&name).unwrap_or_else(|_| "".to_string())).clone();
                         if !__v.is_empty() {
-                            __v
+                            serde_json::to_value(&(__v)).unwrap()
                         } else {
-                            default
+                            serde_json::to_value(&(default)).unwrap()
                         }
                     } as i64),
                 ));
@@ -773,10 +849,11 @@ pub fn parse_github_repo(raw: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
+    .trim()
+    .to_string();
     let mut r#match = re.r#match(
         "^(?:https?://)?(?:www\\.)?github\\.com/([^/\\s]+)/([^/\\s#?]+)(?:[/?#].*)?$",
         text,
@@ -788,7 +865,10 @@ pub fn parse_github_repo(raw: String) -> String {
             r#match.as_ref().unwrap().group(2),
         );
     } else {
-        let mut parts = text.split("/");
+        let mut parts = text
+            .split(&"/")
+            .map(|__s| __s.to_string())
+            .collect::<Vec<String>>();
         if ((parts).len() as i64) != 2 {
             __xlate_raise(
                 "SnsError|Exception|Exception",
@@ -826,19 +906,20 @@ pub fn _sns_github_token() -> String {
     {
         let __v = (std::env::var(&"GITHUB_TOKEN").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             {
                 let __v = (std::env::var(&"GH_TOKEN").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
-                    ""
+                    "".to_string()
                 }
             }
         }
     }
-    .strip()
+    .trim()
+    .to_string()
 }
 
 #[derive(Clone, Debug)]
@@ -999,9 +1080,9 @@ pub fn _sns_text(value: Option<String>) -> String {
     let mut text = __XlatePattern::new(&"<br\\s*/?>").sub(&"\n", &{
         let __v = (value).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     });
     text = __XlatePattern::new(&"<[^>]+>").sub(&"", &text);
@@ -1010,7 +1091,7 @@ pub fn _sns_text(value: Option<String>) -> String {
 
 pub fn sns_epoch(value: Option<String>) -> Option<i64> {
     if !((value).is_some()) {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/sns.py:194:4)
     if parsed.tzinfo.is_none() {
@@ -1046,9 +1127,9 @@ pub fn parse_youtube_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             entry.findtext("a:published"),
             thumb_url || !(format!("https://i.ytimg.com/vi/{}/hqdefault.jpg", video_id)).is_empty(),
             is_live,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         ));
     }
     (name, items)
@@ -1066,7 +1147,7 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
         let mut r#match = {
             let __v = (__XlatePattern::new(&"/status/(\\d+)").search(&link)).clone();
             if __v.is_some() {
-                __v
+                Some(__v.unwrap())
             } else {
                 __XlatePattern::new(&"/status/(\\d+)").search(&guid)
             }
@@ -1093,11 +1174,11 @@ pub fn parse_rss_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             link,
             channel_title,
             node.findtext("pubDate"),
-            None,
+            { None },
             false,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
         ));
     }
     (channel_title, items)
@@ -1109,18 +1190,19 @@ pub fn normalize_rss_url(raw: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
-    if ((text).len() as i64) > 500 {
+    .trim()
+    .to_string();
+    if ((text).chars().count() as i64) > 500 {
         __xlate_raise(
             "SnsError|Exception|Exception",
             format!("{}", "URLが長すぎます。"),
         );
     }
     let mut parsed = urlparse(text);
-    if !("http", "https").contains(&parsed.scheme) || !(parsed.hostname) {
+    if !("http".to_string(), "https".to_string()).contains(&parsed.scheme) || !(parsed.hostname) {
         __xlate_raise(
             "SnsError|Exception|Exception",
             format!("{}", "フィードのURL (http/https) を入力してください。"),
@@ -1148,7 +1230,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
             if !(item_id) {
                 continue;
             }
-            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), None, false, None, None, None));
+            items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), { let __v = (__xlate_slice_str(&_sns_text(entry.findtext("a:title")), None, Some(300 as i64), None)).clone(); if !__v.is_empty() { __v } else { __xlate_slice_str(&_sns_text(entry.findtext("a:summary")), None, Some(300 as i64), None) } }, link, title, entry.findtext("a:published") || entry.findtext("a:updated"), { None }, false, { None }, { None }, { None }));
         }
         return (title, items);
     }
@@ -1168,7 +1250,7 @@ pub fn parse_generic_feed(data: Vec<u8>) -> (String, Vec<SnsItem>) {
                 _sns_text(node.findtext("description"))
             }
         };
-        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), None, false, None, None, None));
+        items.push(SnsItem::new(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"), __xlate_slice_str(&item_title, None, Some(300 as i64), None), link, channel_title, node.findtext("pubDate"), { None }, false, { None }, { None }, { None }));
     }
     (channel_title, items)
 }
@@ -1179,15 +1261,20 @@ pub fn parse_x_username(raw: String) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .strip();
+    .trim()
+    .to_string();
     let mut r#match = re.r#match("^(?:https?://)?(?:www\\.|mobile\\.)?(?:x|twitter)\\.com/@?([A-Za-z0-9_]{1,15})(?:[/?#].*)?$", raw, re.I);
     let mut name = if (r#match).is_some() {
         r#match.as_ref().unwrap().group(1)
     } else {
-        raw.lstrip("@")
+        {
+            let __chars = "@";
+            raw.trim_start_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        }
     };
     if !((__data__X_USER_RE().fullmatch(&name)).is_some()) {
         __xlate_raise(
@@ -1207,20 +1294,32 @@ pub fn sns_x_since_id(seen: Vec<String>) -> Option<String> {
         .filter(|s| (!**s.is_empty() && **s.chars().all(|__c| __c.is_numeric())))
         .map(|s| *s)
         .collect::<Vec<_>>();
-    Some(if !(ids).is_empty() { max(ids) } else { () })
+    if !(ids).is_empty() {
+        Some(max(ids))
+    } else {
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub fn _sns_fx_base() -> String {
     {
-        let __v = (std::env::var(&"FXTWITTER_API_BASE").ok()).clone();
-        if __v.is_some() {
-            __v
-        } else {
-            "https://api.fxtwitter.com"
+        let __chars = "/";
+        {
+            let __v = (std::env::var(&"FXTWITTER_API_BASE").ok()).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                "https://api.fxtwitter.com".to_string()
+            }
         }
+        .trim()
+        .to_string()
+        .trim_end_matches(|__c: char| __chars.contains(__c))
+        .to_string()
     }
-    .strip()
-    .rstrip("/")
 }
 
 // UNIMPLEMENTED: function `parse_fx_profile` has unannotated parameter(s): payload (core/support/sns.py:364:0)
@@ -1230,17 +1329,17 @@ pub fn _sns_fx_base() -> String {
 // UNIMPLEMENTED: function `_fx_media` has unannotated parameter(s): row (core/support/sns.py:386:0)
 
 pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
-    let mut parts = { let __t = ((("👁", item.views), ("❤️", item.likes), ("🔁", item.reposts))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))) } else { None } }).collect::<Vec<_>>();
+    let mut parts = { let __t = ((("👁".to_string(), item.views), ("❤️".to_string(), item.likes), ("🔁".to_string(), item.reposts))); vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter() }.filter_map(|__comp_item| { let (emoji, value) = __comp_item.clone(); if value.is_some() { Some(format!("{} {}", emoji, todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))) } else { None } }).collect::<Vec<_>>();
     if !(!(parts).is_empty())
         || !(({
             let __v = (item.views).clone();
             if __v.is_some() {
-                __v
+                Some(__v.unwrap())
             } else {
                 {
                     let __v = (item.likes).clone();
                     if __v.is_some() {
-                        __v
+                        Some(__v.unwrap())
                     } else {
                         item.reposts
                     }
@@ -1249,7 +1348,7 @@ pub fn sns_metrics_text(item: SnsItem) -> Option<String> {
         })
         .is_some())
     {
-        return None;
+        return { None };
     }
     Some(format!("{}{}", "-# ", parts.join(" · ")))
 }
@@ -1280,11 +1379,12 @@ impl SnsFetcher {
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }
-        .strip();
-        if !(raw) {
+        .trim()
+        .to_string();
+        if !(!(raw).is_empty()) {
             __xlate_raise(
                 "SnsError|Exception|Exception",
                 format!(
@@ -1301,7 +1401,9 @@ impl SnsFetcher {
         if (r#match).is_some() {
             return r#match.as_ref().unwrap().group(1);
         }
-        if raw.lower().startswith(("http://", "https://")) {
+        if (raw.to_lowercase().starts_with(&"http://")
+            || raw.to_lowercase().starts_with(&"https://"))
+        {
             let mut host = urlparse(raw).hostname || !("").is_empty().lower();
             if !(host == "youtube.com" || host.endswith(".youtube.com")) {
                 __xlate_raise(
@@ -1309,7 +1411,7 @@ impl SnsFetcher {
                     format!("{}", "YouTubeのURLではありません。"),
                 );
             }
-            if raw.contains(&"/watch") || host.contains(&"youtu.be") {
+            if raw.contains("/watch") || host.contains(&"youtu.be") {
                 __xlate_raise(
                     "SnsError|Exception|Exception",
                     format!(
@@ -1318,9 +1420,24 @@ impl SnsFetcher {
                     ),
                 );
             }
-            let mut page_url = raw.split("?")[0 as usize].split("#")[0 as usize];
+            let mut page_url = __xlate_index(
+                &__xlate_index(
+                    &raw.split(&"?")
+                        .map(|__s| __s.to_string())
+                        .collect::<Vec<String>>(),
+                    0 as i64,
+                )
+                .split(&"#")
+                .map(|__s| __s.to_string())
+                .collect::<Vec<String>>(),
+                0 as i64,
+            );
         } else {
-            let mut handle = raw.lstrip("@");
+            let mut handle = {
+                let __chars = "@";
+                raw.trim_start_matches(|__c: char| __chars.contains(__c))
+                    .to_string()
+            };
             if !((__XlatePattern::new(&"[\\w.\\-]{1,100}").fullmatch(&handle)).is_some()) {
                 __xlate_raise(
                     "SnsError|Exception|Exception",
@@ -1332,10 +1449,20 @@ impl SnsFetcher {
         let (mut status, mut body) = (self._get(
             page_url,
             (),
-            HashMap::from([
-                ("Accept-Language".to_string(), "ja,en;q=0.8"),
-                ("Cookie".to_string(), "CONSENT=YES+1; SOCS=CAI"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("Accept-Language").to_string(),
+                        serde_json::to_value(&("ja,en;q=0.8")).unwrap(),
+                    ),
+                    (
+                        ("Cookie").to_string(),
+                        serde_json::to_value(&("CONSENT=YES+1; SOCS=CAI")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ))
         .await;
         if status == 404 {
@@ -1353,9 +1480,9 @@ impl SnsFetcher {
                 ),
             );
         }
-        let mut text = body.decode("utf-8");
+        let mut text = __xlate_bytes_decode_ignore(&body);
         for pattern in {
-            let __t = (("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"", "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"", "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\""));
+            let __t = ((("<link rel=\"canonical\" href=\"https://www\\.youtube\\.com/channel/(UC[0-9A-Za-z_-]{22})\"").to_string(), "\"externalId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string(), "\"channelId\":\"(UC[0-9A-Za-z_-]{22})\"".to_string()));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut found = __XlatePattern::new(&pattern).search(&text);
@@ -1374,7 +1501,14 @@ impl SnsFetcher {
     pub async fn youtube_feed(&mut self, channel_id: String) -> (String, Vec<SnsItem>) {
         let (mut status, mut body) = (self._get(
             "https://www.youtube.com/feeds/videos.xml".to_string(),
-            HashMap::from([("channel_id".to_string(), channel_id)]),
+            serde_json::Value::Object(
+                vec![(
+                    ("channel_id").to_string(),
+                    serde_json::to_value(&(channel_id)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
             (),
         ))
         .await;
@@ -1419,11 +1553,14 @@ impl SnsFetcher {
         let mut full_name = parse_github_repo(raw);
         let mut data = (self._github_json(format!("/repos/{}", full_name), ())).await;
         let mut canonical = if (data.is_object()) {
-            __get(&data, "full_name")
+            Some((__get(&data, "full_name")).clone())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
-        if canonical {
+        if (canonical).is_some() {
             format!("{}", canonical)
         } else {
             full_name

@@ -2329,7 +2329,17 @@ pub fn _panel_state(overrides: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    state.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (state)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     state
 }
 
@@ -2484,23 +2494,17 @@ impl MusicPanelImplDriveTest {
         let mut state = _panel_state(HashMap::from([
             (
                 "panel_message".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "id".to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    )])),
-                )
-                .unwrap(),
+                __XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                )]),
             ),
             (
                 "queue".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "qsize".to_string(),
-                        serde_json::to_value(&(|| 0)).unwrap(),
-                    )])),
-                )
-                .unwrap(),
+                __XlateNamespace::new(vec![(
+                    "qsize".to_string(),
+                    serde_json::to_value(&(|| 0)).unwrap(),
+                )]),
             ),
         ]));
         // UNIMPLEMENTED: class _Cog: inheritance from PanelMixin is not supported in v1 (tests/test_music_panel_v2.py:159:8)
@@ -2603,23 +2607,17 @@ impl MusicPanelHeadingEmojiTest {
         let mut state = _panel_state(HashMap::from([
             (
                 "panel_message".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "id".to_string(),
-                        serde_json::to_value(&(555)).unwrap(),
-                    )])),
-                )
-                .unwrap(),
+                __XlateNamespace::new(vec![(
+                    "id".to_string(),
+                    serde_json::to_value(&(555)).unwrap(),
+                )]),
             ),
             (
                 "queue".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![(
-                        "qsize".to_string(),
-                        serde_json::to_value(&(|| 0)).unwrap(),
-                    )])),
-                )
-                .unwrap(),
+                __XlateNamespace::new(vec![(
+                    "qsize".to_string(),
+                    serde_json::to_value(&(|| 0)).unwrap(),
+                )]),
             ),
         ]));
         // UNIMPLEMENTED: class _Cog: inheritance from PanelMixin is not supported in v1 (tests/test_music_panel_v2.py:201:8)
@@ -2728,7 +2726,7 @@ impl VoiceControlViewEmojiTest {
             }
         }
         for name in {
-            let __t = (("loupe", "book"));
+            let __t = (("loupe".to_string(), "book".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             __xlate_assert_in(

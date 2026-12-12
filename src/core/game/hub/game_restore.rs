@@ -356,7 +356,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GAME_RESTORE_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -416,7 +416,7 @@ pub fn get_store() -> GameRestoreStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    return __global__store().lock().unwrap().clone().unwrap();
+    return (__global__store().lock().unwrap().clone()).unwrap();
     __lock_0.release();
 }
 
@@ -448,9 +448,12 @@ pub fn save_session(
                             ("guild_id").to_string(),
                             serde_json::to_value(
                                 &(if guild_id.is_some() {
-                                    (guild_id as i64)
+                                    serde_json::to_value(&(guild_id as i64)).unwrap()
                                 } else {
-                                    ()
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
                                 }),
                             )
                             .unwrap(),
@@ -528,7 +531,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
         let __try_res_5 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 let mut store = get_store();
-                store.set_entry(game_id, (channel_id as i64), None);
+                store.set_entry(game_id, (channel_id as i64), { None });
                 store.__base.maybe_flush();
                 return Some(true);
                 None

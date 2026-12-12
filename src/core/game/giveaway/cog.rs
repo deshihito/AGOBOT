@@ -3650,7 +3650,7 @@ impl std::fmt::Display for __XlateInteraction {
 pub use crate::core::support::emojis::RESTART;
 pub use crate::core::support::emojis::TICKET;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/game/giveaway/cog.py:23:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::general::wallet::cog::coin_embed;
 // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): INSUFFICIENT (core/game/giveaway/cog.py:24:0)
@@ -3738,7 +3738,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
                     .clone()
             )
         ),
-        None,
+        { None },
     );
     embed.add_field(
         "当選人数".to_string(),
@@ -3776,7 +3776,7 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
         ),
         true,
     );
-    if __truthy(&__get(&g, "role_id")) {
+    if __truthy(&(__get(&g, "role_id"))) {
         embed.add_field(
             "参加条件".to_string(),
             format!(
@@ -3790,46 +3790,64 @@ pub fn build_embed(g: &Value) -> (__XlateEmbed, Value) {
             true,
         );
     }
-    if __truthy(&__get(&g, "cost")) {
+    if __truthy(&(__get(&g, "cost"))) {
         embed.add_field("参加費".to_string(), format!("{} AGO（取り消し・中止なら返金）", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), true);
     }
     if status == RUNNING {
-        embed.description = format!(
+        embed.description = Some(format!(
             "下の「参加する」を押して参加。もう一度押すと取り消せます。\n締め切り: <t:{}:R>",
             ((g).get("ends_at")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at")))
                 .clone() as i64)
-        );
+        ));
     } else if status == ENDED {
         let mut winners = {
             let __v = (__get(&g, "winner_ids")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                vec![]
+                serde_json::to_value(&(vec![])).unwrap()
             }
         };
-        embed.description = if winners {
+        embed.description = Some(if __truthy(&(winners)) {
             format!(
                 "{}{}",
                 "当選: ",
-                winners.into_iter().map(|u| format!("<@{}>", u)).join(" ")
+                {
+                    let __v = (winners);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .map(|u| format!("<@{}>", __str_of(&u)))
+                .join(" ")
             )
         } else {
-            "参加者がいなかったため、当選者はいません。"
-        };
-        if __truthy(&{
-            let __v = (__get(&g, "winner_dm_message")).clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                __get(&g, "winner_dm_link")
-            }
-        }) {
+            "参加者がいなかったため、当選者はいません。".to_string()
+        });
+        if __truthy(
+            &({
+                let __v = (__get(&g, "winner_dm_message")).clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    __get(&g, "winner_dm_link")
+                }
+            }),
+        ) {
             embed.description += "\n当選者へDMで案内を送信します。";
         }
     } else {
-        embed.description = "この抽選は中止されました。";
+        embed.description = Some("この抽選は中止されました。".to_string());
     }
     (embed, extra)
 }
@@ -3966,7 +3984,11 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut MAX_MINUTES = 60 * 24 * 14;
-        let (mut RUNNING, mut ENDED, mut CANCELLED) = ("running", "ended", "cancelled");
+        let (mut RUNNING, mut ENDED, mut CANCELLED) = (
+            "running".to_string(),
+            "ended".to_string(),
+            "cancelled".to_string(),
+        );
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

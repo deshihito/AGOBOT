@@ -2495,11 +2495,12 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, channel_permission_check, required_field (core/support/server_assist/features/starboard.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): channel_permission_check, required_field (core/support/server_assist/features/starboard.py:13:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/server_assist/features/starboard.py:15:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2534,14 +2535,16 @@ pub fn reset_cache() {
     *__global__entries().lock().unwrap() = None;
     *__global__cache().lock().unwrap() = None;
     *__global__cache_lock().lock().unwrap() = None;
-    _locks.clear();
+    {
+        (_locks).as_object_mut().unwrap().clear();
+    };
 }
 
 pub fn _entry_store() -> KVStore {
     if __global__entries().lock().unwrap().clone().is_none() {
-        *__global__entries().lock().unwrap() = Some(KVStore("server_assist_starboard"));
+        *__global__entries().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__entries().lock().unwrap().clone().unwrap()
+    (__global__entries().lock().unwrap().clone()).unwrap()
 }
 
 pub async fn _entries_cache() -> Value {
@@ -2551,7 +2554,7 @@ pub async fn _entries_cache() -> Value {
         }
         // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/support/server_assist/features/starboard.py:59:8)
     }
-    __global__cache().lock().unwrap().clone().unwrap()
+    (__global__cache().lock().unwrap().clone()).unwrap()
 }
 
 // UNIMPLEMENTED: function _lock_for: return type annotation has no Rust equivalent in v1 (core/support/server_assist/features/starboard.py:65:0)
@@ -2569,6 +2572,7 @@ pub async fn _put_entry(guild_id: i64, message_id: i64, entry: &Value) {
     (_entry_store().set(
         key,
         serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null),
+        true,
     ))
     .await;
 }
@@ -2576,9 +2580,13 @@ pub async fn _put_entry(guild_id: i64, message_id: i64, entry: &Value) {
 pub async fn _pop_entry(guild_id: i64, message_id: i64) -> Option<Value> {
     let mut cache = (_entries_cache()).await;
     let mut key = _entry_key(guild_id, message_id);
-    let mut entry = cache.pop(key, ());
+    let mut entry = (cache)
+        .as_object_mut()
+        .unwrap()
+        .shift_remove(&key)
+        .unwrap_or(serde_json::to_value(&(())).unwrap());
     if entry.is_some() {
-        (_entry_store().delete(key)).await;
+        (_entry_store().delete(key, true)).await;
     }
     Some(entry)
 }
@@ -2596,11 +2604,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2609,9 +2615,12 @@ pub fn settings(guild_id: i64) -> Value {
                 serde_json::to_value(
                     &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
                     {
-                        __get(&raw, "channel_id")
+                        (__get(&raw, "channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2627,11 +2636,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("allow_self").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "allow_self",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "allow_self", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2689,10 +2696,13 @@ pub fn _author_icon(message: &Value) -> Option<String> {
         let _ = &author;
         ()
     };
-    Some({
-        let _ = &avatar;
-        ()
-    })
+    {
+        let _ = ({
+            let _ = &avatar;
+            ()
+        });
+        None
+    }
 }
 
 pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateEmbed {
@@ -2711,7 +2721,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
     .trim()
     .to_string();
     if !(!(content).is_empty()) {
-        content = "*本文なし（添付ファイルのみ）*";
+        content = "*本文なし（添付ファイルのみ）*".to_string();
     }
     let mut embed = __XlateEmbed::new(
         None,
@@ -2735,7 +2745,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
             ()
         })
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             {
@@ -2746,9 +2756,9 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
     };
     let mut icon = _author_icon(message);
     if (icon).is_some() {
-        embed.set_author(format!("{}", name), None, icon.clone());
+        embed.set_author(name.to_string(), None, icon.clone());
     } else {
-        embed.set_author(format!("{}", name), None, None);
+        embed.set_author(name.to_string(), None, None);
     }
     let mut channel = message
         .get("channel")
@@ -2759,7 +2769,10 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut channel_name = channel_display_name(channel);
-    if jump_url {
+    if {
+        let _ = (jump_url);
+        false
+    } {
         embed.add_field(
             "元メッセージ".to_string(),
             format!("[#{} へ飛ぶ]({})", channel_name, jump_url),
@@ -2811,7 +2824,10 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     if created_at.is_some() {
-        embed.timestamp = created_at.clone();
+        embed.timestamp = {
+            let _ = (created_at.clone());
+            None
+        };
     }
     embed
 }
@@ -2913,7 +2929,7 @@ impl StarboardSelfButton {
 pub async fn _delete_board(guild: &Value, entry: &Value) {
     let mut channel = guild.get_channel(__get(&entry, "channel_id"));
     let mut board_id = __get(&entry, "board_id");
-    if channel.is_none() || !(__truthy(&board_id)) {
+    if channel.is_none() || !(__truthy(&(board_id))) {
         return;
     }
     // UNIMPLEMENTED: except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/starboard.py:262:4)
@@ -2931,10 +2947,10 @@ pub async fn _handle(cog: &Value, payload: &Value) {
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("channel_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
@@ -3009,10 +3025,10 @@ pub async fn _handle_locked(
         return;
     }
     if !(__truthy(
-        &(current)
+        &((current)
             .get("allow_self")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "allow_self")))
-            .clone(),
+            .clone()),
     )) && {
         let _ = &getattr(message, "author", ());
         ()
@@ -3026,10 +3042,10 @@ pub async fn _handle_locked(
     let mut count = (_reaction_count(
         message,
         __str_of(
-            &(current)
+            &((current)
                 .get("emoji")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
-                .clone(),
+                .clone()),
         ),
         (current)
             .get("allow_self")
@@ -3041,7 +3057,7 @@ pub async fn _handle_locked(
     let mut key_message = (payload.message_id as i64);
     let mut entry = __get(
         &(_entries_cache()).await,
-        _entry_key(key_guild, key_message),
+        &_entry_key(key_guild, key_message),
     );
     if count
         < (current)
@@ -3068,10 +3084,10 @@ pub async fn _handle_locked(
         message,
         count,
         __str_of(
-            &(current)
+            &((current)
                 .get("emoji")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emoji")))
-                .clone(),
+                .clone()),
         ),
     );
     if entry.is_some() {
@@ -3081,7 +3097,7 @@ pub async fn _handle_locked(
     (_put_entry(
         key_guild,
         key_message,
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("board_id").to_string(),
@@ -3102,7 +3118,7 @@ pub async fn _handle_locked(
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
     ))
     .await;
 }
@@ -3129,7 +3145,7 @@ pub async fn on_raw_message_delete(cog: &Value, payload: &Value) {
     }
     let mut entry = __get(
         &(_entries_cache()).await,
-        _entry_key(guild_id, (message_id as i64)),
+        &_entry_key(guild_id, (message_id as i64)),
     );
     if entry.is_none() {
         return;

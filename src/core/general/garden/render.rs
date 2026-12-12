@@ -980,7 +980,10 @@ pub fn _pot_label(plant: Option<Value>, now: i64) -> String {
     if plant.is_none() {
         return "空き".to_string();
     }
-    let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+    let mut status = crate::core::general::garden::garden::plant_status(
+        &(serde_json::to_value(&(plant)).unwrap()),
+        now,
+    );
     if plant["species"].as_str() == Some("bonsai")
         && status.stage == crate::core::general::garden::garden::STAGE_MATURE
     {
@@ -1005,47 +1008,74 @@ pub fn render_garden_png(pots: Vec<Option<Value>>, now: i64) -> Vec<u8> {
         let mut plant = if index < ((pots).len() as i64) {
             __xlate_index(&pots, index as i64)
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         _centered(
             draw,
-            (cx as f64),
+            ((cx) as f64),
             18.0,
             format!("鉢{}", index + 1),
             title_font,
             _TEXT_SUB,
         );
-        _draw_pot(draw, (cx as f64), plant && plant["species"] == "bonsai");
+        _draw_pot(
+            draw,
+            ((cx) as f64),
+            ({
+                let __v = (plant).clone();
+                if __v.is_some() {
+                    Some(
+                        serde_json::to_value(&(plant["species"].as_str() == Some("bonsai")))
+                            .unwrap(),
+                    )
+                } else {
+                    __v
+                }
+            })
+            .is_some(),
+        );
         if plant.is_some() {
             let mut rng = __XlateRandom::new_seeded((plant["planted_at"] as i64) * 31 + index);
-            let mut status = crate::core::general::garden::garden::plant_status(plant, now);
+            let mut status = crate::core::general::garden::garden::plant_status(
+                &(serde_json::to_value(&(plant)).unwrap()),
+                now,
+            );
             if status.stage == crate::core::general::garden::garden::STAGE_SEED {
-                _draw_seed(draw, (cx as f64));
+                _draw_seed(draw, ((cx) as f64));
             } else if status.stage == crate::core::general::garden::garden::STAGE_SPROUT {
-                _draw_sprout(draw, (cx as f64), rng);
-            } else if plant["species"] == "grass" {
+                _draw_sprout(draw, ((cx) as f64), rng);
+            } else if plant["species"].as_str() == Some("grass") {
                 _draw_grass(
                     draw,
-                    (cx as f64),
+                    ((cx) as f64),
                     rng,
                     status.stage == crate::core::general::garden::garden::STAGE_MATURE,
                 );
-            } else if plant["species"] == "tree" {
+            } else if plant["species"].as_str() == Some("tree") {
                 _draw_tree(
                     draw,
-                    (cx as f64),
+                    ((cx) as f64),
                     rng,
                     status.stage == crate::core::general::garden::garden::STAGE_MATURE,
                     status.fruit_ready,
                 );
             } else {
-                _draw_bonsai(draw, (cx as f64), rng, plant, now);
+                _draw_bonsai(
+                    draw,
+                    ((cx) as f64),
+                    rng,
+                    &(serde_json::to_value(&(plant)).unwrap()),
+                    now,
+                );
             }
         }
         _centered(
             draw,
-            (cx as f64),
-            (HEIGHT - 42 as f64),
+            ((cx) as f64),
+            ((HEIGHT - 42) as f64),
             _pot_label(plant, now),
             label_font,
             _TEXT,

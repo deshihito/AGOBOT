@@ -2815,7 +2815,7 @@ pub fn status_text(game: LiarDiceGame) -> String {
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", uid)))
             .clone();
         let mut mark = if count <= 0 {
-            "💀脱落"
+            "💀脱落".to_string()
         } else {
             format!("🎲×{}", count)
         };
@@ -2869,8 +2869,14 @@ impl BidView {
         };
         __this.cog = cog.clone();
         __this.game = game.clone();
-        __this.count = ();
-        __this.face = ();
+        __this.count = {
+            let _ = (());
+            None
+        };
+        __this.face = {
+            let _ = (());
+            None
+        };
         let mut count_options = (1..game.total_dice + 1)
             .collect::<Vec<i64>>()
             .iter()
@@ -3043,9 +3049,9 @@ impl LiarDice {
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/liardice/cog.py:136:4)
     pub fn _panel(&self, game: LiarDiceGame) -> GamePanelView {
         let mut panel = GamePanelView::new(
-            "🎲 ライアーズダイス".to_string(),
+            ("🎲 ライアーズダイス").to_string(),
             status_text(game),
-            600,
+            serde_json::to_value(&(600)).unwrap(),
             preview_notice_line(GAME_ID.to_string()),
         );
         // UNIMPLEMENTED: function `on_mine` has unannotated parameter(s): inter (core/game/liardice/cog.py:168:8)

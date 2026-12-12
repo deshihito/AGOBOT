@@ -28,6 +28,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -291,7 +296,7 @@ pub fn read_json(path: &PathBuf) -> Option<Value> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -336,7 +341,7 @@ pub fn note_stray_ignored(stray: &PathBuf, canonical: Option<PathBuf>) {
 
 pub fn fill_merge(canonical: &Value, stray: &Value) -> Value {
     if !(canonical.is_object()) || !(stray.is_object()) {
-        return stray.clone();
+        return (stray).clone();
     }
     // UNIMPLEMENTED: annotated assignment `merged` has an unsupported type annotation (core/support/data_paths.py:100:4)
     for (key, stray_value) in stray.as_object().unwrap().iter() {
@@ -360,21 +365,29 @@ pub fn load_migrated(path: &PathBuf, stray: &PathBuf, fill: bool) -> Option<Valu
         if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path)
             && read_json(stray).is_some()
         {
-            note_stray_ignored(stray, path);
+            note_stray_ignored(stray, Some((path).clone()));
         }
         return canonical_raw;
     }
     if std::path::PathBuf::from(stray) != std::path::PathBuf::from(path) {
         return read_json(stray);
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _REPO_ROOT = repo_root();
-        let mut _warned_strays: HashSet<String> = std::collections::HashSet::new();
+        let mut _warned_strays: HashSet<String> = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

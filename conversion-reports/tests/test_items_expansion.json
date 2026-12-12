@@ -2,8 +2,8 @@
  "source": "tests/test_items_expansion.py",
  "from": "python",
  "to": "rust",
- "total": 1414,
- "full": 1153,
+ "total": 1431,
+ "full": 1173,
  "partial": 90,
  "unsupported": [
   {
@@ -251,24 +251,6 @@
    "node": "SetComp",
    "rule": "py-list-comprehension",
    "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_items_expansion.py:222:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:246:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_items_expansion.py:250:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_items_expansion.py:256:12",

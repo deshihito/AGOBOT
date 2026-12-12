@@ -807,7 +807,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"PERSON_ANALYSIS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -850,12 +850,12 @@ pub fn _clean_edges(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (dst, count) = __comp_item.clone();
-                if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && count > 0
-                {
+                if (count.is_i64() || count.is_u64()) && count > 0 {
                     Some((format!("{}", dst), (count as i64)))
                 } else {
                     None
@@ -938,14 +938,12 @@ pub fn _clean_data(raw: &Value) -> Value {
                     vec![
                         (
                             ("started_at").to_string(),
-                            serde_json::to_value(
-                                &(if (started_at.is_string()) {
-                                    started_at
-                                } else {
-                                    ""
-                                }),
-                            )
-                            .unwrap(),
+                            (if (started_at.is_string()) {
+                                (started_at).clone()
+                            } else {
+                                serde_json::Value::String(("").to_string())
+                            })
+                            .clone(),
                         ),
                         (
                             ("edges").to_string(),
@@ -982,7 +980,7 @@ pub fn get_store() -> PersonGraphStore {
     if __global__default_store().lock().unwrap().clone().is_none() {
         *__global__default_store().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__default_store().lock().unwrap().clone().unwrap()
+    (__global__default_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn set_store(store: Option<PersonGraphStore>) {

@@ -2480,15 +2480,25 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
     if embed.footer && embed.footer.text {
         parts.push(format!("-# {}", embed.footer.text));
     }
-    if ({
-        let __v = (getattr(embed, "author", ()).is_some()).clone();
-        if __v {
-            getattr(embed.author, "name", ())
+    if {
+        let __v = ({
+            let __v = (getattr(embed, "author", ()).is_some()).clone();
+            if __v {
+                {
+                    let _ = (getattr(embed.author, "name", ()));
+                    None
+                }
+            } else {
+                Some(__v)
+            }
+        })
+        .clone();
+        if __v.is_some() {
+            __v.unwrap()
         } else {
-            __v
+            getattr(embed, "timestamp", ()).is_some()
         }
-    }) || getattr(embed, "timestamp", ()).is_some()
-    {
+    } {
         __data_logger().debug(&format!(
             "panel_v2: embed の author/timestamp は V2 変換で保持されません (title={})",
             embed.title
@@ -2524,14 +2534,14 @@ pub fn embed_text(embed: Option<__XlateEmbed>) -> String {
         if !__v.is_empty() {
             __v
         } else {
-            "(表示内容がありません)"
+            "(表示内容がありません)".to_string()
         }
     }
 }
 
 pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGallery> {
     if embed.is_none() {
-        return None;
+        return { None };
     }
     let mut urls: Vec<String> = vec![];
     for holder in {
@@ -2542,19 +2552,24 @@ pub fn embed_media_gallery(embed: Option<__XlateEmbed>) -> Option<__XlateMediaGa
             let _ = &holder;
             ()
         };
-        if {
+        if ({
             let __v = (url).clone();
-            if __v {
-                !urls.contains(&url)
+            if false {
+                Some(!urls.contains(&(url)))
             } else {
-                __v
+                {
+                    let _ = (__v);
+                    None
+                }
             }
-        } {
+        })
+        .is_some()
+        {
             urls.push(url.clone());
         }
     }
     if !(!(urls).is_empty()) {
-        return None;
+        return { None };
     }
     let mut gallery = __XlateMediaGallery::new(vec![], None);
     for url in urls {

@@ -1988,7 +1988,7 @@ pub fn test_coder_rejects_empty_prompt() {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                 __xlate_block_on(crate::core::general::ai::coder_service::reply(
-                    "  ".to_string(),
+                    ("  ").to_string(),
                     123,
                 ));
                 None

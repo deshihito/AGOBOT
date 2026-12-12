@@ -3100,7 +3100,7 @@ impl SlowestLeaderboardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("local")).unwrap(),
+                    serde_json::Value::String(("local").to_string()),
                 ),
                 (
                     "slowest".to_string(),
@@ -3123,7 +3123,7 @@ impl SlowestLeaderboardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("local")).unwrap(),
+                    serde_json::Value::String(("local").to_string()),
                 ),
                 (
                     "slowest".to_string(),
@@ -3201,7 +3201,7 @@ impl SlowestLeaderboardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("local")).unwrap(),
+                serde_json::Value::String(("local").to_string()),
             )]),
         ))
         .await;
@@ -3221,7 +3221,7 @@ impl SlowestLeaderboardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("local")).unwrap(),
+                serde_json::Value::String(("local").to_string()),
             )]),
         ))
         .await;
@@ -3321,7 +3321,7 @@ impl SlowestLeaderboardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("global")).unwrap(),
+                    serde_json::Value::String(("global").to_string()),
                 ),
                 (
                     "slowest".to_string(),
@@ -3435,7 +3435,10 @@ impl SlowestLeaderboardTest {
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::to_value(&("me")).unwrap()),
+                (
+                    "scope".to_string(),
+                    serde_json::Value::String(("me").to_string()),
+                ),
                 (
                     "slowest".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
@@ -3450,7 +3453,10 @@ impl SlowestLeaderboardTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::to_value(&("me")).unwrap())]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::Value::String(("me").to_string()),
+            )]),
         ))
         .await;
         todo!(
@@ -3741,7 +3747,7 @@ impl EntryBoardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("local")).unwrap(),
+                serde_json::Value::String(("local").to_string()),
             )]),
         ))
         .await;
@@ -3761,7 +3767,7 @@ impl EntryBoardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("local")).unwrap(),
+                serde_json::Value::String(("local").to_string()),
             )]),
         ))
         .await;
@@ -3861,7 +3867,7 @@ impl EntryBoardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("local")).unwrap(),
+                    serde_json::Value::String(("local").to_string()),
                 ),
                 (
                     "slowest".to_string(),
@@ -3999,7 +4005,7 @@ impl EntryBoardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("global")).unwrap(),
+                serde_json::Value::String(("global").to_string()),
             )]),
         ))
         .await;
@@ -4026,7 +4032,7 @@ impl EntryBoardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("global")).unwrap(),
+                    serde_json::Value::String(("global").to_string()),
                 ),
                 (
                     "slowest".to_string(),
@@ -4359,7 +4365,10 @@ impl EntryBoardTest {
         let mut cog = make_cog(db);
         let (mut embed, mut png) = (board_embed(
             cog,
-            HashMap::from([("scope".to_string(), serde_json::to_value(&("me")).unwrap())]),
+            HashMap::from([(
+                "scope".to_string(),
+                serde_json::Value::String(("me").to_string()),
+            )]),
         ))
         .await;
         todo!(
@@ -4372,7 +4381,10 @@ impl EntryBoardTest {
         let (mut embed, mut png) = (board_embed(
             cog,
             HashMap::from([
-                ("scope".to_string(), serde_json::to_value(&("me")).unwrap()),
+                (
+                    "scope".to_string(),
+                    serde_json::Value::String(("me").to_string()),
+                ),
                 (
                     "slowest".to_string(),
                     serde_json::to_value(&(true)).unwrap(),
@@ -4393,7 +4405,7 @@ impl EntryBoardTest {
             cog,
             HashMap::from([(
                 "scope".to_string(),
-                serde_json::to_value(&("local")).unwrap(),
+                serde_json::Value::String(("local").to_string()),
             )]),
         ))
         .await;
@@ -4406,7 +4418,7 @@ impl EntryBoardTest {
             HashMap::from([
                 (
                     "scope".to_string(),
-                    serde_json::to_value(&("global")).unwrap(),
+                    serde_json::Value::String(("global").to_string()),
                 ),
                 (
                     "slowest".to_string(),

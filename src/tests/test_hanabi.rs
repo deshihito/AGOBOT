@@ -2627,11 +2627,23 @@ pub fn rigged_game() -> HanabiGame {
     g.hands = HashMap::from([
         (
             10,
-            vec![("赤", 1), ("青", 2), ("黄", 3), ("緑", 4), ("白", 5)],
+            vec![
+                ("赤".to_string(), 1),
+                ("青".to_string(), 2),
+                ("黄".to_string(), 3),
+                ("緑".to_string(), 4),
+                ("白".to_string(), 5),
+            ],
         ),
         (
             20,
-            vec![("赤", 2), ("青", 1), ("黄", 1), ("緑", 1), ("白", 1)],
+            vec![
+                ("赤".to_string(), 2),
+                ("青".to_string(), 1),
+                ("黄".to_string(), 1),
+                ("緑".to_string(), 1),
+                ("白".to_string(), 1),
+            ],
         ),
     ]);
     g.knowledge = g
@@ -2645,13 +2657,22 @@ pub fn rigged_game() -> HanabiGame {
             Some((
                 uid,
                 hand.iter()
-                    .map(|_| HashMap::from([("color".to_string(), ()), ("number".to_string(), ())]))
+                    .map(|_| {
+                        serde_json::Value::Object(
+                            vec![
+                                (("color").to_string(), serde_json::to_value(&(())).unwrap()),
+                                (("number").to_string(), serde_json::to_value(&(())).unwrap()),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )
+                    })
                     .collect::<Vec<_>>(),
             ))
         })
         .collect::<std::collections::HashMap<_, _>>();
     g.deck = {
-        let __seq = (vec![("赤", 3)]);
+        let __seq = (vec![("赤".to_string(), 3)]);
         let __n = (10).max(0) as usize;
         __seq
             .iter()
@@ -2840,7 +2861,7 @@ impl HanabiFlowTest {
             g.hands
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
-                .clone()[0 as usize] = ("青", 5);
+                .clone()[0 as usize] = ("青".to_string(), 5);
             let mut result = g.play(actor, 0);
             todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
         }
@@ -2871,13 +2892,17 @@ impl HanabiFlowTest {
     }
     pub fn test_score_is_piles_sum(&mut self) {
         let mut g = rigged_game();
-        g.piles = HashMap::from([
-            ("赤".to_string(), 3),
-            ("青".to_string(), 2),
-            ("黄".to_string(), 0),
-            ("緑".to_string(), 5),
-            ("白".to_string(), 1),
-        ]);
+        g.piles = serde_json::Value::Object(
+            vec![
+                (("赤").to_string(), serde_json::to_value(&(3)).unwrap()),
+                (("青").to_string(), serde_json::to_value(&(2)).unwrap()),
+                (("黄").to_string(), serde_json::to_value(&(0)).unwrap()),
+                (("緑").to_string(), serde_json::to_value(&(5)).unwrap()),
+                (("白").to_string(), serde_json::to_value(&(1)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

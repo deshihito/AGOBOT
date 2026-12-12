@@ -3289,7 +3289,8 @@ impl ScaleAndTsunamiTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("心配はありません").to_string()),
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text("None")).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text(Some("None".to_string())))
+                    .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -3297,7 +3298,8 @@ impl ScaleAndTsunamiTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("津波注意報").to_string()),
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text("Watch")).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text(Some("Watch".to_string())))
+                    .to_string(),
             ),
             self.__base.long_message,
             None,
@@ -3305,22 +3307,16 @@ impl ScaleAndTsunamiTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("津波警報").to_string()),
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text("Warning")).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text(Some("Warning".to_string())))
+                    .to_string(),
             ),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text("Unknown")).to_string(),
-            ),
-            __XlatePyVal::Str(("").to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text(None)).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text(Some("Unknown".to_string())))
+                    .to_string(),
             ),
             __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
@@ -3328,7 +3324,16 @@ impl ScaleAndTsunamiTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::tsunami_text("")).to_string(),
+                (crate::core::support::earthquake::feed::tsunami_text({ None })).to_string(),
+            ),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (crate::core::support::earthquake::feed::tsunami_text(Some("".to_string())))
+                    .to_string(),
             ),
             __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
@@ -3407,14 +3412,16 @@ impl PlanPostsTest {
     // UNIMPLEMENTED: return type of `_events` cannot be determined uniquely from its return statements (tests/test_earthquake.py:149:4)
     pub fn test_prompt_alone_does_not_post_then_destination_posts_once(&mut self) {
         let (mut posts, mut state) = feed.plan_posts(
-            self._events(vec![serde_json::to_value(&("ScalePrompt")).unwrap()]),
+            self._events(vec![serde_json::Value::String(("ScalePrompt").to_string())]),
             serde_json::Value::Object(vec![].into_iter().collect()),
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let (mut posts, mut state) = feed.plan_posts(
-            self._events(vec![serde_json::to_value(&("ScaleAndDestination")).unwrap()]),
+            self._events(vec![serde_json::Value::String(
+                ("ScaleAndDestination").to_string(),
+            )]),
             state,
         );
         __xlate_assert_eq(
@@ -3427,7 +3434,7 @@ impl PlanPostsTest {
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         let (mut posts, mut state) = feed.plan_posts(
-            self._events(vec![serde_json::to_value(&("DetailScale")).unwrap()]),
+            self._events(vec![serde_json::Value::String(("DetailScale").to_string())]),
             state,
         );
         todo!(
@@ -3435,7 +3442,7 @@ impl PlanPostsTest {
         );
     }
     pub fn test_baseline_never_posts(&mut self) {
-        let mut events = self._events(vec![serde_json::to_value(&("DetailScale")).unwrap()]);
+        let mut events = self._events(vec![serde_json::Value::String(("DetailScale").to_string())]);
         let (mut posts, mut state) = feed.plan_posts(
             events,
             serde_json::Value::Object(vec![].into_iter().collect()),
@@ -3926,7 +3933,7 @@ impl RenderTest {
         let mut view = crate::core::support::earthquake::render::build_post_view(
             self.event,
             Some(vec![112u8, 110u8, 103u8]),
-            None,
+            { None },
         );
         let mut container = view.children[0 as usize];
         let mut color = crate::core::support::earthquake::feed::scale_color(20);
@@ -4081,7 +4088,8 @@ impl CogPollTest {
         let mut channel = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         channel.id = 999;
         async fn _send(kwargs: HashMap<String, Value>) {
-            self.sent.push(kwargs.clone());
+            self.sent
+                .push(serde_json::to_value(&(kwargs.clone())).unwrap());
             ()
         }
         channel.send = _send;
@@ -4114,7 +4122,7 @@ impl CogPollTest {
         ]);
         let mut bot = __XlateNamespace::new(vec![(
             "guilds".to_string(),
-            serde_json::to_value(&(vec![serde_json::to_value(&(guild)).unwrap()])).unwrap(),
+            serde_json::to_value(&(vec![guild])).unwrap(),
         )]);
         self.cog = Some(serde_json::to_value(&(EarthquakeCog(bot))).unwrap());
         self.tmp = __XlateTempDir::new(None, None, None, false, true);
@@ -4278,7 +4286,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

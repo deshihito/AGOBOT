@@ -660,7 +660,7 @@ pub use crate::core::paths::font_path;
 
 // project import `core.general.market` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/market/cog.py:34:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.game.hub` resolved via crate::
 
@@ -697,9 +697,9 @@ pub fn _chart_font_path() -> PathBuf {
 // UNIMPLEMENTED: function `_market_embed` has unannotated parameter(s): store (core/general/market/cog.py:109:0)
 
 pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8>> {
-    let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, None);
+    let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, { None });
     if !(!(buckets).is_empty()) {
-        return None;
+        return { None };
     }
     let mut closes = buckets
         .iter()
@@ -716,7 +716,7 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<Option<Vec<u8>>> {
-                return Some(Some(render_market_chart_png()));
+                return Some(render_market_chart_png());
                 None
             },
         ));
@@ -737,7 +737,7 @@ pub fn _render_chart(history: Vec<Value>, stats: Option<Value>) -> Option<Vec<u8
                                     "{}",
                                     "market: チャート描画に失敗しました"
                                 ));
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));

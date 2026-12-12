@@ -2102,7 +2102,7 @@ impl SelectMenuTest {
         let mut view = ChessMoveView(
             (),
             __XlateObject::new(),
-            vec![("1", (0, 0)), ("2", (0, 1))],
+            vec![("1".to_string(), (0, 0)), ("2".to_string(), (0, 1))],
             "source",
         );
         todo!(
@@ -2123,7 +2123,7 @@ impl SelectMenuTest {
         );
     }
     pub fn test_shogi_uses_numbered_select(&mut self) {
-        let mut view = ShogiMoveView((), __XlateObject::new(), vec![("1", (0, 0))]);
+        let mut view = ShogiMoveView((), __XlateObject::new(), vec![("1".to_string(), (0, 0))]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

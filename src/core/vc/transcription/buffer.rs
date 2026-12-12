@@ -466,7 +466,7 @@ impl UserAudioBuffer {
         if rtp_timestamp.is_some() {
             if self._last_rtp_end.is_some() {
                 let mut diff = rtp_timestamp - self._last_rtp_end & 4294967295;
-                missing = if diff < 2147483648 { diff } else { 0 };
+                missing = (if diff < 2147483648 { diff } else { Some(0) }).unwrap();
             }
             self._last_rtp_end = rtp_timestamp + n_samples & 4294967295;
         } else if self._last_arrival.is_some() {
@@ -486,7 +486,7 @@ impl UserAudioBuffer {
         let mut floor = if self.noise_floor.is_some() {
             self.noise_floor
         } else {
-            ((rms).max(20.0)).min(300.0)
+            Some(((rms).max(20.0)).min(300.0))
         };
         let mut is_voice = vad_speech
             && rms >= std::cmp::max(MIN_VOICE_RMS, floor * VOICE_SNR_RATIO)
@@ -557,7 +557,7 @@ impl UserAudioBuffer {
             self.is_speaking = false;
             self.loud_frames = 0;
             self.voiced_end = 0;
-            return None;
+            return { None };
         }
         let mut keep = std::cmp::min(
             ((self.buffer).len() as i64),

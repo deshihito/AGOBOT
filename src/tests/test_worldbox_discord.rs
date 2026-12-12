@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __truthy(v: &serde_json::Value) -> bool {
@@ -13,6 +15,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
@@ -499,29 +506,69 @@ pub fn snapshot(over: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    base.update(over);
+    {
+        let __src = serde_json::to_value(&(over)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (base)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     base
 }
 
 pub fn test_build_directory_entry_caps_and_global() {
     let mut channels = vec![
-        HashMap::from([("id".to_string(), CID), ("name".to_string(), "general")]),
-        HashMap::from([
-            ("id".to_string(), GLOBAL_CID),
-            ("name".to_string(), "global-chat"),
-        ]),
+        serde_json::Value::Object(
+            vec![
+                (("id").to_string(), serde_json::to_value(&(CID)).unwrap()),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("general")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+        serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(GLOBAL_CID)).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(&("global-chat")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ),
     ];
     channels += (0..150)
         .collect::<Vec<i64>>()
         .iter()
         .map(|i| {
-            HashMap::from([
-                (
-                    "id".to_string(),
-                    format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d")),
-                ),
-                ("name".to_string(), format!("ch{}", *i)),
-            ])
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("id").to_string(),
+                        serde_json::to_value(
+                            &(format!("9000000000000000{}", __xlate_pyformat_i64(*i, "02d"))),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&(format!("ch{}", *i))).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )
         })
         .collect::<Vec<_>>();
     let mut entry = crate::core::general::circulation::worldbox_discord::build_directory_entry(
@@ -570,26 +617,30 @@ pub fn test_build_directory_entry_caps_and_global() {
     }
     let mut entry3 = crate::core::general::circulation::worldbox_discord::build_directory_entry(
         vec![
-            (serde_json::Value::Object(
+            serde_json::Value::Object(
                 vec![
                     (("id").to_string(), serde_json::to_value(&("abc")).unwrap()),
                     (("name").to_string(), serde_json::to_value(&("x")).unwrap()),
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
-            (serde_json::Value::Object(
+            ),
+            serde_json::Value::Object(
                 vec![
                     (("id").to_string(), serde_json::to_value(&(CID)).unwrap()),
                     (("name").to_string(), serde_json::to_value(&("ok")).unwrap()),
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone(),
+            ),
         ],
-        std::collections::HashSet::new(),
+        {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        },
         1,
     );
     if !({
@@ -665,8 +716,9 @@ pub fn test_parse_nation_guild_ids() {
         .collect(),
     ))
     .unwrap();
-    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids(raw)
-        == std::collections::HashSet::from([GID.to_string(), CID.to_string()]))
+    if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids(
+        &(serde_json::to_value(&(raw)).unwrap()),
+    ) == std::collections::HashSet::from([GID.to_string(), CID.to_string()]))
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -681,14 +733,14 @@ pub fn test_parse_nation_guild_ids() {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_nation_guild_ids(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![(
                 ("nations").to_string(),
                 (serde_json::Value::Object(vec![].into_iter().collect())).clone(),
             )]
             .into_iter()
             .collect(),
-        ),
+        )),
     ) == std::collections::HashSet::new())
     {
         __xlate_raise("AssertionError", String::new());
@@ -696,54 +748,88 @@ pub fn test_parse_nation_guild_ids() {
 }
 
 pub fn test_publish_directory_only_for_nations() {
-    let mut nations = HashMap::from([(
-        "nations".to_string(),
-        serde_json::to_string(&serde_json::Value::Object(
-            vec![
-                (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
-                (
-                    ("nations").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            (GID).to_string(),
+    let mut nations = serde_json::Value::Object(
+        vec![(
+            ("nations").to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
+                        (
+                            ("nations").to_string(),
                             (serde_json::Value::Object(
                                 vec![(
-                                    ("guildId").to_string(),
-                                    serde_json::to_value(&(GID)).unwrap(),
+                                    (GID).to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("guildId").to_string(),
+                                            serde_json::to_value(&(GID)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
                                 )]
                                 .into_iter()
                                 .collect(),
                             ))
                             .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ))
-        .unwrap(),
-    )]);
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let mut guild_channels = vec![
         (
-            GID,
+            GID.to_string(),
             vec![
-                HashMap::from([("id".to_string(), CID), ("name".to_string(), "general")]),
-                HashMap::from([
-                    ("id".to_string(), GLOBAL_CID),
-                    ("name".to_string(), "global-chat"),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (("id").to_string(), serde_json::to_value(&(CID)).unwrap()),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("general")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&(GLOBAL_CID)).unwrap(),
+                        ),
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(&("global-chat")).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             ],
         ),
         (
-            CID2,
-            vec![HashMap::from([
-                ("id".to_string(), CID),
-                ("name".to_string(), "other"),
-            ])],
+            CID2.to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&(CID)).unwrap()),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("other")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         ),
     ];
     let (mut worker, mut kvs) = make_worker(
@@ -804,20 +890,20 @@ pub fn test_publish_directory_only_for_nations() {
 
 pub fn test_parse_union_link_modes_and_legacy() {
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![(
                 ("mode").to_string(),
                 serde_json::to_value(&("global")).unwrap(),
             )]
             .into_iter()
             .collect(),
-        ),
-    ) == ("global", ()))
+        )),
+    ) == ("global".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("mode").to_string(),
@@ -830,13 +916,13 @@ pub fn test_parse_union_link_modes_and_legacy() {
             ]
             .into_iter()
             .collect(),
-        ),
-    ) == ("channel", CID))
+        )),
+    ) == ("channel".to_string(), CID.to_string()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("mode").to_string(),
@@ -849,61 +935,75 @@ pub fn test_parse_union_link_modes_and_legacy() {
             ]
             .into_iter()
             .collect(),
-        ),
-    ) == ("none", ()))
+        )),
+    ) == ("none".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![(
                 ("mode").to_string(),
                 serde_json::to_value(&("none")).unwrap(),
             )]
             .into_iter()
             .collect(),
-        ),
-    ) == ("none", ()))
+        )),
+    ) == ("none".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![(
                 ("chatChannelId").to_string(),
                 serde_json::to_value(&(CID)).unwrap(),
             )]
             .into_iter()
             .collect(),
-        ),
-    ) == ("channel", CID))
+        )),
+    ) == ("channel".to_string(), CID.to_string()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![(
                 ("chatChannelId").to_string(),
                 serde_json::to_value(&("")).unwrap(),
             )]
             .into_iter()
             .collect(),
-        ),
-    ) == ("none", ()))
+        )),
+    ) == ("none".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
-    if !(crate::core::general::circulation::worldbox_discord::parse_union_link(()) == ("none", ()))
+    if !(crate::core::general::circulation::worldbox_discord::parse_union_link(())
+        == ("none".to_string(), ()))
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::parse_union_link(
-        serde_json::to_string(&HashMap::from([
-            ("mode".to_string(), "channel"),
-            ("channelId".to_string(), CID),
-        ]))
-        .unwrap(),
-    ) == ("channel", CID))
+        &(serde_json::to_value(
+            &(serde_json::to_string(&serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("channel")).unwrap(),
+                    ),
+                    (
+                        ("channelId").to_string(),
+                        serde_json::to_value(&(CID)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
+            .unwrap()),
+        )
+        .unwrap()),
+    ) == ("channel".to_string(), CID.to_string()))
     {
         __xlate_raise("AssertionError", String::new());
     }
@@ -925,29 +1025,29 @@ pub fn test_resolve_receive_channel() {
         .collect(),
     );
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
-        ("channel".to_string(), CID),
-        None,
+        ("channel".to_string(), Some(CID.to_string())),
+        { None },
     ) == CID)
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
-        ("global".to_string(), None),
+        ("global".to_string(), { None }),
         Some(directory),
     ) == GLOBAL_CID)
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
-        ("global".to_string(), None),
-        None,
+        ("global".to_string(), { None }),
+        { None },
     )
     .is_none())
     {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
-        ("none".to_string(), None),
+        ("none".to_string(), { None }),
         Some(directory),
     )
     .is_none())
@@ -958,7 +1058,7 @@ pub fn test_resolve_receive_channel() {
 
 pub fn test_sanitize_relay_text() {
     if !(crate::core::general::circulation::worldbox_discord::sanitize_relay_text(
-        "hi <@123456789012345678> !".to_string(),
+        ("hi <@123456789012345678> !").to_string(),
     )
     .as_str()
         == "hi !")
@@ -966,7 +1066,7 @@ pub fn test_sanitize_relay_text() {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::sanitize_relay_text(
-        "<@&123456789012345678> <#222222222222222222>".to_string(),
+        ("<@&123456789012345678> <#222222222222222222>").to_string(),
     )
     .as_str()
         == "")
@@ -974,7 +1074,7 @@ pub fn test_sanitize_relay_text() {
         __xlate_raise("AssertionError", String::new());
     }
     if !(crate::core::general::circulation::worldbox_discord::sanitize_relay_text(
-        "@everyone やあ".to_string(),
+        ("@everyone やあ").to_string(),
     )
     .as_str()
         == "everyone やあ")
@@ -1002,7 +1102,7 @@ pub fn test_sanitize_relay_text() {
 
 pub fn test_is_relay_text() {
     if !(crate::core::general::circulation::worldbox_discord::is_relay_text(
-        "**でし**（WORLD BOX ユニオン）: やあ".to_string(),
+        ("**でし**（WORLD BOX ユニオン）: やあ").to_string(),
     )) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1012,7 +1112,7 @@ pub fn test_is_relay_text() {
         __xlate_raise("AssertionError", String::new());
     }
     if !(!(crate::core::general::circulation::worldbox_discord::is_relay_text(
-        "**でし**: やあ".to_string(),
+        ("**でし**: やあ").to_string(),
     ))) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1070,8 +1170,8 @@ pub fn test_append_board_entry_prunes_and_dedupes() {
         now,
     );
     let mut board = crate::core::general::circulation::worldbox_discord::append_board_entry(
-        vec![(old).clone(), (keep).clone()],
-        &entry,
+        vec![old, keep],
+        &(entry),
         now,
     );
     if !(board
@@ -1087,13 +1187,16 @@ pub fn test_append_board_entry_prunes_and_dedupes() {
                 .get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
                 .clone(),
-            "b".to_string(),
+            serde_json::Value::String(("b").to_string()),
         ])
     {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut board2 =
-        crate::core::general::circulation::worldbox_discord::append_board_entry(board, &entry, now);
+    let mut board2 = crate::core::general::circulation::worldbox_discord::append_board_entry(
+        board,
+        &(entry),
+        now,
+    );
     if !(((board2).len() as i64) == 2) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -1115,18 +1218,39 @@ pub fn test_append_board_entry_prunes_and_dedupes() {
 }
 
 pub fn test_handle_message_appends_to_board() {
-    let mut settings = HashMap::from([(
-        GID.to_string(),
-        serde_json::to_string(&HashMap::from([
-            ("mode".to_string(), "channel"),
-            ("channelId".to_string(), CID),
-        ]))
-        .unwrap(),
-    )]);
-    let mut board = HashMap::from([(
-        format!("union:{}", GID),
-        serde_json::to_string(&vec![]).unwrap(),
-    )]);
+    let mut settings = serde_json::Value::Object(
+        vec![(
+            (GID).to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (
+                            ("mode").to_string(),
+                            serde_json::to_value(&("channel")).unwrap(),
+                        ),
+                        (
+                            ("channelId").to_string(),
+                            serde_json::to_value(&(CID)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut board = serde_json::Value::Object(
+        vec![(
+            (format!("union:{}", GID)).to_string(),
+            serde_json::to_value(&(serde_json::to_string(&vec![]).unwrap())).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == true) {
         __xlate_raise("AssertionError", String::new());
@@ -1176,18 +1300,39 @@ pub fn test_handle_message_appends_to_board() {
 }
 
 pub fn test_handle_message_filters() {
-    let mut settings = HashMap::from([(
-        GID.to_string(),
-        serde_json::to_string(&HashMap::from([
-            ("mode".to_string(), "channel"),
-            ("channelId".to_string(), CID),
-        ]))
-        .unwrap(),
-    )]);
-    let mut board = HashMap::from([(
-        format!("union:{}", GID),
-        serde_json::to_string(&vec![]).unwrap(),
-    )]);
+    let mut settings = serde_json::Value::Object(
+        vec![(
+            (GID).to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (
+                            ("mode").to_string(),
+                            serde_json::to_value(&("channel")).unwrap(),
+                        ),
+                        (
+                            ("channelId").to_string(),
+                            serde_json::to_value(&(CID)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut board = serde_json::Value::Object(
+        vec![(
+            (format!("union:{}", GID)).to_string(),
+            serde_json::to_value(&(serde_json::to_string(&vec![]).unwrap())).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let (mut worker, mut kvs) = make_worker((), settings, (), board, (), ());
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
         "author_is_bot".to_string(),
@@ -1207,7 +1352,7 @@ pub fn test_handle_message_filters() {
     }
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
         "content".to_string(),
-        serde_json::to_value(&("**でし**（WORLD BOX ユニオン）: やあ")).unwrap(),
+        serde_json::Value::String(("**でし**（WORLD BOX ユニオン）: やあ").to_string()),
     )]))))
         == false)
     {
@@ -1215,7 +1360,7 @@ pub fn test_handle_message_filters() {
     }
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
         "channel_id".to_string(),
-        serde_json::to_value(&(CID2)).unwrap(),
+        serde_json::Value::String((CID2).to_string()),
     )]))))
         == false)
     {
@@ -1223,7 +1368,7 @@ pub fn test_handle_message_filters() {
     }
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
         "content".to_string(),
-        serde_json::to_value(&("<@123456789012345678>")).unwrap(),
+        serde_json::Value::String(("<@123456789012345678>").to_string()),
     )]))))
         == false)
     {
@@ -1238,57 +1383,82 @@ pub fn test_handle_message_filters() {
 }
 
 pub fn test_handle_message_global_mode_uses_directory() {
-    let mut settings = HashMap::from([(
-        GID.to_string(),
-        serde_json::to_string(&HashMap::from([("mode".to_string(), "global")])).unwrap(),
-    )]);
-    let mut directory = HashMap::from([(
-        GID.to_string(),
-        serde_json::to_string(&serde_json::Value::Object(
-            vec![
-                (
-                    ("channels").to_string(),
-                    serde_json::to_value(
-                        &(vec![(serde_json::Value::Object(
-                            vec![
-                                (
-                                    ("id").to_string(),
-                                    serde_json::to_value(&(GLOBAL_CID)).unwrap(),
-                                ),
-                                (
-                                    ("name").to_string(),
-                                    serde_json::to_value(&("global-chat")).unwrap(),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        ))
-                        .clone()]),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("globalChatChannelId").to_string(),
-                    serde_json::to_value(&(GLOBAL_CID)).unwrap(),
-                ),
-                (
-                    ("updatedAt").to_string(),
-                    serde_json::to_value(&(1)).unwrap(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ))
-        .unwrap(),
-    )]);
-    let mut board = HashMap::from([(
-        format!("union:{}", GID),
-        serde_json::to_string(&vec![]).unwrap(),
-    )]);
+    let mut settings = serde_json::Value::Object(
+        vec![(
+            (GID).to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![(
+                        ("mode").to_string(),
+                        serde_json::to_value(&("global")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut directory = serde_json::Value::Object(
+        vec![(
+            (GID).to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (
+                            ("channels").to_string(),
+                            serde_json::to_value(
+                                &(vec![serde_json::Value::Object(
+                                    vec![
+                                        (
+                                            ("id").to_string(),
+                                            serde_json::to_value(&(GLOBAL_CID)).unwrap(),
+                                        ),
+                                        (
+                                            ("name").to_string(),
+                                            serde_json::to_value(&("global-chat")).unwrap(),
+                                        ),
+                                    ]
+                                    .into_iter()
+                                    .collect(),
+                                )]),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("globalChatChannelId").to_string(),
+                            serde_json::to_value(&(GLOBAL_CID)).unwrap(),
+                        ),
+                        (
+                            ("updatedAt").to_string(),
+                            serde_json::to_value(&(1)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut board = serde_json::Value::Object(
+        vec![(
+            (format!("union:{}", GID)).to_string(),
+            serde_json::to_value(&(serde_json::to_string(&vec![]).unwrap())).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let (mut worker, mut kvs) = make_worker((), settings, directory, board, (), ());
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([(
         "channel_id".to_string(),
-        serde_json::to_value(&(GLOBAL_CID)).unwrap(),
+        serde_json::Value::String((GLOBAL_CID).to_string()),
     )]))))
         == true)
     {
@@ -1297,11 +1467,11 @@ pub fn test_handle_message_global_mode_uses_directory() {
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::from([
         (
             "channel_id".to_string(),
-            serde_json::to_value(&(CID)).unwrap(),
+            serde_json::Value::String((CID).to_string()),
         ),
         (
             "message_id".to_string(),
-            serde_json::to_value(&("666666666666666666")).unwrap(),
+            serde_json::Value::String(("666666666666666666").to_string()),
         ),
     ]))))
         == false)
@@ -1317,10 +1487,14 @@ pub fn test_handle_message_global_mode_uses_directory() {
 }
 
 pub fn test_handle_message_no_link() {
-    let mut board = HashMap::from([(
-        format!("union:{}", GID),
-        serde_json::to_string(&vec![]).unwrap(),
-    )]);
+    let mut board = serde_json::Value::Object(
+        vec![(
+            (format!("union:{}", GID)).to_string(),
+            serde_json::to_value(&(serde_json::to_string(&vec![]).unwrap())).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let (mut worker, mut kvs) = make_worker((), (), (), board, (), ());
     if !(__xlate_block_on(worker.handle_message(snapshot(HashMap::new()))) == false) {
         __xlate_raise("AssertionError", String::new());
@@ -1330,18 +1504,39 @@ pub fn test_handle_message_no_link() {
 // UNIMPLEMENTED: class SlowBoardKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_discord.py:199:0)
 
 pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
-    let mut settings = HashMap::from([(
-        GID.to_string(),
-        serde_json::to_string(&HashMap::from([
-            ("mode".to_string(), "channel"),
-            ("channelId".to_string(), CID),
-        ]))
-        .unwrap(),
-    )]);
-    let mut board_kv = SlowBoardKV::new(HashMap::from([(
-        format!("union:{}", GID),
-        serde_json::to_string(&vec![]).unwrap(),
-    )]));
+    let mut settings = serde_json::Value::Object(
+        vec![(
+            (GID).to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (
+                            ("mode").to_string(),
+                            serde_json::to_value(&("channel")).unwrap(),
+                        ),
+                        (
+                            ("channelId").to_string(),
+                            serde_json::to_value(&(CID)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
+    let mut board_kv = SlowBoardKV::new(serde_json::Value::Object(
+        vec![(
+            (format!("union:{}", GID)).to_string(),
+            serde_json::to_value(&(serde_json::to_string(&vec![]).unwrap())).unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    ));
     let mut worker = wd.WorldBoxDiscordWorker();
     // UNIMPLEMENTED: return type of `run` cannot be determined uniquely from its return statements (tests/test_worldbox_discord.py:225:4)
     if !(__xlate_block_on(run()) == vec![true, true, true]) {
@@ -1388,37 +1583,44 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
 }
 
 pub fn test_publish_directory_survives_provider_failure() {
-    let mut nations = HashMap::from([(
-        "nations".to_string(),
-        serde_json::to_string(&serde_json::Value::Object(
-            vec![
-                (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
-                (
-                    ("nations").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            (GID).to_string(),
+    let mut nations = serde_json::Value::Object(
+        vec![(
+            ("nations").to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
+                        (
+                            ("nations").to_string(),
                             (serde_json::Value::Object(
                                 vec![(
-                                    ("guildId").to_string(),
-                                    serde_json::to_value(&(GID)).unwrap(),
+                                    (GID).to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("guildId").to_string(),
+                                            serde_json::to_value(&(GID)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
                                 )]
                                 .into_iter()
                                 .collect(),
                             ))
                             .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ))
-        .unwrap(),
-    )]);
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let mut kvs = HashMap::from([
         (
             "directory".to_string(),
@@ -1444,65 +1646,86 @@ pub fn test_publish_directory_survives_provider_failure() {
 }
 
 pub fn test_publish_directory_survives_write_failure() {
-    let mut nations = HashMap::from([(
-        "nations".to_string(),
-        serde_json::to_string(&serde_json::Value::Object(
-            vec![
-                (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
-                (
-                    ("nations").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
-                                (GID).to_string(),
-                                (serde_json::Value::Object(
-                                    vec![(
-                                        ("guildId").to_string(),
-                                        serde_json::to_value(&(GID)).unwrap(),
-                                    )]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                            (
-                                (CID2).to_string(),
-                                (serde_json::Value::Object(
-                                    vec![(
-                                        ("guildId").to_string(),
-                                        serde_json::to_value(&(CID2)).unwrap(),
-                                    )]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ))
-        .unwrap(),
-    )]);
+    let mut nations = serde_json::Value::Object(
+        vec![(
+            ("nations").to_string(),
+            serde_json::to_value(
+                &(serde_json::to_string(&serde_json::Value::Object(
+                    vec![
+                        (("v").to_string(), serde_json::to_value(&(1)).unwrap()),
+                        (
+                            ("nations").to_string(),
+                            (serde_json::Value::Object(
+                                vec![
+                                    (
+                                        (GID).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("guildId").to_string(),
+                                                serde_json::to_value(&(GID)).unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    ),
+                                    (
+                                        (CID2).to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("guildId").to_string(),
+                                                serde_json::to_value(&(CID2)).unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    ),
+                                ]
+                                .into_iter()
+                                .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ))
+                .unwrap()),
+            )
+            .unwrap(),
+        )]
+        .into_iter()
+        .collect(),
+    );
     let mut guild_channels = vec![
         (
-            GID,
-            vec![HashMap::from([
-                ("id".to_string(), CID),
-                ("name".to_string(), "general"),
-            ])],
+            GID.to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&(CID)).unwrap()),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("general")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         ),
         (
-            CID2,
-            vec![HashMap::from([
-                ("id".to_string(), CID2),
-                ("name".to_string(), "other"),
-            ])],
+            CID2.to_string(),
+            vec![serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&(CID2)).unwrap()),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("other")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )],
         ),
     ];
     // UNIMPLEMENTED: class FlakyDirectoryKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_discord.py:271:4)

@@ -2,21 +2,15 @@
  "source": "core/game/koikoi/koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 482,
+ "total": 480,
  "full": 451,
- "partial": 13,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/koikoi/koikoi.py:55:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `evaluate` has unannotated parameter(s): cards"
-  },
-  {
-   "src": "core/game/koikoi/koikoi.py:144:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/koikoi/koikoi.py:156:4",

@@ -3853,7 +3853,11 @@ impl RefundOrphanedFlushOrderTest {
         let mut store = gambling.GamblingStore(path);
         let mut seen: HashMap<String, bool> = HashMap::new();
         // UNIMPLEMENTED: class _CheckingWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_safety_gambling.py:343:12)
-        let mut wallet = _CheckingWallet(HashMap::from([("1".to_string(), 0)]));
+        let mut wallet = _CheckingWallet(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut bot = _FakeBot::new(serde_json::Value::Object(
             vec![(
                 ("WalletCog").to_string(),

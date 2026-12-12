@@ -2081,7 +2081,11 @@ impl RegistrationTest {
     }
     pub fn test_board_games_registered(&mut self) {
         for game in {
-            let __t = (("othello", "shogi", "chess"));
+            let __t = ((
+                "othello".to_string(),
+                "shogi".to_string(),
+                "chess".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_in(
@@ -2240,7 +2244,20 @@ impl OthelloRecordTest {
     }
     pub fn make_game(&mut self, mode: String) -> OthelloGame {
         let mut g = crate::core::game::othello::cog::OthelloGame::new(100, 55, 1, mode, 5);
-        g.players = HashMap::from([(othello.BLACK, user(1)), (othello.WHITE, user(2))]);
+        g.players = serde_json::Value::Object(
+            vec![
+                (
+                    (othello.BLACK).to_string(),
+                    serde_json::to_value(&(user(1))).unwrap(),
+                ),
+                (
+                    (othello.WHITE).to_string(),
+                    serde_json::to_value(&(user(2))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         g
     }
     pub async fn test_human_win_recorded(&mut self) {
@@ -2527,20 +2544,23 @@ impl ChessRecordTest {
             ("guild_id".to_string(), serde_json::to_value(&(77)).unwrap()),
             (
                 "players".to_string(),
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("white").to_string(),
-                            serde_json::to_value(&(user(3))).unwrap(),
-                        ),
-                        (
-                            ("black").to_string(),
-                            serde_json::to_value(&(user(4))).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
+                serde_json::to_value(
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("white").to_string(),
+                                serde_json::to_value(&(user(3))).unwrap(),
+                            ),
+                            (
+                                ("black").to_string(),
+                                serde_json::to_value(&(user(4))).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
+                )
+                .unwrap(),
             ),
         ])
     }
@@ -2553,7 +2573,10 @@ impl ChessRecordTest {
     }
     pub async fn test_cpu_win_not_recorded(&mut self) {
         let mut g = self.make_game("cpu".to_string());
-        g.set_attr("players", HashMap::from([("white".to_string(), user(3))]));
+        g.set_attr(
+            "players",
+            serde_json::to_value(&(HashMap::from([("white".to_string(), user(3))]))).unwrap(),
+        );
         (chess.record_win(g, "white")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

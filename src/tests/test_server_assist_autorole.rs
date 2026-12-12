@@ -2585,7 +2585,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_autorole.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2681,14 +2681,15 @@ impl FakeGuild {
             roles: None,
         };
         __this.id = 1;
-        __this.everyone = FakeRole::new(1, "@everyone", 0, false, true);
-        __this.normal = FakeRole::new(10, "メンバー", 10, false, false);
-        __this.managed = FakeRole::new(11, "BOTロール", 11, true, false);
-        __this.high = FakeRole::new(12, "管理者", 1000, false, false);
+        __this.everyone = FakeRole::new(1, "@everyone", 0, ((false) as i64), true);
+        __this.normal = FakeRole::new(10, "メンバー", 10, ((false) as i64), false);
+        __this.managed = FakeRole::new(11, "BOTロール", 11, ((true) as i64), false);
+        __this.high = FakeRole::new(12, "管理者", 1000, ((false) as i64), false);
         __this.me = __XlateNamespace::new(vec![
             (
                 "top_role".to_string(),
-                serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, false, false))).unwrap(),
+                serde_json::to_value(&(FakeRole::new(999, "AGOBOT", 999, ((false) as i64), false)))
+                    .unwrap(),
             ),
             (
                 "guild_permissions".to_string(),
@@ -2728,7 +2729,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

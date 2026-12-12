@@ -1286,13 +1286,13 @@ pub fn jst_day(now: Option<__XlateDatetime>) -> String {
     {
         let __v = (now).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __XlateDatetime::now(Some(__data_JST()))
         }
     }
     .astimezone(__data_JST())
-    .strftime("%Y-%m-%d")
+    .strftime(&"%Y-%m-%d")
 }
 
 #[derive(Debug)]
@@ -1312,7 +1312,7 @@ impl OmikujiStore {
             path = {
                 let __v = (std::env::var(&"OMIKUJI_DATA_PATH").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     _DEFAULT_PATH
                 }
@@ -1324,7 +1324,7 @@ impl OmikujiStore {
         __this
     }
     pub fn _load(&mut self) -> Value {
-        let mut raw = crate::core::support::data_paths::read_json(&self._path);
+        let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
         {
@@ -1333,11 +1333,13 @@ impl OmikujiStore {
                     .as_object()
                     .unwrap()
                     .iter()
-                    .into_iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
                     .filter_map(|__comp_item| {
                         let (k, v) = __comp_item.clone();
-                        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                            Some((format!("{}", k), serde_json::to_value(&(v)).unwrap()))
+                        if (v.is_object()) {
+                            Some((format!("{}", k), (v).clone()))
                         } else {
                             None
                         }
@@ -1443,14 +1445,14 @@ impl OmikujiStore {
         user_id: i64,
         day: Option<String>,
     ) -> (Fortune, bool) {
-        day = {
+        day = Some({
             let __v = (day).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                jst_day(None)
+                jst_day({ None })
             }
-        };
+        });
         if is_unlimited_user(user_id) {
             return (draw_fortune(__XlateRandom::new_unseeded()), true);
         }

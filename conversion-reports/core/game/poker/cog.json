@@ -2,7 +2,7 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 383,
+ "total": 380,
  "full": 294,
  "partial": 43,
  "unsupported": [
@@ -131,24 +131,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `settle_hand` has unannotated parameter(s): stacks, contributions, folded, scores"
-  },
-  {
-   "src": "core/game/poker/cog.py:304:52",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/poker/cog.py:303:71",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/game/poker/cog.py:303:71",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "core/game/poker/cog.py:320:4",

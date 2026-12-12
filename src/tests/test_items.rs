@@ -3572,10 +3572,10 @@ impl DefinitionTest {
                 Some(format!("{}", item_id)),
             );
             if __truthy(
-                &(definition)
+                &((definition)
                     .get("purchasable")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "purchasable")))
-                    .clone(),
+                    .clone()),
             ) {
                 __xlate_assert_cmp(
                     __xlate_py_from_json(
@@ -3660,14 +3660,14 @@ impl DefinitionTest {
     pub fn test_required_v1_items_exist(&mut self) {
         for item_id in {
             let __t = ((
-                "scrap",
-                "metal_piece",
-                "circuit_piece",
-                "reinforced_alloy",
-                "mystery_crystal",
-                "gold_scrap",
-                "fee_pass",
-                "treasure_box",
+                "scrap".to_string(),
+                "metal_piece".to_string(),
+                "circuit_piece".to_string(),
+                "reinforced_alloy".to_string(),
+                "mystery_crystal".to_string(),
+                "gold_scrap".to_string(),
+                "fee_pass".to_string(),
+                "treasure_box".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -4262,14 +4262,19 @@ impl FeePassMarketTest {
             ("1".to_string(), __pypow_i64(10 as i64, 9 as u32)),
             ("2".to_string(), __pypow_i64(10 as i64, 9 as u32)),
         ]));
-        let mut items_cog = ItemsCog(_FakeBot::new(serde_json::Value::Object(
-            vec![(
-                ("WalletCog").to_string(),
-                serde_json::to_value(&(wallet)).unwrap(),
-            )]
-            .into_iter()
-            .collect(),
-        )));
+        let mut items_cog = ItemsCog(_FakeBot::new(
+            serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![(
+                        ("WalletCog").to_string(),
+                        serde_json::to_value(&(wallet)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap(),
+        ));
         let mut bot = _FakeBot::new(serde_json::Value::Object(
             vec![
                 (
@@ -4463,10 +4468,10 @@ impl RegistryTest {
             .collect::<std::collections::HashMap<_, _>>();
         for action_id in {
             let __t = ((
-                "general:items",
-                "general:item_buy",
-                "general:item_use",
-                "general:box_open",
+                "general:items".to_string(),
+                "general:item_buy".to_string(),
+                "general:item_use".to_string(),
+                "general:box_open".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -4476,7 +4481,11 @@ impl RegistryTest {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
         for action_id in {
-            let __t = (("general:item_buy", "general:item_use", "general:box_open"));
+            let __t = ((
+                "general:item_buy".to_string(),
+                "general:item_use".to_string(),
+                "general:box_open".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

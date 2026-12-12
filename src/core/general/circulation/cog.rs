@@ -2262,7 +2262,7 @@ pub use crate::core::economy_image::PanelRow;
 
 // UNIMPLEMENTED: project import `core.support.auto_defer` has unresolved symbol(s): defer_if_not_done, send_or_followup (core/general/circulation/cog.py:46:0)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/circulation/cog.py:47:0)
+pub use crate::core::support::storage::KVStore;
 
 // project import `core.general.items` resolved via crate::
 
@@ -2357,7 +2357,7 @@ pub fn lottery_panel_content(
             __xlate_pyformat_i64((current["pool"] as i64), ",")
         ),
         format!("締切 {}", closes_at.strftime(&"%m/%d %H:%M")),
-        None,
+        { None },
         "".to_string(),
     );
     // UNIMPLEMENTED: annotated assignment `sections` has an unsupported type annotation (core/general/circulation/cog.py:160:4)
@@ -2366,14 +2366,14 @@ pub fn lottery_panel_content(
         let mut rows: Vec<PanelRow> = Vec::new();
         if last["winners"] {
             for w in last["winners"] {
-                rows.push(PanelRow::new(cached_display_name(cog.bot, w["user_id"]), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{} 枚", w["tickets"]), None));
+                rows.push(PanelRow::new(cached_display_name(cog.bot, w["user_id"]), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{} 枚", w["tickets"]), { None }));
             }
         } else {
             rows.push(PanelRow::new(
                 "購入がなかったため、プールは次回へ繰り越しました".to_string(),
                 "".to_string(),
                 "".to_string(),
-                None,
+                { None },
             ));
         }
         if (last.get("boost") || (0 != 0) as i64) > 0 {
@@ -2381,7 +2381,7 @@ pub fn lottery_panel_content(
                 "国庫からの放出で賞金が上乗せされました".to_string(),
                 "".to_string(),
                 "".to_string(),
-                None,
+                { None },
             ));
         }
         sections.push((format!("前回（第{}回）の結果", last["round_id"]), rows));

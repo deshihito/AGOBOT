@@ -2553,7 +2553,17 @@ pub fn record(overrides: HashMap<String, Value>) -> Value {
         .into_iter()
         .collect(),
     );
-    base.update(overrides);
+    {
+        let __src = serde_json::to_value(&(overrides)).unwrap();
+        if let Some(__o) = __src.as_object() {
+            for (__k, __v) in __o {
+                (base)
+                    .as_object_mut()
+                    .unwrap()
+                    .insert(__k.clone(), __v.clone());
+            }
+        }
+    };
     base
 }
 
@@ -2696,7 +2706,12 @@ impl RecordFilterTest {
     }
     pub fn test_non_approved_statuses_are_excluded(&mut self) {
         for status in {
-            let __t = (("pending", "rejected", "expired", "revoked"));
+            let __t = ((
+                "pending".to_string(),
+                "rejected".to_string(),
+                "expired".to_string(),
+                "revoked".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
@@ -2750,7 +2765,7 @@ impl RecordFilterTest {
                         ("a1").to_string(),
                         (record(HashMap::from([(
                             "expires_at".to_string(),
-                            serde_json::to_value(&("not-a-date")).unwrap(),
+                            serde_json::Value::String(("not-a-date").to_string()),
                         )])))
                         .clone(),
                     )]
@@ -2798,7 +2813,7 @@ impl RecordFilterTest {
                     ("a2").to_string(),
                     (record(HashMap::from([(
                         "text".to_string(),
-                        serde_json::to_value(&("")).unwrap(),
+                        serde_json::Value::String(("").to_string()),
                     )])))
                     .clone(),
                 ),
@@ -2806,16 +2821,16 @@ impl RecordFilterTest {
                     ("a3").to_string(),
                     (record(HashMap::from([(
                         "url".to_string(),
-                        serde_json::to_value(&("http://insecure.example")).unwrap(),
+                        serde_json::Value::String(("http://insecure.example").to_string()),
                     )])))
                     .clone(),
                 ),
                 (
                     ("a4").to_string(),
-                    (record(HashMap::from([(
-                        "url".to_string(),
-                        serde_json::to_value(&(())).unwrap(),
-                    )])))
+                    (record(HashMap::from([("url".to_string(), {
+                        let _ = (());
+                        serde_json::Value::Null
+                    })])))
                     .clone(),
                 ),
                 (("a5").to_string(), (record(HashMap::new())).clone()),
@@ -2842,15 +2857,15 @@ impl RecordFilterTest {
                     (record(HashMap::from([
                         (
                             "guild_id".to_string(),
-                            serde_json::to_value(&("222")).unwrap(),
+                            serde_json::Value::String(("222").to_string()),
                         ),
                         (
                             "guild_name".to_string(),
-                            serde_json::to_value(&("別鯖")).unwrap(),
+                            serde_json::Value::String(("別鯖").to_string()),
                         ),
                         (
                             "text".to_string(),
-                            serde_json::to_value(&("二番目")).unwrap(),
+                            serde_json::Value::String(("二番目").to_string()),
                         ),
                     ])))
                     .clone(),
@@ -2859,7 +2874,7 @@ impl RecordFilterTest {
                     ("a1").to_string(),
                     (record(HashMap::from([(
                         "text".to_string(),
-                        serde_json::to_value(&("一番目")).unwrap(),
+                        serde_json::Value::String(("一番目").to_string()),
                     )])))
                     .clone(),
                 ),
@@ -2890,16 +2905,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

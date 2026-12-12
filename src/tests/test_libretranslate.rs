@@ -1993,8 +1993,8 @@ impl LocaleCatalogTest {
             __XlatePyVal::Str(
                 (crate::core::support::localization::localization::tr(
                     "language_settings_title".to_string(),
-                    None,
-                    "en",
+                    { None },
+                    Some("en".to_string()),
                     HashMap::new(),
                 ))
                 .to_string(),
@@ -2007,8 +2007,8 @@ impl LocaleCatalogTest {
             __XlatePyVal::Str(
                 (crate::core::support::localization::localization::tr(
                     "language_settings_title".to_string(),
-                    None,
-                    "ja",
+                    { None },
+                    Some("ja".to_string()),
                     HashMap::new(),
                 ))
                 .to_string(),
@@ -2026,11 +2026,11 @@ impl LocaleCatalogTest {
             __XlatePyVal::Str(
                 (crate::core::support::localization::localization::tr(
                     "language_saved".to_string(),
-                    None,
-                    "en",
+                    { None },
+                    Some("en".to_string()),
                     HashMap::from([(
                         "language".to_string(),
-                        serde_json::to_value(&("Japanese")).unwrap(),
+                        serde_json::Value::String(("Japanese").to_string()),
                     )]),
                 ))
                 .to_string(),

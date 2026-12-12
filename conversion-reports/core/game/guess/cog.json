@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 205,
- "full": 179,
- "partial": 7,
+ "full": 180,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/guess/cog.py:6:0",
@@ -151,12 +151,6 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
-  },
-  {
-   "src": "core/game/guess/cog.py:163:24",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 483,
- "full": 416,
+ "full": 417,
  "partial": 21,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "from unittest import mock is unsupported"
-  },
-  {
-   "src": "tests/test_radio.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_radio.py:21:0",

@@ -2,9 +2,9 @@
  "source": "tests/test_nurupo_rta.py",
  "from": "python",
  "to": "rust",
- "total": 566,
+ "total": 562,
  "full": 432,
- "partial": 41,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_nurupo_rta.py:16:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.nurupo_rta.cog` has unresolved symbol(s): NurupoBoardView, _fmt_time, _global_pair_records, _pair_records, _rank_of, is_ga, is_nurupo"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:42:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nurupo_rta.py:47:4",
@@ -639,18 +633,6 @@
    "reason": "class variable lowered to a lazily initialised static; access clones the value"
   },
   {
-   "src": "tests/test_nurupo_rta.py:194:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:194:38",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_nurupo_rta.py:414:17",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -751,12 +733,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_nurupo_rta.py:23:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_nurupo_rta.py:23:0",

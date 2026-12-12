@@ -2083,7 +2083,7 @@ impl FakeQuery {
             rows.push(row.clone());
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
-                serde_json::to_value(&(vec![(row).clone()])).unwrap(),
+                serde_json::to_value(&(vec![row])).unwrap(),
             )]);
         }
         if self.op.as_str() == "update" {
@@ -2289,11 +2289,11 @@ impl RatingTest {
         let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         let mut game = game_with(HashMap::from([
-            (1, "人狼"),
-            (2, "占い師"),
-            (3, "騎士"),
-            (4, "一般通過あごむに"),
-            (5, "狂人"),
+            (1, ("人狼").to_string()),
+            (2, ("占い師").to_string()),
+            (3, ("騎士").to_string()),
+            (4, ("一般通過あごむに").to_string()),
+            (5, ("狂人").to_string()),
         ]));
         (self.cog()._process_elo_ratings(game)).await;
         let mut rows = self.by_id(db);
@@ -2343,10 +2343,10 @@ impl RatingTest {
         })
         .collect::<Vec<_>>();
         let mut roles = HashMap::from([
-            (1, "人狼"),
-            (2, "占い師"),
-            (3, "騎士"),
-            (4, "一般通過あごむに"),
+            (1, ("人狼").to_string()),
+            (2, ("占い師").to_string()),
+            (3, ("騎士").to_string()),
+            (4, ("一般通過あごむに").to_string()),
         ]);
         let (mut a, mut b) = (
             FakeDB::new(serde_json::to_value(&(rows)).unwrap()),
@@ -2365,7 +2365,11 @@ impl RatingTest {
     pub async fn test_second_game_updates_existing_rows(&mut self) {
         let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
-        let mut roles = HashMap::from([(1, "人狼"), (2, "占い師"), (3, "騎士")]);
+        let mut roles = HashMap::from([
+            (1, ("人狼").to_string()),
+            (2, ("占い師").to_string()),
+            (3, ("騎士").to_string()),
+        ]);
         (self.cog()._process_elo_ratings(game_with(roles))).await;
         (self.cog()._process_elo_ratings(game_with(roles))).await;
         __xlate_assert_eq(
@@ -2391,18 +2395,19 @@ impl RatingTest {
             // UNIMPLEMENTED: function `table` has unannotated parameter(s): _ (tests/test_jinrou_rating.py:125:12)
         }
         self.r#use(Broken());
-        (self
-            .cog()
-            ._process_elo_ratings(game_with(HashMap::from([(1, "人狼"), (2, "占い師")]))))
+        (self.cog()._process_elo_ratings(game_with(HashMap::from([
+            (1, ("人狼").to_string()),
+            (2, ("占い師").to_string()),
+        ]))))
         .await;
     }
     pub async fn test_ranking_shows_saved_ratings(&mut self) {
         let mut db = FakeDB::new(serde_json::to_value(&(())).unwrap());
         self.r#use(db);
         (self.cog()._process_elo_ratings(game_with(HashMap::from([
-            (1, "人狼"),
-            (2, "占い師"),
-            (3, "騎士"),
+            (1, ("人狼").to_string()),
+            (2, ("占い師").to_string()),
+            (3, ("騎士").to_string()),
         ]))))
         .await;
         let mut top = (jinrou.get_top_ratings(10)).await;
@@ -2443,7 +2448,7 @@ pub fn main() {
             let __t = ((ROOT, ROOT.join("tests")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            if !Vec::<String>::new().contains(&p.to_string_lossy().into_owned()) {
+            if !Vec::<String>::new().contains(&(p.to_string_lossy().into_owned())) {
                 {
                     let _ = 0;
                     let _ = p.to_string_lossy().into_owned();

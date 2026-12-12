@@ -2850,7 +2850,7 @@ pub fn board_png(game: WireCutGame) -> Vec<u8> {
         .collect::<Vec<_>>();
     let mut fuse_left = game.max_miss - game.misses;
     let mut key = (
-        "wirecut",
+        "wirecut".to_string(),
         players
             .iter()
             .cloned()
@@ -2991,13 +2991,13 @@ impl WireCut {
     // UNIMPLEMENTED: function `_run` has unannotated parameter(s): channel, state (core/game/wirecut/cog.py:196:4)
     pub fn _panel(&self, game: WireCutGame) -> GamePanelView {
         let mut panel = GamePanelView::new(
-            "💣 爆弾処理班".to_string(),
+            ("💣 爆弾処理班").to_string(),
             format!(
                 "{}{}",
                 status_text(game),
                 "\n\n「自分のタイル」で自分のタイルを確認できます。"
             ),
-            600,
+            serde_json::to_value(&(600)).unwrap(),
             preview_notice_line(GAME_ID.to_string()),
         );
         panel.add_extra(__XlateMediaGallery::new(
@@ -3040,9 +3040,9 @@ impl WireCut {
             let __cmp_6 = pos;
             (0 <= __cmp_6) && (__cmp_6 < ((game.rack(target)).len() as i64))
         }) {
-            return None;
+            return { None };
         }
-        Some(pos)
+        pos
     }
     // UNIMPLEMENTED: function `apply_declare` has unannotated parameter(s): interaction (core/game/wirecut/cog.py:292:4)
     // UNIMPLEMENTED: function `apply_info` has unannotated parameter(s): interaction (core/game/wirecut/cog.py:320:4)

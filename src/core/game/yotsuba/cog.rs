@@ -3659,8 +3659,14 @@ impl PlaceView {
         };
         __this.cog = cog.clone();
         __this.game = game.clone();
-        __this.card_index = ();
-        __this.rotation = ();
+        __this.card_index = {
+            let _ = (());
+            None
+        };
+        __this.rotation = {
+            let _ = (());
+            None
+        };
         let mut options = vec![];
         for idx in game.available_cards() {
             let (mut _owner, mut words) = game.pool[idx as usize];

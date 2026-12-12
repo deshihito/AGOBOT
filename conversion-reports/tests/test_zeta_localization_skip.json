@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 107,
- "full": 73,
- "partial": 18,
+ "full": 74,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_zeta_localization_skip.py:19:0",
@@ -169,12 +169,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_zeta_localization_skip.py:79:68",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_zeta_localization_skip.py:22:15",

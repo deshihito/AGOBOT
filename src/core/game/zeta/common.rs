@@ -402,7 +402,7 @@ pub fn main() {
         let mut CUSTOM_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"ZETAMODOKI_CUSTOM_PATH").ok()).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 crate::core::support::data_paths::data_path("zetamodoki_custom.json".to_string())
             }

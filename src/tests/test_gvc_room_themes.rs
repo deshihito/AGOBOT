@@ -4,8 +4,6 @@
 //! - core/vc/globalvc/rooms.py: permanent / theme / theme_auto の永続化（旧形式との互換）
 //!   と rotate_room_themes の対象範囲（自動テーマの常設ルームだけが回る）
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
@@ -3087,7 +3085,9 @@ impl RoomPersistenceTest {
         self.tmp.cleanup();
     }
     pub fn test_round_trip_with_new_fields(&mut self) {
-        rooms_mod.ROOMS.insert("常設部屋", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("常設部屋".to_string(), RoomConfig::new());
         crate::core::vc::globalvc::rooms::_persist_rooms();
         rooms_mod.ROOMS.clear();
         crate::core::vc::globalvc::rooms::_load_rooms();
@@ -3223,9 +3223,15 @@ impl RotateRoomThemesTest {
             .unwrap(),
         );
         rooms_mod.ROOMS.clear();
-        rooms_mod.ROOMS.insert("auto", RoomConfig::new());
-        rooms_mod.ROOMS.insert("fixed", RoomConfig::new());
-        rooms_mod.ROOMS.insert("plain", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("auto".to_string(), RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("fixed".to_string(), RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("plain".to_string(), RoomConfig::new());
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
@@ -3647,7 +3653,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_admin_theme_change_modes(&mut self) {
-        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("常設".to_string(), RoomConfig::new());
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
@@ -3700,7 +3708,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_normal_user_cannot_change_theme(&mut self) {
-        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("常設".to_string(), RoomConfig::new());
         let mut r = FakeResponder::new(serde_json::to_value(&(111)).unwrap());
         (self
             .mixin
@@ -3722,7 +3732,9 @@ impl AdminGateTest {
         );
     }
     pub async fn test_theme_change_rejects_normal_room_and_missing_room(&mut self) {
-        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("通常".to_string(), RoomConfig::new());
         let mut r = FakeResponder::new(serde_json::to_value(&(ADMIN_ID)).unwrap());
         (self
             .mixin
@@ -3911,11 +3923,15 @@ impl AdminDeleteTest {
             .unwrap(),
         );
         rooms_mod.ROOMS.clear();
-        rooms_mod.GLOBAL_ROOMS.clear();
+        {
+            (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
+        };
     }
     pub fn tearDown(&mut self) {
         rooms_mod.ROOMS.clear();
-        rooms_mod.GLOBAL_ROOMS.clear();
+        {
+            (rooms_mod.GLOBAL_ROOMS).as_object_mut().unwrap().clear();
+        };
         self.tmp.cleanup();
     }
     // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_gvc_room_themes.py:241:4)
@@ -3923,21 +3939,27 @@ impl AdminDeleteTest {
         todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `user_id`")
     }
     pub async fn test_admin_deletes_permanent_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("常設".to_string(), RoomConfig::new());
         (self.delete(ADMIN_ID, "常設")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("通常".to_string(), RoomConfig::new());
         (self.delete(ADMIN_ID, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
-        rooms_mod.ROOMS.insert("常設", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("常設".to_string(), RoomConfig::new());
         let mut r = (self.delete(111, "常設")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         __xlate_assert_in(
@@ -3948,12 +3970,16 @@ impl AdminDeleteTest {
         );
     }
     pub async fn test_non_admin_cannot_delete_normal_room_of_other(&mut self) {
-        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("通常".to_string(), RoomConfig::new());
         (self.delete(111, "通常")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
-        rooms_mod.ROOMS.insert("通常", RoomConfig::new());
+        rooms_mod
+            .ROOMS
+            .insert("通常".to_string(), RoomConfig::new());
         (self.delete(111, "通常")).await;
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -4272,16 +4298,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

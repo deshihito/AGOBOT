@@ -369,10 +369,11 @@ pub fn midi_to_freq(midi_num: i64) -> f64 {
 
 pub fn freq_to_notes(freq: f64) -> Option<(String, String, i64)> {
     if freq < 27.5 || freq > 4186.0 {
-        return None;
+        return { None };
     }
     let mut midi_num =
-        (__xlate_round_f64(69 + 12 * math.log2(__truediv(freq, 440.0)), None) as i64 as i64);
+        (__xlate_round_f64(69.0 + 12.0 * (__truediv(freq, 440.0) as f64).log2(), None) as i64
+            as i64);
     let mut idx = __pymod(midi_num, 12);
     let mut octave = __floordiv(midi_num, 12) - 1;
     Some((
@@ -407,14 +408,16 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
     let (mut results, mut seen_midi) = (vec![], std::collections::HashSet::new());
     for p in sorted_peaks {
         let mut res = freq_to_notes(freqs[p]);
-        if {
+        if ({
             let __v = (res).clone();
             if __v.is_some() {
-                !seen_midi.contains(&res[2 as usize])
+                Some(serde_json::to_value(&(!seen_midi.contains(&res[2 as usize]))).unwrap())
             } else {
-                __v
+                (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
             }
-        } {
+        })
+        .is_some()
+        {
             {
                 seen_midi.insert(res[2 as usize]);
             };

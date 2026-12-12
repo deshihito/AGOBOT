@@ -2,6 +2,10 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2896,7 +2900,7 @@ impl CardEffectTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        game.turn_index = 0;
+        game.turn_index = Some(serde_json::to_value(&(0)).unwrap());
         game.begin_turn();
         __xlate_assert_not_in(
             __XlatePyVal::Int((1) as i128),
@@ -3004,7 +3008,13 @@ impl CardEffectTest {
             (1, 2, 3),
             0,
         );
-        game.protected = std::collections::HashSet::from([2]);
+        game.protected = {
+            let __src: HashSet<i64> = (std::collections::HashSet::from([2]));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<HashSet<Value>>()
+        };
         game.begin_turn();
         let __ut_res_15 = __xlate_catch(|| {
             game.play(1, 2, 5);
@@ -3025,7 +3035,13 @@ impl CardEffectTest {
             (1, 2, 3),
             0,
         );
-        game.protected = std::collections::HashSet::from([2, 3]);
+        game.protected = {
+            let __src: HashSet<i64> = (std::collections::HashSet::from([2, 3]));
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<HashSet<Value>>()
+        };
         game.begin_turn();
         let mut ev = game.play(1, (), ());
         todo!(
@@ -3181,11 +3197,14 @@ impl FullGameTest {
             } {
                 let mut rng = __XlateRandom::new_seeded(seed * 10 + n);
                 let mut game = LoveLetterGame::new(
-                    (1..n + 1)
-                        .collect::<Vec<i64>>()
-                        .iter()
-                        .cloned()
-                        .collect::<Vec<_>>(),
+                    serde_json::to_value(
+                        &((1..n + 1)
+                            .collect::<Vec<i64>>()
+                            .iter()
+                            .cloned()
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
                     rng,
                 );
                 let mut turns = 0;
@@ -3198,7 +3217,14 @@ impl FullGameTest {
                         game.play(
                             rank,
                             if targets { targets[0 as usize] } else { () },
-                            if rank == 1 && targets { 2 } else { () },
+                            if rank == 1 && targets {
+                                Some(2)
+                            } else {
+                                {
+                                    let _ = (());
+                                    None
+                                }
+                            },
                         );
                         turns += 1;
                     }

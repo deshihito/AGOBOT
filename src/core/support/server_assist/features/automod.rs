@@ -2666,7 +2666,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/automod.py:15:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/automod.py:15:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -2721,11 +2722,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2735,9 +2734,12 @@ pub fn settings(guild_id: i64) -> Value {
                     &(if (__get(&raw, "log_channel_id").is_i64()
                         || __get(&raw, "log_channel_id").is_u64())
                     {
-                        __get(&raw, "log_channel_id")
+                        (__get(&raw, "log_channel_id")).clone()
                     } else {
-                        ()
+                        {
+                            let _ = (());
+                            serde_json::Value::Null
+                        }
                     }),
                 )
                 .unwrap(),
@@ -2745,22 +2747,22 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("block_invites").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "block_invites",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(
+                            &raw,
+                            "block_invites",
+                            serde_json::to_value(&(false)).unwrap(),
+                        )),
+                    )),
                 )
                 .unwrap(),
             ),
             (
                 ("block_links").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "block_links",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "block_links", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2827,16 +2829,16 @@ pub fn detect_spam(
     let mut limit = ({
         let __v = (__get(&current, "spam_count")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     if !(limit != 0) {
-        return None;
+        return { None };
     }
     now = if now.is_none() {
-        __xlate_monotonic()
+        Some(__xlate_monotonic())
     } else {
         now
     };
@@ -2845,10 +2847,26 @@ pub fn detect_spam(
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(events) || now - events[-1 as usize][0 as usize] > SPAM_DUP_WINDOW_SECONDS {
+                if !(__truthy(&(events)))
+                    || now
+                        - ((events)
+                            .get((-1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        > SPAM_DUP_WINDOW_SECONDS
+                {
                     Some(k)
                 } else {
                     None
@@ -2856,11 +2874,44 @@ pub fn detect_spam(
             })
             .collect::<Vec<_>>()
         {
-            _spam_events.pop(key, ());
+            (_spam_events)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&key)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
     }
-    let mut events = _spam_events.setdefault((guild_id, user_id), deque());
-    while events && now - events[0 as usize][0 as usize] > SPAM_DUP_WINDOW_SECONDS {
+    let mut events = (_spam_events)
+        .as_object_mut()
+        .unwrap()
+        .entry((guild_id, user_id))
+        .or_insert(serde_json::to_value(&(deque())).unwrap())
+        .clone();
+    while __truthy(
+        &({
+            let __v = (events).clone();
+            if __truthy(&__v) {
+                serde_json::to_value(
+                    &(now
+                        - ((events)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        > SPAM_DUP_WINDOW_SECONDS),
+                )
+                .unwrap()
+            } else {
+                __v
+            }
+        }),
+    ) {
         events.popleft();
     }
     let mut normalized = {
@@ -2868,17 +2919,32 @@ pub fn detect_spam(
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .split()
+    .split_whitespace()
+    .map(|__s| __s.to_string())
+    .collect::<Vec<String>>()
     .join(" ")
     .to_lowercase();
     events.push((now, normalized));
-    let mut recent = events
-        .into_iter()
-        .filter(|(stamp, _)| now - stamp <= SPAM_WINDOW_SECONDS)
-        .count() as i64;
+    let mut recent = {
+        let __v = (events);
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
+        }
+        __items.into_iter()
+    }
+    .filter(|(stamp, _)| now - stamp <= SPAM_WINDOW_SECONDS)
+    .count() as i64;
     if recent >= limit {
         return Some(format!(
             "連投スパム（{}秒間に{}件）",
@@ -2887,15 +2953,30 @@ pub fn detect_spam(
         ));
     }
     if !(normalized).is_empty() {
-        let mut duplicates = events
-            .into_iter()
-            .filter(|(stamp, text)| text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS)
-            .count() as i64;
+        let mut duplicates = {
+            let __v = (events);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|(stamp, text)| text == normalized && now - stamp <= SPAM_DUP_WINDOW_SECONDS)
+        .count() as i64;
         if duplicates >= SPAM_DUP_COUNT {
             return Some(format!("重複メッセージ（同一内容{}回）", duplicates));
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn detect_cross_spam(
@@ -2909,38 +2990,40 @@ pub fn detect_cross_spam(
     let mut cross_limit = ({
         let __v = (__get(&current, "cross_count")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut raid_limit = ({
         let __v = (__get(&current, "raid_users")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     if !(cross_limit != 0) && !(raid_limit != 0) {
-        return None;
+        return { None };
     }
     let mut normalized = {
         let __v = (content).clone();
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }
-    .split()
+    .split_whitespace()
+    .map(|__s| __s.to_string())
+    .collect::<Vec<String>>()
     .join(" ")
     .to_lowercase();
     if ((normalized).chars().count() as i64) < CROSS_MIN_TEXT_LENGTH {
-        return None;
+        return { None };
     }
     now = if now.is_none() {
-        __xlate_monotonic()
+        Some(__xlate_monotonic())
     } else {
         now
     };
@@ -2949,10 +3032,26 @@ pub fn detect_cross_spam(
             .as_object()
             .unwrap()
             .iter()
-            .into_iter()
+            .map(|(__k, __v)| (__k.clone(), __v.clone()))
+            .collect::<Vec<(String, serde_json::Value)>>()
+            .iter()
             .filter_map(|__comp_item| {
                 let (k, events) = __comp_item.clone();
-                if !(events) || now - events[-1 as usize][0 as usize] > CROSS_WINDOW_SECONDS {
+                if !(__truthy(&(events)))
+                    || now
+                        - ((events)
+                            .get((-1) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        > CROSS_WINDOW_SECONDS
+                {
                     Some(k)
                 } else {
                     None
@@ -2960,26 +3059,72 @@ pub fn detect_cross_spam(
             })
             .collect::<Vec<_>>()
         {
-            _cross_events.pop(key, ());
+            (_cross_events)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&key)
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
         }
     }
-    let mut events = _cross_events.setdefault((guild_id, normalized), deque());
-    while events && now - events[0 as usize][0 as usize] > CROSS_WINDOW_SECONDS {
+    let mut events = (_cross_events)
+        .as_object_mut()
+        .unwrap()
+        .entry((guild_id, normalized))
+        .or_insert(serde_json::to_value(&(deque())).unwrap())
+        .clone();
+    while __truthy(
+        &({
+            let __v = (events).clone();
+            if __truthy(&__v) {
+                serde_json::to_value(
+                    &(now
+                        - ((events)
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone())
+                        .get((0) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone()
+                        > CROSS_WINDOW_SECONDS),
+                )
+                .unwrap()
+            } else {
+                __v
+            }
+        }),
+    ) {
         events.popleft();
     }
     events.push((now, user_id, channel_id));
     if (cross_limit != 0) {
-        let mut mine = events
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (stamp, uid, ch) = __comp_item.clone();
-                if uid == user_id {
-                    Some((stamp, ch))
-                } else {
-                    None
-                }
-            })
-            .collect::<Vec<_>>();
+        let mut mine = {
+            let __v = (events);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (stamp, uid, ch) = __comp_item.clone();
+            if uid == user_id {
+                Some((stamp, ch))
+            } else {
+                None
+            }
+        })
+        .collect::<Vec<_>>();
         let mut channels = mine
             .into_iter()
             .filter_map(|__comp_item| {
@@ -2988,7 +3133,11 @@ pub fn detect_cross_spam(
             })
             .collect::<std::collections::HashSet<_>>();
         if ((mine).len() as i64) >= cross_limit && ((channels).len() as i64) >= 2 {
-            _cross_events.pop((guild_id, normalized), ());
+            (_cross_events)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&(guild_id, normalized))
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
             return Some(format!(
                 "横断連投（{}チャンネルに同一内容{}件）",
                 ((channels).len() as i64),
@@ -2997,22 +3146,41 @@ pub fn detect_cross_spam(
         }
     }
     if (raid_limit != 0) {
-        let mut users = events
-            .into_iter()
-            .filter_map(|__comp_item| {
-                let (_, uid, _) = __comp_item.clone();
-                Some(uid)
-            })
-            .collect::<std::collections::HashSet<_>>();
+        let mut users = {
+            let __v = (events);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter_map(|__comp_item| {
+            let (_, uid, _) = __comp_item.clone();
+            Some(uid)
+        })
+        .collect::<std::collections::HashSet<_>>();
         if ((users).len() as i64) >= raid_limit {
-            _cross_events.pop((guild_id, normalized), ());
+            (_cross_events)
+                .as_object_mut()
+                .unwrap()
+                .shift_remove(&(guild_id, normalized))
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
             return Some(format!(
                 "コピペ荒らし（同一内容を{}人が投稿）",
                 ((users).len() as i64)
             ));
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn detect_violation(content: String, mention_count: i64, current: &Value) -> Option<String> {
@@ -3021,7 +3189,7 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     };
     if {
@@ -3047,43 +3215,49 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
     let mut max_mentions = ({
         let __v = (__get(&current, "max_mentions")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
-    if {
+    if ({
         let __v = (max_mentions).clone();
         if (__v != 0) {
-            mention_count >= max_mentions
+            ((mention_count >= max_mentions) as i64)
         } else {
             __v
         }
-    } {
+    } != 0)
+    {
         return Some(format!("メンションスパム（{}件）", mention_count));
     }
     let mut caps_percent = ({
         let __v = (__get(&current, "caps_percent")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut letters = text
-        .into_iter()
-        .filter(|char| char.isalpha())
+        .chars()
+        .map(|__c| __c.to_string())
+        .filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_alphabetic())))
         .map(|char| char)
         .collect::<Vec<_>>();
-    if {
+    if ({
         let __v = (caps_percent).clone();
         if (__v != 0) {
-            ((letters).len() as i64) >= 10
+            ((((letters).len() as i64) >= 10) as i64)
         } else {
             __v
         }
-    } {
-        let mut uppercase = letters.into_iter().filter(|char| char.isupper()).count() as i64;
+    } != 0)
+    {
+        let mut uppercase = letters
+            .iter()
+            .filter(|char| (!char.is_empty() && char.chars().all(|__c| __c.is_uppercase())))
+            .count() as i64;
         if __truediv((uppercase * 100 as f64), (((letters).len() as i64) as f64))
             >= (caps_percent as f64)
         {
@@ -3093,7 +3267,9 @@ pub fn detect_violation(content: String, mention_count: i64, current: &Value) ->
             ));
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _exempt(message: &Value) -> bool {
@@ -3163,14 +3339,14 @@ pub fn _log_embed(message: &Value, reason: String, timeout_minutes: i64) -> __Xl
     .to_string();
     embed.add_field(
         "内容".to_string(),
-        format!("{}", {
+        {
             let __v = (__xlate_slice_str(&content, None, Some(1000 as i64), None)).clone();
             if !__v.is_empty() {
                 __v
             } else {
-                "*本文なし*"
+                "*本文なし*".to_string()
             }
-        }),
+        },
         false,
     );
     if (timeout_minutes != 0) {
@@ -3191,10 +3367,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
         0
     });
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || _exempt(message)
     {
         return;
@@ -3226,7 +3402,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
             }
         })
         .len() as i64),
-        &current,
+        &(current),
     );
     if reason.is_none() {
         reason = detect_cross_spam(
@@ -3243,7 +3419,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 }
             }
             .to_string(),
-            &current,
+            &(current),
             getattr(message.guild, "id", 0),
             getattr(message.author, "id", 0),
             {
@@ -3253,7 +3429,7 @@ pub async fn on_message(cog: &Value, message: &Value) {
                     .unwrap_or(serde_json::to_value(&(())).unwrap());
                 0
             },
-            None,
+            { None },
         );
     }
     if reason.is_none() {
@@ -3271,10 +3447,10 @@ pub async fn on_message(cog: &Value, message: &Value) {
                 }
             }
             .to_string(),
-            &current,
+            &(current),
             getattr(message.guild, "id", 0),
             getattr(message.author, "id", 0),
-            None,
+            { None },
         );
     }
     if reason.is_none() {
@@ -3290,26 +3466,27 @@ pub async fn on_message(cog: &Value, message: &Value) {
     let mut timeout_minutes = ({
         let __v = (__get(&current, "timeout_minutes")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
-    if {
+    if ({
         let __v = (timeout_minutes).clone();
         if (__v != 0) {
-            hasattr(message.author, "timeout")
+            ((hasattr(message.author, "timeout")) as i64)
         } else {
             __v
         }
-    } {
+    } != 0)
+    {
         // UNIMPLEMENTED: except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/server_assist/features/automod.py:250:8)
     }
     let mut log_channel = if __truthy(
-        &(current)
+        &((current)
             .get("log_channel_id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "log_channel_id")))
-            .clone(),
+            .clone()),
     ) {
         guild.get_channel(
             (current)

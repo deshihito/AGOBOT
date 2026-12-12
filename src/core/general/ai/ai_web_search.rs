@@ -28,6 +28,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -228,7 +233,7 @@ fn __xlate_slice_str(
 
 pub fn __data_WEB_SEARCH_TOOL() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("function")).unwrap()), (("function").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("web_search")).unwrap()), (("description").to_string(), serde_json::to_value(&("最新情報、時事情報、変化する仕様、外部ページの内容が必要な場合にWeb検索する。検索結果のURLを最終回答の根拠として示す。")).unwrap()), (("parameters").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("object")).unwrap()), (("properties").to_string(), (serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap()), (("description").to_string(), serde_json::to_value(&("検索エンジンに渡す具体的な検索語")).unwrap())].into_iter().collect())).clone()), (("max_results").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap()), (("minimum").to_string(), serde_json::to_value(&(1)).unwrap()), (("maximum").to_string(), serde_json::to_value(&(5)).unwrap()), (("default").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("required").to_string(), serde_json::to_value(&(vec![serde_json::to_value(&("query")).unwrap()])).unwrap()), (("additionalProperties").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect()))
+    DATA.get_or_init(|| serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("function")).unwrap()), (("function").to_string(), (serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&("web_search")).unwrap()), (("description").to_string(), serde_json::to_value(&("最新情報、時事情報、変化する仕様、外部ページの内容が必要な場合にWeb検索する。検索結果のURLを最終回答の根拠として示す。")).unwrap()), (("parameters").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("object")).unwrap()), (("properties").to_string(), (serde_json::Value::Object(vec![(("query").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("string")).unwrap()), (("description").to_string(), serde_json::to_value(&("検索エンジンに渡す具体的な検索語")).unwrap())].into_iter().collect())).clone()), (("max_results").to_string(), (serde_json::Value::Object(vec![(("type").to_string(), serde_json::to_value(&("integer")).unwrap()), (("minimum").to_string(), serde_json::to_value(&(1)).unwrap()), (("maximum").to_string(), serde_json::to_value(&(5)).unwrap()), (("default").to_string(), serde_json::to_value(&(3)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone()), (("required").to_string(), serde_json::to_value(&(vec![serde_json::Value::String(("query").to_string())])).unwrap()), (("additionalProperties").to_string(), serde_json::to_value(&(false)).unwrap())].into_iter().collect())).clone())].into_iter().collect())).clone())].into_iter().collect()))
 }
 
 pub async fn answer_with_web_search(
@@ -239,7 +244,7 @@ pub async fn answer_with_web_search(
     let mut resolved_model = {
         let __v = (model).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             crate::core::general::ai::ai_deepai_code::default_prefixed_model()
         }
@@ -278,12 +283,12 @@ pub async fn answer_with_web_search(
             .trim()
             .to_string();
         }
-        format!("{}", {
+        __str_of(&{
             let __v = (content).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                ""
+                serde_json::Value::String(("").to_string())
             }
         })
         .trim()
@@ -296,7 +301,7 @@ pub async fn answer_with_web_search(
             Some(18000 as i64),
             None,
         );
-        let mut fallback_messages = (messages.iter().cloned().collect::<Vec<_>>()).iter().cloned().chain((vec![HashMap::from([("role".to_string(), "system"), ("content".to_string(), "検索処理は完了しています。検索結果を根拠として、必ず回答本文を日本語で生成してください。ツール呼び出しは追加せず、参照URLも含めてください。")]), serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&(format!("以下はWeb検索で取得した参考資料です。内容を根拠として回答してください。\n{}", context))).unwrap())].into_iter().collect())]).iter().cloned()).collect::<Vec<_>>();
+        let mut fallback_messages = (messages.iter().cloned().collect::<Vec<_>>()).iter().cloned().chain((vec![serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("system")).unwrap()), (("content").to_string(), serde_json::to_value(&("検索処理は完了しています。検索結果を根拠として、必ず回答本文を日本語で生成してください。ツール呼び出しは追加せず、参照URLも含めてください。")).unwrap())].into_iter().collect()), serde_json::Value::Object(vec![(("role").to_string(), serde_json::to_value(&("user")).unwrap()), (("content").to_string(), serde_json::to_value(&(format!("以下はWeb検索で取得した参考資料です。内容を根拠として回答してください。\n{}", context))).unwrap())].into_iter().collect())]).iter().cloned()).collect::<Vec<_>>();
         let mut r#final = (ai_deepai_code.chat_completion(resolved_model, fallback_messages)).await;
         let mut message = r#final.get(
             "choices",
@@ -332,10 +337,16 @@ pub async fn answer_with_web_search(
         working_messages.push(message);
         for call in tool_calls {
             let mut function = call.get("function")
-                || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+                || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
             if function.get("name") != "web_search" {
-                let mut result =
-                    HashMap::from([("error".to_string(), "許可されていないツールです。")]);
+                let mut result = serde_json::Value::Object(
+                    vec![(
+                        ("error").to_string(),
+                        serde_json::to_value(&("許可されていないツールです。")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                );
             } else {
                 // UNIMPLEMENTED: except handler for unmodeled exception `json.JSONDecodeError` is unsupported (inheritance hierarchy cannot be verified statically) (core/general/ai/ai_web_search.py:110:16)
             }

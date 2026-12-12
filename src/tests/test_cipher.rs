@@ -1962,7 +1962,10 @@ pub const KEYWORDS: &[(i64, &[&str])] = &[
 ];
 
 pub fn make_game() -> CipherGame {
-    let mut game = CipherGame::new(vec![vec![1, 3], vec![2, 4]], KEYWORDS, ());
+    let mut game = CipherGame::new(vec![vec![1, 3], vec![2, 4]], KEYWORDS, {
+        let _ = (());
+        serde_json::Value::Null
+    });
     game.start_round();
     game
 }

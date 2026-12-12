@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2139,7 +2137,14 @@ impl TranslationTest {
             serde_json::to_value(
                 &(|key, default| {
                     if key == "42" {
-                        HashMap::from([("enabled".to_string(), true)])
+                        serde_json::Value::Object(
+                            vec![(
+                                ("enabled").to_string(),
+                                serde_json::to_value(&(true)).unwrap(),
+                            )]
+                            .into_iter()
+                            .collect(),
+                        )
                     } else {
                         default
                     }
@@ -2149,7 +2154,19 @@ impl TranslationTest {
         )]);
         let mut guild_store = __XlateNamespace::new(vec![(
             "get".to_string(),
-            serde_json::to_value(&(|| HashMap::from([("locale".to_string(), "ja")]))).unwrap(),
+            serde_json::to_value(
+                &(|| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("ja")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
+            )
+            .unwrap(),
         )]);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_translation.py:13:8)
         todo!(

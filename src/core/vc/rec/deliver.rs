@@ -1059,7 +1059,7 @@ impl DeliverMixin {
                 if !__v.is_empty() {
                     __v
                 } else {
-                    "speaker"
+                    "speaker".to_string()
                 }
             };
             if ((data).len() as i64) > limit {
@@ -1081,7 +1081,7 @@ impl DeliverMixin {
     }
     pub async fn to_mp3(&self, pcm: Vec<u8>) -> Option<Vec<u8>> {
         if self._ffmpeg_available == false {
-            return None;
+            return { None };
         }
         let mut cmd = vec![
             "ffmpeg".to_string(),
@@ -1112,10 +1112,10 @@ impl DeliverMixin {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/rec/deliver.py:163:8)
         if proc.returncode != 0 || !(stdout) {
             __data_logger().warning(&format!("[REC] ffmpeg 変換失敗 (rc={}): {}", proc.returncode, todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")));
-            return None;
+            return { None };
         }
         self._ffmpeg_available = true;
-        Some(stdout)
+        stdout
     }
     pub fn format_time(seconds: i64) -> String {
         let (mut m, mut s) = __xlate_divmod_i64((seconds as i64), 60);

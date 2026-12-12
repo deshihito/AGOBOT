@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 318,
- "full": 271,
- "partial": 18,
+ "total": 309,
+ "full": 265,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:15:0",

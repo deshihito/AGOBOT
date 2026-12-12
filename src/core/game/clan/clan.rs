@@ -288,6 +288,315 @@ impl __XlateLock {
         *self.state.lock().unwrap()
     }
 }
+fn __xlate_unicode_normalize(__form: &str, __s: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    match __form {
+        "NFC" => __s.nfc().collect(),
+        "NFD" => __s.nfd().collect(),
+        "NFKC" => __s.nfkc().collect(),
+        "NFKD" => __s.nfkd().collect(),
+        _ => __xlate_raise(
+            "ValueError",
+            format!("invalid normalization form {:?}", __form),
+        ),
+    }
+}
+fn __xlate_html_unescape(__s: &str) -> String {
+    fn named(__name: &str) -> Option<&'static str> {
+        Some(match __name {
+            "amp" => "&",
+            "lt" => "<",
+            "gt" => ">",
+            "quot" => "\"",
+            "apos" => "'",
+            "nbsp" => "\u{a0}",
+            "copy" => "\u{a9}",
+            "reg" => "\u{ae}",
+            "trade" => "\u{2122}",
+            "hellip" => "\u{2026}",
+            "mdash" => "\u{2014}",
+            "ndash" => "\u{2013}",
+            "lsquo" => "\u{2018}",
+            "rsquo" => "\u{2019}",
+            "ldquo" => "\u{201c}",
+            "rdquo" => "\u{201d}",
+            "laquo" => "\u{ab}",
+            "raquo" => "\u{bb}",
+            "times" => "\u{d7}",
+            "divide" => "\u{f7}",
+            "plusmn" => "\u{b1}",
+            "deg" => "\u{b0}",
+            "micro" => "\u{b5}",
+            "para" => "\u{b6}",
+            "middot" => "\u{b7}",
+            "bull" => "\u{2022}",
+            "dagger" => "\u{2020}",
+            "Dagger" => "\u{2021}",
+            "permil" => "\u{2030}",
+            "prime" => "\u{2032}",
+            "Prime" => "\u{2033}",
+            "euro" => "\u{20ac}",
+            "pound" => "\u{a3}",
+            "yen" => "\u{a5}",
+            "cent" => "\u{a2}",
+            "curren" => "\u{a4}",
+            "sect" => "\u{a7}",
+            "uml" => "\u{a8}",
+            "ordf" => "\u{aa}",
+            "ordm" => "\u{ba}",
+            "iexcl" => "\u{a1}",
+            "iquest" => "\u{bf}",
+            "szlig" => "\u{df}",
+            "agrave" => "\u{e0}",
+            "aacute" => "\u{e1}",
+            "acirc" => "\u{e2}",
+            "atilde" => "\u{e3}",
+            "auml" => "\u{e4}",
+            "aring" => "\u{e5}",
+            "aelig" => "\u{e6}",
+            "ccedil" => "\u{e7}",
+            "egrave" => "\u{e8}",
+            "eacute" => "\u{e9}",
+            "ecirc" => "\u{ea}",
+            "euml" => "\u{eb}",
+            "igrave" => "\u{ec}",
+            "iacute" => "\u{ed}",
+            "icirc" => "\u{ee}",
+            "iuml" => "\u{ef}",
+            "ntilde" => "\u{f1}",
+            "ograve" => "\u{f2}",
+            "oacute" => "\u{f3}",
+            "ocirc" => "\u{f4}",
+            "otilde" => "\u{f5}",
+            "ouml" => "\u{f6}",
+            "oslash" => "\u{f8}",
+            "ugrave" => "\u{f9}",
+            "uacute" => "\u{fa}",
+            "ucirc" => "\u{fb}",
+            "uuml" => "\u{fc}",
+            "yacute" => "\u{fd}",
+            "yuml" => "\u{ff}",
+            "alpha" => "\u{3b1}",
+            "beta" => "\u{3b2}",
+            "gamma" => "\u{3b3}",
+            "delta" => "\u{3b4}",
+            "epsilon" => "\u{3b5}",
+            "lambda" => "\u{3bb}",
+            "mu" => "\u{3bc}",
+            "pi" => "\u{3c0}",
+            "sigma" => "\u{3c3}",
+            "omega" => "\u{3c9}",
+            "infin" => "\u{221e}",
+            "ne" => "\u{2260}",
+            "le" => "\u{2264}",
+            "ge" => "\u{2265}",
+            "minus" => "\u{2212}",
+            "lowast" => "\u{2217}",
+            "radic" => "\u{221a}",
+            "prop" => "\u{221d}",
+            "part" => "\u{2202}",
+            "int" => "\u{222b}",
+            "asymp" => "\u{2248}",
+            "equiv" => "\u{2261}",
+            "isin" => "\u{2208}",
+            "notin" => "\u{2209}",
+            "prod" => "\u{220f}",
+            "sum" => "\u{2211}",
+            "larr" => "\u{2190}",
+            "uarr" => "\u{2191}",
+            "rarr" => "\u{2192}",
+            "darr" => "\u{2193}",
+            "harr" => "\u{2194}",
+            "spades" => "\u{2660}",
+            "clubs" => "\u{2663}",
+            "hearts" => "\u{2665}",
+            "diams" => "\u{2666}",
+            "check" => "\u{2713}",
+            "cross" => "\u{2717}",
+            "star" => "\u{2605}",
+            "phone" => "\u{260e}",
+            "female" => "\u{2640}",
+            "male" => "\u{2642}",
+            "music" => "\u{266b}",
+            _ => return None,
+        })
+    }
+    let mut __out = String::new();
+    let mut __rest = __s;
+    while let Some(__amp) = __rest.find('&') {
+        __out.push_str(&__rest[..__amp]);
+        let __tail = &__rest[__amp + 1..];
+        let __semi = __tail.find(';').filter(|__i| *__i <= 32);
+        match __semi {
+            Some(__i) => {
+                let __ent = &__tail[..__i];
+                let __decoded: Option<String> = if let Some(__num) = __ent.strip_prefix('#') {
+                    let __cp = if let Some(__hex) = __num.strip_prefix(['x', 'X']) {
+                        u32::from_str_radix(__hex, 16).ok()
+                    } else {
+                        __num.parse::<u32>().ok()
+                    };
+                    __cp.and_then(char::from_u32).map(|__c| __c.to_string())
+                } else {
+                    named(__ent).map(|__v| __v.to_string())
+                };
+                match __decoded {
+                    Some(__d) => {
+                        __out.push_str(&__d);
+                        __rest = &__tail[__i + 1..];
+                    }
+                    None => {
+                        __out.push('&');
+                        __rest = __tail;
+                    }
+                }
+            }
+            None => {
+                __out.push('&');
+                __rest = __tail;
+            }
+        }
+    }
+    __out.push_str(__rest);
+    __out
+}
+fn __xlate_html_escape(__s: &str, __quote: bool) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '&' => __out.push_str("&amp;"),
+            '<' => __out.push_str("&lt;"),
+            '>' => __out.push_str("&gt;"),
+            '"' if __quote => __out.push_str("&quot;"),
+            '\'' if __quote => __out.push_str("&#x27;"),
+            _ => __out.push(__c),
+        }
+    }
+    __out
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 fn __xlate_sha256(__data: &[u8]) -> Vec<u8> {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -781,7 +1090,7 @@ fn __xlate_uuid4() -> String {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `unicodedata` has no Rust mapping (core/game/clan/clan.py:30:0)
+// import unicodedata (mapped)
 
 // import datetime (mapped)
 
@@ -867,7 +1176,9 @@ pub fn next_level_requirement(points: i64) -> Option<i64> {
             return Some(required);
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _new_invite_code(clan_id: String) -> String {
@@ -898,11 +1209,16 @@ impl std::fmt::Display for ClanError {
 }
 
 pub fn normalize_name(name: String) -> String {
-    let mut normalized = unicodedata
-        .normalize("NFKC", format!("{}", name))
-        .strip()
-        .casefold();
-    normalized.split().join(" ")
+    let mut normalized = __xlate_casefold(
+        &__xlate_unicode_normalize(&"NFKC", &format!("{}", name))
+            .trim()
+            .to_string(),
+    );
+    normalized
+        .split_whitespace()
+        .map(|__s| __s.to_string())
+        .collect::<Vec<String>>()
+        .join(" ")
 }
 
 pub fn _empty_state() -> Value {
@@ -945,7 +1261,7 @@ pub fn _clean_stats(raw: &Value) -> HashMap<String, i64> {
         } {
             let mut value = __get(&raw, activity);
             if (value.is_i64() || value.is_u64()) && value > 0 {
-                stats.insert(activity, value);
+                stats.insert(activity.to_string(), value);
             }
         }
     }
@@ -977,12 +1293,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 (
                                     ("joined_at").to_string(),
                                     serde_json::to_value(
-                                        &(format!("{}", {
+                                        &(__str_of(&{
                                             let __v = (__get(&member, "joined_at")).clone();
                                             if __truthy(&__v) {
-                                                __v
+                                                (__v).clone()
                                             } else {
-                                                ""
+                                                serde_json::Value::String(("").to_string())
                                             }
                                         })),
                                     )
@@ -992,9 +1308,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                                     ("points").to_string(),
                                     serde_json::to_value(
                                         &(if (points.is_i64() || points.is_u64()) && points > 0 {
-                                            (points as i64)
+                                            serde_json::to_value(&(points as i64)).unwrap()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }),
                                     )
                                     .unwrap(),
@@ -1007,14 +1323,16 @@ pub fn _clean_state(raw: &Value) -> Value {
                     .unwrap();
                 }
             }
-            if {
-                let __v = (__get(&entry, "leader").is_some()).clone();
-                if __v {
-                    members
-                } else {
-                    __v
-                }
-            } {
+            if __truthy(
+                &({
+                    let __v = (__get(&entry, "leader").is_some()).clone();
+                    if __v {
+                        members
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 let mut total = __get(&entry, "total_points");
                 let mut announced = __get(&entry, "level_announced");
                 (state)
@@ -1026,12 +1344,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("name").to_string(),
                                 serde_json::to_value(
-                                    &(format!("{}", {
+                                    &(__str_of(&{
                                         let __v = (__get(&entry, "name")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            ""
+                                            serde_json::Value::String(("").to_string())
                                         }
                                     })),
                                 )
@@ -1054,12 +1372,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("created_at").to_string(),
                                 serde_json::to_value(
-                                    &(format!("{}", {
+                                    &(__str_of(&{
                                         let __v = (__get(&entry, "created_at")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            ""
+                                            serde_json::Value::String(("").to_string())
                                         }
                                     })),
                                 )
@@ -1099,12 +1417,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("invite_code").to_string(),
                                 serde_json::to_value(
-                                    &(format!("{}", {
+                                    &(__str_of(&{
                                         let __v = (__get(&entry, "invite_code")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            ""
+                                            serde_json::Value::String(("").to_string())
                                         }
                                     })),
                                 )
@@ -1115,9 +1433,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 serde_json::to_value(
                                     &(if (announced.is_i64() || announced.is_u64()) && announced > 0
                                     {
-                                        (announced as i64)
+                                        serde_json::to_value(&(announced as i64)).unwrap()
                                     } else {
-                                        1
+                                        serde_json::to_value(&(1)).unwrap()
                                     }),
                                 )
                                 .unwrap(),
@@ -1190,12 +1508,12 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("kind").to_string(),
                                 serde_json::to_value(
-                                    &(format!("{}", {
+                                    &(__str_of(&{
                                         let __v = (__get(&entry, "kind")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            ""
+                                            serde_json::Value::String(("").to_string())
                                         }
                                     })),
                                 )
@@ -1247,7 +1565,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"CLAN_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
         }
@@ -1279,7 +1597,7 @@ pub fn shared_store() -> ClanStore {
         }
         __lock_0.release();
     }
-    __global__shared_store().lock().unwrap().clone().unwrap()
+    (__global__shared_store().lock().unwrap().clone()).unwrap()
 }
 
 pub fn award_points(user_id: String, points: i64, activity: Option<String>) {

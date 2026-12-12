@@ -559,7 +559,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"GAME_RECORDS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -588,52 +588,68 @@ pub fn _clean_flash(raw: &Value) -> HashMap<String, HashMap<String, HashMap<Stri
         for (key, entry) in settings.as_object().unwrap().iter() {
             if (entry.is_object()) {
                 cleaned[format!("{}", key)] = serde_json::to_value(
-                    &(HashMap::from([
-                        (
-                            "plays".to_string(),
-                            ({
-                                let __v = (__get(&entry, "plays")).clone();
-                                if __truthy(&__v) {
-                                    __v
-                                } else {
-                                    0
-                                }
-                            } as i64),
-                        ),
-                        (
-                            "correct".to_string(),
-                            ({
-                                let __v = (__get(&entry, "correct")).clone();
-                                if __truthy(&__v) {
-                                    __v
-                                } else {
-                                    0
-                                }
-                            } as i64),
-                        ),
-                        (
-                            "best_streak".to_string(),
-                            ({
-                                let __v = (__get(&entry, "best_streak")).clone();
-                                if __truthy(&__v) {
-                                    __v
-                                } else {
-                                    0
-                                }
-                            } as i64),
-                        ),
-                        (
-                            "streak".to_string(),
-                            ({
-                                let __v = (__get(&entry, "streak")).clone();
-                                if __truthy(&__v) {
-                                    __v
-                                } else {
-                                    0
-                                }
-                            } as i64),
-                        ),
-                    ])),
+                    &(serde_json::Value::Object(
+                        vec![
+                            (
+                                ("plays").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "plays")).clone();
+                                        if __truthy(&__v) {
+                                            (__v).clone()
+                                        } else {
+                                            serde_json::to_value(&(0)).unwrap()
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("correct").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "correct")).clone();
+                                        if __truthy(&__v) {
+                                            (__v).clone()
+                                        } else {
+                                            serde_json::to_value(&(0)).unwrap()
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("best_streak").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "best_streak")).clone();
+                                        if __truthy(&__v) {
+                                            (__v).clone()
+                                        } else {
+                                            serde_json::to_value(&(0)).unwrap()
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                            (
+                                ("streak").to_string(),
+                                serde_json::to_value(
+                                    &({
+                                        let __v = (__get(&entry, "streak")).clone();
+                                        if __truthy(&__v) {
+                                            (__v).clone()
+                                        } else {
+                                            serde_json::to_value(&(0)).unwrap()
+                                        }
+                                    } as i64),
+                                )
+                                .unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    )),
                 )
                 .unwrap();
             }
@@ -664,9 +680,9 @@ pub fn _clean_wordle_daily(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "guild_id")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -678,9 +694,9 @@ pub fn _clean_wordle_daily(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "attempts")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -688,12 +704,14 @@ pub fn _clean_wordle_daily(raw: &Value) -> Value {
                             ),
                             (
                                 ("won").to_string(),
-                                serde_json::to_value(&(__truthy(&__get(&entry, "won")))).unwrap(),
+                                serde_json::to_value(&(__truthy(&(__get(&entry, "won"))))).unwrap(),
                             ),
                             (
                                 ("winning_guess").to_string(),
-                                serde_json::to_value(&(__truthy(&__get(&entry, "winning_guess"))))
-                                    .unwrap(),
+                                serde_json::to_value(
+                                    &(__truthy(&(__get(&entry, "winning_guess")))),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -730,9 +748,9 @@ pub fn _clean_sweeper(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "plays")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -744,9 +762,9 @@ pub fn _clean_sweeper(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "clears")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -755,7 +773,14 @@ pub fn _clean_sweeper(raw: &Value) -> Value {
                             (
                                 ("best_seconds").to_string(),
                                 serde_json::to_value(
-                                    &(if __truthy(&best) { (best as f64) } else { () }),
+                                    &(if __truthy(&(best)) {
+                                        serde_json::to_value(&(best as f64)).unwrap()
+                                    } else {
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    }),
                                 )
                                 .unwrap(),
                             ),
@@ -781,41 +806,54 @@ pub fn _clean_highlow(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (entry.is_object()) {
             out.insert(
                 format!("{}", user_id),
-                HashMap::from([
-                    (
-                        "plays".to_string(),
-                        ({
-                            let __v = (__get(&entry, "plays")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "best_streak".to_string(),
-                        ({
-                            let __v = (__get(&entry, "best_streak")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "total_correct".to_string(),
-                        ({
-                            let __v = (__get(&entry, "total_correct")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("plays").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "plays")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("best_streak").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "best_streak")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("total_correct").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "total_correct")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -831,52 +869,68 @@ pub fn _clean_g2048(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (entry.is_object()) {
             out.insert(
                 format!("{}", user_id),
-                HashMap::from([
-                    (
-                        "plays".to_string(),
-                        ({
-                            let __v = (__get(&entry, "plays")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "best_score".to_string(),
-                        ({
-                            let __v = (__get(&entry, "best_score")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "best_tile".to_string(),
-                        ({
-                            let __v = (__get(&entry, "best_tile")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "clears".to_string(),
-                        ({
-                            let __v = (__get(&entry, "clears")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("plays").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "plays")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("best_score").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "best_score")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("best_tile").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "best_tile")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("clears").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "clears")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -905,9 +959,9 @@ pub fn _clean_sudoku(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "plays")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -919,9 +973,9 @@ pub fn _clean_sudoku(raw: &Value) -> Value {
                                     &({
                                         let __v = (__get(&entry, "clears")).clone();
                                         if __truthy(&__v) {
-                                            __v
+                                            (__v).clone()
                                         } else {
-                                            0
+                                            serde_json::to_value(&(0)).unwrap()
                                         }
                                     } as i64),
                                 )
@@ -930,7 +984,14 @@ pub fn _clean_sudoku(raw: &Value) -> Value {
                             (
                                 ("best_seconds").to_string(),
                                 serde_json::to_value(
-                                    &(if __truthy(&best) { (best as f64) } else { () }),
+                                    &(if __truthy(&(best)) {
+                                        serde_json::to_value(&(best as f64)).unwrap()
+                                    } else {
+                                        {
+                                            let _ = (());
+                                            serde_json::Value::Null
+                                        }
+                                    }),
                                 )
                                 .unwrap(),
                             ),
@@ -956,41 +1017,54 @@ pub fn _clean_twochoice(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (entry.is_object()) {
             out.insert(
                 format!("{}", user_id),
-                HashMap::from([
-                    (
-                        "sessions".to_string(),
-                        ({
-                            let __v = (__get(&entry, "sessions")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "votes".to_string(),
-                        ({
-                            let __v = (__get(&entry, "votes")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "minority".to_string(),
-                        ({
-                            let __v = (__get(&entry, "minority")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("sessions").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "sessions")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("votes").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "votes")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("minority").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "minority")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -1012,11 +1086,11 @@ pub fn _clean_coop(raw: &Value, fields: Vec<String>) -> HashMap<String, HashMap<
                         (
                             (*f).clone(),
                             ({
-                                let __v = (__get(&entry, *f)).clone();
+                                let __v = (__get(&entry, &*f)).clone();
                                 if __truthy(&__v) {
-                                    __v
+                                    (__v).clone()
                                 } else {
-                                    0
+                                    serde_json::to_value(&(0)).unwrap()
                                 }
                             } as i64),
                         )
@@ -1037,52 +1111,68 @@ pub fn _clean_guess(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
         if (entry.is_object()) {
             out.insert(
                 format!("{}", user_id),
-                HashMap::from([
-                    (
-                        "plays".to_string(),
-                        ({
-                            let __v = (__get(&entry, "plays")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "wins".to_string(),
-                        ({
-                            let __v = (__get(&entry, "wins")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "total_bet".to_string(),
-                        ({
-                            let __v = (__get(&entry, "total_bet")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                    (
-                        "net".to_string(),
-                        ({
-                            let __v = (__get(&entry, "net")).clone();
-                            if __truthy(&__v) {
-                                __v
-                            } else {
-                                0
-                            }
-                        } as i64),
-                    ),
-                ]),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("plays").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "plays")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("wins").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "wins")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("total_bet").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "total_bet")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("net").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = (__get(&entry, "net")).clone();
+                                    if __truthy(&__v) {
+                                        (__v).clone()
+                                    } else {
+                                        serde_json::to_value(&(0)).unwrap()
+                                    }
+                                } as i64),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
             );
         }
     }
@@ -1210,22 +1300,35 @@ impl GameRecordsStore {
                     serde_json::to_value(
                         &(_clean_coop(
                             __get(&raw, "justone"),
-                            ("plays", "best_successes", "total_successes"),
+                            (
+                                "plays".to_string(),
+                                "best_successes".to_string(),
+                                "total_successes".to_string(),
+                            ),
                         )),
                     )
                     .unwrap(),
                 ),
                 (
                     ("ito").to_string(),
-                    serde_json::to_value(&(_clean_coop(__get(&raw, "ito"), ("plays", "clears"))))
-                        .unwrap(),
+                    serde_json::to_value(
+                        &(_clean_coop(
+                            __get(&raw, "ito"),
+                            ("plays".to_string(), "clears".to_string()),
+                        )),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("hanabi").to_string(),
                     serde_json::to_value(
                         &(_clean_coop(
                             __get(&raw, "hanabi"),
-                            ("plays", "best_score", "total_score"),
+                            (
+                                "plays".to_string(),
+                                "best_score".to_string(),
+                                "total_score".to_string(),
+                            ),
                         )),
                     )
                     .unwrap(),
@@ -1233,7 +1336,10 @@ impl GameRecordsStore {
                 (
                     ("wirecut").to_string(),
                     serde_json::to_value(
-                        &(_clean_coop(__get(&raw, "wirecut"), ("plays", "clears"))),
+                        &(_clean_coop(
+                            __get(&raw, "wirecut"),
+                            ("plays".to_string(), "clears".to_string()),
+                        )),
                     )
                     .unwrap(),
                 ),
@@ -1242,7 +1348,11 @@ impl GameRecordsStore {
                     serde_json::to_value(
                         &(_clean_coop(
                             __get(&raw, "yotsuba"),
-                            ("plays", "best_score", "total_score"),
+                            (
+                                "plays".to_string(),
+                                "best_score".to_string(),
+                                "total_score".to_string(),
+                            ),
                         )),
                     )
                     .unwrap(),
@@ -1254,10 +1364,14 @@ impl GameRecordsStore {
     }
     pub fn _read_raw(&self) -> Value {
         if self._path == _DEFAULT_PATH {
-            return crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true)
-                .unwrap();
+            return (crate::core::support::data_paths::load_migrated(
+                &(self._path),
+                _STRAY_PATH,
+                true,
+            ))
+            .unwrap();
         }
-        crate::core::support::data_paths::read_json(&self._path).unwrap()
+        (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
     }
     pub fn flush(&self) {
         let __lock_0 = {
@@ -1388,17 +1502,17 @@ pub fn format_flash_line(entry: &Value, count: i64, digits: i64, interval: f64) 
     let mut plays = ({
         let __v = (__get(&entry, "plays")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut correct = ({
         let __v = (__get(&entry, "correct")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut rate = if (plays != 0) {
@@ -1417,13 +1531,13 @@ pub fn format_flash_line(entry: &Value, count: i64, digits: i64, interval: f64) 
         ({
             let __v = (__get(&entry, "best_streak")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64)
     );
-    if __truthy(&__get(&entry, "best_updated")) {
+    if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 連続正解の自己ベスト更新！");
     }
     line
@@ -1433,17 +1547,17 @@ pub fn format_guess_stats(entry: &Value) -> String {
     let mut plays = ({
         let __v = (__get(&entry, "plays")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut wins = ({
         let __v = (__get(&entry, "wins")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut rate = if (plays != 0) {
@@ -1460,9 +1574,9 @@ pub fn format_guess_stats(entry: &Value) -> String {
             ({
                 let __v = (__get(&entry, "net")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64),
             "+,"
@@ -1471,9 +1585,9 @@ pub fn format_guess_stats(entry: &Value) -> String {
             ({
                 let __v = (__get(&entry, "total_bet")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    0
+                    serde_json::to_value(&(0)).unwrap()
                 }
             } as i64),
             ","
@@ -1491,7 +1605,7 @@ pub fn shared() -> GameRecordsStore {
     if __global__shared().lock().unwrap().clone().is_none() {
         *__global__shared().lock().unwrap() = Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
     }
-    __global__shared().lock().unwrap().clone().unwrap()
+    (__global__shared().lock().unwrap().clone()).unwrap()
 }
 
 // UNIMPLEMENTED: function `record_flash_safely` has unannotated parameter(s): user_id (core/game/hub/game_records.py:607:0)
@@ -1502,30 +1616,30 @@ pub fn format_sweeper_line(entry: &Value, difficulty_label: String) -> String {
     let mut plays = ({
         let __v = (__get(&entry, "plays")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut clears = ({
         let __v = (__get(&entry, "clears")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut best = __get(&entry, "best_seconds");
-    let mut best_text = if __truthy(&best) {
+    let mut best_text = if __truthy(&(best)) {
         format!("{}秒", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))
     } else {
-        "―"
+        "―".to_string()
     };
     let mut line = format!(
         "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
         difficulty_label, plays, clears, best_text
     );
-    if __truthy(&__get(&entry, "best_updated")) {
+    if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 ベストタイム更新！");
     }
     line
@@ -1542,21 +1656,21 @@ pub fn format_highlow_line(entry: &Value, streak: i64) -> String {
         ({
             let __v = (__get(&entry, "plays")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64),
         ({
             let __v = (__get(&entry, "best_streak")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64)
     );
-    if __truthy(&__get(&entry, "best_updated")) {
+    if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 連続正解の自己ベスト更新！");
     }
     line
@@ -1572,29 +1686,29 @@ pub fn format_2048_line(entry: &Value, score: i64, max_tile: i64) -> String {
         ({
             let __v = (__get(&entry, "best_score")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64),
         ({
             let __v = (__get(&entry, "best_tile")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64),
         ({
             let __v = (__get(&entry, "plays")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                0
+                serde_json::to_value(&(0)).unwrap()
             }
         } as i64)
     );
-    if __truthy(&__get(&entry, "best_updated")) {
+    if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 スコアの自己ベスト更新！");
     }
     line
@@ -1608,30 +1722,30 @@ pub fn format_timed_line(entry: &Value, label: String) -> String {
     let mut plays = ({
         let __v = (__get(&entry, "plays")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut clears = ({
         let __v = (__get(&entry, "clears")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            0
+            serde_json::to_value(&(0)).unwrap()
         }
     } as i64);
     let mut best = __get(&entry, "best_seconds");
-    let mut best_text = if __truthy(&best) {
+    let mut best_text = if __truthy(&(best)) {
         format!("{}秒", todo!("UNIMPLEMENTED: f-string format spec `.1f` on a value whose type is not statically known is unsupported"))
     } else {
-        "―"
+        "―".to_string()
     };
     let mut line = format!(
         "📊 {}の記録: {}回中{}回クリア／ベストタイム {}",
         label, plays, clears, best_text
     );
-    if __truthy(&__get(&entry, "best_updated")) {
+    if __truthy(&(__get(&entry, "best_updated"))) {
         line.push_str(" 🎉 ベストタイム更新！");
     }
     line

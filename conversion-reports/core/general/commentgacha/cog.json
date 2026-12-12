@@ -2,9 +2,9 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 376,
- "full": 328,
- "partial": 36,
+ "total": 364,
+ "full": 319,
+ "partial": 34,
  "unsupported": [
   {
    "src": "core/general/commentgacha/cog.py:34:0",
@@ -59,12 +59,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `role_sub` has unannotated parameter(s): match"
-  },
-  {
-   "src": "core/general/commentgacha/cog.py:201:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/commentgacha/cog.py:206:0",

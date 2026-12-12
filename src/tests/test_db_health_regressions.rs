@@ -2478,7 +2478,7 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_db_health_regressions.py:28:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::tests::fake_kv_supabase::APIError;
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
@@ -2555,7 +2555,7 @@ impl KVStoreLoopBlockingTest {
         // UNIMPLEMENTED: function `spy` has unannotated parameter(s): self, data (tests/test_db_health_regressions.py:37:8)
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
-        let mut store = KVStore("ns");
+        let mut store = KVStore::new("ns".to_string());
         KVStore._write_file = spy;
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:44:12)
         __td_0.exit();
@@ -2664,15 +2664,25 @@ impl KVStoreFailureLoggingTest {
         let __td_2 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_2.name();
         let mut client = FakeKVSupabase::new(
-            (),
-            APIError::new("connection refused", "API_CONNECTION_ERROR"),
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            APIError::new(
+                serde_json::Value::String(("connection refused").to_string()),
+                serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
+            ),
         );
         let mut store = self.make_store(tmp, client);
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope (tests/test_db_health_regressions.py:63:12)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store._remote_down)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 (caught
@@ -2683,33 +2693,43 @@ impl KVStoreFailureLoggingTest {
             self.__base.long_message,
             None,
         );
-        client.error = ();
-        client.rows = vec![serde_json::Value::Object(
-            vec![
-                (
-                    ("namespace").to_string(),
-                    serde_json::to_value(&("guild_settings")).unwrap(),
-                ),
-                (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
-                (
-                    ("value").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())]
-                            .into_iter()
-                            .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )];
+        client.error = {
+            let _ = (());
+            None
+        };
+        client.rows = Some(
+            serde_json::to_value(
+                &(vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("namespace").to_string(),
+                            serde_json::to_value(&("guild_settings")).unwrap(),
+                        ),
+                        (("key").to_string(), serde_json::to_value(&("1")).unwrap()),
+                        (
+                            ("value").to_string(),
+                            (serde_json::Value::Object(
+                                vec![(("a").to_string(), serde_json::to_value(&(1)).unwrap())]
+                                    .into_iter()
+                                    .collect(),
+                            ))
+                            .clone(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )]),
+            )
+            .unwrap(),
+        );
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (data) escape into enclosing scope (tests/test_db_health_regressions.py:71:12)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store._remote_down)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
@@ -2726,7 +2746,7 @@ impl KVStoreFailureLoggingTest {
     pub async fn test_timeout_error_is_logged_with_repr(&mut self) {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
-        let mut client = FakeKVSupabase::new((), todo!("UNIMPLEMENTED: `asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"));
+        let mut client = FakeKVSupabase::new({ let _ = (()); serde_json::Value::Null }, todo!("UNIMPLEMENTED: `asyncio.TimeoutError()` requires an async runtime (tokio/async-std) and is unsupported"));
         let mut store = self.make_store(tmp, client);
         __xlate_log_capture_begin(Some("core.support.storage".to_string()), 30i64);
         let __ut_res_4 = __xlate_catch_future(async {
@@ -2825,9 +2845,18 @@ impl GuildSettingsRecoveryTest {
     pub async fn test_settings_recover_on_reload_after_api_outage(&mut self) {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
-        let mut client = FakeKVSupabase::new((), APIError::new("down", "API_CONNECTION_ERROR"));
-        let mut kv = KVStore("guild_settings");
-        let mut store = GuildSettings::new(kv);
+        let mut client = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            APIError::new(
+                serde_json::Value::String(("down").to_string()),
+                serde_json::Value::String(("API_CONNECTION_ERROR").to_string()),
+            ),
+        );
+        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut store = GuildSettings::new(Some(kv));
         (store.ensure_loaded()).await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(store.get(42, "welcome".to_string()))),
@@ -2835,38 +2864,46 @@ impl GuildSettingsRecoveryTest {
             self.__base.long_message,
             None,
         );
-        client.error = ();
-        client.rows = vec![serde_json::Value::Object(
-            vec![
-                (
-                    ("namespace").to_string(),
-                    serde_json::to_value(&("guild_settings")).unwrap(),
-                ),
-                (("key").to_string(), serde_json::to_value(&("42")).unwrap()),
-                (
-                    ("value").to_string(),
-                    (serde_json::Value::Object(
-                        vec![(
-                            ("welcome").to_string(),
+        client.error = {
+            let _ = (());
+            None
+        };
+        client.rows = Some(
+            serde_json::to_value(
+                &(vec![serde_json::Value::Object(
+                    vec![
+                        (
+                            ("namespace").to_string(),
+                            serde_json::to_value(&("guild_settings")).unwrap(),
+                        ),
+                        (("key").to_string(), serde_json::to_value(&("42")).unwrap()),
+                        (
+                            ("value").to_string(),
                             (serde_json::Value::Object(
                                 vec![(
-                                    ("welcome_enabled").to_string(),
-                                    serde_json::to_value(&(true)).unwrap(),
+                                    ("welcome").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![(
+                                            ("welcome_enabled").to_string(),
+                                            serde_json::to_value(&(true)).unwrap(),
+                                        )]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
                                 )]
                                 .into_iter()
                                 .collect(),
                             ))
                             .clone(),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )];
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )]),
+            )
+            .unwrap(),
+        );
         store.reload_interval = 0.0;
         (store.ensure_loaded()).await;
         __xlate_assert_eq(
@@ -2951,7 +2988,7 @@ impl WelcomeDispatchRefreshTest {
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let mut client = FakeKVSupabase::new(
-            vec![(serde_json::Value::Object(
+            vec![serde_json::Value::Object(
                 vec![
                     (
                         ("namespace").to_string(),
@@ -2994,12 +3031,14 @@ impl WelcomeDispatchRefreshTest {
                 ]
                 .into_iter()
                 .collect(),
-            ))
-            .clone()],
-            (),
+            )],
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
         );
-        let mut kv = KVStore("guild_settings");
-        let mut store = GuildSettings::new(kv);
+        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut store = GuildSettings::new(Some(kv));
         __xlate_assert_eq(
             __xlate_py_from_json(&(store.get(4242, "assist_welcome".to_string()))),
             __XlatePyVal::Dict(vec![]),
@@ -3129,8 +3168,8 @@ impl _MonthlyClient {
             ),
         };
         __this.error = APIError::new(
-            "Table is not available through this API",
-            "TABLE_NOT_ALLOWED",
+            serde_json::Value::String(("Table is not available through this API").to_string()),
+            serde_json::Value::String(("TABLE_NOT_ALLOWED").to_string()),
         );
         __this
     }
@@ -3332,8 +3371,8 @@ impl SokunukeConcurrentJoinTest {
         use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
-        let mut kv = KVStore("guild_settings");
-        let mut store = GuildSettings::new(kv);
+        let mut kv = KVStore::new("guild_settings".to_string());
+        let mut store = GuildSettings::new(Some(kv));
         crate::core::support::guild_settings::set_store(Some(store));
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:240:12)
         __td_8.exit();
@@ -3346,7 +3385,7 @@ impl SokunukeConcurrentJoinTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        if !Vec::<String>::new().contains(&__data_ROOT().to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(__data_ROOT().to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = __data_ROOT().to_string_lossy().into_owned();

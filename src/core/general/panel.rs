@@ -2249,12 +2249,15 @@ pub fn __data_MONEY_PANEL_ENTRIES() -> &'static Vec<(String, String)> {
     static DATA: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
     DATA.get_or_init(|| {
         (
-            ("マネーパネル", "money_panel"),
-            ("市場（交換）", "money_panel_market"),
-            ("アイテム", "money_panel_items"),
-            ("合成・工房（生産）", "money_panel_craft"),
-            ("あそぶ", "money_panel_play"),
-            ("その他", "money_panel_more"),
+            ("マネーパネル".to_string(), "money_panel".to_string()),
+            ("市場（交換）".to_string(), "money_panel_market".to_string()),
+            ("アイテム".to_string(), "money_panel_items".to_string()),
+            (
+                "合成・工房（生産）".to_string(),
+                "money_panel_craft".to_string(),
+            ),
+            ("あそぶ".to_string(), "money_panel_play".to_string()),
+            ("その他".to_string(), "money_panel_more".to_string()),
         )
     })
 }
@@ -2299,10 +2302,16 @@ impl GeneralActionPageButton {
             delta: 0i64,
         };
         if delta < 0 {
-            let (mut label, mut custom_id) = ("◀ 前へ", "panel:general:action_prev");
+            let (mut label, mut custom_id) = (
+                ("◀ 前へ").to_string(),
+                "panel:general:action_prev".to_string(),
+            );
             let mut disabled = page <= 0;
         } else {
-            let (mut label, mut custom_id) = ("次へ ▶", "panel:general:action_next");
+            let (mut label, mut custom_id) = (
+                ("次へ ▶").to_string(),
+                "panel:general:action_next".to_string(),
+            );
             let mut disabled = page >= total_pages - 1;
         }
         __this.__base =

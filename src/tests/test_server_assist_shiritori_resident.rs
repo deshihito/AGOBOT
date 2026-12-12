@@ -2530,7 +2530,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_shiritori_resident.py:16:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2601,7 +2601,13 @@ impl ApplyWordTest {
     }
     pub fn test_non_kana_is_ignored(&mut self) {
         for text in {
-            let __t = (("hello", "今日は暑いですね", "あ", "", "123"));
+            let __t = ((
+                "hello".to_string(),
+                "今日は暑いですね".to_string(),
+                "あ".to_string(),
+                "".to_string(),
+                "123".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2613,9 +2619,9 @@ impl ApplyWordTest {
         } {
             let (mut kind, _, _) =
                 crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                    &self.state,
-                    text,
-                    1,
+                    &(self.state),
+                    &(serde_json::to_value(&(text)).unwrap()),
+                    &(serde_json::to_value(&(1)).unwrap()),
                 );
             __xlate_assert_eq(
                 __XlatePyVal::Str((kind).to_string()),
@@ -2641,9 +2647,9 @@ impl ApplyWordTest {
             {
                 let __pyt_1 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                        &self.state,
+                        &(self.state),
                         "りんご",
-                        1,
+                        &(serde_json::to_value(&(1)).unwrap()),
                     ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_1.0).to_string()),
@@ -2663,9 +2669,9 @@ impl ApplyWordTest {
             {
                 let __pyt_3 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                        &self.state,
+                        &(self.state),
                         "ごりら",
-                        2,
+                        &(serde_json::to_value(&(2)).unwrap()),
                     ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_3.0).to_string()),
@@ -2685,9 +2691,9 @@ impl ApplyWordTest {
             {
                 let __pyt_5 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                        &self.state,
+                        &(self.state),
                         "らくだ",
-                        1,
+                        &(serde_json::to_value(&(1)).unwrap()),
                     ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_5.0).to_string()),
@@ -2737,15 +2743,15 @@ impl ApplyWordTest {
     }
     pub fn test_wrong_start_breaks_chain(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
-            &self.state,
+            &(self.state),
             "りんご",
-            1,
+            &(serde_json::to_value(&(1)).unwrap()),
         );
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                &self.state,
+                &(self.state),
                 "すし",
-                2,
+                &(serde_json::to_value(&(2)).unwrap()),
             );
         __xlate_assert_eq(
             __XlatePyVal::Str((kind).to_string()),
@@ -2794,20 +2800,20 @@ impl ApplyWordTest {
     }
     pub fn test_n_ending_breaks_chain(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
-            &self.state,
+            &(self.state),
             "りんご",
-            1,
+            &(serde_json::to_value(&(1)).unwrap()),
         );
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
-            &self.state,
+            &(self.state),
             "ごりら",
-            1,
+            &(serde_json::to_value(&(1)).unwrap()),
         );
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                &self.state,
+                &(self.state),
                 "らっぱん",
-                1,
+                &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
             __XlatePyVal::Str((kind).to_string()),
@@ -2841,7 +2847,14 @@ impl ApplyWordTest {
     }
     pub fn test_duplicate_breaks_chain(&mut self) {
         for word in {
-            let __t = (("あいす", "すいか", "かめら", "らくだ", "だんご", "ごりら"));
+            let __t = ((
+                "あいす".to_string(),
+                "すいか".to_string(),
+                "かめら".to_string(),
+                "らくだ".to_string(),
+                "だんご".to_string(),
+                "ごりら".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),
@@ -2854,9 +2867,9 @@ impl ApplyWordTest {
         } {
             let (mut kind, _, _) =
                 crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                    &self.state,
-                    word,
-                    1,
+                    &(self.state),
+                    &(serde_json::to_value(&(word)).unwrap()),
+                    &(serde_json::to_value(&(1)).unwrap()),
                 );
             __xlate_assert_eq(
                 __XlatePyVal::Str((kind).to_string()),
@@ -2874,9 +2887,9 @@ impl ApplyWordTest {
         }
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                &self.state,
+                &(self.state),
                 "らくだ",
-                1,
+                &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
             __XlatePyVal::Str((kind).to_string()),
@@ -2900,9 +2913,9 @@ impl ApplyWordTest {
     pub fn test_n_word_cannot_start(&mut self) {
         let (mut kind, mut reason, mut achieved) =
             crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                &self.state,
+                &(self.state),
                 "らいおん",
-                1,
+                &(serde_json::to_value(&(1)).unwrap()),
             );
         __xlate_assert_eq(
             __XlatePyVal::Str((kind).to_string()),
@@ -2941,22 +2954,22 @@ impl ApplyWordTest {
     }
     pub fn test_break_then_new_chain_starts_fresh(&mut self) {
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
-            &self.state,
+            &(self.state),
             "りんご",
-            1,
+            &(serde_json::to_value(&(1)).unwrap()),
         );
         crate::core::support::server_assist::features::shiritori_resident::apply_word(
-            &self.state,
+            &(self.state),
             "すし",
-            1,
+            &(serde_json::to_value(&(1)).unwrap()),
         );
         __xlate_assert_eq(
             {
                 let __pyt_7 =
                     (crate::core::support::server_assist::features::shiritori_resident::apply_word(
-                        &self.state,
+                        &(self.state),
                         "しか",
-                        2,
+                        &(serde_json::to_value(&(2)).unwrap()),
                     ));
                 __XlatePyVal::Tuple(vec![
                     __XlatePyVal::Str((&__pyt_7.0).to_string()),
@@ -3085,7 +3098,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

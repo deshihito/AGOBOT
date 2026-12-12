@@ -2655,7 +2655,16 @@ impl WorkerCase {
             .into_iter()
             .collect(),
         );
-        op.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (op).as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         self.kv.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -2742,7 +2751,7 @@ impl TestParseOp {
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(crate::core::general::circulation::worldbox_economy::parse_op(&raw)["kind"]),
+                &(crate::core::general::circulation::worldbox_economy::parse_op(&(raw))["kind"]),
             ),
             __XlatePyVal::Str(("earn").to_string()),
             self.__base.long_message,
@@ -2752,7 +2761,7 @@ impl TestParseOp {
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &(crate::core::general::circulation::worldbox_economy::parse_op(
-                    serde_json::to_string(&raw).unwrap(),
+                    &(serde_json::to_value(&(serde_json::to_string(&raw).unwrap())).unwrap()),
                 )["amount"]),
             ),
             __XlatePyVal::Int((10) as i128),
@@ -2794,19 +2803,76 @@ impl TestParseOp {
             .collect(),
         );
         for patch in vec![
-            HashMap::from([("amount".to_string(), true)]),
-            HashMap::from([("amount".to_string(), 0)]),
-            HashMap::from([("amount".to_string(), 1000001)]),
-            HashMap::from([("amount".to_string(), 1.5)]),
-            HashMap::from([("kind".to_string(), "gift")]),
-            HashMap::from([("discordId".to_string(), "abc")]),
-            HashMap::from([("reason".to_string(), "")]),
-            HashMap::from([("reason".to_string(), ("x").repeat((41).max(0) as usize))]),
-            HashMap::from([("createdAt".to_string(), "now")]),
+            serde_json::Value::Object(
+                vec![(
+                    ("amount").to_string(),
+                    serde_json::to_value(&(true)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(("amount").to_string(), serde_json::to_value(&(0)).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("amount").to_string(),
+                    serde_json::to_value(&(1000001)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("amount").to_string(),
+                    serde_json::to_value(&(1.5)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("kind").to_string(),
+                    serde_json::to_value(&("gift")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("discordId").to_string(),
+                    serde_json::to_value(&("abc")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(("reason").to_string(), serde_json::to_value(&("")).unwrap())]
+                    .into_iter()
+                    .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("reason").to_string(),
+                    serde_json::to_value(&(("x").repeat((41).max(0) as usize))).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![(
+                    ("createdAt").to_string(),
+                    serde_json::to_value(&("now")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         ] {
             {
                 let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                    &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                    &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
                 )) {
                     Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
                     None => __XlatePyVal::Null,
@@ -2852,7 +2918,8 @@ impl TestParseOp {
             todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         {
             let __v =
-                match &(crate::core::general::circulation::worldbox_economy::parse_op(&transfer)) {
+                match &(crate::core::general::circulation::worldbox_economy::parse_op(&(transfer)))
+                {
                     Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
                     None => __XlatePyVal::Null,
                 };
@@ -2866,7 +2933,7 @@ impl TestParseOp {
         };
         {
             let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
@@ -2881,7 +2948,7 @@ impl TestParseOp {
         };
         {
             let __v = match &(crate::core::general::circulation::worldbox_economy::parse_op(
-                &todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"),
+                &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
             )) {
                 Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
@@ -2894,9 +2961,9 @@ impl TestParseOp {
                 );
             }
         };
-        let mut steal = crate::core::general::circulation::worldbox_economy::parse_op(&todo!(
-            "UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust"
-        ));
+        let mut steal = crate::core::general::circulation::worldbox_economy::parse_op(
+            &(todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(steal["fromDiscordId"])),
             __XlatePyVal::Str((OTHER).to_string()),
@@ -3188,7 +3255,16 @@ impl TestAppliedLedger {
             .into_iter()
             .collect(),
         );
-        op.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (op).as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         self.kv.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -3211,8 +3287,15 @@ impl TestAppliedLedger {
             + 1000;
     }
     pub async fn test_result_write_failure_does_not_double_apply(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.kv.fail_set_call_numbers = std::collections::HashSet::from([2]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3334,10 +3417,10 @@ impl TestAppliedLedger {
         );
         self.kv.fail_set_call_numbers = std::collections::HashSet::new();
         self._age_claim(__str_of(
-            &(op)
+            &((op)
                 .get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                .clone(),
+                .clone()),
         ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3412,8 +3495,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applied_ledger_restores_done_without_reapplying(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -3562,8 +3652,15 @@ impl TestAppliedLedger {
         };
     }
     pub async fn test_applied_ledger_with_metric_recorded_skips_metric(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -3651,8 +3748,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applying_only_becomes_apply_uncertain(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -3748,8 +3852,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_failed_ledger_rewrites_failed_without_reapplying(&mut self) {
-        self.wallet.balances.insert(ME, 100);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 100);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -3849,8 +3960,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_normal_flow_writes_applied_ledger(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3937,8 +4055,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_failed_op_writes_failed_ledger(&mut self) {
-        self.wallet.balances.insert(ME, 100);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 100);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4066,8 +4191,15 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applying_write_failure_blocks_apply(&mut self) {
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         self.applied.fail_set_call_numbers = std::collections::HashSet::from([1]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4138,10 +4270,10 @@ impl TestAppliedLedger {
         );
         self.applied.fail_set_call_numbers = std::collections::HashSet::new();
         self._age_claim(__str_of(
-            &(op)
+            &((op)
                 .get("id")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                .clone(),
+                .clone()),
         ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4255,8 +4387,15 @@ impl TestAppliedLedger {
     }
     pub async fn test_worker_without_applied_kv_keeps_old_behavior(&mut self) {
         let mut worker = wb.WorldBoxEconomyWorker();
-        self.wallet.balances.insert(ME, 1000);
-        let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
+        self.wallet.balances.insert(ME.to_string(), 1000);
+        let mut op = self.add_op(serde_json::Value::Object(
+            vec![(
+                ("amount").to_string(),
+                serde_json::to_value(&(300)).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4604,7 +4743,11 @@ impl TestAdaptiveEconomyLoop {
     }
     pub async fn test_loop_survives_poll_exceptions_and_cancels(&mut self) {
         // import asyncio (mapped)
-        let mut calls = HashMap::from([("n".to_string(), 0)]);
+        let mut calls = serde_json::Value::Object(
+            vec![(("n").to_string(), serde_json::to_value(&(0)).unwrap())]
+                .into_iter()
+                .collect(),
+        );
         #[derive(Clone, Debug)]
         pub struct FlakyWorker {}
         impl FlakyWorker {
@@ -4698,7 +4841,7 @@ pub fn test_apply_metric_aggregates_by_reason() {
     use crate::core::general::circulation::worldbox_economy::apply_metric;
     let mut rec = apply_metric(
         (),
-        &serde_json::Value::Object(
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("kind").to_string(),
@@ -4711,7 +4854,7 @@ pub fn test_apply_metric_aggregates_by_reason() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         120,
         Some(5000),
     );
@@ -4746,8 +4889,8 @@ pub fn test_apply_metric_aggregates_by_reason() {
         __xlate_raise("AssertionError", String::new());
     }
     rec = apply_metric(
-        &rec,
-        &serde_json::Value::Object(
+        &(rec),
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("kind").to_string(),
@@ -4760,13 +4903,13 @@ pub fn test_apply_metric_aggregates_by_reason() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         30,
         Some(4800),
     );
     rec = apply_metric(
-        &rec,
-        &serde_json::Value::Object(
+        &(rec),
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("kind").to_string(),
@@ -4779,13 +4922,13 @@ pub fn test_apply_metric_aggregates_by_reason() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         50,
         Some(4800),
     );
     rec = apply_metric(
-        &rec,
-        &serde_json::Value::Object(
+        &(rec),
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("kind").to_string(),
@@ -4802,13 +4945,13 @@ pub fn test_apply_metric_aggregates_by_reason() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         450,
-        None,
+        { None },
     );
     rec = apply_metric(
-        &rec,
-        &serde_json::Value::Object(
+        &(rec),
+        &(serde_json::Value::Object(
             vec![
                 (
                     ("kind").to_string(),
@@ -4821,9 +4964,9 @@ pub fn test_apply_metric_aggregates_by_reason() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         999,
-        None,
+        { None },
     );
     if !(((rec)
         .get("earn")
@@ -4956,9 +5099,9 @@ pub fn test_wbstate_lines_format() {
             .into_iter()
             .collect(),
         )),
-        None,
-        "テスト国",
-        "king",
+        { None },
+        Some("テスト国".to_string()),
+        Some("king".to_string()),
     );
     let mut text = lines.join("\n");
     if !(text.contains("1,500")) {
@@ -4976,7 +5119,15 @@ pub fn test_wbstate_lines_format() {
     if !(text.contains("テスト国")) {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut empty = build_state_lines("999".to_string(), None, None, None, None, None, None);
+    let mut empty = build_state_lines(
+        "999".to_string(),
+        { None },
+        { None },
+        { None },
+        { None },
+        { None },
+        { None },
+    );
     if !(empty.join("\n").contains("未プレイ")) {
         __xlate_raise("AssertionError", String::new());
     }
@@ -5146,7 +5297,7 @@ impl TestPendingFastPath {
     pub fn setUp(&mut self) {
         self.kv = MatchingKV::new();
         self.wallet = FakeWallet::new();
-        self.wallet.balances.insert(ME, 100000);
+        self.wallet.balances.insert(ME.to_string(), 100000);
         self.store = FakeEconomyStore::new(100000, 0);
         self.history = vec![];
         self.metrics = CountingMetricsKV::new();
@@ -5197,7 +5348,16 @@ impl TestPendingFastPath {
             .into_iter()
             .collect(),
         );
-        op.update(overrides);
+        {
+            let __src = serde_json::to_value(&(overrides)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (op).as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         self.kv.__base.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
@@ -5376,10 +5536,24 @@ impl TestPendingFastPath {
             .as_object()
             .unwrap()
             .values()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((record)
+                    .get("spend")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "spend")))
+                    .clone())
+                .get("build_house")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "build_house")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

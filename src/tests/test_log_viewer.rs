@@ -2395,7 +2395,8 @@ impl LogsCommandTests {
         );
     }
     pub async fn test_code_fence_is_escaped(&mut self) {
-        let (mut cog, mut ctx, mut sent) = _make_cog(vec!["[INFO] ``` 埋め込み".to_string()], true);
+        let (mut cog, mut ctx, mut sent) =
+            _make_cog(vec![("[INFO] ``` 埋め込み").to_string()], true);
         (cog.logs.callback(cog, ctx, 30)).await;
         let mut content = __xlate_str_index(
             &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),

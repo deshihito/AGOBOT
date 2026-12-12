@@ -1099,17 +1099,20 @@ pub async fn _pick_model() -> Option<String> {
             return Some(model_id);
         }
     }
-    Some(if !(ids).is_empty() {
-        __xlate_index(&ids, 0 as i64)
+    if !(ids).is_empty() {
+        Some(__xlate_index(&ids, 0 as i64))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub async fn _chat(messages: Vec<Value>) -> Option<String> {
     let mut model = (_pick_model()).await;
     if !((model).is_some()) {
-        return None;
+        return { None };
     }
     {
         __xlate_install_exc_hook();
@@ -1139,7 +1142,7 @@ pub async fn _chat(messages: Vec<Value>) -> Option<String> {
                                     "{}",
                                     "人狼AI: 生成の呼び出しに失敗したため定型処理に落とします"
                                 ));
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));

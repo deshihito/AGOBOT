@@ -4,6 +4,8 @@
 //! WSOLA ピッチシフターの入出力形状、待機バッファの状態遷移、
 //! バッファ設定の検証ロジック、_changer_impl の振り分け。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2601,28 +2603,13 @@ impl ChangerImplDispatchTests {
         );
     }
     pub async fn test_start_while_running_without_options_warns(&mut self) {
-        let mut cog = _cog(serde_json::Value::Object(
-            vec![(
-                (1).to_string(),
-                (serde_json::Value::Object(
-                    vec![
-                        (
-                            ("sink").to_string(),
-                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
-                        ),
-                        (
-                            ("vc").to_string(),
-                            serde_json::to_value(&(__XlateObject::new())).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ))
-                .clone(),
-            )]
-            .into_iter()
-            .collect(),
-        ));
+        let mut cog = _cog(HashMap::from([(
+            1,
+            HashMap::from([
+                ("sink".to_string(), __XlateObject::new()),
+                ("vc".to_string(), __XlateObject::new()),
+            ]),
+        )]));
         let mut r = _FakeResponder::new(1);
         (cog._changer_impl(r, "start")).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

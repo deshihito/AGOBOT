@@ -2,8 +2,8 @@
  "source": "core/vc/music/autoplay.py",
  "from": "python",
  "to": "rust",
- "total": 397,
- "full": 307,
+ "total": 384,
+ "full": 297,
  "partial": 21,
  "unsupported": [
   {
@@ -289,12 +289,6 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/vc/music/autoplay.py:210:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/vc/music/autoplay.py:213:11",
    "node": "MethodCall",
    "rule": null,
@@ -317,18 +311,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `all_tracks` has no rule"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:223:55",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/vc/music/autoplay.py:223:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/autoplay.py:234:29",

@@ -8,8 +8,6 @@
 //! 役職一覧は ast で読み、勝ち方の文は core/game/jinrou/jinrou_guide.py の win_condition() を使う
 //! （Bot の「？」ボタンと同じ文になる）。discord.py が要るので venv で実行する。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -23,6 +21,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Array(a) => !a.is_empty(),
         serde_json::Value::Object(o) => !o.is_empty(),
     }
+}
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -277,9 +280,12 @@ pub fn build_roles(path: &PathBuf) -> Vec<Value> {
     for e in help_roles {
         let mut r = normalize(e, USE_SLUG);
         let mut src = if r["asset"] {
-            __data_ASSETS().join(r.pop("asset"))
+            Some(__data_ASSETS().join(r.pop("asset")))
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         };
         // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:83:8)
         // UNIMPLEMENTED: assignment target is unsupported (scripts/export_jinrou_roles.py:84:8)
@@ -292,19 +298,23 @@ pub fn render_ts(roles: Vec<Value>) -> String {
     let mut data = roles
         .iter()
         .map(|r| {
-            *r.as_object()
-                .unwrap()
-                .iter()
-                .into_iter()
-                .filter_map(|__comp_item| {
-                    let (k, v) = __comp_item.clone();
-                    if !(k.startswith("_")) {
-                        Some((k, v))
-                    } else {
-                        None
-                    }
-                })
-                .collect::<std::collections::HashMap<_, _>>()
+            serde_json::Value::Object(
+                *r.as_object()
+                    .unwrap()
+                    .iter()
+                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                    .collect::<Vec<(String, serde_json::Value)>>()
+                    .iter()
+                    .filter_map(|__comp_item| {
+                        let (k, v) = __comp_item.clone();
+                        if !(k.starts_with(&"_")) {
+                            Some((k, (v).clone()))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect::<serde_json::Map<_, _>>(),
+            )
         })
         .collect::<Vec<_>>();
     let mut body = serde_json::to_string(&data).unwrap();
@@ -314,11 +324,11 @@ pub fn render_ts(roles: Vec<Value>) -> String {
 pub fn __py_main(argv: Vec<String>) -> i64 {
     let mut roles = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     let mut ts = render_ts(roles);
-    if argv.contains(&"--check") {
+    if argv.contains(&("--check".to_string())) {
         let mut current = if __data_OUT_TS().exists() {
             std::fs::read_to_string(&__data_OUT_TS()).unwrap()
         } else {
-            ""
+            "".to_string()
         };
         if current != ts {
             println!("{}", "web/lib/games/jinrou-roles.ts が古いです。scripts/export_jinrou_roles.py を実行してください。");
@@ -335,9 +345,10 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
     };
     for r in roles {
         if __truthy(
-            &(r).get("image")
+            &((r)
+                .get("image")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image")))
-                .clone(),
+                .clone()),
         ) {
             {
                 std::fs::copy(
@@ -377,10 +388,10 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         .iter()
         .filter(|r| {
             !(__truthy(
-                &(**r)
+                &((**r)
                     .get("image")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "image")))
-                    .clone(),
+                    .clone()),
             ))
         })
         .map(|r| {
@@ -392,14 +403,14 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
     println!(
         "{} 役職を書き出しました。絵がない役職: {}",
         ((roles).len() as i64),
-        {
+        __str_of(&{
             let __v = (missing).clone();
             if !__v.is_empty() {
-                __v
+                serde_json::to_value(&(__v)).unwrap()
             } else {
-                "なし"
+                serde_json::Value::String(("なし").to_string())
             }
-        }
+        })
     );
     0
 }

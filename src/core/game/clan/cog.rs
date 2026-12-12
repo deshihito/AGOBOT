@@ -1254,7 +1254,8 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
     if clan.is_none() {
         let mut clans = cog.store.list_clans();
         if !(clans) {
-            embed.description = "まだクランがありません。最初のクランを作れます。";
+            embed.description =
+                Some("まだクランがありません。最初のクランを作れます。".to_string());
             return embed;
         }
         let mut lines = todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").into_iter().map(|c| format!("**{}**（Lv{}／{}人／貢献 {}）", c["name"], c["level"], c["member_count"], todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported"))).collect::<Vec<_>>();
@@ -1291,7 +1292,7 @@ pub fn clan_embed(cog: ClanCog, user_id: i64) -> __XlateEmbed {
     embed.add_field("レベル".to_string(), level_value, false);
     let mut pending = cog.store.pending_level_up(clan["id"]);
     if pending.is_some() {
-        embed.description = format!("🎉 クランが **Lv{}** に上がりました！", pending);
+        embed.description = Some(format!("🎉 クランが **Lv{}** に上がりました！", pending));
     }
     if clan["level"] >= crate::core::game::clan::clan::STATS_LEVEL {
         let mut stats = clan["stats"];

@@ -2148,18 +2148,25 @@ impl JinrouRankingTest {
         party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
         let mut guild = FakeGuild::new(8);
         let mut roles = HashMap::from([
-            (1, "村人"),
-            (2, "占い師"),
-            (3, "人狼"),
-            (4, "狂人"),
-            (5, "ハゲ"),
-            (6, "コウモリむに"),
-            (7, "ワンころ"),
+            (1, ("村人").to_string()),
+            (2, ("占い師").to_string()),
+            (3, ("人狼").to_string()),
+            (4, ("狂人").to_string()),
+            (5, ("ハゲ").to_string()),
+            (6, ("コウモリむに").to_string()),
+            (7, ("ワンころ").to_string()),
         ]);
         self.game = __XlateNamespace::new(vec![
             (
                 "game_channel".to_string(),
-                serde_json::to_value(&(FakeChannel::new(240, guild, "game".to_string()))).unwrap(),
+                serde_json::to_value(
+                    &(FakeChannel::new(
+                        serde_json::to_value(&(240)).unwrap(),
+                        guild,
+                        "game".to_string(),
+                    )),
+                )
+                .unwrap(),
             ),
             ("roles".to_string(), serde_json::to_value(&(roles)).unwrap()),
             (

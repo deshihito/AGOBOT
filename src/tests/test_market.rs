@@ -4107,7 +4107,10 @@ impl RegistryTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         for action_id in {
-            let __t = (("general:token_buy", "general:token_sell"));
+            let __t = ((
+                "general:token_buy".to_string(),
+                "general:token_sell".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");

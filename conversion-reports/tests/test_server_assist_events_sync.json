@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 158,
- "full": 134,
- "partial": 15,
+ "full": 135,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_server_assist_events_sync.py:10:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_events_sync.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:30:22",
@@ -47,12 +41,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_server_assist_events_sync.py:49:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:81:0",
@@ -121,6 +109,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `entry` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_server_assist_events_sync.py:49:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_server_assist_events_sync.py:13:15",

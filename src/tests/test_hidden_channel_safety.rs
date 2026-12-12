@@ -2670,26 +2670,20 @@ impl UsableTextChannelsTest {
                 "text_channels".to_string(),
                 serde_json::to_value(
                     &(vec![
-                        serde_json::to_value(
-                            &(FakeChannel::new(
-                                serde_json::to_value(&(1)).unwrap(),
-                                serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
-                                0,
-                                serde_json::Value::Null,
-                                serde_json::Value::Null,
-                            )),
-                        )
-                        .unwrap(),
-                        serde_json::to_value(
-                            &(FakeChannel::new(
-                                serde_json::to_value(&(2)).unwrap(),
-                                serde_json::to_value(&("general")).unwrap(),
-                                0,
-                                serde_json::Value::Null,
-                                serde_json::Value::Null,
-                            )),
-                        )
-                        .unwrap(),
+                        FakeChannel::new(
+                            serde_json::to_value(&(1)).unwrap(),
+                            serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
+                            0,
+                            serde_json::Value::Null,
+                            serde_json::Value::Null,
+                        ),
+                        FakeChannel::new(
+                            serde_json::to_value(&(2)).unwrap(),
+                            serde_json::to_value(&("general")).unwrap(),
+                            0,
+                            serde_json::Value::Null,
+                            serde_json::Value::Null,
+                        ),
                     ]),
                 )
                 .unwrap(),
@@ -2788,7 +2782,16 @@ impl ServerLogDisplayTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.db = FakeKVSupabase::new((), ());
+        self.db = FakeKVSupabase::new(
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+            {
+                let _ = (());
+                serde_json::Value::Null
+            },
+        );
         self._orig_update = Some(
             serde_json::to_value(&(crate::core::support::server_assist::update_settings)).unwrap(),
         );
@@ -2796,7 +2799,17 @@ impl ServerLogDisplayTest {
             serde_json::to_value(&(crate::core::support::server_assist::get_settings)).unwrap(),
         );
         self.saved = serde_json::Value::Object(vec![].into_iter().collect());
-        serverlog.update_settings = |gid, key| self.saved.update(kw);
+        serverlog.update_settings = |gid, key| {
+            let __src = serde_json::to_value(&(kw)).unwrap();
+            if let Some(__o) = __src.as_object() {
+                for (__k, __v) in __o {
+                    (self.saved)
+                        .as_object_mut()
+                        .unwrap()
+                        .insert(__k.clone(), __v.clone());
+                }
+            }
+        };
         serverlog.get_settings =
             |gid, key| serde_json::to_value(&(self.saved)).unwrap_or(serde_json::Value::Null);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -2935,7 +2948,7 @@ impl SyncCategoryPermsTest {
         // UNIMPLEMENTED: class FakeSyncChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_hidden_channel_safety.py:161:8)
         let (mut ok1, mut bad, mut ok2) =
             (FakeSyncChannel(1), FakeSyncChannel(2), FakeSyncChannel(3));
-        let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::to_value(&(FakeRole(0))).unwrap())]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![serde_json::to_value(&(ok1)).unwrap(), serde_json::to_value(&(bad)).unwrap(), serde_json::to_value(&(ok2)).unwrap()])).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
+        let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::to_value(&(FakeRole(0))).unwrap())]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![ok1, bad, ok2])).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut count = (sync_category_perms(category, role)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3035,23 +3048,11 @@ impl MutedHideToggleTest {
             ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
             (
                 "text_channels".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(hidden)).unwrap(),
-                        serde_json::to_value(&(visible)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                serde_json::to_value(&(vec![hidden, visible])).unwrap(),
             ),
             (
                 "channels".to_string(),
-                serde_json::to_value(
-                    &(vec![
-                        serde_json::to_value(&(hidden)).unwrap(),
-                        serde_json::to_value(&(visible)).unwrap(),
-                    ]),
-                )
-                .unwrap(),
+                serde_json::to_value(&(vec![hidden, visible])).unwrap(),
             ),
         ]);
         let mut interaction = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(guild)).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("defer".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap()), ("edit_original_response".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
@@ -3084,7 +3085,7 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();

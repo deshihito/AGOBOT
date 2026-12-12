@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 293,
- "full": 266,
- "partial": 10,
+ "full": 269,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_ticket_upgrades.py:6:0",
@@ -133,24 +133,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:54:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:95:32",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_ticket_upgrades.py:95:64",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_ticket_upgrades.py:96:14",

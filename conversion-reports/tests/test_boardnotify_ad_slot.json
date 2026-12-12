@@ -2,9 +2,9 @@
  "source": "tests/test_boardnotify_ad_slot.py",
  "from": "python",
  "to": "rust",
- "total": 413,
- "full": 339,
- "partial": 35,
+ "total": 409,
+ "full": 338,
+ "partial": 33,
  "unsupported": [
   {
    "src": "tests/test_boardnotify_ad_slot.py:19:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:49:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:54:4",
@@ -369,12 +363,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:179:67",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_boardnotify_ad_slot.py:180:26",
    "node": "Call",
    "rule": "py-import-types",
@@ -397,12 +385,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "sys.path.insert has no effect under static import resolution"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:25:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:25:0",

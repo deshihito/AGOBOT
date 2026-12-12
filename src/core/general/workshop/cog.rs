@@ -1751,7 +1751,7 @@ pub fn _tier_rows() -> Vec<PanelRow> {
             )
         })
         .join("・");
-        rows.push(PanelRow::new(__str_of(&(tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone()), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{}日）で消える使い捨て", __str_of(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), materials, __str_of(&(tier).get("storage_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours"))).clone()), __str_of(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()), __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id.to_string()), ".0f")), None));
+        rows.push(PanelRow::new(__str_of(&((tier).get("name").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name"))).clone())), format!("{} AGO", todo!("UNIMPLEMENTED: f-string format spec `,` on a value whose type is not statically known is unsupported")), format!("{}時間ごとに {} を生産、貯蔵は{}時間分まで、寿命{}サイクル（満稼働で約{}日）で消える使い捨て", __str_of(&(tier).get("cycle_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycle_hours"))).clone()), materials, __str_of(&(tier).get("storage_hours").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "storage_hours"))).clone()), __str_of(&(tier).get("lifespan_cycles").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles"))).clone()), __xlate_pyformat_f64(crate::core::general::workshop::workshop::lifetime_days(tier_id.to_string()), ".0f")), { None }));
     }
     rows
 }
@@ -1815,10 +1815,10 @@ pub fn workshop_panel_content(
         };
         machine_rows.push(PanelRow::new(
             __str_of(
-                &(tier)
+                &((tier)
                     .get("name")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-                    .clone(),
+                    .clone()),
             ),
             format!("残り寿命 {} サイクル", machine.get("cycles_left", 0)),
             state,
@@ -1848,7 +1848,7 @@ pub fn workshop_panel_content(
                     names,
                     "受け取り可能".to_string(),
                     "".to_string(),
-                    None,
+                    { None },
                 ));
             } else {
                 let mut seconds = ((ready_at) - (now)).total_seconds();
@@ -1859,13 +1859,13 @@ pub fn workshop_panel_content(
                         crate::core::game::hub::prison::format_remaining(seconds)
                     ),
                     "".to_string(),
-                    None,
+                    { None },
                 ));
             }
         }
-        sections.push(("委託加工", job_rows));
+        sections.push(("委託加工".to_string(), job_rows));
     }
-    sections.push(("加工機（購入）", _tier_rows()));
+    sections.push(("加工機（購入）".to_string(), _tier_rows()));
     (banner.to_string(), sections)
 }
 
@@ -1895,7 +1895,7 @@ pub fn craft_panel_rows(cog: WorkshopCog, user_id: i64) -> Vec<PanelRow> {
                 _item_name(item_id),
                 format!("×{}", count),
                 "".to_string(),
-                None,
+                { None },
             ))
         } else {
             None
@@ -1992,14 +1992,11 @@ pub fn _craft_embed(cog: WorkshopCog, user_id: i64, image: bool) -> __XlateEmbed
         .collect::<Vec<_>>();
     embed.add_field(
         "合成に使える所持素材".to_string(),
-        format!(
-            "{}",
-            if !(owned).is_empty() {
-                owned.join("\n")
-            } else {
-                "（なし）"
-            }
-        ),
+        if !(owned).is_empty() {
+            owned.join("\n")
+        } else {
+            "（なし）".to_string()
+        },
         false,
     );
     embed.set_footer(Some(_CRAFT_FOOTER.to_string()), None);

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 107,
- "full": 82,
+ "full": 83,
  "partial": 13,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_reactionroles.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_server_assist_reactionroles.py:32:4",

@@ -12,8 +12,6 @@
 //!
 //! Both return result strings for the model ("OK: ..." / "ERROR: ...").
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -515,8 +513,8 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<(i64, String)> {
                 let mut proc = __xlate_subprocess_run(
                     &vec![
-                        "git".to_string(),
-                        "-C".to_string(),
+                        "git",
+                        "-C",
                         d.to_string_lossy().into_owned(),
                         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
                     ],
@@ -546,7 +544,7 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
                     if __xlate_exc_matches(&__exc, "FileNotFoundError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<(i64, String)> {
-                                return Some((127, "git not found".to_string()));
+                                return Some((127, ("git not found").to_string()));
                                 None
                             },
                         ));
@@ -561,7 +559,7 @@ pub fn _git(d: &PathBuf, args: Vec<String>, timeout: i64) -> (i64, String) {
                     } else if __xlate_exc_matches(&__exc, "subprocess.TimeoutExpired") {
                         let __h_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<(i64, String)> {
-                                return Some((124, "git command timed out".to_string()));
+                                return Some((124, ("git command timed out").to_string()));
                                 None
                             },
                         ));
@@ -611,7 +609,7 @@ pub fn _current_branch(d: &PathBuf) -> String {
     if code == 0 {
         out.trim().to_string()
     } else {
-        ""
+        "".to_string()
     }
 }
 
@@ -622,13 +620,13 @@ impl LocalGitBackend {
         Self {}
     }
     pub fn push(&self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
-        let mut d = _resolve_repo(&std::path::PathBuf::from(root), repo);
+        let mut d = _resolve_repo(&(std::path::PathBuf::from(root)), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return d;
         }
         let mut branch = _current_branch(d);
         if !(!(branch).is_empty()) {
-            return "ERROR: not on a branch (detached HEAD); nothing to push".to_string();
+            return ("ERROR: not on a branch (detached HEAD); nothing to push").to_string();
         }
         let (mut code, mut status) = _git(
             d,
@@ -638,12 +636,16 @@ impl LocalGitBackend {
         let mut dirty = __xlate_splitlines(&status)
             .iter()
             .filter(|ln| {
-                let __v = (**ln.trim().to_string()).clone();
-                if !__v.is_empty() {
-                    !**ln.contains(".ago-harness")
-                } else {
-                    __v
-                }
+                __truthy(
+                    &({
+                        let __v = (**ln.trim().to_string()).clone();
+                        if !__v.is_empty() {
+                            serde_json::to_value(&(!**ln.contains(".ago-harness"))).unwrap()
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
             })
             .map(|ln| *ln)
             .collect::<Vec<_>>();
@@ -669,9 +671,9 @@ impl LocalGitBackend {
                 {
                     let __v = (message).clone();
                     if __v.is_some() {
-                        __v
+                        __v.unwrap()
                     } else {
-                        DEFAULT_MESSAGE
+                        DEFAULT_MESSAGE.to_string()
                     }
                 },
             );
@@ -707,11 +709,11 @@ impl LocalGitBackend {
         body: Option<String>,
         repo: Option<String>,
     ) -> String {
-        let mut d = _resolve_repo(&std::path::PathBuf::from(root), repo);
+        let mut d = _resolve_repo(&(std::path::PathBuf::from(root)), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
             return d;
         }
-        let mut pushed = self.push(root, None, repo);
+        let mut pushed = self.push(root, { None }, repo);
         if pushed.starts_with(&"ERROR") {
             return pushed;
         }
@@ -726,14 +728,14 @@ impl LocalGitBackend {
                 ],
                 15,
             );
-            title = {
+            title = Some({
                 let __v = (subject.trim().to_string()).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
-                    DEFAULT_MESSAGE
+                    DEFAULT_MESSAGE.to_string()
                 }
-            };
+            });
         }
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (proc) escape into enclosing scope (code-harness/harness/gitpub.py:116:8)
         let mut out = proc.stdout + proc.stderr.strip();
@@ -786,17 +788,30 @@ impl GatewayGitBackend {
     ) -> String {
         let (mut code, mut body) = self._post(
             "/internal/git/push".to_string(),
-            HashMap::from([("message".to_string(), message), ("repo".to_string(), repo)]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("message").to_string(),
+                        serde_json::to_value(&(message)).unwrap(),
+                    ),
+                    (("repo").to_string(), serde_json::to_value(&(repo)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         if code != 200 {
-            return format!("ERROR: {}", {
-                let __v = (__get(&body, "error")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    format!("push failed (HTTP {})", code)
-                }
-            });
+            return format!(
+                "ERROR: {}",
+                __str_of(&{
+                    let __v = (__get(&body, "error")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(format!("push failed (HTTP {})", code))).unwrap()
+                    }
+                })
+            );
         }
         format!(
             "OK: pushed branch {} ({})",
@@ -804,9 +819,9 @@ impl GatewayGitBackend {
             {
                 let __v = (__get(&body, "pushed")).clone();
                 if __truthy(&__v) {
-                    __v
+                    (__v).clone()
                 } else {
-                    vec![]
+                    serde_json::to_value(&(vec![])).unwrap()
                 }
             }
             .join(", ")
@@ -821,28 +836,39 @@ impl GatewayGitBackend {
     ) -> String {
         let (mut code, mut resp) = self._post(
             "/internal/git/pull-request".to_string(),
-            HashMap::from([
-                ("title".to_string(), title),
-                ("body".to_string(), body),
-                ("repo".to_string(), repo),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("title").to_string(),
+                        serde_json::to_value(&(title)).unwrap(),
+                    ),
+                    (("body").to_string(), serde_json::to_value(&(body)).unwrap()),
+                    (("repo").to_string(), serde_json::to_value(&(repo)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
         if code != 200 {
-            return format!("ERROR: {}", {
-                let __v = (__get(&resp, "error")).clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    format!("PR creation failed (HTTP {})", code)
-                }
-            });
+            return format!(
+                "ERROR: {}",
+                __str_of(&{
+                    let __v = (__get(&resp, "error")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::to_value(&(format!("PR creation failed (HTTP {})", code)))
+                            .unwrap()
+                    }
+                })
+            );
         }
         let mut urls = {
             let __v = (__get(&resp, "pr_urls")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
-                vec![]
+                serde_json::to_value(&(vec![])).unwrap()
             }
         };
         format!("{}{}", "OK: pull request created: ", {
@@ -850,7 +876,7 @@ impl GatewayGitBackend {
             if !__v.is_empty() {
                 __v
             } else {
-                "(no url returned)"
+                ("(no url returned)").to_string()
             }
         })
     }

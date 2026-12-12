@@ -2855,7 +2855,7 @@ pub use crate::core::general::weather::store::WeatherUserStore;
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_weather.py:21:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_FIXTURES() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -2988,7 +2988,8 @@ impl AreasTest {
     }
     pub fn test_resolve_area(&mut self) {
         __xlate_assert_eq(
-            match &(crate::core::general::weather::areas::resolve_area("130000")) {
+            match &(crate::core::general::weather::areas::resolve_area(Some("130000".to_string())))
+            {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2997,7 +2998,8 @@ impl AreasTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::general::weather::areas::resolve_area("東京都")) {
+            match &(crate::core::general::weather::areas::resolve_area(Some("東京都".to_string())))
+            {
                 Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -3006,7 +3008,8 @@ impl AreasTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::general::weather::areas::resolve_area("東京")) {
+            match &(crate::core::general::weather::areas::resolve_area(Some("東京".to_string())))
+            {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -3015,7 +3018,8 @@ impl AreasTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::general::weather::areas::resolve_area("大阪府")) {
+            match &(crate::core::general::weather::areas::resolve_area(Some("大阪府".to_string())))
+            {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -3024,8 +3028,9 @@ impl AreasTest {
             None,
         );
         {
-            let __v = match &(crate::core::general::weather::areas::resolve_area("存在しない場所"))
-            {
+            let __v = match &(crate::core::general::weather::areas::resolve_area(Some(
+                "存在しない場所".to_string(),
+            ))) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -3038,10 +3043,11 @@ impl AreasTest {
             }
         };
         {
-            let __v = match &(crate::core::general::weather::areas::resolve_area("")) {
-                Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
-                None => __XlatePyVal::Null,
-            };
+            let __v =
+                match &(crate::core::general::weather::areas::resolve_area(Some("".to_string()))) {
+                    Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
+                    None => __XlatePyVal::Null,
+                };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -3051,7 +3057,7 @@ impl AreasTest {
             }
         };
         {
-            let __v = match &(crate::core::general::weather::areas::resolve_area(None)) {
+            let __v = match &(crate::core::general::weather::areas::resolve_area({ None })) {
                 Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -3376,7 +3382,7 @@ impl CogFetchTest {
     pub async fn test_cache_and_error(&mut self) {
         // UNIMPLEMENTED: project import `core.general.weather.cog` has unresolved symbol(s): WeatherCog (tests/test_weather.py:234:8)
         let mut parsed = crate::core::general::weather::forecast::parse_forecast(
-            &load_fixture("130000".to_string()),
+            &(load_fixture("130000".to_string())),
             "130000".to_string(),
             __data_FETCHED(),
         );

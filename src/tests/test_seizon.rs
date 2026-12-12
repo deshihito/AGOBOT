@@ -2556,10 +2556,10 @@ impl TransientErrorTests {
     pub fn test_transient_by_class_name(&mut self) {
         for name in {
             let __t = ((
-                "ConnectionTerminated",
-                "ConnectError",
-                "ReadTimeout",
-                "PoolTimeout",
+                "ConnectionTerminated".to_string(),
+                "ConnectError".to_string(),
+                "ReadTimeout".to_string(),
+                "PoolTimeout".to_string(),
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
@@ -3283,11 +3283,11 @@ impl StatusEmbedTests {
     }
     pub async fn test_status_thresholds(&mut self) {
         let mut cases = vec![
-            (1, "良好"),
-            (24, "注意"),
-            (100, "警戒"),
-            (300, "霊体化"),
-            (1000, "化石化"),
+            (1, "良好".to_string()),
+            (24, "注意".to_string()),
+            (100, "警戒".to_string()),
+            (300, "霊体化".to_string()),
+            (1000, "化石化".to_string()),
         ];
         for (hours, label) in cases {
             let mut embed = (self._embed_for_age_hours(hours)).await;
@@ -4027,11 +4027,27 @@ impl HourlyProfileTests {
             let __t = ((3, 4, 5));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            records.push(HashMap::from([(
-                "detected_at".to_string(),
-                __XlateDatetime::new(2026, 11, day, 16, 0, 0, 0, Some(__XlateTimezone::utc()))
-                    .isoformat(),
-            )]));
+            records.push(serde_json::Value::Object(
+                vec![(
+                    ("detected_at").to_string(),
+                    serde_json::to_value(
+                        &(__XlateDatetime::new(
+                            2026,
+                            11,
+                            day,
+                            16,
+                            0,
+                            0,
+                            0,
+                            Some(__XlateTimezone::utc()),
+                        )
+                        .isoformat()),
+                    )
+                    .unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ));
         }
         let mut profile = a.average_hourly_profile(records, self.now);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");

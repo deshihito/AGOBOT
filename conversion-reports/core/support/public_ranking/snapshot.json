@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 515,
- "full": 454,
+ "full": 460,
  "partial": 24,
  "unsupported": [
-  {
-   "src": "core/support/public_ranking/snapshot.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
   {
    "src": "core/support/public_ranking/snapshot.py:56:31",
    "node": "MethodCall",
@@ -23,24 +17,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:162:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:165:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:168:28",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:177:0",
@@ -213,20 +189,8 @@
   {
    "src": "core/support/public_ranking/snapshot.py:414:18",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:415:10",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:415:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set` has no rule"
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

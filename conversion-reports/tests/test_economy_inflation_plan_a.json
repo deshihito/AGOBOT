@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1240,
- "full": 1037,
- "partial": 102,
+ "full": 1040,
+ "partial": 99,
  "unsupported": [
   {
    "src": "tests/test_economy_inflation_plan_a.py:33:0",
@@ -711,12 +711,6 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
-   "src": "tests/test_economy_inflation_plan_a.py:172:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_economy_inflation_plan_a.py:177:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -727,12 +721,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:179:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:203:4",
@@ -877,12 +865,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
-  },
-  {
-   "src": "tests/test_economy_inflation_plan_a.py:323:39",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:342:12",

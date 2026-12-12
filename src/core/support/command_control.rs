@@ -46,6 +46,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -338,24 +343,63 @@ pub fn normalize_settings(raw: &Value) -> Value {
         mode = MODE_OFF;
     }
     let mut actions: Vec<String> = vec![];
-    let mut seen: HashSet<String> = std::collections::HashSet::new();
+    let mut seen: HashSet<String> = {
+        let __src: HashSet<Value> = (std::collections::HashSet::new());
+        __src
+            .into_iter()
+            .map(|__x| __str_of(&(__x)))
+            .collect::<HashSet<String>>()
+    };
     for item in {
-        let __v = (__get(&raw, "actions")).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            vec![]
+        let __v = ({
+            let __v = (__get(&raw, "actions")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(vec![])).unwrap()
+            }
+        });
+        let mut __items: Vec<Value> = Vec::new();
+        if let Some(__o) = __v.as_object() {
+            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+        } else if let Some(__a) = __v.as_array() {
+            __items = __a.clone();
+        } else if let Some(__s) = __v.as_str() {
+            __items = __s
+                .chars()
+                .map(|__c| Value::String(__c.to_string()))
+                .collect();
         }
+        __items.into_iter()
     } {
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && item
-            && !__data_SELF_ACTION_IDS().contains(&item)
-            && !seen.contains(&item)
-        {
+        if __truthy(
+            &({
+                let __v = (item.is_string()).clone();
+                if __v {
+                    {
+                        let __v = (item).clone();
+                        if __truthy(&__v) {
+                            {
+                                let __v = (!__data_SELF_ACTION_IDS().contains(&item)).clone();
+                                if __v {
+                                    serde_json::to_value(&(!seen.contains(&item))).unwrap()
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }
+                        } else {
+                            __v
+                        }
+                    }
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             {
-                seen.insert(item);
+                seen.insert(__str_of(&(item)));
             };
-            actions.push(item);
+            actions.push(__str_of(&(item.clone())));
         }
     }
     let mut rates: HashMap<String, HashMap<String, i64>> = HashMap::new();
@@ -381,7 +425,7 @@ pub fn normalize_settings(raw: &Value) -> Value {
                 (1 <= __cmp_1) && (__cmp_1 <= __data_RATE_MAX_WINDOW_SECONDS())
             } {
                 rates.insert(
-                    action_id,
+                    action_id.to_string(),
                     serde_json::Value::Object(
                         vec![
                             (
@@ -446,12 +490,13 @@ pub fn mode_blocks(settings: &Value, action_id: String) -> bool {
     let mut listed = {
         let __v = (__get(&settings, "actions")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            vec![]
+            serde_json::to_value(&(vec![])).unwrap()
         }
     }
-    .contains(&action_id);
+    .get(&action_id)
+    .is_some();
     if mode.as_str() == Some(MODE_DENY) {
         return listed;
     }
@@ -492,14 +537,18 @@ impl RateCounter {
         let mut key = (guild_id, user_id, action_id);
         let mut hits = self._prune(key, (window_seconds as f64), now);
         if ((hits).len() as i64) >= count {
-            return Some((0.0).max(window_seconds - (now - hits[0 as usize])));
+            return (0.0).max(window_seconds - (now - hits[0 as usize]));
         }
         hits.push(now);
         self._hits[key] = serde_json::to_value(&(hits)).unwrap();
-        None
+        {
+            None
+        }
     }
     pub fn reset(&mut self) {
-        self._hits.clear();
+        {
+            (self._hits).as_object_mut().unwrap().clear();
+        };
     }
 }
 
@@ -551,41 +600,49 @@ pub fn check(
     now: Option<f64>,
 ) -> Verdict {
     if manager || __data_SELF_ACTION_IDS().contains(&action_id) {
-        return Verdict::new(true, None, None);
+        return Verdict::new(true, { None }, { None });
     }
     if mode_blocks(settings, action_id) {
-        return Verdict::new(false, "restricted", None);
+        return Verdict::new(false, Some("restricted".to_string()), { None });
     }
-    let mut rule = {
-        let __v = (__get(&settings, "rates")).clone();
-        if __truthy(&__v) {
-            __v
-        } else {
-            serde_json::Value::Object(vec![].into_iter().collect())
-        }
-    }
-    .get(action_id);
-    if rule {
-        counter = {
+    let mut rule = __get(
+        &{
+            let __v = (__get(&settings, "rates")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        },
+        &action_id,
+    );
+    if __truthy(&(rule)) {
+        counter = Some({
             let __v = (counter).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 _DEFAULT_COUNTER
             }
-        };
+        });
         let mut retry = counter.check_and_record(
             guild_id,
             user_id,
             action_id,
-            rule["count"],
-            rule["window_seconds"],
+            (rule)
+                .get("count")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                .clone(),
+            (rule)
+                .get("window_seconds")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "window_seconds")))
+                .clone(),
         );
         if retry.is_some() {
-            return Verdict::new(false, "rate", retry);
+            return Verdict::new(false, Some("rate".to_string()), retry);
         }
     }
-    Verdict::new(true, None, None)
+    Verdict::new(true, { None }, { None })
 }
 
 pub fn format_retry_after(seconds: f64) -> String {
@@ -606,15 +663,38 @@ pub fn format_retry_after(seconds: f64) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut MESSAGE_ONLY_ACTION_LABELS = HashMap::from([
-            (IMAKITA_ACTION_ID.to_string(), "今北産業"),
-            (COMMENTGACHA_ACTION_ID.to_string(), "コメントガチャ"),
-        ]);
-        let mut MODE_LABELS = HashMap::from([
-            (MODE_OFF.to_string(), "制限なし"),
-            (MODE_DENY.to_string(), "禁止リスト"),
-            (MODE_ALLOW.to_string(), "許可リストのみ"),
-        ]);
+        let mut MESSAGE_ONLY_ACTION_LABELS = serde_json::Value::Object(
+            vec![
+                (
+                    (IMAKITA_ACTION_ID).to_string(),
+                    serde_json::to_value(&("今北産業")).unwrap(),
+                ),
+                (
+                    (COMMENTGACHA_ACTION_ID).to_string(),
+                    serde_json::to_value(&("コメントガチャ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        let mut MODE_LABELS = serde_json::Value::Object(
+            vec![
+                (
+                    (MODE_OFF).to_string(),
+                    serde_json::to_value(&("制限なし")).unwrap(),
+                ),
+                (
+                    (MODE_DENY).to_string(),
+                    serde_json::to_value(&("禁止リスト")).unwrap(),
+                ),
+                (
+                    (MODE_ALLOW).to_string(),
+                    serde_json::to_value(&("許可リストのみ")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut _DEFAULT_COUNTER =
             RateCounter::new(serde_json::to_value(&(time.monotonic)).unwrap());
     })) {

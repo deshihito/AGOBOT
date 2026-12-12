@@ -2725,7 +2725,7 @@ impl HintTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            game.give_hint("red".to_string(), __str_of(&game.words[0 as usize]), 1);
+            game.give_hint("red".to_string(), __str_of(&(game.words[0 as usize])), 1);
         });
         let _ = __xlate_check_raises(
             __ut_res_1,

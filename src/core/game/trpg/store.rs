@@ -271,7 +271,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"TRPG_CHARACTERS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -435,7 +435,7 @@ pub fn get_store() -> CharacterStore {
     if __global__store().lock().unwrap().clone().is_none() {
         *__global__store().lock().unwrap() = Some(CharacterStore::new(serde_json::Value::Null));
     }
-    return __global__store().lock().unwrap().clone().unwrap();
+    return (__global__store().lock().unwrap().clone()).unwrap();
     __lock_4.release();
 }
 

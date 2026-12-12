@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 606,
- "full": 500,
+ "full": 501,
  "partial": 35,
  "unsupported": [
   {
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.items.items` has unresolved symbol(s): JST"
-  },
-  {
-   "src": "tests/test_role_shop.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_role_shop.py:48:4",

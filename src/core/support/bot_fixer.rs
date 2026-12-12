@@ -54,7 +54,7 @@ pub fn _action_labels() -> HashMap<String, String> {
             .clone()
             .update(MESSAGE_ONLY_ACTION_LABELS);
     }
-    __global__label_cache().lock().unwrap().clone().unwrap()
+    (__global__label_cache().lock().unwrap().clone()).unwrap()
 }
 
 // UNIMPLEMENTED: function _message_only_specs: return type annotation has no Rust equivalent in v1 (core/support/bot_fixer.py:43:0)

@@ -287,7 +287,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"ELO_RATINGS_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             _DEFAULT_PATH
         }
@@ -329,9 +329,9 @@ pub fn _clean_entry(raw: &Value) -> Value {
                     &({
                         let __v = (__get(&raw, "rating")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            STARTING_RATING
+                            serde_json::to_value(&(STARTING_RATING)).unwrap()
                         }
                     } as f64),
                 )
@@ -343,9 +343,9 @@ pub fn _clean_entry(raw: &Value) -> Value {
                     &({
                         let __v = (__get(&raw, "wins")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64),
                 )
@@ -357,9 +357,9 @@ pub fn _clean_entry(raw: &Value) -> Value {
                     &({
                         let __v = (__get(&raw, "losses")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64),
                 )
@@ -371,9 +371,9 @@ pub fn _clean_entry(raw: &Value) -> Value {
                     &({
                         let __v = (__get(&raw, "draws")).clone();
                         if __truthy(&__v) {
-                            __v
+                            (__v).clone()
                         } else {
-                            0
+                            serde_json::to_value(&(0)).unwrap()
                         }
                     } as i64),
                 )
@@ -401,20 +401,26 @@ impl EloStore {
             raw.as_object()
                 .unwrap()
                 .iter()
-                .into_iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), (_clean_entry(v)).clone()))
+                    Some((format!("{}", k), (_clean_entry(&(v))).clone()))
                 })
                 .collect::<serde_json::Map<_, _>>(),
         )
     }
     pub fn _read_raw(&self) -> Value {
         if self._path == _DEFAULT_PATH {
-            return crate::core::support::data_paths::load_migrated(&self._path, _STRAY_PATH, true)
-                .unwrap();
+            return (crate::core::support::data_paths::load_migrated(
+                &(self._path),
+                _STRAY_PATH,
+                true,
+            ))
+            .unwrap();
         }
-        crate::core::support::data_paths::read_json(&self._path).unwrap()
+        (crate::core::support::data_paths::read_json(&(self._path))).unwrap()
     }
     pub fn _flush(&self) {
         {
@@ -461,7 +467,7 @@ pub fn shared() -> EloStore {
     if __global__shared().lock().unwrap().clone().is_none() {
         *__global__shared().lock().unwrap() = Some(EloStore::new(()));
     }
-    __global__shared().lock().unwrap().clone().unwrap()
+    (__global__shared().lock().unwrap().clone()).unwrap()
 }
 
 // UNIMPLEMENTED: function `record_match_safely` has unannotated parameter(s): guild_id, winner_id, loser_id (core/game/hub/elo.py:163:0)

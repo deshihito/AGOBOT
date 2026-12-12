@@ -3264,11 +3264,24 @@ pub fn welcome_stats() -> Option<Value> {
                 use crate::core::game::hub::game_guides::GAME_ORDER;
                 use crate::core::general::action_registry::default_registry;
                 use crate::core::general::action_registry::ROOT_ORDER;
-                return Some(Some(HashMap::from([
-                    ("commands".to_string(), ((ROOT_ORDER).len() as i64) + 1),
-                    ("actions".to_string(), ((default_registry()).len() as i64)),
-                    ("games".to_string(), ((GAME_ORDER).len() as i64)),
-                ])));
+                return Some(Some(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("commands").to_string(),
+                            serde_json::to_value(&(((ROOT_ORDER).len() as i64) + 1)).unwrap(),
+                        ),
+                        (
+                            ("actions").to_string(),
+                            serde_json::to_value(&((default_registry()).len() as i64)).unwrap(),
+                        ),
+                        (
+                            ("games").to_string(),
+                            serde_json::to_value(&((GAME_ORDER).len() as i64)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )));
                 None
             }));
         match __try_res_0 {
@@ -3285,7 +3298,7 @@ pub fn welcome_stats() -> Option<Value> {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<Value>> {
                                 __data_logger().warning(&format!("{}", "導入メッセージの数字生成に失敗しました（数字なしで送信します）"));
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -3341,7 +3354,7 @@ pub fn _app_emoji(markup: String) -> Option<__XlatePartialEmoji> {
                     if __xlate_exc_matches(&__exc, "Exception") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<__XlatePartialEmoji>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -3395,7 +3408,9 @@ impl WelcomeView {
             let __ui_8 = None;
             __XlateView::new_layout(__ui_8)
         };
-        locale = crate::core::support::localization::localization::normalize_locale(locale);
+        locale = crate::core::support::localization::localization::normalize_locale(
+            &(serde_json::to_value(&(locale)).unwrap()),
+        );
         let mut texts = _welcome_texts(locale);
         let mut labels = texts["labels"];
         if stats.is_none() {
@@ -3413,7 +3428,7 @@ impl WelcomeView {
         items.push(todo!(
             "UNIMPLEMENTED: discord.ui.TextDisplay argument types are not provable"
         ));
-        if !("ja", "en").contains(&locale) {
+        if !("ja".to_string(), "en".to_string()).contains(&locale) {
             items.push(__XlateTextDisplay::new(
                 format!(
                     "-# {}",
@@ -3523,7 +3538,14 @@ pub fn build_welcome_view(
     locale: String,
     kwargs: HashMap<String, Value>,
 ) -> WelcomeView {
-    WelcomeView::new(bot_name, locale, (), None, false, false)
+    WelcomeView::new(
+        bot_name,
+        locale,
+        (),
+        { None },
+        Some(serde_json::to_value(&(false)).unwrap()),
+        false,
+    )
 }
 
 // UNIMPLEMENTED: function `_welcomed_recently` has unannotated parameter(s): onboarding (core/support/server_setup/cog.py:277:0)
@@ -3538,9 +3560,10 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
     let mut lines: Vec<String> = Vec::new();
     for r in results {
         if __truthy(
-            &(r).get("skipped")
+            &((r)
+                .get("skipped")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "skipped")))
-                .clone(),
+                .clone()),
         ) {
             lines.push(format!(
                 "➖ **{}**: 確認していません（{}）",
@@ -3554,25 +3577,28 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
                     .clone()
                     .join("・")
             ));
-        } else if __truthy(&{
-            let __v = ((r)
-                .get("missing")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing")))
-                .clone())
-            .clone();
-            if __truthy(&__v) {
-                __v
-            } else {
-                (r).get("notes")
-                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes")))
-                    .clone()
-            }
-        }) {
+        } else if __truthy(
+            &({
+                let __v = ((r)
+                    .get("missing")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing")))
+                    .clone())
+                .clone();
+                if __truthy(&__v) {
+                    __v
+                } else {
+                    (r).get("notes")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "notes")))
+                        .clone()
+                }
+            }),
+        ) {
             let mut parts = vec![];
             if __truthy(
-                &(r).get("missing")
+                &((r)
+                    .get("missing")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing")))
-                    .clone(),
+                    .clone()),
             ) {
                 parts.push(format!(
                     "{}{}",
@@ -3621,10 +3647,10 @@ pub fn format_permission_report(results: Vec<Value>) -> String {
 pub fn has_missing_permissions(results: Vec<Value>) -> bool {
     results.iter().any(|r| {
         __truthy(
-            &(*r)
+            &((*r)
                 .get("missing")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "missing")))
-                .clone(),
+                .clone()),
         )
     })
 }
@@ -3683,8 +3709,28 @@ impl ServerSetup {
     pub fn get_description(&self) -> String {
         "".to_string()
     }
-    // UNIMPLEMENTED: return type of `globalchat_cog` cannot be determined uniquely from its return statements (core/support/server_setup/cog.py:425:4)
-    // UNIMPLEMENTED: return type of `mute_cog` cannot be determined uniquely from its return statements (core/support/server_setup/cog.py:429:4)
+    pub fn globalchat_cog(&self) -> Option<Value> {
+        let mut cog = self.bot.get_cog_meta("GlobalChatCog");
+        if cog.is_some() && hasattr(cog, "active_channels") && hasattr(cog, "save_channels") {
+            cog
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }
+    }
+    pub fn mute_cog(&self) -> Option<Value> {
+        let mut cog = self.bot.get_cog_meta("Muted");
+        if cog.is_some() && hasattr(cog, "admin_roles") && callable(getattr(cog, "save", ())) {
+            cog
+        } else {
+            {
+                let _ = (());
+                None
+            }
+        }
+    }
     pub fn _saved_locale(&self, guild_id: i64) -> String {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope (core/support/server_setup/cog.py:437:8)
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")

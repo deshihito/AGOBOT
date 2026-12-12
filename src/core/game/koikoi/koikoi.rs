@@ -816,7 +816,7 @@ impl KoikoiMatch {
         __this.players = Some(serde_json::to_value(&(ids)).unwrap());
         __this.rng = {
             let __v = (rng).clone();
-            if __v {
+            if true {
                 __v
             } else {
                 __XlateRandom::new_unseeded()
@@ -896,7 +896,26 @@ impl KoikoiMatch {
                 )
                 .unwrap();
             }
-            if max(counts.as_object().unwrap().values()) < 3 {
+            if counts
+                .as_object()
+                .unwrap()
+                .values()
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
+                .iter()
+                .cloned()
+                .reduce(|__a: Value, __b: Value| {
+                    if __b.partial_cmp(&__a) == Some(std::cmp::Ordering::Greater) {
+                        __b
+                    } else {
+                        __a
+                    }
+                })
+                .unwrap_or_else(|| {
+                    __xlate_raise("ValueError", "max() arg is an empty sequence".to_string())
+                })
+                < 3
+            {
                 self.deck = Some(serde_json::to_value(&(deck)).unwrap());
                 break;
             }
@@ -994,54 +1013,396 @@ pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut _CARD_TABLE = vec![
-            (1, "hikari", "松に鶴", "crane"),
-            (1, "tanzaku", "松の赤短", "redtan"),
-            (1, "kasu", "松のカス", ()),
-            (1, "kasu", "松のカス", ()),
-            (2, "tane", "梅に鶯", "bird"),
-            (2, "tanzaku", "梅の赤短", "redtan"),
-            (2, "kasu", "梅のカス", ()),
-            (2, "kasu", "梅のカス", ()),
-            (3, "hikari", "桜に幕", "curtain"),
-            (3, "tanzaku", "桜の赤短", "redtan"),
-            (3, "kasu", "桜のカス", ()),
-            (3, "kasu", "桜のカス", ()),
-            (4, "tane", "藤に郭公", ()),
-            (4, "tanzaku", "藤の短冊", ()),
-            (4, "kasu", "藤のカス", ()),
-            (4, "kasu", "藤のカス", ()),
-            (5, "tane", "菖蒲に八橋", ()),
-            (5, "tanzaku", "菖蒲の短冊", ()),
-            (5, "kasu", "菖蒲のカス", ()),
-            (5, "kasu", "菖蒲のカス", ()),
-            (6, "tane", "牡丹に蝶", "butterfly"),
-            (6, "tanzaku", "牡丹の青短", "bluetan"),
-            (6, "kasu", "牡丹のカス", ()),
-            (6, "kasu", "牡丹のカス", ()),
-            (7, "tane", "萩に猪", "boar"),
-            (7, "tanzaku", "萩の短冊", ()),
-            (7, "kasu", "萩のカス", ()),
-            (7, "kasu", "萩のカス", ()),
-            (8, "hikari", "芒に月", "moon"),
-            (8, "tane", "芒に雁", ()),
-            (8, "kasu", "芒のカス", ()),
-            (8, "kasu", "芒のカス", ()),
-            (9, "tane", "菊に盃", "sake"),
-            (9, "tanzaku", "菊の青短", "bluetan"),
-            (9, "kasu", "菊のカス", ()),
-            (9, "kasu", "菊のカス", ()),
-            (10, "tane", "紅葉に鹿", "deer"),
-            (10, "tanzaku", "紅葉の青短", "bluetan"),
-            (10, "kasu", "紅葉のカス", ()),
-            (10, "kasu", "紅葉のカス", ()),
-            (11, "hikari", "雨（小野道風）", "rain"),
-            (11, "tane", "柳に燕", ()),
-            (11, "tanzaku", "柳の短冊", ()),
-            (11, "kasu", "柳のカス", ()),
-            (12, "hikari", "桐に鳳凰", "phoenix"),
-            (12, "kasu", "桐のカス", ()),
-            (12, "kasu", "桐のカス", ()),
-            (12, "kasu", "桐のカス", ()),
+            {
+                let __t = ((
+                    1,
+                    "hikari".to_string(),
+                    "松に鶴".to_string(),
+                    Some("crane".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    1,
+                    "tanzaku".to_string(),
+                    "松の赤短".to_string(),
+                    Some("redtan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((1, "kasu".to_string(), "松のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((1, "kasu".to_string(), "松のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    2,
+                    "tane".to_string(),
+                    "梅に鶯".to_string(),
+                    Some("bird".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    2,
+                    "tanzaku".to_string(),
+                    "梅の赤短".to_string(),
+                    Some("redtan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((2, "kasu".to_string(), "梅のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((2, "kasu".to_string(), "梅のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    3,
+                    "hikari".to_string(),
+                    "桜に幕".to_string(),
+                    Some("curtain".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    3,
+                    "tanzaku".to_string(),
+                    "桜の赤短".to_string(),
+                    Some("redtan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((3, "kasu".to_string(), "桜のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((3, "kasu".to_string(), "桜のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((4, "tane".to_string(), "藤に郭公".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((4, "tanzaku".to_string(), "藤の短冊".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((4, "kasu".to_string(), "藤のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((4, "kasu".to_string(), "藤のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((5, "tane".to_string(), "菖蒲に八橋".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((5, "tanzaku".to_string(), "菖蒲の短冊".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((5, "kasu".to_string(), "菖蒲のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((5, "kasu".to_string(), "菖蒲のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    6,
+                    "tane".to_string(),
+                    "牡丹に蝶".to_string(),
+                    Some("butterfly".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    6,
+                    "tanzaku".to_string(),
+                    "牡丹の青短".to_string(),
+                    Some("bluetan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((6, "kasu".to_string(), "牡丹のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((6, "kasu".to_string(), "牡丹のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    7,
+                    "tane".to_string(),
+                    "萩に猪".to_string(),
+                    Some("boar".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((7, "tanzaku".to_string(), "萩の短冊".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((7, "kasu".to_string(), "萩のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((7, "kasu".to_string(), "萩のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    8,
+                    "hikari".to_string(),
+                    "芒に月".to_string(),
+                    Some("moon".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((8, "tane".to_string(), "芒に雁".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((8, "kasu".to_string(), "芒のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((8, "kasu".to_string(), "芒のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    9,
+                    "tane".to_string(),
+                    "菊に盃".to_string(),
+                    Some("sake".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    9,
+                    "tanzaku".to_string(),
+                    "菊の青短".to_string(),
+                    Some("bluetan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((9, "kasu".to_string(), "菊のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((9, "kasu".to_string(), "菊のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    10,
+                    "tane".to_string(),
+                    "紅葉に鹿".to_string(),
+                    Some("deer".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((
+                    10,
+                    "tanzaku".to_string(),
+                    "紅葉の青短".to_string(),
+                    Some("bluetan".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((10, "kasu".to_string(), "紅葉のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((10, "kasu".to_string(), "紅葉のカス".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    11,
+                    "hikari".to_string(),
+                    "雨（小野道風）".to_string(),
+                    Some("rain".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((11, "tane".to_string(), "柳に燕".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((11, "tanzaku".to_string(), "柳の短冊".to_string(), {
+                    None
+                }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((11, "kasu".to_string(), "柳のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((
+                    12,
+                    "hikari".to_string(),
+                    "桐に鳳凰".to_string(),
+                    Some("phoenix".to_string()),
+                ));
+                (__t.0, __t.1, __t.2, Some(__t.3))
+            },
+            {
+                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
+            {
+                let __t = ((12, "kasu".to_string(), "桐のカス".to_string(), { None }));
+                (__t.0, __t.1, __t.2, {
+                    let _ = (__t.3);
+                    None
+                })
+            },
         ];
         let mut CARDS = _CARD_TABLE
             .iter()

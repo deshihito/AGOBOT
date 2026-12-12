@@ -2710,9 +2710,9 @@ impl FakeResponse {
             }),
         );
         __this.content_type = if payload.is_some() {
-            "application/json"
+            "application/json".to_string()
         } else {
-            "text/html"
+            "text/html".to_string()
         }
         .to_string();
         __this
@@ -2824,8 +2824,17 @@ impl DeepAICodeUnitTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        ai_deepai_code._lane_version = ();
-        ai_deepai_code._models_cache = vec![];
+        ai_deepai_code._lane_version = {
+            let _ = (());
+            None
+        };
+        ai_deepai_code._models_cache = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
         let mut env = todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)");
         env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -2849,7 +2858,8 @@ impl DeepAICodeUnitTest {
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:102:8)
     }
     pub fn test_headers_carry_key_lane_instance_and_hashed_machine(&mut self) {
-        let mut headers = crate::core::general::ai::ai_deepai_code::build_headers("4");
+        let mut headers =
+            crate::core::general::ai::ai_deepai_code::build_headers(Some("4".to_string()));
         __xlate_assert_eq(
             __XlatePyVal::Str(
                 (headers
@@ -2946,10 +2956,20 @@ impl DeepAICodeUnitTest {
         );
     }
     pub fn test_ensure_system_message_prepends_only_when_missing(&mut self) {
-        let mut user_only = vec![HashMap::from([
-            ("role".to_string(), "user"),
-            ("content".to_string(), "質問"),
-        ])];
+        let mut user_only = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("user")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("質問")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         let mut shaped = crate::core::general::ai::ai_deepai_code::ensure_system_message(user_only);
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -2999,20 +3019,50 @@ impl DeepAICodeUnitTest {
             None,
         );
         let mut with_system = vec![
-            HashMap::from([
-                ("role".to_string(), "system"),
-                ("content".to_string(), "既存"),
-            ]),
-            HashMap::from([
-                ("role".to_string(), "user"),
-                ("content".to_string(), "質問"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("system")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("既存")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("role").to_string(),
+                        serde_json::to_value(&("user")).unwrap(),
+                    ),
+                    (
+                        ("content").to_string(),
+                        serde_json::to_value(&("質問")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         ];
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        let mut with_developer = vec![HashMap::from([
-            ("role".to_string(), "developer"),
-            ("content".to_string(), "既存"),
-        ])];
+        let mut with_developer = vec![serde_json::Value::Object(
+            vec![
+                (
+                    ("role").to_string(),
+                    serde_json::to_value(&("developer")).unwrap(),
+                ),
+                (
+                    ("content").to_string(),
+                    serde_json::to_value(&("既存")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )];
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -3120,81 +3170,96 @@ impl DeepAICodeUnitTest {
         );
     }
     pub fn test_parse_models_free_judgement_tolerates_value_shapes(&mut self) {
-        let mut payload = HashMap::from([(
-            "data".to_string(),
-            vec![
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("id").to_string(),
-                            serde_json::to_value(&("int-zero")).unwrap(),
+        let mut payload = serde_json::Value::Object(
+            vec![(
+                ("data").to_string(),
+                serde_json::to_value(
+                    &(vec![
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("id").to_string(),
+                                    serde_json::to_value(&("int-zero")).unwrap(),
+                                ),
+                                (
+                                    ("input").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::Value::String(("text").to_string())]),
+                                    )
+                                    .unwrap(),
+                                ),
+                                (
+                                    ("theosPerRequest").to_string(),
+                                    serde_json::to_value(&(0)).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("input").to_string(),
-                            serde_json::to_value(&(vec![serde_json::to_value(&("text")).unwrap()]))
-                                .unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("id").to_string(),
+                                    serde_json::to_value(&("float-zero")).unwrap(),
+                                ),
+                                (
+                                    ("input").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::Value::String(("text").to_string())]),
+                                    )
+                                    .unwrap(),
+                                ),
+                                (
+                                    ("theosPerRequest").to_string(),
+                                    serde_json::to_value(&("0.0")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("theosPerRequest").to_string(),
-                            serde_json::to_value(&(0)).unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (("id").to_string(), serde_json::to_value(&("paid")).unwrap()),
+                                (
+                                    ("input").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::Value::String(("text").to_string())]),
+                                    )
+                                    .unwrap(),
+                                ),
+                                (
+                                    ("theosPerRequest").to_string(),
+                                    serde_json::to_value(&("3")).unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("id").to_string(),
-                            serde_json::to_value(&("float-zero")).unwrap(),
+                        serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("id").to_string(),
+                                    serde_json::to_value(&("missing-cost")).unwrap(),
+                                ),
+                                (
+                                    ("input").to_string(),
+                                    serde_json::to_value(
+                                        &(vec![serde_json::Value::String(("text").to_string())]),
+                                    )
+                                    .unwrap(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
                         ),
-                        (
-                            ("input").to_string(),
-                            serde_json::to_value(&(vec![serde_json::to_value(&("text")).unwrap()]))
-                                .unwrap(),
-                        ),
-                        (
-                            ("theosPerRequest").to_string(),
-                            serde_json::to_value(&("0.0")).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (("id").to_string(), serde_json::to_value(&("paid")).unwrap()),
-                        (
-                            ("input").to_string(),
-                            serde_json::to_value(&(vec![serde_json::to_value(&("text")).unwrap()]))
-                                .unwrap(),
-                        ),
-                        (
-                            ("theosPerRequest").to_string(),
-                            serde_json::to_value(&("3")).unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-                serde_json::Value::Object(
-                    vec![
-                        (
-                            ("id").to_string(),
-                            serde_json::to_value(&("missing-cost")).unwrap(),
-                        ),
-                        (
-                            ("input").to_string(),
-                            serde_json::to_value(&(vec![serde_json::to_value(&("text")).unwrap()]))
-                                .unwrap(),
-                        ),
-                    ]
-                    .into_iter()
-                    .collect(),
-                ),
-            ],
-        )]);
-        let mut ids = crate::core::general::ai::ai_deepai_code::_parse_models(&payload)
+                    ]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
+        let mut ids = crate::core::general::ai::ai_deepai_code::_parse_models(&(payload))
             .iter()
             .map(|model| {
                 (*model)
@@ -3223,7 +3288,11 @@ impl DeepAICodeUnitTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((crate::core::general::ai::ai_deepai_code::_is_free(0))),
+            __XlatePyVal::Bool(
+                (crate::core::general::ai::ai_deepai_code::_is_free(
+                    &(serde_json::to_value(&(0)).unwrap()),
+                )),
+            ),
             self.__base.long_message,
             None,
         );
@@ -3275,7 +3344,7 @@ impl DeepAICodeUnitTest {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(
                 409,
                 (),
-                HashMap::from([("Retry-After".to_string(), "120")]),
+                HashMap::from([("Retry-After".to_string(), "120".to_string())]),
             );
         });
         let busy = __xlate_check_raises(
@@ -3292,14 +3361,14 @@ impl DeepAICodeUnitTest {
         let __ut_res_25 = __xlate_catch(|| {
             crate::core::general::ai::ai_deepai_code::_raise_for_status(
                 403,
-                &serde_json::Value::Object(
+                &(serde_json::Value::Object(
                     vec![(
                         ("error").to_string(),
                         serde_json::to_value(&("email_unverified")).unwrap(),
                     )]
                     .into_iter()
                     .collect(),
-                ),
+                )),
                 HashMap::new(),
             );
         });
@@ -3521,8 +3590,17 @@ impl DeepAICodeAsyncTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        ai_deepai_code._lane_version = ();
-        ai_deepai_code._models_cache = vec![];
+        ai_deepai_code._lane_version = {
+            let _ = (());
+            None
+        };
+        ai_deepai_code._models_cache = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
         let mut env = todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)");
         env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
@@ -3617,16 +3695,36 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_lane_probe_skips_426_and_caches(&mut self) {
         let mut responses = vec![
-            (
-                426,
-                (),
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            ),
-            (
-                200,
-                HashMap::from([("data".to_string(), vec![])]),
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            ),
+            {
+                let __t = ((
+                    426,
+                    { None },
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                (
+                    __t.0,
+                    {
+                        let _ = (__t.1);
+                        None
+                    },
+                    __t.2,
+                )
+            },
+            {
+                let __t = ((
+                    200,
+                    Some(serde_json::Value::Object(
+                        vec![(
+                            ("data").to_string(),
+                            serde_json::to_value(&(vec![])).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                (__t.0, Some(__t.1), __t.2)
+            },
         ];
         let mut request = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ai_deepai_code.py:214:8)
@@ -3673,8 +3771,10 @@ impl DeepAICodeAsyncTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::general::ai::ai_deepai_code::model_name("deepaicode::glm-5.3-flash"))
-                    .to_string(),
+                (crate::core::general::ai::ai_deepai_code::model_name(Some(
+                    "deepaicode::glm-5.3-flash".to_string(),
+                )))
+                .to_string(),
             ),
             __XlatePyVal::Str(("GLM 5.3 Flash").to_string()),
             self.__base.long_message,
@@ -3779,34 +3879,54 @@ impl DeepAICodeAsyncTest {
     }
     pub async fn test_chat_reprobes_lane_on_426(&mut self) {
         let mut responses = vec![
-            (
-                426,
-                (),
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            ),
-            (
-                200,
-                HashMap::from([(
-                    "choices".to_string(),
-                    vec![serde_json::Value::Object(
+            {
+                let __t = ((
+                    426,
+                    { None },
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                (
+                    __t.0,
+                    {
+                        let _ = (__t.1);
+                        None
+                    },
+                    __t.2,
+                )
+            },
+            {
+                let __t = ((
+                    200,
+                    Some(serde_json::Value::Object(
                         vec![(
-                            ("message").to_string(),
-                            (serde_json::Value::Object(
-                                vec![(
-                                    ("content").to_string(),
-                                    serde_json::to_value(&("再試行OK")).unwrap(),
-                                )]
-                                .into_iter()
-                                .collect(),
-                            ))
-                            .clone(),
+                            ("choices").to_string(),
+                            serde_json::to_value(
+                                &(vec![serde_json::Value::Object(
+                                    vec![(
+                                        ("message").to_string(),
+                                        (serde_json::Value::Object(
+                                            vec![(
+                                                ("content").to_string(),
+                                                serde_json::to_value(&("再試行OK")).unwrap(),
+                                            )]
+                                            .into_iter()
+                                            .collect(),
+                                        ))
+                                        .clone(),
+                                    )]
+                                    .into_iter()
+                                    .collect(),
+                                )]),
+                            )
+                            .unwrap(),
                         )]
                         .into_iter()
                         .collect(),
-                    )],
-                )]),
-                serde_json::Value::Object(vec![].into_iter().collect()),
-            ),
+                    )),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                (__t.0, Some(__t.1), __t.2)
+            },
         ];
         let mut request = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut resolve = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");

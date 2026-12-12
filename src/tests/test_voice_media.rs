@@ -2130,11 +2130,8 @@ impl SharedAudioSourceTest {
     }
     pub fn test_eof_removes_only_ended_source_and_notifies_callback(&mut self) {
         let mut bus = SharedAudioSource();
-        let mut ending = FakeSource::new(vec![serde_json::to_value(&(pcm(500))).unwrap()]);
-        let mut continuing = FakeSource::new(vec![
-            serde_json::to_value(&(pcm(1000))).unwrap(),
-            serde_json::to_value(&(pcm(1000))).unwrap(),
-        ]);
+        let mut ending = FakeSource::new(vec![pcm(500)]);
+        let mut continuing = FakeSource::new(vec![pcm(1000), pcm(1000)]);
         let mut completed = vec![];
         bus.add("tts", ending, completed.append);
         bus.add("music", continuing);
@@ -2156,8 +2153,8 @@ impl SharedAudioSourceTest {
     pub fn test_removing_one_source_does_not_clean_other_layers(&mut self) {
         let mut bus = SharedAudioSource();
         let (mut music, mut tts) = (
-            FakeSource::new(vec![serde_json::to_value(&(pcm(1000))).unwrap()]),
-            FakeSource::new(vec![serde_json::to_value(&(pcm(500))).unwrap()]),
+            FakeSource::new(vec![pcm(1000)]),
+            FakeSource::new(vec![pcm(500)]),
         );
         bus.add("music", music);
         bus.add("tts", tts);
@@ -2177,11 +2174,8 @@ impl SharedAudioSourceTest {
     pub fn test_features_share_one_voice_client_player_and_mix_concurrently(&mut self) {
         let mut vc = FakeVoiceClient::new();
         let (mut music, mut tts) = (
-            FakeSource::new(vec![
-                serde_json::to_value(&(pcm(1000))).unwrap(),
-                serde_json::to_value(&(pcm(1000))).unwrap(),
-            ]),
-            FakeSource::new(vec![serde_json::to_value(&(pcm(1000))).unwrap()]),
+            FakeSource::new(vec![pcm(1000), pcm(1000)]),
+            FakeSource::new(vec![pcm(1000)]),
         );
         add_audio_source(vc, "music", music);
         add_audio_source(vc, "tts", tts);

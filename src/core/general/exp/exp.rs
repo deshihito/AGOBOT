@@ -321,7 +321,7 @@ pub fn main() {
         let mut EXP_FILE = std::path::PathBuf::from({
             let __v = (std::env::var(&"EXP_DATA_PATH").ok()).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 _REPO_ROOT.join("data").join("exp.json")
             }

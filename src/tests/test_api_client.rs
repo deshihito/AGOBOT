@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2032,13 +2030,27 @@ impl APIClientTest {
         self.client = APIClient::new(
             "http://127.0.0.1:8787/".to_string(),
             "test-secret".to_string(),
-            3,
+            serde_json::to_value(&(3)).unwrap(),
         );
         self.response = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.Mock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
-        self.response.json.return_value = HashMap::from([(
-            "data".to_string(),
-            vec![HashMap::from([("balance".to_string(), 10)])],
-        )]);
+        self.response.json.return_value = serde_json::Value::Object(
+            vec![(
+                ("data").to_string(),
+                serde_json::to_value(
+                    &(vec![serde_json::Value::Object(
+                        vec![(
+                            ("balance").to_string(),
+                            serde_json::to_value(&(10)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )]),
+                )
+                .unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
     }
     pub fn test_select_filters_and_range<__T0>(&mut self, __arg0: __T0) {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_select_filters_and_range` is unsupported (mock patching is not modelled)")
@@ -2059,11 +2071,24 @@ impl APIClientTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut client = create_client_from_env(HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787/"),
-            ("BOT_API_KEY".to_string(), "secret"),
-            ("BOT_API_TIMEOUT".to_string(), "4.5"),
-        ]));
+        let mut client = create_client_from_env(serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787/")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("secret")).unwrap(),
+                ),
+                (
+                    ("BOT_API_TIMEOUT").to_string(),
+                    serde_json::to_value(&("4.5")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

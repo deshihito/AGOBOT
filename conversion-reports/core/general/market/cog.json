@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 91,
- "full": 66,
+ "full": 67,
  "partial": 10,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.economy_image` has unresolved symbol(s): render_market_chart_png"
-  },
-  {
-   "src": "core/general/market/cog.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "core/general/market/cog.py:36:0",

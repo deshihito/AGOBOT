@@ -2112,7 +2112,7 @@ impl ChessAiTest {
     }
     pub fn test_each_difficulty_returns_a_legal_move(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (board, move) escape into enclosing scope (tests/test_chess_ai.py:21:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, board) escape into enclosing scope (tests/test_chess_ai.py:21:12)
         }
     }
     pub fn test_apply_move_does_not_mutate_original(&mut self) {

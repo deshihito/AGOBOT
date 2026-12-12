@@ -2,9 +2,9 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3016,
- "full": 2717,
- "partial": 107,
+ "total": 3005,
+ "full": 2730,
+ "partial": 87,
  "unsupported": [
   {
    "src": "tests/test_luna_ai.py:11:0",
@@ -13,22 +13,10 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_luna_ai.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
-  },
-  {
    "src": "tests/test_luna_ai.py:24:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `fake_message` has unannotated parameter(s): content, name, bot, webhook_id, channel_id, guild_id"
-  },
-  {
-   "src": "tests/test_luna_ai.py:102:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:103:15",
@@ -293,18 +281,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_called` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:496:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:496:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
   },
   {
    "src": "tests/test_luna_ai.py:497:8",
@@ -1197,18 +1173,6 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
-   "src": "tests/test_luna_ai.py:59:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:87:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_luna_ai.py:97:4",
    "node": "Assign",
    "rule": "py-class-var",
@@ -1227,52 +1191,16 @@
    "reason": "return type of `classify` inferred as `String`"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_luna_ai.py:102:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "tests/test_luna_ai.py:117:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_luna_ai.py:196:18",
@@ -1407,6 +1335,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_luna_ai.py:496:52",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "tests/test_luna_ai.py:496:22",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -1417,30 +1351,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_luna_ai.py:551:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:556:17",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:561:15",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:568:19",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_luna_ai.py:591:0",
@@ -1527,18 +1437,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_luna_ai.py:757:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:758:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_luna_ai.py:866:18",
    "node": "Call",
    "rule": "py-import-types",
@@ -1561,12 +1459,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1001:14",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_luna_ai.py:1074:0",
@@ -1669,30 +1561,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `fake_fetch` inferred as `Vec<Value>`"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1478:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1479:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1485:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_luna_ai.py:1496:16",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_luna_ai.py:1509:8",

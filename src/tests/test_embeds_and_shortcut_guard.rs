@@ -2071,7 +2071,7 @@ impl SharedEmbedFactoryTest {
         __errs
     }
     pub fn test_shared_we_defaults_to_white(&mut self) {
-        let mut embed = shared_we("説明");
+        let mut embed = shared_we(Some("説明".to_string()));
         __xlate_assert_eq(
             match &(embed.description) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
@@ -2128,12 +2128,12 @@ impl SharedEmbedFactoryTest {
             .parents[1 as usize];
         for rel in {
             let __t = ((
-                "core/vc/music/common.py",
-                "core/game/doubt/cog.py",
-                "core/vc/karaoke/entry.py",
-                "core/vc/rec/entry.py",
-                "core/vc/transcription/entry.py",
-                "core/vc/voicechanger/entry.py",
+                "core/vc/music/common.py".to_string(),
+                "core/game/doubt/cog.py".to_string(),
+                "core/vc/karaoke/entry.py".to_string(),
+                "core/vc/rec/entry.py".to_string(),
+                "core/vc/transcription/entry.py".to_string(),
+                "core/vc/voicechanger/entry.py".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2234,7 +2234,7 @@ impl MessageShortcutGuardTest {
         }
     }
     pub fn test_shortcut_roots_exclude_blocked_values(&mut self) {
-        let mut roots = crate::core::general::action_registry::build_shortcut_roots(None);
+        let mut roots = crate::core::general::action_registry::build_shortcut_roots({ None });
         let mut values = (roots
             .get("general")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "general")))

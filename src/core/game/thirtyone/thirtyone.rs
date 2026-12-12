@@ -177,7 +177,7 @@ impl ThirtyOneGame {
     }
     pub fn current(&mut self) -> Option<Value> {
         if self.finished {
-            return None;
+            return { None };
         }
         Some(self.alive[__pymod(self.turn_index, ((self.alive).len() as i64))])
     }

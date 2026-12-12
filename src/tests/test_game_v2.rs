@@ -4386,7 +4386,12 @@ impl GamePanelV2Test {
         __errs
     }
     pub fn test_panel_is_native_layout_view_with_container(&mut self) {
-        let mut panel = GamePanelView::new("タイトル".to_string(), "本文".to_string(), 600, None);
+        let mut panel = GamePanelView::new(
+            "タイトル".to_string(),
+            "本文".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
+        );
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
@@ -4404,7 +4409,12 @@ impl GamePanelV2Test {
         );
     }
     pub fn test_button_limits(&mut self) {
-        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), 600, None);
+        let mut panel = GamePanelView::new(
+            "t".to_string(),
+            "b".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
+        );
         let mut buttons = (0..5)
             .collect::<Vec<i64>>()
             .iter()
@@ -4505,7 +4515,7 @@ impl BoardImageTest {
         );
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (render_gauge(None, None, 10, "".to_string(), "".to_string())
+                (render_gauge({ None }, { None }, 10, "".to_string(), "".to_string())
                     .starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
             ),
             self.__base.long_message,
@@ -4680,7 +4690,13 @@ impl Round4RegistrationTest {
     pub fn test_ranked_games_known(&mut self) {
         // project import `core.game.hub` resolved via crate::
         for game in {
-            let __t = (("insider", "hoshi", "liequiz", "gauge", "ruins"));
+            let __t = ((
+                "insider".to_string(),
+                "hoshi".to_string(),
+                "liequiz".to_string(),
+                "gauge".to_string(),
+                "ruins".to_string(),
+            ));
             vec![
                 __t.0.clone(),
                 __t.1.clone(),

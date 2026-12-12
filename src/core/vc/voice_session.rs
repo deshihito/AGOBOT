@@ -314,67 +314,67 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
                 "music".to_string(),
                 (
                     "音楽再生".to_string(),
-                    "/vc の音楽操作パネルから停止".to_string(),
+                    ("/vc の音楽操作パネルから停止").to_string(),
                 ),
             ),
             (
                 "record".to_string(),
-                ("録音".to_string(), "/vc のパネルから録音停止".to_string()),
+                ("録音".to_string(), ("/vc のパネルから録音停止").to_string()),
             ),
             (
                 "echo".to_string(),
                 (
                     "やまびこ".to_string(),
-                    "/vc のパネルからやまびこ停止".to_string(),
+                    ("/vc のパネルからやまびこ停止").to_string(),
                 ),
             ),
             (
                 "transcribe".to_string(),
                 (
                     "文字起こし".to_string(),
-                    "/vc のパネルから文字起こし停止".to_string(),
+                    ("/vc のパネルから文字起こし停止").to_string(),
                 ),
             ),
             (
                 "tts".to_string(),
                 (
                     "読み上げ".to_string(),
-                    "/vc のパネルから読み上げ停止".to_string(),
+                    ("/vc のパネルから読み上げ停止").to_string(),
                 ),
             ),
             (
                 "karaoke".to_string(),
                 (
                     "カラオケ".to_string(),
-                    "/vc のパネルからカラオケ停止".to_string(),
+                    ("/vc のパネルからカラオケ停止").to_string(),
                 ),
             ),
             (
                 "changer".to_string(),
                 (
                     "ボイスチェンジャー".to_string(),
-                    "/vc のパネルからボイスチェンジャー停止".to_string(),
+                    ("/vc のパネルからボイスチェンジャー停止").to_string(),
                 ),
             ),
             (
                 "match".to_string(),
                 (
                     "ランダム通話".to_string(),
-                    "/vc のパネルからランダム通話退出".to_string(),
+                    ("/vc のパネルからランダム通話退出").to_string(),
                 ),
             ),
             (
                 "global".to_string(),
                 (
                     "グローバルVC".to_string(),
-                    "/vc のパネルからグローバルVC退出".to_string(),
+                    ("/vc のパネルからグローバルVC退出").to_string(),
                 ),
             ),
             (
                 "radio".to_string(),
                 (
                     "ラジオ".to_string(),
-                    "/vc のラジオパネルから停止".to_string(),
+                    ("/vc のラジオパネルから停止").to_string(),
                 ),
             ),
         ])
@@ -383,14 +383,14 @@ pub fn __data_FEATURES() -> &'static HashMap<String, (String, String)> {
 
 pub fn __data_DEFAULT_NOTICES() -> &'static HashMap<String, Option<String>> {
     static DATA: std::sync::OnceLock<HashMap<String, Option<String>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| HashMap::from([("stop".to_string(), None), ("time_limit".to_string(), None), ("idle".to_string(), "ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。"), ("disconnected".to_string(), "ボイスチャンネルから切断されたため、{label}を終了しました。"), ("takeover".to_string(), "{by} さんが{by_label}を始めたため、{label}を終了しました。"), ("leave".to_string(), "{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。")]))
+    DATA.get_or_init(|| HashMap::from([("stop".to_string(), { None }), ("time_limit".to_string(), { None }), ("idle".to_string(), Some("ボイスチャンネルに誰もいない状態が{minutes}分続いたため、{label}を終了して退出しました。".to_string())), ("disconnected".to_string(), Some("ボイスチャンネルから切断されたため、{label}を終了しました。".to_string())), ("takeover".to_string(), Some(("{by} さんが{by_label}を始めたため、{label}を終了しました。").to_string())), ("leave".to_string(), Some(("{by} さんが `/vc` で退出操作を実行したため、{label}を終了しました。").to_string()))]))
 }
 
 pub fn feature_label(feature: String) -> String {
     (__data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or((feature, "")))
+        .unwrap_or((feature, "".to_string())))
     .0
 }
 
@@ -398,7 +398,7 @@ pub fn stop_hint(feature: String) -> String {
     (__data_FEATURES()
         .get(&feature)
         .cloned()
-        .unwrap_or(("", "/vc のパネルからVC退出")))
+        .unwrap_or(("".to_string(), ("/vc のパネルからVC退出").to_string())))
     .1
 }
 

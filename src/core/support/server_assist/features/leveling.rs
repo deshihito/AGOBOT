@@ -2527,7 +2527,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/leveling.py:13:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/leveling.py:13:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -2559,11 +2560,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2607,7 +2606,10 @@ pub fn _reward_for_level(rewards: HashMap<String, i64>, level: i64) -> Option<i6
             let (mut chosen, mut chosen_level) = (role_id, value);
         }
     }
-    Some(chosen)
+    {
+        let _ = (chosen);
+        None
+    }
 }
 
 pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &Value) {
@@ -2615,7 +2617,7 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
         {
             let __v = (__get(&current, "role_rewards")).clone();
             if __truthy(&__v) {
-                __v
+                (__v).clone()
             } else {
                 serde_json::Value::Object(vec![].into_iter().collect())
             }
@@ -2692,13 +2694,13 @@ pub async fn _grant_reward(guild: &Value, member: &Value, level: i64, current: &
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     }
-    .contains(&role)
+    .contains(&(role))
     {
         return;
     }
@@ -2717,14 +2719,14 @@ pub async fn handle_level_rewards(
     }
     let mut current = settings(guild.id);
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) {
         return;
     }
-    (_grant_reward(guild, member, new_level, &current)).await;
+    (_grant_reward(guild, member, new_level, &(current))).await;
 }
 
 pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
@@ -2734,7 +2736,7 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
         if !__v.is_empty() {
             __v
         } else {
-            ""
+            "".to_string()
         }
     }) {
         token = token.trim().to_string();
@@ -2747,7 +2749,10 @@ pub fn _parse_rewards(value: String) -> HashMap<String, i64> {
             if token.contains(":") {
                 ":"
             } else {
-                ()
+                {
+                    let _ = (());
+                    None
+                }
             }
         };
         if separator.is_none() {

@@ -693,6 +693,6 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
 
 pub const MAX_PLAYERS: i64 = 4;
 
-// UNIMPLEMENTED: class TrpgSession: field `thread_id` has no usable type annotation (from the __init__ parameter) (core/game/trpg/session.py:17:0)
+// UNIMPLEMENTED: class TrpgSession: field `pack_id` has no usable type annotation (from the __init__ parameter) (core/game/trpg/session.py:17:0)
 
 fn main() {}

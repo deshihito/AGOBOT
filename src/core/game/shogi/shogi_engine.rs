@@ -174,7 +174,7 @@ impl Piece {
     }
     // UNIMPLEMENTED: return type of `__str__` cannot be determined uniquely from its return statements (core/game/shogi/shogi_engine.py:44:4)
     pub fn is_promotable(&self) -> bool {
-        !(PieceType::GOLD, PieceType::KING).contains(&self.r#type)
+        !(PieceType::GOLD.to_string(), PieceType::KING.to_string()).contains(&self.r#type)
     }
 }
 
@@ -299,33 +299,38 @@ impl ShogiGame {
         } else {
             (6..9).collect::<Vec<i64>>()
         };
-        zone.contains(&from_rank) || zone.contains(&to_rank)
+        zone.contains(&(from_rank)) || zone.contains(&(to_rank))
     }
     pub fn is_nifu(&mut self, color: Color, file: i64) -> bool {
         for r in 0..9 {
             let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), file as i64);
-            if {
+            if ({
                 let __v = (p).clone();
-                if __v {
+                if false {
                     {
                         let __v = (p.color == color).clone();
                         if __v {
                             {
                                 let __v = (p.r#type == PieceType::PAWN).clone();
                                 if __v {
-                                    !(p.promoted)
+                                    Some(!(p.promoted))
                                 } else {
-                                    __v
+                                    Some(__v)
                                 }
                             }
                         } else {
-                            __v
+                            Some(__v)
                         }
                     }
                 } else {
-                    __v
+                    {
+                        let _ = (__v);
+                        None
+                    }
                 }
-            } {
+            })
+            .is_some()
+            {
                 return true;
             }
         }
@@ -382,14 +387,14 @@ impl ShogiGame {
             )
     }
     pub fn has_legal_move(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
-        color = {
+        color = Some({
             let __v = (color).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 self.turn
             }
-        };
+        });
         let mut original_turn = self.turn;
         self.turn = color;
         {
@@ -402,7 +407,11 @@ impl ShogiGame {
                         for f in 0..9 {
                             let mut piece =
                                 __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
-                            if !(piece) || piece.color != color {
+                            if !({
+                                let _ = (piece);
+                                false
+                            }) || piece.color != color
+                            {
                                 continue;
                             }
                             for dest in self._generate_moves(r, f) {
@@ -450,15 +459,15 @@ impl ShogiGame {
         unreachable!();
     }
     pub fn is_checkmate(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
-        color = {
+        color = Some({
             let __v = (color).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
                 self.turn
             }
-        };
-        self.is_in_check(color) && !(self.has_legal_move(color, validate_uchifuzume))
+        });
+        self.is_in_check((color).unwrap()) && !(self.has_legal_move(color, validate_uchifuzume))
     }
     pub fn legal_destinations<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `legal_destinations` return type annotation has no Rust equivalent")

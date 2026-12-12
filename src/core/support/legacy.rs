@@ -166,11 +166,11 @@ impl Responder {
     }
     pub fn guild_id(&mut self) -> Option<i64> {
         let mut guild = self.guild();
-        Some(if guild.is_some() {
+        if guild.is_some() {
             guild.id
         } else {
             getattr(self.source, "guild_id", ())
-        })
+        }
     }
     pub fn user(&mut self) {
         if self.is_interaction {

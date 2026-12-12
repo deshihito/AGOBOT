@@ -2359,7 +2359,16 @@ impl TransportSkipTest {
         let mut store = __XlateNamespace::new(vec![(
             "get".to_string(),
             serde_json::to_value(
-                &(|guild_id, section| HashMap::from([("locale".to_string(), "en")])),
+                &(|guild_id, section| {
+                    serde_json::Value::Object(
+                        vec![(
+                            ("locale").to_string(),
+                            serde_json::to_value(&("en")).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )
+                }),
             )
             .unwrap(),
         )]);
@@ -2397,7 +2406,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

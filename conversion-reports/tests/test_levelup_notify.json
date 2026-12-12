@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 518,
- "full": 416,
- "partial": 41,
+ "full": 423,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_levelup_notify.py:17:0",
@@ -405,18 +405,6 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
-   "src": "tests/test_levelup_notify.py:97:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:99:46",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_levelup_notify.py:132:27",
    "node": "DictLit",
    "rule": "py-dict",
@@ -429,37 +417,13 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_levelup_notify.py:142:38",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:150:42",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_levelup_notify.py:158:27",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_levelup_notify.py:160:42",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
    "src": "tests/test_levelup_notify.py:168:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:170:42",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
@@ -517,12 +481,6 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:275:27",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

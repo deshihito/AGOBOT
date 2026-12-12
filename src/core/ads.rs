@@ -509,8 +509,8 @@ pub fn _get_kv(namespace: String) -> Value {
     if __global__kv_factory().lock().unwrap().clone().is_some() {
         return _kv_factory(namespace);
     }
-    // UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/ads.py:93:4)
-    KVStore(namespace)
+    use crate::core::support::storage::KVStore;
+    todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
 }
 
 // UNIMPLEMENTED: function `set_kv_factory` has unannotated parameter(s): factory (core/ads.py:98:0)
@@ -542,9 +542,9 @@ pub fn partner_creatives_from_records(
         guild_id = if guild_id.is_some() {
             __str_of(&guild_id)
         } else {
-            ""
+            "".to_string()
         };
-        if !(guild_id) || !registry_guild_ids.contains(&guild_id) {
+        if !(__truthy(&(guild_id))) || !registry_guild_ids.contains(&guild_id) {
             continue;
         }
         let mut text = __get(&record, "text");
@@ -557,20 +557,22 @@ pub fn partner_creatives_from_records(
         }
         let mut name = __get(&record, "guild_name");
         result.push(Creative::new(
-            if {
-                let __v = (name.is_string()).clone();
-                if __v {
-                    name
-                } else {
-                    __v
-                }
-            } {
+            if __truthy(
+                &({
+                    let __v = (name.is_string()).clone();
+                    if __v {
+                        (name).clone()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            ) {
                 __str_of(&name)
             } else {
-                "パートナー"
+                "パートナー".to_string()
             },
-            __str_of(&text),
-            __str_of(&url),
+            text,
+            url,
         ));
     }
     result
@@ -631,7 +633,7 @@ pub fn _schedule_refresh() {
 
 pub fn _pick_house() -> Option<Creative> {
     if !(!(CREATIVES).is_empty()) {
-        return None;
+        return { None };
     }
     Some(__xlate_index(
         &CREATIVES,
@@ -662,9 +664,12 @@ pub fn pick_creative() -> Option<Creative> {
 
 pub fn ad_field(creative: Option<Creative>) -> Option<(String, String)> {
     if creative.is_none() {
-        return None;
+        return { None };
     }
-    Some((FIELD_NAME, format!("[{}]({})", creative.text, creative.url)))
+    Some((
+        FIELD_NAME.to_string(),
+        format!("[{}]({})", creative.text, creative.url),
+    ))
 }
 
 pub fn next_ad_field() -> Option<(String, String)> {
@@ -676,13 +681,13 @@ pub fn main() {
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut CREATIVES: Vec<Creative> = vec![
             Creative::new(
-                "サーバー連携 募集中".to_string(),
-                "サーバー連携 募集中 — あなたのサーバーもこの広告枠に掲載できます".to_string(),
+                ("サーバー連携 募集中").to_string(),
+                ("サーバー連携 募集中 — あなたのサーバーもこの広告枠に掲載できます").to_string(),
                 "https://agobot.app/dashboard/ads".to_string(),
             ),
             Creative::new(
-                "AGO BOT 公式サイト".to_string(),
-                "AGO BOT 公式サイト — 全機能の解説と導入はこちら".to_string(),
+                ("AGO BOT 公式サイト").to_string(),
+                ("AGO BOT 公式サイト — 全機能の解説と導入はこちら").to_string(),
                 "https://agobot.app".to_string(),
             ),
         ];

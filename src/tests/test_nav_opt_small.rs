@@ -2077,11 +2077,31 @@ impl VoiceGuidanceTest {
     }
     pub fn test_no_voice_panel_guidance(&mut self) {
         for path in (
-            ("core", "vc", "rec", "entry.py"),
-            ("core", "vc", "voicechanger", "entry.py"),
-            ("core", "vc", "karaoke", "entry.py"),
-            ("core", "vc", "transcription", "entry.py"),
-            ("core", "vc", "hub.py"),
+            (
+                "core".to_string(),
+                "vc".to_string(),
+                "rec".to_string(),
+                "entry.py".to_string(),
+            ),
+            (
+                "core".to_string(),
+                "vc".to_string(),
+                "voicechanger".to_string(),
+                "entry.py".to_string(),
+            ),
+            (
+                "core".to_string(),
+                "vc".to_string(),
+                "karaoke".to_string(),
+                "entry.py".to_string(),
+            ),
+            (
+                "core".to_string(),
+                "vc".to_string(),
+                "transcription".to_string(),
+                "entry.py".to_string(),
+            ),
+            ("core".to_string(), "vc".to_string(), "hub.py".to_string()),
         )
             .into_iter()
         {
@@ -2304,9 +2324,9 @@ impl ContextMenuNameTest {
     }
     pub fn test_japanese_names(&mut self) {
         let mut src = read(vec![
-            serde_json::to_value(&("core")).unwrap(),
-            serde_json::to_value(&("general")).unwrap(),
-            serde_json::to_value(&("entry.py")).unwrap(),
+            serde_json::Value::String(("core").to_string()),
+            serde_json::Value::String(("general").to_string()),
+            serde_json::Value::String(("entry.py").to_string()),
         ]);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 721,
- "full": 629,
+ "full": 630,
  "partial": 18,
  "unsupported": [
   {
@@ -379,12 +379,6 @@
    "reason": "`asyncio.Queue()` requires an async runtime (tokio/async-std) and is unsupported"
   },
   {
-   "src": "tests/test_music_autoplay.py:306:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
-  },
-  {
    "src": "tests/test_music_autoplay.py:310:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -537,10 +531,10 @@
    "reason": "return type of `_state` inferred as `Value`"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_music_autoplay.py:306:8",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   }
  ],
  "llm_filled": 0,

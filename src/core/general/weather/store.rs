@@ -11,6 +11,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -257,7 +262,7 @@ impl WeatherUserStore {
             path = {
                 let __v = (std::env::var(&"WEATHER_DATA_PATH").ok()).clone();
                 if __v.is_some() {
-                    __v
+                    __v.unwrap()
                 } else {
                     _DEFAULT_PATH
                 }
@@ -269,7 +274,7 @@ impl WeatherUserStore {
         __this
     }
     pub fn _load(&mut self) -> HashMap<String, String> {
-        let mut raw = crate::core::support::data_paths::read_json(&self._path);
+        let mut raw = crate::core::support::data_paths::read_json(&(self._path));
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
         {
@@ -277,10 +282,12 @@ impl WeatherUserStore {
                 .as_object()
                 .unwrap()
                 .iter()
-                .into_iter()
+                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                .collect::<Vec<(String, serde_json::Value)>>()
+                .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    Some((format!("{}", k), format!("{}", v)))
+                    Some((format!("{}", k), __str_of(&v)))
                 })
                 .collect::<std::collections::HashMap<_, _>>();
         }

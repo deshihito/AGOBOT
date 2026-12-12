@@ -21,6 +21,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2621,7 +2626,8 @@ pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
 pub use crate::core::support::server_assist::ui::AssistChannelSelect;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/autoreact.py:14:0)
+pub use crate::core::support::server_assist::ui::AssistToggleButton;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): required_field (core/support/server_assist/features/autoreact.py:14:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 
@@ -2677,7 +2683,7 @@ pub fn settings(guild_id: i64) -> Value {
             }
             __items.into_iter()
         } {
-            if (emoji.is_string()) && emoji.strip() && !cleaned.contains(&emoji) {
+            if (emoji.is_string()) && emoji.strip() && !cleaned.contains(&(emoji)) {
                 cleaned.push(emoji.strip());
             }
         }
@@ -2687,11 +2693,9 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("enabled").to_string(),
                 serde_json::to_value(
-                    &(__truthy(&__get_or(
-                        &raw,
-                        "enabled",
-                        serde_json::to_value(&(false)).unwrap(),
-                    ))),
+                    &(__truthy(
+                        &(__get_or(&raw, "enabled", serde_json::to_value(&(false)).unwrap())),
+                    )),
                 )
                 .unwrap(),
             ),
@@ -2714,23 +2718,25 @@ pub fn settings(guild_id: i64) -> Value {
 
 pub fn parse_emojis(value: &Value) -> Vec<String> {
     let mut result: Vec<String> = vec![];
-    for token in __data__SPLIT().split(&format!("{}", {
+    for token in __data__SPLIT().split(&__str_of(&{
         let __v = (value).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            ""
+            serde_json::Value::String(("").to_string())
         }
     })) {
         token = token.trim().to_string();
-        if {
-            let __v = (token).clone();
-            if !__v.is_empty() {
-                !result.contains(&token)
-            } else {
-                __v
-            }
-        } {
+        if __truthy(
+            &({
+                let __v = (token).clone();
+                if !__v.is_empty() {
+                    serde_json::to_value(&(!result.contains(&(token)))).unwrap()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             result.push(__xlate_slice_str(&token, None, Some(100 as i64), None));
         }
     }
@@ -2783,20 +2789,20 @@ pub async fn on_message(cog: &Value, message: &Value) {
         0
     });
     if !(__truthy(
-        &(current)
+        &((current)
             .get("enabled")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
-            .clone(),
+            .clone()),
     )) || (current)
         .get("channel_id")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
         .clone()
         .is_none()
         || !(__truthy(
-            &(current)
+            &((current)
                 .get("emojis")
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "emojis")))
-                .clone(),
+                .clone()),
         ))
     {
         return;

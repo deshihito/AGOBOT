@@ -2597,7 +2597,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_autoreact.py:19:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::discover_features;
 
@@ -2716,7 +2716,7 @@ impl FakeMessage {
         __this.id = message_id;
         __this.guild = Some(guild);
         __this.channel =
-            Some(serde_json::to_value(&(__truthy(&channel) || guild.channel)).unwrap());
+            Some(serde_json::to_value(&(__truthy(&(channel)) || guild.channel)).unwrap());
         __this.author = Some(
             serde_json::to_value(
                 &({
@@ -2750,7 +2750,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

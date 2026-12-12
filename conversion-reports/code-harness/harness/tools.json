@@ -2,16 +2,10 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 1147,
- "full": 1015,
- "partial": 60,
+ "total": 1140,
+ "full": 1016,
+ "partial": 67,
  "unsupported": [
-  {
-   "src": "code-harness/harness/tools.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `html` has no Rust mapping"
-  },
   {
    "src": "code-harness/harness/tools.py:15:0",
    "node": "Import",
@@ -137,30 +131,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pull_request` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:225:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:225:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:226:50",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:226:81",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:227:8",
@@ -343,76 +313,16 @@
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "code-harness/harness/tools.py:389:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/tools.py:389:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `decode` has no rule"
-  },
-  {
    "src": "code-harness/harness/tools.py:400:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `feed` has no rule"
   },
   {
-   "src": "code-harness/harness/tools.py:403:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `html.unescape` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:403:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:405:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `html.unescape` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:405:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
    "src": "code-harness/harness/tools.py:412:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `feed` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:415:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `html.unescape` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:415:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:417:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `html.unescape` has no rule"
-  },
-  {
-   "src": "code-harness/harness/tools.py:417:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "code-harness/harness/tools.py:421:0",
@@ -440,6 +350,12 @@
   }
  ],
  "partial_notes": [
+  {
+   "src": "code-harness/harness/tools.py:14:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `html` mapped to Rust std/crate equivalent"
+  },
   {
    "src": "code-harness/harness/tools.py:16:0",
    "node": "Import",
@@ -603,6 +519,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "code-harness/harness/tools.py:225:32",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
    "src": "code-harness/harness/tools.py:225:14",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -633,16 +555,46 @@
    "reason": "invalid base64 input is not rejected like CPython"
   },
   {
+   "src": "code-harness/harness/tools.py:389:19",
+   "node": "MethodCall",
+   "rule": "py-bytes-method",
+   "reason": "invalid-sequence grouping for errors='replace' may differ from CPython"
+  },
+  {
    "src": "code-harness/harness/tools.py:403:11",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "code-harness/harness/tools.py:403:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "html.unescape covers numeric references and common named entities; rare HTML5 names are left as-is"
+  },
+  {
+   "src": "code-harness/harness/tools.py:405:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "html.unescape covers numeric references and common named entities; rare HTML5 names are left as-is"
+  },
+  {
    "src": "code-harness/harness/tools.py:415:11",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "code-harness/harness/tools.py:415:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "html.unescape covers numeric references and common named entities; rare HTML5 names are left as-is"
+  },
+  {
+   "src": "code-harness/harness/tools.py:417:24",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "html.unescape covers numeric references and common named entities; rare HTML5 names are left as-is"
   },
   {
    "src": "code-harness/harness/tools.py:504:12",

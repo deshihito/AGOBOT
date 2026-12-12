@@ -5,8 +5,6 @@
 //! - guard の分離（制限通知を送って止める・既定では何もしない）
 //! Discord には接続しない。
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2125,92 +2123,94 @@ impl SettingsTest {
         );
     }
     pub fn test_normalize_drops_self_and_broken_values(&mut self) {
-        let mut cleaned = normalize_settings(&serde_json::Value::Object(
-            vec![
-                (
-                    ("mode").to_string(),
-                    serde_json::to_value(&("weird")).unwrap(),
-                ),
-                (
-                    ("actions").to_string(),
-                    serde_json::to_value(
-                        &(vec![
-                            serde_json::to_value(&("support:bot_fixer")).unwrap(),
-                            serde_json::to_value(&("general:pay")).unwrap(),
-                            serde_json::to_value(&("general:pay")).unwrap(),
-                            serde_json::to_value(&(12)).unwrap(),
-                        ]),
-                    )
-                    .unwrap(),
-                ),
-                (
-                    ("rates").to_string(),
-                    (serde_json::Value::Object(
-                        vec![
-                            (
-                                ("support:bot_fixer").to_string(),
-                                (serde_json::Value::Object(
-                                    vec![
-                                        (
-                                            ("count").to_string(),
-                                            serde_json::to_value(&(1)).unwrap(),
-                                        ),
-                                        (
-                                            ("window_seconds").to_string(),
-                                            serde_json::to_value(&(60)).unwrap(),
-                                        ),
-                                    ]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                            (
-                                ("general:pay").to_string(),
-                                (serde_json::Value::Object(
-                                    vec![
-                                        (
-                                            ("count").to_string(),
-                                            serde_json::to_value(&(0)).unwrap(),
-                                        ),
-                                        (
-                                            ("window_seconds").to_string(),
-                                            serde_json::to_value(&(60)).unwrap(),
-                                        ),
-                                    ]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                            (
-                                ("vc:join").to_string(),
-                                (serde_json::Value::Object(
-                                    vec![
-                                        (
-                                            ("count").to_string(),
-                                            serde_json::to_value(&(2)).unwrap(),
-                                        ),
-                                        (
-                                            ("window_seconds").to_string(),
-                                            serde_json::to_value(&(120)).unwrap(),
-                                        ),
-                                    ]
-                                    .into_iter()
-                                    .collect(),
-                                ))
-                                .clone(),
-                            ),
-                        ]
-                        .into_iter()
-                        .collect(),
-                    ))
-                    .clone(),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        ));
+        let mut cleaned = normalize_settings(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("mode").to_string(),
+                        serde_json::to_value(&("weird")).unwrap(),
+                    ),
+                    (
+                        ("actions").to_string(),
+                        serde_json::to_value(
+                            &(vec![
+                                serde_json::Value::String(("support:bot_fixer").to_string()),
+                                serde_json::Value::String(("general:pay").to_string()),
+                                serde_json::Value::String(("general:pay").to_string()),
+                                serde_json::to_value(&(12)).unwrap(),
+                            ]),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("rates").to_string(),
+                        (serde_json::Value::Object(
+                            vec![
+                                (
+                                    ("support:bot_fixer").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("count").to_string(),
+                                                serde_json::to_value(&(1)).unwrap(),
+                                            ),
+                                            (
+                                                ("window_seconds").to_string(),
+                                                serde_json::to_value(&(60)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                                (
+                                    ("general:pay").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("count").to_string(),
+                                                serde_json::to_value(&(0)).unwrap(),
+                                            ),
+                                            (
+                                                ("window_seconds").to_string(),
+                                                serde_json::to_value(&(60)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                                (
+                                    ("vc:join").to_string(),
+                                    (serde_json::Value::Object(
+                                        vec![
+                                            (
+                                                ("count").to_string(),
+                                                serde_json::to_value(&(2)).unwrap(),
+                                            ),
+                                            (
+                                                ("window_seconds").to_string(),
+                                                serde_json::to_value(&(120)).unwrap(),
+                                            ),
+                                        ]
+                                        .into_iter()
+                                        .collect(),
+                                    ))
+                                    .clone(),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        ))
+                        .clone(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((cleaned)
@@ -2311,8 +2311,10 @@ impl ModeTest {
                 ),
                 (
                     ("actions").to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
-                        .unwrap(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::String(("general:pay").to_string())]),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("rates").to_string(),
@@ -2323,12 +2325,12 @@ impl ModeTest {
             .collect(),
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            __XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((mode_blocks(&s, "general:status".to_string()))),
+            __XlatePyVal::Bool((mode_blocks(&(s), "general:status".to_string()))),
             self.__base.long_message,
             None,
         );
@@ -2343,7 +2345,7 @@ impl ModeTest {
                 (
                     ("actions").to_string(),
                     serde_json::to_value(
-                        &(vec![serde_json::to_value(&("general:status")).unwrap()]),
+                        &(vec![serde_json::Value::String(("general:status").to_string())]),
                     )
                     .unwrap(),
                 ),
@@ -2356,12 +2358,12 @@ impl ModeTest {
             .collect(),
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((mode_blocks(&s, "general:status".to_string()))),
+            __XlatePyVal::Bool((mode_blocks(&(s), "general:status".to_string()))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            __XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))),
             self.__base.long_message,
             None,
         );
@@ -2375,8 +2377,10 @@ impl ModeTest {
                 ),
                 (
                     ("actions").to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
-                        .unwrap(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::String(("general:pay").to_string())]),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("rates").to_string(),
@@ -2387,14 +2391,14 @@ impl ModeTest {
             .collect(),
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((mode_blocks(&s, "general:pay".to_string()))),
+            __XlatePyVal::Bool((mode_blocks(&(s), "general:pay".to_string()))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_self_action_never_blocked(&mut self) {
         for mode in {
-            let __t = (("deny", "allow"));
+            let __t = (("deny".to_string(), "allow".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut s = serde_json::Value::Object(
@@ -2413,7 +2417,7 @@ impl ModeTest {
                 .collect(),
             );
             __xlate_assert_false(
-                __XlatePyVal::Bool((mode_blocks(&s, "support:bot_fixer".to_string()))),
+                __XlatePyVal::Bool((mode_blocks(&(s), "support:bot_fixer".to_string()))),
                 self.__base.long_message,
                 None,
             );
@@ -2507,23 +2511,23 @@ impl CheckTest {
         );
         let mut counter = RateCounter::new(|| 100.0);
         let mut verdict = check(
-            &s,
+            &(s),
             "general:pay".to_string(),
             1,
             2,
             true,
             Some(counter),
-            None,
+            { None },
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         verdict = check(
-            &s,
+            &(s),
             "general:pay".to_string(),
             1,
             2,
             false,
             Some(counter),
-            None,
+            { None },
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -2603,7 +2607,7 @@ impl CheckTest {
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut verdict = check(&s, "general:status".to_string());
+        let mut verdict = check(&(s), "general:status".to_string());
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2665,8 +2669,10 @@ impl CheckTest {
                 ),
                 (
                     ("actions").to_string(),
-                    serde_json::to_value(&(vec![serde_json::to_value(&("general:pay")).unwrap()]))
-                        .unwrap(),
+                    serde_json::to_value(
+                        &(vec![serde_json::Value::String(("general:pay").to_string())]),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("rates").to_string(),
@@ -2697,7 +2703,7 @@ impl CheckTest {
         );
         let mut counter = RateCounter::new(|| 0.0);
         let mut verdict = check(
-            &s,
+            &(s),
             "general:pay".to_string(),
             1,
             2,
@@ -2908,7 +2914,7 @@ impl GuardTest {
         crate::core::support::guild_settings::set_store(self.store);
     }
     pub async fn asyncTearDown(&mut self) {
-        crate::core::support::guild_settings::set_store(None);
+        crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn test_default_allows_without_message(&mut self) {
         let mut interaction = FakeInteraction::new(42, serde_json::Value::Null);
@@ -3137,7 +3143,7 @@ impl GuardMessageTest {
         crate::core::support::guild_settings::set_store(self.store);
     }
     pub async fn asyncTearDown(&mut self) {
-        crate::core::support::guild_settings::set_store(None);
+        crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn test_default_allows(&mut self) {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -3394,16 +3400,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

@@ -3,8 +3,6 @@
 //! テーマは render_levelup_card (cogs/general.py) の配色パレット。
 //! ユーザー設定は ai_preferences と同じ KVStore 方式で永続化する。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
@@ -145,7 +143,7 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
 
 // typing import (Any) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/general/exp/levelup_card.py:10:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_THEMES() -> &'static Value {
     static DATA: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -162,27 +160,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((255, 255, 255))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(255)).unwrap(),
+                                        serde_json::to_value(&(255)).unwrap(),
+                                        serde_json::to_value(&(255)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((44, 52, 74))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(44)).unwrap(),
+                                        serde_json::to_value(&(52)).unwrap(),
+                                        serde_json::to_value(&(74)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((150, 156, 170))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(150)).unwrap(),
+                                        serde_json::to_value(&(156)).unwrap(),
+                                        serde_json::to_value(&(170)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((228, 232, 240))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(228)).unwrap(),
+                                        serde_json::to_value(&(232)).unwrap(),
+                                        serde_json::to_value(&(240)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((59, 91, 255))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(59)).unwrap(),
+                                        serde_json::to_value(&(91)).unwrap(),
+                                        serde_json::to_value(&(255)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((127, 178, 201))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(127)).unwrap(),
+                                        serde_json::to_value(&(178)).unwrap(),
+                                        serde_json::to_value(&(201)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -200,27 +240,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((233, 240, 255))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(233)).unwrap(),
+                                        serde_json::to_value(&(240)).unwrap(),
+                                        serde_json::to_value(&(255)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((35, 48, 84))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(35)).unwrap(),
+                                        serde_json::to_value(&(48)).unwrap(),
+                                        serde_json::to_value(&(84)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((120, 134, 168))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(120)).unwrap(),
+                                        serde_json::to_value(&(134)).unwrap(),
+                                        serde_json::to_value(&(168)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((203, 219, 250))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(203)).unwrap(),
+                                        serde_json::to_value(&(219)).unwrap(),
+                                        serde_json::to_value(&(250)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((37, 99, 235))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(37)).unwrap(),
+                                        serde_json::to_value(&(99)).unwrap(),
+                                        serde_json::to_value(&(235)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((96, 165, 250))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(96)).unwrap(),
+                                        serde_json::to_value(&(165)).unwrap(),
+                                        serde_json::to_value(&(250)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -238,27 +320,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((255, 241, 246))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(255)).unwrap(),
+                                        serde_json::to_value(&(241)).unwrap(),
+                                        serde_json::to_value(&(246)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((84, 40, 62))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(84)).unwrap(),
+                                        serde_json::to_value(&(40)).unwrap(),
+                                        serde_json::to_value(&(62)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((178, 130, 152))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(178)).unwrap(),
+                                        serde_json::to_value(&(130)).unwrap(),
+                                        serde_json::to_value(&(152)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((251, 207, 232))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(251)).unwrap(),
+                                        serde_json::to_value(&(207)).unwrap(),
+                                        serde_json::to_value(&(232)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((236, 72, 153))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(236)).unwrap(),
+                                        serde_json::to_value(&(72)).unwrap(),
+                                        serde_json::to_value(&(153)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((249, 168, 212))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(249)).unwrap(),
+                                        serde_json::to_value(&(168)).unwrap(),
+                                        serde_json::to_value(&(212)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -276,27 +400,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((238, 250, 242))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(238)).unwrap(),
+                                        serde_json::to_value(&(250)).unwrap(),
+                                        serde_json::to_value(&(242)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((36, 64, 48))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(36)).unwrap(),
+                                        serde_json::to_value(&(64)).unwrap(),
+                                        serde_json::to_value(&(48)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((128, 160, 140))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(128)).unwrap(),
+                                        serde_json::to_value(&(160)).unwrap(),
+                                        serde_json::to_value(&(140)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((204, 238, 216))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(204)).unwrap(),
+                                        serde_json::to_value(&(238)).unwrap(),
+                                        serde_json::to_value(&(216)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((22, 163, 74))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(22)).unwrap(),
+                                        serde_json::to_value(&(163)).unwrap(),
+                                        serde_json::to_value(&(74)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((134, 239, 172))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(134)).unwrap(),
+                                        serde_json::to_value(&(239)).unwrap(),
+                                        serde_json::to_value(&(172)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -314,27 +480,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((255, 246, 232))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(255)).unwrap(),
+                                        serde_json::to_value(&(246)).unwrap(),
+                                        serde_json::to_value(&(232)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((84, 52, 32))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(84)).unwrap(),
+                                        serde_json::to_value(&(52)).unwrap(),
+                                        serde_json::to_value(&(32)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((176, 142, 110))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(176)).unwrap(),
+                                        serde_json::to_value(&(142)).unwrap(),
+                                        serde_json::to_value(&(110)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((250, 224, 186))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(250)).unwrap(),
+                                        serde_json::to_value(&(224)).unwrap(),
+                                        serde_json::to_value(&(186)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((234, 88, 12))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(234)).unwrap(),
+                                        serde_json::to_value(&(88)).unwrap(),
+                                        serde_json::to_value(&(12)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((253, 186, 116))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(253)).unwrap(),
+                                        serde_json::to_value(&(186)).unwrap(),
+                                        serde_json::to_value(&(116)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -352,27 +560,69 @@ pub fn __data_THEMES() -> &'static Value {
                             ),
                             (
                                 ("bg").to_string(),
-                                serde_json::to_value(&((32, 36, 48))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(32)).unwrap(),
+                                        serde_json::to_value(&(36)).unwrap(),
+                                        serde_json::to_value(&(48)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ink").to_string(),
-                                serde_json::to_value(&((238, 241, 248))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(238)).unwrap(),
+                                        serde_json::to_value(&(241)).unwrap(),
+                                        serde_json::to_value(&(248)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("mute").to_string(),
-                                serde_json::to_value(&((150, 158, 176))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(150)).unwrap(),
+                                        serde_json::to_value(&(158)).unwrap(),
+                                        serde_json::to_value(&(176)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("line").to_string(),
-                                serde_json::to_value(&((62, 70, 90))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(62)).unwrap(),
+                                        serde_json::to_value(&(70)).unwrap(),
+                                        serde_json::to_value(&(90)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("accent").to_string(),
-                                serde_json::to_value(&((129, 160, 255))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(129)).unwrap(),
+                                        serde_json::to_value(&(160)).unwrap(),
+                                        serde_json::to_value(&(255)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("ring").to_string(),
-                                serde_json::to_value(&((96, 118, 178))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(96)).unwrap(),
+                                        serde_json::to_value(&(118)).unwrap(),
+                                        serde_json::to_value(&(178)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                         ]
                         .into_iter()
@@ -391,17 +641,17 @@ pub const DEFAULT_THEME: &str = "default";
 
 pub fn palette(theme: Option<String>) -> Value {
     {
-        let __v = (__get(&__data_THEMES(), {
+        let __v = (__get(&__data_THEMES(), &{
             let __v = (theme).clone();
             if __v.is_some() {
-                __v
+                __v.unwrap()
             } else {
-                ""
+                "".to_string()
             }
         }))
         .clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             (__data_THEMES())
                 .get(DEFAULT_THEME)
@@ -413,10 +663,10 @@ pub fn palette(theme: Option<String>) -> Value {
 
 pub fn theme_label(theme: Option<String>) -> String {
     __str_of(
-        &(palette(theme))
+        &((palette(theme))
             .get("label")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "label")))
-            .clone(),
+            .clone()),
     )
 }
 
@@ -437,32 +687,36 @@ pub fn next_theme(current: Option<String>) -> String {
         __items.into_iter()
     }
     .collect::<Vec<_>>();
-    if !keys.contains(&current) {
-        return if ((keys).len() as i64) > 1 {
-            __xlate_index(&keys, 1 as i64)
-        } else {
-            DEFAULT_THEME
-        };
+    if !keys.contains(&(serde_json::to_value(&((current).unwrap())).unwrap())) {
+        return __str_of(
+            &(if ((keys).len() as i64) > 1 {
+                __str_of(&(__xlate_index(&keys, 1 as i64)))
+            } else {
+                DEFAULT_THEME.to_string()
+            }),
+        );
     }
-    __str_of(&__xlate_index(
-        &keys,
-        __pymod(
-            {
-                let __v = current;
-                match keys.iter().position(|__x| __x == &__v) {
-                    Some(__p) => __p as i64,
-                    None => __xlate_raise("ValueError", "value is not in list".to_string()),
-                }
-            } + 1,
-            ((keys).len() as i64),
-        ) as i64,
-    ))
+    __str_of(
+        &(__xlate_index(
+            &keys,
+            __pymod(
+                {
+                    let __v = serde_json::to_value(&((current).unwrap())).unwrap();
+                    match keys.iter().position(|__x| __x == &__v) {
+                        Some(__p) => __p as i64,
+                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                    }
+                } + 1,
+                ((keys).len() as i64),
+            ) as i64,
+        )),
+    )
 }
 
 pub fn get_theme(user_id: i64) -> String {
-    let mut value = _store.load_local().get(format!("{}", user_id));
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        let mut theme = value.get("theme");
+    let mut value = __get(&_store.load_local(), &format!("{}", user_id));
+    if (value.is_object()) {
+        let mut theme = __get(&value, "theme");
         if __data_THEMES().get(&theme).is_some() {
             return theme;
         }
@@ -472,14 +726,22 @@ pub fn get_theme(user_id: i64) -> String {
 
 pub async fn set_theme(user_id: i64, theme: String) -> String {
     if !__data_THEMES().get(&theme).is_some() {
-        theme = DEFAULT_THEME;
+        theme = DEFAULT_THEME.to_string();
     }
     if theme.as_str() == DEFAULT_THEME {
-        (_store.delete(format!("{}", user_id))).await;
+        (_store.delete(format!("{}", user_id), true)).await;
     } else {
         (_store.set(
             format!("{}", user_id),
-            HashMap::from([("theme".to_string(), theme)]),
+            &(serde_json::Value::Object(
+                vec![(
+                    ("theme").to_string(),
+                    serde_json::to_value(&(theme)).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            )),
+            true,
         ))
         .await;
     }
@@ -491,7 +753,7 @@ pub async fn set_theme(user_id: i64, theme: String) -> String {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut _store = KVStore("levelup_card_prefs");
+        let mut _store = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

@@ -3247,11 +3247,18 @@ impl PayHouseTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        store.refund_house(HashMap::from([
-            ("pool".to_string(), 10),
-            ("treasury".to_string(), 0),
-            ("paid".to_string(), 10),
-        ]));
+        store.refund_house(serde_json::Value::Object(
+            vec![
+                (("pool").to_string(), serde_json::to_value(&(10)).unwrap()),
+                (
+                    ("treasury").to_string(),
+                    serde_json::to_value(&(0)).unwrap(),
+                ),
+                (("paid").to_string(), serde_json::to_value(&(10)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3266,10 +3273,17 @@ impl PayHouseTest {
         let mut path = std::path::PathBuf::from(tmp).join("economy.json");
         std::fs::write(
             &path,
-            &serde_json::to_string(&HashMap::from([
-                ("pool".to_string(), 7),
-                ("treasury".to_string(), 8),
-            ]))
+            &serde_json::to_string(&serde_json::Value::Object(
+                vec![
+                    (("pool").to_string(), serde_json::to_value(&(7)).unwrap()),
+                    (
+                        ("treasury").to_string(),
+                        serde_json::to_value(&(8)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ))
             .unwrap(),
         )
         .unwrap();
@@ -3666,7 +3680,11 @@ impl BankrollPayoutTest {
     pub fn test_credit_failure_refunds_bankroll(&mut self) {
         let __td_13 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_13.name();
-        let mut wallet = _CreditFailWallet::new(HashMap::from([("1".to_string(), 10000)]));
+        let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
+            vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
+                .into_iter()
+                .collect(),
+        ));
         let mut economy = _economy(tmp, 20000, 0);
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());
@@ -4046,7 +4064,7 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
     let mut io = _FakeUsersIO::new(
         serde_json::to_value(
             &(vec![
-                (serde_json::Value::Object(
+                serde_json::Value::Object(
                     vec![
                         (
                             ("user_id").to_string(),
@@ -4060,9 +4078,8 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("user_id").to_string(),
@@ -4073,9 +4090,8 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
-                (serde_json::Value::Object(
+                ),
+                serde_json::Value::Object(
                     vec![
                         (
                             ("user_id").to_string(),
@@ -4086,8 +4102,7 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
                     ]
                     .into_iter()
                     .collect(),
-                ))
-                .clone(),
+                ),
             ]),
         )
         .unwrap(),
@@ -4188,8 +4203,8 @@ impl EconomyResetTest {
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         let mut result = crate::tools::economy_reset::apply_reset(
             io,
-            &data_dir,
-            &backup_dir,
+            &(data_dir),
+            &(backup_dir),
             "2026-11-14".to_string(),
         );
         __xlate_assert_false(
@@ -4358,14 +4373,14 @@ impl EconomyResetTest {
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         crate::tools::economy_reset::apply_reset(
             io,
-            &data_dir,
-            &std::path::PathBuf::from(tmp).join("b1"),
+            &(data_dir),
+            &(std::path::PathBuf::from(tmp).join("b1")),
             "2026-11-14".to_string(),
         );
         let mut second = crate::tools::economy_reset::apply_reset(
             io,
-            &data_dir,
-            &std::path::PathBuf::from(tmp).join("b2"),
+            &(data_dir),
+            &(std::path::PathBuf::from(tmp).join("b2")),
             "2026-11-14".to_string(),
         );
         __xlate_assert_true(
@@ -4401,11 +4416,12 @@ impl EconomyResetTest {
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         crate::tools::economy_reset::apply_reset(
             io,
-            &data_dir,
-            &backup_dir,
+            &(data_dir),
+            &(backup_dir),
             "2026-11-14".to_string(),
         );
-        let mut summary = crate::tools::economy_reset::restore_backup(io, &data_dir, &backup_dir);
+        let mut summary =
+            crate::tools::economy_reset::restore_backup(io, &(data_dir), &(backup_dir));
         __xlate_assert_eq(
             __xlate_py_from_json(
                 &((summary)

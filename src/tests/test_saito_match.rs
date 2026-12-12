@@ -2361,10 +2361,10 @@ impl CardRenderTest {
         let mut png = render_match_card(
             "アイコン無し鯖".to_string(),
             "相手のサーバー".to_string(),
-            None,
-            None,
-            None,
-            None,
+            { None },
+            { None },
+            { None },
+            { None },
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2376,8 +2376,8 @@ impl CardRenderTest {
         let mut png = render_match_card(
             format!("{}{}", "𝐎𝐨𝐨のサーバー", ("あ").repeat((40).max(0) as usize)),
             "𝕥𝕒𝕕𝕒の部屋".to_string(),
-            None,
-            None,
+            { None },
+            { None },
             Some(1),
             Some(2),
         );
@@ -2976,8 +2976,8 @@ impl MembersPngTest {
                 "members".to_string(),
                 serde_json::to_value(
                     &(vec![
-                        serde_json::to_value(&(_fake_member(1, "alice", (), false))).unwrap(),
-                        serde_json::to_value(&(_fake_member(2, "bob", (), false))).unwrap(),
+                        _fake_member(1, "alice", (), false),
+                        _fake_member(2, "bob", (), false),
                     ]),
                 )
                 .unwrap(),
@@ -2996,10 +2996,7 @@ impl MembersPngTest {
         let mut voice_b = __XlateNamespace::new(vec![
             (
                 "members".to_string(),
-                serde_json::to_value(
-                    &(vec![serde_json::to_value(&(_fake_member(3, "carol", (), false))).unwrap()]),
-                )
-                .unwrap(),
+                serde_json::to_value(&(vec![_fake_member(3, "carol", (), false)])).unwrap(),
             ),
             (
                 "guild".to_string(),
@@ -3068,7 +3065,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

@@ -17,6 +17,16 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -871,7 +881,7 @@ impl _Formula {
 
 pub fn __data__PREPARE_SUBS() -> &'static Vec<(__XlatePattern, String)> {
     static DATA: std::sync::OnceLock<Vec<(__XlatePattern, String)>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| vec![(__XlatePattern::new(&"\\\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits|nonumber|notag)(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:label|tag)\\{[^{}]*\\}"), "".to_string()), (__XlatePattern::new(&"\\\\(?:big|Big|bigg|Bigg)[lrm]?(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:dfrac|tfrac)(?![a-zA-Z])"), "\\\\frac".to_string()), (__XlatePattern::new(&"\\\\implies(?![a-zA-Z])"), "\\\\Rightarrow".to_string()), (__XlatePattern::new(&"\\\\impliedby(?![a-zA-Z])"), "\\\\Leftarrow".to_string()), (__XlatePattern::new(&"\\\\land(?![a-zA-Z])"), "\\\\wedge".to_string()), (__XlatePattern::new(&"\\\\lor(?![a-zA-Z])"), "\\\\vee".to_string()), (__XlatePattern::new(&"\\\\[lr]vert(?![a-zA-Z])"), "|".to_string()), (__XlatePattern::new(&"\\\\coloneqq(?![a-zA-Z])"), ":=".to_string()), (__XlatePattern::new(&"\\\\(?:bm|boldsymbol|textbf)(?![a-zA-Z])"), "\\\\mathbf".to_string()), (__XlatePattern::new(&"\\\\textit(?![a-zA-Z])"), "\\\\mathit".to_string()), (__XlatePattern::new(&"\\\\(?:operatorname\\*?|textrm|mbox)(?![a-zA-Z])"), "\\\\mathrm".to_string()), (__XlatePattern::new(&"\\\\pmod\\{([^{}]*)\\}"), "\\\\ (\\\\mathrm{mod}\\\\ \\1)".to_string()), (__XlatePattern::new(&"\\\\bmod(?![a-zA-Z])"), "\\\\ \\\\mathrm{mod}\\\\ ".to_string()), (__XlatePattern::new(&"\\\\(?:underline|boxed|cancel)\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\(?:underbrace|overbrace)\\{([^{}]*)\\}(?:[_^]\\{[^{}]*\\})?"), "\\1".to_string()), (__XlatePattern::new(&"\\\\xrightarrow\\{[^{}]*\\}"), "\\\\rightarrow".to_string()), (__XlatePattern::new(&"\\\\stackrel\\{[^{}]*\\}\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\square(?![a-zA-Z])"), "\\\\Box".to_string())])
+    DATA.get_or_init(|| vec![(__XlatePattern::new(&"\\\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits|nonumber|notag)(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:label|tag)\\{[^{}]*\\}"), "".to_string()), (__XlatePattern::new(&"\\\\(?:big|Big|bigg|Bigg)[lrm]?(?![a-zA-Z])"), "".to_string()), (__XlatePattern::new(&"\\\\(?:dfrac|tfrac)(?![a-zA-Z])"), "\\\\frac".to_string()), (__XlatePattern::new(&"\\\\implies(?![a-zA-Z])"), "\\\\Rightarrow".to_string()), (__XlatePattern::new(&"\\\\impliedby(?![a-zA-Z])"), "\\\\Leftarrow".to_string()), (__XlatePattern::new(&"\\\\land(?![a-zA-Z])"), "\\\\wedge".to_string()), (__XlatePattern::new(&"\\\\lor(?![a-zA-Z])"), "\\\\vee".to_string()), (__XlatePattern::new(&"\\\\[lr]vert(?![a-zA-Z])"), "|".to_string()), (__XlatePattern::new(&"\\\\coloneqq(?![a-zA-Z])"), ":=".to_string()), (__XlatePattern::new(&"\\\\(?:bm|boldsymbol|textbf)(?![a-zA-Z])"), "\\\\mathbf".to_string()), (__XlatePattern::new(&"\\\\textit(?![a-zA-Z])"), "\\\\mathit".to_string()), (__XlatePattern::new(&"\\\\(?:operatorname\\*?|textrm|mbox)(?![a-zA-Z])"), "\\\\mathrm".to_string()), (__XlatePattern::new(&"\\\\pmod\\{([^{}]*)\\}"), ("\\\\ (\\\\mathrm{mod}\\\\ \\1)").to_string()), (__XlatePattern::new(&"\\\\bmod(?![a-zA-Z])"), ("\\\\ \\\\mathrm{mod}\\\\ ").to_string()), (__XlatePattern::new(&"\\\\(?:underline|boxed|cancel)\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\(?:underbrace|overbrace)\\{([^{}]*)\\}(?:[_^]\\{[^{}]*\\})?"), "\\1".to_string()), (__XlatePattern::new(&"\\\\xrightarrow\\{[^{}]*\\}"), "\\\\rightarrow".to_string()), (__XlatePattern::new(&"\\\\stackrel\\{[^{}]*\\}\\{([^{}]*)\\}"), "\\1".to_string()), (__XlatePattern::new(&"\\\\square(?![a-zA-Z])"), "\\\\Box".to_string())])
 }
 
 pub fn __data__TEXT_RE() -> &'static __XlatePattern {
@@ -1308,16 +1318,22 @@ pub fn _script(kind: String, body: String) -> String {
         body = __xlate_slice_str(&body, Some(1 as i64), Some(-1 as i64), None);
     }
     let mut table = if kind.as_str() == "^" { _SUP } else { _SUB };
-    if {
-        let __v = (body).clone();
-        if !__v.is_empty() {
-            body.chars()
-                .map(|__c| __c.to_string())
-                .all(|ch| table.contains_key(&*ch))
-        } else {
-            __v
-        }
-    } {
+    if __truthy(
+        &({
+            let __v = (body).clone();
+            if !__v.is_empty() {
+                serde_json::to_value(
+                    &(body
+                        .chars()
+                        .map(|__c| __c.to_string())
+                        .all(|ch| table.contains_key(&*ch))),
+                )
+                .unwrap()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         return body
             .chars()
             .map(|__c| __c.to_string())
@@ -1383,17 +1399,20 @@ pub fn to_unicode(src: String) -> Option<String> {
     s = s.replace(&"{", &"").replace(&"}", &"");
     s = s.replace(&"\0L", &"{").replace(&"\0R", &"}");
     if s.contains("\\") {
-        return None;
+        return { None };
     }
     s = __XlatePattern::new(&"[ \\t]{2,}")
         .sub(&" ", &s)
         .trim()
         .to_string();
-    Some(if !(s).is_empty() {
-        __XlatePattern::new(&"([*_~|`])").sub(&"\\\\\\1", &s)
+    if !(s).is_empty() {
+        Some(__XlatePattern::new(&"([*_~|`])").sub(&"\\\\\\1", &s))
     } else {
-        ()
-    })
+        {
+            let _ = (());
+            None
+        }
+    }
 }
 
 pub async fn process(answer: String) -> LatexResult {
@@ -1525,7 +1544,7 @@ pub fn _compose_sync(images: Vec<MathImage>) -> (Vec<u8>, String) {
 
 pub async fn compose(images: Vec<MathImage>) -> Option<(Vec<u8>, String)> {
     if !(!(images).is_empty()) {
-        return None;
+        return { None };
     }
     // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/general/ai/ai_latex.py:375:4)
     unreachable!();

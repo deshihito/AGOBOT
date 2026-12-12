@@ -4,12 +4,20 @@
 //! - theme_for はルームの言語でテーマを返し、同じ話題が言語横断で選ばれる
 //! - rotate_room_themes は各ルームの言語でテーマを割り当てる
 
-use std::collections::HashMap;
-
 use std::collections::HashSet;
 
 use std::path::PathBuf;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2960,16 +2968,20 @@ impl ThemePoolsTest {
             __xlate_assert_true(
                 __XlatePyVal::Bool(
                     (pool.iter().all(|t| {
-                        let __v = ({
-                            let _ = &*t;
-                            true
-                        })
-                        .clone();
-                        if __v {
-                            *t
-                        } else {
-                            __v
-                        }
+                        __truthy(
+                            &({
+                                let __v = ({
+                                    let _ = &*t;
+                                    true
+                                })
+                                .clone();
+                                if __v {
+                                    serde_json::to_value(&(*t)).unwrap()
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        )
                     })),
                 ),
                 self.__base.long_message,
@@ -3064,7 +3076,7 @@ impl ThemeForLangTest {
         }
     }
     pub fn test_explicit_pool_still_wins(&mut self) {
-        let mut custom = ("A", "B", "C");
+        let mut custom = ("A".to_string(), "B".to_string(), "C".to_string());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
 }
@@ -3215,16 +3227,26 @@ pub fn main() {
                 .collect::<Vec<std::path::PathBuf>>(),
             1 as i64,
         );
-        if !Vec::<String>::new().contains(&ROOT.to_string_lossy().into_owned()) {
+        if !Vec::<String>::new().contains(&(ROOT.to_string_lossy().into_owned())) {
             {
                 let _ = 0;
                 let _ = ROOT.to_string_lossy().into_owned();
             };
         }
-        for (_name, _value) in HashMap::from([
-            ("BOT_API_BASE_URL".to_string(), "http://127.0.0.1:8787"),
-            ("BOT_API_KEY".to_string(), "dummy-key"),
-        ])
+        for (_name, _value) in serde_json::Value::Object(
+            vec![
+                (
+                    ("BOT_API_BASE_URL").to_string(),
+                    serde_json::to_value(&("http://127.0.0.1:8787")).unwrap(),
+                ),
+                (
+                    ("BOT_API_KEY").to_string(),
+                    serde_json::to_value(&("dummy-key")).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
         .as_object()
         .unwrap()
         .iter()

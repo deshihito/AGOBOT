@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 677,
  "full": 556,
- "partial": 53,
+ "partial": 54,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -317,12 +317,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `terminate` has no rule"
-  },
-  {
-   "src": "keep_alive.py:545:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `pop` has no rule"
   },
   {
    "src": "keep_alive.py:553:33",
@@ -649,6 +643,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "keep_alive.py:545:16",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": "keep_alive.py:550:21",

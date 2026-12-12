@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 113,
  "full": 86,
- "partial": 16,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/support/entry.py:12:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2, track_panel_from_interaction"
-  },
-  {
-   "src": "core/support/entry.py:50:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `html` has no Rust mapping"
   },
   {
    "src": "core/support/entry.py:52:0",
@@ -163,6 +157,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/support/entry.py:50:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `html` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/entry.py:72:0",

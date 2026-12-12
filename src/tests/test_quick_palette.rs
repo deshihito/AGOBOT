@@ -2293,10 +2293,7 @@ impl DispatchDelegationTest {
     }
     pub async fn test_general_delegates_to_dispatch_general(&mut self) {
         let mut general = __XlateNamespace::new(vec![("dispatch_general".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut bot = fake_bot(HashMap::from([(
-            "GeneralCog".to_string(),
-            serde_json::to_value(&(general)).unwrap(),
-        )]));
+        let mut bot = fake_bot(HashMap::from([("GeneralCog".to_string(), general)]));
         let mut spec = registry().by_id("general:status");
         let mut result = (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
         todo!(
@@ -2310,10 +2307,7 @@ impl DispatchDelegationTest {
     }
     pub async fn test_vc_delegates_with_filtered_params(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("dispatch_voice_action".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut bot = fake_bot(HashMap::from([(
-            "VoiceHub".to_string(),
-            serde_json::to_value(&(hub)).unwrap(),
-        )]));
+        let mut bot = fake_bot(HashMap::from([("VoiceHub".to_string(), hub)]));
         let mut spec = registry().by_id("vc:changer_status");
         (quick.dispatch_action(
             bot,
@@ -2343,10 +2337,7 @@ impl DispatchDelegationTest {
     }
     pub async fn test_support_delegates_to_dispatch(&mut self) {
         let mut support = __XlateNamespace::new(vec![("dispatch".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut bot = fake_bot(HashMap::from([(
-            "SupportCog".to_string(),
-            serde_json::to_value(&(support)).unwrap(),
-        )]));
+        let mut bot = fake_bot(HashMap::from([("SupportCog".to_string(), support)]));
         let mut spec = registry().by_id("support:muted");
         (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
         support.get_attr("dispatch").assert_awaited_once();
@@ -2356,10 +2347,7 @@ impl DispatchDelegationTest {
     }
     pub async fn test_game_delegates_with_bare_game_id(&mut self) {
         let mut hub = __XlateNamespace::new(vec![("start_game".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        let mut bot = fake_bot(HashMap::from([(
-            "GameHub".to_string(),
-            serde_json::to_value(&(hub)).unwrap(),
-        )]));
+        let mut bot = fake_bot(HashMap::from([("GameHub".to_string(), hub)]));
         let mut spec = registry().by_id("game:game:uno");
         (quick.dispatch_action(bot, fake_interaction(42), spec)).await;
         hub.get_attr("start_game").assert_awaited_once();

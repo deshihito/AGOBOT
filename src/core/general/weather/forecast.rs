@@ -1017,9 +1017,9 @@ pub fn weather_kind(weather_code: Option<String>) -> String {
     let mut code = format!("{}", {
         let __v = (weather_code).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
-            ""
+            "".to_string()
         }
     })
     .trim()
@@ -1028,13 +1028,20 @@ pub fn weather_kind(weather_code: Option<String>) -> String {
         return "unknown".to_string();
     }
     __get_str(
-        &HashMap::from([
-            ("1".to_string(), "sunny"),
-            ("2".to_string(), "cloudy"),
-            ("3".to_string(), "rain"),
-            ("4".to_string(), "snow"),
-        ]),
-        __xlate_str_index(&code, 0 as i64),
+        &serde_json::Value::Object(
+            vec![
+                (("1").to_string(), serde_json::to_value(&("sunny")).unwrap()),
+                (
+                    ("2").to_string(),
+                    serde_json::to_value(&("cloudy")).unwrap(),
+                ),
+                (("3").to_string(), serde_json::to_value(&("rain")).unwrap()),
+                (("4").to_string(), serde_json::to_value(&("snow")).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        ),
+        &__xlate_str_index(&code, 0 as i64),
         "unknown",
     )
 }
@@ -1047,7 +1054,7 @@ pub fn _to_int(value: &Value) -> Option<i64> {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
                 if value.is_none() || value.as_str() == Some("") {
-                    return Some(None);
+                    return Some({ None });
                 }
                 return Some(Some(((value as f64) as i64)));
                 None
@@ -1065,7 +1072,7 @@ pub fn _to_int(value: &Value) -> Option<i64> {
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<i64>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -1123,7 +1130,7 @@ pub fn _parse_dt(iso: &Value) -> Option<__XlateDatetime> {
                     if __xlate_exc_matches(&__exc, "TypeError|ValueError") {
                         let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<Option<__XlateDatetime>> {
-                                return Some(None);
+                                return Some({ None });
                                 None
                             },
                         ));
@@ -1157,17 +1164,19 @@ pub fn _parse_dt(iso: &Value) -> Option<__XlateDatetime> {
 
 pub fn _area_by_code(series: Option<Value>, code: String) -> Option<Value> {
     if !((series).is_some()) {
-        return None;
+        return { None };
     }
     for area in series.get("areas", vec![]) {
         if area.get("area")
-            || __truthy(&serde_json::Value::Object(vec![].into_iter().collect())).get("code")
+            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect()))).get("code")
                 == code
         {
-            return Some(area);
+            return area;
         }
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn _daily_temps(
@@ -1198,14 +1207,18 @@ pub fn _daily_temps(
         let mut date = _date_of(iso);
         let mut slot = result
             .entry(date)
-            .or_insert(HashMap::from([
-                ("min".to_string(), ()),
-                ("max".to_string(), ()),
-            ]))
+            .or_insert(serde_json::Value::Object(
+                vec![
+                    (("min").to_string(), serde_json::to_value(&(())).unwrap()),
+                    (("max").to_string(), serde_json::to_value(&(())).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            ))
             .clone();
         if date == today {
             slot.insert(
-                "max",
+                "max".to_string(),
                 if slot
                     .get("max")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "max")))
@@ -1222,11 +1235,14 @@ pub fn _daily_temps(
                     )
                 },
             );
-            slot.insert("min", ());
+            slot.insert("min".to_string(), {
+                let _ = (());
+                None
+            });
         } else if moment.hour == 0 {
-            slot.insert("min", temp);
+            slot.insert("min".to_string(), temp);
         } else if moment.hour == 9 {
-            slot.insert("max", temp);
+            slot.insert("max".to_string(), temp);
         }
     }
     result
@@ -1263,7 +1279,7 @@ pub fn parse_forecast(
     office_code: String,
     fetched_at: __XlateDatetime,
 ) -> AreaForecast {
-    if !(payload.is_array()) || !(__truthy(&payload)) {
+    if !(payload.is_array()) || !(__truthy(&(payload))) {
         __xlate_raise(
             "WeatherFetchError|RuntimeError|Exception",
             format!("{}", "予報データの形式が想定と異なります"),
@@ -1296,46 +1312,69 @@ pub fn parse_forecast(
     let mut area_info = {
         let __v = (__get(&head, "area")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     };
-    let mut area_code = format!("{}", area_info.get("code") || !("").is_empty());
-    let mut area_name = format!("{}", area_info.get("name") || !("").is_empty());
+    let mut area_code = __str_of(&{
+        let __v = (__get(&area_info, "code")).clone();
+        if __truthy(&__v) {
+            (__v).clone()
+        } else {
+            serde_json::Value::String(("").to_string())
+        }
+    });
+    let mut area_name = __str_of(&{
+        let __v = (__get(&area_info, "name")).clone();
+        if __truthy(&__v) {
+            (__v).clone()
+        } else {
+            serde_json::Value::String(("").to_string())
+        }
+    });
     let mut pops = _daily_pops(_series_with(short, "pops".to_string()), area_code);
     let mut temps_series = _series_with(short, "temps".to_string());
     let mut _defines = weather_series.get("timeDefines") || !(vec![]).is_empty();
     let mut _today = if _defines {
-        _date_of(_defines[0 as usize])
+        Some(_date_of(_defines[0 as usize]))
     } else {
-        ()
+        {
+            let _ = (());
+            None
+        }
     };
     let mut temps = _daily_temps(temps_series, _today);
     let mut point_name = "";
     if (temps_series).is_some() && temps_series.get("areas") {
-        point_name = format!(
-            "{}",
-            {
-                let __v = (__get(
-                    &(temps_series["areas"])
-                        .get((0) as usize)
-                        .unwrap_or_else(|| {
-                            __xlate_raise("IndexError", "list index out of range".to_string())
-                        })
-                        .clone(),
-                    "area",
-                ))
-                .clone();
-                if __truthy(&__v) {
-                    __v
-                } else {
-                    serde_json::Value::Object(vec![].into_iter().collect())
-                }
+        point_name = __str_of(&{
+            let __v = (__get(
+                &{
+                    let __v = (__get(
+                        &(temps_series["areas"])
+                            .get((0) as usize)
+                            .unwrap_or_else(|| {
+                                __xlate_raise("IndexError", "list index out of range".to_string())
+                            })
+                            .clone(),
+                        "area",
+                    ))
+                    .clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                },
+                "name",
+            ))
+            .clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
             }
-            .get("name")
-                || !("").is_empty()
-        );
+        });
     }
     let mut weekly: Vec<WeeklyDay> = vec![];
     if __len(&payload) > 1
@@ -1363,17 +1402,17 @@ pub fn parse_forecast(
     let mut codes = {
         let __v = (__get(&head, "weatherCodes")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            vec![]
+            serde_json::to_value(&(vec![])).unwrap()
         }
     };
     let mut texts = {
         let __v = (__get(&head, "weathers")).clone();
         if __truthy(&__v) {
-            __v
+            (__v).clone()
         } else {
-            vec![]
+            serde_json::to_value(&(vec![])).unwrap()
         }
     };
     for (index, iso) in weather_series
@@ -1386,10 +1425,11 @@ pub fn parse_forecast(
         let mut slot = temps
             .get(&date)
             .cloned()
+            .map(|__v| serde_json::to_value(&(__v)).unwrap())
             .unwrap_or(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut fill = weekly_by_date.get(&date).cloned();
-        let mut _tmin = if slot.get("min").cloned().is_some() {
-            slot.get("min").cloned()
+        let mut _tmin = if __get(&slot, "min").is_some() {
+            __get(&slot, "min")
         } else {
             if {
                 let __v = (fill).clone();
@@ -1404,8 +1444,8 @@ pub fn parse_forecast(
                 ()
             }
         };
-        let mut _tmax = if slot.get("max").cloned().is_some() {
-            slot.get("max").cloned()
+        let mut _tmax = if __get(&slot, "max").is_some() {
+            __get(&slot, "max")
         } else {
             if (fill).is_some() {
                 fill.temp_max
@@ -1418,15 +1458,29 @@ pub fn parse_forecast(
         }
         days.push(DayForecast::new(
             date,
-            if index < ((codes).len() as i64) {
-                format!("{}", codes[index as usize])
+            if index < __len(&codes) {
+                __str_of(
+                    &(codes)
+                        .get((index) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                )
             } else {
-                ""
+                "".to_string()
             },
-            if index < ((texts).len() as i64) {
-                format!("{}", texts[index as usize])
+            if index < __len(&texts) {
+                __str_of(
+                    &(texts)
+                        .get((index) as usize)
+                        .unwrap_or_else(|| {
+                            __xlate_raise("IndexError", "list index out of range".to_string())
+                        })
+                        .clone(),
+                )
             } else {
-                ""
+                "".to_string()
             },
             if pops.get(&date).cloned().is_some() {
                 pops.get(&date).cloned()

@@ -2715,7 +2715,7 @@ impl MoneyGenreDisplayTest {
     }
     pub fn test_old_economy_genres_open_as_money(&mut self) {
         for old in {
-            let __t = (("trade_craft", "play"));
+            let __t = (("trade_craft".to_string(), "play".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             let mut panel = GeneralPanel(());
@@ -2950,7 +2950,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, panel_cog, calls) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -3076,10 +3076,14 @@ impl ShowPanelCategoryTest {
         let tmp = __td_14.name();
         let mut cog = self._panel_cog(tmp);
         for (category, label) in {
-            let __t = ((("market", "買う"), ("play", "スロット"), ("more", "送金")));
+            let __t = ((
+                ("market".to_string(), "買う".to_string()),
+                ("play".to_string(), "スロット".to_string()),
+                ("more".to_string(), "送金".to_string()),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, interaction, panel) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
         __td_14.exit();
     }

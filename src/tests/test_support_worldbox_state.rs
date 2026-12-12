@@ -436,7 +436,7 @@ pub fn test_build_state_lines_fallbacks() {
 
 pub fn test_backup_namespaces_cover_all_live_stores() {
     let mut namespaces = _backup_namespaces();
-    if !(!namespaces.contains(&"worldbox_war")) {
+    if !(!namespaces.contains(&("worldbox_war".to_string()))) {
         __xlate_raise("AssertionError", String::new());
     }
     if !(((namespaces).len() as i64)
@@ -499,7 +499,9 @@ pub fn test_backup_namespaces_cover_all_live_stores() {
             )
             .cloned()
             .collect::<std::collections::HashSet<_>>()
-            .clone();
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>();
         __v.sort();
         if false {
             __v.reverse();

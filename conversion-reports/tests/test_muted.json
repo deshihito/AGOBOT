@@ -2,9 +2,9 @@
  "source": "tests/test_muted.py",
  "from": "python",
  "to": "rust",
- "total": 137,
- "full": 100,
- "partial": 21,
+ "total": 141,
+ "full": 104,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_muted.py:11:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_muted.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
    "src": "tests/test_muted.py:32:4",
@@ -79,10 +73,10 @@
    "reason": "method `cog_unload` has no rule"
   },
   {
-   "src": "tests/test_muted.py:89:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `store` cannot be determined uniquely from its return statements"
+   "src": "tests/test_muted.py:90:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_muted.py:92:4",
@@ -199,6 +193,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_muted.py:89:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `store` inferred as `KVStore`"
   },
   {
    "src": "tests/test_muted.py:14:20",

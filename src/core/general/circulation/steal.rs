@@ -930,21 +930,39 @@ pub fn _clean_state(raw: &Value) -> Value {
                     vec![
                         (
                             ("last").to_string(),
-                            serde_json::to_value(&(if (last.is_string()) { last } else { () }))
-                                .unwrap(),
+                            serde_json::to_value(
+                                &(if (last.is_string()) {
+                                    (last).clone()
+                                } else {
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
+                                }),
+                            )
+                            .unwrap(),
                         ),
                         (
                             ("day").to_string(),
-                            serde_json::to_value(&(if (day.is_string()) { day } else { () }))
-                                .unwrap(),
+                            serde_json::to_value(
+                                &(if (day.is_string()) {
+                                    (day).clone()
+                                } else {
+                                    {
+                                        let _ = (());
+                                        serde_json::Value::Null
+                                    }
+                                }),
+                            )
+                            .unwrap(),
                         ),
                         (
                             ("count").to_string(),
                             serde_json::to_value(
                                 &(if (count.is_i64() || count.is_u64()) && count > 0 {
-                                    (count as i64)
+                                    serde_json::to_value(&(count as i64)).unwrap()
                                 } else {
-                                    0
+                                    serde_json::to_value(&(0)).unwrap()
                                 }),
                             )
                             .unwrap(),
@@ -1010,7 +1028,7 @@ pub fn default_path() -> PathBuf {
     std::path::PathBuf::from({
         let __v = (std::env::var(&"STEAL_DATA_PATH").ok()).clone();
         if __v.is_some() {
-            __v
+            __v.unwrap()
         } else {
             __data__DEFAULT_PATH()
         }

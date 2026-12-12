@@ -2099,7 +2099,8 @@ impl MajorityFinalResultTest {
         let mut cog =
             crate::core::game::majority::cog::Majority::new(__XlateNamespace::new(vec![]));
         cog._bars_file = |rows, filename| ();
-        let mut session = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
+        let mut session =
+            MajoritySession::new(vec![serde_json::Value::String(("お題").to_string())]);
         for uid in {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
@@ -2109,7 +2110,11 @@ impl MajorityFinalResultTest {
         session.submit(1, "りんご".to_string());
         session.submit(2, "りんご".to_string());
         session.submit(3, "みかん".to_string());
-        let mut names = HashMap::from([(1, "Alice"), (2, "Bob"), (3, "Carol")]);
+        let mut names = HashMap::from([
+            (1, ("Alice").to_string()),
+            (2, ("Bob").to_string()),
+            (3, ("Carol").to_string()),
+        ]);
         let mut sent = vec![];
         async fn fake_send(kwargs: HashMap<String, Value>) {
             sent.push(kwargs.clone());

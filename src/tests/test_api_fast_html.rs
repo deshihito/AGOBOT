@@ -2139,14 +2139,14 @@ impl FastHtmlEndpointsRemovedTest {
     pub fn test_storage_internals_removed(&mut self) {
         for name in {
             let __t = ((
-                "FASTHTML_TTL_SECONDS",
-                "FASTHTML_MAX_BYTES",
-                "FASTHTML_MAX_PER_USER",
-                "_fasthtml_load_index",
-                "_fasthtml_save_index",
-                "_fasthtml_dir",
-                "FastHtmlCreateRequest",
-                "FastHtmlDeleteRequest",
+                "FASTHTML_TTL_SECONDS".to_string(),
+                "FASTHTML_MAX_BYTES".to_string(),
+                "FASTHTML_MAX_PER_USER".to_string(),
+                "_fasthtml_load_index".to_string(),
+                "_fasthtml_save_index".to_string(),
+                "_fasthtml_dir".to_string(),
+                "FastHtmlCreateRequest".to_string(),
+                "FastHtmlDeleteRequest".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -2181,7 +2181,14 @@ impl FastHtmlEndpointsRemovedTest {
 pub fn main() {
     __xlate_install_exc_hook();
     if let Err(__payload) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let mut AUTH = HashMap::from([("Authorization".to_string(), format!("Bearer {}", _KEY))]);
+        let mut AUTH = serde_json::Value::Object(
+            vec![(
+                ("Authorization").to_string(),
+                serde_json::to_value(&(format!("Bearer {}", _KEY))).unwrap(),
+            )]
+            .into_iter()
+            .collect(),
+        );
         {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);

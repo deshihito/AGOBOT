@@ -1981,7 +1981,7 @@ impl NormalizeTest {
     }
     pub fn test_normalization(&mut self) {
         __xlate_assert_eq(
-            __XlatePyVal::Str((normalize_answer("  Apple ".to_string())).to_string()),
+            __XlatePyVal::Str((normalize_answer(("  Apple ").to_string())).to_string()),
             __XlatePyVal::Str(("apple").to_string()),
             self.__base.long_message,
             None,
@@ -1993,13 +1993,13 @@ impl NormalizeTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((normalize_answer(" 寿司 ".to_string())).to_string()),
+            __XlatePyVal::Str((normalize_answer((" 寿司 ").to_string())).to_string()),
             __XlatePyVal::Str(("寿司").to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Str((normalize_answer("   ".to_string())).to_string()),
+            __XlatePyVal::Str((normalize_answer(("   ").to_string())).to_string()),
             __XlatePyVal::Str(("").to_string()),
             self.__base.long_message,
             None,
@@ -2062,7 +2062,7 @@ impl SessionTest {
         );
     }
     pub fn test_tally_majority_points(&mut self) {
-        let mut s = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
+        let mut s = MajoritySession::new(vec![serde_json::Value::String(("お題").to_string())]);
         for uid in {
             let __t = ((1, 2, 3, 4));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
@@ -2071,7 +2071,7 @@ impl SessionTest {
         }
         s.next_round();
         s.submit(1, "りんご".to_string());
-        s.submit(2, " りんご ".to_string());
+        s.submit(2, (" りんご ").to_string());
         s.submit(3, "バナナ".to_string());
         s.submit(4, "りんご".to_string());
         let mut result = s.tally();
@@ -2092,7 +2092,7 @@ impl SessionTest {
         );
     }
     pub fn test_duplicate_submit_rejected_and_empty_rejected(&mut self) {
-        let mut s = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
+        let mut s = MajoritySession::new(vec![serde_json::Value::String(("お題").to_string())]);
         s.add_player(1);
         s.next_round();
         __xlate_assert_true(
@@ -2106,13 +2106,13 @@ impl SessionTest {
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((s.submit(2, "   ".to_string()))),
+            __XlatePyVal::Bool((s.submit(2, ("   ").to_string()))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_unanswered_player_gets_zero(&mut self) {
-        let mut s = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
+        let mut s = MajoritySession::new(vec![serde_json::Value::String(("お題").to_string())]);
         s.add_player(1);
         s.add_player(2);
         s.next_round();

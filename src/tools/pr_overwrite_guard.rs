@@ -3891,7 +3891,7 @@ pub fn __data_TRIVIAL() -> &'static __XlatePattern {
 pub fn git(args: Vec<String>) -> String {
     let mut proc = __xlate_subprocess_run(
         &vec![
-            "git".to_string(),
+            "git",
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         ],
         true,
@@ -3930,9 +3930,12 @@ pub fn parse_deleted_lines(diff_text: String) -> Vec<(i64, String)> {
         if line.starts_with(&"@@") {
             let mut m = __XlatePattern::new(&"-(\\d+)(?:,(\\d+))?").search(&line);
             base_lineno = if (m).is_some() {
-                __xlate_parse_int(&m.as_ref().unwrap().group(1))
+                Some(__xlate_parse_int(&m.as_ref().unwrap().group(1)))
             } else {
-                ()
+                {
+                    let _ = (());
+                    None
+                }
             };
             continue;
         }
@@ -3977,19 +3980,25 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             sha = __xlate_index(&parts, 0 as i64);
             lineno = __xlate_parse_int(&__xlate_index(&parts, 2 as i64));
             info_by_sha
-                .entry(sha)
-                .or_insert(vec!["".to_string(), 0])
+                .entry(sha.to_string())
+                .or_insert(vec![
+                    serde_json::Value::String(("").to_string()),
+                    serde_json::to_value(&(0)).unwrap(),
+                ])
                 .clone();
         } else if line.starts_with(&"author ") && !(line.starts_with(&"author-")) {
             info_by_sha
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
-                .clone()[0 as usize] = __xlate_slice_str(
-                &line,
-                Some((("author ").chars().count() as i64) as i64),
-                None,
-                None,
-            );
+                .clone()[0 as usize] = serde_json::to_value(
+                &(__xlate_slice_str(
+                    &line,
+                    Some((("author ").chars().count() as i64) as i64),
+                    None,
+                    None,
+                )),
+            )
+            .unwrap();
         } else if line.starts_with(&"author-mail ") {
             let mut mail = __xlate_slice_str(
                 &line,
@@ -4000,35 +4009,41 @@ pub fn blame_map(rev: String, path: String) -> HashMap<i64, (String, String, i64
             info_by_sha
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
-                .clone()[0 as usize] = format!(
-                "{} {}",
-                __str_of(&__xlate_index(
-                    &info_by_sha
-                        .get(sha)
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
-                        .clone(),
-                    0 as i64
-                )),
-                mail
+                .clone()[0 as usize] = serde_json::to_value(
+                &(format!(
+                    "{} {}",
+                    __str_of(&__xlate_index(
+                        &info_by_sha
+                            .get(sha)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
+                            .clone(),
+                        0 as i64
+                    )),
+                    mail
+                )
+                .trim()
+                .to_string()),
             )
-            .trim()
-            .to_string();
+            .unwrap();
         } else if line.starts_with(&"author-time ") {
             info_by_sha
                 .get(sha)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
-                .clone()[1 as usize] = __xlate_parse_int(&__xlate_slice_str(
-                &line,
-                Some((("author-time ").chars().count() as i64) as i64),
-                None,
-                None,
-            ));
+                .clone()[1 as usize] = serde_json::to_value(
+                &(__xlate_parse_int(&__xlate_slice_str(
+                    &line,
+                    Some((("author-time ").chars().count() as i64) as i64),
+                    None,
+                    None,
+                ))),
+            )
+            .unwrap();
         } else if line.starts_with(&"\t") {
-            let (mut author, mut author_time) = info_by_sha
-                .get(sha)
-                .cloned()
-                .unwrap_or(vec!["".to_string(), 0]);
-            result.insert(lineno, (sha, author.lower(), author_time));
+            let (mut author, mut author_time) = info_by_sha.get(sha).cloned().unwrap_or(vec![
+                serde_json::Value::String(("").to_string()),
+                serde_json::to_value(&(0)).unwrap(),
+            ]);
+            result.insert(lineno, (sha.to_string(), author.lower(), author_time));
         }
     }
     result
@@ -4090,11 +4105,15 @@ pub fn __py_main() -> i64 {
     let mut flagged: Vec<String> = vec![];
     let mut report: Vec<String> = vec![];
     for path in changed {
-        if (__get_or(&numstat, path, serde_json::to_value(&(("0", "0"))).unwrap()))
-            .get((0) as usize)
-            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
-            .clone()
-            .as_str()
+        if (__get_or(
+            &numstat,
+            &path,
+            serde_json::to_value(&(("0".to_string(), "0".to_string()))).unwrap(),
+        ))
+        .get((0) as usize)
+        .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+        .clone()
+        .as_str()
             == Some("-")
         {
             continue;
@@ -4196,7 +4215,7 @@ pub fn __py_main() -> i64 {
                                     if __xlate_exc_matches(&__exc, "RuntimeError") {
                                         let __h_res_3 = std::panic::catch_unwind(
                                             std::panic::AssertUnwindSafe(|| -> Option<i64> {
-                                                subjects.insert(sha, "");
+                                                subjects.insert(sha, "".to_string());
                                                 None
                                             }),
                                         );
@@ -4256,7 +4275,7 @@ pub fn __py_main() -> i64 {
                 report.push(format!(
                     "- introduced by `{}` {}",
                     __xlate_slice_str(&sha, None, Some(7 as i64), None),
-                    subjects.get(&sha).cloned().unwrap_or("")
+                    subjects.get(&sha).cloned().unwrap_or("".to_string())
                 ));
                 for sample in __xlate_slice_vec(&lines, None, Some(5 as i64), None) {
                     report.push(format!(

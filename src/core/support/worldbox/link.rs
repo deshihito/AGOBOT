@@ -19,6 +19,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -373,19 +378,19 @@ pub fn __data__CHANNEL_ID_RE() -> &'static __XlatePattern {
 
 pub fn _as_dict(raw: &Value) -> Option<Value> {
     if (raw.is_object()) {
-        return Some(raw);
+        return Some((raw).clone());
     }
     if (raw.is_string()) {
         // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (parsed) escape into enclosing scope (core/support/worldbox/link.py:37:8)
-        return Some(
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                parsed
-            } else {
-                ()
-            },
-        );
+        return if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+            parsed
+        } else {
+            ()
+        };
     }
-    None
+    {
+        None
+    }
 }
 
 pub fn is_channel_id(value: &Value) -> bool {
@@ -395,27 +400,27 @@ pub fn is_channel_id(value: &Value) -> bool {
 pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     let mut data = _as_dict(raw);
     if data.is_none() {
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     let mut mode = data.get("mode");
     if mode == "global" {
-        return ("global".to_string(), None);
+        return ("global".to_string(), { None });
     }
     if mode == "channel" {
         let mut channel_id = data.get("channelId");
         if is_channel_id(channel_id) {
             return ("channel".to_string(), channel_id);
         }
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     if mode == "none" {
-        return ("none".to_string(), None);
+        return ("none".to_string(), { None });
     }
     let mut legacy = data.get("chatChannelId");
     if is_channel_id(legacy) {
         return ("channel".to_string(), legacy);
     }
-    ("none".to_string(), None)
+    ("none".to_string(), { None })
 }
 
 pub fn parse_union_events(raw: &Value) -> bool {
@@ -442,7 +447,7 @@ pub fn build_union_settings_record(
         );
     }
     if mode.as_str() == "channel" {
-        if !(is_channel_id(channel_id)) {
+        if !(is_channel_id(&(serde_json::to_value(&(channel_id)).unwrap()))) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", "mode 'channel' には正しい形式の channelId が必要です"),
@@ -476,11 +481,23 @@ pub fn build_union_settings_record(
 pub fn parse_nation_guild_ids(raw: &Value) -> HashSet<String> {
     let mut data = _as_dict(raw);
     if data.is_none() {
-        return std::collections::HashSet::new();
+        return {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     }
     let mut inner = data.get("nations");
     if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
-        return std::collections::HashSet::new();
+        return {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
     }
     inner
         .into_iter()
@@ -504,31 +521,35 @@ pub fn build_link_status_fields(
     let mut fields: Vec<(String, String)> = vec![];
     if mode.as_str() == "channel" {
         if (channel_name).is_some() {
-            fields.push(("状態", format!("専用チャンネル連携中: #{}", channel_name)));
+            fields.push((
+                "状態".to_string(),
+                format!("専用チャンネル連携中: #{}", channel_name),
+            ));
         } else {
-            fields.push(("状態", "専用チャンネル連携中（連携先チャンネルが見つかりません。削除された可能性があります）"));
+            fields.push(("状態".to_string(), "専用チャンネル連携中（連携先チャンネルが見つかりません。削除された可能性があります）".to_string()));
         }
     } else if mode.as_str() == "global" {
         if (global_channel_name).is_some() {
             fields.push((
-                "状態",
+                "状態".to_string(),
                 format!("グローバルチャット流用中: #{}", global_channel_name),
             ));
         } else {
-            fields.push(("状態", "グローバルチャット流用中（このサーバーのグローバルチャット連携チャンネルが見つかりません）"));
+            fields.push(("状態".to_string(), "グローバルチャット流用中（このサーバーのグローバルチャット連携チャンネルが見つかりません）".to_string()));
         }
     } else {
-        fields.push(("状態", "未連携"));
+        fields.push(("状態".to_string(), "未連携".to_string()));
     }
     if !(has_nation) {
         fields.push((
-            "WORLD BOX の国",
-            "まだ建国されていません（連携設定は保存され、建国後にそのまま有効になります）",
+            ("WORLD BOX の国").to_string(),
+            "まだ建国されていません（連携設定は保存され、建国後にそのまま有効になります）"
+                .to_string(),
         ));
     }
     if !(missing_bot_permissions).is_empty() {
         fields.push((
-            "Bot の権限",
+            ("Bot の権限").to_string(),
             format!(
                 "{}{}",
                 "連携先チャンネルで足りない権限: ",

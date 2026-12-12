@@ -603,7 +603,7 @@ pub fn routes() -> Vec<Route> {
             if !__v.is_empty() {
                 __v
             } else {
-                ""
+                "".to_string()
             }
         }))
         .is_some())
@@ -615,7 +615,7 @@ pub fn routes() -> Vec<Route> {
             continue;
         }
         {
-            seen.insert(name);
+            seen.insert(serde_json::to_value(&(name)).unwrap());
         };
         let mut prefix = format!("AI_{}", name.to_uppercase());
         let mut key = {
@@ -659,10 +659,37 @@ pub fn routes() -> Vec<Route> {
                     .find(|(__k, _)| *__k == name.as_str())
                     .map(|(_, __v)| *__v)
                     .unwrap_or("")
+                    .to_string()
             }
         };
-        if !(key).is_empty() && !(model).is_empty() && base_url {
-            result.push(Route::new(name, model, base_url.rstrip("/"), key));
+        if !({
+            let __v = (key).clone();
+            if !__v.is_empty() {
+                {
+                    let __v = (model).clone();
+                    if !__v.is_empty() {
+                        base_url
+                    } else {
+                        __v
+                    }
+                }
+            } else {
+                __v
+            }
+        })
+        .is_empty()
+        {
+            result.push(Route::new(
+                name,
+                model,
+                {
+                    let __chars = "/";
+                    base_url
+                        .trim_end_matches(|__c: char| __chars.contains(__c))
+                        .to_string()
+                },
+                key,
+            ));
         }
     }
     result
@@ -893,17 +920,17 @@ pub fn supported_reasoning_efforts(provider: String, model: String) -> Vec<Strin
         __s.strip_prefix(&"free/").unwrap_or(__s).to_string()
     };
     let mut supported_families = (
-        "deepseek-",
-        "deepseek/",
-        "gemini-",
-        "gemini/",
-        "claude-",
-        "claude/",
-        "gpt-",
-        "gpt/",
-        "glm-",
-        "glm/",
-        "grok-",
+        "deepseek-".to_string(),
+        "deepseek/".to_string(),
+        "gemini-".to_string(),
+        "gemini/".to_string(),
+        "claude-".to_string(),
+        "claude/".to_string(),
+        "gpt-".to_string(),
+        "gpt/".to_string(),
+        "glm-".to_string(),
+        "glm/".to_string(),
+        "grok-".to_string(),
     );
     if model_id.starts_with(&supported_families) {
         return vec!["low".to_string(), "medium".to_string(), "high".to_string()];
@@ -919,14 +946,14 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
             __s.strip_prefix(&"free/").unwrap_or(__s).to_string()
         };
         let mut documented = (
-            "gemini-3.8-flash",
-            "gemini-3.1-pro",
-            "claude-sonnet-5.5",
-            "claude-opus-5.5",
-            "gpt-5.6-luna",
-            "gpt-5.6-sol",
-            "gpt-6-luna",
-            "gpt-6-astra",
+            "gemini-3.8-flash".to_string(),
+            "gemini-3.1-pro".to_string(),
+            "claude-sonnet-5.5".to_string(),
+            "claude-opus-5.5".to_string(),
+            "gpt-5.6-luna".to_string(),
+            "gpt-5.6-sol".to_string(),
+            "gpt-6-luna".to_string(),
+            "gpt-6-astra".to_string(),
         );
         return {
             let __t = (documented);
@@ -950,9 +977,9 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
         return false;
     }
     let mut chat = metadata.get("chat_capabilities")
-        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
     let mut upstream = metadata.get("upstream_metadata")
-        || __truthy(&serde_json::Value::Object(vec![].into_iter().collect()));
+        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
     let mut modality_values = (
         metadata.get("input_modalities"),
         metadata.get("modalities"),
@@ -1026,9 +1053,10 @@ pub async fn chat_with_model(
                 } else {
                     ""
                 })
+                .to_string()
         }
     };
-    if !(!(key).is_empty()) || !(base_url) || !(!(model).is_empty()) {
+    if !(!(key).is_empty()) || !(!(base_url).is_empty()) || !(!(model).is_empty()) {
         __xlate_raise(
             "RuntimeError",
             format!("{}", "指定プロバイダーの設定がありません"),
@@ -1039,10 +1067,23 @@ pub async fn chat_with_model(
     } else if name.as_str() == "apinex" && !(model.starts_with(&"free/")) {
         __xlate_raise("ModelNotAllowedError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。APInex は Free カテゴリ（`free/` 始まり）のモデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", model)));
     }
-    if !supported_reasoning_efforts(name, model).contains(&reasoning_effort) {
-        reasoning_effort = ();
+    if !supported_reasoning_efforts(name, model).contains(&((reasoning_effort).unwrap())) {
+        reasoning_effort = {
+            let _ = (());
+            None
+        };
     }
-    let mut route = Route::new(name, model, base_url.rstrip("/"), key);
+    let mut route = Route::new(
+        name,
+        model,
+        {
+            let __chars = "/";
+            base_url
+                .trim_end_matches(|__c: char| __chars.contains(__c))
+                .to_string()
+        },
+        key,
+    );
     let mut text = (_call(route, messages, max_tokens, reasoning_effort)).await;
     Answer::new(text, name, model)
 }
@@ -1090,19 +1131,26 @@ pub async fn _call(
         .into_iter()
         .collect(),
     );
-    if {
+    if ({
         let __v = (reasoning_effort).clone();
         if __v.is_some() {
-            std::collections::HashSet::from([
-                "low".to_string(),
-                "medium".to_string(),
-                "high".to_string(),
-            ])
-            .contains(&reasoning_effort)
+            Some(
+                serde_json::to_value(
+                    &(std::collections::HashSet::from([
+                        "low".to_string(),
+                        "medium".to_string(),
+                        "high".to_string(),
+                    ])
+                    .contains(&reasoning_effort)),
+                )
+                .unwrap(),
+            )
         } else {
-            __v
+            (__v).map(|__x| serde_json::to_value(&(__x)).unwrap())
         }
-    } {
+    })
+    .is_some()
+    {
         payload["reasoning_effort"] = serde_json::to_value(&(reasoning_effort)).unwrap();
     }
     // UNIMPLEMENTED: statement AsyncWith is not supported in v1 (core/general/ai/ai_provider_router.py:299:4)
@@ -1139,7 +1187,7 @@ pub async fn chat(messages: Vec<Value>, max_tokens: i64) -> Answer {
         if __data__cooldown_until()
             .get(&route.name)
             .cloned()
-            .unwrap_or(0)
+            .unwrap_or(((0) as f64))
             > __xlate_monotonic()
         {
             continue;

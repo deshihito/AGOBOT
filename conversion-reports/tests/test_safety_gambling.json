@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 633,
- "full": 491,
- "partial": 64,
+ "full": 492,
+ "partial": 63,
  "unsupported": [
   {
    "src": "tests/test_safety_gambling.py:23:0",
@@ -784,12 +784,6 @@
   },
   {
    "src": "tests/test_safety_gambling.py:341:36",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_safety_gambling.py:351:37",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

@@ -3638,11 +3638,11 @@ impl MiningDefinitionTest {
     pub fn test_old_daily_caps_are_gone(&mut self) {
         for name in {
             let __t = ((
-                "YIELD_TABLE",
-                "DAILY_USER_LIMIT",
-                "COOLDOWN_HOURS",
-                "DAILY_GLOBAL_COIN_CAP",
-                "DAILY_GLOBAL_MATERIAL_CAP",
+                "YIELD_TABLE".to_string(),
+                "DAILY_USER_LIMIT".to_string(),
+                "COOLDOWN_HOURS".to_string(),
+                "DAILY_GLOBAL_COIN_CAP".to_string(),
+                "DAILY_GLOBAL_MATERIAL_CAP".to_string(),
             ));
             vec![
                 __t.0.clone(),
@@ -5495,7 +5495,11 @@ impl RegistryTest {
         );
         todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
         for action_id in {
-            let __t = (("general:mining", "general:lottery_buy", "general:steal"));
+            let __t = ((
+                "general:mining".to_string(),
+                "general:lottery_buy".to_string(),
+                "general:steal".to_string(),
+            ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut spec = registry.by_id(action_id);

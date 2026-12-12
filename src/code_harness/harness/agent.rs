@@ -684,21 +684,25 @@ pub fn _slug(text: String, limit: i64) -> String {
             .to_string()
     };
     {
-        let __v = (__xlate_slice_str(&s, None, Some(limit as i64), None)).clone();
-        if !__v.is_empty() {
-            __v
-        } else {
-            "task"
+        let __chars = "-";
+        {
+            let __v = (__xlate_slice_str(&s, None, Some(limit as i64), None)).clone();
+            if !__v.is_empty() {
+                __v
+            } else {
+                "task".to_string()
+            }
         }
+        .trim_matches(|__c: char| __chars.contains(__c))
+        .to_string()
     }
-    .strip("-")
 }
 
 pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
     let mut proc = __xlate_subprocess_run(
         &vec![
-            "git".to_string(),
-            "-C".to_string(),
+            "git",
+            "-C",
             root.to_string_lossy().into_owned(),
             todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         ],
@@ -711,21 +715,25 @@ pub fn _git(root: &PathBuf, args: Vec<String>) -> (i64, String) {
     );
     (
         proc.returncode,
-        ({
-            let __v = (proc.stdout).clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                ""
+        format!(
+            "{}{}",
+            {
+                let __v = (proc.stdout).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "".to_string()
+                }
+            },
+            {
+                let __v = (proc.stderr).clone();
+                if !__v.is_empty() {
+                    __v
+                } else {
+                    "".to_string()
+                }
             }
-        }) + ({
-            let __v = (proc.stderr).clone();
-            if !__v.is_empty() {
-                __v
-            } else {
-                ""
-            }
-        }),
+        ),
     )
 }
 
@@ -757,7 +765,7 @@ pub fn git_diff(root: &PathBuf) -> (String, String) {
     if !(is_git_repo(root)) {
         let (mut stats, mut diffs) = (vec![], vec![]);
         for sub in child_repos(root) {
-            let (mut s, mut d) = git_diff(&sub);
+            let (mut s, mut d) = git_diff(&(sub));
             if !({
                 let __v = (s).clone();
                 if !__v.is_empty() {
@@ -919,9 +927,9 @@ pub fn _brief_result(result: String) -> String {
     let mut first = if !(result).is_empty() {
         __xlate_index(&__xlate_splitlines(&result), 0 as i64)
     } else {
-        ""
+        "".to_string()
     };
-    todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")
+    __xlate_slice_str(&first, None, Some(100 as i64), None)
 }
 
 fn main() {}

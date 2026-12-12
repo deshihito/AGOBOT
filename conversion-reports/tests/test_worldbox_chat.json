@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 595,
- "full": 516,
+ "full": 517,
  "partial": 23,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `delete` has unannotated parameter `key`"
-  },
-  {
-   "src": "tests/test_worldbox_chat.py:40:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `update` has no rule"
   },
   {
    "src": "tests/test_worldbox_chat.py:56:4",
@@ -369,10 +363,10 @@
    "reason": "return type of `entry` inferred as `Value`"
   },
   {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
+   "src": "tests/test_worldbox_chat.py:40:4",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict mutation on a Value receiver is not aliased"
   },
   {
    "src": ":0:0",
@@ -435,7 +429,7 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
-   "src": "tests/test_worldbox_chat.py:182:12",
+   "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"

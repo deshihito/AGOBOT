@@ -2585,7 +2585,7 @@ fn __xlate_assert_count_eq(
 
 // project import `core.support` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (tests/test_server_assist_reactionroles.py:18:0)
+pub use crate::core::support::storage::KVStore;
 
 pub use crate::core::support::server_assist::can_assign_roles;
 pub use crate::core::support::server_assist::discover_features;
@@ -2695,10 +2695,11 @@ impl FakeGuild {
         __this.id = 1;
         __this.me = __XlateNamespace::new(vec![(
             "top_role".to_string(),
-            serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, false))).unwrap(),
+            serde_json::to_value(&(FakeRole::new(999, "role".to_string(), 999, ((false) as i64))))
+                .unwrap(),
         )]);
-        __this.role = FakeRole::new(10, "role".to_string(), 10, false);
-        __this.high_role = FakeRole::new(20, "role".to_string(), 1000, false);
+        __this.role = FakeRole::new(10, "role".to_string(), 10, ((false) as i64));
+        __this.high_role = FakeRole::new(20, "role".to_string(), 1000, ((false) as i64));
         __this.member = FakeMember::new(1, false);
         __this.channel = FakeChannel::new(10, "roles".to_string());
         __this.channels = serde_json::to_value(
@@ -2739,7 +2740,7 @@ pub fn main() {
         .parent()
         .map(|__s| __s.to_string_lossy().into_owned())
         .unwrap_or_default();
-        if !Vec::<String>::new().contains(&ROOT) {
+        if !Vec::<String>::new().contains(&(ROOT)) {
             {
                 let _ = 0;
                 let _ = ROOT;

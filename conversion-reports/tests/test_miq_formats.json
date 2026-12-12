@@ -2,9 +2,9 @@
  "source": "tests/test_miq_formats.py",
  "from": "python",
  "to": "rust",
- "total": 2834,
- "full": 2518,
- "partial": 75,
+ "total": 2844,
+ "full": 2530,
+ "partial": 74,
  "unsupported": [
   {
    "src": "tests/test_miq_formats.py:26:0",
@@ -17,12 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_avatar_bytes` has unannotated parameter(s): color"
-  },
-  {
-   "src": "tests/test_miq_formats.py:41:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_font_path` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_miq_formats.py:46:0",
@@ -1509,6 +1503,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_miq_formats.py:41:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_font_path` inferred as `Option<String>`"
+  },
+  {
    "src": "tests/test_miq_formats.py:121:18",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -1597,18 +1597,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `random` inferred as `f64`"
-  },
-  {
-   "src": "tests/test_miq_formats.py:699:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_miq_formats.py:701:12",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_miq_formats.py:728:47",

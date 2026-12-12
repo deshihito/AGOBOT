@@ -2790,7 +2790,8 @@ pub const MIN_PLAYERS: i64 = 4;
 pub const MAX_PLAYERS: i64 = 12;
 
 pub fn gauge_panel(title: String, body: String, png: Vec<u8>, filename: String) -> GamePanelView {
-    let mut panel = GamePanelView::new(title, body, 600, None);
+    let mut panel =
+        GamePanelView::new(title, body, serde_json::to_value(&(600)).unwrap(), { None });
     panel.add_extra(__XlateMediaGallery::new(
         vec![__XlateMediaGalleryItem::new(
             format!("attachment://{}", filename),
@@ -2802,104 +2803,7 @@ pub fn gauge_panel(title: String, body: String, png: Vec<u8>, filename: String) 
     panel
 }
 
-#[derive(Clone)]
-pub struct HintModal {
-    pub __base: __XlateModal,
-    pub hint: __XlateTextInput,
-    pub cog: Gauge,
-    pub game: GaugeGame,
-}
-impl HintModal {
-    pub fn __xlate_placeholder() -> Self {
-        Self {
-            __base: __XlateModal::new(Some(String::new()), None, None),
-            hint: __XlateTextInput::new(None, 1i64, None, None, None, true, None, None, None, None),
-            cog: Gauge::__xlate_placeholder(),
-            game: GaugeGame::__xlate_placeholder(),
-        }
-    }
-    pub fn new(cog: Gauge, game: GaugeGame) -> Self {
-        let __item_hint: __XlateTextInput = {
-            let __ui_0 = Some("ターゲットの位置にふさわしい例え（1つ）".to_string());
-            let __ui_1 = Some(80);
-            __XlateTextInput::new(
-                __ui_0, 1i64, None, None, None, true, None, __ui_1, None, None,
-            )
-        };
-        let __base: __XlateModal = {
-            let __ui_2 = Some("ヒントを出す".to_string());
-            __XlateModal::new(__ui_2, None, None)
-        };
-        let mut __this = Self {
-            __base,
-            hint: __item_hint.clone(),
-            cog: Gauge::__xlate_placeholder(),
-            game: GaugeGame::__xlate_placeholder(),
-        };
-        __this.__base = {
-            let __ui_3 = Some("ヒントを出す".to_string());
-            __XlateModal::new(__ui_3, None, None)
-        };
-        __this
-            .__base
-            .init_children(vec![__item_hint.clone().into_item()]);
-        __this.cog = cog.clone();
-        __this.game = game.clone();
-        __this
-    }
-    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
-        self.__base.add_item(__item);
-        self.clone()
-    }
-    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
-        self.__base.remove_item(__item);
-        self.clone()
-    }
-    pub fn clear_items(&self) -> Self {
-        self.__base.clear_items();
-        self.clone()
-    }
-    pub fn to_components(&self) -> serde_json::Value {
-        self.__base.to_components()
-    }
-    pub fn stop(&self) {
-        self.__base.stop()
-    }
-    pub fn is_finished(&self) -> bool {
-        self.__base.is_finished()
-    }
-    pub fn wait(&self) -> bool {
-        self.__base.wait()
-    }
-    pub fn to_dict(&self) -> serde_json::Value {
-        self.__base.to_dict()
-    }
-    pub fn get_children(&self) -> Vec<__XlateUiItem> {
-        self.__base.get_children()
-    }
-    pub fn get_timeout(&self) -> Option<f64> {
-        self.__base.get_timeout()
-    }
-    pub fn set_timeout(&self, __v: Option<f64>) {
-        self.__base.set_timeout(__v)
-    }
-    pub fn get_title(&self) -> String {
-        self.__base.get_title()
-    }
-    pub fn set_title(&self, __v: String) {
-        self.__base.set_title(__v)
-    }
-    pub fn get_custom_id(&self) -> String {
-        self.__base.get_custom_id()
-    }
-    pub fn set_custom_id(&self, __v: String) {
-        self.__base.set_custom_id(__v)
-    }
-    pub fn get_id(&self) -> String {
-        self.__base.get_id()
-    }
-    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/general/gauge/cog.py:49:4)
-}
+// UNIMPLEMENTED: class HintModal: inheritance from discord.ui.Modal is not supported in v1 (core/general/gauge/cog.py:41:0)
 
 #[derive(Clone)]
 pub struct Gauge {

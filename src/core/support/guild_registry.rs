@@ -19,6 +19,11 @@ use std::collections::HashSet;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -241,7 +246,7 @@ impl __XlateLogger {
 
 // typing import (Any, Optional) (erased)
 
-// UNIMPLEMENTED: project import `core.support.storage` has unresolved symbol(s): KVStore (core/support/guild_registry.py:22:0)
+pub use crate::core::support::storage::KVStore;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -266,13 +271,16 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     } {
-        let mut channel_id = getattr(channel, "id", ());
+        let mut channel_id = {
+            let _ = &channel;
+            ()
+        };
         if !({
             let _ = &channel_id;
             false
@@ -282,7 +290,10 @@ pub fn _structure(guild: &Value) -> Value {
         } {
             continue;
         }
-        let mut ctype = getattr(channel, "type", ());
+        let mut ctype = {
+            let _ = &channel;
+            ()
+        };
         channels.push(serde_json::Value::Object(
             vec![
                 (
@@ -293,7 +304,11 @@ pub fn _structure(guild: &Value) -> Value {
                     ("name").to_string(),
                     serde_json::to_value(
                         &(format!("{}", {
-                            let __v = (getattr(channel, "name", "")).clone();
+                            let __v = ({
+                                let _ = &channel;
+                                ""
+                            })
+                            .clone();
                             if !__v.is_empty() {
                                 __v
                             } else {
@@ -325,7 +340,11 @@ pub fn _structure(guild: &Value) -> Value {
                     ("position").to_string(),
                     serde_json::to_value(
                         &({
-                            let __v = (getattr(channel, "position", 0)).clone();
+                            let __v = ({
+                                let _ = &channel;
+                                0
+                            })
+                            .clone();
                             if (__v != 0) {
                                 __v
                             } else {
@@ -359,13 +378,16 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     } {
-        let mut role_id = getattr(role, "id", ());
+        let mut role_id = {
+            let _ = &role;
+            ()
+        };
         if !({
             let _ = &role_id;
             false
@@ -385,7 +407,11 @@ pub fn _structure(guild: &Value) -> Value {
                     ("name").to_string(),
                     serde_json::to_value(
                         &(format!("{}", {
-                            let __v = (getattr(role, "name", "")).clone();
+                            let __v = ({
+                                let _ = &role;
+                                ""
+                            })
+                            .clone();
                             if !__v.is_empty() {
                                 __v
                             } else {
@@ -399,7 +425,11 @@ pub fn _structure(guild: &Value) -> Value {
                     ("position").to_string(),
                     serde_json::to_value(
                         &({
-                            let __v = (getattr(role, "position", 0)).clone();
+                            let __v = ({
+                                let _ = &role;
+                                0
+                            })
+                            .clone();
                             if (__v != 0) {
                                 __v
                             } else {
@@ -433,14 +463,20 @@ pub fn _structure(guild: &Value) -> Value {
             .cloned()
             .unwrap_or(serde_json::to_value(&(())).unwrap()))
         .clone();
-        if __v {
+        if false {
             __v
         } else {
             vec![]
         }
     } {
-        let mut member_id = getattr(member, "id", ());
-        if !(getattr(member, "bot", false)) {
+        let mut member_id = {
+            let _ = &member;
+            ()
+        };
+        if !({
+            let _ = &member;
+            false
+        }) {
             continue;
         }
         if !({
@@ -452,27 +488,45 @@ pub fn _structure(guild: &Value) -> Value {
         } {
             continue;
         }
-        bots.push(HashMap::from([
-            ("id".to_string(), format!("{}", member_id)),
-            (
-                "name".to_string(),
-                format!("{}", {
-                    let __v = (getattr(member, "display_name", ())).clone();
-                    if __v {
-                        __v
-                    } else {
-                        {
-                            let __v = (getattr(member, "name", "")).clone();
-                            if !__v.is_empty() {
+        bots.push(serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(format!("{}", member_id))).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
+                            let __v = ({
+                                let _ = &member;
+                                ()
+                            })
+                            .clone();
+                            if false {
                                 __v
                             } else {
-                                ""
+                                {
+                                    let __v = ({
+                                        let _ = &member;
+                                        ""
+                                    })
+                                    .clone();
+                                    if !__v.is_empty() {
+                                        __v
+                                    } else {
+                                        ""
+                                    }
+                                }
                             }
-                        }
-                    }
-                }),
-            ),
-        ]));
+                        })),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        ));
     }
     bots.sort_by_cached_key(|item| {
         __xlate_parse_int(
@@ -502,35 +556,45 @@ pub fn _structure(guild: &Value) -> Value {
         let _ = &me_id;
         false
     }) {
-        bot_info = HashMap::from([
-            ("id".to_string(), format!("{}", me_id)),
-            (
-                "name".to_string(),
-                format!("{}", {
-                    let __v = ({
-                        let _ = &me;
-                        ()
-                    })
-                    .clone();
-                    if __v {
-                        __v
-                    } else {
-                        {
+        bot_info = serde_json::Value::Object(
+            vec![
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(format!("{}", me_id))).unwrap(),
+                ),
+                (
+                    ("name").to_string(),
+                    serde_json::to_value(
+                        &(format!("{}", {
                             let __v = ({
                                 let _ = &me;
-                                ""
+                                ()
                             })
                             .clone();
-                            if !__v.is_empty() {
+                            if false {
                                 __v
                             } else {
-                                ""
+                                {
+                                    let __v = ({
+                                        let _ = &me;
+                                        ""
+                                    })
+                                    .clone();
+                                    if !__v.is_empty() {
+                                        __v
+                                    } else {
+                                        ""
+                                    }
+                                }
                             }
-                        }
-                    }
-                }),
-            ),
-        ]);
+                        })),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     }
     serde_json::Value::Object(
         vec![
@@ -569,28 +633,55 @@ pub fn _guild_value(guild: &Value) -> Value {
     todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
 }
 
-#[derive(Debug)]
 pub struct GuildRegistry {
-    pub kv: Option<Value>,
-    pub history_kv: Option<Value>,
+    pub kv: KVStore,
+    pub history_kv: KVStore,
 }
 impl GuildRegistry {
     pub fn new(kv: Option<KVStore>, history_kv: Option<KVStore>) -> Self {
         let mut __this = Self {
-            kv: None,
-            history_kv: None,
+            kv: crate::core::support::storage::KVStore::new(
+                String::new(),
+                serde_json::Value::Null,
+                None,
+                0.0f64,
+                0.0f64,
+                0.0f64,
+                false,
+            ),
+            history_kv: crate::core::support::storage::KVStore::new(
+                String::new(),
+                serde_json::Value::Null,
+                None,
+                0.0f64,
+                0.0f64,
+                0.0f64,
+                false,
+            ),
         };
-        __this.kv = Some(serde_json::to_value(&((kv).is_some() || KVStore(NAMESPACE))).unwrap());
-        __this.history_kv = Some(
-            serde_json::to_value(&((history_kv).is_some() || KVStore(HISTORY_NAMESPACE))).unwrap(),
-        );
+        __this.kv = {
+            let __v = (kv).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        };
+        __this.history_kv = {
+            let __v = (history_kv).clone();
+            if __v.is_some() {
+                __v.unwrap()
+            } else {
+                todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")
+            }
+        };
         __this
     }
     pub async fn record(&mut self, guild: &Value) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:133:8)
     }
     pub async fn record_event(&mut self, guild: &Value, event: String) {
-        if !("joined", "removed").contains(&event) {
+        if !("joined".to_string(), "removed".to_string()).contains(&event) {
             return;
         }
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:146:8)
@@ -608,7 +699,13 @@ impl GuildRegistry {
     }
     pub async fn sync_all(&mut self, guilds: &Value) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/guild_registry.py:177:8)
-        let mut seen: HashSet<String> = std::collections::HashSet::new();
+        let mut seen: HashSet<String> = {
+            let __src: HashSet<Value> = (std::collections::HashSet::new());
+            __src
+                .into_iter()
+                .map(|__x| __str_of(&(__x)))
+                .collect::<HashSet<String>>()
+        };
         for guild in {
             let __v = (guilds);
             let mut __items: Vec<Value> = Vec::new();
@@ -640,7 +737,7 @@ impl GuildRegistry {
             {
                 seen.insert(format!("{}", guild_id));
             };
-            (self.record(&guild)).await;
+            (self.record(&(guild))).await;
         }
         for key in current.into_iter().collect::<Vec<_>>() {
             if !seen.contains(&key) {
@@ -660,7 +757,7 @@ pub fn get_registry() -> GuildRegistry {
     if __global__registry().lock().unwrap().clone().is_none() {
         *__global__registry().lock().unwrap() = Some(GuildRegistry::new(None, None));
     }
-    __global__registry().lock().unwrap().clone().unwrap()
+    (__global__registry().lock().unwrap().clone()).unwrap()
 }
 
 pub fn set_registry(registry: Option<GuildRegistry>) {

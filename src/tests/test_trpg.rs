@@ -1,5 +1,3 @@
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -3255,14 +3253,18 @@ impl CharacterTest {
     }
     pub fn test_create_character_uses_given_abilities_as_is(&mut self) {
         let mut pack = get_pack("modern_horror");
-        let mut given = HashMap::from([
-            ("筋力".to_string(), 70),
-            ("敏捷".to_string(), 65),
-            ("体力".to_string(), 60),
-            ("知力".to_string(), 55),
-            ("精神".to_string(), 80),
-            ("魅力".to_string(), 45),
-        ]);
+        let mut given = serde_json::Value::Object(
+            vec![
+                (("筋力").to_string(), serde_json::to_value(&(70)).unwrap()),
+                (("敏捷").to_string(), serde_json::to_value(&(65)).unwrap()),
+                (("体力").to_string(), serde_json::to_value(&(60)).unwrap()),
+                (("知力").to_string(), serde_json::to_value(&(55)).unwrap()),
+                (("精神").to_string(), serde_json::to_value(&(80)).unwrap()),
+                (("魅力").to_string(), serde_json::to_value(&(45)).unwrap()),
+            ]
+            .into_iter()
+            .collect(),
+        );
         let mut character = system.create_character();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3345,7 +3347,7 @@ impl PackTest {
     }
     pub fn test_packs_shape(&mut self) {
         for pack in PACKS.values() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (skill, key, table, scenario, skills) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, table, skills, scenario, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }
@@ -3565,10 +3567,20 @@ impl SessionTest {
                 .into_iter()
                 .collect(),
             ),
-            HashMap::from([
-                ("type".to_string(), "scene"),
-                ("name".to_string(), "川沿いの倉庫"),
-            ]),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("type").to_string(),
+                        serde_json::to_value(&("scene")).unwrap(),
+                    ),
+                    (
+                        ("name").to_string(),
+                        serde_json::to_value(&("川沿いの倉庫")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             serde_json::Value::Object(
                 vec![
                     (
@@ -3687,7 +3699,9 @@ impl GmParseTest {
     }
     pub fn test_parse_plain_and_fenced(&mut self) {
         __xlate_assert_eq(
-            match &(crate::core::game::trpg::gm::parse_gm_json("{\"narration\": \"x\"}")) {
+            match &(crate::core::game::trpg::gm::parse_gm_json(Some(
+                ("{\"narration\": \"x\"}").to_string(),
+            ))) {
                 Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
@@ -3699,8 +3713,9 @@ impl GmParseTest {
             None,
         );
         __xlate_assert_eq(
-            match &(crate::core::game::trpg::gm::parse_gm_json("前置き\n```json\n{\"a\": 1}\n```"))
-            {
+            match &(crate::core::game::trpg::gm::parse_gm_json(Some(
+                ("前置き\n```json\n{\"a\": 1}\n```").to_string(),
+            ))) {
                 Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
                 None => __XlatePyVal::Null,
             },
@@ -3712,7 +3727,9 @@ impl GmParseTest {
             None,
         );
         {
-            let __v = match &(crate::core::game::trpg::gm::parse_gm_json("json ではない")) {
+            let __v = match &(crate::core::game::trpg::gm::parse_gm_json(Some(
+                ("json ではない").to_string(),
+            ))) {
                 Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
                 None => __XlatePyVal::Null,
             };
@@ -3725,7 +3742,7 @@ impl GmParseTest {
             }
         };
         {
-            let __v = match &(crate::core::game::trpg::gm::parse_gm_json(None)) {
+            let __v = match &(crate::core::game::trpg::gm::parse_gm_json({ None })) {
                 Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             };
@@ -3743,12 +3760,12 @@ impl GmParseTest {
         let mut outcome = gm.fallback_resolution(session, session.declarations);
         for key in {
             let __t = ((
-                "narration",
-                "npc_lines",
-                "check_requests",
-                "reveals",
-                "deltas",
-                "ended",
+                "narration".to_string(),
+                "npc_lines".to_string(),
+                "check_requests".to_string(),
+                "reveals".to_string(),
+                "deltas".to_string(),
+                "ended".to_string(),
             ));
             vec![
                 __t.0.clone(),

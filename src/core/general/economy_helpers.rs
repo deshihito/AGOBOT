@@ -20,6 +20,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -523,15 +528,19 @@ pub async fn record_transaction_history(
 // UNIMPLEMENTED: function `wallet_cog` has unannotated parameter(s): bot, error_factory (core/general/economy_helpers.py:37:0)
 
 pub fn item_name(item_id: String) -> String {
-    let mut definition = __get(&items_core.ITEM_DEFS, item_id);
-    if __truthy(&definition) {
-        (definition)
-            .get("name")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
-            .clone()
-    } else {
-        item_id
-    }
+    let mut definition = __get(&items_core.ITEM_DEFS, &item_id);
+    __str_of(
+        &(if __truthy(&(definition)) {
+            __str_of(
+                &((definition)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            )
+        } else {
+            item_id
+        }),
+    )
 }
 
 pub fn fmt_tokens(amount: f64) -> String {
