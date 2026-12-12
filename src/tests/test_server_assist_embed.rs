@@ -2620,11 +2620,14 @@ impl FakeUser {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeMessage {
     pub id: i64,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self { id: 0i64 }
+    }
     pub fn new(message_id: i64) -> Self {
         Self { id: message_id }
     }

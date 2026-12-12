@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/cog.py",
  "from": "python",
  "to": "rust",
- "total": 17,
- "full": 8,
+ "total": 23,
+ "full": 15,
  "partial": 2,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/cog.py:280:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

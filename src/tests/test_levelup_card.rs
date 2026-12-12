@@ -2575,8 +2575,8 @@ impl LevelupCardThemeTest {
         let mut seen = vec![];
         let mut current = crate::core::general::exp::levelup_card::DEFAULT_THEME;
         for _ in 0..__len(&levelup_card.THEMES) {
-            current = crate::core::general::exp::levelup_card::next_theme(current);
-            seen.push(current);
+            current = crate::core::general::exp::levelup_card::next_theme(Some(current));
+            seen.push(current.clone());
         }
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2974,9 +2974,9 @@ impl LevelupCardXpBarTest {
             1,
             None,
             "default".to_string(),
-            0.25,
-            120,
-            340,
+            Some(0.25),
+            Some(120),
+            Some(340),
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((barred.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),

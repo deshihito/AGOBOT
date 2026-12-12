@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 46,
- "full": 23,
+ "full": 24,
  "partial": 8,
  "unsupported": [
   {
@@ -41,12 +41,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.jinrou.views` has unresolved symbol(s): NightActionView, RoleCheckView"
-  },
-  {
-   "src": "core/game/jinrou/gameloop.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/jinrou/gameloop.py:32:4",

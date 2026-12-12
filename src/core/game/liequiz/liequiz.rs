@@ -869,7 +869,7 @@ impl LieQuizSession {
             })
             .collect::<Vec<_>>();
         self.rng.shuffle(self.choices);
-        self.choices
+        self.choices.clone()
     }
     pub fn vote(&mut self, user_id: i64, choice_index: i64) -> bool {
         if !self.players.contains(&user_id) || self.votes.contains_key(&user_id) {

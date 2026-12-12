@@ -293,7 +293,7 @@ pub fn render_meme_png(
 ) -> Vec<u8> {
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/meme.py:61:4)
     let mut top = __xlate_slice_str(
-        &_miq_clean_text(top_text),
+        &_miq_clean_text(Some(top_text)),
         None,
         Some(MEME_MAX_TEXT as i64),
         None,
@@ -301,7 +301,7 @@ pub fn render_meme_png(
     .trim()
     .to_string();
     let mut bottom = __xlate_slice_str(
-        &_miq_clean_text(bottom_text),
+        &_miq_clean_text(Some(bottom_text)),
         None,
         Some(MEME_MAX_TEXT as i64),
         None,
@@ -378,8 +378,12 @@ pub fn render_meme_png(
 
 // UNIMPLEMENTED: class MemeCancelView: inheritance from AttachmentWaitCancelView is not supported in v1 (core/general/meme.py:161:0)
 
+#[derive(Clone)]
 pub struct MemeMixin {}
 impl MemeMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn _meme_font_for(&self, user_id: i64) -> Option<String> {
         let mut prefs = miq_get_prefs(user_id);
         if prefs.get("font") {

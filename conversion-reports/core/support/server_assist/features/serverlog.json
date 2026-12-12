@@ -22,7 +22,7 @@
    "src": "core/support/server_assist/features/serverlog.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/serverlog.py:44:14",

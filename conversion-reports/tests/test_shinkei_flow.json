@@ -2,9 +2,9 @@
  "source": "tests/test_shinkei_flow.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 281,
- "partial": 13,
+ "total": 180,
+ "full": 146,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_shinkei_flow.py:7:0",
@@ -151,196 +151,10 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_shinkei_flow.py:75:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `s.Shinkei` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:77:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `start` has unannotated parameter `joiners`"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:90:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `flip` has unannotated parameter `user`"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:95:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `wait_current` has unannotated parameter `g`"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:100:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:100:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:101:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:120:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:123:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:128:8",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `fake_idle` has unannotated parameter(s): channel"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:133:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:137:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:138:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:139:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:142:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:148:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:151:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:159:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:166:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `board_text` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:66",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `s.BoardView` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:66",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `s.BoardView` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:66",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:171:52",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:172:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:177:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:187:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_shinkei_flow.py:70:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_shinkei_flow.py:15:10",
@@ -394,36 +208,6 @@
   },
   {
    "src": "tests/test_shinkei_flow.py:62:18",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:75:29",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:163:8",
-   "node": "Import",
-   "rule": "py-import-stdlib",
-   "reason": "Python `re` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:164:16",
-   "node": "Call",
-   "rule": "py-import-stdlib",
-   "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:168:20",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_shinkei_flow.py:170:48",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

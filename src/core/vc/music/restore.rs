@@ -1337,8 +1337,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct RestoreMixin {}
 impl RestoreMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn cog_load(&self) {
         if !(self._snapshot_loop.is_running()) {
             self._snapshot_loop.start();

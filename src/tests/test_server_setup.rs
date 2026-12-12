@@ -2533,9 +2533,9 @@ impl FakeRole {
         let mut __this = Self {
             mention: String::new(),
         };
-        __this.id = role_id;
-        __this.name = name;
-        __this.position = position;
+        __this.id = role_id.clone();
+        __this.name = name.clone();
+        __this.position = position.clone();
         __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }
@@ -2562,10 +2562,10 @@ impl FakeChannel {
             hooks: Vec::new(),
             created: Vec::new(),
         };
-        __this.id = channel_id;
-        __this.name = name;
+        __this.id = channel_id.clone();
+        __this.name = name.clone();
         __this.position = position;
-        __this.perms = perms;
+        __this.perms = perms.clone();
         __this.mention = format!("<#{}>", __str_of(&channel_id));
         __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this.hooks = vec![];
@@ -2604,8 +2604,8 @@ impl FakeWebhook {
             )
             .unwrap(),
         );
-        __this.name = name;
-        __this.token = token;
+        __this.name = name.clone();
+        __this.token = token.clone();
         __this.send = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         __this
     }
@@ -2754,137 +2754,7 @@ impl FakeResponse {
 
 // UNIMPLEMENTED: function `fake_interaction` has unannotated parameter(s): guild, user_id, roles (tests/test_server_setup.py:99:0)
 
-pub struct Base {
-    pub __base: __XlateTestCase,
-    pub tmp: __XlateTempDir,
-    pub path: String,
-    pub db: FakeKVSupabase,
-    pub guild: FakeGuild,
-    pub cogs: Value,
-    pub bot: __XlateNamespace,
-    pub cog: Option<Value>,
-}
-impl Base {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            tmp: __XlateTempDir::new(None, None, None, true, true),
-            path: String::new(),
-            db: crate::tests::fake_kv_supabase::FakeKVSupabase::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-            ),
-            guild: FakeGuild::new(serde_json::Value::Null, 0i64),
-            cogs: serde_json::Value::Null,
-            bot: __XlateNamespace::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "new_store" => __xlate_catch(|| {
-                            self.new_store();
-                        }),
-                        "reload" => __xlate_catch(|| {
-                            self.reload(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "new_store" => __xlate_catch(|| {
-                            self.new_store();
-                        }),
-                        "reload" => __xlate_catch(|| {
-                            self.reload(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.path = std::path::PathBuf::from(&self.tmp.name())
-            .join(&"bot_kv.json")
-            .to_string_lossy()
-            .into_owned();
-        self.db = FakeKVSupabase::new((), ());
-        crate::core::support::guild_settings::set_store(self.new_store());
-        todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        self.guild = FakeGuild::new(serde_json::to_value(&(ALL)).unwrap(), 10);
-        self.cogs = serde_json::Value::Object(vec![].into_iter().collect());
-        self.bot = __XlateNamespace::new(vec![
-            (
-                "get_cog".to_string(),
-                serde_json::to_value(&(self.cogs.get)).unwrap(),
-            ),
-            (
-                "user".to_string(),
-                serde_json::to_value(
-                    &(__XlateNamespace::new(vec![
-                        ("id".to_string(), serde_json::to_value(&(1)).unwrap()),
-                        (
-                            "name".to_string(),
-                            serde_json::to_value(&("AGOBOT")).unwrap(),
-                        ),
-                    ])),
-                )
-                .unwrap(),
-            ),
-        ]);
-        self.cog = Some(serde_json::to_value(&(server_setup.ServerSetup(self.bot))).unwrap());
-    }
-    pub fn new_store(&mut self) -> GuildSettings {
-        crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings"))
-    }
-    // UNIMPLEMENTED: return type of `reload` cannot be determined uniquely from its return statements (tests/test_server_setup.py:124:4)
-    // UNIMPLEMENTED: function `labels` has unannotated parameter(s): view (tests/test_server_setup.py:129:4)
-}
+// UNIMPLEMENTED: class Base: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_server_setup.py:108:0)
 
 // UNIMPLEMENTED: class SettingsStorageTest: inheritance from Base is not supported in v1 (tests/test_server_setup.py:133:0)
 
@@ -2917,12 +2787,8 @@ pub fn main() {
             let __ut_opts = __xlate_parse_test_argv(None, None, None, None);
             let mut __ut_result = __XlateTestResult::new(&__ut_opts);
             for __ut_name in __ut_opts.names.clone() {
-                if !__xlate_test_name_known(
-                    &__ut_opts,
-                    &__ut_name,
-                    "tests.test_server_setup",
-                    &[("Base", &[])],
-                ) {
+                if !__xlate_test_name_known(&__ut_opts, &__ut_name, "tests.test_server_setup", &[])
+                {
                     __ut_result.failed_test(&__ut_name, "tests.test_server_setup");
                 }
             }

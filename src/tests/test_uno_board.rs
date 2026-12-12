@@ -2377,7 +2377,10 @@ impl RenderHandTest {
         ];
         let mut data = crate::core::game::uno::board::render_hand(
             hand,
-            std::collections::HashSet::from(["青の5".to_string(), "Wild".to_string()]),
+            Some(std::collections::HashSet::from([
+                "青の5".to_string(),
+                "Wild".to_string(),
+            ])),
         );
         let (mut width, mut height) = _png_size(data);
         __xlate_assert_cmp(

@@ -2,8 +2,8 @@
  "source": "code-harness/harness/tools.py",
  "from": "python",
  "to": "rust",
- "total": 1151,
- "full": 1019,
+ "total": 1147,
+ "full": 1015,
  "partial": 60,
  "unsupported": [
   {

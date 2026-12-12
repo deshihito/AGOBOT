@@ -2708,7 +2708,11 @@ impl JankenEscrowTest {
                 .unwrap(),
         )]);
     }
-    // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_janken_escrow.py:51:4)
+    pub fn make_cog(&mut self) -> Janken {
+        let mut cog = crate::core::game::janken::cog::Janken::new(self.bot);
+        cog.escrow_ledger = crate::core::game::janken::cog::EscrowLedger::new(self.path);
+        cog
+    }
     pub fn make_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `players`")
     }

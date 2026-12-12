@@ -2,8 +2,8 @@
  "source": "core/vc/music/connection.py",
  "from": "python",
  "to": "rust",
- "total": 117,
- "full": 75,
+ "total": 119,
+ "full": 77,
  "partial": 14,
  "unsupported": [
   {
@@ -133,10 +133,10 @@
    "reason": "decorator `@commands.command()` is unsupported by default"
   },
   {
-   "src": "core/vc/music/connection.py:104:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `ffversion` has unannotated parameter(s): ctx"
+   "src": "core/vc/music/connection.py:106:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "core/vc/music/connection.py:138:11",

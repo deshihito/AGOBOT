@@ -2593,9 +2593,43 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-// UNIMPLEMENTED: class FakeRole: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:38:0)
+#[derive(Clone, Debug)]
+pub struct FakeRole {
+    pub id: i64,
+    pub name: String,
+    pub mention: String,
+    pub position: i64,
+    pub managed: bool,
+    pub _default: bool,
+}
+impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            mention: String::new(),
+            position: 0i64,
+            managed: false,
+            _default: false,
+        }
+    }
+    pub fn new(role_id: i64, name: String, position: i64, managed: bool, default: bool) -> Self {
+        Self {
+            id: role_id,
+            name,
+            mention: format!("<@&{}>", role_id),
+            position,
+            managed,
+            _default: default,
+        }
+    }
+    pub fn is_default(&self) -> bool {
+        self._default
+    }
+    // UNIMPLEMENTED: function `__ge__` has unannotated parameter(s): other (tests/test_server_assist_panel_refresh.py:50:4)
+}
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:54:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_panel_refresh.py:54:0)
 
 pub struct FakeGuild {
     pub id: i64,

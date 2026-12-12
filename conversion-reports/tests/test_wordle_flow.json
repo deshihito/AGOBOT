@@ -2,9 +2,9 @@
  "source": "tests/test_wordle_flow.py",
  "from": "python",
  "to": "rust",
- "total": 704,
- "full": 609,
- "partial": 13,
+ "total": 145,
+ "full": 115,
+ "partial": 7,
  "unsupported": [
   {
    "src": "tests/test_wordle_flow.py:4:0",
@@ -121,208 +121,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_wordle_flow.py:58:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `w.Wordle` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:60:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `start` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:69:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `guess` has unannotated parameter `user`"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:75:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:75:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:82:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:85:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:93:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:97:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:99:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:104:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_recruit` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:107:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:109:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:110:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:114:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:121:40",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `w.score` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:121:87",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `w.score` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:122:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `letter_status` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:123:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:124:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_wordle_flow.py:53:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_wordle_flow.py:151:24",
@@ -337,166 +139,10 @@
    "reason": "inheritance from FakeChannel is not supported in v1"
   },
   {
-   "src": "tests/test_wordle_flow.py:178:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `w.Wordle` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:180:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `start_real` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:191:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `guess` has unannotated parameter `cog`"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:200:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:203:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:204:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:205:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:215:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:216:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:217:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:222:14",
-   "node": "Call",
-   "rule": "py-asyncio-runtime",
-   "reason": "`asyncio.wait_for()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:225:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:233:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:236:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `cancel` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:237:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:245:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `w.Wordle` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:246:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_restore_session` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:249:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:253:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `submit_guess` has no rule"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:259:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `real_sleep` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:260:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:261:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:262:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_wordle_flow.py:167:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -525,18 +171,6 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
-   "src": "tests/test_wordle_flow.py:58:28",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:95:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
    "src": "tests/test_wordle_flow.py:127:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -553,30 +187,6 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `text` inferred as `String`"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:178:28",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:211:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": ":0:0",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_wordle_flow.py:245:24",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   }
  ],
  "llm_filled": 0,

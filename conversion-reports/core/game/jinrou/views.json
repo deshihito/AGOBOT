@@ -34,7 +34,7 @@
    "src": "core/game/jinrou/views.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): refresh_panel"
   },
   {
    "src": "core/game/jinrou/views.py:41:0",

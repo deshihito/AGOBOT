@@ -2,7 +2,7 @@
  "source": "tests/test_sweep2_majority_result.py",
  "from": "python",
  "to": "rust",
- "total": 100,
+ "total": 99,
  "full": 86,
  "partial": 7,
  "unsupported": [
@@ -11,12 +11,6 @@
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sweep2_majority_result.py:18:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Majority` has no rule"
   },
   {
    "src": "tests/test_sweep2_majority_result.py:34:65",

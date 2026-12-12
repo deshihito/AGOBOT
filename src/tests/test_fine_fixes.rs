@@ -3510,7 +3510,7 @@ pub use crate::core::general::common::GENERAL_ACTIONS;
 // UNIMPLEMENTED: project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES (tests/test_fine_fixes.py:33:0)
 
 pub use crate::core::support::panel_v2::as_panel_v2;
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_fine_fixes.py:34:0)
+pub use crate::core::support::panel_v2::PanelLayoutView;
 
 // project import `cogs` resolved via crate::
 
@@ -3795,7 +3795,7 @@ impl PrisonStoreTest {
         {
             let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
-                __data_T0(),
+                Some(__data_T0()),
                 store,
             )) {
                 Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
@@ -3810,8 +3810,11 @@ impl PrisonStoreTest {
             }
         };
         store.imprison("1");
-        let mut message =
-            crate::core::game::hub::prison::block_message("1".to_string(), __data_T0(), store);
+        let mut message = crate::core::game::hub::prison::block_message(
+            "1".to_string(),
+            Some(__data_T0()),
+            store,
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("逮捕中").to_string()),
             match &(message) {

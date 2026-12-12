@@ -134,6 +134,14 @@ impl std::fmt::Display for PartnerRow {
     }
 }
 impl PartnerRow {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            user_id: None,
+            sent: 0i64,
+            received: 0i64,
+        }
+    }
     pub fn new(name: String, user_id: Option<i64>, sent: i64, received: i64) -> Self {
         Self {
             name,
@@ -197,6 +205,22 @@ impl std::fmt::Display for PersonCard {
     }
 }
 impl PersonCard {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            username: String::new(),
+            user_id: None,
+            cluster_label: None,
+            cluster_size: 0i64,
+            received: 0i64,
+            sent: 0i64,
+            pagerank: 0.0f64,
+            betweenness: None,
+            hours: Vec::new(),
+            peaks: Vec::new(),
+            partners: Vec::new(),
+        }
+    }
     pub fn new(
         name: String,
         username: String,

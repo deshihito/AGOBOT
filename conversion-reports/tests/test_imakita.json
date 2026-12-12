@@ -40,7 +40,7 @@
    "src": "tests/test_imakita.py:21:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `reply` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_imakita.py:30:4",
@@ -172,7 +172,7 @@
    "src": "tests/test_imakita.py:80:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (client, trigger, error, _, response, cog) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (cog, response, client, error, _, trigger) escape into enclosing scope"
   },
   {
    "src": "tests/test_imakita.py:101:14",

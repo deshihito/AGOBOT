@@ -264,8 +264,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
 }
 
+#[derive(Clone)]
 pub struct RestoreMixin {}
 impl RestoreMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn restore_after_restart(&self) {
         _load_rooms();
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/vc/globalvc/restore.py:46:8)

@@ -2,28 +2,10 @@
  "source": "tests/test_rta_settings_cache.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 67,
- "partial": 8,
+ "total": 97,
+ "full": 85,
+ "partial": 9,
  "unsupported": [
-  {
-   "src": "tests/test_rta_settings_cache.py:16:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from SettingsMixin is not supported in v1"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:25:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_cache_put` has no rule"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:26:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_cache_get` has no rule"
-  },
   {
    "src": "tests/test_rta_settings_cache.py:27:8",
    "node": "Call",
@@ -37,25 +19,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_rta_settings_cache.py:33:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_cache_get` has no rule"
-  },
-  {
    "src": "tests/test_rta_settings_cache.py:34:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:39:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_rta_settings_cache.py:40:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -79,6 +43,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_rta_settings_cache.py:16:0",
+   "node": "Class",
+   "rule": "py-class-inherit",
+   "reason": "__init__ without super().__init__(); base placeholder used"
   },
   {
    "src": "tests/test_rta_settings_cache.py:10:15",

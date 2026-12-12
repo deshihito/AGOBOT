@@ -807,7 +807,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
         (),
         (),
         (),
-        rta_boards,
+        Some(rta_boards),
         server_boards,
         server_guild_info,
     )

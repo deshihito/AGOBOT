@@ -2,8 +2,8 @@
  "source": "core/support/entry.py",
  "from": "python",
  "to": "rust",
- "total": 110,
- "full": 83,
+ "total": 113,
+ "full": 86,
  "partial": 16,
  "unsupported": [
   {
@@ -67,10 +67,10 @@
    "reason": "inheritance from SnsSupportMixin, QuestSupportMixin, LevelUpSupportMixin, AuthSupportMixin, RoleSupportMixin, LogSupportMixin, StickySupportMixin, HoneypotSupportMixin, BinjouSupportMixin, VcAutoStartSupportMixin, GlobalChatSupportMixin, BotFixerSupportMixin, CommentGachaSupportMixin, WorldBoxLinkSupportMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/support/entry.py:740:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/support/entry.py:741:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

@@ -4213,7 +4213,7 @@ impl NewItemDefinitionTest {
             store,
             "1".to_string(),
             "confiscation_guard".to_string(),
-            __data_T0(),
+            Some(__data_T0()),
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -4224,7 +4224,7 @@ impl NewItemDefinitionTest {
             store,
             "1".to_string(),
             "steal_charm".to_string(),
-            __data_T0(),
+            Some(__data_T0()),
         );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
@@ -4242,7 +4242,7 @@ impl NewItemDefinitionTest {
             store,
             "1".to_string(),
             "mining_drink".to_string(),
-            __data_T0(),
+            Some(__data_T0()),
         );
         store.flush();
         let mut loaded = _item_store(tmp);

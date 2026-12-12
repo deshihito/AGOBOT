@@ -4,6 +4,8 @@
 //! the token, enforces the free-only rule, and forwards to DeepAI Code.
 //! With AGO_HARNESS_FAKE_MODEL=1 it serves a scripted fake instead (tests).
 
+use std::collections::HashMap;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -620,6 +622,7 @@ pub use crate::code_harness::harness::deepai::DeepAIError;
 pub use crate::code_harness::harness::deepai::FakeDeepAIClient;
 
 pub struct ModelGateway {
+    pub _tokens: HashMap<String, String>,
     pub _lock: std::sync::Arc<__XlateLock>,
 }
 impl ModelGateway {
@@ -629,8 +632,8 @@ impl ModelGateway {
         } else {
             self.client = DeepAIClient::new(None, 120.0);
         }
-        // UNIMPLEMENTED: annotated assignment target is unsupported (code-harness/harness/web/gateway.py:22:8)
         Self {
+            _tokens: HashMap::new(),
             _lock: __XlateLock::new(),
         }
     }
@@ -645,7 +648,7 @@ impl ModelGateway {
             __l.acquire();
             __l
         };
-        // UNIMPLEMENTED: assignment target is unsupported (code-harness/harness/web/gateway.py:28:12)
+        self._tokens.insert(token, job_id);
         __lock_0.release();
         token
     }
@@ -655,7 +658,7 @@ impl ModelGateway {
             __l.acquire();
             __l
         };
-        self._tokens.pop(token, ());
+        self._tokens.remove(&token).unwrap_or(());
         __lock_1.release();
     }
     pub fn valid(&self, token: Option<String>) -> bool {
@@ -667,7 +670,7 @@ impl ModelGateway {
             __l.acquire();
             __l
         };
-        return self._tokens.contains(&token);
+        return self._tokens.contains_key(&token);
         __lock_2.release();
     }
     pub fn job_id_for(&self, token: Option<String>) -> Option<String> {
@@ -679,7 +682,7 @@ impl ModelGateway {
             __l.acquire();
             __l
         };
-        return Some(self._tokens.get(token));
+        return self._tokens.get(&token).cloned();
         __lock_3.release();
     }
     pub fn handle_models(&self, token: Option<String>) -> (i64, Value) {

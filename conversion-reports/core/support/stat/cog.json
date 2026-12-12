@@ -2,9 +2,9 @@
  "source": "core/support/stat/cog.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 0,
- "partial": 2,
+ "total": 74,
+ "full": 58,
+ "partial": 3,
  "unsupported": [
   {
    "src": "core/support/stat/cog.py:1:0",
@@ -31,16 +31,58 @@
    "reason": "import `importlib.metadata` has no Rust mapping"
   },
   {
-   "src": "core/support/stat/cog.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/stat/cog.py:16:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
   },
   {
-   "src": "core/support/stat/cog.py:36:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/support/stat/cog.py:19:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
+  },
+  {
+   "src": "core/support/stat/cog.py:20:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `importlib.metadata.PackageNotFoundError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/stat/cog.py:27:78",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `distributions` has no rule"
+  },
+  {
+   "src": "core/support/stat/cog.py:27:78",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `distributions` has no rule"
+  },
+  {
+   "src": "core/support/stat/cog.py:31:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/stat/cog.py:33:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/stat/cog.py:33:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/support/stat/cog.py:34:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [
@@ -55,9 +97,17 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/stat/cog.py:27:31",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

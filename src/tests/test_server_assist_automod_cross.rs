@@ -2624,7 +2624,7 @@ impl DetectCrossSpamTest {
         ]);
         for i in 0..6 {
             {
-                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &off, 1, 7, 100 + __pymod(i, 3), 100.0 + (i as f64))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &off, 1, 7, 100 + __pymod(i, 3), Some(100.0 + (i as f64)))) { Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()), None => __XlatePyVal::Null };
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
                         self.__base.long_message,
@@ -2644,7 +2644,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     100,
-                    100.0 + (i as f64),
+                    Some(100.0 + (i as f64)),
                 );
         }
         todo!(
@@ -2660,7 +2660,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     100,
-                    100.0,
+                    Some(100.0),
                 )) {
                     Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                     None => __XlatePyVal::Null,
@@ -2681,7 +2681,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     200,
-                    101.0,
+                    Some(101.0),
                 )) {
                     Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                     None => __XlatePyVal::Null,
@@ -2700,7 +2700,7 @@ impl DetectCrossSpamTest {
             1,
             7,
             300,
-            102.0,
+            Some(102.0),
         );
         {
             let __v = match &(reason) {
@@ -2734,7 +2734,7 @@ impl DetectCrossSpamTest {
         .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
             {
-                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam("spam".to_string(), &self.current, 1, 7, ch, 100.0 + (i as f64))) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null };
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam("spam".to_string(), &self.current, 1, 7, ch, Some(100.0 + (i as f64)))) { Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()), None => __XlatePyVal::Null };
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
                         self.__base.long_message,
@@ -2752,7 +2752,7 @@ impl DetectCrossSpamTest {
             1,
             7,
             100,
-            100.0,
+            Some(100.0),
         );
         crate::core::support::server_assist::features::automod::detect_cross_spam(
             TEXT.to_string(),
@@ -2760,7 +2760,7 @@ impl DetectCrossSpamTest {
             1,
             7,
             200,
-            101.0,
+            Some(101.0),
         );
         {
             let __v =
@@ -2770,7 +2770,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     300,
-                    162.0,
+                    Some(162.0),
                 )) {
                     Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                     None => __XlatePyVal::Null,
@@ -2793,7 +2793,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     100,
-                    100.0,
+                    Some(100.0),
                 )) {
                     Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                     None => __XlatePyVal::Null,
@@ -2814,7 +2814,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     200,
-                    101.0,
+                    Some(101.0),
                 )) {
                     Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
                     None => __XlatePyVal::Null,
@@ -2835,7 +2835,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     300,
-                    102.0,
+                    Some(102.0),
                 )) {
                     Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                     None => __XlatePyVal::Null,
@@ -2863,7 +2863,7 @@ impl DetectCrossSpamTest {
                 1,
                 7,
                 ch,
-                100.0 + (i as f64),
+                Some(100.0 + (i as f64)),
             );
         }
         {
@@ -2874,7 +2874,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     100,
-                    103.0,
+                    Some(103.0),
                 )) {
                     Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                     None => __XlatePyVal::Null,
@@ -2894,7 +2894,7 @@ impl DetectCrossSpamTest {
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
             {
-                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 100, 100.0)) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null };
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 100, Some(100.0))) { Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()), None => __XlatePyVal::Null };
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
                         self.__base.long_message,
@@ -2904,7 +2904,7 @@ impl DetectCrossSpamTest {
                 }
             };
             {
-                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 200, 101.0)) { Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()), None => __XlatePyVal::Null };
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, guild, 7, 200, Some(101.0))) { Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()), None => __XlatePyVal::Null };
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
                         self.__base.long_message,
@@ -2922,7 +2922,7 @@ impl DetectCrossSpamTest {
                     1,
                     7,
                     300,
-                    102.0,
+                    Some(102.0),
                 )) {
                     Some(__pyv_27) => __XlatePyVal::Str((__pyv_27).to_string()),
                     None => __XlatePyVal::Null,
@@ -3010,7 +3010,7 @@ impl DetectRaidTest {
                     1,
                     11,
                     100,
-                    100.0,
+                    Some(100.0),
                 )) {
                     Some(__pyv_29) => __XlatePyVal::Str((__pyv_29).to_string()),
                     None => __XlatePyVal::Null,
@@ -3031,7 +3031,7 @@ impl DetectRaidTest {
                     1,
                     12,
                     100,
-                    101.0,
+                    Some(101.0),
                 )) {
                     Some(__pyv_31) => __XlatePyVal::Str((__pyv_31).to_string()),
                     None => __XlatePyVal::Null,
@@ -3050,7 +3050,7 @@ impl DetectRaidTest {
             1,
             13,
             200,
-            102.0,
+            Some(102.0),
         );
         {
             let __v = match &(reason) {
@@ -3078,7 +3078,7 @@ impl DetectRaidTest {
     pub fn test_same_user_repeats_do_not_count_as_raid(&mut self) {
         for i in 0..4 {
             {
-                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, 1, 11, 100, 100.0 + (i as f64))) { Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()), None => __XlatePyVal::Null };
+                let __v = match &(crate::core::support::server_assist::features::automod::detect_cross_spam(TEXT.to_string(), &self.current, 1, 11, 100, Some(100.0 + (i as f64)))) { Some(__pyv_37) => __XlatePyVal::Str((__pyv_37).to_string()), None => __XlatePyVal::Null };
                 if !matches!(__v, __XlatePyVal::Null) {
                     __xlate_assert_fail(
                         self.__base.long_message,
@@ -3096,7 +3096,7 @@ impl DetectRaidTest {
             1,
             11,
             100,
-            100.0,
+            Some(100.0),
         );
         crate::core::support::server_assist::features::automod::detect_cross_spam(
             "another copypasta here".to_string(),
@@ -3104,7 +3104,7 @@ impl DetectRaidTest {
             1,
             12,
             100,
-            101.0,
+            Some(101.0),
         );
         {
             let __v =
@@ -3114,7 +3114,7 @@ impl DetectRaidTest {
                     1,
                     13,
                     100,
-                    102.0,
+                    Some(102.0),
                 )) {
                     Some(__pyv_39) => __XlatePyVal::Str((__pyv_39).to_string()),
                     None => __XlatePyVal::Null,

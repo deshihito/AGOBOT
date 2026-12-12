@@ -293,8 +293,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
 }
 
+#[derive(Clone)]
 pub struct ManageMixin {}
 impl ManageMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `room_list_view` has unannotated parameter(s): guild (core/vc/globalvc/manage.py:47:4)
     // UNIMPLEMENTED: function `_is_bot_admin` has unannotated parameter(s): user (core/vc/globalvc/manage.py:52:4)
     // UNIMPLEMENTED: return type of `_room_create_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/manage.py:66:4)

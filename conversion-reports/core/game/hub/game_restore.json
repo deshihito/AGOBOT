@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 181,
- "full": 146,
+ "full": 148,
  "partial": 24,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `reset_store` has unannotated parameter(s): path"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:234:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/game/hub/game_restore.py:247:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
   },
   {
    "src": "core/game/hub/game_restore.py:257:4",

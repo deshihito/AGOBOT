@@ -2258,7 +2258,7 @@ impl UnoLobbyFooterTest {
         let mut guild = FakeGuild::new(1);
         let mut channel = FakeChannel::new(200, guild, "game".to_string());
         let mut host = FakeMember::new(1, guild, ());
-        let mut cog = uno.Uno(FakeBot(channel));
+        let mut cog = crate::core::game::uno::cog::Uno::new(FakeBot(channel));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_static_footers.py:84:8)
     }
 }

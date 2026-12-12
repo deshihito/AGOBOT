@@ -1985,11 +1985,16 @@ pub const SELF_ID: i64 = 1111;
 
 pub const TARGET_ID: i64 = 2222;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeKV {
     pub data: Value,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -1999,7 +2004,7 @@ impl FakeKV {
         serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&self) -> Value {
-        self.data
+        self.data.clone()
     }
     // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_bot_control.py:48:4)
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_bot_control.py:51:4)
@@ -2396,7 +2401,7 @@ impl PlanTest {
     pub fn test_inside_allowed_channel_ok(&mut self) {
         let mut counter = RateCounter::new(|| 0.0);
         {
-            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, counter, 0.0)) {
+            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, Some(counter), Some(0.0))) {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };
@@ -2586,7 +2591,7 @@ impl PlanTest {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             __xlate_assert_eq(
-                match &(plan(&self.settings, 1, TARGET_ID, 99, counter, t)) {
+                match &(plan(&self.settings, 1, TARGET_ID, 99, Some(counter), Some(t))) {
                     Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
                     None => __XlatePyVal::Null,
                 },
@@ -2596,7 +2601,7 @@ impl PlanTest {
             );
         }
         {
-            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, counter, 3.0)) {
+            let __v = match &(plan(&self.settings, 1, TARGET_ID, 10, Some(counter), Some(3.0))) {
                 Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
                 None => __XlatePyVal::Null,
             };

@@ -2218,9 +2218,12 @@ impl OthelloSelectTest {
         game.players = HashMap::from([(BLACK, black), (WHITE, white)]);
         game.phase = "playing";
         let mut moves = legal_moves(game.board, BLACK);
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Response {}
         impl Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn defer(&self) {}
             pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
                 __xlate_raise(

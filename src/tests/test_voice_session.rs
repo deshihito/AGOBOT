@@ -2088,7 +2088,7 @@ impl FakeTextChannel {
             plain_contents: Vec::new(),
         };
         __this.id = channel_id;
-        __this.guild = guild;
+        __this.guild = guild.clone();
         __this.sent = vec![];
         __this.mention = format!("<#{}>", channel_id);
         __this.plain_contents = vec![];
@@ -2199,8 +2199,8 @@ impl FakeVoiceChannel {
             members: None,
             connect_calls: 0i64,
         };
-        __this.id = channel_id;
-        __this.guild = guild;
+        __this.id = channel_id.clone();
+        __this.guild = guild.clone();
         __this.name = format!("vc{}", __str_of(&channel_id));
         __this.members = Some(
             serde_json::to_value(

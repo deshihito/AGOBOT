@@ -2,8 +2,8 @@
  "source": "tests/test_game_hub.py",
  "from": "python",
  "to": "rust",
- "total": 674,
- "full": 578,
+ "total": 671,
+ "full": 589,
  "partial": 17,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
   },
   {
-   "src": "tests/test_game_hub.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
-  },
-  {
    "src": "tests/test_game_hub.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -43,88 +37,10 @@
    "reason": "function `embed_size_ok` has unannotated parameter(s): testcase, embed"
   },
   {
-   "src": "tests/test_game_hub.py:58:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `game.GameHub` has no rule"
-  },
-  {
    "src": "tests/test_game_hub.py:59:35",
    "node": "Call",
    "rule": null,
    "reason": "module function `jinrou.JinrouCog` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:60:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `wordwolf.CustomWordWolf` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:61:32",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `uno.Uno` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:62:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.Doubt` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:63:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `NGWord` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:64:38",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shiritori.OdaiShiritori` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:65:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `janken.Janken` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:66:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `wordle.Wordle` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:67:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `shinkei.Shinkei` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:68:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `babanuki.Babanuki` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:69:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `guess.Guess` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:70:34",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `flash.FlashMentalArithmetic` has no rule"
-  },
-  {
-   "src": "tests/test_game_hub.py:71:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `daifugo.Daifugo` has no rule"
   },
   {
    "src": "tests/test_game_hub.py:78:14",
@@ -220,7 +136,7 @@
    "src": "tests/test_game_hub.py:142:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (labels, rules, inter, message, back, back_panel) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (inter, labels, back_panel, back, message, rules) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:164:59",
@@ -316,7 +232,7 @@
    "src": "tests/test_game_hub.py:206:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (g, user, message) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:221:14",
@@ -352,7 +268,7 @@
    "src": "tests/test_game_hub.py:233:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope"
   },
   {
    "src": "tests/test_game_hub.py:242:14",

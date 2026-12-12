@@ -882,6 +882,13 @@ impl std::fmt::Display for SnsMedia {
     }
 }
 impl SnsMedia {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            kind: String::new(),
+            url: String::new(),
+            thumbnail: None,
+        }
+    }
     pub fn new(kind: String, url: String, thumbnail: Option<String>) -> Self {
         Self {
             kind,
@@ -946,6 +953,20 @@ impl std::fmt::Display for SnsItem {
     }
 }
 impl SnsItem {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: String::new(),
+            title: String::new(),
+            url: String::new(),
+            author: String::new(),
+            published: None,
+            thumbnail: None,
+            live: false,
+            views: None,
+            likes: None,
+            reposts: None,
+        }
+    }
     pub fn new(
         id: String,
         title: String,
@@ -1456,8 +1477,12 @@ impl SnsFetcher {
 
 // UNIMPLEMENTED: class SnsNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/sns.py:1027:0)
 
+#[derive(Clone)]
 pub struct SnsSupportMixin {}
 impl SnsSupportMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function sns_lock: return type annotation has no Rust equivalent in v1 (core/support/sns.py:1192:4)
     // UNIMPLEMENTED: function `show_sns_notify_settings` has unannotated parameter(s): interaction (core/support/sns.py:1196:4)
     pub async fn sns_add_subscription(

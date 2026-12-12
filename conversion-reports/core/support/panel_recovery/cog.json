@@ -2,8 +2,8 @@
  "source": "core/support/panel_recovery/cog.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 20,
+ "total": 46,
+ "full": 32,
  "partial": 6,
  "unsupported": [
   {
@@ -49,16 +49,10 @@
    "reason": "function `build_panel` has unannotated parameter(s): bot"
   },
   {
-   "src": "core/support/panel_recovery/cog.py:172:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/panel_recovery/cog.py:232:0",
+   "src": "core/support/panel_recovery/cog.py:179:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_interaction` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

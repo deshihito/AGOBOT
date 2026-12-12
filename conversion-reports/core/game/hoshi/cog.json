@@ -2,8 +2,8 @@
  "source": "core/game/hoshi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 134,
- "full": 118,
+ "total": 154,
+ "full": 136,
  "partial": 8,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_hoshi_board"
   },
   {
-   "src": "core/game/hoshi/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
    "src": "core/game/hoshi/cog.py:53:47",
    "node": "Call",
    "rule": null,
@@ -43,16 +37,34 @@
    "reason": "function board_file: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/hoshi/cog.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/hoshi/cog.py:282:0",
+   "src": "core/game/hoshi/cog.py:72:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:109:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:136:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_phase_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:253:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_do_place` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/hoshi/cog.py:261:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_do_flip` has unannotated parameter(s): inter"
   }
  ],
  "partial_notes": [

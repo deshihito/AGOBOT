@@ -1333,8 +1333,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct StateMixin {}
 impl StateMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn cog_unload(&self) {
         self._snapshot_loop.cancel();
         for state in self.states.values() {

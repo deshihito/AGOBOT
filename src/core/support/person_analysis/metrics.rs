@@ -545,7 +545,7 @@ pub fn components(edges: HashMap<i64, HashMap<i64, i64>>) -> HashMap<i64, (Strin
                 }
             }
         }
-        groups.push(group);
+        groups.push(group.clone());
     }
     groups.sort_by_cached_key(|g| {
         (
@@ -678,6 +678,17 @@ impl std::fmt::Display for PersonMetrics {
     }
 }
 impl PersonMetrics {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            sent: 0i64,
+            received: 0i64,
+            pagerank: 0.0f64,
+            betweenness: None,
+            cluster_label: None,
+            cluster_size: 0i64,
+            partners: Vec::new(),
+        }
+    }
     pub fn new(
         sent: i64,
         received: i64,
@@ -713,7 +724,7 @@ pub fn analyze(edges: HashMap<i64, HashMap<i64, i64>>, user_id: i64) -> PersonMe
         } else {
             ()
         },
-        label,
+        Some(label),
         size,
         top_partners(edges, user_id, 6),
     )

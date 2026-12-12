@@ -2,9 +2,9 @@
  "source": "cogs/vc.py",
  "from": "python",
  "to": "rust",
- "total": 67,
- "full": 52,
- "partial": 0,
+ "total": 64,
+ "full": 48,
+ "partial": 1,
  "unsupported": [
   {
    "src": "cogs/vc.py:26:0",
@@ -91,14 +91,23 @@
    "reason": "project import `core.vc.karaoke.entry` has unresolved symbol(s): KaraokeCog"
   },
   {
-   "src": "cogs/vc.py:120:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "cogs/vc.py:122:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_setup` (no rule; not defined in this module)"
   }
  ],
- "partial_notes": [],
+ "partial_notes": [
+  {
+   "src": "cogs/vc.py:121:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  }
+ ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

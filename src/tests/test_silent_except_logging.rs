@@ -3270,7 +3270,7 @@ impl DoubtPanelDeleteLoggingTests {
         __errs
     }
     pub async fn test_delete_failure_logs_debug_and_continues(&mut self) {
-        let mut cog = object.__new__(doubt_module.Doubt);
+        let mut cog = object.__new__(crate::core::game::doubt::cog::Doubt);
         let mut old_msg = __XlateNamespace::new(vec![("delete".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut new_msg = __XlateNamespace::new(vec![(
             "id".to_string(),
@@ -3568,7 +3568,7 @@ impl GuessHistoryLoggingTests {
         __errs
     }
     pub async fn test_history_failure_logs_warning_and_returns_result(&mut self) {
-        let mut cog = object.__new__(guess_module.Guess);
+        let mut cog = object.__new__(crate::core::game::guess::cog::Guess);
         let mut fake_db = __XlateNamespace::new(vec![(
             "table".to_string(),
             serde_json::to_value(
@@ -3712,7 +3712,7 @@ impl UnoEndGameLoggingTests {
         __errs
     }
     pub async fn test_panel_delete_failure_logs_debug(&mut self) {
-        let mut cog = object.__new__(uno_module.Uno);
+        let mut cog = object.__new__(crate::core::game::uno::cog::Uno);
         cog.games = serde_json::Value::Object(vec![].into_iter().collect());
         cog.bot = __XlateNamespace::new(vec![(
             "get_channel".to_string(),
@@ -3819,7 +3819,7 @@ impl LogViewerErrorLoggingTests {
         __errs
     }
     pub async fn test_notify_failure_logs_debug(&mut self) {
-        let mut cog = object.__new__(log_viewer_module.LogViewer);
+        let mut cog = object.__new__(crate::core::support::log_viewer::cog::LogViewer);
         let mut ctx = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut error = log_viewer_module.commands.CheckFailure("not allowed");
         __xlate_log_capture_begin(Some("cogs.log_viewer".to_string()), 10i64);
@@ -4055,7 +4055,7 @@ impl PanelV2OnErrorLoggingTests {
         __errs
     }
     pub async fn test_error_notification_failure_logs_debug(&mut self) {
-        let mut view = object.__new__(panel_v2_module.PanelLayoutView);
+        let mut view = object.__new__(crate::core::support::panel_v2::PanelLayoutView);
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("is_done".to_string(), serde_json::to_value(&(|| true)).unwrap())]))).unwrap()), ("followup".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         __xlate_log_capture_begin(Some("core.support.panel_v2".to_string()), 10i64);
         let __ut_res_9 = __xlate_catch_future(async {

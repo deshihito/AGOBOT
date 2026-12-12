@@ -2,8 +2,8 @@
  "source": "tests/test_ticket.py",
  "from": "python",
  "to": "rust",
- "total": 439,
- "full": 372,
+ "total": 438,
+ "full": 374,
  "partial": 10,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_ticket.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TicketCog, get_ticket_settings"
+   "reason": "project import `cogs.support` has unresolved symbol(s): TICKET_DELETE_OPTIONS, get_ticket_settings"
   },
   {
    "src": "tests/test_ticket.py:28:4",
@@ -248,24 +248,6 @@
   },
   {
    "src": "tests/test_ticket.py:166:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:173:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ticket.py:179:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

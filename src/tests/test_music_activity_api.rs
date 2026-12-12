@@ -5769,9 +5769,12 @@ impl __XlateArgs {
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_music_activity_api.py:14:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeCog {}
 impl FakeCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `activity_snapshot` has unannotated parameter(s): guild_id, is_playing, now (tests/test_music_activity_api.py:35:4)
 }
 

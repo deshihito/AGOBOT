@@ -832,7 +832,7 @@ pub struct HoshiGame {
     pub flipped: Vec<(i64, String)>,
     pub winner: Option<i64>,
     pub last_loser: Option<i64>,
-    pub _bid_pos: Option<Value>,
+    pub _bid_pos: i64,
 }
 impl HoshiGame {
     pub fn new(players: Vec<i64>, rng: Option<__XlateRandom>) -> Self {
@@ -853,7 +853,7 @@ impl HoshiGame {
             flipped: Vec::new(),
             winner: None,
             last_loser: None,
-            _bid_pos: None,
+            _bid_pos: 0i64,
         };
         if !({
             let __cmp_0 = ((players).len() as i64);
@@ -996,7 +996,7 @@ impl HoshiGame {
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
             .clone()
-            .push(kind);
+            .push(kind.clone());
         self.turn_pos += 1;
         true
     }
@@ -1024,18 +1024,13 @@ impl HoshiGame {
         self.bid_amount = amount;
         self.bids = HashMap::from([(user_id, amount)]);
         self.passed = std::collections::HashSet::new();
-        self._bid_pos = Some(
-            serde_json::to_value(
-                &({
-                    let __v = user_id;
-                    match self.turn_order.iter().position(|__x| __x == &__v) {
-                        Some(__p) => __p as i64,
-                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
-                    }
-                }),
-            )
-            .unwrap(),
-        );
+        self._bid_pos = {
+            let __v = user_id;
+            match self.turn_order.iter().position(|__x| __x == &__v) {
+                Some(__p) => __p as i64,
+                None => __xlate_raise("ValueError", "value is not in list".to_string()),
+            }
+        };
         true
     }
     pub fn _bid_turn(&mut self) -> i64 {

@@ -2,8 +2,8 @@
  "source": "core/support/allstats/cog.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 19,
+ "total": 43,
+ "full": 32,
  "partial": 4,
  "unsupported": [
   {
@@ -37,22 +37,16 @@
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "core/support/allstats/cog.py:18:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_all_stats_allowed` has unannotated parameter(s): ctx"
+   "src": "core/support/allstats/cog.py:20:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
   },
   {
    "src": "core/support/allstats/cog.py:30:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/allstats/cog.py:235:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

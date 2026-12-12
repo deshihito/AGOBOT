@@ -280,7 +280,7 @@
    "src": "tests/test_auto_defer.py:255:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
   },
   {
    "src": "tests/test_auto_defer.py:265:22",

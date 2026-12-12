@@ -1334,8 +1334,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct LoaderMixin {}
 impl LoaderMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_load_playlist_in_background` has unannotated parameter(s): ctx, tracks, status_message (core/vc/music/loader.py:41:4)
     // UNIMPLEMENTED: function `start_playlist_load` has unannotated parameter(s): ctx, tracks (core/vc/music/loader.py:118:4)
     // UNIMPLEMENTED: function `get_duration` has unannotated parameter(s): url (core/vc/music/loader.py:134:4)

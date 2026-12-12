@@ -933,7 +933,7 @@ pub fn test_resolve_receive_channel() {
     }
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
         ("global".to_string(), None),
-        directory,
+        Some(directory),
     ) == GLOBAL_CID)
     {
         __xlate_raise("AssertionError", String::new());
@@ -948,7 +948,7 @@ pub fn test_resolve_receive_channel() {
     }
     if !(crate::core::general::circulation::worldbox_discord::resolve_receive_channel_id(
         ("none".to_string(), None),
-        directory,
+        Some(directory),
     )
     .is_none())
     {
@@ -1347,9 +1347,10 @@ pub fn test_handle_message_concurrent_posts_do_not_lose_entries() {
     if !(__xlate_block_on(run()) == vec![true, true, true]) {
         __xlate_raise("AssertionError", String::new());
     }
-    let mut entries =
-        serde_json::from_str::<serde_json::Value>(&board_kv.records[format!("union:{}", GID)])
-            .unwrap();
+    let mut entries = serde_json::from_str::<serde_json::Value>(
+        &board_kv.__base.records[format!("union:{}", GID)],
+    )
+    .unwrap();
     if !({
         let mut __v = {
             let __v = (entries);

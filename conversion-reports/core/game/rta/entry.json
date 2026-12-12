@@ -2,8 +2,8 @@
  "source": "core/game/rta/entry.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 2,
+ "total": 33,
+ "full": 5,
  "partial": 8,
  "unsupported": [
   {
@@ -121,10 +121,10 @@
    "reason": "inheritance from SettingsMixin, ReminderMixin, WorkerMixin, EventsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/game/rta/entry.py:71:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/game/rta/entry.py:72:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

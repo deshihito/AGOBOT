@@ -2,8 +2,8 @@
  "source": "core/support/auth/cog.py",
  "from": "python",
  "to": "rust",
- "total": 124,
- "full": 99,
+ "total": 136,
+ "full": 111,
  "partial": 5,
  "unsupported": [
   {
@@ -109,22 +109,22 @@
    "reason": "discord.ui.Button keyword 'custom_id' type is not provable"
   },
   {
-   "src": "core/support/auth/cog.py:164:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/auth/cog.py:169:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_interaction` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/auth/cog.py:175:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_verification` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/auth/cog.py:194:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `sync_category_perms` has unannotated parameter(s): category, role"
-  },
-  {
-   "src": "core/support/auth/cog.py:221:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

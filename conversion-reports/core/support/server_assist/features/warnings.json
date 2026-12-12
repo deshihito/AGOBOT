@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 406,
  "full": 367,
- "partial": 18,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/warnings.py:11:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/warnings.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:17:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/warnings.py:57:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/warnings.py:57:28",

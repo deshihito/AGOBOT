@@ -94,7 +94,7 @@
    "src": "core/help/help/command_catalog.py:266:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `registered_commands` has unannotated parameter(s): bot"
+   "reason": "function registered_commands: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/help/help/command_catalog.py:277:0",
@@ -106,7 +106,7 @@
    "src": "core/help/help/command_catalog.py:294:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `build_catalog` has unannotated parameter(s): bot"
+   "reason": "function build_catalog: return type annotation has no Rust equivalent in v1"
   },
   {
    "src": "core/help/help/command_catalog.py:329:0",

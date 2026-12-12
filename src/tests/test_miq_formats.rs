@@ -3949,7 +3949,7 @@ impl MiqRendererTest {
     }
     pub fn test_manga_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_manga_png(
-            self.avatar,
+            Some(self.avatar),
             "これはテストのセリフです".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -3969,7 +3969,7 @@ impl MiqRendererTest {
     }
     pub fn test_music_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_music_png(
-            self.avatar,
+            Some(self.avatar),
             "再生中の曲みたいな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -3979,14 +3979,14 @@ impl MiqRendererTest {
     }
     pub fn test_music_renderer_is_deterministic(&mut self) {
         let mut a = crate::core::general::miq::miq_styles::render_miq_music_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
             self.font_path,
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_music_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -4687,7 +4687,7 @@ impl MiqNewRendererTest {
     }
     pub fn test_news_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_news_png(
-            self.avatar,
+            Some(self.avatar),
             "大きなニュースが入りました".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4709,7 +4709,7 @@ impl MiqNewRendererTest {
     }
     pub fn test_xpost_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_xpost_png(
-            self.avatar,
+            Some(self.avatar),
             "これはX投稿風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4719,14 +4719,14 @@ impl MiqNewRendererTest {
     }
     pub fn test_xpost_renderer_is_deterministic(&mut self) {
         let mut a = crate::core::general::miq::miq_styles::render_miq_xpost_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
             self.font_path,
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_xpost_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -4741,7 +4741,7 @@ impl MiqNewRendererTest {
     }
     pub fn test_rpg_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_rpg_png(
-            self.avatar,
+            Some(self.avatar),
             "ぼうけんの しょを開いた".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4861,7 +4861,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_blueprint_renderer(&mut self) {
         let mut data = crate::core::general::miq::miq_styles::render_miq_blueprint_png(
-            self.avatar,
+            Some(self.avatar),
             "設計図風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4889,7 +4889,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_pixel_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_pixel_png(
-            self.avatar,
+            Some(self.avatar),
             "レトロな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4898,14 +4898,14 @@ impl MiqExtraRendererTest {
     }
     pub fn test_pixel_renderer_is_deterministic(&mut self) {
         let mut a = crate::core::general::miq::miq_styles::render_miq_pixel_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
             self.font_path,
         );
         let mut b = crate::core::general::miq::miq_styles::render_miq_pixel_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -4920,7 +4920,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_card_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_card_png(
-            self.avatar,
+            Some(self.avatar),
             "トレカ風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4940,7 +4940,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_neon_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_neon_png(
-            self.avatar,
+            Some(self.avatar),
             "ネオンな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4949,7 +4949,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_dark_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_dark_png(
-            self.avatar,
+            Some(self.avatar),
             "ダークな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4967,7 +4967,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_pop_renderer(&mut self) {
         let mut img = self._check_png(crate::core::general::miq::miq_cards::render_miq_pop_png(
-            self.avatar,
+            Some(self.avatar),
             "ポップな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4981,7 +4981,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_pastel_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_pastel_png(
-            self.avatar,
+            Some(self.avatar),
             "パステルな本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -4990,7 +4990,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_ticket_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_ticket_png(
-            self.avatar,
+            Some(self.avatar),
             "チケット風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -5000,7 +5000,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_ticket_renderer_is_deterministic(&mut self) {
         let mut a = crate::core::general::miq::miq_cards::render_miq_ticket_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -5008,7 +5008,7 @@ impl MiqExtraRendererTest {
             None,
         );
         let mut b = crate::core::general::miq::miq_cards::render_miq_ticket_png(
-            self.avatar,
+            Some(self.avatar),
             "同じ本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -5020,7 +5020,7 @@ impl MiqExtraRendererTest {
     }
     pub fn test_note_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_note_png(
-            self.avatar,
+            Some(self.avatar),
             "ノート風の本文です".to_string(),
             "サンプル".to_string(),
             "sample".to_string(),
@@ -5280,7 +5280,7 @@ impl MiqMoreFormatsTest {
     pub fn test_luxury_renderer(&mut self) {
         let mut img = self._check_png(
             crate::core::general::miq::miq_styles::render_miq_luxury_png(
-                self.avatar,
+                Some(self.avatar),
                 "あっ イク あう".to_string(),
                 "sahen".to_string(),
                 "lln_hen".to_string(),
@@ -5296,7 +5296,7 @@ impl MiqMoreFormatsTest {
     pub fn test_luxury_renderer_long_text(&mut self) {
         self._check_png(
             crate::core::general::miq::miq_styles::render_miq_luxury_png(
-                self.avatar,
+                Some(self.avatar),
                 ("長い文章も縦書きで収まるはずです。").repeat((6).max(0) as usize),
                 "sahen".to_string(),
                 "lln_hen".to_string(),
@@ -5317,7 +5317,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_tate_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_tate_png(
-            self.avatar,
+            Some(self.avatar),
             "オイシマサヨシにもたまねこさんにも負けた".to_string(),
             "いる科のCちゃん".to_string(),
             "ciajo08".to_string(),
@@ -5334,7 +5334,7 @@ impl MiqMoreFormatsTest {
         ));
     }
     pub fn test_novel_renderer(&mut self) {
-        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(self.avatar, "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), self.font_path));
+        self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(Some(self.avatar), "ちいかわの世界で草むしり検定に落ち続けて、滑るのが得意、ということからフィギュアスケーターを志すも、オリンピック出場のかかった選手権でオイシマサヨシがトリプルアクセルを成功させてスタンディングオベーションが起きるって夢を見ました".to_string(), "いる科のCちゃん".to_string(), "ciajo08".to_string(), self.font_path));
     }
     pub fn test_novel_renderer_without_avatar(&mut self) {
         self._check_png(crate::core::general::miq::miq_styles::render_miq_novel_png(
@@ -5347,7 +5347,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_glass_renderer(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(
-            self.avatar,
+            Some(self.avatar),
             "イクぅぅぅ❤️❤️❤️❤️".to_string(),
             "sahen".to_string(),
             "karld114514".to_string(),
@@ -5365,7 +5365,7 @@ impl MiqMoreFormatsTest {
     }
     pub fn test_glass_renderer_long_text(&mut self) {
         self._check_png(crate::core::general::miq::miq_cards::render_miq_glass_png(
-            self.avatar,
+            Some(self.avatar),
             ("長い本文でもカードの中に収まります。").repeat((8).max(0) as usize),
             "sahen".to_string(),
             "karld114514".to_string(),
@@ -5655,7 +5655,7 @@ impl MiqAgoOverlayTest {
         self.font_path = Some(serde_json::to_value(&(_font_path())).unwrap());
         g._MIQ_AGO_CACHE = ();
         self.base = crate::core::general::miq::miq_cards::render_miq_dark_png(
-            _avatar_bytes((200, 80, 120)),
+            Some(_avatar_bytes((200, 80, 120))),
             "テスト本文".to_string(),
             "名前".to_string(),
             "user".to_string(),
@@ -5669,9 +5669,12 @@ impl MiqAgoOverlayTest {
         todo!("UNIMPLEMENTED: decorator `@_needs_ago_assets` on method `test_force_overlay_changes_image` is unsupported (mock patching is not modelled)")
     }
     pub fn test_no_hit_returns_input_unchanged(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _MissRng {}
         impl _MissRng {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub fn random(&self) -> f64 {
                 0.99
             }
@@ -6102,14 +6105,20 @@ impl MiqLineChainTest {
         );
     }
     pub fn test_chain_unresolved_reference_stops_quietly(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Channel {}
         impl _Channel {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `fetch_message` has unannotated parameter(s): message_id (tests/test_miq_formats.py:829:12)
         }
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Resp {}
         impl _Resp {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub const status: i64 = 404;
             pub const reason: &'static str = "Not Found";
         }
@@ -6504,7 +6513,7 @@ impl MiqBundledOnlyRenderTest {
         ))
         .2;
         let mut data = crate::core::general::miq::miq_cards::render_miq_pop_png(
-            _avatar_bytes((200, 80, 120)),
+            Some(_avatar_bytes((200, 80, 120))),
             "アミノともうします".to_string(),
             "アミノ".to_string(),
             "amino".to_string(),
@@ -6541,7 +6550,7 @@ impl MiqBundledOnlyRenderTest {
         ))
         .2;
         let mut data = crate::core::general::miq::miq::render_miq_png(
-            _avatar_bytes((200, 80, 120)),
+            Some(_avatar_bytes((200, 80, 120))),
             "アミノともうします".to_string(),
             "アミノ".to_string(),
             "amino".to_string(),
@@ -6884,7 +6893,7 @@ impl _FakeViewMessage {
         __this
     }
     pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
     }
     pub async fn delete(&mut self) {
         self.delete_calls += 1;
@@ -7323,9 +7332,12 @@ impl MiqOutputViewTest {
         );
     }
     pub fn test_format_change_missing_target_keeps_message(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Resp {}
         impl _Resp {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub const status: i64 = 404;
             pub const reason: &'static str = "Not Found";
         }

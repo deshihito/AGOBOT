@@ -2,8 +2,8 @@
  "source": "core/game/mendou/cog.py",
  "from": "python",
  "to": "rust",
- "total": 236,
- "full": 209,
+ "total": 258,
+ "full": 227,
  "partial": 12,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_mendou_rows"
-  },
-  {
-   "src": "core/game/mendou/cog.py:21:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/mendou/cog.py:59:0",
@@ -85,16 +79,46 @@
    "reason": "unknown function `render_mendou_rows` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/mendou/cog.py:144:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/mendou/cog.py:332:0",
+   "src": "core/game/mendou/cog.py:151:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/mendou/cog.py:188:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/mendou/cog.py:223:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _panel: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/mendou/cog.py:287:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_refresh` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/mendou/cog.py:297:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_start` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/mendou/cog.py:306:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_pass_on` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/mendou/cog.py:315:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_accept` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

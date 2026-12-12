@@ -2961,7 +2961,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in F.RANKS {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -4041,14 +4041,17 @@ impl PanelTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut cog = OmikujiCog();
         let mut sent = vec![];
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Response {}
         impl _Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
                     kwargs.insert("content", __xlate_index(&args, 0 as i64));
                 }
-                sent.push(kwargs);
+                sent.push(kwargs.clone());
             }
         }
         let mut interaction = __XlateNamespace::new(vec![
@@ -4100,14 +4103,17 @@ impl PanelTest {
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         let mut cog = OmikujiCog();
         let mut sent = vec![];
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Response {}
         impl _Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn send_message(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
                 if !(args).is_empty() {
                     kwargs.insert("content", __xlate_index(&args, 0 as i64));
                 }
-                sent.push(kwargs);
+                sent.push(kwargs.clone());
             }
         }
         let mut interaction = __XlateNamespace::new(vec![

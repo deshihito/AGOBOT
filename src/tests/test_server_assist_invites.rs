@@ -3023,12 +3023,18 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeInviter {
     pub id: i64,
     pub mention: String,
 }
 impl FakeInviter {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            mention: String::new(),
+        }
+    }
     pub fn new(user_id: i64) -> Self {
         Self {
             id: user_id,

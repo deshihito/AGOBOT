@@ -2728,9 +2728,9 @@ impl _StoreTestCase {
     pub fn setUp(&mut self) {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        crate::core::support::guild_settings::set_store(
+        crate::core::support::guild_settings::set_store(Some(
             crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings")),
-        );
+        ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
     }
 }

@@ -2,9 +2,9 @@
  "source": "core/game/chess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 187,
- "partial": 11,
+ "total": 273,
+ "full": 216,
+ "partial": 12,
  "unsupported": [
   {
    "src": "core/game/chess/cog.py:7:0",
@@ -34,7 +34,7 @@
    "src": "core/game/chess/cog.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel, safe_delete, paginate_labels"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel, safe_delete, paginate_labels"
   },
   {
    "src": "core/game/chess/cog.py:24:0",
@@ -199,16 +199,76 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/chess/cog.py:471:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/chess/cog.py:730:0",
+   "src": "core/game/chess/cog.py:475:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `_redraw_stage` has unannotated parameter(s): interaction, g, labels, stage, page"
+  },
+  {
+   "src": "core/game/chess/cog.py:487:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_select` has unannotated parameter(s): interaction, g, labels, stage, value, page"
+  },
+  {
+   "src": "core/game/chess/cog.py:517:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+  },
+  {
+   "src": "core/game/chess/cog.py:558:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_turn` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/chess/cog.py:574:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/chess/cog.py:585:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_cpu_game` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/chess/cog.py:589:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/chess/cog.py:636:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_snapshot` has unannotated parameter(s): g"
+  },
+  {
+   "src": "core/game/chess/cog.py:657:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/chess/cog.py:664:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/chess/cog.py:673:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/chess/cog.py:718:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel, g"
   },
   {
    "src": "core/game/chess/cog.py:70:15",
@@ -277,6 +337,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_user` inferred as `Value`"
+  },
+  {
+   "src": "core/game/chess/cog.py:663:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/chess/cog.py:61:14",

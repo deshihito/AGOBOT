@@ -2,9 +2,9 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 301,
- "full": 272,
- "partial": 12,
+ "total": 405,
+ "full": 359,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:22:0",
@@ -22,7 +22,7 @@
    "src": "core/game/shiritori/cog.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/shiritori/cog.py:28:0",
@@ -91,16 +91,88 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/shiritori/cog.py:225:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/shiritori/cog.py:445:0",
+   "src": "core/game/shiritori/cog.py:230:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:259:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_notice` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:265:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:280:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:284:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play_turn` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:314:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `topic_vote` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:326:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:350:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:362:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:369:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:378:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:411:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:423:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:439:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
    "src": "core/game/shiritori/cog.py:55:8",
@@ -169,6 +241,24 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_player` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:349:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:357:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:368:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/shiritori/cog.py:57:0",

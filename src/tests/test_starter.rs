@@ -2586,12 +2586,16 @@ impl _Wallet {
     }
 }
 
-#[derive(Debug)]
-pub struct _ItemStore {}
+#[derive(Clone, Debug)]
+pub struct _ItemStore {
+    pub added: Vec<(String, String, i64)>,
+}
 impl _ItemStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self { added: Vec::new() }
+    }
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_starter.py:63:8)
-        Self {}
+        Self { added: vec![] }
     }
     // UNIMPLEMENTED: function `add` has unannotated parameter(s): user_id, item_id, amount (tests/test_starter.py:65:4)
 }

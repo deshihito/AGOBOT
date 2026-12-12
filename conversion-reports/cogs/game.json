@@ -2,9 +2,9 @@
  "source": "cogs/game.py",
  "from": "python",
  "to": "rust",
- "total": 1451,
- "full": 1441,
- "partial": 5,
+ "total": 1455,
+ "full": 1444,
+ "partial": 6,
  "unsupported": [
   {
    "src": "cogs/game.py:81:0",
@@ -19,10 +19,10 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "cogs/game.py:156:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "cogs/game.py:158:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
    "src": "cogs/game.py:828:18",
@@ -61,6 +61,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "cogs/game.py:157:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "cogs/game.py:825:0",

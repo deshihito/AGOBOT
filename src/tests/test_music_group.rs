@@ -2118,7 +2118,7 @@ impl FakeInteraction {
         };
         __this.guild = world.guild;
         __this.guild_id = world.guild.id;
-        __this.user = user;
+        __this.user = user.clone();
         __this.channel = world.text;
         __this.channel_id = world.text.id;
         __this.id = 4242;
@@ -2161,7 +2161,7 @@ impl FakeCtx {
             sent: Vec::new(),
         };
         __this.guild = world.guild;
-        __this.author = user;
+        __this.author = user.clone();
         __this.channel = world.text;
         __this.prefix = "!";
         __this.message = __XlateNamespace::new(vec![(

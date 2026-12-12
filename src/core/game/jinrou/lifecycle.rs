@@ -846,8 +846,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
+#[derive(Clone)]
 pub struct LifecycleMixin {}
 impl LifecycleMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `get_game` has unannotated parameter(s): channel_id (core/game/jinrou/lifecycle.py:31:4)
     // UNIMPLEMENTED: function `get_wolves_names` has unannotated parameter(s): game (core/game/jinrou/lifecycle.py:37:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/jinrou/lifecycle.py:51:4)

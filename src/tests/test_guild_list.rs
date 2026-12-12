@@ -1961,7 +1961,8 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_guild_list.py:13:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS, TerminalCog, guild_list_messages (tests/test_guild_list.py:15:0)
+pub use crate::core::support::terminal::cog::TerminalCog as Terminal;
+// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS, guild_list_messages (tests/test_guild_list.py:15:0)
 
 // UNIMPLEMENTED: function `g` has unannotated parameter(s): i, name, n (tests/test_guild_list.py:18:0)
 

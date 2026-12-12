@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 256,
- "full": 206,
+ "full": 209,
  "partial": 6,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.seizon.cog` has unresolved symbol(s): FujoSurvival"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.public_ranking.cog` has unresolved symbol(s): PublicRankingCog"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:24:0",
@@ -47,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Fake` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:47:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from WorkerMixin is not supported in v1"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:51:0",
@@ -221,12 +209,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_periodic_api_error_logging.py:132:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `PublicRankingCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_periodic_api_error_logging.py:136:50",

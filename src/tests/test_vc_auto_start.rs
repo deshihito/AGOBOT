@@ -2040,11 +2040,16 @@ fn __xlate_assert_count_eq(
 pub use crate::core::vc::auto_start::VC_AUTO_START_SECTION;
 // UNIMPLEMENTED: project import `core.vc.auto_start` has unresolved symbol(s): get_vc_auto_start_settings, plan_auto_start (tests/test_vc_auto_start.py:24:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeKV {
     pub data: Value,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -2054,7 +2059,7 @@ impl FakeKV {
         serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&self) -> Value {
-        self.data
+        self.data.clone()
     }
     // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_vc_auto_start.py:41:4)
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_vc_auto_start.py:44:4)
@@ -2322,13 +2327,20 @@ impl PlanTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeMember {
     pub id: i64,
     pub bot: bool,
     pub voice: (),
 }
 impl FakeMember {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            bot: false,
+            voice: (),
+        }
+    }
     pub fn new(user_id: i64, bot: bool) -> Self {
         // UNIMPLEMENTED: chained assignment (`a = b = ...`) is unsupported (tests/test_vc_auto_start.py:115:8)
         Self {
@@ -2449,13 +2461,20 @@ impl FakeSession {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeTTSCog {
     pub read_channels: Value,
     pub calls: i64,
     pub fail: bool,
 }
 impl FakeTTSCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            read_channels: serde_json::Value::Null,
+            calls: 0i64,
+            fail: false,
+        }
+    }
     pub fn new(fail: bool) -> Self {
         Self {
             read_channels: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -2466,12 +2485,18 @@ impl FakeTTSCog {
     // UNIMPLEMENTED: function `_start_impl` has unannotated parameter(s): r, channel (tests/test_vc_auto_start.py:190:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeTranscriptionCog {
     pub sessions: Value,
     pub calls: i64,
 }
 impl FakeTranscriptionCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            sessions: serde_json::Value::Null,
+            calls: 0i64,
+        }
+    }
     pub fn new() -> Self {
         Self {
             sessions: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -2481,12 +2506,18 @@ impl FakeTranscriptionCog {
     // UNIMPLEMENTED: function `_transcribe_impl` has unannotated parameter(s): r, action, channel (tests/test_vc_auto_start.py:202:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeMusicCog {
     pub state: Value,
     pub calls: i64,
 }
 impl FakeMusicCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            state: serde_json::Value::Null,
+            calls: 0i64,
+        }
+    }
     pub fn new() -> Self {
         Self {
             state: serde_json::Value::Object(vec![].into_iter().collect()),

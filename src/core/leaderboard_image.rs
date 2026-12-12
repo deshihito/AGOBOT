@@ -203,6 +203,15 @@ impl std::fmt::Display for BoardRow {
     }
 }
 impl BoardRow {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            value: String::new(),
+            user_id: None,
+            sub: String::new(),
+            bar: None,
+        }
+    }
     pub fn new(
         name: String,
         value: String,

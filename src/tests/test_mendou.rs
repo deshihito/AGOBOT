@@ -2637,13 +2637,13 @@ impl MendouPanelTest {
     }
     pub async fn test_apply_accept_edits_session_message_only(&mut self) {
         use crate::core::game::mendou::cog::status_text;
-        // UNIMPLEMENTED: project import `core.game.mendou.cog` has unresolved symbol(s): Mendou (tests/test_mendou.py:132:8)
-        let mut cog = Mendou(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+        use crate::core::game::mendou::cog::Mendou;
+        let mut cog = Mendou::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
         let mut game = MendouGame::new(vec![1, 2, 3], ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_mendou.py:136:8)
+        cog.channels.insert(99, game);
         let mut panel_msg = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         panel_msg.edit = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_mendou.py:139:8)
+        cog.messages[99] = serde_json::to_value(&(panel_msg)).unwrap();
         let mut channel = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         channel.id = 99;
         channel.send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");

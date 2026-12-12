@@ -2028,12 +2028,18 @@ pub use crate::core::support::common::THINKING_SECTION;
 pub use crate::core::support::common::VC_LOG_SECTION;
 // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): ActivityLogSettingsView, AutoReactSettingsView, EmojiBinjouView, RoleBulkView, RoleTargetSelect, SupportCog, SUPPORT_ACTIONS, SUPPORT_ACTIONS_BY_GENRE, THINKING_EMOJI, get_activity_log_settings, get_binjou_settings, get_vc_log_settings (tests/test_support.py:6:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeRole {
     pub id: i64,
     pub mention: String,
 }
 impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            mention: String::new(),
+        }
+    }
     pub fn new(role_id: i64) -> Self {
         Self {
             id: role_id,
@@ -2050,7 +2056,7 @@ impl FakeRole {
 
 // UNIMPLEMENTED: function `role_guild` has unannotated parameter(s): members (tests/test_support.py:28:0)
 
-// UNIMPLEMENTED: class FakeMember: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_support.py:38:0)
+// UNIMPLEMENTED: class FakeMember: field `roles` has no usable type annotation (from the __init__ parameter) (tests/test_support.py:38:0)
 
 pub struct SupportRoleBulkTest {
     pub __base: __XlateTestCase,

@@ -2072,9 +2072,12 @@ impl FakeHttp {
 
 // UNIMPLEMENTED: function `form_fields` has unannotated parameter(s): form (tests/test_sarashina_ai.py:82:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct SarashinaTestCase {}
 impl SarashinaTestCase {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn setUp(&self) {
         self._saved_env = ENV_NAMES
             .into_iter()

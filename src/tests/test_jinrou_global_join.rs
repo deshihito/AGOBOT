@@ -2033,7 +2033,7 @@ pub struct Chan {}
 impl Chan {
     pub fn new(cid: Value) -> Self {
         let mut __this = Self {};
-        __this.id = cid;
+        __this.id = cid.clone();
         __this.sent = vec![];
         __this
     }

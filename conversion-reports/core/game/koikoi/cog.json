@@ -2,8 +2,8 @@
  "source": "core/game/koikoi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 59,
- "full": 39,
+ "total": 77,
+ "full": 53,
  "partial": 4,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/game/koikoi/cog.py:20:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/koikoi/cog.py:21:0",
@@ -91,16 +91,40 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/koikoi/cog.py:241:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/koikoi/cog.py:417:0",
+   "src": "core/game/koikoi/cog.py:246:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:286:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_members_for_text` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:296:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_match` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:329:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_turn` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:382:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_auto_action` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/koikoi/cog.py:396:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce_turn` has unannotated parameter(s): session"
   }
  ],
  "partial_notes": [

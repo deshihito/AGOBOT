@@ -172,7 +172,7 @@
    "src": "core/vc/trigger.py:275:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_scan_recent_audios` has unannotated parameter(s): bot, channel"
+   "reason": "function `_scan_recent_audios` has unannotated parameter(s): channel"
   },
   {
    "src": "core/vc/trigger.py:296:0",

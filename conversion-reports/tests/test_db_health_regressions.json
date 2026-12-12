@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 420,
- "full": 343,
+ "full": 344,
  "partial": 28,
  "unsupported": [
   {
@@ -269,12 +269,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:234:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
   },
   {
    "src": "tests/test_db_health_regressions.py:237:17",

@@ -159,8 +159,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
 }
 
+#[derive(Clone)]
 pub struct ReminderMixin {}
 impl ReminderMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_send_lead` cannot be determined uniquely from its return statements (core/game/rta/reminder.py:26:4)
     // UNIMPLEMENTED: function `_observe_send` has unannotated parameter(s): source, started, message (core/game/rta/reminder.py:35:4)
     // UNIMPLEMENTED: function `_send_timed` has unannotated parameter(s): channel (core/game/rta/reminder.py:44:4)

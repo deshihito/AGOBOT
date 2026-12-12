@@ -3256,9 +3256,12 @@ impl StoreRecordTest {
         );
     }
     pub fn test_enabled_toggle_read_error_fails_closed(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct ExplodingSettings {}
         impl ExplodingSettings {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_server_analytics.py:156:12)
         }
         todo!(
@@ -4246,9 +4249,12 @@ impl PanelToggleTest {
         ]);
         self.saved = serde_json::Value::Object(vec![].into_iter().collect());
         let mut outer = self;
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FakeSettingsStore {}
         impl FakeSettingsStore {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_server_analytics.py:374:12)
             // UNIMPLEMENTED: function `update` has unannotated parameter(s): guild_id, section (tests/test_server_analytics.py:377:12)
         }

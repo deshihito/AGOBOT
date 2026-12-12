@@ -2,9 +2,9 @@
  "source": "core/game/guess/cog.py",
  "from": "python",
  "to": "rust",
- "total": 104,
- "full": 93,
- "partial": 6,
+ "total": 205,
+ "full": 179,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/guess/cog.py:6:0",
@@ -19,22 +19,106 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/guess/cog.py:47:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/guess/cog.py:64:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/guess/cog.py:187:0",
+   "src": "core/game/guess/cog.py:55:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/guess/cog.py:68:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/guess/cog.py:72:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/guess/cog.py:132:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _get_profile: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/guess/cog.py:155:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:155:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `select` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:155:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:155:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:154:28",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:159:30",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:162:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `table` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:162:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:162:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:162:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `eq` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:162:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `execute` has no rule"
+  },
+  {
+   "src": "core/game/guess/cog.py:161:27",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.to_thread()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/game/guess/cog.py:171:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   }
  ],
  "partial_notes": [
@@ -67,6 +151,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/guess/cog.py:163:24",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

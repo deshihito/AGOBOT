@@ -2,9 +2,9 @@
  "source": "core/game/quiz/cog.py",
  "from": "python",
  "to": "rust",
- "total": 79,
- "full": 63,
- "partial": 7,
+ "total": 94,
+ "full": 76,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/quiz/cog.py:13:0",
@@ -28,7 +28,7 @@
    "src": "core/game/quiz/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete"
   },
   {
    "src": "core/game/quiz/cog.py:34:11",
@@ -49,16 +49,22 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/quiz/cog.py:80:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/quiz/cog.py:168:0",
+   "src": "core/game/quiz/cog.py:85:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/quiz/cog.py:101:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, lobby_msg"
+  },
+  {
+   "src": "core/game/quiz/cog.py:123:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -103,6 +109,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/quiz/cog.py:83:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

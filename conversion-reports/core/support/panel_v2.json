@@ -2,9 +2,9 @@
  "source": "core/support/panel_v2.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 241,
- "partial": 11,
+ "total": 455,
+ "full": 402,
+ "partial": 14,
  "unsupported": [
   {
    "src": "core/support/panel_v2.py:5:0",
@@ -43,10 +43,28 @@
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/panel_v2.py:61:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function embed_media_gallery: return type annotation has no Rust equivalent in v1"
+   "src": "core/support/panel_v2.py:72:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:72:50",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:72:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:72:50",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/panel_v2.py:93:14",
@@ -67,22 +85,118 @@
    "reason": "expression Yield is not supported in v1"
   },
   {
-   "src": "core/support/panel_v2.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
-  },
-  {
-   "src": "core/support/panel_v2.py:319:40",
-   "node": "MethodCall",
+   "src": "core/support/panel_v2.py:146:19",
+   "node": "Call",
    "rule": null,
-   "reason": "method `TextDisplay` has no rule"
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/panel_v2.py:323:8",
+   "src": "core/support/panel_v2.py:148:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._delete_message_on_timeout attribute is unsupported"
+  },
+  {
+   "src": "core/support/panel_v2.py:150:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:150:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:150:34",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:154:12",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._delete_message_on_timeout attribute is unsupported"
+  },
+  {
+   "src": "core/support/panel_v2.py:158:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `track_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/support/panel_v2.py:174:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/panel_v2.py:179:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.HTTPException` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/panel_v2.py:193:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable `_OWN_NAMES` has no determinable type"
+  },
+  {
+   "src": "core/support/panel_v2.py:195:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__setattr__` has unannotated parameter(s): name, value"
+  },
+  {
+   "src": "core/support/panel_v2.py:207:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__getattr__` has unannotated parameter(s): name"
+  },
+  {
+   "src": "core/support/panel_v2.py:218:23",
    "node": "MethodCall",
    "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
+   "reason": "discord UI method embed has no rule"
+  },
+  {
+   "src": "core/support/panel_v2.py:226:20",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Container argument types are not provable"
+  },
+  {
+   "src": "core/support/panel_v2.py:232:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/panel_v2.py:240:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_error` has unannotated parameter(s): interaction, item"
+  },
+  {
+   "src": "core/support/panel_v2.py:261:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/panel_v2.py:297:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show` has unannotated parameter(s): interaction, category_id, page"
+  },
+  {
+   "src": "core/support/panel_v2.py:324:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Container argument types are not provable"
   },
   {
    "src": "core/support/panel_v2.py:335:0",
@@ -165,6 +279,18 @@
    "reason": "logging % args modelled with format!"
   },
   {
+   "src": "core/support/panel_v2.py:72:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:79:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/panel_v2.py:90:49",
    "node": "DictLit",
    "rule": "py-dict",
@@ -193,6 +319,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/panel_v2.py:293:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `()`"
   }
  ],
  "llm_filled": 0,

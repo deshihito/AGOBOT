@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 247,
- "full": 218,
+ "total": 250,
+ "full": 224,
  "partial": 10,
  "unsupported": [
   {
@@ -22,13 +22,7 @@
    "src": "tests/test_game_v2.py:9:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, assert_within_limits, count_buttons"
-  },
-  {
-   "src": "tests/test_game_v2.py:14:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): assert_within_limits, count_buttons"
   },
   {
    "src": "tests/test_game_v2.py:15:8",
@@ -49,22 +43,10 @@
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_v2.py:21:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_v2.py:23:22",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "tests/test_game_v2.py:23:8",
+   "src": ":0:0",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `add_row` has no rule"
+   "reason": "method `clone` has no rule"
   },
   {
    "src": "tests/test_game_v2.py:24:8",

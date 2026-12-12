@@ -2,8 +2,8 @@
  "source": "core/vc/voice_entry.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 8,
+ "total": 41,
+ "full": 15,
  "partial": 10,
  "unsupported": [
   {
@@ -85,10 +85,22 @@
    "reason": "project import `core.vc.tts` has unresolved symbol(s): logger, logger, TTS_API_KEY, TTS_PITCH_RANGE, TTS_SETTINGS_PATH, clean_message_text, TTSCog, TTSSettingsModal, TTSSayModal"
   },
   {
-   "src": "core/vc/voice_entry.py:38:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/voice_entry.py:39:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
+  },
+  {
+   "src": "core/vc/voice_entry.py:40:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
+  },
+  {
+   "src": "core/vc/voice_entry.py:41:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

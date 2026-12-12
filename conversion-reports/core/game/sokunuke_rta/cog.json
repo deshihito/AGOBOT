@@ -2,8 +2,8 @@
  "source": "core/game/sokunuke_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 38,
+ "total": 90,
+ "full": 55,
  "partial": 5,
  "unsupported": [
   {
@@ -103,10 +103,70 @@
    "reason": "function `_human_voice_states` has unannotated parameter(s): guild"
   },
   {
-   "src": "core/game/sokunuke_rta/cog.py:178:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/game/sokunuke_rta/cog.py:183:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:186:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _get_settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:191:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_save` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:195:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_join` has unannotated parameter(s): member"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:207:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_member_remove` has unannotated parameter(s): member"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:244:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce_record` has unannotated parameter(s): member, guild_records"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:282:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_voice_state_update` has unannotated parameter(s): member, before, after"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:307:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `build_board` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:361:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `leaderboard` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:372:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:380:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `sokunuke_command` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:405:0",
@@ -125,12 +185,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/sokunuke_rta/cog.py:625:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

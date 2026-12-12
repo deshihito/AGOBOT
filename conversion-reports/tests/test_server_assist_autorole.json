@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_autorole.py",
  "from": "python",
  "to": "rust",
- "total": 86,
- "full": 67,
- "partial": 12,
+ "total": 105,
+ "full": 85,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_server_assist_autorole.py:9:0",
@@ -25,16 +25,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_autorole.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_autorole.py:36:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_assist_autorole.py:40:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `guild` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `add_roles` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_autorole.py:62:4",
@@ -73,6 +73,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_autorole.py:33:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_default` inferred as `bool`"
   },
   {
    "src": "tests/test_server_assist_autorole.py:49:0",

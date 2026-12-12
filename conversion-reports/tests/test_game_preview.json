@@ -2,8 +2,8 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 568,
- "full": 476,
+ "total": 576,
+ "full": 494,
  "partial": 19,
  "unsupported": [
   {
@@ -34,13 +34,13 @@
    "src": "tests/test_game_preview.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
   },
   {
    "src": "tests/test_game_preview.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): GameHub, game_select_pages"
+   "reason": "project import `core.game.hub.cog` has unresolved symbol(s): game_select_pages"
   },
   {
    "src": "tests/test_game_preview.py:30:0",
@@ -131,48 +131,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_game_preview.py:118:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:123:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:123:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:128:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:128:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:129:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_game_preview.py:129:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_content` has no rule"
   },
   {
    "src": "tests/test_game_preview.py:137:15",
@@ -379,12 +337,6 @@
    "reason": "method `_setup` has unannotated parameter `cogs`"
   },
   {
-   "src": "tests/test_game_preview.py:240:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_game` has no rule"
-  },
-  {
    "src": "tests/test_game_preview.py:241:14",
    "node": "Call",
    "rule": null,
@@ -409,12 +361,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_game_preview.py:252:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_game` has no rule"
-  },
-  {
    "src": "tests/test_game_preview.py:253:14",
    "node": "Call",
    "rule": null,
@@ -425,12 +371,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game_preview.py:259:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `start_game` has no rule"
   },
   {
    "src": "tests/test_game_preview.py:260:14",

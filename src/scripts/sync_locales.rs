@@ -3915,8 +3915,8 @@ pub async fn __py_main() -> i64 {
         }
     }
     let mut client = LibreTranslateClient::new(
-        args.clone().get_string("url"),
-        args.clone().get_string("api_key"),
+        Some(args.clone().get_string("url")),
+        Some(args.clone().get_string("api_key")),
         30.0,
     );
     let mut changed_paths: Vec<PathBuf> = vec![];

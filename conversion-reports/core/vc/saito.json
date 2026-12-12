@@ -2,8 +2,8 @@
  "source": "core/vc/saito.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 15,
+ "total": 41,
+ "full": 22,
  "partial": 4,
  "unsupported": [
   {
@@ -95,12 +95,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/vc/saito.py:424:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

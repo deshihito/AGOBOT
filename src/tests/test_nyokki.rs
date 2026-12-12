@@ -3298,7 +3298,7 @@ impl CpuTest {
                 serde_json::to_value(&(3)).unwrap(),
             ],
             std::collections::HashSet::from([1, 2, 3]),
-            __XlateRandom::new_seeded(3),
+            Some(__XlateRandom::new_seeded(3)),
         );
         let mut t = 0.0;
         s.start_round(t);
@@ -3354,16 +3354,19 @@ impl CpuTest {
 
 // UNIMPLEMENTED: class ReactableMessage: inheritance from FakeChatMessage is not supported in v1 (tests/test_nyokki.py:285:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct VirtualClock {
     pub t: f64,
 }
 impl VirtualClock {
+    pub fn __xlate_placeholder() -> Self {
+        Self { t: 0.0f64 }
+    }
     pub fn new() -> Self {
         Self { t: 0.0 }
     }
     pub fn now(&self) -> f64 {
-        self.t
+        __this.t
     }
     // UNIMPLEMENTED: function `sleep` has unannotated parameter(s): delay (tests/test_nyokki.py:301:4)
 }
@@ -3543,18 +3546,18 @@ impl CogMessageTest {
         __errs
     }
     pub async fn asyncSetUp(&mut self) {
-        self.guild = FakeGuild::new(1);
-        self.channel = FakeChannel::new(400, self.guild, "game".to_string());
-        self.other_channel = FakeChannel::new(401, self.guild, "game".to_string());
-        self.members = {
+        __this.guild = FakeGuild::new(1);
+        __this.channel = FakeChannel::new(400, __this.guild, "game".to_string());
+        __this.other_channel = FakeChannel::new(401, __this.guild, "game".to_string());
+        __this.members = {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         }
-        .map(|uid| (uid, FakeMember::new(uid, self.guild, ())))
+        .map(|uid| (uid, FakeMember::new(uid, __this.guild, ())))
         .collect::<std::collections::HashMap<_, _>>();
-        self.cog = Some(serde_json::to_value(&(Nyokki(__XlateNamespace::new(vec![])))).unwrap());
-        self.clock = vec![0.0];
-        self.cog._now = || __xlate_index(&self.clock, 0 as i64);
+        __this.cog = Some(serde_json::to_value(&(Nyokki(__XlateNamespace::new(vec![])))).unwrap());
+        __this.clock = vec![0.0];
+        __this.cog._now = || __xlate_index(&__this.clock, 0 as i64);
         let mut session = NyokkiSession::new(
             vec![
                 serde_json::to_value(&(1)).unwrap(),
@@ -3562,18 +3565,18 @@ impl CogMessageTest {
                 serde_json::to_value(&(3)).unwrap(),
             ],
             (),
-            __XlateRandom::new_seeded(1),
+            Some(__XlateRandom::new_seeded(1)),
         );
         session.start_round(0.0);
-        self.session = Some(serde_json::to_value(&(session)).unwrap());
-        self.r#match = Some(serde_json::to_value(&(_Match(self.channel, session))).unwrap());
+        __this.session = Some(serde_json::to_value(&(session)).unwrap());
+        __this.r#match = Some(serde_json::to_value(&(_Match(__this.channel, session))).unwrap());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_nyokki.py:319:8)
     }
     pub async fn say<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `say` has unannotated parameter `uid`")
     }
     pub async fn test_first_declaration_reacts_sprout(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！", ())).await;
+        let mut message = (__this.say(1, "1ニョッキ！", ())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
@@ -3582,13 +3585,13 @@ impl CogMessageTest {
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("🌱").to_string())]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_chat_text_is_not_a_declaration(&mut self) {
-        let mut message = (self.say(1, "1ニョッキ！って言えばいいの？", ())).await;
+        let mut message = (__this.say(1, "1ニョッキ！って言えばいいの？", ())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
@@ -3597,7 +3600,7 @@ impl CogMessageTest {
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         todo!(
@@ -3605,20 +3608,20 @@ impl CogMessageTest {
         );
     }
     pub async fn test_non_participant_and_other_channel_ignored(&mut self) {
-        let mut outsider = FakeMember::new(99, self.guild, ());
+        let mut outsider = FakeMember::new(99, __this.guild, ());
         let mut message = ReactableMessage::new(
             vec![
                 serde_json::to_value(&(outsider)).unwrap(),
-                serde_json::to_value(&(self.channel)).unwrap(),
+                serde_json::to_value(&(__this.channel)).unwrap(),
                 serde_json::to_value(&("1ニョッキ！")).unwrap(),
             ],
             HashMap::new(),
         );
-        (self.cog.on_message(message)).await;
+        (__this.cog.on_message(message)).await;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        message = (self.say(1, "1ニョッキ！", self.other_channel)).await;
+        message = (__this.say(1, "1ニョッキ！", __this.other_channel)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
@@ -3627,7 +3630,7 @@ impl CogMessageTest {
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         todo!(
@@ -3635,24 +3638,24 @@ impl CogMessageTest {
         );
     }
     pub async fn test_bot_author_ignored(&mut self) {
-        let mut bot_member = FakeMember::new(50, self.guild, ());
+        let mut bot_member = FakeMember::new(50, __this.guild, ());
         bot_member.bot = true;
         let mut message = ReactableMessage::new(
             vec![
                 serde_json::to_value(&(bot_member)).unwrap(),
-                serde_json::to_value(&(self.channel)).unwrap(),
+                serde_json::to_value(&(__this.channel)).unwrap(),
                 serde_json::to_value(&("1ニョッキ！")).unwrap(),
             ],
             HashMap::new(),
         );
-        (self.cog.on_message(message)).await;
+        (__this.cog.on_message(message)).await;
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
     }
     pub async fn test_collision_reactions_and_announcement(&mut self) {
-        let mut first = (self.say(1, "1ニョッキ！", ())).await;
-        let mut second = (self.say(2, "1ニョッキ！", ())).await;
+        let mut first = (__this.say(1, "1ニョッキ！", ())).await;
+        let mut second = (__this.say(2, "1ニョッキ！", ())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (first.reactions)
@@ -3664,7 +3667,7 @@ impl CogMessageTest {
                 __XlatePyVal::Str(("🌱").to_string()),
                 __XlatePyVal::Str(("💥").to_string()),
             ]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         __xlate_assert_eq(
@@ -3675,26 +3678,26 @@ impl CogMessageTest {
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("💥").to_string())]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool(
-                (self
+                (__this
                     .channel
                     .texts()
                     .into_iter()
                     .any(|t| *t.contains(&"カブり"))),
             ),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
     }
     pub async fn test_late_same_number_is_wrong_number(&mut self) {
-        (self.say(1, "1ニョッキ！", ())).await;
-        self.clock[0 as usize] = GRACE_SECONDS + 0.5;
-        let mut message = (self.say(2, "1ニョッキ！", ())).await;
+        (__this.say(1, "1ニョッキ！", ())).await;
+        __this.clock[0 as usize] = GRACE_SECONDS + 0.5;
+        let mut message = (__this.say(2, "1ニョッキ！", ())).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (message.reactions)
@@ -3703,7 +3706,7 @@ impl CogMessageTest {
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("❌").to_string())]),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         todo!(
@@ -3801,7 +3804,7 @@ impl CogMatchFlowTest {
                 serde_json::to_value(&(-1002)).unwrap(),
             ],
             std::collections::HashSet::from([-1001, -1002]),
-            __XlateRandom::new_seeded(7),
+            Some(__XlateRandom::new_seeded(7)),
         );
         let mut r#match = _Match(channel, session);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_nyokki.py:380:8)
@@ -3809,13 +3812,13 @@ impl CogMatchFlowTest {
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __xlate_assert_true(
             __XlatePyVal::Bool((session.finished)),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         let mut texts = channel.texts();
         __xlate_assert_true(
             __XlatePyVal::Bool((texts.into_iter().any(|t| *t.contains(&"最終結果")))),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
         __xlate_assert_true(
@@ -3825,7 +3828,7 @@ impl CogMatchFlowTest {
                     .iter()
                     .any(|m| (*m).content || !("").is_empty().contains(&"ニョッキ！"))),
             ),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
     }
@@ -3868,7 +3871,7 @@ impl CogMatchFlowTest {
                     .into_iter()
                     .any(|t| *t.contains(&"最終結果"))),
             ),
-            self.__base.long_message,
+            __this.__base.long_message,
             None,
         );
     }

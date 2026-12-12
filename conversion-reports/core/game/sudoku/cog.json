@@ -2,8 +2,8 @@
  "source": "core/game/sudoku/cog.py",
  "from": "python",
  "to": "rust",
- "total": 21,
- "full": 4,
+ "total": 31,
+ "full": 16,
  "partial": 5,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_sudoku"
-  },
-  {
-   "src": "core/game/sudoku/cog.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/sudoku/cog.py:27:0",
@@ -67,16 +61,10 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/sudoku/cog.py:201:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/sudoku/cog.py:210:0",
+   "src": "core/game/sudoku/cog.py:205:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

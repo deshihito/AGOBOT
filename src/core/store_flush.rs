@@ -30,8 +30,12 @@ fn __xlate_time_sleep(secs: f64) {
 
 // import time (mapped)
 
+#[derive(Clone)]
 pub struct DirtyFlushMixin {}
 impl DirtyFlushMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: class variable `_dirty` without a value is unsupported (core/store_flush.py:21:4)
     // UNIMPLEMENTED: class variable `_last_flush` without a value is unsupported (core/store_flush.py:22:4)
     // UNIMPLEMENTED: class variable `_flush_every` without a value is unsupported (core/store_flush.py:23:4)

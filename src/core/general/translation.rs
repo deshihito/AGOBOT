@@ -27,8 +27,12 @@ pub async fn translation_settings_update(
 
 // UNIMPLEMENTED: class TranslationView: inheritance from discord.ui.View is not supported in v1 (core/general/translation.py:68:0)
 
+#[derive(Clone)]
 pub struct TranslationMixin {}
 impl TranslationMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_translation_webhook` has unannotated parameter(s): channel (core/general/translation.py:107:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_message")` is unsupported by default (core/general/translation.py:122:4)
     // UNIMPLEMENTED: function `on_message_translation` has unannotated parameter(s): message (core/general/translation.py:122:4)

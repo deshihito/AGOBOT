@@ -2,8 +2,8 @@
  "source": "core/game/thirtyone/cog.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 22,
+ "total": 48,
+ "full": 36,
  "partial": 2,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/game/thirtyone/cog.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
   },
   {
    "src": "core/game/thirtyone/cog.py:29:0",
@@ -37,16 +37,34 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/thirtyone/cog.py:68:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/thirtyone/cog.py:156:0",
+   "src": "core/game/thirtyone/cog.py:73:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/thirtyone/cog.py:107:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_show_turn` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/thirtyone/cog.py:116:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_watchdog` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/thirtyone/cog.py:126:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_step` has unannotated parameter(s): interaction, session"
+  },
+  {
+   "src": "core/game/thirtyone/cog.py:130:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_do_apply` has unannotated parameter(s): session"
   }
  ],
  "partial_notes": [

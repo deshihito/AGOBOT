@@ -860,7 +860,7 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
         .into_iter()
     } {
         if files.contains(&marker) {
-            found.push(note);
+            found.push(note.clone());
         }
     }
     if files

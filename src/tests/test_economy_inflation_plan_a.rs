@@ -3089,7 +3089,23 @@ impl _FakeWallet {
     }
 }
 
-// UNIMPLEMENTED: class _CreditFailWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_economy_inflation_plan_a.py:58:0)
+#[derive(Clone)]
+pub struct _CreditFailWallet {
+    pub __base: _FakeWallet,
+}
+impl _CreditFailWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: _FakeWallet::__xlate_placeholder(),
+        }
+    }
+    pub fn new(balances: HashMap<String, i64>) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.__base = _FakeWallet::new(balances.clone());
+        __this
+    }
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_economy_inflation_plan_a.py:61:4)
+}
 
 #[derive(Debug)]
 pub struct _FakeBot {
@@ -3271,12 +3287,18 @@ impl PayHouseTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _JackpotRng {
     pub _uniform_value: f64,
     pub _randoms: Vec<f64>,
 }
 impl _JackpotRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _uniform_value: 0.0f64,
+            _randoms: Vec::new(),
+        }
+    }
     pub fn new(uniform_value: f64) -> Self {
         Self {
             _uniform_value: uniform_value,
@@ -3659,15 +3681,21 @@ impl BankrollPayoutTest {
         __td_13.exit();
     }
     pub fn test_devil_reward_is_funded_and_capped_by_bankroll(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _ItemStore {}
         impl _ItemStore {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `count` has unannotated parameter(s): uid, item_id (tests/test_economy_inflation_plan_a.py:335:12)
             // UNIMPLEMENTED: function `remove` has unannotated parameter(s): uid, item_id, count (tests/test_economy_inflation_plan_a.py:338:12)
         }
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _StubRng {}
         impl _StubRng {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub fn random(&self) -> f64 {
                 0.1
             }

@@ -628,6 +628,17 @@ impl std::fmt::Display for _Theme {
     }
 }
 impl _Theme {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            paper: (0i64, 0i64, 0i64),
+            ink: (0i64, 0i64, 0i64),
+            accent: (0i64, 0i64, 0i64),
+            watermark_tint: (0i64, 0i64, 0i64),
+            header: String::new(),
+            frame_outer_w: 0i64,
+            frame_inner_w: 0i64,
+        }
+    }
     pub fn new(
         paper: (i64, i64, i64),
         ink: (i64, i64, i64),

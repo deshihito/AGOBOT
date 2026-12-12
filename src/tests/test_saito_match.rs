@@ -2342,10 +2342,10 @@ impl CardRenderTest {
         let mut png = render_match_card(
             "サーバーA".to_string(),
             "サーバーB".to_string(),
-            _icon_bytes((200, 60, 60)),
-            _icon_bytes((60, 60, 200)),
-            3,
-            5,
+            Some(_icon_bytes((200, 60, 60))),
+            Some(_icon_bytes((60, 60, 200))),
+            Some(3),
+            Some(5),
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2378,8 +2378,8 @@ impl CardRenderTest {
             "𝕥𝕒𝕕𝕒の部屋".to_string(),
             None,
             None,
-            1,
-            2,
+            Some(1),
+            Some(2),
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -2461,6 +2461,9 @@ pub struct _FakeSource {
     pub frame: Vec<u8>,
 }
 impl _FakeSource {
+    pub fn __xlate_placeholder() -> Self {
+        Self { frame: Vec::new() }
+    }
     pub fn new(frame: Vec<u8>) -> Self {
         Self { frame }
     }

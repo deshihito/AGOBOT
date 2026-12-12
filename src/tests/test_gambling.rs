@@ -3726,7 +3726,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3799,7 +3799,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut first = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3858,7 +3858,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3912,7 +3912,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -3963,7 +3963,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4038,7 +4038,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4075,7 +4075,7 @@ impl SlotStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         let mut result = store.spin_slot("1");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4268,7 +4268,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), state);
+        let mut store = _store(tmp, (), Some(state));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4309,7 +4309,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         store.start_double("1", 100);
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         __td_24.exit();
@@ -4346,7 +4346,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         store.start_double("1", 100);
         store.double_go("1");
         todo!(
@@ -4392,7 +4392,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         store.start_double("1", 100);
         store.double_go("1");
         let mut state_after = store.user_state("1");
@@ -4448,7 +4448,7 @@ impl DoubleStoreTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, rng, state);
+        let mut store = _store(tmp, rng, Some(state));
         store.start_double("1", 100);
         store.double_go("1");
         todo!(
@@ -4931,7 +4931,7 @@ impl PersistenceTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), state);
+        let mut store = _store(tmp, (), Some(state));
         let mut refunds = store.orphaned_refunds();
         let mut by_user = refunds
             .into_iter()
@@ -5519,7 +5519,7 @@ impl CogFlowTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), state);
+        let mut store = _store(tmp, (), Some(state));
         let mut bot = _FakeBot::new(serde_json::Value::Object(
             vec![(
                 ("WalletCog").to_string(),
@@ -5610,26 +5610,32 @@ impl _FakeResponse {
 }
 
 #[derive(Debug)]
-pub struct _FakeFollowup {}
+pub struct _FakeFollowup {
+    pub sent: Vec<(Vec<Value>, HashMap<String, Value>)>,
+}
 impl _FakeFollowup {
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_gambling.py:754:8)
-        Self {}
+        let mut __this = Self { sent: Vec::new() };
+        __this.sent = vec![];
+        __this
     }
-    pub async fn send(&self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
+    pub async fn send(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) {
         self.sent.push((args, kwargs));
     }
 }
 
 #[derive(Debug)]
-pub struct _FakePanelMessage {}
+pub struct _FakePanelMessage {
+    pub edits: Vec<HashMap<String, Value>>,
+}
 impl _FakePanelMessage {
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_gambling.py:762:8)
-        Self {}
+        let mut __this = Self { edits: Vec::new() };
+        __this.edits = vec![];
+        __this
     }
-    pub async fn edit(&self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs);
+    pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
+        self.edits.push(kwargs.clone());
     }
 }
 
@@ -5658,7 +5664,7 @@ impl _FakeInteraction {
         __this
     }
     pub async fn edit_original_response(&mut self, kwargs: HashMap<String, Value>) {
-        self.edited_original.push(kwargs);
+        self.edited_original.push(kwargs.clone());
     }
 }
 
@@ -5756,8 +5762,37 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "🎰 回す".to_string()).callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_64| {
+                        let __pyt_65 = (__pyv_64);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_65.0)
+                                    .iter()
+                                    .map(|__pyv_66| __xlate_py_from_json((__pyv_66)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_65.1)
+                                    .iter()
+                                    .map(|(__pyk_67, __pyv_68)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_67).to_string()),
+                                            __xlate_py_from_json((__pyv_68)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.edited_original).len() as i64) as i128),
@@ -5791,8 +5826,8 @@ impl ViewEditTest {
         __td_58.exit();
     }
     pub fn test_slot_bulk_spins_edit_once(&mut self) {
-        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_59.name();
+        let __td_69 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_69.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new(
             (),
@@ -5815,8 +5850,37 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "🎰 まとめて10回".to_string()).callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_75| {
+                        let __pyt_76 = (__pyv_75);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_76.0)
+                                    .iter()
+                                    .map(|__pyv_77| __xlate_py_from_json((__pyv_77)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_76.1)
+                                    .iter()
+                                    .map(|(__pyk_78, __pyv_79)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_78).to_string()),
+                                            __xlate_py_from_json((__pyv_79)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.edited_original).len() as i64) as i128),
@@ -5863,11 +5927,11 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_59.exit();
+        __td_69.exit();
     }
     pub fn test_slot_confiscate_is_highlighted_in_same_embed(&mut self) {
-        let __td_60 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_60.name();
+        let __td_80 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_80.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut rng = _ScriptedRandom::new((), vec![vec![6, 6, 6, 6, 6, 1, 2]], (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -5876,8 +5940,37 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "🎰 回す".to_string()).callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_86| {
+                        let __pyt_87 = (__pyv_86);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_87.0)
+                                    .iter()
+                                    .map(|__pyv_88| __xlate_py_from_json((__pyv_88)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_87.1)
+                                    .iter()
+                                    .map(|(__pyk_89, __pyv_90)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_89).to_string()),
+                                            __xlate_py_from_json((__pyv_90)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut embed = __xlate_index(&interaction.edited_original, 0 as i64)
             .get("embed")
@@ -5904,11 +5997,11 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_60.exit();
+        __td_80.exit();
     }
     pub fn test_slot_embed_shows_internal_state(&mut self) {
-        let __td_61 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_61.name();
+        let __td_91 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_91.name();
         let mut state = serde_json::Value::Object(
             vec![
                 (
@@ -5952,7 +6045,7 @@ impl ViewEditTest {
             .into_iter()
             .collect(),
         );
-        let mut store = _store(tmp, (), state);
+        let mut store = _store(tmp, (), Some(state));
         let mut bot = _FakeBot::new(serde_json::Value::Object(
             vec![(
                 ("WalletCog").to_string(),
@@ -5989,11 +6082,11 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_61.exit();
+        __td_91.exit();
     }
     pub fn test_double_go_and_cashout_edit_in_place(&mut self) {
-        let __td_62 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_62.name();
+        let __td_92 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_92.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -6002,8 +6095,37 @@ impl ViewEditTest {
         view.message = _FakePanelMessage::new();
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "GO".to_string()).callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_98| {
+                        let __pyt_99 = (__pyv_98);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_99.0)
+                                    .iter()
+                                    .map(|__pyv_100| __xlate_py_from_json((__pyv_100)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_99.1)
+                                    .iter()
+                                    .map(|(__pyk_101, __pyv_102)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_101).to_string()),
+                                            __xlate_py_from_json((__pyv_102)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.edited_original).len() as i64) as i128),
@@ -6056,8 +6178,37 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_108| {
+                        let __pyt_109 = (__pyv_108);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_109.0)
+                                    .iter()
+                                    .map(|__pyv_110| __xlate_py_from_json((__pyv_110)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_109.1)
+                                    .iter()
+                                    .map(|(__pyk_111, __pyv_112)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_111).to_string()),
+                                            __xlate_py_from_json((__pyv_112)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
@@ -6079,22 +6230,51 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_62.exit();
+        __td_92.exit();
     }
     pub fn test_double_modal_start_refreshes_panel_message(&mut self) {
-        let __td_63 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_63.name();
+        let __td_113 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_113.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = DoubleView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
-        view.message = panel_message;
+        view.message = panel_message.clone();
         let mut modal = BetModal(cog, "double");
         modal.amount._value = "1000";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_119| {
+                        let __pyt_120 = (__pyv_119);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_120.0)
+                                    .iter()
+                                    .map(|__pyv_121| __xlate_py_from_json((__pyv_121)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_120.1)
+                                    .iter()
+                                    .map(|(__pyk_122, __pyv_123)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_122).to_string()),
+                                            __xlate_py_from_json((__pyv_123)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((panel_message.edits).len() as i64) as i128),
@@ -6102,7 +6282,10 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = panel_message.edits[0 as usize]["embed"];
+        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+            .get("embed")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("ダブルアップ開始").to_string()),
             __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()),
@@ -6110,11 +6293,11 @@ impl ViewEditTest {
             None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        __td_63.exit();
+        __td_113.exit();
     }
     pub fn test_blackjack_hit_edits_and_bust_disables_buttons(&mut self) {
-        let __td_64 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_64.name();
+        let __td_124 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_124.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 5], ());
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
@@ -6126,8 +6309,37 @@ impl ViewEditTest {
         );
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(_button(view, "ヒット".to_string()).callback(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_130| {
+                        let __pyt_131 = (__pyv_130);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_131.0)
+                                    .iter()
+                                    .map(|__pyv_132| __xlate_py_from_json((__pyv_132)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_131.1)
+                                    .iter()
+                                    .map(|(__pyk_133, __pyv_134)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_133).to_string()),
+                                            __xlate_py_from_json((__pyv_134)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.edited_original).len() as i64) as i128),
@@ -6153,25 +6365,54 @@ impl ViewEditTest {
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        __td_64.exit();
+        __td_124.exit();
     }
     pub fn test_dice_modal_result_goes_to_panel(&mut self) {
-        let __td_65 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_65.name();
+        let __td_135 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_135.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut store) = self._cog(tmp, wallet, rng);
         let mut view = DiceView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
-        view.message = panel_message;
+        view.message = panel_message.clone();
         let mut modal = DiceModal(cog);
         modal.max_value._value = "100";
         modal.number._value = "7";
         modal.bet._value = "100";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_141| {
+                        let __pyt_142 = (__pyv_141);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_142.0)
+                                    .iter()
+                                    .map(|__pyv_143| __xlate_py_from_json((__pyv_143)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_142.1)
+                                    .iter()
+                                    .map(|(__pyk_144, __pyv_145)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_144).to_string()),
+                                            __xlate_py_from_json((__pyv_145)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((panel_message.edits).len() as i64) as i128),
@@ -6179,7 +6420,10 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = panel_message.edits[0 as usize]["embed"];
+        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+            .get("embed")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("当たり").to_string()),
             __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()),
@@ -6198,22 +6442,51 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_65.exit();
+        __td_135.exit();
     }
     pub fn test_slot_modal_start_refreshes_panel_and_seeds_pnl(&mut self) {
-        let __td_66 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_66.name();
+        let __td_146 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_146.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = SlotView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
-        view.message = panel_message;
+        view.message = panel_message.clone();
         let mut modal = SlotStartModal(cog);
         modal.spins._value = "10";
         let mut interaction = _FakeInteraction::new(1);
         __xlate_block_on(modal.on_submit(interaction));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (interaction.followup.sent)
+                    .iter()
+                    .map(|__pyv_152| {
+                        let __pyt_153 = (__pyv_152);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::List(
+                                (&__pyt_153.0)
+                                    .iter()
+                                    .map(|__pyv_154| __xlate_py_from_json((__pyv_154)))
+                                    .collect(),
+                            ),
+                            __XlatePyVal::Dict(
+                                (&__pyt_153.1)
+                                    .iter()
+                                    .map(|(__pyk_155, __pyv_156)| {
+                                        (
+                                            __XlatePyVal::Str((__pyk_155).to_string()),
+                                            __xlate_py_from_json((__pyv_156)),
+                                        )
+                                    })
+                                    .collect(),
+                            ),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((panel_message.edits).len() as i64) as i128),
@@ -6221,7 +6494,10 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        let mut embed = panel_message.edits[0 as usize]["embed"];
+        let mut embed = __xlate_index(&panel_message.edits, 0 as i64)
+            .get("embed")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "embed")))
+            .clone();
         __xlate_assert_in(
             __XlatePyVal::Str(("スロット開始").to_string()),
             __XlatePyVal::Str((_field(embed, "結果".to_string())).to_string()),
@@ -6235,16 +6511,16 @@ impl ViewEditTest {
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_66.exit();
+        __td_146.exit();
     }
     pub fn test_timeout_disables_all_buttons(&mut self) {
-        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_67.name();
+        let __td_157 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_157.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = self._cog(tmp, wallet, ());
         let mut view = SlotView(cog, 1);
         let mut panel_message = _FakePanelMessage::new();
-        view.message = panel_message;
+        view.message = panel_message.clone();
         __xlate_block_on(view.on_timeout());
         for child in view.children {
             todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -6255,7 +6531,7 @@ impl ViewEditTest {
             self.__base.long_message,
             None,
         );
-        __td_67.exit();
+        __td_157.exit();
     }
 }
 
@@ -6322,7 +6598,7 @@ impl RegistryTest {
                 __XlatePyVal::Set(
                     (action_registry.AI_BLOCKED_IDS)
                         .iter()
-                        .map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string()))
+                        .map(|__pyv_159| __XlatePyVal::Str((__pyv_159).to_string()))
                         .collect(),
                 ),
                 self.__base.long_message,

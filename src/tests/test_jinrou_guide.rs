@@ -2550,7 +2550,7 @@ impl GuideTextTest {
                         __XlatePyVal::Str(
                             (crate::core::game::jinrou::jinrou_guide::role_id(
                                 "新しい役職".to_string(),
-                                false,
+                                Some(false),
                             ))
                             .to_string(),
                         ),
@@ -2564,7 +2564,7 @@ impl GuideTextTest {
                         __XlatePyVal::Str(
                             (crate::core::game::jinrou::jinrou_guide::role_id(
                                 "新しい役職".to_string(),
-                                true,
+                                Some(true),
                             ))
                             .to_string(),
                         ),

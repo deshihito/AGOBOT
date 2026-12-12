@@ -2,8 +2,8 @@
  "source": "tests/test_sokunuke_global_ranking.py",
  "from": "python",
  "to": "rust",
- "total": 304,
- "full": 250,
+ "total": 306,
+ "full": 258,
  "partial": 25,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "tests/test_sokunuke_global_ranking.py:25:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, _global_best_records"
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): _global_best_records"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:43:15",
@@ -91,24 +91,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_sokunuke_global_ranking.py:111:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:111:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:111:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `leaderboard` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_global_ranking.py:114:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -137,24 +119,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:125:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:125:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_global_ranking.py:125:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `leaderboard` has no rule"
   },
   {
    "src": "tests/test_sokunuke_global_ranking.py:127:8",

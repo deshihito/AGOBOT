@@ -2,9 +2,9 @@
  "source": "core/general/ai_ui.py",
  "from": "python",
  "to": "rust",
- "total": 140,
- "full": 124,
- "partial": 4,
+ "total": 267,
+ "full": 244,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/general/ai_ui.py:10:0",
@@ -37,16 +37,46 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/general/ai_ui.py:74:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/general/ai_ui.py:78:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .models attribute is unsupported"
   },
   {
-   "src": "core/general/ai_ui.py:156:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/general/ai_ui.py:78:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .load_error attribute is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:87:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/ai_ui.py:96:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `create` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/ai_ui.py:158:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .user_id attribute is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:158:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .model_id attribute is unsupported"
+  },
+  {
+   "src": "core/general/ai_ui.py:169:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/ai_ui.py:196:8",
@@ -97,6 +127,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai_ui.py:140:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `embed` inferred as `__XlateEmbed`"
+  },
+  {
+   "src": "core/general/ai_ui.py:159:23",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/general/ai_ui.py:231:4",

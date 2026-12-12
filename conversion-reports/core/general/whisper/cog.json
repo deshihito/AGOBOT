@@ -2,8 +2,8 @@
  "source": "core/general/whisper/cog.py",
  "from": "python",
  "to": "rust",
- "total": 16,
- "full": 8,
+ "total": 42,
+ "full": 34,
  "partial": 2,
  "unsupported": [
   {
@@ -25,22 +25,22 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/general/whisper/cog.py:51:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/general/whisper/cog.py:62:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/general/whisper/cog.py:88:0",
+   "src": "core/general/whisper/cog.py:57:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `whisper_button` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/whisper/cog.py:68:8",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_view() is unsupported"
+  },
+  {
+   "src": "core/general/whisper/cog.py:70:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `whisper` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

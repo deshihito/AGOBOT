@@ -273,8 +273,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
 }
 
+#[derive(Clone)]
 pub struct RestoreMixin {}
 impl RestoreMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_save_resume_snapshot` has unannotated parameter(s): voice_channel, text_channel, user, target_channel (core/vc/transcription/restore.py:40:4)
     pub async fn restore_after_restart(&self) {
         let mut entries =

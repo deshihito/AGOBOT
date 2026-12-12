@@ -343,6 +343,409 @@ fn __xlate_repr_vec_bool(__xs: &[bool]) -> String {
     format!("[{}]", __parts.join(", "))
 }
 
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // UNIMPLEMENTED: import `importlib` has no Rust mapping (cogs/support.py:45:0)
@@ -367,20 +770,22 @@ pub use crate::core::support::guild_settings::get_store;
 
 pub use crate::core::support::auth::cog::sanitize_webhook_name;
 pub use crate::core::support::auth::cog::QuestionModal;
+pub use crate::core::support::auth::cog::VerificationCog;
 pub use crate::core::support::auth::cog::VerifyView;
 pub use crate::core::support::auth::cog::INTRO_CHANNEL_ID;
 pub use crate::core::support::auth::cog::PANEL_SETTINGS_ID;
 pub use crate::core::support::auth::cog::WEBHOOK_NAME;
 pub use crate::core::support::emojis::FAILED;
 pub use crate::core::support::emojis::SUCCESS;
-// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, VerificationCog, sync_category_perms (cogs/support.py:63:0)
+// UNIMPLEMENTED: project import `core.support.auth.cog` has unresolved symbol(s): auth_settings, get_intro_webhook, role_failure_reason, sync_category_perms (cogs/support.py:63:0)
 
+pub use crate::core::support::clear::cog::ClearCog;
 pub use crate::core::support::clear::cog::MAX_CLEAR;
-// UNIMPLEMENTED: project import `core.support.clear.cog` has unresolved symbol(s): ClearCog (cogs/support.py:80:0)
 
+pub use crate::core::support::terminal::cog::TerminalCog;
 pub use crate::core::support::terminal::cog::TerminalModal;
 pub use crate::core::support::terminal::cog::TerminalView;
-// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, TerminalCog, guild_list_messages (cogs/support.py:83:0)
+// UNIMPLEMENTED: project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS, TARGET_DIR, run_interactive_terminal, guild_list_messages (cogs/support.py:83:0)
 
 pub const RECOVERY_WAIT_SECONDS: f64 = 1.5;
 
@@ -395,16 +800,21 @@ pub use crate::core::support::errorhandler::cog::_with_usage;
 pub use crate::core::support::errorhandler::cog::classify;
 pub use crate::core::support::errorhandler::cog::new_error_id;
 pub use crate::core::support::errorhandler::cog::unexpected_message;
-// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler, ErrorHandler (cogs/support.py:124:0)
+pub use crate::core::support::errorhandler::cog::ErrorHandler;
+// UNIMPLEMENTED: project import `core.support.errorhandler.cog` has unresolved symbol(s): _permissions_text, prefix_usage, _cog_overrides, prefix_has_local_handler, app_has_local_handler (cogs/support.py:124:0)
 
 pub use crate::core::support::emojis::CROCK;
 // UNIMPLEMENTED: project import `core.support.globalchat.cog` has unresolved symbol(s): GlobalChatCog (cogs/support.py:141:0)
 
 pub use crate::core::support::localization::cog::install_discord_localization;
+pub use crate::core::support::localization::cog::LanguageSelect;
+pub use crate::core::support::localization::cog::LanguageView;
+pub use crate::core::support::localization::cog::LocalizationCog;
 pub use crate::core::support::localization::cog::_PATCHED;
-// UNIMPLEMENTED: project import `core.support.localization.cog` has unresolved symbol(s): LanguageSelect, LanguageView, LocalizationCog (cogs/support.py:146:0)
 
-// UNIMPLEMENTED: project import `core.support.log_viewer.cog` has unresolved symbol(s): VALID_LEVELS, is_log_allowed, LogViewer (cogs/support.py:158:0)
+pub use crate::core::support::log_viewer::cog::is_log_allowed;
+pub use crate::core::support::log_viewer::cog::LogViewer;
+// UNIMPLEMENTED: project import `core.support.log_viewer.cog` has unresolved symbol(s): VALID_LEVELS (cogs/support.py:158:0)
 
 pub use crate::core::support::muted::cog::NAMESPACE;
 // UNIMPLEMENTED: project import `core.support.muted.cog` has unresolved symbol(s): parse_guild, Muted (cogs/support.py:167:0)
@@ -413,6 +823,7 @@ pub use crate::core::support::ngword::cog::contains_ng;
 pub use crate::core::support::ngword::cog::contains_ng_char;
 pub use crate::core::support::ngword::cog::normalize_kana;
 pub use crate::core::support::ngword::cog::NGGame;
+pub use crate::core::support::ngword::cog::NGWord;
 pub use crate::core::support::ngword::cog::COLOR;
 pub use crate::core::support::ngword::cog::DEFAULT_MINUTES;
 pub use crate::core::support::ngword::cog::GAME_SECONDS;
@@ -422,11 +833,12 @@ pub use crate::core::support::ngword::cog::MODES;
 pub use crate::core::support::ngword::cog::NG_WORDS;
 pub use crate::core::support::ngword::cog::RECRUIT_SECONDS;
 pub use crate::core::support::ngword::cog::TIME_CHOICES;
-// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, PlayPanel, PlayView, NGWord (cogs/support.py:172:0)
+// UNIMPLEMENTED: project import `core.support.ngword.cog` has unresolved symbol(s): NG_CHARS, _SMALL, PlayPanel, PlayView (cogs/support.py:172:0)
 
+pub use crate::core::support::panel_recovery::cog::PanelRecoveryCog;
 pub use crate::core::support::panel_recovery::cog::CUSTOM_ID_PREFIX;
 pub use crate::core::support::panel_recovery::cog::FALLBACK_MESSAGE;
-// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): KNOWN_ROOTS, build_panel, PanelRecoveryCog (cogs/support.py:197:0)
+// UNIMPLEMENTED: project import `core.support.panel_recovery.cog` has unresolved symbol(s): KNOWN_ROOTS, build_panel (cogs/support.py:197:0)
 
 // UNIMPLEMENTED: project import `core.support.person_analysis.cog` has unresolved symbol(s): PersonAnalysisCog, PersonAnalysisView, message_targets (cogs/support.py:208:0)
 
@@ -441,14 +853,16 @@ pub use crate::core::support::server_setup::cog::format_onboarding_report;
 pub use crate::core::support::server_setup::cog::format_permission_report;
 pub use crate::core::support::server_setup::cog::has_missing_permissions;
 pub use crate::core::support::server_setup::cog::welcome_stats;
+pub use crate::core::support::server_setup::cog::ServerSetup;
+pub use crate::core::support::server_setup::cog::WelcomeView;
 pub use crate::core::support::server_setup::cog::EMBED_COLOR;
 pub use crate::core::support::server_setup::cog::ONBOARDING_SECTION;
 pub use crate::core::support::server_setup::cog::SITE_URL;
 pub use crate::core::support::server_setup::cog::SUPPORT_SERVER_URL;
 pub use crate::core::support::server_setup::cog::WELCOME_VERSION;
-// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, WelcomeView, _missing, check_permissions, check_onboarding_permissions, ServerSetup (cogs/support.py:234:0)
+// UNIMPLEMENTED: project import `core.support.server_setup.cog` has unresolved symbol(s): can_post, pick_welcome_channel, can_post_v2, pick_welcome_channel_v2, WELCOME_RESEND_GUARD, _missing, check_permissions, check_onboarding_permissions (cogs/support.py:234:0)
 
-// UNIMPLEMENTED: project import `core.support.stat.cog` has unresolved symbol(s): SystemInfoCog (cogs/support.py:260:0)
+pub use crate::core::support::stat::cog::SystemInfoCog;
 
 pub use crate::core::support::status_updater::cog::_ensure_log_output;
 pub use crate::core::support::status_updater::cog::truncate_text;
@@ -465,18 +879,30 @@ pub use crate::core::support::ticket::cog::_ticket_embed;
 pub use crate::core::support::ticket::cog::build_transcript;
 pub use crate::core::support::ticket::cog::format_ticket_types;
 pub use crate::core::support::ticket::cog::parse_ticket_types;
+pub use crate::core::support::ticket::cog::TicketAdvancedButton;
+pub use crate::core::support::ticket::cog::TicketAdvancedSettingsView;
+pub use crate::core::support::ticket::cog::TicketAssignView;
+pub use crate::core::support::ticket::cog::TicketCategorySelect;
+pub use crate::core::support::ticket::cog::TicketChannelSelect;
+pub use crate::core::support::ticket::cog::TicketCog;
+pub use crate::core::support::ticket::cog::TicketIdsModal;
+pub use crate::core::support::ticket::cog::TicketModeSelect;
 pub use crate::core::support::ticket::cog::TicketPanelView;
 pub use crate::core::support::ticket::cog::TicketRoomView;
+pub use crate::core::support::ticket::cog::TicketSettingsView;
+pub use crate::core::support::ticket::cog::TicketTranscriptChannelSelect;
+pub use crate::core::support::ticket::cog::TicketTypesModal;
+pub use crate::core::support::ticket::cog::TicketViewerRoleSelect;
 pub use crate::core::support::ticket::cog::MAX_TICKET_TYPES;
 pub use crate::core::support::ticket::cog::TICKET_MODE_CHANNEL;
 pub use crate::core::support::ticket::cog::TICKET_MODE_THREAD;
 pub use crate::core::support::ticket::cog::TICKET_SECTION;
 pub use crate::core::support::ticket::cog::TRANSCRIPT_LIMIT;
-// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings, TicketModeSelect, TicketChannelSelect, TicketCategorySelect, TicketViewerRoleSelect, TicketAdvancedButton, TicketSettingsView, TicketIdsModal, TicketTypesModal, TicketTranscriptChannelSelect, TicketAdvancedSettingsView, TicketAssignView, TicketCog (cogs/support.py:280:0)
+// UNIMPLEMENTED: project import `core.support.ticket.cog` has unresolved symbol(s): TICKET_DELETE_OPTIONS, TICKET_DELETE_LABELS, get_ticket_settings (cogs/support.py:280:0)
 
 pub use crate::core::support::usage_stats::cog::_action_label;
 pub use crate::core::support::usage_stats::cog::_started_date;
-// UNIMPLEMENTED: project import `core.support.usage_stats.cog` has unresolved symbol(s): UsageStatsCog (cogs/support.py:315:0)
+pub use crate::core::support::usage_stats::cog::UsageStatsCog;
 
 pub const _FEATURE_MODULES: (
     (&str, &str),
@@ -532,7 +958,41 @@ pub const _FEATURE_MODULES: (
     ("worldbox", "core.support.worldbox.cog"),
 );
 
-// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (cogs/support.py:356:0)
+pub async fn setup(bot: __XlateBot) {
+    for (_label, _module_path) in {
+        let __t = (_FEATURE_MODULES);
+        vec![
+            __t.0.clone(),
+            __t.1.clone(),
+            __t.2.clone(),
+            __t.3.clone(),
+            __t.4.clone(),
+            __t.5.clone(),
+            __t.6.clone(),
+            __t.7.clone(),
+            __t.8.clone(),
+            __t.9.clone(),
+            __t.10.clone(),
+            __t.11.clone(),
+            __t.12.clone(),
+            __t.13.clone(),
+            __t.14.clone(),
+            __t.15.clone(),
+            __t.16.clone(),
+            __t.17.clone(),
+            __t.18.clone(),
+            __t.19.clone(),
+            __t.20.clone(),
+            __t.21.clone(),
+            __t.22.clone(),
+            __t.23.clone(),
+            __t.24.clone(),
+        ]
+        .into_iter()
+    } {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (cogs/support.py:358:8)
+    }
+}
 
 pub fn __data__ALLSTATS_NAMES() -> &'static HashSet<String> {
     static DATA: std::sync::OnceLock<HashSet<String>> = std::sync::OnceLock::new();

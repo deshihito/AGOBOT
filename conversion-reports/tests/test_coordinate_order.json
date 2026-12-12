@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 314,
- "full": 262,
+ "full": 264,
  "partial": 7,
  "unsupported": [
   {
@@ -211,22 +211,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_coordinate_order.py:119:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.shogi.cog` has unresolved symbol(s): Shogi"
-  },
-  {
    "src": "tests/test_coordinate_order.py:122:12",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `legal_destinations` has unannotated parameter(s): r, c"
-  },
-  {
-   "src": "tests/test_coordinate_order.py:126:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_coordinate_order.py:126:20",

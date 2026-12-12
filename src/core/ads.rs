@@ -458,6 +458,13 @@ impl std::fmt::Display for Creative {
     }
 }
 impl Creative {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            text: String::new(),
+            url: String::new(),
+        }
+    }
     pub fn new(name: String, text: String, url: String) -> Self {
         Self { name, text, url }
     }

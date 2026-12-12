@@ -2,8 +2,8 @@
  "source": "core/game/clan/cog.py",
  "from": "python",
  "to": "rust",
- "total": 288,
- "full": 253,
+ "total": 295,
+ "full": 261,
  "partial": 6,
  "unsupported": [
   {
@@ -173,12 +173,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/clan/cog.py:573:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

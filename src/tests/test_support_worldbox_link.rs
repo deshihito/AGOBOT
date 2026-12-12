@@ -2269,7 +2269,7 @@ impl RecordFormatTest {
             "channel".to_string(),
             CID,
             NOW_MS,
-            false,
+            Some(false),
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((crate::core::support::worldbox::link::parse_union_events(muted))),

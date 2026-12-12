@@ -2636,7 +2636,7 @@ impl FakeUser {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
@@ -2644,6 +2644,14 @@ pub struct FakeChannel {
     pub read_message_history: bool,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            add_reactions: false,
+            read_message_history: false,
+        }
+    }
     pub fn new(
         channel_id: i64,
         name: String,

@@ -2096,7 +2096,8 @@ impl MajorityFinalResultTest {
         __errs
     }
     pub async fn test_play_reaches_final_result_with_display_names(&mut self) {
-        let mut cog = majority_cog.Majority(__XlateNamespace::new(vec![]));
+        let mut cog =
+            crate::core::game::majority::cog::Majority::new(__XlateNamespace::new(vec![]));
         cog._bars_file = |rows, filename| ();
         let mut session = MajoritySession::new(vec![serde_json::to_value(&("お題")).unwrap()]);
         for uid in {
@@ -2111,7 +2112,7 @@ impl MajorityFinalResultTest {
         let mut names = HashMap::from([(1, "Alice"), (2, "Bob"), (3, "Carol")]);
         let mut sent = vec![];
         async fn fake_send(kwargs: HashMap<String, Value>) {
-            sent.push(kwargs);
+            sent.push(kwargs.clone());
             ()
         }
         let mut channel = __XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(999)).unwrap()), ("guild".to_string(), serde_json::to_value(&(())).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);

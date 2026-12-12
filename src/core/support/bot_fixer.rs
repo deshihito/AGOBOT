@@ -89,8 +89,12 @@ pub fn _action_labels() -> HashMap<String, String> {
 
 // UNIMPLEMENTED: class BotFixerPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/bot_fixer.py:315:0)
 
+#[derive(Clone)]
 pub struct BotFixerSupportMixin {}
 impl BotFixerSupportMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `show_bot_fixer_settings` has unannotated parameter(s): interaction (core/support/bot_fixer.py:517:4)
     // UNIMPLEMENTED: decorator `@commands.Cog.listener("on_message")` is unsupported by default (core/support/bot_fixer.py:534:4)
     // UNIMPLEMENTED: function `on_message_bot_control` has unannotated parameter(s): message (core/support/bot_fixer.py:534:4)

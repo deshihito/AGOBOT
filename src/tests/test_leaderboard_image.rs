@@ -2666,7 +2666,7 @@ impl SokunukeBoardTest {
     }
     pub async fn test_leaderboard_sends_image(&mut self) {
         // project import `core.game.sokunuke_rta.cog` resolved via crate::
-        // UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta (tests/test_leaderboard_image.py:117:8)
+        use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         // UNIMPLEMENTED: class FakeStore: field `value` has no usable type annotation (from the __init__ parameter) (tests/test_leaderboard_image.py:119:8)
         let mut store = FakeStore(HashMap::from([(
             "records".to_string(),
@@ -2722,7 +2722,12 @@ impl SokunukeBoardTest {
                 serde_json::to_value(&(followup)).unwrap(),
             ),
         ]);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(
+            interaction,
+            "local".to_string(),
+            false,
+        ))
+        .await;
         let mut kwargs = followup.get_attr("send").await_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2803,9 +2808,12 @@ impl PublicShareFileTest {
         // UNIMPLEMENTED: import `discord` has no Rust mapping (tests/test_leaderboard_image.py:150:8)
         // UNIMPLEMENTED: project import `core.support.public_share` has unresolved symbol(s): PublicShareView (tests/test_leaderboard_image.py:151:8)
         let mut sent = serde_json::Value::Object(vec![].into_iter().collect());
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FakeChannel {}
         impl FakeChannel {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn send(&self, kwargs: HashMap<String, Value>) {
                 sent.update(kwargs);
             }

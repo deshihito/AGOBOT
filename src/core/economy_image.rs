@@ -85,6 +85,14 @@ impl std::fmt::Display for PanelRow {
     }
 }
 impl PanelRow {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            label: String::new(),
+            value: String::new(),
+            sub: String::new(),
+            bar: None,
+        }
+    }
     pub fn new(label: String, value: String, sub: String, bar: Option<f64>) -> Self {
         Self {
             label,
@@ -135,6 +143,15 @@ impl std::fmt::Display for PanelHero {
     }
 }
 impl PanelHero {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            label: String::new(),
+            value: String::new(),
+            sub: String::new(),
+            user_id: None,
+            name: String::new(),
+        }
+    }
     pub fn new(
         label: String,
         value: String,

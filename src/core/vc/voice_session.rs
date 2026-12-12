@@ -443,6 +443,16 @@ impl std::fmt::Display for VoiceLease {
     }
 }
 impl VoiceLease {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            feature: String::new(),
+            user_id: 0i64,
+            user_name: String::new(),
+            started_at: 0.0f64,
+            cleanup: None,
+            text_channel: serde_json::Value::Null,
+        }
+    }
     pub fn new(
         feature: String,
         user_id: i64,
@@ -516,6 +526,21 @@ impl std::fmt::Display for VoiceSession {
     }
 }
 impl VoiceSession {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild: serde_json::Value::Null,
+            feature: String::new(),
+            user_id: 0i64,
+            user_name: String::new(),
+            channel_id: None,
+            started_at: 0.0f64,
+            cleanup: None,
+            text_channel: serde_json::Value::Null,
+            vc: serde_json::Value::Null,
+            idle_exempt: false,
+            shared_leases: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(
         guild: &Value,
         feature: String,

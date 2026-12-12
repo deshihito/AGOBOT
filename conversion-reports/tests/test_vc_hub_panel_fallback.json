@@ -2,9 +2,9 @@
  "source": "tests/test_vc_hub_panel_fallback.py",
  "from": "python",
  "to": "rust",
- "total": 138,
+ "total": 137,
  "full": 102,
- "partial": 16,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_vc_hub_panel_fallback.py:9:0",
@@ -41,18 +41,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_interaction` has unannotated parameter(s): defer_side_effect"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Bot` has no rule"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:53:19",
@@ -145,6 +133,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_vc_hub_panel_fallback.py:52:14",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
   },
   {
    "src": "tests/test_vc_hub_panel_fallback.py:15:20",

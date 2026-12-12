@@ -1114,7 +1114,7 @@ pub fn roll_pulls(rng: __XlateRandom, count: i64, pity: i64) -> (Vec<Value>, i64
             continue;
         }
         let mut character = _roll_one(rng);
-        results.push(character);
+        results.push(character.clone());
         pity = if (character)
             .get("rarity")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rarity")))

@@ -2,8 +2,8 @@
  "source": "core/support/earthquake/render.py",
  "from": "python",
  "to": "rust",
- "total": 142,
- "full": 138,
+ "total": 229,
+ "full": 225,
  "partial": 1,
  "unsupported": [
   {
@@ -19,10 +19,10 @@
    "reason": "f-string format spec `02d` on a value whose type is not statically known is unsupported"
   },
   {
-   "src": "core/support/earthquake/render.py:66:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/support/earthquake/render.py:84:28",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.MediaGallery argument types are not provable"
   }
  ],
  "partial_notes": [

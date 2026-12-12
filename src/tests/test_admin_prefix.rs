@@ -2017,7 +2017,7 @@ impl AdminPrefixTest {
         todo!("UNIMPLEMENTED: method `run_cmd` has unannotated parameter `command`")
     }
     pub fn test_check_api(&mut self) {
-        let mut cog = stat.SystemInfoCog(());
+        let mut cog = crate::core::support::stat::cog::SystemInfoCog::new(());
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"

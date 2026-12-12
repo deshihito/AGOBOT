@@ -2,8 +2,8 @@
  "source": "core/general/news/cog.py",
  "from": "python",
  "to": "rust",
- "total": 149,
- "full": 125,
+ "total": 157,
+ "full": 134,
  "partial": 7,
  "unsupported": [
   {
@@ -101,12 +101,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/general/news/cog.py:516:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

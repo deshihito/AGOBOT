@@ -97,6 +97,23 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    let __len = __chars.len() as i64;
+    let __i = if __idx < 0 { __len + __idx } else { __idx };
+    if __i < 0 || __i >= __len {
+        __xlate_raise("IndexError", "string index out of range".to_string());
+    }
+    __chars[__i as usize].to_string()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -230,6 +247,129 @@ impl __XlateLogger {
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
     }
+}
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
 }
 
 #[allow(dead_code)]
@@ -1947,7 +2087,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_log_viewer.py:8:0)
 
-// UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): LogViewer (tests/test_log_viewer.py:10:0)
+pub use crate::core::support::log_viewer::cog::LogViewer;
 
 pub const LOGS: &[&str] = &[
     "[INFO] 起動しました",
@@ -2113,63 +2253,171 @@ impl LogsCommandTests {
     pub async fn test_missing_buffer_reports_error(&mut self) {
         let (mut cog, mut ctx, mut sent) = _make_cog();
         (cog.logs.callback(cog, ctx)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("log_buffer").to_string()),
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_empty_buffer(&mut self) {
         let (mut cog, mut ctx, mut sent) = _make_cog(vec![], true);
         (cog.logs.callback(cog, ctx)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("取得できるログはありません").to_string()),
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_nonpositive_line_count_rejected(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 0)).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1 以上").to_string()),
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_invalid_level_rejected(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 30, "BOGUS")).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("無効な重要度").to_string()),
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_latest_lines_selected(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 2)).await;
-        let mut content = sent[0 as usize][0 as usize][0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        let mut content = __xlate_str_index(
+            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            0 as i64,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("最新 2 件 / 保持 5 件").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("[WARNING] 注意").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("[ERROR] また壊れた").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("起動しました").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_level_filter_is_case_insensitive(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 30, "error")).await;
-        let mut content = sent[0 as usize][0 as usize][0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        let mut content = __xlate_str_index(
+            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            0 as i64,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("重要度: ERROR").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("保持 2 件").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("何か壊れた").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("[INFO]").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_level_with_no_matches(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 30, "CRITICAL")).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("見つかりませんでした").to_string()),
+            __XlatePyVal::Str(
+                (__xlate_str_index(
+                    &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+                    0 as i64,
+                ))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_code_fence_is_escaped(&mut self) {
         let (mut cog, mut ctx, mut sent) = _make_cog(vec!["[INFO] ``` 埋め込み".to_string()], true);
         (cog.logs.callback(cog, ctx, 30)).await;
-        let mut content = sent[0 as usize][0 as usize][0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut content = __xlate_str_index(
+            &__xlate_str_index(&__xlate_index(&sent, 0 as i64), 0 as i64),
+            0 as i64,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("｀｀｀").to_string()),
+            __XlatePyVal::Str((content).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((__xlate_str_count(&content, &"```")) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_all_logs_file_attached(&mut self) {
         let (mut cog, mut ctx, mut sent) = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         (cog.logs.callback(cog, ctx, 2)).await;
-        let mut kwargs = sent[0 as usize][1 as usize];
+        let mut kwargs = __xlate_str_index(&__xlate_index(&sent, 0 as i64), 1 as i64);
         let mut attached = kwargs.get("file");
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

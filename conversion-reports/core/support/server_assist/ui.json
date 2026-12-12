@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/ui.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 44,
+ "total": 112,
+ "full": 100,
  "partial": 0,
  "unsupported": [
   {
@@ -25,12 +25,6 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/ui.py:34:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "core/support/server_assist/ui.py:37:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -49,10 +43,28 @@
    "reason": "return type of `channel_permission_check` cannot be determined uniquely from its return statements"
   },
   {
+   "src": "core/support/server_assist/ui.py:114:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/ui.py:118:17",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.SelectDefaultValue keyword 'id' type is not provable"
+  },
+  {
    "src": "core/support/server_assist/ui.py:77:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.ChannelSelect is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.ChannelSelect keyword 'channel_types' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/ui.py:128:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/ui.py:167:0",

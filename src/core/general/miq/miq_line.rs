@@ -514,8 +514,12 @@ pub fn __data__MIQ_CUSTOM_EMOJI_TOKEN() -> &'static __XlatePattern {
 
 // UNIMPLEMENTED: function `_miq_line_split_segments` has unannotated parameter(s): emoji_images (core/general/miq/miq_line.py:842:0)
 
+#[derive(Clone)]
 pub struct MiqLineMixin {}
 impl MiqLineMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_miq_render_line_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:874:4)
     // UNIMPLEMENTED: function `_miq_render_pair_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:889:4)
     // UNIMPLEMENTED: function `_miq_render_versus_file` has unannotated parameter(s): entries, prefs (core/general/miq/miq_line.py:904:4)

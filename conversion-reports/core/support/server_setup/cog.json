@@ -2,9 +2,9 @@
  "source": "core/support/server_setup/cog.py",
  "from": "python",
  "to": "rust",
- "total": 186,
- "full": 160,
- "partial": 8,
+ "total": 351,
+ "full": 299,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/server_setup/cog.py:16:0",
@@ -67,10 +67,106 @@
    "reason": "function _welcome_texts: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/support/server_setup/cog.py:193:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/support/server_setup/cog.py:211:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:211:19",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:213:27",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `format` has no rule"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:214:8",
+   "node": "AnnAssign",
+   "rule": "py-type-unsupported",
+   "reason": "annotated assignment `items` has an unsupported type annotation"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:219:21",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextDisplay argument types are not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:225:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:227:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:229:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:231:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:235:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:240:16",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:245:17",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Select keyword 'placeholder' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:265:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:266:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:267:12",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'label' type is not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:269:21",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextDisplay argument types are not provable"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:270:22",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Container argument types are not provable"
   },
   {
    "src": "core/support/server_setup/cog.py:277:0",
@@ -103,16 +199,70 @@
    "reason": "function `check_onboarding_permissions` has unannotated parameter(s): guild, channel"
   },
   {
-   "src": "core/support/server_setup/cog.py:421:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/server_setup/cog.py:604:0",
+   "src": "core/support/server_setup/cog.py:425:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "return type of `globalchat_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:429:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `mute_cog` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:437:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (raw) escape into enclosing scope"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:441:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:441:37",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:446:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_guild_join` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:496:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_interaction` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:525:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_open_welcome_panel` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:534:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_open_welcome_money` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:546:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_handle_welcome_permissions` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_setup/cog.py:560:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_handle_welcome_language` has unannotated parameter(s): interaction, data"
   }
  ],
  "partial_notes": [
@@ -157,6 +307,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_app_emoji` inferred as `Option<__XlatePartialEmoji>`"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "core/support/server_setup/cog.py:368:4",

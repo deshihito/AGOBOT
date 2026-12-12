@@ -1,5 +1,13 @@
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -609,8 +617,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
 }
 
+#[derive(Clone)]
 pub struct SessionMixin {}
 impl SessionMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_record_impl` cannot be determined uniquely from its return statements (core/vc/rec/session.py:35:4)
     // UNIMPLEMENTED: return type of `start_command` cannot be determined uniquely from its return statements (core/vc/rec/session.py:46:4)
     // UNIMPLEMENTED: return type of `_record_cleanup` cannot be determined uniquely from its return statements (core/vc/rec/session.py:115:4)
@@ -681,7 +693,7 @@ impl SessionMixin {
                     "チャンネル: **{}**\n経過時間: **{}**\n録音中の話者数: **{}** 人",
                     session["channel_name"],
                     self.format_time(elapsed),
-                    ((sink.buffers).len() as i64)
+                    __len(&sink.buffers)
                 )),
                 None,
                 Some(3066993),

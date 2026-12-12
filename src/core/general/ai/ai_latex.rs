@@ -762,6 +762,15 @@ impl std::fmt::Display for MathImage {
     }
 }
 impl MathImage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            number: 0i64,
+            marker: String::new(),
+            filename: String::new(),
+            data: Vec::new(),
+            alt: String::new(),
+        }
+    }
     pub fn new(number: i64, marker: String, filename: String, data: Vec<u8>, alt: String) -> Self {
         Self {
             number,
@@ -792,6 +801,12 @@ impl std::fmt::Display for LatexResult {
     }
 }
 impl LatexResult {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            text: String::new(),
+            images: Vec::new(),
+        }
+    }
     pub fn new(text: String, images: Vec<MathImage>) -> Self {
         Self { text, images }
     }
@@ -842,6 +857,13 @@ impl std::fmt::Display for _Formula {
     }
 }
 impl _Formula {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            src: String::new(),
+            display: false,
+            text: String::new(),
+        }
+    }
     pub fn new(src: String, display: bool, text: String) -> Self {
         Self { src, display, text }
     }
@@ -1393,7 +1415,7 @@ pub async fn _process(answer: String) -> LatexResult {
             continue;
         }
         if (__data__CODE_RE().fullmatch(&segment)).is_some() {
-            parts.push(segment);
+            parts.push(segment.clone());
             continue;
         }
         let mut pos = 0;

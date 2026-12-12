@@ -2,8 +2,8 @@
  "source": "core/general/wallet/cog.py",
  "from": "python",
  "to": "rust",
- "total": 84,
- "full": 57,
+ "total": 124,
+ "full": 88,
  "partial": 14,
  "unsupported": [
   {
@@ -73,16 +73,70 @@
    "reason": "function `read_user_balance` has unannotated parameter(s): user_id, balance_reader"
   },
   {
-   "src": "core/general/wallet/cog.py:107:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/wallet/cog.py:114:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
   },
   {
-   "src": "core/general/wallet/cog.py:466:0",
+   "src": "core/general/wallet/cog.py:115:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/general/wallet/cog.py:118:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/general/wallet/cog.py:120:22",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
+  },
+  {
+   "src": "core/general/wallet/cog.py:121:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/wallet/cog.py:143:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `user_status` has unannotated parameter(s): interaction, target"
+  },
+  {
+   "src": "core/general/wallet/cog.py:184:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `pay` has unannotated parameter(s): interaction, receiver"
+  },
+  {
+   "src": "core/general/wallet/cog.py:299:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_change_balance` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/wallet/cog.py:336:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_transfer_atomic` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/wallet/cog.py:362:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `leaderboard` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/wallet/cog.py:421:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_asset_leaderboard` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

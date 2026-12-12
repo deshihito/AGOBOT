@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 1253,
- "full": 1192,
- "partial": 20,
+ "full": 1193,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_bump_rta_record_ranks.py:20:0",
@@ -301,12 +301,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_bump_rta_record_ranks.py:94:22",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_bump_rta_record_ranks.py:247:0",

@@ -2587,9 +2587,12 @@ impl FakeKv {
     // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_ads_partner_serving.py:56:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct AdsStateMixin {}
 impl AdsStateMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn setUp(&self) {
         self._old = (
             ads._slot_counter,

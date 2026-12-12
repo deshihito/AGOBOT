@@ -2606,7 +2606,7 @@ impl DetectSpamTest {
                         ),
                         1,
                         7,
-                        100.0 + (i as f64) * 0.1,
+                        Some(100.0 + (i as f64) * 0.1),
                     )) {
                         Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                         None => __XlatePyVal::Null,
@@ -2630,7 +2630,7 @@ impl DetectSpamTest {
                         &self.current,
                         1,
                         7,
-                        100.0 + (i as f64),
+                        Some(100.0 + (i as f64)),
                     )) {
                         Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                         None => __XlatePyVal::Null,
@@ -2649,7 +2649,7 @@ impl DetectSpamTest {
             &self.current,
             1,
             7,
-            104.0,
+            Some(104.0),
         );
         {
             let __v = match &(reason) {
@@ -2681,7 +2681,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 7,
-                100.0 + (i as f64),
+                Some(100.0 + (i as f64)),
             );
         }
         {
@@ -2690,7 +2690,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 7,
-                111.0,
+                Some(111.0),
             )) {
                 Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
                 None => __XlatePyVal::Null,
@@ -2711,7 +2711,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 7,
-                100.0,
+                Some(100.0),
             )) {
                 Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                 None => __XlatePyVal::Null,
@@ -2730,7 +2730,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 7,
-                120.0,
+                Some(120.0),
             )) {
                 Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
                 None => __XlatePyVal::Null,
@@ -2748,7 +2748,7 @@ impl DetectSpamTest {
             &self.current,
             1,
             7,
-            140.0,
+            Some(140.0),
         );
         {
             let __v = match &(reason) {
@@ -2780,7 +2780,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 7,
-                100.0 + (i as f64),
+                Some(100.0 + (i as f64)),
             );
         }
         {
@@ -2789,7 +2789,7 @@ impl DetectSpamTest {
                 &self.current,
                 1,
                 8,
-                104.0,
+                Some(104.0),
             )) {
                 Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
                 None => __XlatePyVal::Null,
@@ -2808,7 +2808,7 @@ impl DetectSpamTest {
                 &self.current,
                 2,
                 7,
-                104.0,
+                Some(104.0),
             )) {
                 Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
                 None => __XlatePyVal::Null,
@@ -2831,7 +2831,7 @@ impl DetectSpamTest {
                         &self.current,
                         1,
                         7,
-                        100.0 + (i * 20 as f64),
+                        Some(100.0 + (i * 20 as f64)),
                     )) {
                         Some(__pyv_23) => __XlatePyVal::Str((__pyv_23).to_string()),
                         None => __XlatePyVal::Null,

@@ -19,8 +19,12 @@ pub use crate::core::support::messages::SETTINGS_UPDATE_FAILED;
 
 // UNIMPLEMENTED: class LevelUpNotifyPanel: inheritance from discord.ui.LayoutView is not supported in v1 (core/support/levelup.py:108:0)
 
+#[derive(Clone)]
 pub struct LevelUpSupportMixin {}
 impl LevelUpSupportMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `show_levelup_notify_settings` has unannotated parameter(s): interaction (core/support/levelup.py:213:4)
     // UNIMPLEMENTED: function `show_levelup_card_theme_settings` has unannotated parameter(s): interaction (core/support/levelup.py:230:4)
 }

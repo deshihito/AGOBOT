@@ -1990,13 +1990,16 @@ impl _FakeCursor {
         todo!("UNIMPLEMENTED: method `execute` has unannotated parameter `statement`")
     }
     pub fn fetchall(&mut self) -> Vec<Value> {
-        self.rows
+        self.rows.clone()
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: decorator `@contextmanager` is unsupported by default (tests/test_api_fast_html.py:41:4)
     pub fn transaction(&self) {
         // UNIMPLEMENTED: expression Yield is not supported in v1 (tests/test_api_fast_html.py:42:8)
@@ -2007,11 +2010,14 @@ impl _FakeConnection {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakePool {
     pub opened: bool,
 }
 impl _FakePool {
+    pub fn __xlate_placeholder() -> Self {
+        Self { opened: false }
+    }
     pub fn new(_kwargs: HashMap<String, Value>) -> Self {
         Self { opened: false }
     }

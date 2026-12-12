@@ -6,6 +6,8 @@
 //! - 募集の 60 秒待ちと本編タイマー（1 分ごとの経過報告）はセッション側が担う。
 //! - ルール・お題・勝利数記録（core/game/hub/party_ranking.py）の挙動は従来どおり。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -688,6 +690,326 @@ fn __xlate_rand_gauss(__mu: f64, __sigma: f64) -> f64 {
     __mu + __z * __sigma
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct __XlateColor {
+    value: i64,
+}
+impl __XlateColor {
+    fn new(value: i64) -> Self {
+        Self { value }
+    }
+    fn from_rgb(r: i64, g: i64, b: i64) -> Self {
+        Self {
+            value: (r << 16) + (g << 8) + b,
+        }
+    }
+    fn teal() -> Self {
+        Self::new(0x1abc9c)
+    }
+    fn dark_teal() -> Self {
+        Self::new(0x11806a)
+    }
+    fn green() -> Self {
+        Self::new(0x2ecc71)
+    }
+    fn dark_green() -> Self {
+        Self::new(0x1f8b4c)
+    }
+    fn blue() -> Self {
+        Self::new(0x3498db)
+    }
+    fn dark_blue() -> Self {
+        Self::new(0x206694)
+    }
+    fn purple() -> Self {
+        Self::new(0x9b59b6)
+    }
+    fn dark_purple() -> Self {
+        Self::new(0x71368a)
+    }
+    fn magenta() -> Self {
+        Self::new(0xe91e63)
+    }
+    fn dark_magenta() -> Self {
+        Self::new(0xad1457)
+    }
+    fn gold() -> Self {
+        Self::new(0xf1c40f)
+    }
+    fn dark_gold() -> Self {
+        Self::new(0xc27c0e)
+    }
+    fn orange() -> Self {
+        Self::new(0xe67e22)
+    }
+    fn dark_orange() -> Self {
+        Self::new(0xa84300)
+    }
+    fn red() -> Self {
+        Self::new(0xe74c3c)
+    }
+    fn dark_red() -> Self {
+        Self::new(0x992d22)
+    }
+    fn lighter_grey() -> Self {
+        Self::new(0x95a5a6)
+    }
+    fn dark_grey() -> Self {
+        Self::new(0x607d8b)
+    }
+    fn light_grey() -> Self {
+        Self::new(0x979c9f)
+    }
+    fn darker_grey() -> Self {
+        Self::new(0x546e7a)
+    }
+    fn og_blurple() -> Self {
+        Self::new(0x7289da)
+    }
+    fn blurple() -> Self {
+        Self::new(0x5865f2)
+    }
+    fn greyple() -> Self {
+        Self::new(0x99aab5)
+    }
+    fn dark_theme() -> Self {
+        Self::new(0x1a1a1e)
+    }
+    fn fuchsia() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn yellow() -> Self {
+        Self::new(0xfee75c)
+    }
+    fn brand_green() -> Self {
+        Self::new(0x57f287)
+    }
+    fn brand_red() -> Self {
+        Self::new(0xed4245)
+    }
+    fn pink() -> Self {
+        Self::new(0xeb459e)
+    }
+    fn default() -> Self {
+        Self::new(0)
+    }
+    fn random() -> Self {
+        Self::new(0)
+    }
+}
+impl std::fmt::Display for __XlateColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "#{:06x}", self.value)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateEmbed {
+    title: Option<String>,
+    description: Option<String>,
+    url: Option<String>,
+    color: Option<i64>,
+    timestamp: Option<String>,
+    footer: Option<serde_json::Value>,
+    image: Option<serde_json::Value>,
+    thumbnail: Option<serde_json::Value>,
+    author: Option<serde_json::Value>,
+    fields: Vec<serde_json::Value>,
+}
+impl __XlateEmbed {
+    fn new(
+        title: Option<String>,
+        description: Option<String>,
+        url: Option<String>,
+        color: Option<i64>,
+        timestamp: Option<String>,
+    ) -> Self {
+        Self {
+            title,
+            description,
+            url,
+            color,
+            timestamp,
+            footer: None,
+            image: None,
+            thumbnail: None,
+            author: None,
+            fields: Vec::new(),
+        }
+    }
+    fn add_field(&mut self, name: String, value: String, inline: bool) -> Self {
+        self.fields
+            .push(serde_json::json!({ "inline": inline, "name": name, "value": value }));
+        self.clone()
+    }
+    fn insert_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index).max(0) as usize
+        } else {
+            (index as usize).min(self.fields.len())
+        };
+        self.fields.insert(
+            i,
+            serde_json::json!({ "inline": inline, "name": name, "value": value }),
+        );
+        self.clone()
+    }
+    fn set_field_at(&mut self, index: i64, name: String, value: String, inline: bool) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        self.fields[i] = serde_json::json!({ "inline": inline, "name": name, "value": value });
+        self.clone()
+    }
+    fn remove_field(&mut self, index: i64) -> Self {
+        let i = if index < 0 {
+            (self.fields.len() as i64 + index) as usize
+        } else {
+            index as usize
+        };
+        if i < self.fields.len() {
+            self.fields.remove(i);
+        }
+        self.clone()
+    }
+    fn clear_fields(&mut self) -> Self {
+        self.fields.clear();
+        self.clone()
+    }
+    fn set_footer(&mut self, text: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        if let Some(t) = text {
+            m.insert("text".to_string(), serde_json::Value::String(t));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.footer = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn set_image(&mut self, url: String) -> Self {
+        self.image = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_thumbnail(&mut self, url: String) -> Self {
+        self.thumbnail = Some(serde_json::json!({ "url": url }));
+        self.clone()
+    }
+    fn set_author(&mut self, name: String, url: Option<String>, icon_url: Option<String>) -> Self {
+        let mut m = serde_json::Map::new();
+        m.insert("name".to_string(), serde_json::Value::String(name));
+        if let Some(u) = url {
+            m.insert("url".to_string(), serde_json::Value::String(u));
+        }
+        if let Some(u) = icon_url {
+            m.insert("icon_url".to_string(), serde_json::Value::String(u));
+        }
+        self.author = Some(serde_json::Value::Object(m));
+        self.clone()
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        if let Some(v) = &self.footer {
+            m.insert("footer".to_string(), v.clone());
+        }
+        if let Some(v) = &self.image {
+            m.insert("image".to_string(), v.clone());
+        }
+        if let Some(v) = &self.thumbnail {
+            m.insert("thumbnail".to_string(), v.clone());
+        }
+        if let Some(v) = &self.author {
+            m.insert("author".to_string(), v.clone());
+        }
+        if !self.fields.is_empty() {
+            m.insert(
+                "fields".to_string(),
+                serde_json::Value::Array(self.fields.clone()),
+            );
+        }
+        m.insert("flags".to_string(), serde_json::json!(0));
+        if let Some(c) = self.color {
+            m.insert("color".to_string(), serde_json::json!(c));
+        }
+        if let Some(t) = &self.timestamp {
+            m.insert(
+                "timestamp".to_string(),
+                serde_json::Value::String(t.clone()),
+            );
+        }
+        m.insert(
+            "type".to_string(),
+            serde_json::Value::String("rich".to_string()),
+        );
+        if let Some(d) = &self.description {
+            if !d.is_empty() {
+                m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(d.clone()),
+                );
+            }
+        }
+        if let Some(u) = &self.url {
+            if !u.is_empty() {
+                m.insert("url".to_string(), serde_json::Value::String(u.clone()));
+            }
+        }
+        if let Some(t) = &self.title {
+            if !t.is_empty() {
+                m.insert("title".to_string(), serde_json::Value::String(t.clone()));
+            }
+        }
+        serde_json::Value::Object(m)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateSelectOption {
+    label: String,
+    value: String,
+    description: Option<String>,
+    emoji: Option<serde_json::Value>,
+    default: bool,
+}
+impl __XlateSelectOption {
+    fn new(
+        label: String,
+        value: String,
+        description: Option<String>,
+        emoji: Option<serde_json::Value>,
+        default: bool,
+    ) -> Self {
+        Self {
+            label,
+            value,
+            description,
+            emoji,
+            default,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "label".to_string(),
+            serde_json::Value::String(self.label.clone()),
+        );
+        m.insert(
+            "value".to_string(),
+            serde_json::Value::String(self.value.clone()),
+        );
+        m.insert("default".to_string(), serde_json::json!(self.default));
+        if let Some(d) = &self.description {
+            m.insert(
+                "description".to_string(),
+                serde_json::Value::String(d.clone()),
+            );
+        }
+        if let Some(e) = &self.emoji {
+            m.insert("emoji".to_string(), e.clone());
+        }
+        serde_json::Value::Object(m)
+    }
+}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -801,12 +1123,416 @@ impl __XlateLogger {
     }
 }
 
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
+    }
+}
+
 // UNIMPLEMENTED: import `discord` has no Rust mapping (core/game/wordwolf/cog.py:10:0)
 
 // project import `core.game.hub` resolved via crate::
 
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete (core/game/wordwolf/cog.py:12:0)
+pub use crate::core::game::hub::game_v2::GamePanelView;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete (core/game/wordwolf/cog.py:12:0)
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/wordwolf/cog.py:13:0)
 
@@ -920,7 +1646,7 @@ impl WordWolfSession {
         }
         let mut check_view = CheckWordPanel::new(self);
         let mut body = format!("参加者: {}\nリスト: **{}** / 各自ボタンでワードを確認してください。\n**【ルール】メンションで判定（全体で残り {} 回まで）**", self.players.into_iter().map(|p| p.display_name).collect::<Vec<_>>().join(", "), self.list_name(), self.remaining_challenges);
-        check_view.set_content();
+        check_view.__base.set_content("ゲーム開始！", Some(body));
         (game_panels.replace(self.channel, "party")).await;
         self.game_running = true;
         todo!("UNIMPLEMENTED: `asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported");
@@ -957,11 +1683,449 @@ impl WordWolfSession {
     }
 }
 
-// UNIMPLEMENTED: class CustomWordWolf: inheritance from commands.Cog is not supported in v1 (core/game/wordwolf/cog.py:164:0)
+#[derive(Clone)]
+pub struct CustomWordWolf {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub sessions: HashMap<i64, WordWolfSession>,
+    pub game_running: bool,
+    pub players: Vec<String>,
+    pub alive_players: Vec<String>,
+    pub wolf: (),
+    pub player_words: Value,
+    pub remaining_challenges: i64,
+    pub word_pools: Value,
+}
+impl CustomWordWolf {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("CustomWordWolf".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_message".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            sessions: std::collections::HashMap::new(),
+            game_running: false,
+            players: Vec::new(),
+            alive_players: Vec::new(),
+            wolf: (),
+            player_words: serde_json::Value::Null,
+            remaining_challenges: 0i64,
+            word_pools: serde_json::Value::Null,
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.sessions = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.game_running = false;
+        __this.players = vec![];
+        __this.alive_players = vec![];
+        __this.wolf = ();
+        __this.player_words = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.remaining_challenges = 3;
+        __this.word_pools = HashMap::from([
+            (
+                "standard".to_string(),
+                vec![
+                    "リンゴ".to_string(),
+                    "ナシ".to_string(),
+                    "バナナ".to_string(),
+                    "イチゴ".to_string(),
+                    "ブドウ".to_string(),
+                    "メロン".to_string(),
+                    "スイカ".to_string(),
+                    "桃".to_string(),
+                    "焼肉".to_string(),
+                    "すき焼き".to_string(),
+                    "寿司".to_string(),
+                    "ラーメン".to_string(),
+                    "カレー".to_string(),
+                    "ハンバーグ".to_string(),
+                    "パスタ".to_string(),
+                    "牛丼".to_string(),
+                    "学校".to_string(),
+                    "塾".to_string(),
+                    "会社".to_string(),
+                    "公園".to_string(),
+                    "図書館".to_string(),
+                    "病院".to_string(),
+                    "駅".to_string(),
+                    "空港".to_string(),
+                    "スマホ".to_string(),
+                    "パソコン".to_string(),
+                    "テレビ".to_string(),
+                    "電子レンジ".to_string(),
+                    "冷蔵庫".to_string(),
+                    "洗濯機".to_string(),
+                    "掃除機".to_string(),
+                    "ドライヤー".to_string(),
+                    "海".to_string(),
+                    "プール".to_string(),
+                    "山".to_string(),
+                    "川".to_string(),
+                    "砂漠".to_string(),
+                    "森林".to_string(),
+                    "湖".to_string(),
+                    "滝".to_string(),
+                    "ディズニーランド".to_string(),
+                    "ユニバ".to_string(),
+                    "富士急".to_string(),
+                    "映画館".to_string(),
+                    "水族館".to_string(),
+                    "動物園".to_string(),
+                    "美術館".to_string(),
+                    "カラオケ".to_string(),
+                    "シャンプー".to_string(),
+                    "リンス".to_string(),
+                    "石鹸".to_string(),
+                    "洗剤".to_string(),
+                    "歯磨き粉".to_string(),
+                    "タオル".to_string(),
+                    "ハンカチ".to_string(),
+                    "ティッシュ".to_string(),
+                    "犬".to_string(),
+                    "猫".to_string(),
+                    "うさぎ".to_string(),
+                    "ハムスター".to_string(),
+                    "ライオン".to_string(),
+                    "ゾウ".to_string(),
+                    "キリン".to_string(),
+                    "ペンギン".to_string(),
+                    "野球".to_string(),
+                    "サッカー".to_string(),
+                    "テニス".to_string(),
+                    "バスケ".to_string(),
+                    "バレー".to_string(),
+                    "卓球".to_string(),
+                    "水泳".to_string(),
+                    "柔道".to_string(),
+                    "数学".to_string(),
+                    "英語".to_string(),
+                    "国語".to_string(),
+                    "理科".to_string(),
+                    "社会".to_string(),
+                    "音楽".to_string(),
+                    "体育".to_string(),
+                    "図工".to_string(),
+                    "ピアノ".to_string(),
+                    "ギター".to_string(),
+                    "ドラム".to_string(),
+                    "バイオリン".to_string(),
+                    "フルート".to_string(),
+                    "トランペット".to_string(),
+                    "琴".to_string(),
+                    "三味線".to_string(),
+                    "教科書".to_string(),
+                    "ノート".to_string(),
+                    "鉛筆".to_string(),
+                    "消しゴム".to_string(),
+                    "定規".to_string(),
+                    "コンパス".to_string(),
+                    "筆箱".to_string(),
+                    "ハサミ".to_string(),
+                    "東京".to_string(),
+                    "大阪".to_string(),
+                    "名古屋".to_string(),
+                    "福岡".to_string(),
+                    "札幌".to_string(),
+                    "沖縄".to_string(),
+                    "京都".to_string(),
+                    "横浜".to_string(),
+                    "パン".to_string(),
+                    "ごはん".to_string(),
+                    "うどん".to_string(),
+                    "そば".to_string(),
+                    "餅".to_string(),
+                    "ピザ".to_string(),
+                    "サンドイッチ".to_string(),
+                    "おにぎり".to_string(),
+                ],
+            ),
+            (
+                "starail".to_string(),
+                vec![
+                    "雪衣".to_string(),
+                    "霊砂".to_string(),
+                    "椒丘".to_string(),
+                    "トパーズ".to_string(),
+                    "愉悦".to_string(),
+                    "調和".to_string(),
+                    "ペラ".to_string(),
+                    "ルカ".to_string(),
+                    "青雀".to_string(),
+                    "昼夜の狭間を駆ける鷹".to_string(),
+                    "成り上がりチャンピオン".to_string(),
+                    "星の如く輝く天才".to_string(),
+                    "泥の如き眠り".to_string(),
+                    "存護".to_string(),
+                    "均衡".to_string(),
+                    "貪欲".to_string(),
+                    "壊滅".to_string(),
+                    "姫子".to_string(),
+                    "ジェパード".to_string(),
+                    "ゴーナウス".to_string(),
+                    "これがウチだよ！".to_string(),
+                    "防衛".to_string(),
+                    "彼女が観ると決めた時".to_string(),
+                    "きらびやかな世界".to_string(),
+                    "繁殖".to_string(),
+                    "記憶".to_string(),
+                    "タケタケ冒険記".to_string(),
+                    "ルアン・メェイ".to_string(),
+                    "停雲".to_string(),
+                    "帰忘の流離人".to_string(),
+                    "乱破".to_string(),
+                    "アルジェンティ".to_string(),
+                    "2度目の生に向かって".to_string(),
+                    "フォローして！".to_string(),
+                    "論剣".to_string(),
+                    "夜の帷の中で".to_string(),
+                    "燃え盛る黎明のように".to_string(),
+                    "フレイムスティーラー".to_string(),
+                    "フォフォ".to_string(),
+                    "Dr.レイシオ".to_string(),
+                    "獲物の視線".to_string(),
+                    "彼女の炎を忘れずに".to_string(),
+                    "待つのみ".to_string(),
+                    "だが戦争は終わらない".to_string(),
+                    "ヘルタ".to_string(),
+                    "マダムヘルタ".to_string(),
+                    "その一刻、目に焼き付けて".to_string(),
+                    "ブートヒル".to_string(),
+                    "初めてのクエストの前に".to_string(),
+                    "星海巡行".to_string(),
+                    "銀河鉄道の夜".to_string(),
+                    "折れた竜骨".to_string(),
+                    "天体階差機関".to_string(),
+                    "ウェンワーク".to_string(),
+                    "サルソット".to_string(),
+                    "爻光".to_string(),
+                    "セイバー".to_string(),
+                    "サフェル".to_string(),
+                    "アーチャー".to_string(),
+                    "アーラン".to_string(),
+                    "雲璃".to_string(),
+                    "丹恒".to_string(),
+                    "丹恒飲月".to_string(),
+                    "丹恒騰荒".to_string(),
+                    "刃".to_string(),
+                    "銀狼".to_string(),
+                    "開拓者".to_string(),
+                    "羅刹".to_string(),
+                    "サンポ".to_string(),
+                    "アグライア".to_string(),
+                    "黄泉".to_string(),
+                    "カカワーシャ".to_string(),
+                    "景元".to_string(),
+                    "モゼ".to_string(),
+                    "虚照".to_string(),
+                    "花火".to_string(),
+                    "火花".to_string(),
+                    "フェルマータ".to_string(),
+                    "輪形".to_string(),
+                    "アベンチュリン".to_string(),
+                    "トリビー".to_string(),
+                    "ホタル".to_string(),
+                    "ダリア".to_string(),
+                    "空の虹が消えぬように".to_string(),
+                    "生命、消滅すべし".to_string(),
+                    "ダンスダンスダンス".to_string(),
+                    "ライコス".to_string(),
+                    "鉄墓".to_string(),
+                    "ケリュドラ".to_string(),
+                    "セイレンス".to_string(),
+                    "ロビン".to_string(),
+                    "ブラックスワン".to_string(),
+                    "カフカ".to_string(),
+                    "アキヴィリ".to_string(),
+                    "薬師".to_string(),
+                    "アッハ".to_string(),
+                    "白露".to_string(),
+                    "ゼーレ".to_string(),
+                    "フック".to_string(),
+                    "エリシア".to_string(),
+                    "キュレネ".to_string(),
+                    "長夜月".to_string(),
+                    "三月なのか".to_string(),
+                    "ヴェルト".to_string(),
+                    "鏡流".to_string(),
+                    "不死途".to_string(),
+                    "飛霄".to_string(),
+                    "ヒアンシー".to_string(),
+                    "ファイノン".to_string(),
+                    "キャストリス".to_string(),
+                    "クラーラ".to_string(),
+                    "彦".to_string(),
+                ],
+            ),
+            (
+                "genshin".to_string(),
+                vec![
+                    "パイモン".to_string(),
+                    "空".to_string(),
+                    "蛍".to_string(),
+                    "ダインスレイヴ".to_string(),
+                    "ジン".to_string(),
+                    "アンバー".to_string(),
+                    "リサ".to_string(),
+                    "ガイア".to_string(),
+                    "バーバラ".to_string(),
+                    "ディルック".to_string(),
+                    "レザー".to_string(),
+                    "ウェンティ".to_string(),
+                    "クレー".to_string(),
+                    "ベネット".to_string(),
+                    "ノエル".to_string(),
+                    "フィッシュル".to_string(),
+                    "スクロース".to_string(),
+                    "モナ".to_string(),
+                    "刻晴".to_string(),
+                    "七七".to_string(),
+                    "甘雨".to_string(),
+                    "鍾離".to_string(),
+                    "タルタリヤ".to_string(),
+                    "胡桃".to_string(),
+                    "魈".to_string(),
+                    "神里綾華".to_string(),
+                    "宵宮".to_string(),
+                    "雷電将軍".to_string(),
+                    "珊瑚宮心海".to_string(),
+                    "荒瀧一斗".to_string(),
+                    "八重神子".to_string(),
+                    "夜蘭".to_string(),
+                    "ニィロウ".to_string(),
+                    "ナヒーダ".to_string(),
+                    "セノ".to_string(),
+                    "放浪者".to_string(),
+                    "アルハイゼン".to_string(),
+                    "ディシア".to_string(),
+                    "フリーナ".to_string(),
+                    "ヌヴィレット".to_string(),
+                    "ナヴィア".to_string(),
+                    "閑雲".to_string(),
+                    "クロリンデ".to_string(),
+                    "エミリエ".to_string(),
+                    "ムアラニ".to_string(),
+                    "キィニチ".to_string(),
+                    "シロネン".to_string(),
+                    "チャスカ".to_string(),
+                    "モンド".to_string(),
+                    "璃月".to_string(),
+                    "稲妻".to_string(),
+                    "スメール".to_string(),
+                    "フォンテーヌ".to_string(),
+                    "ナタ".to_string(),
+                    "至冬".to_string(),
+                    "カーンルイア".to_string(),
+                    "セシリアの花".to_string(),
+                    "清心".to_string(),
+                    "鳴草".to_string(),
+                    "サウマラクサ蓮".to_string(),
+                    "ルエトワール".to_string(),
+                    "火素".to_string(),
+                    "燃晶の欠片".to_string(),
+                    "夜魂の加護".to_string(),
+                    "風龍廃墟".to_string(),
+                    "望舒旅館".to_string(),
+                    "鳴神大社".to_string(),
+                    "オルモス港".to_string(),
+                    "メロピデ要塞".to_string(),
+                    "聖火競技場".to_string(),
+                    "ドラゴンスパイン".to_string(),
+                    "層岩巨淵".to_string(),
+                    "風の翼".to_string(),
+                    "神の目".to_string(),
+                    "邪眼".to_string(),
+                    "失われた瞳".to_string(),
+                    "脆弱樹脂".to_string(),
+                    "濃縮樹脂".to_string(),
+                    "原石".to_string(),
+                    "創世結晶".to_string(),
+                    "翠緑の影".to_string(),
+                    "燃え盛る緋炎の魔女".to_string(),
+                    "旧貴族のしつけ".to_string(),
+                    "絶縁の旗印".to_string(),
+                    "深林の記憶".to_string(),
+                    "黄金の劇団".to_string(),
+                    "黒曜の典".to_string(),
+                    "絵巻".to_string(),
+                    "アビスの魔術師".to_string(),
+                    "遺跡守衛".to_string(),
+                    "ヒルチャール".to_string(),
+                    "ファデュイ".to_string(),
+                    "宝盗団".to_string(),
+                    "野伏衆".to_string(),
+                    "エルマイト旅団".to_string(),
+                    "深罪の浸礼者".to_string(),
+                    "天理の調停者".to_string(),
+                    "執行官".to_string(),
+                    "七神".to_string(),
+                    "眷属".to_string(),
+                    "降臨者".to_string(),
+                    "元素反応".to_string(),
+                    "蒸発".to_string(),
+                    "溶解".to_string(),
+                    "過負荷".to_string(),
+                    "感電".to_string(),
+                    "超電導".to_string(),
+                    "開花".to_string(),
+                    "激化".to_string(),
+                    "結晶".to_string(),
+                    "拡散".to_string(),
+                    "凍結".to_string(),
+                ],
+            ),
+        ]);
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "CustomWordWolf".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub fn _white_embed(&self, description: String, title: String) -> __XlateEmbed {
+        __XlateEmbed::new(Some(title), Some(description), None, Some(16777215), None)
+    }
+    pub fn _discard(&self, session: WordWolfSession) {
+        if todo!("UNIMPLEMENTED: object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported") {
+            // UNIMPLEMENTED: statement Delete is not supported in v1 (core/game/wordwolf/cog.py:234:12)
+        }
+    }
+    // UNIMPLEMENTED: function `_session_for` has unannotated parameter(s): channel (core/game/wordwolf/cog.py:236:4)
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/wordwolf/cog.py:252:4)
+    // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/wordwolf/cog.py:273:4)
+    // UNIMPLEMENTED: function `end_game` has unannotated parameter(s): channel, result (core/game/wordwolf/cog.py:285:4)
+}
 
 // UNIMPLEMENTED: class CheckWordPanel: inheritance from GamePanelView is not supported in v1 (core/game/wordwolf/cog.py:323:0)
 
-// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/wordwolf/cog.py:350:0)
+pub async fn setup(bot: __XlateBot) {
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(CustomWordWolf::new(bot).__xlate_cog_meta())
+    };
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

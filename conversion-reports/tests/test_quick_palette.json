@@ -2,9 +2,9 @@
  "source": "tests/test_quick_palette.py",
  "from": "python",
  "to": "rust",
- "total": 497,
- "full": 375,
- "partial": 44,
+ "total": 501,
+ "full": 378,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tests/test_quick_palette.py:8:0",
@@ -319,12 +319,6 @@
    "reason": "method `dispatch_action` has no rule"
   },
   {
-   "src": "tests/test_quick_palette.py:131:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_quick_palette.py:134:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -607,6 +601,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_quick_palette.py:131:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `QuickCog`"
   },
   {
    "src": ":0:0",

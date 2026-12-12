@@ -2,8 +2,8 @@
  "source": "core/game/ruins/cog.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 119,
+ "total": 147,
+ "full": 134,
  "partial": 6,
  "unsupported": [
   {
@@ -19,28 +19,34 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/ruins/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
    "src": "core/game/ruins/cog.py:49:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `event_text` has unannotated parameter(s): event"
   },
   {
-   "src": "core/game/ruins/cog.py:67:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/ruins/cog.py:189:0",
+   "src": "core/game/ruins/cog.py:72:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/ruins/cog.py:108:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/ruins/cog.py:126:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/ruins/cog.py:162:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_decision_phase` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [

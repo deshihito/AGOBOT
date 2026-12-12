@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 88,
- "full": 55,
- "partial": 14,
+ "full": 56,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/zeta/store.py:1:0",
@@ -31,34 +31,22 @@
    "reason": "project import `core.game.zeta.common` has unresolved symbol(s): CUSTOM_FILE, STRAY_CUSTOM_FILE"
   },
   {
-   "src": "core/game/zeta/store.py:27:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "core/game/zeta/store.py:28:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "core/game/zeta/store.py:30:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _get_lock: return type annotation has no Rust equivalent in v1"
+   "rule": "py-class-data",
+   "reason": "method `_get_lock` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/zeta/store.py:35:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _root: return type annotation has no Rust equivalent in v1"
+   "rule": "py-class-data",
+   "reason": "method `_root` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/zeta/store.py:40:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _load: return type annotation has no Rust equivalent in v1"
+   "rule": "py-class-data",
+   "reason": "method `_load` return type annotation has no Rust equivalent"
   },
   {
    "src": "core/game/zeta/store.py:71:8",
@@ -93,26 +81,26 @@
   {
    "src": "core/game/zeta/store.py:93:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `to_persona` has unannotated parameter(s): entry"
+   "rule": "py-class-data",
+   "reason": "method `to_persona` has unannotated parameter `entry`"
   },
   {
    "src": "core/game/zeta/store.py:102:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_mutate` has unannotated parameter(s): fn"
+   "rule": "py-class-data",
+   "reason": "method `_mutate` has unannotated parameter `fn`"
   },
   {
    "src": "core/game/zeta/store.py:117:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `add` has unannotated parameter(s): fields"
+   "rule": "py-class-data",
+   "reason": "method `add` has unannotated parameter `fields`"
   },
   {
    "src": "core/game/zeta/store.py:126:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `update` has unannotated parameter(s): fields"
+   "rule": "py-class-data",
+   "reason": "method `update` has unannotated parameter `fields`"
   },
   {
    "src": "core/game/zeta/store.py:135:4",
@@ -181,6 +169,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/zeta/store.py:22:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
    "src": "core/game/zeta/store.py:88:15",

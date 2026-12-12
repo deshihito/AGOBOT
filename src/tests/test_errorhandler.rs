@@ -2,8 +2,6 @@
 
 use std::path::PathBuf;
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -241,164 +239,407 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-fn __xlate_glob_match(__pat: &str, __name: &str) -> bool {
-    let __p: Vec<char> = __pat.chars().collect();
-    let __n: Vec<char> = __name.chars().collect();
-    fn __m(__p: &[char], __n: &[char]) -> bool {
-        if __p.is_empty() {
-            return __n.is_empty();
-        }
-        match __p[0] {
-            '*' => {
-                for __i in 0..=__n.len() {
-                    if __m(&__p[1..], &__n[__i..]) {
-                        return true;
-                    }
-                }
-                false
-            }
-            '?' => !__n.is_empty() && __m(&__p[1..], &__n[1..]),
-            '[' => {
-                if __n.is_empty() {
-                    return false;
-                }
-                let mut __i = 1usize;
-                let __neg = __i < __p.len() && (__p[__i] == '!' || __p[__i] == '^');
-                if __neg {
-                    __i += 1;
-                }
-                let mut __matched = false;
-                let mut __first = true;
-                while __i < __p.len() && (__p[__i] != ']' || __first) {
-                    __first = false;
-                    if __i + 2 < __p.len() && __p[__i + 1] == '-' && __p[__i + 2] != ']' {
-                        if __p[__i] <= __n[0] && __n[0] <= __p[__i + 2] {
-                            __matched = true;
-                        }
-                        __i += 3;
-                    } else {
-                        if __p[__i] == __n[0] {
-                            __matched = true;
-                        }
-                        __i += 1;
-                    }
-                }
-                if __i >= __p.len() {
-                    return __n[0] == '[' && __m(&__p[1..], &__n[1..]);
-                }
-                (__matched != __neg) && __m(&__p[__i + 1..], &__n[1..])
-            }
-            __c => !__n.is_empty() && __n[0] == __c && __m(&__p[1..], &__n[1..]),
-        }
-    }
-    __m(&__p, &__n)
+
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
 }
-fn __xlate_glob(
-    __base: &std::path::Path,
-    __pat: &str,
-    __recursive: bool,
-) -> Vec<std::path::PathBuf> {
-    fn __walk(__dir: &std::path::Path, __parts: &[&str], __out: &mut Vec<std::path::PathBuf>) {
-        if __parts.is_empty() {
-            return;
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
         }
-        let __head = __parts[0];
-        if __head == "**" {
-            __walk(__dir, &__parts[1..], __out);
-            if let Ok(__rd) = std::fs::read_dir(__dir) {
-                for __e in __rd.flatten() {
-                    if __e.path().is_dir() {
-                        __walk(&__e.path(), __parts, __out);
-                    }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
                 }
             }
-            return;
         }
-        if let Ok(__rd) = std::fs::read_dir(__dir) {
-            for __e in __rd.flatten() {
-                let __name = __e.file_name().to_string_lossy().into_owned();
-                if __xlate_glob_match(__head, &__name) {
-                    if __parts.len() == 1 {
-                        __out.push(__e.path());
-                    } else if __e.path().is_dir() {
-                        __walk(&__e.path(), &__parts[1..], __out);
-                    }
-                }
-            }
-        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
     }
-    let mut __out = Vec::new();
-    if __recursive {
-        let mut __parts: Vec<&str> = vec!["**"];
-        __parts.extend(__pat.split('/'));
-        __walk(__base, &__parts, &mut __out);
-    } else {
-        let __parts: Vec<&str> = __pat.split('/').collect();
-        __walk(__base, &__parts, &mut __out);
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
     }
-    __out
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
 }
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
         }
+        __cmds.push(__meta);
     }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
         } else {
-            self.attrs.push((name.to_string(), value));
+            None
         }
     }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
     }
 }
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
     }
 }
 
@@ -2148,11 +2389,178 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // project import `core.support.errorhandler` resolved via crate::
 
-// UNIMPLEMENTED: return type of `make_bot` cannot be determined uniquely from its return statements (tests/test_errorhandler.py:22:0)
+pub fn make_bot() -> __XlateBot {
+    let mut intents = discord.Intents.none();
+    commands.Bot()
+}
 
-// UNIMPLEMENTED: class Sample: inheritance from commands.Cog is not supported in v1 (tests/test_errorhandler.py:27:0)
+#[derive(Clone)]
+pub struct Sample {
+    pub __base: __XlateCog,
+}
+impl Sample {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("Sample".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert(
+                    "commands".to_string(),
+                    serde_json::Value::Array(vec![
+                        {
+                            let mut __c = serde_json::Map::new();
+                            __c.insert(
+                                "name".to_string(),
+                                serde_json::Value::String("sample".to_string()),
+                            );
+                            __c.insert("aliases".to_string(), serde_json::Value::Array(vec![]));
+                            __c.insert(
+                                "help".to_string(),
+                                serde_json::Value::String("サンプル".to_string()),
+                            );
+                            __c.insert("brief".to_string(), serde_json::Value::Null);
+                            __c.insert(
+                                "description".to_string(),
+                                serde_json::Value::String("".to_string()),
+                            );
+                            __c.insert("usage".to_string(), serde_json::Value::Null);
+                            __c.insert("hidden".to_string(), serde_json::json!(false));
+                            __c.insert("enabled".to_string(), serde_json::json!(true));
+                            __c.insert(
+                                "params".to_string(),
+                                serde_json::Value::Array(vec![{
+                                    let mut __p = serde_json::Map::new();
+                                    __p.insert(
+                                        "name".to_string(),
+                                        serde_json::Value::String("amount".to_string()),
+                                    );
+                                    __p.insert(
+                                        "annotation".to_string(),
+                                        serde_json::Value::String("int".to_string()),
+                                    );
+                                    __p.insert("required".to_string(), serde_json::json!(true));
+                                    __p.insert("has_default".to_string(), serde_json::json!(false));
+                                    __p.insert("default".to_string(), serde_json::Value::Null);
+                                    serde_json::Value::Object(__p)
+                                }]),
+                            );
+                            serde_json::Value::Object(__c)
+                        },
+                        {
+                            let mut __c = serde_json::Map::new();
+                            __c.insert(
+                                "name".to_string(),
+                                serde_json::Value::String("handled".to_string()),
+                            );
+                            __c.insert("aliases".to_string(), serde_json::Value::Array(vec![]));
+                            __c.insert("help".to_string(), serde_json::Value::Null);
+                            __c.insert("brief".to_string(), serde_json::Value::Null);
+                            __c.insert(
+                                "description".to_string(),
+                                serde_json::Value::String("".to_string()),
+                            );
+                            __c.insert("usage".to_string(), serde_json::Value::Null);
+                            __c.insert("hidden".to_string(), serde_json::json!(false));
+                            __c.insert("enabled".to_string(), serde_json::json!(true));
+                            __c.insert("params".to_string(), serde_json::Value::Array(vec![]));
+                            serde_json::Value::Object(__c)
+                        },
+                    ]),
+                );
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "Sample".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn sample(&self, ctx: __XlateContext, amount: i64) {}
+    pub async fn handled(&self, ctx: __XlateContext) {}
+    // UNIMPLEMENTED: decorator `@handled.error` is unsupported by default (tests/test_errorhandler.py:37:4)
+    // UNIMPLEMENTED: function `handled_error` has unannotated parameter(s): ctx, error (tests/test_errorhandler.py:37:4)
+}
 
-// UNIMPLEMENTED: class OwnHandlerCog: inheritance from commands.Cog is not supported in v1 (tests/test_errorhandler.py:41:0)
+#[derive(Clone)]
+pub struct OwnHandlerCog {
+    pub __base: __XlateCog,
+}
+impl OwnHandlerCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("OwnHandlerCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert(
+                    "commands".to_string(),
+                    serde_json::Value::Array(vec![{
+                        let mut __c = serde_json::Map::new();
+                        __c.insert(
+                            "name".to_string(),
+                            serde_json::Value::String("own".to_string()),
+                        );
+                        __c.insert("aliases".to_string(), serde_json::Value::Array(vec![]));
+                        __c.insert("help".to_string(), serde_json::Value::Null);
+                        __c.insert("brief".to_string(), serde_json::Value::Null);
+                        __c.insert(
+                            "description".to_string(),
+                            serde_json::Value::String("".to_string()),
+                        );
+                        __c.insert("usage".to_string(), serde_json::Value::Null);
+                        __c.insert("hidden".to_string(), serde_json::json!(false));
+                        __c.insert("enabled".to_string(), serde_json::json!(true));
+                        __c.insert("params".to_string(), serde_json::Value::Array(vec![]));
+                        serde_json::Value::Object(__c)
+                    }]),
+                );
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "OwnHandlerCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    // UNIMPLEMENTED: function `cog_command_error` has unannotated parameter(s): ctx, error (tests/test_errorhandler.py:42:4)
+    // UNIMPLEMENTED: function `cog_app_command_error` has unannotated parameter(s): interaction, error (tests/test_errorhandler.py:45:4)
+    pub async fn own(&self, ctx: __XlateContext) {}
+}
 
 // UNIMPLEMENTED: function `fake_param` has unannotated parameter(s): name (tests/test_errorhandler.py:53:0)
 
@@ -2560,577 +2968,9 @@ impl ClassifyTest {
     }
 }
 
-pub struct PrefixHandlerTest {
-    pub __base: __XlateTestCase,
-    pub bot: Option<Value>,
-    pub handler: Option<Value>,
-}
-impl PrefixHandlerTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            bot: None,
-            handler: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "ctx" => __xlate_catch(|| {
-                            self.ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_command_not_found_sends_nothing" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_command_not_found_sends_nothing()).await;
-                            });
-                        }),
-                        "test_usage_from_signature" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_usage_from_signature()).await;
-                            });
-                        }),
-                        "test_usage_from_command_meta" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_usage_from_command_meta()).await;
-                            });
-                        }),
-                        "test_unexpected_hides_details_and_logs_traceback" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_unexpected_hides_details_and_logs_traceback()).await;
-                            });
-                        }),
-                        "test_respects_command_and_cog_handlers" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_respects_command_and_cog_handlers()).await;
-                            });
-                        }),
-                        "test_music_listener_is_gone" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_music_listener_is_gone()).await;
-                            });
-                        }),
-                        "test_only_one_command_error_listener" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_only_one_command_error_listener()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "ctx" => __xlate_catch(|| {
-                            self.ctx(todo!("UNIMPLEMENTED: cleanup method argument"));
-                        }),
-                        "test_command_not_found_sends_nothing" => {
-                            __xlate_catch_future(async {
-                                (self.test_command_not_found_sends_nothing()).await;
-                            })
-                            .await
-                        }
-                        "test_usage_from_signature" => {
-                            __xlate_catch_future(async {
-                                (self.test_usage_from_signature()).await;
-                            })
-                            .await
-                        }
-                        "test_usage_from_command_meta" => {
-                            __xlate_catch_future(async {
-                                (self.test_usage_from_command_meta()).await;
-                            })
-                            .await
-                        }
-                        "test_unexpected_hides_details_and_logs_traceback" => {
-                            __xlate_catch_future(async {
-                                (self.test_unexpected_hides_details_and_logs_traceback()).await;
-                            })
-                            .await
-                        }
-                        "test_respects_command_and_cog_handlers" => {
-                            __xlate_catch_future(async {
-                                (self.test_respects_command_and_cog_handlers()).await;
-                            })
-                            .await
-                        }
-                        "test_music_listener_is_gone" => {
-                            __xlate_catch_future(async {
-                                (self.test_music_listener_is_gone()).await;
-                            })
-                            .await
-                        }
-                        "test_only_one_command_error_listener" => {
-                            __xlate_catch_future(async {
-                                (self.test_only_one_command_error_listener()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        self.bot = Some(serde_json::to_value(&(make_bot())).unwrap());
-        (self.bot.add_cog(Sample::new())).await;
-        (self.bot.add_cog(OwnHandlerCog::new())).await;
-        self.handler = Some(serde_json::to_value(&(eh.ErrorHandler(self.bot))).unwrap());
-    }
-    pub fn ctx<__T0>(&mut self, __arg0: __T0) {
-        todo!("UNIMPLEMENTED: method `ctx` has unannotated parameter `command`")
-    }
-    pub async fn test_command_not_found_sends_nothing(&mut self) {
-        let mut ctx = self.ctx(());
-        (self
-            .handler
-            .on_command_error(ctx, commands.CommandNotFound("Command \"w\" is not found")))
-        .await;
-        ctx.get_attr("send").assert_not_awaited();
-    }
-    pub async fn test_usage_from_signature(&mut self) {
-        let mut ctx = self.ctx(self.bot.get_command("sample"));
-        (self
-            .handler
-            .on_command_error(ctx, commands.MissingRequiredArgument(fake_param("amount"))))
-        .await;
-        let mut text = ctx.get_attr("send").await_args.args[0 as usize];
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_usage_from_command_meta(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_unexpected_hides_details_and_logs_traceback(&mut self) {
-        let mut ctx = self.ctx(self.bot.get_command("sample"));
-        // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (error) escape into enclosing scope (tests/test_errorhandler.py:148:8)
-        __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_60 = __xlate_catch_future(async {
-            (self.handler.on_command_error(ctx, error)).await;
-        })
-        .await;
-        let __ut_records_61 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(
-            __ut_res_60,
-            __ut_records_61,
-            "cogs.errorhandler".to_string(),
-            40i64,
-            false,
-            self.__base.long_message,
-        );
-        let mut text = ctx.get_attr("send").await_args.args[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-        let mut error_id = text.split("`")[1 as usize];
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((error_id).len() as i64) as i128),
-            __XlatePyVal::Int((8) as i128),
-            self.__base.long_message,
-            None,
-        );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __xlate_assert_in(
-            __XlatePyVal::Str(("secret-token-123").to_string()),
-            __XlatePyVal::Str((__xlate_index(&logs.output, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Str(("Traceback").to_string()),
-            __XlatePyVal::Str((__xlate_index(&logs.output, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_respects_command_and_cog_handlers(&mut self) {
-        for name in {
-            let __t = (("handled", "own"));
-            vec![__t.0.clone(), __t.1.clone()].into_iter()
-        } {
-            let mut ctx = self.ctx(self.bot.get_command(name));
-            (self
-                .handler
-                .on_command_error(ctx, commands.CommandInvokeError(RuntimeError("x"))))
-            .await;
-            ctx.get_attr("send").assert_not_awaited();
-        }
-    }
-    pub async fn test_music_listener_is_gone(&mut self) {
-        // project import `core.vc.music` resolved via crate::
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_only_one_command_error_listener(&mut self) {
-        // UNIMPLEMENTED: import `ast` has no Rust mapping (tests/test_errorhandler.py:173:8)
-        let mut count = 0;
-        for path in (__xlate_glob(&__data_ROOT().join("cogs"), &"*.py", false)
-            .iter()
-            .cloned()
-            .collect::<Vec<_>>())
-        .iter()
-        .cloned()
-        .chain(
-            (vec![
-                __data_ROOT().join("main.py"),
-                __data_ROOT().join("core/support/errorhandler/cog.py"),
-            ])
-            .iter()
-            .cloned(),
-        )
-        .collect::<Vec<_>>()
-        {
-            let mut tree = ast.parse(std::fs::read_to_string(&path).unwrap());
-            count += ast
-                .walk(tree)
-                .into_iter()
-                .filter(|node| {
-                    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                        && node.name == "on_command_error"
-                })
-                .count() as i64;
-        }
-        __xlate_assert_eq(
-            __XlatePyVal::Int((count) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class PrefixHandlerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_errorhandler.py:120:0)
 
-pub struct AppHandlerTest {
-    pub __base: __XlateTestCase,
-    pub bot: Option<Value>,
-    pub handler: Option<Value>,
-}
-impl AppHandlerTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            bot: None,
-            handler: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "interaction" => __xlate_catch(|| {
-                            self.interaction(
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                            );
-                        }),
-                        "test_tree_on_error_installed_and_restored" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_tree_on_error_installed_and_restored()).await;
-                            });
-                        }),
-                        "test_friendly_message_ephemeral" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_friendly_message_ephemeral()).await;
-                            });
-                        }),
-                        "test_followup_when_already_responded" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_followup_when_already_responded()).await;
-                            });
-                        }),
-                        "test_unknown_interaction_warns_and_sends_nothing" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_unknown_interaction_warns_and_sends_nothing()).await;
-                            });
-                        }),
-                        "test_respects_command_and_cog_handlers" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_respects_command_and_cog_handlers()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "interaction" => __xlate_catch(|| {
-                            self.interaction(
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                                todo!("UNIMPLEMENTED: cleanup method argument"),
-                            );
-                        }),
-                        "test_tree_on_error_installed_and_restored" => {
-                            __xlate_catch_future(async {
-                                (self.test_tree_on_error_installed_and_restored()).await;
-                            })
-                            .await
-                        }
-                        "test_friendly_message_ephemeral" => {
-                            __xlate_catch_future(async {
-                                (self.test_friendly_message_ephemeral()).await;
-                            })
-                            .await
-                        }
-                        "test_followup_when_already_responded" => {
-                            __xlate_catch_future(async {
-                                (self.test_followup_when_already_responded()).await;
-                            })
-                            .await
-                        }
-                        "test_unknown_interaction_warns_and_sends_nothing" => {
-                            __xlate_catch_future(async {
-                                (self.test_unknown_interaction_warns_and_sends_nothing()).await;
-                            })
-                            .await
-                        }
-                        "test_respects_command_and_cog_handlers" => {
-                            __xlate_catch_future(async {
-                                (self.test_respects_command_and_cog_handlers()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        self.bot = Some(serde_json::to_value(&(make_bot())).unwrap());
-        self.handler = Some(serde_json::to_value(&(eh.ErrorHandler(self.bot))).unwrap());
-    }
-    pub fn interaction<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `interaction` has unannotated parameter `command`")
-    }
-    pub async fn test_tree_on_error_installed_and_restored(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        (self.handler.cog_unload()).await;
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_friendly_message_ephemeral(&mut self) {
-        let mut interaction = self.interaction((), false);
-        (self.handler.on_app_command_error(
-            interaction,
-            app_commands.MissingPermissions(vec!["manage_guild".to_string()]),
-        ))
-        .await;
-        let (mut args, mut kwargs) = interaction.get_attr("response").send_message.await_args;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-    }
-    pub async fn test_followup_when_already_responded(&mut self) {
-        let mut interaction = self.interaction((), true);
-        __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 40i64);
-        let __ut_res_62 = __xlate_catch_future(async {
-            (self.handler.on_app_command_error(interaction, app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), RuntimeError("boom")))).await;
-        }).await;
-        let __ut_records_63 = __xlate_log_capture_end();
-        let _ = __xlate_check_logs(
-            __ut_res_62,
-            __ut_records_63,
-            "cogs.errorhandler".to_string(),
-            40i64,
-            false,
-            self.__base.long_message,
-        );
-        let (mut args, mut kwargs) = interaction.get_attr("followup").send.await_args;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_unknown_interaction_warns_and_sends_nothing(&mut self) {
-        #[derive(Debug)]
-        pub struct _Resp {}
-        impl _Resp {
-            pub const status: i64 = 404;
-            pub const reason: &'static str = "Not Found";
-        }
-        let mut original = discord.NotFound(
-            _Resp(),
-            serde_json::Value::Object(
-                vec![
-                    (
-                        ("message").to_string(),
-                        serde_json::to_value(&("Unknown interaction")).unwrap(),
-                    ),
-                    (
-                        ("code").to_string(),
-                        serde_json::to_value(&(10062)).unwrap(),
-                    ),
-                ]
-                .into_iter()
-                .collect(),
-            ),
-        );
-        let mut error = app_commands.CommandInvokeError(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"), original);
-        let mut interaction = self.interaction((), false);
-        __xlate_log_capture_begin(Some("cogs.errorhandler".to_string()), 30i64);
-        let __ut_res_64 = __xlate_catch_future(async {
-            (self.handler.on_app_command_error(interaction, error)).await;
-        })
-        .await;
-        let __ut_records_65 = __xlate_log_capture_end();
-        let logs = __xlate_check_logs(
-            __ut_res_64,
-            __ut_records_65,
-            "cogs.errorhandler".to_string(),
-            30i64,
-            false,
-            self.__base.long_message,
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (logs
-                    .output
-                    .iter()
-                    .any(|line| *line.contains("応答期限切れ"))),
-            ),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_false(
-            __XlatePyVal::Bool((logs.output.iter().any(|line| *line.contains("Traceback")))),
-            self.__base.long_message,
-            None,
-        );
-        interaction
-            .get_attr("response")
-            .send_message
-            .assert_not_awaited();
-        interaction.get_attr("followup").send.assert_not_awaited();
-    }
-    pub async fn test_respects_command_and_cog_handlers(&mut self) {
-        // UNIMPLEMENTED: decorator `@app_commands.command(name="x", description="x")` is unsupported by default (tests/test_errorhandler.py:228:8)
-        // UNIMPLEMENTED: function `x` has unannotated parameter(s): interaction (tests/test_errorhandler.py:228:8)
-        // UNIMPLEMENTED: decorator `@x.error` is unsupported by default (tests/test_errorhandler.py:232:8)
-        // UNIMPLEMENTED: function `x_error` has unannotated parameter(s): interaction, error (tests/test_errorhandler.py:232:8)
-        let mut interaction = self.interaction(x, false);
-        (self
-            .handler
-            .on_app_command_error(interaction, app_commands.CheckFailure()))
-        .await;
-        interaction
-            .get_attr("response")
-            .send_message
-            .assert_not_awaited();
-        let mut bound = __XlateNamespace::new(vec![
-            ("on_error".to_string(), serde_json::to_value(&(())).unwrap()),
-            ("parent".to_string(), serde_json::to_value(&(())).unwrap()),
-            (
-                "binding".to_string(),
-                serde_json::to_value(&(OwnHandlerCog::new())).unwrap(),
-            ),
-        ]);
-        interaction = self.interaction(bound, false);
-        (self
-            .handler
-            .on_app_command_error(interaction, app_commands.CheckFailure()))
-        .await;
-        interaction
-            .get_attr("response")
-            .send_message
-            .assert_not_awaited();
-        let mut plain = __XlateNamespace::new(vec![
-            ("on_error".to_string(), serde_json::to_value(&(())).unwrap()),
-            ("parent".to_string(), serde_json::to_value(&(())).unwrap()),
-            (
-                "binding".to_string(),
-                serde_json::to_value(&(Sample::new())).unwrap(),
-            ),
-        ]);
-        interaction = self.interaction(plain, false);
-        (self
-            .handler
-            .on_app_command_error(interaction, app_commands.CheckFailure()))
-        .await;
-        interaction
-            .get_attr("response")
-            .send_message
-            .assert_awaited();
-    }
-}
+// UNIMPLEMENTED: class AppHandlerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_errorhandler.py:182:0)
 
 pub fn main() {
     __xlate_install_exc_hook();
@@ -3149,546 +2989,22 @@ pub fn main() {
                     &__ut_opts,
                     &__ut_name,
                     "tests.test_errorhandler",
-                    &[
-                        (
-                            "ClassifyTest",
-                            &[
-                                "test_arguments_show_usage",
-                                "test_check_failure",
-                                "test_command_not_found_is_silent",
-                                "test_cooldown",
-                                "test_no_dm",
-                                "test_not_owner_is_silent",
-                                "test_permissions_are_japanese",
-                                "test_unexpected",
-                                "test_unknown_interaction_is_silent",
-                            ],
-                        ),
-                        (
-                            "PrefixHandlerTest",
-                            &[
-                                "test_command_not_found_sends_nothing",
-                                "test_music_listener_is_gone",
-                                "test_only_one_command_error_listener",
-                                "test_respects_command_and_cog_handlers",
-                                "test_unexpected_hides_details_and_logs_traceback",
-                                "test_usage_from_command_meta",
-                                "test_usage_from_signature",
-                            ],
-                        ),
-                        (
-                            "AppHandlerTest",
-                            &[
-                                "test_followup_when_already_responded",
-                                "test_friendly_message_ephemeral",
-                                "test_respects_command_and_cog_handlers",
-                                "test_tree_on_error_installed_and_restored",
-                                "test_unknown_interaction_warns_and_sends_nothing",
-                            ],
-                        ),
-                    ],
+                    &[(
+                        "ClassifyTest",
+                        &[
+                            "test_arguments_show_usage",
+                            "test_check_failure",
+                            "test_command_not_found_is_silent",
+                            "test_cooldown",
+                            "test_no_dm",
+                            "test_not_owner_is_silent",
+                            "test_permissions_are_japanese",
+                            "test_unexpected",
+                            "test_unknown_interaction_is_silent",
+                        ],
+                    )],
                 ) {
                     __ut_result.failed_test(&__ut_name, "tests.test_errorhandler");
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "AppHandlerTest",
-                "test_followup_when_already_responded",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "AppHandlerTest",
-                "test_friendly_message_ephemeral",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "AppHandlerTest",
-                "test_respects_command_and_cog_handlers",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "AppHandlerTest",
-                "test_tree_on_error_installed_and_restored",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "AppHandlerTest",
-                "test_unknown_interaction_warns_and_sends_nothing",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "AppHandlerTest",
-                        "test_followup_when_already_responded",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_followup_when_already_responded (tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_followup_when_already_responded (tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded)", "tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = AppHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_followup_when_already_responded(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_followup_when_already_responded (tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded)", "tests.test_errorhandler.AppHandlerTest.test_followup_when_already_responded", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "AppHandlerTest",
-                        "test_friendly_message_ephemeral",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_friendly_message_ephemeral (tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_friendly_message_ephemeral (tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral)", "tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = AppHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_friendly_message_ephemeral(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_friendly_message_ephemeral (tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral)", "tests.test_errorhandler.AppHandlerTest.test_friendly_message_ephemeral", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "AppHandlerTest",
-                        "test_respects_command_and_cog_handlers",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers)", "tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = AppHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_respects_command_and_cog_handlers(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers)", "tests.test_errorhandler.AppHandlerTest.test_respects_command_and_cog_handlers", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "AppHandlerTest",
-                        "test_tree_on_error_installed_and_restored",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_tree_on_error_installed_and_restored (tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_tree_on_error_installed_and_restored (tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored)", "tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = AppHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_tree_on_error_installed_and_restored(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_tree_on_error_installed_and_restored (tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored)", "tests.test_errorhandler.AppHandlerTest.test_tree_on_error_installed_and_restored", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "AppHandlerTest",
-                        "test_unknown_interaction_warns_and_sends_nothing",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_unknown_interaction_warns_and_sends_nothing (tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_unknown_interaction_warns_and_sends_nothing (tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing)", "tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = AppHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_unknown_interaction_warns_and_sends_nothing(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_unknown_interaction_warns_and_sends_nothing (tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing)", "tests.test_errorhandler.AppHandlerTest.test_unknown_interaction_warns_and_sends_nothing", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
                 }
             }
             if (__xlate_test_selected(
@@ -4525,708 +3841,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_unknown_interaction_is_silent (tests.test_errorhandler.ClassifyTest.test_unknown_interaction_is_silent)", "tests.test_errorhandler.ClassifyTest.test_unknown_interaction_is_silent", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_command_not_found_sends_nothing",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_music_listener_is_gone",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_only_one_command_error_listener",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_respects_command_and_cog_handlers",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_unexpected_hides_details_and_logs_traceback",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_usage_from_command_meta",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_errorhandler",
-                "PrefixHandlerTest",
-                "test_usage_from_signature",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_command_not_found_sends_nothing",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_command_not_found_sends_nothing (tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_command_not_found_sends_nothing (tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing)", "tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_command_not_found_sends_nothing(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_command_not_found_sends_nothing (tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing)", "tests.test_errorhandler.PrefixHandlerTest.test_command_not_found_sends_nothing", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_music_listener_is_gone",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_music_listener_is_gone (tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_music_listener_is_gone (tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone)", "tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_music_listener_is_gone(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_music_listener_is_gone (tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone)", "tests.test_errorhandler.PrefixHandlerTest.test_music_listener_is_gone", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_only_one_command_error_listener",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_only_one_command_error_listener (tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_only_one_command_error_listener (tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener)", "tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_only_one_command_error_listener(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_only_one_command_error_listener (tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener)", "tests.test_errorhandler.PrefixHandlerTest.test_only_one_command_error_listener", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_respects_command_and_cog_handlers",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers)", "tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_respects_command_and_cog_handlers(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_respects_command_and_cog_handlers (tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers)", "tests.test_errorhandler.PrefixHandlerTest.test_respects_command_and_cog_handlers", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_unexpected_hides_details_and_logs_traceback",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_unexpected_hides_details_and_logs_traceback (tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_unexpected_hides_details_and_logs_traceback (tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback)", "tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_unexpected_hides_details_and_logs_traceback(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_unexpected_hides_details_and_logs_traceback (tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback)", "tests.test_errorhandler.PrefixHandlerTest.test_unexpected_hides_details_and_logs_traceback", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_usage_from_command_meta",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_usage_from_command_meta (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_usage_from_command_meta (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta)", "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id = "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_usage_from_command_meta(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_usage_from_command_meta (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta)", "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_command_meta", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_errorhandler",
-                        "PrefixHandlerTest",
-                        "test_usage_from_signature",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_usage_from_signature (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_usage_from_signature (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature)", "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = PrefixHandlerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res =
-                                __xlate_block_on(__xlate_catch_future(__ut_case.asyncSetUp()));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_usage_from_signature(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_usage_from_signature (tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature)", "tests.test_errorhandler.PrefixHandlerTest.test_usage_from_signature", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

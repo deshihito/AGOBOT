@@ -2,21 +2,15 @@
  "source": "tests/test_localization.py",
  "from": "python",
  "to": "rust",
- "total": 159,
- "full": 120,
- "partial": 4,
+ "total": 209,
+ "full": 181,
+ "partial": 5,
  "unsupported": [
   {
    "src": "tests/test_localization.py:3:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_localization.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): LanguageView, LocalizationCog"
   },
   {
    "src": "tests/test_localization.py:14:8",
@@ -43,18 +37,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_localization.py:23:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LanguageView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_localization.py:23:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LocalizationCog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_localization.py:25:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -79,12 +61,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_localization.py:34:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LocalizationCog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_localization.py:35:8",
    "node": "With",
    "rule": "py-with",
@@ -103,40 +79,16 @@
    "reason": "method `assert_awaited_once_with` has no rule"
   },
   {
-   "src": "tests/test_localization.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:44:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_layout` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_localization.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_localization.py:45:8",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
   },
   {
    "src": "tests/test_localization.py:65:8",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_localization.py:68:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `TextDisplay` has no rule"
   },
   {
    "src": "tests/test_localization.py:67:18",
@@ -151,19 +103,7 @@
    "reason": "method `Section` has no rule"
   },
   {
-   "src": "tests/test_localization.py:72:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Container` has no rule"
-  },
-  {
    "src": "tests/test_localization.py:73:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_item` has no rule"
-  },
-  {
-   "src": "tests/test_localization.py:74:8",
    "node": "MethodCall",
    "rule": "py-discord-ui",
    "reason": "discord UI add_item argument type is not a provable item"
@@ -203,18 +143,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `collect` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_localization.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_localization.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -235,6 +163,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_localization.py:44:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_layout` inferred as `(__XlateView, __XlateTextDisplay, __XlateButton)`"
   }
  ],
  "llm_filled": 0,

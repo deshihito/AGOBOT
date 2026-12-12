@@ -2470,7 +2470,7 @@ impl JinrouReviewTest {
             "村人".to_string(),
         ]);
         let mut other = FakeMember::new(99, FakeGuild::new(2), "よそのサーバー");
-        g.players.push(other);
+        g.players.push(other.clone());
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_jinrou_review.py:98:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

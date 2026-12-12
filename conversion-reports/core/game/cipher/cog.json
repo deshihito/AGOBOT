@@ -2,9 +2,9 @@
  "source": "core/game/cipher/cog.py",
  "from": "python",
  "to": "rust",
- "total": 97,
- "full": 83,
- "partial": 6,
+ "total": 215,
+ "full": 192,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/game/cipher/cog.py:13:0",
@@ -25,34 +25,76 @@
    "reason": "project import `core.game.cipher.cipher` has unresolved symbol(s): ALL_CODES, code_label"
   },
   {
-   "src": "core/game/cipher/cog.py:18:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/cipher/cog.py:45:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/cipher/cog.py:69:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/cipher/cog.py:97:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/cipher/cog.py:290:0",
+   "src": "core/game/cipher/cog.py:61:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/cipher/cog.py:78:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `code_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/cipher/cog.py:78:67",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `code_label` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/cipher/cog.py:83:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_pick` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/cipher/cog.py:93:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/cipher/cog.py:103:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/cipher/cog.py:140:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/cipher/cog.py:169:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_keywords` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/cipher/cog.py:178:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/cipher/cog.py:181:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/cipher/cog.py:256:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce_round` has unannotated parameter(s): channel, events"
+  },
+  {
+   "src": "core/game/cipher/cog.py:271:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_finish` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -91,6 +133,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cog.py:53:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/cipher/cog.py:78:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

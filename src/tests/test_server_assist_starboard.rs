@@ -2673,9 +2673,9 @@ impl FakeReaction {
     }
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `author` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:46:0)
+// UNIMPLEMENTED: class FakeMessage: field `reactions` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:46:0)
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:60:0)
+// UNIMPLEMENTED: class FakeChannel: field `send` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_starboard.py:60:0)
 
 pub struct FakeGuild {
     pub id: i64,

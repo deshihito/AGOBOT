@@ -2868,11 +2868,16 @@ impl CogSettingsGateTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeKV {
     pub remote: Value,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            remote: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             remote: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -3016,7 +3021,7 @@ impl PanelTest {
             serde_json::to_value(&(crate::core::support::guild_settings::get_store())).unwrap(),
         );
         self.kv = FakeKV::new();
-        crate::core::support::guild_settings::set_store(GuildSettings::new(self.kv));
+        crate::core::support::guild_settings::set_store(Some(GuildSettings::new(self.kv)));
     }
     pub fn tearDown(&mut self) {
         self._guild_settings.set_store(self._old_store);

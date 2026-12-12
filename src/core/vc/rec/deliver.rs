@@ -1010,8 +1010,12 @@ pub fn _pcm_to_wav(pcm: Vec<u8>) -> Vec<u8> {
     buf.getvalue()
 }
 
+#[derive(Clone)]
 pub struct DeliverMixin {}
 impl DeliverMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_deliver` has unannotated parameter(s): session (core/vc/rec/deliver.py:47:4)
     // UNIMPLEMENTED: function `_send_recording` has unannotated parameter(s): ctx, guild, audio, elapsed, headline (core/vc/rec/deliver.py:58:4)
     pub async fn build_files(

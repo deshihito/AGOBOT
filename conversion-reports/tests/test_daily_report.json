@@ -2,8 +2,8 @@
  "source": "tests/test_daily_report.py",
  "from": "python",
  "to": "rust",
- "total": 341,
- "full": 263,
+ "total": 359,
+ "full": 284,
  "partial": 29,
  "unsupported": [
   {
@@ -151,10 +151,10 @@
    "reason": "method `build_report_lines` has no rule"
   },
   {
-   "src": "tests/test_daily_report.py:95:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_daily_report.py:101:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send` has unannotated parameter(s): text"
   },
   {
    "src": "tests/test_daily_report.py:112:4",
@@ -194,18 +194,6 @@
   },
   {
    "src": "tests/test_daily_report.py:137:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:139:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:140:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -260,12 +248,6 @@
   },
   {
    "src": "tests/test_daily_report.py:160:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:161:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -795,7 +795,7 @@ pub fn _levelup_safe_name(name: String, can_cjk: bool) -> String {
         if !(can_cjk) && o > 126 {
             continue;
         }
-        out.push(ch);
+        out.push(ch.clone());
     }
     out.join("").trim().to_string()
 }
@@ -858,7 +858,7 @@ pub fn render_levelup_card(
     fn px(v: f64) -> i64 {
         (__xlate_round_f64(v * (S as f64), None) as i64 as i64)
     }
-    let mut pal = crate::core::general::exp::levelup_card::palette(theme);
+    let mut pal = crate::core::general::exp::levelup_card::palette(Some(theme));
     let mut BG = (
         todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
         255,
@@ -1127,8 +1127,12 @@ pub fn render_levelup_card(
     buf.getvalue()
 }
 
+#[derive(Clone)]
 pub struct LevelUpMixin {}
 impl LevelUpMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_levelup_user` has unannotated parameter(s): guild (core/general/exp/levelup.py:496:4)
     // UNIMPLEMENTED: function `_levelup_can_post` has unannotated parameter(s): channel, me (core/general/exp/levelup.py:512:4)
     pub async fn _fetch_bot_avatar(&self) -> Option<Vec<u8>> {

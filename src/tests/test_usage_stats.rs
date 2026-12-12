@@ -3389,7 +3389,7 @@ impl UsageStatsRegistrationTest {
     }
     pub fn test_cog_command_registered(&mut self) {
         // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (tests/test_usage_stats.py:168:8)
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): UsageStatsCog (tests/test_usage_stats.py:170:8)
+        use crate::core::support::usage_stats::cog::UsageStatsCog;
         // UNIMPLEMENTED: return type of `build` cannot be determined uniquely from its return statements (tests/test_usage_stats.py:172:8)
         let mut bot = __xlate_block_on(build());
         let mut cmd = bot.get_command("usage_stats");

@@ -185,7 +185,7 @@ pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
                 continue;
             }
             if !result.contains(&item) {
-                result.push(item);
+                result.push(item.clone());
             }
             if ((result).len() as i64) >= MAX_BLOCKED_CHANNELS {
                 break;

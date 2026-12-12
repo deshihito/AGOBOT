@@ -2593,7 +2593,7 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeRole {
     pub id: i64,
     pub mention: String,
@@ -2602,6 +2602,15 @@ pub struct FakeRole {
     pub _default: bool,
 }
 impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            mention: String::new(),
+            position: 0i64,
+            managed: false,
+            _default: false,
+        }
+    }
     pub fn new(role_id: i64, position: i64, managed: bool, default: bool) -> Self {
         Self {
             id: role_id,

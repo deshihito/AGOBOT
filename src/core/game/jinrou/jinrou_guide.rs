@@ -375,7 +375,7 @@ pub fn guide_fields(role: String) -> Vec<(String, String)> {
         ("能力".to_string(), desc),
         ("勝利条件".to_string(), win_condition(role)),
         ("今夜やること".to_string(), night_todo(role)),
-        ("くわしく".to_string(), role_url(role)),
+        ("くわしく".to_string(), role_url(Some(role))),
     ]
 }
 

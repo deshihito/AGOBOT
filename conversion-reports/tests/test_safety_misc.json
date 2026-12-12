@@ -2,8 +2,8 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1136,
- "full": 866,
+ "total": 1159,
+ "full": 901,
  "partial": 108,
  "unsupported": [
   {
@@ -16,25 +16,13 @@
    "src": "tests/test_safety_misc.py:59:8",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog, is_all_stats_allowed"
+   "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog"
   },
   {
    "src": "tests/test_safety_misc.py:63:49",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_misc.py:66:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:69:8",
@@ -313,24 +301,6 @@
    "reason": "method `_setup_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_safety_misc.py:302:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `tests.test_role_shop` has unresolved symbol(s): _Member"
-  },
-  {
-   "src": "tests/test_safety_misc.py:306:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:306:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_Member` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_misc.py:307:28",
    "node": "Call",
    "rule": null,
@@ -359,18 +329,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:313:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:313:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_Member` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:314:28",
@@ -541,12 +499,6 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_safety_misc.py:436:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `j.Janken` has no rule"
-  },
-  {
    "src": "tests/test_safety_misc.py:437:8",
    "node": "With",
    "rule": "py-with",
@@ -563,12 +515,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:453:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `j.Janken` has no rule"
   },
   {
    "src": "tests/test_safety_misc.py:456:8",
@@ -605,12 +551,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_safety_misc.py:473:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `j.Janken` has no rule"
   },
   {
    "src": "tests/test_safety_misc.py:478:8",
@@ -907,40 +847,28 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:680:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "tests/test_safety_misc.py:682:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_misc.py:684:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `interaction` has unannotated parameter(s): user_id"
   },
   {
-   "src": "tests/test_safety_misc.py:689:8",
+   "src": "tests/test_safety_misc.py:689:54",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:690:8",
+   "src": "tests/test_safety_misc.py:690:55",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:691:8",
+   "src": "tests/test_safety_misc.py:691:54",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:694:8",

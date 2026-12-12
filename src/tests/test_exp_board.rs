@@ -2717,7 +2717,7 @@ impl RenderTest {
             None,
             1234,
             567,
-            2,
+            Some(2),
             None,
         );
         let mut img = Image.open(__XlateBytesIO::new(png));
@@ -2731,7 +2731,7 @@ impl RenderTest {
         let mut png = crate::core::general::exp::exp_board::render_card_png(
             7,
             "赤い人".to_string(),
-            buf.getvalue(),
+            Some(buf.getvalue()),
             0,
             0,
             None,

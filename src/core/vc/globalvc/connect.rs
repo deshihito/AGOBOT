@@ -262,8 +262,12 @@ pub use crate::core::vc::globalvc::rooms::_clear_join;
 pub use crate::core::vc::globalvc::rooms::_prune_dead_clients;
 // UNIMPLEMENTED: project import `core.vc.globalvc.rooms` has unresolved symbol(s): GLOBAL_ROOMS, ROOMS, _disconnect_and_cleanup, _persist_join, _remove_vc_from_rooms (core/vc/globalvc/connect.py:30:0)
 
+#[derive(Clone)]
 pub struct ConnectMixin {}
 impl ConnectMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_cleanup` cannot be determined uniquely from its return statements (core/vc/globalvc/connect.py:37:4)
     // UNIMPLEMENTED: function `_connect_room` has unannotated parameter(s): guild, vc_channel, user, text_channel (core/vc/globalvc/connect.py:56:4)
     // UNIMPLEMENTED: function `_leave_room` has unannotated parameter(s): vc, notice (core/vc/globalvc/connect.py:107:4)

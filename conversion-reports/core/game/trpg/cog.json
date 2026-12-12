@@ -2,8 +2,8 @@
  "source": "core/game/trpg/cog.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 11,
+ "total": 34,
+ "full": 19,
  "partial": 3,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/game/trpg/cog.py:20:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/trpg/cog.py:22:0",
@@ -83,12 +77,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/trpg/cog.py:581:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

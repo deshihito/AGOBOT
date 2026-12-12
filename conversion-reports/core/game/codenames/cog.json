@@ -2,8 +2,8 @@
  "source": "core/game/codenames/cog.py",
  "from": "python",
  "to": "rust",
- "total": 79,
- "full": 57,
+ "total": 93,
+ "full": 71,
  "partial": 6,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/game/codenames/cog.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): refresh_panel"
   },
   {
    "src": "core/game/codenames/cog.py:34:0",
@@ -91,16 +91,16 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/codenames/cog.py:234:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/codenames/cog.py:288:0",
+   "src": "core/game/codenames/cog.py:239:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/codenames/cog.py:266:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `refresh_board` has unannotated parameter(s): session"
   }
  ],
  "partial_notes": [

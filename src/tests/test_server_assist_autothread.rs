@@ -2634,13 +2634,20 @@ impl FakeUser {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeChannel {
     pub id: i64,
     pub name: String,
     pub create_public_threads: bool,
 }
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            create_public_threads: false,
+        }
+    }
     pub fn new(channel_id: i64, name: String, create_public_threads: bool) -> Self {
         Self {
             id: channel_id,

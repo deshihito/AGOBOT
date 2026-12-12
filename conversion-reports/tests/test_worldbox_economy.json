@@ -2,63 +2,27 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 1355,
- "full": 1150,
- "partial": 38,
+ "total": 1760,
+ "full": 1621,
+ "partial": 45,
  "unsupported": [
-  {
-   "src": "tests/test_worldbox_economy.py:22:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:25:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:26:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:28:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
-  },
   {
    "src": "tests/test_worldbox_economy.py:33:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `load_one` has unannotated parameter(s): key"
+   "rule": "py-class-data",
+   "reason": "method `load_one` has unannotated parameter `key`"
   },
   {
    "src": "tests/test_worldbox_economy.py:36:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `set` has unannotated parameter(s): key, value"
+   "rule": "py-class-data",
+   "reason": "method `set` has unannotated parameter `key`"
   },
   {
    "src": "tests/test_worldbox_economy.py:42:4",
    "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `delete` has unannotated parameter(s): key"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:57:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:58:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
+   "rule": "py-class-data",
+   "reason": "method `delete` has unannotated parameter `key`"
   },
   {
    "src": "tests/test_worldbox_economy.py:63:4",
@@ -107,18 +71,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `update` has no rule"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:163:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:166:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `record` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_worldbox_economy.py:193:42",
@@ -223,43 +175,7 @@
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:742:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:750:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:755:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:756:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:757:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:758:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:759:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -271,82 +187,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:763:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:766:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:767:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:771:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:773:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:777:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:778:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:779:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:781:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:782:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:784:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:787:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:789:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:793:8",
@@ -355,70 +199,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:794:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:795:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:799:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:801:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:802:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:803:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:804:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:806:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:807:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:810:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:812:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:815:8",
@@ -427,55 +211,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:816:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:817:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:819:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:820:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:823:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:825:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:827:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:828:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:829:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -487,40 +223,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:831:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:835:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:837:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:839:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:840:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:845:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_worldbox_economy.py:846:8",
@@ -529,43 +235,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:848:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:849:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:853:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:856:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:857:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:858:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:859:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -577,43 +247,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:863:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:864:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:868:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:869:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:874:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:875:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:876:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -631,31 +265,7 @@
    "reason": "method `WorldBoxEconomyWorker` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:888:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:890:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:891:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:892:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:893:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -859,22 +469,28 @@
    "reason": "method `cancel` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1037:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from FakeKV is not supported in v1"
+   "src": "tests/test_worldbox_economy.py:1046:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `load_all` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1062:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from FakeKV is not supported in v1"
+   "src": "tests/test_worldbox_economy.py:1050:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `load_matching` has unannotated parameter(s): match"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1078:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
+   "src": "tests/test_worldbox_economy.py:1057:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `delete` has unannotated parameter(s): key"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:1067:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `set` has unannotated parameter(s): key, value"
   },
   {
    "src": "tests/test_worldbox_economy.py:1083:8",
@@ -901,18 +517,6 @@
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1110:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1116:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1121:24",
    "node": "MethodCall",
    "rule": null,
@@ -925,18 +529,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1131:8",
    "node": "Try",
    "rule": "py-try-await",
@@ -944,30 +536,6 @@
   },
   {
    "src": "tests/test_worldbox_economy.py:1140:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1143:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1144:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:1145:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -997,12 +565,6 @@
    "reason": "method `_flush_metrics` has no rule"
   },
   {
-   "src": "tests/test_worldbox_economy.py:1157:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:1158:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1017,6 +579,24 @@
    "reason": "Python `time` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_worldbox_economy.py:20:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:25:47",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:28:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_all` inferred as `Value`"
+  },
+  {
    "src": "tests/test_worldbox_economy.py:54:4",
    "node": "Assign",
    "rule": "py-class-var",
@@ -1027,6 +607,12 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:57:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   },
   {
    "src": "tests/test_worldbox_economy.py:102:4",
@@ -1045,6 +631,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `add_op` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_worldbox_economy.py:166:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `record` inferred as `Value`"
   },
   {
    "src": "tests/test_worldbox_economy.py:178:8",

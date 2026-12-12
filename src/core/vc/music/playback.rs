@@ -1432,8 +1432,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct PlaybackMixin {}
 impl PlaybackMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `check_queue` cannot be determined uniquely from its return statements (core/vc/music/playback.py:42:4)
     // UNIMPLEMENTED: function `_send_message` has unannotated parameter(s): ctx_or_interaction, text, embed (core/vc/music/playback.py:228:4)
     // UNIMPLEMENTED: function `_make_loop_track` has unannotated parameter(s): state (core/vc/music/playback.py:264:4)
@@ -1479,7 +1483,17 @@ impl PlaybackMixin {
             "音声ファイルは見つかりませんでした。"
         });
         embed.description = __xlate_slice_str(&desc, None, Some(4000 as i64), None);
-        (r.send((), (), as_embed_v2(embed), (), false, false, false, ())).await;
+        (r.send(
+            (),
+            (),
+            as_embed_v2(Some(embed)),
+            (),
+            false,
+            false,
+            false,
+            (),
+        ))
+        .await;
     }
 }
 

@@ -3,26 +3,20 @@
  "from": "python",
  "to": "rust",
  "total": 135,
- "full": 112,
+ "full": 113,
  "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_highlow_tie_flow.py:8:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.highlow.cog` has unresolved symbol(s): HighLow, HighLowPanel"
+   "reason": "project import `core.game.highlow.cog` has unresolved symbol(s): HighLowPanel"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:11:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `make_game` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_highlow_tie_flow.py:28:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `HighLow` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_highlow_tie_flow.py:30:4",

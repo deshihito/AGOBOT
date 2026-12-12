@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 83,
- "full": 69,
+ "full": 70,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "core/general/panel.py:6:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.prompt_view` has unresolved symbol(s): OwnerPromptView"
-  },
   {
    "src": "core/general/panel.py:9:0",
    "node": "Class",

@@ -175,8 +175,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_rec")))
 }
 
+#[derive(Clone)]
 pub struct EchoMixin {}
 impl EchoMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_echo_impl` cannot be determined uniquely from its return statements (core/vc/rec/echo.py:34:4)
     // UNIMPLEMENTED: return type of `_echo_start` cannot be determined uniquely from its return statements (core/vc/rec/echo.py:63:4)
     // UNIMPLEMENTED: return type of `_echo_cleanup` cannot be determined uniquely from its return statements (core/vc/rec/echo.py:103:4)

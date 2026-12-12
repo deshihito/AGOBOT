@@ -2756,7 +2756,7 @@ impl WelcomeCardRenderTest {
                     None,
                     "あおい".to_string(),
                     "テストサーバー".to_string(),
-                    42,
+                    Some(42),
                     __str_of(&theme),
                 );
             __xlate_assert_true(
@@ -2792,14 +2792,14 @@ impl WelcomeCardRenderTest {
             None,
             "aoi".to_string(),
             "guild".to_string(),
-            1,
+            Some(1),
             "white".to_string(),
         );
         let mut dark = crate::core::support::server_assist::features::welcome::render_welcome_card(
             None,
             "aoi".to_string(),
             "guild".to_string(),
-            1,
+            Some(1),
             "dark".to_string(),
         );
         __xlate_assert_ne(

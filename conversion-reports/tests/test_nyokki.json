@@ -2,8 +2,8 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1294,
- "full": 1204,
+ "total": 1295,
+ "full": 1205,
  "partial": 23,
  "unsupported": [
   {

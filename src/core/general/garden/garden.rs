@@ -1661,6 +1661,25 @@ impl std::fmt::Display for PlantStatus {
     }
 }
 impl PlantStatus {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            species: String::new(),
+            species_name: String::new(),
+            stage: String::new(),
+            stage_label: String::new(),
+            seconds_to_next_stage: None,
+            can_water: false,
+            water_cooldown_left: 0i64,
+            fruit_ready: false,
+            fruit_in_seconds: None,
+            form_points: 0.0f64,
+            form_band: None,
+            points_to_next_band: None,
+            can_prune: false,
+            prune_cooldown_left: 0i64,
+            r#trait: None,
+        }
+    }
     pub fn new(
         species: String,
         species_name: String,

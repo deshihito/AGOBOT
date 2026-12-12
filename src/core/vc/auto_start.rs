@@ -373,7 +373,7 @@ impl _CaptureContext {
     pub async fn send(&mut self, content: &Value, kwargs: HashMap<String, Value>) {
         let mut text = _flatten_send(content, kwargs.get("embed").cloned(), HashMap::new());
         if !(text).is_empty() {
-            self.sent.push(text);
+            self.sent.push(text.clone());
         }
         ()
     }

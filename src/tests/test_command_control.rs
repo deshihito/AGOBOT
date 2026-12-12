@@ -1993,11 +1993,16 @@ pub use crate::core::support::command_control::IMAKITA_ACTION_ID;
 pub use crate::core::support::command_control::OMIKUJI_ACTION_ID;
 // UNIMPLEMENTED: project import `core.support.command_control` has unresolved symbol(s): MESSAGE_ONLY_ACTION_LABELS, get_settings, guard, guard_message (tests/test_command_control.py:23:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeKV {
     pub data: Value,
 }
 impl FakeKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -2007,7 +2012,7 @@ impl FakeKV {
         serde_json::Value::Object(vec![].into_iter().collect())
     }
     pub async fn load_all(&self) -> Value {
-        self.data
+        self.data.clone()
     }
     // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value, wait (tests/test_command_control.py:50:4)
     // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key, wait (tests/test_command_control.py:53:4)
@@ -2501,9 +2506,25 @@ impl CheckTest {
             .collect(),
         );
         let mut counter = RateCounter::new(|| 100.0);
-        let mut verdict = check(&s, "general:pay".to_string(), 1, 2, true, counter, None);
+        let mut verdict = check(
+            &s,
+            "general:pay".to_string(),
+            1,
+            2,
+            true,
+            Some(counter),
+            None,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        verdict = check(&s, "general:pay".to_string(), 1, 2, false, counter, None);
+        verdict = check(
+            &s,
+            "general:pay".to_string(),
+            1,
+            2,
+            false,
+            Some(counter),
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2675,7 +2696,15 @@ impl CheckTest {
             .collect(),
         );
         let mut counter = RateCounter::new(|| 0.0);
-        let mut verdict = check(&s, "general:pay".to_string(), 1, 2, false, counter, 0.0);
+        let mut verdict = check(
+            &s,
+            "general:pay".to_string(),
+            1,
+            2,
+            false,
+            Some(counter),
+            Some(0.0),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

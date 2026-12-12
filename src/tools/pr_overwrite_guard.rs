@@ -3914,7 +3914,7 @@ pub fn git(args: Vec<String>) -> String {
             ),
         );
     }
-    proc.stdout
+    proc.stdout.clone()
 }
 
 pub fn is_exempt(path: String) -> bool {
@@ -4241,7 +4241,7 @@ pub fn __py_main() -> i64 {
             ));
         }
         if !(reasons).is_empty() {
-            flagged.push(path);
+            flagged.push(path.clone());
             report.push(format!("### {}", path));
             report.extend(reasons.iter().cloned().map(|r| format!("- {}", r)));
             let mut by_sha: HashMap<String, Vec<String>> = defaultdict(list);
@@ -4250,7 +4250,7 @@ pub fn __py_main() -> i64 {
                     .get(&sha)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", sha)))
                     .clone()
-                    .push(content);
+                    .push(content.clone());
             }
             for (sha, lines) in by_sha.iter() {
                 report.push(format!(

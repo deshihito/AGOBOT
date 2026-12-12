@@ -1199,6 +1199,13 @@ impl std::fmt::Display for ContextOptions {
     }
 }
 impl ContextOptions {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            prompt: String::new(),
+            history: 0i64,
+            read_links: false,
+        }
+    }
     pub fn new(prompt: String, history: i64, read_links: bool) -> Self {
         Self {
             prompt,
@@ -1255,6 +1262,16 @@ impl std::fmt::Display for LinkResult {
     }
 }
 impl LinkResult {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            url: String::new(),
+            final_url: String::new(),
+            title: String::new(),
+            text: String::new(),
+            error: None,
+            truncated: false,
+        }
+    }
     pub fn new(
         url: String,
         final_url: String,
@@ -1303,6 +1320,14 @@ impl std::fmt::Display for ContextResult {
     }
 }
 impl ContextResult {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            text: String::new(),
+            links: Vec::new(),
+            history_count: 0i64,
+            reply_included: false,
+        }
+    }
     pub fn new(
         text: String,
         links: Vec<LinkResult>,
@@ -1387,7 +1412,7 @@ pub fn extract_urls(text: String) -> Vec<String> {
                 __v
             }
         } {
-            urls.push(url);
+            urls.push(url.clone());
         }
     }
     urls
@@ -1846,7 +1871,7 @@ pub async fn build_context(ctx: &Value, options: ContextOptions) -> ContextResul
         if options.read_links {
             for url in extract_urls(referenced.content || !("").is_empty()) {
                 if !urls.contains(&url) {
-                    urls.push(url);
+                    urls.push(url.clone());
                 }
             }
         }

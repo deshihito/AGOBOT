@@ -2,8 +2,8 @@
  "source": "core/game/hub/cog.py",
  "from": "python",
  "to": "rust",
- "total": 590,
- "full": 536,
+ "total": 654,
+ "full": 589,
  "partial": 17,
  "unsupported": [
   {
@@ -175,12 +175,6 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/game/hub/cog.py:580:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from ChessModeSelect is not supported in v1"
-  },
-  {
    "src": "core/game/hub/cog.py:592:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -211,16 +205,88 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/hub/cog.py:783:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/game/hub/cog.py:789:14",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .response is unsupported"
   },
   {
-   "src": "core/game/hub/cog.py:861:0",
+   "src": "core/game/hub/cog.py:789:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/cog.py:789:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `defer` has no rule"
+  },
+  {
+   "src": "core/game/hub/cog.py:791:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .guild_id is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:795:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ensure_loaded` has no rule"
+  },
+  {
+   "src": "core/game/hub/cog.py:797:23",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .guild_id is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:797:45",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:796:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `history_panel_specs` has no rule"
+  },
+  {
+   "src": "core/game/hub/cog.py:798:42",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:801:24",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .followup is unsupported"
+  },
+  {
+   "src": "core/game/hub/cog.py:801:24",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/hub/cog.py:801:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
+  },
+  {
+   "src": "core/game/hub/cog.py:802:8",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_message` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/hub/cog.py:804:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_game` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/hub/cog.py:109:21",

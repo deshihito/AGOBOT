@@ -2,8 +2,8 @@
  "source": "core/game/minesweeper/cog.py",
  "from": "python",
  "to": "rust",
- "total": 120,
- "full": 103,
+ "total": 130,
+ "full": 115,
  "partial": 4,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES"
-  },
-  {
-   "src": "core/game/minesweeper/cog.py:29:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/minesweeper/cog.py:30:0",
@@ -73,16 +67,10 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/minesweeper/cog.py:250:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/minesweeper/cog.py:259:0",
+   "src": "core/game/minesweeper/cog.py:254:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

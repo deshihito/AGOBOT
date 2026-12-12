@@ -1962,6 +1962,16 @@ impl std::fmt::Display for Fortune {
     }
 }
 impl Fortune {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            number: 0i64,
+            rank: String::new(),
+            waka: (String::new(), String::new()),
+            summary: String::new(),
+            items: Vec::new(),
+            format: String::new(),
+        }
+    }
     pub fn new(
         number: i64,
         rank: String,

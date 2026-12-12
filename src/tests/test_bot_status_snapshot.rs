@@ -3153,9 +3153,12 @@ impl CollectSnapshotTest {
         );
     }
     pub fn test_missing_member_count_counts_as_zero(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct NoCountGuild {}
         impl NoCountGuild {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             fn __classvar_member_count() -> () {
                 static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
                 DATA.get_or_init(|| ()).clone()

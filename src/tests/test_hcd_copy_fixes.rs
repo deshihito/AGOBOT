@@ -2525,9 +2525,17 @@ impl LanguageNoteTest {
         );
     }
     pub fn test_language_embed_shows_support_note(&mut self) {
-        // UNIMPLEMENTED: project import `cogs.support` has unresolved symbol(s): LocalizationCog (tests/test_hcd_copy_fixes.py:105:8)
-        let mut embed = LocalizationCog(()).language_embed("ja");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        use crate::core::support::localization::cog::LocalizationCog;
+        let mut embed = LocalizationCog::new(()).language_embed("ja".to_string(), None);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("対応状況").to_string()),
+            match &(embed.description) {
+                Some(__pyv_4) => __XlatePyVal::Str((__pyv_4).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

@@ -1662,8 +1662,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct PlaylistsMixin {}
 impl PlaylistsMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn _playlist_library_impl(&self, r: Responder) {
         let mut embed = __XlateEmbed::new(
             Some(format!("{} ライブラリ", BOOK)),

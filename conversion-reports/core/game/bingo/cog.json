@@ -2,9 +2,9 @@
  "source": "core/game/bingo/cog.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 34,
- "partial": 5,
+ "total": 68,
+ "full": 47,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/bingo/cog.py:19:0",
@@ -40,7 +40,7 @@
    "src": "core/game/bingo/cog.py:26:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete, board_image_panel"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete, board_image_panel"
   },
   {
    "src": "core/game/bingo/cog.py:40:0",
@@ -73,16 +73,28 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/bingo/cog.py:99:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/bingo/cog.py:198:0",
+   "src": "core/game/bingo/cog.py:104:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/bingo/cog.py:119:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, lobby_msg"
+  },
+  {
+   "src": "core/game/bingo/cog.py:148:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_draw_once` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/bingo/cog.py:177:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_draw_loop` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -115,6 +127,12 @@
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/game/bingo/cog.py:102:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

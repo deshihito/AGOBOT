@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3189,
- "full": 2910,
- "partial": 111,
+ "total": 3358,
+ "full": 3073,
+ "partial": 113,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/luna_ai.py:44:0",
@@ -34,7 +34,7 @@
    "src": "core/support/server_assist/features/luna_ai.py:53:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:223:4",
@@ -973,10 +973,28 @@
    "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1920:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:1927:26",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextInput keyword 'default' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1931:29",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextInput keyword 'default' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1937:26",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextInput keyword 'default' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:1945:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1965:4",
@@ -985,10 +1003,10 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:1973:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:1977:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1990:4",
@@ -1003,10 +1021,16 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/luna_ai.py:2026:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AssistFeatureView is not supported in v1"
+   "src": "core/support/server_assist/features/luna_ai.py:2040:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:2046:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `reopen` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/luna_ai.py:1353:0",
@@ -1479,10 +1503,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/server_assist/features/luna_ai.py:1942:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/support/server_assist/features/luna_ai.py:2010:18",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/luna_ai.py:2029:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

@@ -848,7 +848,7 @@ pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value
         if old.contains(&i) && (content.is_string()) && __len(&content) > cap {
             m = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         }
-        out.push(m);
+        out.push(m.clone());
     }
     out
 }

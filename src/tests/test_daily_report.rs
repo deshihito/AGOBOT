@@ -107,6 +107,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -3128,7 +3136,29 @@ impl ReportLinesTest {
     }
 }
 
-// UNIMPLEMENTED: class _FakeUser: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_daily_report.py:95:0)
+#[derive(Clone, Debug)]
+pub struct _FakeUser {
+    pub id: i64,
+    pub forbidden: bool,
+    pub sent: Vec<String>,
+}
+impl _FakeUser {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            forbidden: false,
+            sent: Vec::new(),
+        }
+    }
+    pub fn new(user_id: i64, forbidden: bool) -> Self {
+        Self {
+            id: user_id,
+            forbidden,
+            sent: vec![],
+        }
+    }
+    // UNIMPLEMENTED: function `send` has unannotated parameter(s): text (tests/test_daily_report.py:101:4)
+}
 
 #[derive(Debug)]
 pub struct _FakeBot {
@@ -3216,9 +3246,22 @@ impl SendTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("777 AGO").to_string()),
+            __XlatePyVal::Str((__xlate_index(&user1.sent, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (user2.sent)
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         sent = __xlate_block_on(cog.send_due_reports(__data_T_2100()));
         todo!(
@@ -3227,8 +3270,8 @@ impl SendTest {
         __td_3.exit();
     }
     pub fn test_forbidden_dm_skipped_quietly_and_marked(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
         let mut user = _FakeUser::new(1, true);
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
         store.set_opt_in("1", true);
@@ -3239,11 +3282,11 @@ impl SendTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_4.exit();
+        __td_6.exit();
     }
     pub fn test_before_send_hour_nothing_sent(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_7.name();
         let mut user = _FakeUser::new(1, false);
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
         store.set_opt_in("1", true);
@@ -3251,10 +3294,18 @@ impl SendTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (user.sent)
+                    .iter()
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        __td_5.exit();
+        __td_7.exit();
     }
 }
 

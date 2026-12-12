@@ -2,8 +2,8 @@
  "source": "core/game/highlow/cog.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 19,
+ "total": 46,
+ "full": 31,
  "partial": 3,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_card_hand"
-  },
-  {
-   "src": "core/game/highlow/cog.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/highlow/cog.py:20:0",
@@ -73,16 +67,16 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/highlow/cog.py:188:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/highlow/cog.py:216:0",
+   "src": "core/game/highlow/cog.py:192:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `finish_panel` has unannotated parameter(s): interaction, prev"
+  },
+  {
+   "src": "core/game/highlow/cog.py:205:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

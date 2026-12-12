@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/customreplies.py",
  "from": "python",
  "to": "rust",
- "total": 602,
- "full": 553,
- "partial": 25,
+ "total": 933,
+ "full": 872,
+ "partial": 31,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/customreplies.py:10:0",
@@ -22,7 +22,7 @@
    "src": "core/support/server_assist/features/customreplies.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:49:35",
@@ -85,22 +85,40 @@
    "reason": "except handler for unmodeled exception `discord.Forbidden` is unsupported (inheritance hierarchy cannot be verified statically)"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:240:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
+   "src": "core/support/server_assist/features/customreplies.py:255:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:269:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:263:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.RoleSelect keyword 'default_values' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:281:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:308:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.RoleSelect is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.RoleSelect keyword 'default_values' type is not provable"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:325:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/customreplies.py:347:4",
@@ -133,22 +151,40 @@
    "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:445:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/server_assist/features/customreplies.py:458:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:481:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
+   "src": "core/support/server_assist/features/customreplies.py:488:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/customreplies.py:557:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AssistFeatureView is not supported in v1"
+   "src": "core/support/server_assist/features/customreplies.py:495:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:502:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:570:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:582:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `reopen` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -247,6 +283,42 @@
    "node": "Call",
    "rule": "py-getattr",
    "reason": "hasattr on Value modelled as object key presence"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:243:18",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:245:22",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:558:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:577:15",
+   "node": "Call",
+   "rule": "py-builtin-next",
+   "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:590:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/server_assist/features/customreplies.py:597:57",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a dynamic Value (array/string only)"
   }
  ],
  "llm_filled": 0,

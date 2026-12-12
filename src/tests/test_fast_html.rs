@@ -2654,9 +2654,12 @@ impl AttachmentTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _PinnedKey {}
 impl _PinnedKey {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn setUp(&self) {
         self._env = todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)");
         self._env.start();

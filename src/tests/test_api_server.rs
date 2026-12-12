@@ -1981,13 +1981,16 @@ impl _FakeCursor {
         todo!("UNIMPLEMENTED: method `execute` has unannotated parameter `statement`")
     }
     pub fn fetchall(&mut self) -> Vec<Value> {
-        self.rows
+        self.rows.clone()
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakeConnection {}
 impl _FakeConnection {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     fn __classvar_last_statement() -> () {
         static DATA: std::sync::OnceLock<()> = std::sync::OnceLock::new();
         DATA.get_or_init(|| ()).clone()
@@ -2006,11 +2009,14 @@ impl _FakeConnection {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakePool {
     pub opened: bool,
 }
 impl _FakePool {
+    pub fn __xlate_placeholder() -> Self {
+        Self { opened: false }
+    }
     pub fn new(_kwargs: HashMap<String, Value>) -> Self {
         Self { opened: false }
     }

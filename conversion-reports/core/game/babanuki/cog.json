@@ -2,9 +2,9 @@
  "source": "core/game/babanuki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 171,
- "full": 140,
- "partial": 8,
+ "total": 297,
+ "full": 246,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/babanuki/cog.py:20:0",
@@ -22,7 +22,7 @@
    "src": "core/game/babanuki/cog.py:23:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/babanuki/cog.py:26:0",
@@ -133,16 +133,106 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/babanuki/cog.py:237:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/babanuki/cog.py:469:0",
+   "src": "core/game/babanuki/cog.py:242:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:267:47",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:270:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:282:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:286:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play_turn` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:310:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `idle_turn` has unannotated parameter(s): channel, uid, rng"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:327:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_draw` has unannotated parameter(s): channel, uid, rng"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:343:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_pick` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:362:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_hand` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:374:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:402:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:405:59",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:405:59",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `items` has no rule"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:412:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:419:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:428:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:456:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -190,6 +280,24 @@
   },
   {
    "src": "core/game/babanuki/cog.py:161:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:401:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:405:21",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/babanuki/cog.py:418:8",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

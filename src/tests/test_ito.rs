@@ -2733,7 +2733,7 @@ impl ItoSessionTest {
         let mut s = ItoSession::new(
             vec![1, 2, 3, 4],
             vec!["強い武器".to_string()],
-            __XlateRandom::new_seeded(7),
+            Some(__XlateRandom::new_seeded(7)),
         );
         s.next_round();
         __xlate_assert_eq(
@@ -2771,7 +2771,7 @@ impl ItoSessionTest {
         let mut s = ItoSession::new(
             vec![1, 2, 3],
             vec!["強い武器".to_string()],
-            __XlateRandom::new_seeded(3),
+            Some(__XlateRandom::new_seeded(3)),
         );
         s.next_round();
         let mut order = {
@@ -2812,7 +2812,7 @@ impl ItoSessionTest {
         let mut s = ItoSession::new(
             vec![1, 2, 3],
             vec!["強い武器".to_string()],
-            __XlateRandom::new_seeded(3),
+            Some(__XlateRandom::new_seeded(3)),
         );
         s.next_round();
         let mut order = {

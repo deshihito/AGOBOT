@@ -2,9 +2,9 @@
  "source": "core/support/log_viewer/cog.py",
  "from": "python",
  "to": "rust",
- "total": 20,
- "full": 8,
- "partial": 6,
+ "total": 186,
+ "full": 156,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/support/log_viewer/cog.py:4:0",
@@ -25,22 +25,112 @@
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "core/support/log_viewer/cog.py:15:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `is_log_allowed` has unannotated parameter(s): ctx"
+   "src": "core/support/log_viewer/cog.py:19:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
   },
   {
-   "src": "core/support/log_viewer/cog.py:22:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/log_viewer/cog.py:28:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.check(is_log_allowed)` is unsupported by default"
   },
   {
-   "src": "core/support/log_viewer/cog.py:156:0",
+   "src": "core/support/log_viewer/cog.py:37:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:39:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:48:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:52:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:60:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:74:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:78:26",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:89:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:89:19",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:108:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:112:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:117:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:117:33",
+   "node": "Call",
+   "rule": null,
+   "reason": "module function `discord.File` has no rule"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:121:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:128:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@logs.error` is unsupported by default"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:128:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `logs_error` has unannotated parameter(s): error"
   }
  ],
  "partial_notes": [
@@ -79,6 +169,24 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:68:29",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:83:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/log_viewer/cog.py:83:20",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "strftime supports %Y %m %d %H %M %S %f %z %%"
   }
  ],
  "llm_filled": 0,

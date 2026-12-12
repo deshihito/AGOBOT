@@ -846,11 +846,12 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 pub use crate::core::game::hub::game_v2::lobby_msg_full;
 pub use crate::core::game::hub::game_v2::lobby_msg_not_enough;
 pub use crate::core::game::hub::game_v2::text_panel;
+pub use crate::core::game::hub::game_v2::GamePanelView;
 pub use crate::core::game::hub::game_v2::LOBBY_MSG_ALREADY_JOINED;
 pub use crate::core::game::hub::game_v2::LOBBY_MSG_ALREADY_STARTED;
 pub use crate::core::game::hub::game_v2::LOBBY_MSG_HOST_CANNOT_LEAVE;
 pub use crate::core::game::hub::game_v2::LOBBY_MSG_NOT_HOST;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, refresh_panel (core/game/jinrou/views.py:23:0)
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): refresh_panel (core/game/jinrou/views.py:23:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

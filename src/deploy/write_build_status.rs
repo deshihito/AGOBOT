@@ -4194,7 +4194,7 @@ pub fn _git(repo: String, args: Vec<String>) -> String {
             }),
         );
     }
-    result.stdout
+    result.stdout.clone()
 }
 
 pub fn collect_prs(repo: String, head: String, base: String) -> Vec<Value> {

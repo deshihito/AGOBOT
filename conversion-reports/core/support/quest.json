@@ -2,8 +2,8 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 923,
- "full": 803,
+ "total": 912,
+ "full": 799,
  "partial": 26,
  "unsupported": [
   {
@@ -331,18 +331,6 @@
    "reason": "function `get_quest_settings` has unannotated parameter(s): store"
   },
   {
-   "src": "core/support/quest.py:400:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `TextDisplay` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:401:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `TextDisplay` has no rule"
-  },
-  {
    "src": "core/support/quest.py:403:16",
    "node": "MethodCall",
    "rule": null,
@@ -367,40 +355,10 @@
    "reason": "method `escape_markdown` has no rule"
   },
   {
-   "src": "core/support/quest.py:412:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `TextDisplay` has no rule"
-  },
-  {
    "src": "core/support/quest.py:415:52",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MediaGalleryItem` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:415:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MediaGallery` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:418:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Separator` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:420:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ActionRow` has no rule"
-  },
-  {
-   "src": "core/support/quest.py:425:8",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
+   "reason": "discord.ui.MediaGalleryItem argument types are not provable"
   },
   {
    "src": "core/support/quest.py:428:0",

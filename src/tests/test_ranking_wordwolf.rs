@@ -1,7 +1,5 @@
 //! ワードウルフの勝った側がランキングに記録されるかのテスト。
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -96,14 +94,6 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
-}
-fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
-    let len = xs.len() as i64;
-    let i = if idx < 0 { len + idx } else { idx };
-    if i < 0 || i >= len {
-        __xlate_raise("IndexError", "list index out of range".to_string());
-    }
-    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -237,69 +227,6 @@ impl __XlateLogger {
     }
     fn exception(&self, msg: impl AsRef<str>) {
         self.emit(40, msg);
-    }
-}
-#[derive(Clone, Debug, PartialEq)]
-struct __XlateNamespace {
-    attrs: Vec<(String, serde_json::Value)>,
-}
-impl __XlateNamespace {
-    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
-        Self { attrs }
-    }
-    fn get_attr(&self, name: &str) -> serde_json::Value {
-        match self.attrs.iter().find(|(k, _)| k == name) {
-            Some((_, v)) => v.clone(),
-            None => __xlate_raise(
-                "AttributeError",
-                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
-            ),
-        }
-    }
-    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
-        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
-            e.1 = value;
-        } else {
-            self.attrs.push((name.to_string(), value));
-        }
-    }
-    fn py_repr(&self) -> String {
-        fn val_repr(v: &serde_json::Value) -> String {
-            match v {
-                serde_json::Value::Null => "None".to_string(),
-                serde_json::Value::Bool(b) => {
-                    if *b {
-                        "True".to_string()
-                    } else {
-                        "False".to_string()
-                    }
-                }
-                serde_json::Value::String(s) => format!("'{}'", s),
-                serde_json::Value::Array(a) => format!(
-                    "[{}]",
-                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
-                ),
-                serde_json::Value::Object(o) => format!(
-                    "{{{}}}",
-                    o.iter()
-                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                ),
-                other => other.to_string(),
-            }
-        }
-        let parts: Vec<String> = self
-            .attrs
-            .iter()
-            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
-            .collect();
-        format!("namespace({})", parts.join(", "))
-    }
-}
-impl std::fmt::Display for __XlateNamespace {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.py_repr())
     }
 }
 
@@ -2024,156 +1951,6 @@ pub use crate::tests::game_fakes::FakeMember;
 
 // project import `core.game.hub` resolved via crate::
 
-pub struct WordWolfRankingTest {
-    pub __base: __XlateTestCase,
-    pub saved: Option<Value>,
-    pub guild: FakeGuild,
-    pub channel: FakeChannel,
-    pub members: Vec<FakeMember>,
-    pub cog: Option<Value>,
-}
-impl WordWolfRankingTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            saved: None,
-            guild: crate::tests::game_fakes::FakeGuild::new(0i64),
-            channel: crate::tests::game_fakes::FakeChannel::new(
-                serde_json::Value::Null,
-                serde_json::Value::Null,
-                String::new(),
-            ),
-            members: Vec::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncSetUp()).await;
-                            });
-                        }),
-                        "asyncTearDown" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.asyncTearDown()).await;
-                            });
-                        }),
-                        "test_villagers_all_win" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_villagers_all_win()).await;
-                            });
-                        }),
-                        "test_wolf_wins_alone" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_wolf_wins_alone()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "asyncSetUp" => {
-                            __xlate_catch_future(async {
-                                (self.asyncSetUp()).await;
-                            })
-                            .await
-                        }
-                        "asyncTearDown" => {
-                            __xlate_catch_future(async {
-                                (self.asyncTearDown()).await;
-                            })
-                            .await
-                        }
-                        "test_villagers_all_win" => {
-                            __xlate_catch_future(async {
-                                (self.test_villagers_all_win()).await;
-                            })
-                            .await
-                        }
-                        "test_wolf_wins_alone" => {
-                            __xlate_catch_future(async {
-                                (self.test_wolf_wins_alone()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn asyncSetUp(&mut self) {
-        self.saved = Some(serde_json::to_value(&(party_ranking._shared)).unwrap());
-        party_ranking._shared = crate::core::game::hub::party_ranking::PartyRanking::new((), 5.0);
-        self.guild = FakeGuild::new(7);
-        self.channel = FakeChannel::new(230, self.guild, "game".to_string());
-        self.members = {
-            let __t = ((1, 2, 3));
-            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
-        }
-        .map(|i| FakeMember::new(i, self.guild, ()))
-        .collect::<Vec<_>>();
-        self.cog = Some(
-            serde_json::to_value(&(wordwolf.CustomWordWolf(__XlateNamespace::new(vec![]))))
-                .unwrap(),
-        );
-        self.cog.players = self.members.iter().cloned().collect::<Vec<_>>();
-        self.cog.wolf = __xlate_index(&self.members, 2 as i64);
-    }
-    pub async fn asyncTearDown(&mut self) {
-        party_ranking._shared = self.saved;
-    }
-    pub async fn test_villagers_all_win(&mut self) {
-        (self.cog.end_game(self.channel, "villager_win")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub async fn test_wolf_wins_alone(&mut self) {
-        (self.cog.end_game(self.channel, "wolf_win")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool(
-                (crate::core::game::hub::party_ranking::is_ranked("wordwolf".to_string())),
-            ),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class WordWolfRankingTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_ranking_wordwolf.py:9:0)
 
 fn main() {}

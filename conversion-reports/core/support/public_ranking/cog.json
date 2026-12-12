@@ -2,8 +2,8 @@
  "source": "core/support/public_ranking/cog.py",
  "from": "python",
  "to": "rust",
- "total": 14,
- "full": 8,
+ "total": 62,
+ "full": 48,
  "partial": 3,
  "unsupported": [
   {
@@ -13,16 +13,64 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/support/public_ranking/cog.py:23:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/public_ranking/cog.py:29:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `start` has no rule"
   },
   {
-   "src": "core/support/public_ranking/cog.py:80:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/support/public_ranking/cog.py:30:29",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:33:8",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:35:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `cancel` has no rule"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:39:8",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:55:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@tasks.loop(hours=1)` is unsupported by default"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:56:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:68:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:76:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@publish_loop.before_loop` is unsupported by default"
+  },
+  {
+   "src": "core/support/public_ranking/cog.py:77:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .wait_until_ready() is unsupported"
   }
  ],
  "partial_notes": [

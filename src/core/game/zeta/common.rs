@@ -331,6 +331,7 @@ pub use crate::core::support::panel_v2::as_panel_v2;
 
 pub const OWNER_ONLY_MSG: &str = "この画面を開いたユーザーだけ操作できます。";
 
+#[derive(Clone)]
 pub struct BotPersona {
     pub name: String,
     pub persona: String,
@@ -339,6 +340,15 @@ pub struct BotPersona {
     pub icon_url: String,
 }
 impl BotPersona {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            persona: String::new(),
+            situation: String::new(),
+            first_message: String::new(),
+            icon_url: String::new(),
+        }
+    }
     pub fn new(
         name: String,
         persona: String,

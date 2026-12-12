@@ -2375,7 +2375,7 @@ impl RenderMemeTest {
     pub fn test_returns_png_and_draws_text(&mut self) {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let mut data = crate::core::general::meme::render_meme_png(
-            base,
+            Some(base),
             "上テキスト".to_string(),
             "下テキスト".to_string(),
             self.font_path,
@@ -2405,8 +2405,12 @@ impl RenderMemeTest {
             let __t = ((("上だけ", ""), ("", "下だけ")));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            let mut data =
-                crate::core::general::meme::render_meme_png(base, top, bottom, self.font_path);
+            let mut data = crate::core::general::meme::render_meme_png(
+                Some(base),
+                top,
+                bottom,
+                self.font_path,
+            );
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2414,7 +2418,7 @@ impl RenderMemeTest {
         let mut base = _image_bytes((800, 600), (70, 130, 200));
         let __ut_res_0 = __xlate_catch(|| {
             crate::core::general::meme::render_meme_png(
-                base,
+                Some(base),
                 "".to_string(),
                 "".to_string(),
                 self.font_path,
@@ -2429,7 +2433,12 @@ impl RenderMemeTest {
             None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            crate::core::general::meme::render_meme_png(base, "  ".to_string(), (), self.font_path);
+            crate::core::general::meme::render_meme_png(
+                Some(base),
+                "  ".to_string(),
+                (),
+                self.font_path,
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2443,9 +2452,9 @@ impl RenderMemeTest {
     pub fn test_invalid_image_raises(&mut self) {
         let __ut_res_2 = __xlate_catch(|| {
             crate::core::general::meme::render_meme_png(
-                vec![
+                Some(vec![
                     110u8, 111u8, 116u8, 32u8, 97u8, 110u8, 32u8, 105u8, 109u8, 97u8, 103u8, 101u8,
-                ],
+                ]),
                 "上".to_string(),
                 "".to_string(),
                 self.font_path,
@@ -2479,7 +2488,7 @@ impl RenderMemeTest {
     pub fn test_large_image_is_scaled_down(&mut self) {
         let mut base = _image_bytes((2400, 1800), (70, 130, 200));
         let mut data = crate::core::general::meme::render_meme_png(
-            base,
+            Some(base),
             "大きい画像".to_string(),
             "縮小される".to_string(),
             self.font_path,
@@ -2494,7 +2503,7 @@ impl RenderMemeTest {
     pub fn test_small_image_is_upscaled_at_most_double(&mut self) {
         let mut base = _image_bytes((100, 80), (70, 130, 200));
         let mut data = crate::core::general::meme::render_meme_png(
-            base,
+            Some(base),
             "小さい".to_string(),
             "".to_string(),
             self.font_path,
@@ -2509,7 +2518,7 @@ impl RenderMemeTest {
         let mut long_top = ("これはとても長いテキストです").repeat((20).max(0) as usize);
         let mut long_bottom = ("abcdefghijklmnopqrstuvwxyz").repeat((20).max(0) as usize);
         let mut data = crate::core::general::meme::render_meme_png(
-            base,
+            Some(base),
             long_top,
             long_bottom,
             self.font_path,
@@ -2524,7 +2533,9 @@ impl RenderMemeTest {
     }
     pub fn test_text_is_truncated_to_limit(&mut self) {
         let mut cleaned = __xlate_slice_str(
-            &crate::core::general::miq::miq::_miq_clean_text(("あ").repeat((300).max(0) as usize)),
+            &crate::core::general::miq::miq::_miq_clean_text(Some(
+                ("あ").repeat((300).max(0) as usize),
+            )),
             None,
             Some(crate::core::general::meme::MEME_MAX_TEXT as i64),
             None,
@@ -2537,7 +2548,7 @@ impl RenderMemeTest {
             None,
         );
         let mut data = crate::core::general::meme::render_meme_png(
-            _image_bytes((800, 600), (70, 130, 200)),
+            Some(_image_bytes((800, 600), (70, 130, 200))),
             ("あ").repeat((300).max(0) as usize),
             "".to_string(),
             self.font_path,
@@ -2552,7 +2563,7 @@ impl RenderMemeTest {
         let mut buf = __XlateBytesIO::new(Vec::new());
         frame1.save(buf, "GIF");
         let mut data = crate::core::general::meme::render_meme_png(
-            buf.getvalue(),
+            Some(buf.getvalue()),
             "GIF".to_string(),
             "".to_string(),
             self.font_path,

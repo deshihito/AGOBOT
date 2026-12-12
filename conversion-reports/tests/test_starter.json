@@ -2,8 +2,8 @@
  "source": "tests/test_starter.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 171,
+ "total": 234,
+ "full": 173,
  "partial": 26,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `_change_balance` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "tests/test_starter.py:63:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
   },
   {
    "src": "tests/test_starter.py:65:4",

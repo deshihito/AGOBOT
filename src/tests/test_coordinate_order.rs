@@ -3031,13 +3031,16 @@ impl ShogiModalOrderTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub async fn test_first_digit_is_x_second_is_y(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.shogi.cog` has unresolved symbol(s): Shogi (tests/test_coordinate_order.py:119:8)
-        #[derive(Debug)]
+        use crate::core::game::shogi::cog::Shogi;
+        #[derive(Clone, Debug)]
         pub struct StubGame {}
         impl StubGame {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `legal_destinations` has unannotated parameter(s): r, c (tests/test_coordinate_order.py:122:12)
         }
-        let mut cog = Shogi(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+        let mut cog = Shogi::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
         cog._update_board_msg = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut session = __XlateNamespace::new(vec![
             (

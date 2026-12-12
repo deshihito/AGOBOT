@@ -2,8 +2,8 @@
  "source": "core/game/insider/cog.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 18,
+ "total": 62,
+ "full": 50,
  "partial": 3,
  "unsupported": [
   {
@@ -19,28 +19,46 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/insider/cog.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/insider/cog.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/insider/cog.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/insider/cog.py:224:0",
+   "src": "core/game/insider/cog.py:37:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/insider/cog.py:47:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/insider/cog.py:90:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/insider/cog.py:124:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_question_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/insider/cog.py:179:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_guess` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/insider/cog.py:186:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_vote_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/insider/cog.py:207:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_finish` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [

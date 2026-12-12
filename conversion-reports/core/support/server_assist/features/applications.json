@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/applications.py",
  "from": "python",
  "to": "rust",
- "total": 326,
- "full": 280,
- "partial": 20,
+ "total": 359,
+ "full": 310,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/applications.py:10:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/applications.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/applications.py:16:0",
@@ -67,12 +67,6 @@
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:72:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/support/server_assist/features/applications.py:72:28",
    "node": "MethodCall",
    "rule": null,
@@ -97,10 +91,22 @@
    "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/applications.py:140:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/applications.py:150:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `accept` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:155:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `hold` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:160:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `deny` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/applications.py:194:4",
@@ -229,6 +235,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/support/server_assist/features/applications.py:145:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

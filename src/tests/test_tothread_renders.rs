@@ -3134,7 +3134,7 @@ impl _ThreadRecorder {
     }
     pub fn __call__(&mut self, args: Vec<Value>, kwargs: HashMap<String, Value>) -> Option<Value> {
         self.threads.push(threading.current_thread());
-        self.result
+        self.result.clone()
     }
     pub fn assert_called_once_off_main<__T0>(&mut self, __arg0: __T0) {
         todo!(

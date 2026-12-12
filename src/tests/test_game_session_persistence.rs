@@ -2551,17 +2551,17 @@ impl StoreTestCase {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.tmp = __XlateTempDir::new(None, None, None, false, true);
-        self.store_path = std::path::PathBuf::from(self.tmp.name()).join("game_restore.json");
-        game_restore.reset_store(self.store_path);
+        __this.tmp = __XlateTempDir::new(None, None, None, false, true);
+        __this.store_path = std::path::PathBuf::from(__this.tmp.name()).join("game_restore.json");
+        game_restore.reset_store(__this.store_path);
     }
     pub fn tearDown(&mut self) {
-        game_restore.reset_store(std::path::PathBuf::from(self.tmp.name()).join("unused.json"));
-        self.tmp.cleanup();
+        game_restore.reset_store(std::path::PathBuf::from(__this.tmp.name()).join("unused.json"));
+        __this.tmp.cleanup();
     }
     pub fn reload_store_from_file(&mut self) {
         crate::core::game::hub::game_restore::flush_store();
-        game_restore.reset_store(self.store_path);
+        game_restore.reset_store(__this.store_path);
     }
     pub async fn wait_until<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `wait_until` has unannotated parameter `predicate`")

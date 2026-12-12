@@ -1339,8 +1339,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct SearchMixin {}
 impl SearchMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: class-level statements other than methods are not supported in v1 (core/vc/music/search.py:43:4)
     // UNIMPLEMENTED: return type of `_search_impl` cannot be determined uniquely from its return statements (core/vc/music/search.py:108:4)
     // UNIMPLEMENTED: return type of `_panel_impl` cannot be determined uniquely from its return statements (core/vc/music/search.py:170:4)

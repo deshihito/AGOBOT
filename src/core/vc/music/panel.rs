@@ -2119,8 +2119,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct PanelMixin {}
 impl PanelMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_delete_superseded_panel` has unannotated parameter(s): message (core/vc/music/panel.py:43:4)
     pub async fn update_panel(&self, guild_id: i64) {
         let mut state = self.get_state(guild_id);

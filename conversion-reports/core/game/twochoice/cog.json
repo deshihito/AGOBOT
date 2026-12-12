@@ -2,9 +2,9 @@
  "source": "core/game/twochoice/cog.py",
  "from": "python",
  "to": "rust",
- "total": 21,
- "full": 10,
- "partial": 3,
+ "total": 35,
+ "full": 24,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/twochoice/cog.py:12:0",
@@ -25,12 +25,6 @@
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_bars, render_cached"
   },
   {
-   "src": "core/game/twochoice/cog.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
    "src": "core/game/twochoice/cog.py:18:0",
    "node": "Import",
    "rule": "project-import",
@@ -43,16 +37,16 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/twochoice/cog.py:54:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/twochoice/cog.py:118:0",
+   "src": "core/game/twochoice/cog.py:59:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/twochoice/cog.py:71:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_session` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -73,6 +67,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `random` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/twochoice/cog.py:57:22",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

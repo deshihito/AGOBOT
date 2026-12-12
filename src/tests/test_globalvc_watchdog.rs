@@ -2048,9 +2048,9 @@ impl IntervalDecisionTest {
     pub fn test_no_rooms_is_idle(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(
+                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(Some(
                     serde_json::Value::Object(vec![].into_iter().collect()),
-                )),
+                ))),
             ),
             __XlatePyVal::Float(
                 (crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_IDLE_SECONDS),
@@ -2062,10 +2062,9 @@ impl IntervalDecisionTest {
     pub fn test_room_without_clients_is_idle(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(HashMap::from([(
-                    "room".to_string(),
-                    vec![],
-                )]))),
+                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(Some(
+                    HashMap::from([("room".to_string(), vec![])]),
+                ))),
             ),
             __XlatePyVal::Float(
                 (crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_IDLE_SECONDS),
@@ -2077,10 +2076,9 @@ impl IntervalDecisionTest {
     pub fn test_room_with_client_is_active(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Float(
-                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(HashMap::from([(
-                    "room".to_string(),
-                    vec![__XlateObject::new()],
-                )]))),
+                (crate::core::vc::globalvc::rooms::_watchdog_interval_seconds(Some(
+                    HashMap::from([("room".to_string(), vec![__XlateObject::new()])]),
+                ))),
             ),
             __XlatePyVal::Float((crate::core::vc::globalvc::common::PLAYBACK_WATCHDOG_SECONDS)),
             self.__base.long_message,

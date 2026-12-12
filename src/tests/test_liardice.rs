@@ -2605,63 +2605,63 @@ impl RaiseRuleTest {
     }
     pub fn test_same_face_needs_more(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((3, 4), (4, 4)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 4)), (4, 4)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 4)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 4)), (3, 4)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise((3, 4), (2, 4)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 4)), (2, 4)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_higher_face_same_count(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 5)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 4)), (3, 5)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise((3, 4), (3, 3)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 4)), (3, 3)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_switch_to_ones_needs_half_round_up(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((5, 4), (3, 1)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((5, 4)), (3, 1)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise((5, 4), (2, 1)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((5, 4)), (2, 1)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((4, 4), (2, 1)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((4, 4)), (2, 1)))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_leave_ones_needs_double_plus_one(&mut self) {
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((3, 1), (7, 2)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 1)), (7, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((is_legal_raise((3, 1), (6, 2)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 1)), (6, 2)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((is_legal_raise((3, 1), (4, 1)))),
+            __XlatePyVal::Bool((is_legal_raise(Some((3, 1)), (4, 1)))),
             self.__base.long_message,
             None,
         );

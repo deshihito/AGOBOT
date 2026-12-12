@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 479,
- "full": 410,
+ "full": 412,
  "partial": 17,
  "unsupported": [
   {
@@ -131,18 +131,6 @@
    "node": "Function",
    "rule": "py-class-data",
    "reason": "method `send` has unannotated parameter `content`"
-  },
-  {
-   "src": "tests/test_bingo.py:116:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.bingo.cog` has unresolved symbol(s): Bingo"
-  },
-  {
-   "src": "tests/test_bingo.py:121:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Bingo` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bingo.py:121:20",

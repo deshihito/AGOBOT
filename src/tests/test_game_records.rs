@@ -2621,7 +2621,9 @@ impl CogConnectionTest {
         self.tmp.cleanup();
     }
     pub fn test_flash_record_line(&mut self) {
-        let mut cog = flash_module.FlashMentalArithmetic(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::game::flash::cog::FlashMentalArithmetic::new(
+            __XlateNamespace::new(vec![]),
+        );
         let mut line = cog._record_line(42, 5, 1.0, 1, true);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2632,7 +2634,7 @@ impl CogConnectionTest {
         );
     }
     pub async fn test_guess_play_records_stats(&mut self) {
-        let mut cog = guess_module.Guess(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::game::guess::cog::Guess::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: function `fake_profile` has unannotated parameter(s): user_id (tests/test_game_records.py:105:8)
         // UNIMPLEMENTED: function `fake_apply` has unannotated parameter(s): user_id, delta, won (tests/test_game_records.py:108:8)
         cog._get_profile = fake_profile;

@@ -3625,7 +3625,7 @@ impl MetricsTest {
         hist[8 as usize] = 1;
         __xlate_assert_eq(
             __XlatePyVal::List(
-                (crate::core::support::person_analysis::metrics::peak_hours(hist, 3))
+                (crate::core::support::person_analysis::metrics::peak_hours(Some(hist), 3))
                     .iter()
                     .map(|__pyv_16| __XlatePyVal::Int((*(__pyv_16)) as i128))
                     .collect(),
@@ -3641,7 +3641,7 @@ impl MetricsTest {
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (crate::core::support::person_analysis::metrics::peak_hours(
-                    {
+                    Some({
                         let __seq = (vec![0]);
                         let __n = (24).max(0) as usize;
                         __seq
@@ -3650,7 +3650,7 @@ impl MetricsTest {
                             .cycle()
                             .take(__seq.len() * __n)
                             .collect::<Vec<_>>()
-                    },
+                    }),
                     3,
                 ))
                 .iter()
@@ -3760,7 +3760,7 @@ impl RenderTest {
         );
         let mut png = crate::core::support::person_analysis::render::render_person_card_png(
             card,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
@@ -3779,7 +3779,7 @@ impl RenderTest {
         let mut card = crate::core::support::person_analysis::render::PersonCard::new();
         let mut png = crate::core::support::person_analysis::render::render_person_card_png(
             card,
-            serde_json::Value::Object(vec![].into_iter().collect()),
+            Some(serde_json::Value::Object(vec![].into_iter().collect())),
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),

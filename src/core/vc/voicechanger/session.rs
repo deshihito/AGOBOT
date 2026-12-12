@@ -161,8 +161,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_voicechanger")))
 }
 
+#[derive(Clone)]
 pub struct SessionMixin {}
 impl SessionMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_changer_impl` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:26:4)
     // UNIMPLEMENTED: return type of `_resolve_buffer` cannot be determined uniquely from its return statements (core/vc/voicechanger/session.py:60:4)
     // UNIMPLEMENTED: function `_apply` has unannotated parameter(s): session, pitch, buffer_ms, max_ms (core/vc/voicechanger/session.py:71:4)

@@ -2,8 +2,8 @@
  "source": "core/support/ngword/cog.py",
  "from": "python",
  "to": "rust",
- "total": 176,
- "full": 159,
+ "total": 194,
+ "full": 174,
  "partial": 6,
  "unsupported": [
   {
@@ -16,7 +16,7 @@
    "src": "core/support/ngword/cog.py:14:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/support/ngword/cog.py:16:0",
@@ -55,16 +55,34 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/support/ngword/cog.py:118:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/ngword/cog.py:227:0",
+   "src": "core/support/ngword/cog.py:123:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/ngword/cog.py:156:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/support/ngword/cog.py:180:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/support/ngword/cog.py:198:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/support/ngword/cog.py:221:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   },
   {
    "src": "core/support/ngword/cog.py:44:9",

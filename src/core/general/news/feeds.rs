@@ -818,6 +818,14 @@ impl std::fmt::Display for NewsItem {
     }
 }
 impl NewsItem {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            feed_key: String::new(),
+            title: String::new(),
+            link: String::new(),
+            published: None,
+        }
+    }
     pub fn new(
         feed_key: String,
         title: String,

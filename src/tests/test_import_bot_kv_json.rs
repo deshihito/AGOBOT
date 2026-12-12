@@ -2439,13 +2439,16 @@ impl _Cursor {
         __this
     }
     pub fn fetchone(&mut self) -> Option<Value> {
-        self._row
+        self._row.clone()
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _Transaction {}
 impl _Transaction {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn __enter__(&self) -> _Transaction {
         self
     }

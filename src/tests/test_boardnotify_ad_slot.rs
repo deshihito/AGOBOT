@@ -2589,7 +2589,7 @@ pub use crate::tests::test_bump_rta_record_ranks::FakeDb;
 pub use crate::tests::test_sokunuke_rta_improvements::FakeStore;
 // UNIMPLEMENTED: project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store (tests/test_boardnotify_ad_slot.py:35:0)
 
-// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta (tests/test_boardnotify_ad_slot.py:36:0)
+pub use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
 
 pub fn __data_T0() -> &'static __XlateDatetime {
     static DATA: std::sync::OnceLock<__XlateDatetime> = std::sync::OnceLock::new();
@@ -2783,7 +2783,7 @@ impl CreativeRotationTest {
         };
     }
     pub fn test_ad_field_is_clickable_link(&mut self) {
-        let mut field = crate::core::ads::ad_field(__xlate_index(&ads.CREATIVES, 0 as i64));
+        let mut field = crate::core::ads::ad_field(Some(__xlate_index(&ads.CREATIVES, 0 as i64)));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3179,7 +3179,7 @@ impl SokunukeRecordAdTest {
         ]);
     }
     pub async fn test_announce_has_ad_field_by_default(&mut self) {
-        let mut cog = SokuNukeRta(__XlateNamespace::new(vec![]));
+        let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
         let mut embed = self.channel.get_attr("send").await_args.kwargs["embed"];
         __xlate_assert_eq(
@@ -3191,7 +3191,7 @@ impl SokunukeRecordAdTest {
     }
     pub async fn test_announce_has_ad_field_even_with_legacy_off_setting(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_boardnotify_ad_slot.py:179:8)
-        let mut cog = SokuNukeRta(__XlateNamespace::new(vec![]));
+        let mut cog = SokuNukeRta::new(__XlateNamespace::new(vec![]));
         (cog.on_member_remove(self.member)).await;
         let mut embed = self.channel.get_attr("send").await_args.kwargs["embed"];
         __xlate_assert_eq(

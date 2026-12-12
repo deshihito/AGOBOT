@@ -2,9 +2,9 @@
  "source": "tests/test_ranking_uno.py",
  "from": "python",
  "to": "rust",
- "total": 93,
- "full": 84,
- "partial": 2,
+ "total": 6,
+ "full": 4,
+ "partial": 0,
  "unsupported": [
   {
    "src": "tests/test_ranking_uno.py:5:0",
@@ -13,56 +13,13 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot"
   },
   {
-   "src": "tests/test_ranking_uno.py:15:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `uno.Uno` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:15:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:24:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:25:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `finish_game` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:26:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `finish_game` has no rule"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_ranking_uno.py:8:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
- "partial_notes": [
-  {
-   "src": "tests/test_ranking_uno.py:14:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_ranking_uno.py:23:21",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  }
- ],
+ "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
  "dependencies": [

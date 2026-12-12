@@ -3645,9 +3645,12 @@ impl StoreFetchCompatTests {
         );
     }
     pub fn test_two_arg_get_store_returns_none_without_warning(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct TwoArgStore {}
         impl TwoArgStore {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `get` has unannotated parameter(s): guild_id, section (tests/test_exp_save.py:231:12)
         }
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertNoLogs` (result) escape into enclosing scope (tests/test_exp_save.py:234:8)

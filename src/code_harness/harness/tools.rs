@@ -17,6 +17,16 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -1475,7 +1485,7 @@ impl ToolExecutor {
                 if is_denied(&fp) {
                     continue;
                 }
-                entries.push(rel);
+                entries.push(rel.clone());
                 if ((entries).len() as i64) >= MAX_LIST_ENTRIES {
                     break;
                 }
@@ -1927,21 +1937,47 @@ pub fn _parse_bing(page: String) -> Vec<Value> {
     }
     parser
         .results
-        .into_iter()
+        .iter()
         .map(|r| {
             serde_json::Value::Object(
                 vec![
                     (
                         ("title").to_string(),
-                        serde_json::to_value(&(html.unescape(r["title"]).strip())).unwrap(),
+                        serde_json::to_value(
+                            &(html
+                                .unescape(
+                                    (*r).get("title")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "title"))
+                                        })
+                                        .clone(),
+                                )
+                                .strip()),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("url").to_string(),
-                        serde_json::to_value(&(r["url"])).unwrap(),
+                        ((*r)
+                            .get("url")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "url")))
+                            .clone())
+                        .clone(),
                     ),
                     (
                         ("snippet").to_string(),
-                        serde_json::to_value(&(html.unescape(r["snippet"]).strip())).unwrap(),
+                        serde_json::to_value(
+                            &(html
+                                .unescape(
+                                    (*r).get("snippet")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "snippet"))
+                                        })
+                                        .clone(),
+                                )
+                                .strip()),
+                        )
+                        .unwrap(),
                     ),
                 ]
                 .into_iter()
@@ -2001,22 +2037,55 @@ pub fn _parse_ddg(page: String) -> Vec<Value> {
     }
     parser
         .results
-        .into_iter()
-        .filter(|r| r["title"])
+        .iter()
+        .filter(|r| {
+            __truthy(
+                &(**r)
+                    .get("title")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "title")))
+                    .clone(),
+            )
+        })
         .map(|r| {
             serde_json::Value::Object(
                 vec![
                     (
                         ("title").to_string(),
-                        serde_json::to_value(&(html.unescape(r["title"]).strip())).unwrap(),
+                        serde_json::to_value(
+                            &(html
+                                .unescape(
+                                    (*r).get("title")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "title"))
+                                        })
+                                        .clone(),
+                                )
+                                .strip()),
+                        )
+                        .unwrap(),
                     ),
                     (
                         ("url").to_string(),
-                        serde_json::to_value(&(r["url"])).unwrap(),
+                        ((*r)
+                            .get("url")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "url")))
+                            .clone())
+                        .clone(),
                     ),
                     (
                         ("snippet").to_string(),
-                        serde_json::to_value(&(html.unescape(r["snippet"]).strip())).unwrap(),
+                        serde_json::to_value(
+                            &(html
+                                .unescape(
+                                    (*r).get("snippet")
+                                        .unwrap_or_else(|| {
+                                            __xlate_raise("KeyError", format!("'{}'", "snippet"))
+                                        })
+                                        .clone(),
+                                )
+                                .strip()),
+                        )
+                        .unwrap(),
                     ),
                 ]
                 .into_iter()

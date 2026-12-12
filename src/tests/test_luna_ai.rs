@@ -4700,7 +4700,7 @@ impl FakeWebhook {
         __this
     }
     pub async fn send(&mut self, kwargs: HashMap<String, Value>) -> __XlateNamespace {
-        self.sent.push(kwargs);
+        self.sent.push(kwargs.clone());
         __XlateNamespace::new(vec![(
             "id".to_string(),
             serde_json::to_value(&(1)).unwrap(),
@@ -4745,7 +4745,7 @@ impl FakeTextChannel {
     }
     // UNIMPLEMENTED: return type of `webhooks` cannot be determined uniquely from its return statements (tests/test_luna_ai.py:428:4)
     pub async fn create_webhook(&mut self, kwargs: HashMap<String, Value>) -> FakeWebhook {
-        self.created.push(kwargs);
+        self.created.push(kwargs.clone());
         let mut webhook = FakeWebhook::new(
             serde_json::to_value(
                 &(crate::core::support::server_assist::features::luna_ai::WEBHOOK_NAME),
@@ -5694,11 +5694,16 @@ impl FakePostgrestQuery {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakePostgrestClient {
     pub store: Value,
 }
 impl FakePostgrestClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            store: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             store: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -6241,9 +6246,12 @@ impl SpeakerAttributionTest {
     }
     pub fn test_append_turn_stores_author_id(&mut self) {
         let mut captured = serde_json::Value::Object(vec![].into_iter().collect());
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct StubQuery {}
         impl StubQuery {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `insert` has unannotated parameter(s): payload (tests/test_luna_ai.py:717:12)
             pub fn execute(&self) -> __XlateNamespace {
                 __XlateNamespace::new(vec![(
@@ -6252,9 +6260,12 @@ impl SpeakerAttributionTest {
                 )])
             }
         }
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct StubClient {}
         impl StubClient {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_luna_ai.py:725:12)
         }
         crate::core::support::server_assist::features::luna_ai::_append_turn_sync(
@@ -7352,11 +7363,14 @@ impl SlimContextTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeLoadingMessage {
     pub deleted: bool,
 }
 impl FakeLoadingMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self { deleted: false }
+    }
     pub fn new() -> Self {
         Self { deleted: false }
     }
@@ -7365,15 +7379,26 @@ impl FakeLoadingMessage {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeLoadingChannel {
     pub id: i64,
+    pub sent_texts: Vec<String>,
+    pub messages: Vec<FakeLoadingMessage>,
 }
 impl FakeLoadingChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            sent_texts: Vec::new(),
+            messages: Vec::new(),
+        }
+    }
     pub fn new(channel_id: i64) -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_luna_ai.py:907:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_luna_ai.py:908:8)
-        Self { id: channel_id }
+        Self {
+            id: channel_id,
+            sent_texts: vec![],
+            messages: vec![],
+        }
     }
     // UNIMPLEMENTED: function `send` has unannotated parameter(s): content (tests/test_luna_ai.py:910:4)
 }
@@ -7489,17 +7514,30 @@ impl LoadingPlaceholderTest {
         let mut channel = FakeLoadingChannel::new(777);
         let mut message =
             (crate::core::support::server_assist::features::luna_ai::_send_loading(channel)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (channel.sent_texts)
+                    .iter()
+                    .map(|__pyv_71| __XlatePyVal::Str((__pyv_71).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
         (crate::core::support::server_assist::features::luna_ai::_delete_loading(message)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         (crate::core::support::server_assist::features::luna_ai::_delete_loading(None)).await;
     }
     pub async fn test_send_loading_failure_is_soft(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct BrokenChannel {}
         impl BrokenChannel {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub const id: i64 = 778;
             // UNIMPLEMENTED: function `send` has unannotated parameter(s): content (tests/test_luna_ai.py:930:12)
         }
@@ -7510,7 +7548,7 @@ impl LoadingPlaceholderTest {
                 ))
                 .await)
                 {
-                    Some(__pyv_71) => __xlate_py_from_json((__pyv_71)),
+                    Some(__pyv_73) => __xlate_py_from_json((__pyv_73)),
                     None => __XlatePyVal::Null,
                 };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -7541,10 +7579,24 @@ impl LoadingPlaceholderTest {
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:944:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:947:8)
         send_reply.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (channel.sent_texts)
+                    .iter()
+                    .map(|__pyv_75| __XlatePyVal::Str((__pyv_75).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_placeholder_removed_on_generation_failure(&mut self) {
         let mut channel = FakeLoadingChannel::new(777);
@@ -7562,10 +7614,24 @@ impl LoadingPlaceholderTest {
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:960:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:963:8)
         send_reply.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (channel.sent_texts)
+                    .iter()
+                    .map(|__pyv_77| __XlatePyVal::Str((__pyv_77).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -8547,7 +8613,7 @@ impl SarashinaTest {
             __XlatePyVal::List(
                 (auths)
                     .iter()
-                    .map(|__pyv_73| __XlatePyVal::Str((__pyv_73).to_string()))
+                    .map(|__pyv_79| __XlatePyVal::Str((__pyv_79).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -8646,10 +8712,24 @@ impl SarashinaTest {
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1342:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1345:8)
         send_reply.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (channel.sent_texts)
+                    .iter()
+                    .map(|__pyv_81| __XlatePyVal::Str((__pyv_81).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_integration_429_fails_soft_and_keeps_turns(&mut self) {
         let mut runtime = crate::core::support::server_assist::features::luna_ai::_Runtime::new(
@@ -9033,7 +9113,7 @@ impl DeepaiTest {
             ("role".to_string(), "user"),
             ("content".to_string(), "hi"),
         ])];
-        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(entry, messages, 800))) as i128), __XlatePyVal::Int(((131072)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(entry), messages, 800))) as i128), __XlatePyVal::Int(((131072)) as i128), self.__base.long_message, None);
     }
     pub fn test_deepai_budget_resizes_to_fit_window(&mut self) {
         let mut entry = HashMap::from([
@@ -9056,7 +9136,9 @@ impl DeepaiTest {
         )];
         let mut budget =
             crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(
-                entry, messages, 800,
+                Some(entry),
+                messages,
+                800,
             );
         __xlate_assert_eq(__XlatePyVal::Int(((budget)) as i128), __XlatePyVal::Int(((10000 - 8000 - crate::core::support::server_assist::features::luna_ai::DEEPAI_CONTEXT_MARGIN_TOKENS)) as i128), self.__base.long_message, None);
         __xlate_assert_cmp(
@@ -9082,9 +9164,9 @@ impl DeepaiTest {
             .into_iter()
             .collect(),
         )];
-        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(HashMap::from([("contextWindow".to_string(), 50000)]), messages, 800))) as i128), __XlatePyVal::Int(((50000 - 1000 - crate::core::support::server_assist::features::luna_ai::DEEPAI_CONTEXT_MARGIN_TOKENS)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(HashMap::from([("contextWindow".to_string(), 50000)])), messages, 800))) as i128), __XlatePyVal::Int(((50000 - 1000 - crate::core::support::server_assist::features::luna_ai::DEEPAI_CONTEXT_MARGIN_TOKENS)) as i128), self.__base.long_message, None);
         __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(None, messages, 800))) as i128), __XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::DEEPAI_MIN_COMPLETION_TOKENS)) as i128), self.__base.long_message, None);
-        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(serde_json::Value::Object(vec![].into_iter().collect()), messages, 9000))) as i128), __XlatePyVal::Int(((9000)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int(((crate::core::support::server_assist::features::luna_ai::_deepai_budget_from_catalog(Some(serde_json::Value::Object(vec![].into_iter().collect())), messages, 9000))) as i128), __XlatePyVal::Int(((9000)) as i128), self.__base.long_message, None);
     }
     pub async fn test_deepai_stream_uses_catalog_budget_when_available(&mut self) {
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
@@ -9150,10 +9232,24 @@ impl DeepaiTest {
         // UNIMPLEMENTED: function `failing_chat` has unannotated parameter(s): messages, max_tokens, model (tests/test_luna_ai.py:1531:8)
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_luna_ai.py:1534:8)
         send_reply.assert_not_awaited();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (channel.sent_texts)
+                    .iter()
+                    .map(|__pyv_83| __XlatePyVal::Str((__pyv_83).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(
+                (crate::core::support::server_assist::features::luna_ai::LOADING_TEXT).to_string(),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_index(&channel.messages, 0 as i64).deleted)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

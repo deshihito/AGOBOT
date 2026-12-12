@@ -2513,9 +2513,9 @@ impl SnsMetricsTextTest {
             None,
             None,
             false,
-            131668,
-            333,
-            32,
+            Some(131668),
+            Some(333),
+            Some(32),
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2536,9 +2536,9 @@ impl SnsMetricsTextTest {
             None,
             None,
             false,
-            5,
-            0,
-            0,
+            Some(5),
+            Some(0),
+            Some(0),
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
@@ -2559,7 +2559,7 @@ impl SnsMetricsTextTest {
             None,
             None,
             false,
-            12,
+            Some(12),
             None,
             None,
         );
@@ -2608,9 +2608,9 @@ impl SnsMetricsTextTest {
             None,
             None,
             false,
-            0,
-            0,
-            0,
+            Some(0),
+            Some(0),
+            Some(0),
         );
         {
             let __v = match &(sns_metrics_text(item)) {
@@ -2960,7 +2960,7 @@ impl _FakeResp {
         __this
     }
     pub async fn read(&mut self) -> Option<Value> {
-        self._body
+        self._body.clone()
     }
     pub async fn __aenter__(&mut self) -> _FakeResp {
         self

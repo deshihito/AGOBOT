@@ -75,6 +75,18 @@ impl std::fmt::Display for PanelWarp {
     }
 }
 impl PanelWarp {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            from_root: String::new(),
+            from_genre: None,
+            to_root: String::new(),
+            to_genre: None,
+            label: String::new(),
+            landing: String::new(),
+            scope: String::new(),
+            anchor: None,
+        }
+    }
     pub fn new(
         from_root: String,
         from_genre: Option<String>,

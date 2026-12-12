@@ -313,6 +313,409 @@ impl __XlateLogger {
     }
 }
 
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
+    }
+}
+
 // from __future__ import annotations (compile-time only)
 
 // import asyncio (mapped)
@@ -398,7 +801,12 @@ pub fn truncate_text(text: String, limit: i64) -> String {
 
 // UNIMPLEMENTED: class StatusUpdater: inheritance from commands.Cog is not supported in v1 (core/support/status_updater/cog.py:99:0)
 
-// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/status_updater/cog.py:251:0)
+pub async fn setup(bot: __XlateBot) {
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(StatusUpdater::new(bot).__xlate_cog_meta())
+    };
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

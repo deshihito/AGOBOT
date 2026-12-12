@@ -3110,7 +3110,7 @@ impl ParseStartTimeTest {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
                 "2027/01/15 20:00",
-                __data_NOW(),
+                Some(__data_NOW()),
             )) {
                 Some(__pyv_1) => {
                     __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "datetime".to_string())
@@ -3132,7 +3132,7 @@ impl ParseStartTimeTest {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
                 "10/30 20:00",
-                __data_NOW(),
+                Some(__data_NOW()),
             )) {
                 Some(__pyv_3) => {
                     __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "datetime".to_string())
@@ -3154,7 +3154,7 @@ impl ParseStartTimeTest {
         __xlate_assert_eq(
             match &(crate::core::support::server_assist::features::events::parse_start_time(
                 "1月15日 20:00",
-                __data_NOW(),
+                Some(__data_NOW()),
             )) {
                 Some(__pyv_5) => {
                     __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "datetime".to_string())
@@ -3177,7 +3177,7 @@ impl ParseStartTimeTest {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
                     "2020/01/01 10:00",
-                    __data_NOW(),
+                    Some(__data_NOW()),
                 )) {
                     Some(__pyv_7) => {
                         __XlatePyVal::Repr(format!("{:?}", (__pyv_7)), "datetime".to_string())
@@ -3198,7 +3198,7 @@ impl ParseStartTimeTest {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
                     "来週の金曜あたり",
-                    __data_NOW(),
+                    Some(__data_NOW()),
                 )) {
                     Some(__pyv_9) => {
                         __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "datetime".to_string())
@@ -3217,7 +3217,7 @@ impl ParseStartTimeTest {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
                     "",
-                    __data_NOW(),
+                    Some(__data_NOW()),
                 )) {
                     Some(__pyv_11) => {
                         __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "datetime".to_string())
@@ -3236,7 +3236,7 @@ impl ParseStartTimeTest {
             let __v =
                 match &(crate::core::support::server_assist::features::events::parse_start_time(
                     (),
-                    __data_NOW(),
+                    Some(__data_NOW()),
                 )) {
                     Some(__pyv_13) => {
                         __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "datetime".to_string())

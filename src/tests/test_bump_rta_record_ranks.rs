@@ -12,8 +12,6 @@
 //! pooled した統合ボードで、同じユーザーの別サービスのエントリも
 //! それぞれ順位に数える。
 
-use std::collections::HashMap;
-
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -2492,8 +2490,8 @@ impl FakeQuery {
             op: String::new(),
             payload: None,
         };
-        __this.db = db;
-        __this.table = table;
+        __this.db = db.clone();
+        __this.table = table.clone();
         __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
         __this.orders = vec![];
         __this.limit_n = None;
@@ -2536,15 +2534,15 @@ pub struct FakeRpcCall {}
 impl FakeRpcCall {
     pub fn new(db: Value, name: Value, params: Value) -> Self {
         let mut __this = Self {};
-        __this.db = db;
-        __this.name = name;
-        __this.params = params;
+        __this.db = db.clone();
+        __this.name = name.clone();
+        __this.params = params.clone();
         __this
     }
     // UNIMPLEMENTED: return type of `execute` cannot be determined uniquely from its return statements (tests/test_bump_rta_record_ranks.py:83:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeDb {
     pub combined_ranks: bool,
     pub fail_combined_save: bool,
@@ -2553,17 +2551,45 @@ pub struct FakeDb {
     pub fail_ranks: bool,
 }
 impl FakeDb {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            combined_ranks: false,
+            fail_combined_save: false,
+            tables: serde_json::Value::Null,
+            rpc_calls: Vec::new(),
+            fail_ranks: false,
+        }
+    }
     pub fn new(fail_ranks: bool, combined_ranks: bool, fail_combined_save: bool) -> Self {
         Self {
             combined_ranks,
             fail_combined_save,
-            tables: HashMap::from([
-                ("bump_rta_pending".to_string(), vec![]),
-                ("bump_rta_events".to_string(), vec![]),
-                ("bump_rta_records".to_string(), vec![]),
-                ("bump_rta_worst_records".to_string(), vec![]),
-                ("bump_rta_settings".to_string(), vec![]),
-            ]),
+            tables: serde_json::Value::Object(
+                vec![
+                    (
+                        ("bump_rta_pending").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("bump_rta_events").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("bump_rta_records").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("bump_rta_worst_records").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("bump_rta_settings").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
             rpc_calls: vec![],
             fail_ranks,
         }

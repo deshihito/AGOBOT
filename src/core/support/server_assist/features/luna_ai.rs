@@ -3215,6 +3215,437 @@ impl std::fmt::Display for __XlateTextInput {
     }
 }
 
+// ---- Components V2 value objects (discord.py 2.7.1 payloads) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateTextDisplay(std::rc::Rc<std::cell::RefCell<(String, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateTextDisplay {
+    fn new(content: String, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((content, id))))
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(10));
+        __m.insert(
+            "content".to_string(),
+            serde_json::Value::String(__t.0.clone()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_content(&self) -> String {
+        self.0.borrow().0.clone()
+    }
+    fn set_content(&self, __v: String) {
+        self.0.borrow_mut().0 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextDisplay(self)
+    }
+}
+impl PartialEq for __XlateTextDisplay {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TextDisplay content={:?}>", self.0.borrow().0)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateSeparator {
+    fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            visible, spacing, id,
+        ))))
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(14));
+        __m.insert("divider".to_string(), serde_json::json!(__t.0));
+        __m.insert("spacing".to_string(), serde_json::json!(__t.1));
+        if let Some(__id) = __t.2 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_visible(&self) -> bool {
+        self.0.borrow().0
+    }
+    fn set_visible(&self, __v: bool) {
+        self.0.borrow_mut().0 = __v;
+    }
+    fn get_spacing(&self) -> i64 {
+        self.0.borrow().1
+    }
+    fn set_spacing(&self, __v: i64) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().2
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().2 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Separator(self)
+    }
+}
+impl PartialEq for __XlateSeparator {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(__f, "<Separator visible={} spacing={}>", __t.0, __t.1)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateMediaGalleryItem {
+    media: String,
+    description: Option<String>,
+    spoiler: bool,
+}
+#[allow(dead_code)]
+impl __XlateMediaGalleryItem {
+    fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
+        Self {
+            media,
+            description,
+            spoiler,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut __media = serde_json::Map::new();
+        __media.insert(
+            "url".to_string(),
+            serde_json::Value::String(self.media.clone()),
+        );
+        let mut __m = serde_json::Map::new();
+        __m.insert("media".to_string(), serde_json::Value::Object(__media));
+        __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
+        if let Some(__d) = &self.description {
+            __m.insert(
+                "description".to_string(),
+                serde_json::Value::String(__d.clone()),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_media(&self) -> String {
+        self.media.clone()
+    }
+    fn set_media(&mut self, __v: String) {
+        self.media = __v;
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    fn set_description(&mut self, __v: Option<String>) {
+        self.description = __v;
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn set_spoiler(&mut self, __v: bool) {
+        self.spoiler = __v;
+    }
+}
+impl std::fmt::Display for __XlateMediaGalleryItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGalleryItem media={:?}>", self.media)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateMediaGallery(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateMediaGalleryItem>, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateMediaGallery {
+    fn new(items: Vec<__XlateMediaGalleryItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
+    }
+    fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
+        self.0
+            .borrow_mut()
+            .0
+            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.clone()
+    }
+    fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(12));
+        __m.insert(
+            "items".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__i| __i.to_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::MediaGallery(self)
+    }
+}
+impl PartialEq for __XlateMediaGallery {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGallery items={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateActionRow {
+    fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, id))))
+    }
+    fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(1));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::ActionRow(self)
+    }
+}
+impl PartialEq for __XlateActionRow {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<ActionRow children={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateContainer(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>, bool, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateContainer {
+    fn new(
+        children: Vec<__XlateUiItem>,
+        accent: Option<i64>,
+        spoiler: bool,
+        id: Option<i64>,
+    ) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            children, accent, spoiler, id,
+        ))))
+    }
+    fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_accent_colour(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn get_accent_color(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_accent_colour(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn set_accent_color(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_spoiler(&self) -> bool {
+        self.0.borrow().2
+    }
+    fn set_spoiler(&self, __v: bool) {
+        self.0.borrow_mut().2 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().3
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().3 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(17));
+        __m.insert(
+            "accent_color".to_string(),
+            match __t.1 {
+                Some(__c) => serde_json::json!(__c),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.3 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Container(self)
+    }
+}
+impl PartialEq for __XlateContainer {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Container children={}>", self.0.borrow().0.len())
+    }
+}
+
 // ---- Item union (View / Modal children) ----
 #[derive(Clone)]
 #[allow(dead_code)]
@@ -3222,6 +3653,11 @@ enum __XlateUiItem {
     Button(__XlateButton),
     Select(__XlateSelect),
     TextInput(__XlateTextInput),
+    TextDisplay(__XlateTextDisplay),
+    Separator(__XlateSeparator),
+    MediaGallery(__XlateMediaGallery),
+    ActionRow(__XlateActionRow),
+    Container(__XlateContainer),
 }
 #[allow(dead_code)]
 impl __XlateUiItem {
@@ -3230,6 +3666,11 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.width(),
             __XlateUiItem::Select(__s) => __s.width(),
             __XlateUiItem::TextInput(__t) => __t.width(),
+            __XlateUiItem::TextDisplay(__t) => __t.width(),
+            __XlateUiItem::Separator(__t) => __t.width(),
+            __XlateUiItem::MediaGallery(__t) => __t.width(),
+            __XlateUiItem::ActionRow(__t) => __t.width(),
+            __XlateUiItem::Container(__t) => __t.width(),
         }
     }
     fn row(&self) -> Option<i64> {
@@ -3237,6 +3678,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_row(),
             __XlateUiItem::Select(__s) => __s.get_row(),
             __XlateUiItem::TextInput(__t) => __t.get_row(),
+            _ => None,
         }
     }
     fn rendered_row(&self) -> Option<i64> {
@@ -3244,6 +3686,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.0.borrow().rendered_row,
             __XlateUiItem::Select(__s) => __s.0.borrow().rendered_row,
             __XlateUiItem::TextInput(__t) => __t.0.borrow().rendered_row,
+            _ => None,
         }
     }
     fn set_rendered_row(&self, __v: Option<i64>) {
@@ -3251,6 +3694,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.0.borrow_mut().rendered_row = __v,
             __XlateUiItem::Select(__s) => __s.0.borrow_mut().rendered_row = __v,
             __XlateUiItem::TextInput(__t) => __t.0.borrow_mut().rendered_row = __v,
+            _ => {}
         }
     }
     fn to_component_dict(&self) -> serde_json::Value {
@@ -3258,6 +3702,11 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.to_component_dict(),
             __XlateUiItem::Select(__s) => __s.to_component_dict(),
             __XlateUiItem::TextInput(__t) => __t.to_component_dict(),
+            __XlateUiItem::TextDisplay(__t) => __t.to_component_dict(),
+            __XlateUiItem::Separator(__t) => __t.to_component_dict(),
+            __XlateUiItem::MediaGallery(__t) => __t.to_component_dict(),
+            __XlateUiItem::ActionRow(__t) => __t.to_component_dict(),
+            __XlateUiItem::Container(__t) => __t.to_component_dict(),
         }
     }
     fn get_custom_id(&self) -> Option<String> {
@@ -3265,6 +3714,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_custom_id(),
             __XlateUiItem::Select(__s) => Some(__s.get_custom_id()),
             __XlateUiItem::TextInput(__t) => Some(__t.get_custom_id()),
+            _ => None,
         }
     }
     fn get_label(&self) -> Option<String> {
@@ -3272,20 +3722,21 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_label(),
             __XlateUiItem::Select(_) => None,
             __XlateUiItem::TextInput(__t) => __t.get_label(),
+            _ => None,
         }
     }
     fn get_disabled(&self) -> bool {
         match self {
             __XlateUiItem::Button(__b) => __b.get_disabled(),
             __XlateUiItem::Select(__s) => __s.get_disabled(),
-            __XlateUiItem::TextInput(_) => false,
+            _ => false,
         }
     }
     fn set_disabled(&self, __v: bool) {
         match self {
             __XlateUiItem::Button(__b) => __b.set_disabled(__v),
             __XlateUiItem::Select(__s) => __s.set_disabled(__v),
-            __XlateUiItem::TextInput(_) => {}
+            _ => {}
         }
     }
     fn get_row(&self) -> Option<i64> {
@@ -3307,7 +3758,7 @@ impl __XlateUiItem {
         match self {
             __XlateUiItem::Select(__s) => __s.get_placeholder(),
             __XlateUiItem::TextInput(__t) => __t.get_placeholder(),
-            __XlateUiItem::Button(_) => None,
+            _ => None,
         }
     }
     fn into_item(self) -> __XlateUiItem {
@@ -3320,6 +3771,11 @@ impl PartialEq for __XlateUiItem {
             (__XlateUiItem::Button(__a), __XlateUiItem::Button(__b)) => __a == __b,
             (__XlateUiItem::Select(__a), __XlateUiItem::Select(__b)) => __a == __b,
             (__XlateUiItem::TextInput(__a), __XlateUiItem::TextInput(__b)) => __a == __b,
+            (__XlateUiItem::TextDisplay(__a), __XlateUiItem::TextDisplay(__b)) => __a == __b,
+            (__XlateUiItem::Separator(__a), __XlateUiItem::Separator(__b)) => __a == __b,
+            (__XlateUiItem::MediaGallery(__a), __XlateUiItem::MediaGallery(__b)) => __a == __b,
+            (__XlateUiItem::ActionRow(__a), __XlateUiItem::ActionRow(__b)) => __a == __b,
+            (__XlateUiItem::Container(__a), __XlateUiItem::Container(__b)) => __a == __b,
             _ => false,
         }
     }
@@ -3335,6 +3791,11 @@ impl std::fmt::Display for __XlateUiItem {
             __XlateUiItem::Button(__b) => write!(__f, "{}", __b),
             __XlateUiItem::Select(__s) => write!(__f, "{}", __s),
             __XlateUiItem::TextInput(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::TextDisplay(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Separator(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::MediaGallery(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::ActionRow(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Container(__t) => write!(__f, "{}", __t),
         }
     }
 }
@@ -3738,7 +4199,7 @@ impl __XlateModal {
                     );
                     __out.push(serde_json::Value::Object(__m));
                 }
-                __XlateUiItem::Button(_) => {
+                _ => {
                     __out.push(__child.to_component_dict());
                 }
             }
@@ -3867,8 +4328,9 @@ pub use crate::core::support::server_assist::update_settings;
 pub use crate::core::support::server_assist::Feature;
 
 pub use crate::core::support::server_assist::ui::notice_line;
+pub use crate::core::support::server_assist::ui::AssistChannelSelect;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton (core/support/server_assist/features/luna_ai.py:53:0)
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton (core/support/server_assist/features/luna_ai.py:53:0)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
@@ -4337,7 +4799,7 @@ pub async fn _deepai_chat_stream(messages: Vec<Value>, max_tokens: i64, model: O
         resolved_model,
         messages,
         budget,
-        DEEPAI_TIMEOUT_SECONDS,
+        Some(DEEPAI_TIMEOUT_SECONDS),
     ))
     .await;
     if !(text).is_empty() {
@@ -5487,7 +5949,7 @@ pub fn _split_sections(guide: String) -> Vec<(String, String)> {
             };
             let mut body: Vec<String> = Vec::new();
         } else {
-            body.push(line);
+            body.push(line.clone());
         }
     }
     if !(body).is_empty() {
@@ -5834,11 +6296,11 @@ pub fn search_rag(query: &Value, budget: i64, corpus: Option<Vec<Value>>) -> Str
                 None,
             );
             if !(piece).is_empty() {
-                out.push(piece);
+                out.push(piece.clone());
             }
             break;
         }
-        out.push(piece);
+        out.push(piece.clone());
         used += separator + ((piece).chars().count() as i64);
         if used >= budget {
             break;
@@ -5965,7 +6427,7 @@ pub fn _search_blocks(results: &Value, budget: i64) -> String {
         let mut snippet = format!("{}", result.get("snippet") || !("").is_empty()).trim().to_string();
         let mut block = format!("【検索結果{}】{}\n{}\n{}", index, title, url, snippet).trim().to_string();
         if !(block).is_empty() {
-            blocks.push(block);
+            blocks.push(block.clone());
         }
     }
     __xlate_slice_str(&blocks.join("\n\n"), None, Some(budget as i64), None)
@@ -6086,7 +6548,7 @@ pub fn split_response(text: &Value, max_parts: i64, limit: i64) -> Vec<String> {
             unit = __xlate_slice_str(&unit, Some(limit as i64), None, None);
         }
         if !(unit).is_empty() {
-            units.push(unit);
+            units.push(unit.clone());
         }
     }
     if !(!(units).is_empty()) {
@@ -6171,6 +6633,17 @@ impl std::fmt::Display for _Runtime {
     }
 }
 impl _Runtime {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild_id: 0i64,
+            channel: serde_json::Value::Null,
+            pending: Vec::new(),
+            last_message_at: None,
+            last_turn_at: None,
+            last_reply_at: None,
+            seeded: false,
+        }
+    }
     pub fn new(
         guild_id: i64,
         channel: &Value,
@@ -6298,8 +6771,8 @@ pub async fn on_message(cog: &Value, message: &Value) {
         );
         _runtimes[channel_id] = serde_json::to_value(&(runtime)).unwrap();
     }
-    runtime.channel = channel;
-    runtime.pending.push(message);
+    runtime.channel = channel.clone();
+    runtime.pending.push(message.clone());
     let mut now = __xlate_monotonic();
     runtime.last_message_at = now;
     runtime.last_turn_at = now;
@@ -6595,24 +7068,154 @@ pub async fn _send_reply(
     }
 }
 
-// UNIMPLEMENTED: class LunaCustomModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/server_assist/features/luna_ai.py:1920:0)
+#[derive(Clone)]
+pub struct LunaCustomModal {
+    pub __base: __XlateModal,
+    pub view_ref: LunaSettingsView,
+    pub name_input: __XlateTextInput,
+    pub persona_input: __XlateTextInput,
+    pub icon_input: __XlateTextInput,
+}
+impl LunaCustomModal {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateModal::new(Some(String::new()), None, None),
+            view_ref: LunaSettingsView::__xlate_placeholder(),
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            persona_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            icon_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        }
+    }
+    pub fn new(view: LunaSettingsView) -> Self {
+        let __base: __XlateModal = __XlateModal::new(None, None, None);
+        let mut __this = Self {
+            __base,
+            view_ref: LunaSettingsView::__xlate_placeholder(),
+            name_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            persona_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+            icon_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        let mut custom = {
+            let __v = (__get(&settings(view.__base.guild_id), "custom")).clone();
+            if __truthy(&__v) {
+                __v
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        __this.__base = {
+            let __ui_14 = Some(
+                if custom {
+                    "カスタム人格を編集"
+                } else {
+                    "カスタム人格を登録"
+                }
+                .to_string(),
+            );
+            __XlateModal::new(__ui_14, None, None)
+        };
+        __this.view_ref = view.clone();
+        __this.name_input =
+            todo!("UNIMPLEMENTED: discord.ui.TextInput keyword 'default' type is not provable");
+        __this.persona_input =
+            todo!("UNIMPLEMENTED: discord.ui.TextInput keyword 'default' type is not provable");
+        __this.icon_input =
+            todo!("UNIMPLEMENTED: discord.ui.TextInput keyword 'default' type is not provable");
+        for item in {
+            let __t = ((__this.name_input, __this.persona_input, __this.icon_input));
+            vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
+        } {
+            __this.clone().add_item(item.clone().into_item());
+        }
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:1945:4)
+}
 
 #[derive(Clone)]
 pub struct LunaCustomButton {
     pub __base: __XlateButton,
 }
 impl LunaCustomButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
     pub fn new() -> Self {
         let __base: __XlateButton =
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_14 = Some("カスタム人格".to_string());
-            let __ui_15 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
-            let __ui_16 = 2i64;
-            let __ui_17 = Some(2);
+            let __ui_26 = Some("カスタム人格".to_string());
+            let __ui_27 = Some(__XlatePartialEmoji::from_str("🎭".to_string()));
+            let __ui_28 = 2i64;
+            let __ui_29 = Some(2);
             __XlateButton::new(
-                __ui_16, __ui_14, false, None, None, __ui_15, __ui_17, None, None,
+                __ui_28, __ui_26, false, None, None, __ui_27, __ui_29, None, None,
             )
         };
         __this
@@ -6683,24 +7286,119 @@ impl LunaCustomButton {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:1965:4)
 }
 
-// UNIMPLEMENTED: class LunaCustomDeleteButton: inheritance from discord.ui.Button is not supported in v1 (core/support/server_assist/features/luna_ai.py:1973:0)
+#[derive(Clone)]
+pub struct LunaCustomDeleteButton {
+    pub __base: __XlateButton,
+}
+impl LunaCustomDeleteButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
+    pub fn new(disabled: bool) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self { __base };
+        __this.__base = {
+            let __ui_30 = Some("カスタム削除".to_string());
+            let __ui_31 = Some(__XlatePartialEmoji::from_str("🗑️".to_string()));
+            let __ui_32 = 4i64;
+            let __ui_33 = Some(2);
+            let __ui_34 = disabled;
+            __XlateButton::new(
+                __ui_32, __ui_30, __ui_34, None, None, __ui_31, __ui_33, None, None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:1977:4)
+}
 
 #[derive(Clone)]
 pub struct LunaResetButton {
     pub __base: __XlateButton,
 }
 impl LunaResetButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+        }
+    }
     pub fn new() -> Self {
         let __base: __XlateButton =
             __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
         let mut __this = Self { __base };
         __this.__base = {
-            let __ui_18 = Some("会話リセット".to_string());
-            let __ui_19 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
-            let __ui_20 = 2i64;
-            let __ui_21 = Some(1);
+            let __ui_35 = Some("会話リセット".to_string());
+            let __ui_36 = Some(__XlatePartialEmoji::from_str("🧹".to_string()));
+            let __ui_37 = 2i64;
+            let __ui_38 = Some(1);
             __XlateButton::new(
-                __ui_20, __ui_18, false, None, None, __ui_19, __ui_21, None, None,
+                __ui_37, __ui_35, false, None, None, __ui_36, __ui_38, None, None,
             )
         };
         __this
@@ -6778,6 +7476,24 @@ pub struct LunaProbabilitySelect {
     pub __base: __XlateSelect,
 }
 impl LunaProbabilitySelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+        }
+    }
     pub fn new(current: i64) -> Self {
         let __base: __XlateSelect = __XlateSelect::new(
             3i64,
@@ -6818,21 +7534,21 @@ impl LunaProbabilitySelect {
         })
         .collect::<Vec<_>>();
         __this.__base = {
-            let __ui_22 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
-            let __ui_23 = options.clone();
-            let __ui_24 = Some(3);
+            let __ui_39 = Some(format!("返信確率を選ぶ（現在 {}%）", current));
+            let __ui_40 = options.clone();
+            let __ui_41 = Some(3);
             __XlateSelect::new(
                 3i64,
                 None,
-                __ui_22,
+                __ui_39,
                 1i64,
                 1i64,
                 false,
                 true,
-                __ui_23,
+                __ui_40,
                 Vec::new(),
                 Vec::new(),
-                __ui_24,
+                __ui_41,
                 None,
             )
         };
@@ -6922,7 +7638,152 @@ impl LunaProbabilitySelect {
     // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:2016:4)
 }
 
-// UNIMPLEMENTED: class LunaSettingsView: inheritance from AssistFeatureView is not supported in v1 (core/support/server_assist/features/luna_ai.py:2026:0)
+#[derive(Clone)]
+pub struct LunaSettingsView {
+    pub __base: AssistFeatureView,
+    pub settings: Value,
+}
+impl LunaSettingsView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: AssistFeatureView::__xlate_placeholder(),
+            settings: serde_json::Value::Null,
+        }
+    }
+    pub fn new(cog: &Value, guild_id: i64) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.settings = settings(guild_id);
+        __this.__base = AssistFeatureView::new(&cog, guild_id);
+        __this.clone().add_item(
+            AssistChannelSelect::new(
+                __this,
+                "channel_id",
+                "Luna を設置するチャンネル".to_string(),
+                |cid| {
+                    if cid {
+                        format!("<#{}> を Luna の設置チャンネルにしました。", cid)
+                    } else {
+                        "Luna の設置を取り消しました。"
+                    }
+                },
+                (),
+                0,
+                0,
+                "send",
+                "そのチャンネルには送信できません。",
+                (),
+                None,
+                true,
+            )
+            .into_item(),
+        );
+        todo!("UNIMPLEMENTED: discord UI add_item argument type is not a provable item");
+        __this.clone().add_item(LunaResetButton::new().into_item());
+        __this.clone().add_item(LunaCustomButton::new().into_item());
+        __this.clone().add_item(
+            LunaCustomDeleteButton::new(
+                (__this.settings)
+                    .get("custom")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
+                    .clone()
+                    .is_none(),
+            )
+            .into_item(),
+        );
+        __this.clone().add_item(
+            LunaProbabilitySelect::new(
+                (__this.settings)
+                    .get("reply_probability")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "reply_probability"))
+                    })
+                    .clone(),
+            )
+            .into_item(),
+        );
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    fn __classvar_feature_key() -> &str {
+        static DATA: std::sync::OnceLock<&str> = std::sync::OnceLock::new();
+        DATA.get_or_init(|| KEY).clone()
+    }
+    // UNIMPLEMENTED: function `reopen` has unannotated parameter(s): interaction (core/support/server_assist/features/luna_ai.py:2046:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        let mut current = self.settings;
+        let mut channel_line = if __truthy(
+            &(current)
+                .get("channel_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                .clone(),
+        ) {
+            format!(
+                "<#{}>",
+                __str_of(
+                    &(current)
+                        .get("channel_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                        .clone()
+                )
+            )
+        } else {
+            "未設定"
+        };
+        let mut custom = (current)
+            .get("custom")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "custom")))
+            .clone();
+        let mut persona_line = if __truthy(&custom) {
+            format!(
+                "カスタム「{}」",
+                __str_of(
+                    &(custom)
+                        .get("name")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                        .clone()
+                )
+            )
+        } else {
+            "既定（Luna）"
+        };
+        __XlateEmbed::new(Some("Luna AI".to_string()), Some(__xlate_slice_str(&format!("{}{}", format!("設置したチャンネルで人が話すと、Luna が会話に応答します。\n\n**状態**: {}\n**設置チャンネル**: {}\n**人格**: {}\n**返信確率**: {}%", if __truthy(&(current).get("enabled").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled"))).clone()) { "オン" } else { "オフ" }, channel_line, persona_line, __str_of(&(current).get("reply_probability").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "reply_probability"))).clone())), notice_line(self.__base.notice)), None, Some(4096 as i64), None)), None, Some(16777215), None)
+    }
+}
 
 pub fn build_view(cog: &Value, guild_id: i64) -> LunaSettingsView {
     LunaSettingsView::new(cog, guild_id)

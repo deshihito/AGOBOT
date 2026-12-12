@@ -2,8 +2,8 @@
  "source": "core/game/jinrou/entry.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 129,
+ "total": 181,
+ "full": 132,
  "partial": 10,
  "unsupported": [
   {
@@ -235,10 +235,10 @@
    "reason": "inheritance from LifecycleMixin, GameLoopMixin, AutoplayMixin, ResultsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/game/jinrou/entry.py:180:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/game/jinrou/entry.py:181:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

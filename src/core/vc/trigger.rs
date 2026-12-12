@@ -895,7 +895,7 @@ pub const _AUDIO_EXTS: (&str, &str, &str, &str, &str, &str, &str, &str) = (
     ".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac", ".opus", ".webm",
 );
 
-// UNIMPLEMENTED: function `_scan_recent_audios` has unannotated parameter(s): bot, channel (core/vc/trigger.py:275:0)
+// UNIMPLEMENTED: function `_scan_recent_audios` has unannotated parameter(s): channel (core/vc/trigger.py:275:0)
 
 // UNIMPLEMENTED: class VoiceTriggerPickAudioSelect: inheritance from discord.ui.Select is not supported in v1 (core/vc/trigger.py:296:0)
 

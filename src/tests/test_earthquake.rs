@@ -3154,7 +3154,7 @@ impl ParseTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Str(
-                (crate::core::support::earthquake::feed::format_depth(0)).to_string(),
+                (crate::core::support::earthquake::feed::format_depth(Some(0))).to_string(),
             ),
             __XlatePyVal::Str(("ごく浅い").to_string()),
             self.__base.long_message,
@@ -3925,7 +3925,7 @@ impl RenderTest {
     pub fn test_post_view_accent_matches_jma_color(&mut self) {
         let mut view = crate::core::support::earthquake::render::build_post_view(
             self.event,
-            vec![112u8, 110u8, 103u8],
+            Some(vec![112u8, 110u8, 103u8]),
             None,
         );
         let mut container = view.children[0 as usize];
@@ -3936,12 +3936,20 @@ impl RenderTest {
     }
 }
 
-#[derive(Debug)]
-pub struct FakeSettingsStore {}
+#[derive(Clone, Debug)]
+pub struct FakeSettingsStore {
+    pub data: Value,
+}
 impl FakeSettingsStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_earthquake.py:304:8)
-        Self {}
+        Self {
+            data: serde_json::Value::Object(vec![].into_iter().collect()),
+        }
     }
     pub async fn ensure_loaded(&self) {
         ()
@@ -4073,7 +4081,7 @@ impl CogPollTest {
         let mut channel = todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)");
         channel.id = 999;
         async fn _send(kwargs: HashMap<String, Value>) {
-            self.sent.push(kwargs);
+            self.sent.push(kwargs.clone());
             ()
         }
         channel.send = _send;

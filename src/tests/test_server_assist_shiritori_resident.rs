@@ -3023,11 +3023,14 @@ impl FakeChannel {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeGuild {
     pub id: i64,
 }
 impl FakeGuild {
+    pub fn __xlate_placeholder() -> Self {
+        Self { id: 0i64 }
+    }
     pub fn new() -> Self {
         Self { id: 1 }
     }

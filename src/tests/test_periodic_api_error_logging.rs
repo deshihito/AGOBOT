@@ -2024,7 +2024,7 @@ pub use crate::core::game::rta::worker::WorkerMixin;
 pub use crate::core::support::api_client::is_connection_error;
 pub use crate::core::support::api_client::APIError;
 
-// UNIMPLEMENTED: project import `core.support.public_ranking.cog` has unresolved symbol(s): PublicRankingCog (tests/test_periodic_api_error_logging.py:18:0)
+pub use crate::core::support::public_ranking::cog::PublicRankingCog;
 
 // UNIMPLEMENTED: function `_single_record` has unannotated parameter(s): cm (tests/test_periodic_api_error_logging.py:24:0)
 
@@ -2105,9 +2105,12 @@ impl IsConnectionErrorTests {
         );
     }
     pub fn test_duck_typed_code_alone_is_not_enough(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Fake {}
         impl Fake {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub const code: &'static str = "API_CONNECTION_ERROR";
         }
         __xlate_assert_false(
@@ -2118,7 +2121,22 @@ impl IsConnectionErrorTests {
     }
 }
 
-// UNIMPLEMENTED: class _Worker: inheritance from WorkerMixin is not supported in v1 (tests/test_periodic_api_error_logging.py:47:0)
+#[derive(Clone)]
+pub struct _Worker {
+    pub __base: WorkerMixin,
+}
+impl _Worker {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: WorkerMixin::__xlate_placeholder(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.__base = WorkerMixin::new();
+        __this
+    }
+}
 
 // UNIMPLEMENTED: function _make_worker: return type annotation has no Rust equivalent in v1 (tests/test_periodic_api_error_logging.py:51:0)
 
@@ -2581,7 +2599,7 @@ impl PublicRankingLoggingTests {
     }
     pub fn _make_cog(&mut self) -> PublicRankingCog {
         let mut bot = __XlateNamespace::new(vec![("guilds".to_string(), serde_json::to_value(&(vec![])).unwrap()), ("wait_until_ready".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
-        PublicRankingCog(bot)
+        PublicRankingCog::new(bot)
     }
     pub async fn _run_loop(&mut self, error: BaseException) {
         let mut cog = self._make_cog();

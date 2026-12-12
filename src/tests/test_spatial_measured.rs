@@ -2744,9 +2744,12 @@ impl DistanceSelectTest {
     }
     pub fn test_panel_has_distance_select_and_no_agc(&mut self) {
         let (_, mut spatial) = self._make_src(HashMap::from([("eq".to_string(), "spatial")]));
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FakeCog {}
         impl FakeCog {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `get_state` has unannotated parameter(s): gid (tests/test_spatial_measured.py:104:12)
         }
         let mut view = spatial.SpatialControlView(FakeCog(), 1);
@@ -2906,11 +2909,14 @@ impl RotationCoherenceTest {
         _sys.modules
             .setdefault("yt_dlp", _types.ModuleType("yt_dlp"));
         // project import `core.vc.music` resolved via crate::
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _NoiseSource {
             pub t: i64,
         }
         impl _NoiseSource {
+            pub fn __xlate_placeholder() -> Self {
+                Self { t: 0i64 }
+            }
             pub fn new() -> Self {
                 Self { t: 0 }
             }

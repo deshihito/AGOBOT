@@ -1003,6 +1003,15 @@ impl std::fmt::Display for HeatmapImage {
     }
 }
 impl HeatmapImage {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            server_name: String::new(),
+            started_at: String::new(),
+            period_start: String::new(),
+            period_end: String::new(),
+            matrix: Vec::new(),
+        }
+    }
     pub fn new(
         server_name: String,
         started_at: String,

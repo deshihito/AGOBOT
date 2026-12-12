@@ -2,9 +2,9 @@
  "source": "core/game/onenight/cog.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 21,
- "partial": 3,
+ "total": 54,
+ "full": 34,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/game/onenight/cog.py:11:0",
@@ -28,7 +28,7 @@
    "src": "core/game/onenight/cog.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete"
   },
   {
    "src": "core/game/onenight/cog.py:17:0",
@@ -85,16 +85,22 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/game/onenight/cog.py:172:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/onenight/cog.py:265:0",
+   "src": "core/game/onenight/cog.py:177:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/onenight/cog.py:193:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, host_id, lobby_msg"
+  },
+  {
+   "src": "core/game/onenight/cog.py:244:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce_result` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -115,6 +121,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/onenight/cog.py:175:24",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

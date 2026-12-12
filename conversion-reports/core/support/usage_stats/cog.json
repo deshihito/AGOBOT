@@ -2,9 +2,9 @@
  "source": "core/support/usage_stats/cog.py",
  "from": "python",
  "to": "rust",
- "total": 40,
- "full": 32,
- "partial": 2,
+ "total": 223,
+ "full": 197,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/usage_stats/cog.py:23:0",
@@ -31,16 +31,112 @@
    "reason": "method `get` has no rule"
   },
   {
-   "src": "core/support/usage_stats/cog.py:44:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/usage_stats/cog.py:58:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
   },
   {
-   "src": "core/support/usage_stats/cog.py:154:0",
+   "src": "core/support/usage_stats/cog.py:79:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .command is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:81:46",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .command is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:84:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_interaction` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:95:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:101:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:103:22",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:109:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `snapshot` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:110:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:111:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:112:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:113:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:115:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:115:23",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:116:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:117:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:127:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:151:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [
@@ -55,6 +151,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:114:16",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
+   "src": "core/support/usage_stats/cog.py:122:22",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   }
  ],
  "llm_filled": 0,

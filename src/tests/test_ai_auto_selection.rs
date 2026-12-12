@@ -2043,9 +2043,12 @@ pub fn __data_ROOT() -> &'static PathBuf {
 
 // UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_auto_selection.py:14:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Typing {}
 impl Typing {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn __aenter__(&self) -> Typing {
         self
     }

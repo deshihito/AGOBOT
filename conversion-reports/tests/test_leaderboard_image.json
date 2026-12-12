@@ -2,8 +2,8 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 293,
- "full": 212,
+ "total": 295,
+ "full": 217,
  "partial": 11,
  "unsupported": [
   {
@@ -313,12 +313,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_leaderboard_image.py:117:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:119:8",
    "node": "Class",
    "rule": "py-class-data",
@@ -341,18 +335,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:138:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_leaderboard_image.py:138:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `leaderboard` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:141:8",

@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 233,
- "full": 202,
- "partial": 13,
+ "total": 434,
+ "full": 385,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:22:0",
@@ -16,7 +16,7 @@
    "src": "core/game/wordle/cog.py:24:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, original_response_or_none, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): original_response_or_none, safe_delete"
   },
   {
    "src": "core/game/wordle/cog.py:25:0",
@@ -103,16 +103,88 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/wordle/cog.py:187:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/wordle/cog.py:388:0",
+   "src": "core/game/wordle/cog.py:192:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, rng"
+  },
+  {
+   "src": "core/game/wordle/cog.py:219:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_watch` has unannotated parameter(s): channel, timeout"
+  },
+  {
+   "src": "core/game/wordle/cog.py:227:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `submit_guess` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/wordle/cog.py:259:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:265:17",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:268:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:273:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/wordle/cog.py:280:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/wordle/cog.py:289:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/wordle/cog.py:336:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel, timeout"
+  },
+  {
+   "src": "core/game/wordle/cog.py:347:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/wordle/cog.py:375:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_wordle_daily_safely` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:378:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `wordle_daily_for` has no rule"
+  },
+  {
+   "src": "core/game/wordle/cog.py:382:26",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [
@@ -181,6 +253,42 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wordle/cog.py:264:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wordle/cog.py:279:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/wordle/cog.py:371:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/wordle/cog.py:372:51",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wordle/cog.py:374:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/wordle/cog.py:382:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/wordle/cog.py:51:8",

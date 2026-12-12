@@ -2182,7 +2182,7 @@ impl FakeMessage {
         self.deleted = true;
     }
     pub async fn edit(&mut self, kwargs: HashMap<String, Value>) -> FakeMessage {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
         if kwargs.contains_key("view") {
             self.view = Some(
                 kwargs
@@ -2230,8 +2230,8 @@ pub struct FakeRole {}
 impl FakeRole {
     pub fn new(role_id: Value, name: Value) -> Self {
         let mut __this = Self {};
-        __this.id = role_id;
-        __this.name = name;
+        __this.id = role_id.clone();
+        __this.name = name.clone();
         __this.mention = format!("<@&{}>", __str_of(&role_id));
         __this
     }

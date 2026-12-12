@@ -766,8 +766,12 @@ impl DeepAIClient {
             ]
             .into_iter()
         } {
-            let (mut status, mut _body, mut _h) =
-                self._call("/models".to_string(), cand.to_string(), None, 30);
+            let (mut status, mut _body, mut _h) = self._call(
+                "/models".to_string(),
+                cand.to_string(),
+                None,
+                Some(30 as f64),
+            );
             if status == 426 {
                 continue;
             }
@@ -828,7 +832,7 @@ impl DeepAIClient {
                 continue;
             }
             if _is_free(__get(&m, "theosPerRequest")) {
-                out.push(m);
+                out.push(m.clone());
             }
         }
         out
@@ -990,10 +994,14 @@ impl GatewayClient {
     }
 }
 
+#[derive(Clone)]
 pub struct FakeDeepAIClient {
     pub calls: i64,
 }
 impl FakeDeepAIClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self { calls: 0i64 }
+    }
     pub fn new() -> Self {
         Self { calls: 0 }
     }

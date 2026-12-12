@@ -2912,7 +2912,7 @@ impl CharModeFlowTest {
         }
         .map(|i| FakeMember::new(i, guild, ()))
         .collect::<Vec<_>>();
-        let mut cog = ngword.NGWord(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::support::ngword::cog::NGWord::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_ngword_options.py:59:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -2992,12 +2992,15 @@ impl HubOptionsTest {
         let mut channel = FakeChannel::new(520, guild, "game".to_string());
         let mut host = FakeMember::new(1, guild, ());
         let mut seen = serde_json::Value::Object(vec![].into_iter().collect());
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FakeNG {}
         impl FakeNG {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction, minutes, mode (tests/test_ngword_options.py:85:12)
         }
-        let mut hub = game.GameHub(__XlateNamespace::new(vec![(
+        let mut hub = crate::core::game::hub::cog::GameHub::new(__XlateNamespace::new(vec![(
             "get_cog".to_string(),
             serde_json::to_value(&(|name| if name == "NGWord" { FakeNG() } else { () })).unwrap(),
         )]));

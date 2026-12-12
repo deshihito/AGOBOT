@@ -2,8 +2,8 @@
  "source": "core/general/imakita/cog.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 20,
+ "total": 36,
+ "full": 25,
  "partial": 5,
  "unsupported": [
   {
@@ -37,10 +37,10 @@
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "core/general/imakita/cog.py:149:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/imakita/cog.py:150:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

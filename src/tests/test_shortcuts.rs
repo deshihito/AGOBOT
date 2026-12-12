@@ -2051,11 +2051,16 @@ pub use crate::core::general::shortcuts::ShortcutManagerView;
 
 pub use crate::core::support::panel_v2::as_panel_v2;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct MemoryStore {
     pub data: Value,
 }
 impl MemoryStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),

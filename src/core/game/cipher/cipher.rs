@@ -1287,7 +1287,7 @@ impl CipherGame {
                     .get(&digit)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", digit)))
                     .clone()
-                    .push(hint);
+                    .push(hint.clone());
             }
         }
         slots

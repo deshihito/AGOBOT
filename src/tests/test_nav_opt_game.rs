@@ -2220,7 +2220,7 @@ impl FakeResponse {
         false
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
     }
 }
 
@@ -2368,7 +2368,7 @@ impl GameHubPagerTest {
     }
     pub async fn test_next_button_switches_select_options(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameHubView, GameSelect, game_select_pages (tests/test_nav_opt_game.py:116:8)
-        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_nav_opt_game.py:117:8)
+        use crate::core::support::panel_v2::PanelLayoutView;
         let mut view = GameHubView(());
         let mut pages = game_select_pages();
         __xlate_assert_cmp(
@@ -2435,7 +2435,7 @@ impl GameHubPagerTest {
     pub async fn test_select_on_second_page_opens_detail(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView, GameSelect (tests/test_nav_opt_game.py:148:8)
         use crate::core::game::hub::game_guides::GAME_ORDER;
-        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_nav_opt_game.py:150:8)
+        use crate::core::support::panel_v2::PanelLayoutView;
         let mut view = GameHubView(());
         let mut select = view
             .children

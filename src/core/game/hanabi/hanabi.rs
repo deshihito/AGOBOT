@@ -869,7 +869,7 @@ impl HanabiGame {
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))
                 .clone()
-                .push(card);
+                .push(card.clone());
             self.knowledge
                 .get(&actor)
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", actor)))

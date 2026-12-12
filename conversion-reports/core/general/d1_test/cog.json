@@ -2,8 +2,8 @@
  "source": "core/general/d1_test/cog.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 1,
+ "total": 96,
+ "full": 83,
  "partial": 2,
  "unsupported": [
   {
@@ -25,16 +25,52 @@
    "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "core/general/d1_test/cog.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/d1_test/cog.py:29:12",
+   "node": "AsyncWith",
+   "rule": null,
+   "reason": "statement AsyncWith is not supported in v1"
   },
   {
-   "src": "core/general/d1_test/cog.py:67:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/d1_test/cog.py:44:21",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_subprocess_exec()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:49:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `communicate` has no rule"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:55:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:59:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:61:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:63:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/general/d1_test/cog.py:65:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [
@@ -53,5 +89,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

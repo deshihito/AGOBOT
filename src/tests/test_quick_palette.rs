@@ -2547,7 +2547,9 @@ impl QuickCommandFlowTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_cog` cannot be determined uniquely from its return statements (tests/test_quick_palette.py:131:4)
+    pub fn make_cog(&mut self, cogs: HashMap<String, Value>) -> QuickCog {
+        crate::core::general::quick::cog::QuickCog::new(fake_bot(HashMap::new()))
+    }
     pub async fn run_quick<__T0, __T1, __T2>(&mut self, __arg0: __T0, __arg1: __T1, __arg2: __T2) {
         todo!("UNIMPLEMENTED: method `run_quick` has unannotated parameter `cog`")
     }

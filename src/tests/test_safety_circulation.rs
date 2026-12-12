@@ -4442,7 +4442,7 @@ impl BatonConsumptionOrderTest {
         {
             let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
-                __data_T0(),
+                Some(__data_T0()),
                 cog.prison_store,
             )) {
                 Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
@@ -4481,7 +4481,7 @@ impl BatonConsumptionOrderTest {
         {
             let __v = match &(crate::core::game::hub::prison::block_message(
                 "1".to_string(),
-                __data_T0(),
+                Some(__data_T0()),
                 cog.prison_store,
             )) {
                 Some(__pyv_28) => __XlatePyVal::Str((__pyv_28).to_string()),

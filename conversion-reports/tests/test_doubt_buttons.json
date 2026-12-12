@@ -2,9 +2,9 @@
  "source": "tests/test_doubt_buttons.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 153,
- "partial": 3,
+ "total": 11,
+ "full": 6,
+ "partial": 2,
  "unsupported": [
   {
    "src": "tests/test_doubt_buttons.py:6:0",
@@ -19,124 +19,10 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): FakeBot, fast_time, press, choose, real_sleep"
   },
   {
-   "src": "tests/test_doubt_buttons.py:18:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.Doubt` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:18:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `FakeBot` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:20:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `ctx` has unannotated parameter `author`"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:24:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `new_game` has unannotated parameter `hands`"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:30:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `play` has unannotated parameter `game`"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:40:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:52:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:54:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:59:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:61:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:63:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:67:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.GameControlView` has no rule"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:69:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `press` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:70:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:74:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:81:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_fake_record` has unannotated parameter `guild_id`"
+   "src": "tests/test_doubt_buttons.py:13:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -151,12 +37,6 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
-  },
-  {
-   "src": "tests/test_doubt_buttons.py:17:23",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

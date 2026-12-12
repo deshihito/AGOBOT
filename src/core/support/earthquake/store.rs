@@ -299,10 +299,10 @@ pub fn default_path() -> PathBuf {
 pub struct PostedEvents {
     pub _path: PathBuf,
     pub _lock: std::sync::Arc<__XlateLock>,
+    pub _state: Option<Value>,
 }
 impl PostedEvents {
     pub fn new(path: Option<PathBuf>) -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/support/earthquake/store.py:78:8)
         Self {
             _path: if path.is_some() {
                 std::path::PathBuf::from(path)
@@ -310,10 +310,11 @@ impl PostedEvents {
                 default_path()
             },
             _lock: __XlateLock::new(),
+            _state: None,
         }
     }
     pub fn path(&self) -> PathBuf {
-        self._path
+        self._path.clone()
     }
     pub fn load(&self) -> Value {
         let __lock_0 = {
@@ -402,14 +403,10 @@ impl PostedEvents {
                     let mut tmp = self._path.with_extension(".tmp".trim_start_matches('.'));
                     std::fs::write(
                         &tmp,
-                        &serde_json::to_string(&serde_json::Value::Object(
-                            vec![(
-                                ("posted").to_string(),
-                                serde_json::to_value(&(self._state)).unwrap(),
-                            )]
-                            .into_iter()
-                            .collect(),
-                        ))
+                        &serde_json::to_string(&HashMap::from([(
+                            "posted".to_string(),
+                            self._state,
+                        )]))
                         .unwrap(),
                     )
                     .unwrap();

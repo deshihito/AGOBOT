@@ -157,8 +157,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
 }
 
+#[derive(Clone)]
 pub struct EventsMixin {}
 impl EventsMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub const _combined_write_disabled: bool = false;
     // UNIMPLEMENTED: decorator `@commands.Cog.listener()` is unsupported by default (core/game/rta/events.py:32:4)
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/rta/events.py:32:4)

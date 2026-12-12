@@ -2,9 +2,9 @@
  "source": "core/game/liardice/cog.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 97,
- "partial": 4,
+ "total": 240,
+ "full": 215,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/liardice/cog.py:11:0",
@@ -19,28 +19,106 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/liardice/cog.py:15:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/liardice/cog.py:49:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/liardice/cog.py:91:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/liardice/cog.py:234:0",
+   "src": "core/game/liardice/cog.py:65:8",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_count` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:69:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_face` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:73:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:74:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:79:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_confirm` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:87:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:98:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/liardice/cog.py:136:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/liardice/cog.py:168:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_mine` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:175:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_bid` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:180:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_challenge` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/liardice/cog.py:188:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:190:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:192:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/liardice/cog.py:196:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_refresh` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/liardice/cog.py:205:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_bid` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/liardice/cog.py:213:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_challenge` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -67,6 +145,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/liardice/cog.py:58:24",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/liardice/cog.py:61:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

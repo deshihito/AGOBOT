@@ -2,8 +2,8 @@
  "source": "core/vc/music/entry.py",
  "from": "python",
  "to": "rust",
- "total": 52,
- "full": 7,
+ "total": 55,
+ "full": 10,
  "partial": 12,
  "unsupported": [
   {
@@ -199,10 +199,10 @@
    "reason": "inheritance from StateMixin, LoaderMixin, ConnectionMixin, PanelMixin, SourcesMixin, SearchMixin, PlaybackMixin, PlaylistsMixin, RestoreMixin, AutoplayMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/vc/music/entry.py:91:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/music/entry.py:92:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

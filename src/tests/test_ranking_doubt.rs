@@ -2142,7 +2142,7 @@ impl DoubtRankingTest {
     pub async fn test_winner_recorded_once(&mut self) {
         let mut guild = FakeGuild::new(6);
         let mut channel = FakeChannel::new(220, guild, "game".to_string());
-        let mut cog = doubt.Doubt(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::game::doubt::cog::Doubt::new(__XlateNamespace::new(vec![]));
         let mut game = __XlateObject::new();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_ranking_doubt.py:22:8)
         (cog.declare_winner(channel, game, 3)).await;

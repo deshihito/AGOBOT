@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_panel_refresh.py",
  "from": "python",
  "to": "rust",
- "total": 118,
- "full": 96,
- "partial": 13,
+ "total": 137,
+ "full": 114,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_server_assist_panel_refresh.py:9:0",
@@ -25,16 +25,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_panel_refresh.py:38:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_panel_refresh.py:50:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:54:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:102:4",
@@ -85,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_server_assist_panel_refresh.py:47:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `is_default` inferred as `bool`"
   },
   {
    "src": "tests/test_server_assist_panel_refresh.py:80:0",

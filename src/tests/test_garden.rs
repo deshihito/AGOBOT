@@ -3504,7 +3504,7 @@ impl BonsaiTest {
         let mut plant = crate::core::general::garden::garden::new_plant(
             "bonsai".to_string(),
             T0,
-            __XlateRandom::new_seeded(1),
+            Some(__XlateRandom::new_seeded(1)),
         );
         __xlate_assert_in(
             __xlate_py_from_json(
@@ -4144,12 +4144,12 @@ impl RenderTest {
             crate::core::general::garden::garden::new_plant(
                 "grass".to_string(),
                 T0,
-                __XlateRandom::new_seeded(1),
+                Some(__XlateRandom::new_seeded(1)),
             ),
             crate::core::general::garden::garden::new_plant(
                 "tree".to_string(),
                 T0,
-                __XlateRandom::new_seeded(2),
+                Some(__XlateRandom::new_seeded(2)),
             ),
             (),
         ];
@@ -4172,7 +4172,7 @@ impl RenderTest {
             crate::core::general::garden::garden::new_plant(
                 "bonsai".to_string(),
                 T0,
-                __XlateRandom::new_seeded(5),
+                Some(__XlateRandom::new_seeded(5)),
             ),
             (),
             (),

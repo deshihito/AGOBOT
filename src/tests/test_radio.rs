@@ -2917,7 +2917,7 @@ impl FakeChannel {
             serde_json::to_value(&(self.guild)).unwrap(),
             serde_json::to_value(&(self)).unwrap(),
         );
-        self.guild.voice_client = vc;
+        self.guild.voice_client = vc.clone();
         vc
     }
 }
@@ -2990,9 +2990,12 @@ impl FakeGuild {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeUser {}
 impl FakeUser {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub const id: i64 = 99;
     pub const display_name: &'static str = "テスト";
     pub const name: &'static str = "テスト";

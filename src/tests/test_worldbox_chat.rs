@@ -346,8 +346,12 @@ pub fn test_poll_cleans_broken_and_expired() {
 }
 
 pub fn test_poll_kv_failure_returns_zero() {
+    #[derive(Clone)]
     pub struct DownKV {}
     impl DownKV {
+        pub fn __xlate_placeholder() -> Self {
+            Self {}
+        }
         pub async fn load_all(&self) {
             __xlate_raise("RuntimeError", format!("{}", "down"));
         }

@@ -35,6 +35,21 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -140,6 +155,98 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
 }
 struct __XlateMt19937 {
     mt: [u32; 624],
@@ -839,6 +946,409 @@ impl __XlateLogger {
     }
 }
 
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
+    }
+}
+
 // import asyncio (mapped)
 
 // import logging (mapped)
@@ -850,7 +1360,8 @@ impl __XlateLogger {
 // project import `core.game.hub` resolved via crate::
 
 pub use crate::core::game::hub::game_v2::text_panel;
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete (core/game/shinkei/cog.py:17:0)
+pub use crate::core::game::hub::game_v2::GamePanelView;
+// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete (core/game/shinkei/cog.py:17:0)
 
 pub use crate::core::support::emojis::strip_leading_clock;
 
@@ -938,9 +1449,9 @@ impl ShinkeiGame {
             message: None,
             last_notice: None,
         };
-        __this.channel_id = channel_id;
-        __this.guild_id = guild_id;
-        __this.host_id = host_id;
+        __this.channel_id = channel_id.clone();
+        __this.guild_id = guild_id.clone();
+        __this.host_id = host_id.clone();
         __this.players = serde_json::Value::Object(vec![].into_iter().collect());
         __this.cards = Some(serde_json::to_value(&(__truthy(&cards) || todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))).unwrap());
         __this.matched = serde_json::Value::Object(vec![].into_iter().collect());
@@ -1006,9 +1517,209 @@ impl ShinkeiGame {
 
 // UNIMPLEMENTED: class JoinView: inheritance from LobbyView is not supported in v1 (core/game/shinkei/cog.py:153:0)
 
-// UNIMPLEMENTED: class Shinkei: inheritance from commands.Cog is not supported in v1 (core/game/shinkei/cog.py:177:0)
+#[derive(Clone)]
+pub struct Shinkei {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub games: Value,
+}
+impl Shinkei {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("Shinkei".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("listeners".to_string(), serde_json::Value::Array(vec![]));
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            games: serde_json::Value::Null,
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.games = serde_json::Value::Object(vec![].into_iter().collect());
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "Shinkei".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    // UNIMPLEMENTED: function `start_recruit` has unannotated parameter(s): interaction (core/game/shinkei/cog.py:182:4)
+    pub fn board_text(&self, g: ShinkeiGame, note: String) -> String {
+        if g.phase.as_str() == "playing" {
+            let mut head = format!(
+                "{} さんの番です（{}秒）。? のカードを2枚めくってください。",
+                (g.players)
+                    .get((g.current()) as usize)
+                    .unwrap_or_else(|| __xlate_raise(
+                        "IndexError",
+                        "list index out of range".to_string()
+                    ))
+                    .clone()
+                    .mention,
+                TURN_SECONDS
+            );
+        } else {
+            let mut head = "ゲーム終了";
+        }
+        let mut body = format!("{}\n{}", head, note).trim().to_string();
+        body.push_str(&format!(
+            "\n\n## ペア（残り {}）\n{}",
+            PAIRS - __floordiv(__len(&g.matched), 2),
+            __xlate_slice_str(&g.score_text(), None, Some(1024 as i64), None)
+        ));
+        body
+    }
+    pub async fn refresh(&self, g: ShinkeiGame, note: String) {
+        if g.message.is_some() {
+            (g.message.edit()).await;
+        }
+    }
+    // UNIMPLEMENTED: function `_notice` has unannotated parameter(s): channel (core/game/shinkei/cog.py:221:4)
+    // UNIMPLEMENTED: function `run_game` has unannotated parameter(s): channel (core/game/shinkei/cog.py:227:4)
+    // UNIMPLEMENTED: function `_play_loop` has unannotated parameter(s): channel (core/game/shinkei/cog.py:234:4)
+    // UNIMPLEMENTED: function `play_turn` has unannotated parameter(s): channel (core/game/shinkei/cog.py:246:4)
+    // UNIMPLEMENTED: function `idle_turn` has unannotated parameter(s): channel, uid (core/game/shinkei/cog.py:267:4)
+    // UNIMPLEMENTED: function `on_flip` has unannotated parameter(s): interaction (core/game/shinkei/cog.py:298:4)
+    // UNIMPLEMENTED: function `finish` has unannotated parameter(s): channel (core/game/shinkei/cog.py:318:4)
+    pub fn _save_snapshot(&self, g: ShinkeiGame) {
+        if g.phase.as_str() != "playing" {
+            return;
+        }
+        let mut state = serde_json::Value::Object(
+            vec![
+                (
+                    ("host_id").to_string(),
+                    serde_json::to_value(&(g.host_id)).unwrap(),
+                ),
+                (
+                    ("players").to_string(),
+                    serde_json::to_value(
+                        &(g.players
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .into_iter()
+                            .filter_map(|__comp_item| {
+                                let (uid, m) = __comp_item.clone();
+                                Some(vec![
+                                    serde_json::to_value(&(uid)).unwrap(),
+                                    serde_json::to_value(
+                                        &(if m.is_some() {
+                                            game_restore.member_ref(m)
+                                        } else {
+                                            ()
+                                        }),
+                                    )
+                                    .unwrap(),
+                                ])
+                            })
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("cards").to_string(),
+                    serde_json::to_value(&(g.cards.into_iter().collect::<Vec<_>>())).unwrap(),
+                ),
+                (
+                    ("matched").to_string(),
+                    serde_json::to_value(
+                        &(g.matched
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .into_iter()
+                            .filter_map(|__comp_item| {
+                                let (idx, uid) = __comp_item.clone();
+                                Some(vec![
+                                    serde_json::to_value(&(idx)).unwrap(),
+                                    serde_json::to_value(&(uid)).unwrap(),
+                                ])
+                            })
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("scores").to_string(),
+                    serde_json::to_value(
+                        &(g.scores
+                            .as_object()
+                            .unwrap()
+                            .iter()
+                            .into_iter()
+                            .filter_map(|__comp_item| {
+                                let (uid, n) = __comp_item.clone();
+                                Some(vec![
+                                    serde_json::to_value(&(uid)).unwrap(),
+                                    serde_json::to_value(&(n)).unwrap(),
+                                ])
+                            })
+                            .collect::<Vec<_>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    ("turn_index").to_string(),
+                    serde_json::to_value(&(g.turn_index)).unwrap(),
+                ),
+                (
+                    ("message_id").to_string(),
+                    serde_json::to_value(&(getattr(g.message, "id", ()))).unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        crate::core::game::hub::game_restore::save_session(
+            "shinkei".to_string(),
+            g.channel_id,
+            g.guild_id,
+            &state,
+        );
+    }
+    // UNIMPLEMENTED: function `_clear_snapshot` has unannotated parameter(s): channel_id (core/game/shinkei/cog.py:366:4)
+    pub async fn restore_after_restart(&self) {
+        let mut entries =
+            crate::core::game::hub::game_restore::session_entries("shinkei".to_string());
+        for (channel_id, entry) in entries.iter() {
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/shinkei/cog.py:376:12)
+            if !(restored) {
+                crate::core::game::hub::game_restore::clear_session(
+                    "shinkei".to_string(),
+                    channel_id,
+                );
+            }
+        }
+        crate::core::game::hub::game_restore::flush_store();
+    }
+    // UNIMPLEMENTED: function `_restore_session` has unannotated parameter(s): channel_id, entry (core/game/shinkei/cog.py:385:4)
+    // UNIMPLEMENTED: function `_run_restored_session` has unannotated parameter(s): channel (core/game/shinkei/cog.py:429:4)
+}
 
-// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/game/shinkei/cog.py:442:0)
+pub async fn setup(bot: __XlateBot) {
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(Shinkei::new(bot).__xlate_cog_meta())
+    };
+}
 
 pub fn main() {
     __xlate_install_exc_hook();

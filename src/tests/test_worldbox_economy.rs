@@ -6,6 +6,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __str_of(v: &serde_json::Value) -> String {
@@ -2355,23 +2357,43 @@ pub const NEW_USER_BALANCE: i64 = 10000;
 
 #[derive(Debug)]
 pub struct FakeKV {
+    pub store: Value,
     pub fail_load: bool,
     pub set_calls: i64,
+    pub fail_set_call_numbers: HashSet<i64>,
+    pub deleted: Vec<String>,
 }
 impl FakeKV {
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:22:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:25:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:26:8)
-        Self {
+        let mut __this = Self {
+            store: serde_json::Value::Null,
             fail_load: false,
-            set_calls: 0,
-        }
+            set_calls: 0i64,
+            fail_set_call_numbers: std::collections::HashSet::new(),
+            deleted: Vec::new(),
+        };
+        __this.store = serde_json::Value::Object(vec![].into_iter().collect());
+        __this.fail_load = false;
+        __this.set_calls = 0;
+        __this.fail_set_call_numbers = std::collections::HashSet::new();
+        __this.deleted = vec![];
+        __this
     }
-    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_worldbox_economy.py:28:4)
-    // UNIMPLEMENTED: function `load_one` has unannotated parameter(s): key (tests/test_worldbox_economy.py:33:4)
-    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_worldbox_economy.py:36:4)
-    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_worldbox_economy.py:42:4)
+    pub async fn load_all(&mut self) -> Value {
+        if self.fail_load {
+            __xlate_raise("ConnectionError", format!("{}", "down"));
+        }
+        serde_json::to_value(&(self.store)).unwrap_or(serde_json::Value::Null)
+    }
+    pub async fn load_one<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `load_one` has unannotated parameter `key`")
+    }
+    pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
+    }
+    pub async fn delete<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `delete` has unannotated parameter `key`")
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -2389,21 +2411,32 @@ impl std::fmt::Display for FakeRPCError {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeWallet {
+    pub balances: HashMap<String, i64>,
+    pub change_calls: Vec<(String, i64)>,
     pub none_on_positive: bool,
     pub none_on_positive_once: bool,
     pub transfer_mode: String,
 }
 impl FakeWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            balances: std::collections::HashMap::new(),
+            change_calls: Vec::new(),
+            none_on_positive: false,
+            none_on_positive_once: false,
+            transfer_mode: String::new(),
+        }
+    }
     fn __classvar_INSUFFICIENT() -> __XlateObject {
         static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
         DATA.get_or_init(|| __XlateObject::new()).clone()
     }
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:57:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_worldbox_economy.py:58:8)
         Self {
+            balances: HashMap::new(),
+            change_calls: vec![],
             none_on_positive: false,
             none_on_positive_once: false,
             transfer_mode: "ok".to_string(),
@@ -2413,13 +2446,20 @@ impl FakeWallet {
     // UNIMPLEMENTED: function `_transfer_atomic` has unannotated parameter(s): sender_id, receiver_id, amount (tests/test_worldbox_economy.py:82:4)
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeEconomyStore {
     pub pool: i64,
     pub treasury: i64,
     pub pay_calls: i64,
 }
 impl FakeEconomyStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            pool: 0i64,
+            treasury: 0i64,
+            pay_calls: 0i64,
+        }
+    }
     pub fn new(pool: i64, treasury: i64) -> Self {
         Self {
             pool,
@@ -2616,10 +2656,18 @@ impl WorkerCase {
             .collect(),
         );
         op.update(overrides);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:163:8)
+        self.kv.store[(op)
+            .get("id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+            .clone()] = serde_json::to_value(&(op)).unwrap();
         op
     }
-    // UNIMPLEMENTED: return type of `record` cannot be determined uniquely from its return statements (tests/test_worldbox_economy.py:166:4)
+    pub fn record(&mut self, op_id: String) -> Value {
+        (self.kv.store)
+            .get(op_id.as_str())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", op_id.as_str())))
+            .clone()
+    }
 }
 
 pub struct TestParseOp {
@@ -3141,34 +3189,148 @@ impl TestAppliedLedger {
             .collect(),
         );
         op.update(overrides);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:742:8)
+        self.kv.store[(op)
+            .get("id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+            .clone()] = serde_json::to_value(&(op)).unwrap();
         op
     }
     pub fn _age_claim(&mut self, op_id: String) {
-        let mut record = self.kv.store[op_id];
-        record["claim"]["at"] -=
-            (crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS
-                * 1000.0 as i64)
-                + 1000;
+        let mut record = (self.kv.store)
+            .get(op_id.as_str())
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", op_id.as_str())))
+            .clone();
+        ((record)
+            .get("claim")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+            .clone())
+        .get("at")
+        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "at")))
+        .clone() -= (crate::core::general::circulation::worldbox_economy::CLAIM_STALE_SECONDS
+            * 1000.0 as i64)
+            + 1000;
     }
     pub async fn test_result_write_failure_does_not_double_apply(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:750:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
         self.kv.fail_set_call_numbers = std::collections::HashSet::from([2]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("pending").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.applied.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("applied").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.applied.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("appliedAmount")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "appliedAmount")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         self.kv.fail_set_call_numbers = std::collections::HashSet::new();
         self._age_claim(__str_of(
@@ -3180,8 +3342,18 @@ impl TestAppliedLedger {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            Some(format!("{}", "二重適用してはいけない")),
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.wallet.change_calls).len() as i64) as i128),
@@ -3189,15 +3361,48 @@ impl TestAppliedLedger {
             self.__base.long_message,
             None,
         );
-        let mut record = self.kv.store[(op)
-            .get("id")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut record = (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("appliedAmount")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "appliedAmount")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.worker._metric_buffer).len() as i64) as i128),
@@ -3207,27 +3412,108 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applied_ledger_restores_done_without_reapplying(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:771:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:773:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let mut record = self.kv.store[(op)
+        self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
+            .clone()] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("applied")).unwrap(),
+                    ),
+                    (
+                        ("appliedAmount").to_string(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ),
+                    (
+                        ("metricRecorded").to_string(),
+                        serde_json::to_value(&(false)).unwrap(),
+                    ),
+                    (("at").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.wallet.change_calls)
+                    .iter()
+                    .map(|__pyv_14| {
+                        let __pyt_15 = (__pyv_14);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_15.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        let mut record = (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("appliedAmount")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "appliedAmount")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.worker._metric_buffer).len() as i64) as i128),
@@ -3235,20 +3521,127 @@ impl TestAppliedLedger {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
+        {
+            let __a = __xlate_py_from_json(
+                &(((self.applied.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("metricRecorded")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "metricRecorded")))
+                .clone()),
+            );
+            let __b = __XlatePyVal::Bool((true));
+            if !(matches!(__a, __XlatePyVal::Bool(true))) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_applied_ledger_with_metric_recorded_skips_metric(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:787:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:789:8)
+        self.applied.store[(op)
+            .get("id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+            .clone()] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("applied")).unwrap(),
+                    ),
+                    (
+                        ("appliedAmount").to_string(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ),
+                    (
+                        ("metricRecorded").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (("at").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.wallet.change_calls)
+                    .iter()
+                    .map(|__pyv_18| {
+                        let __pyt_19 = (__pyv_18);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_19.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.worker._metric_buffer).len() as i64) as i128),
@@ -3258,75 +3651,283 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applying_only_becomes_apply_uncertain(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:799:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:801:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let mut record = self.kv.store[(op)
+        self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
+            .clone()] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("applying")).unwrap(),
+                    ),
+                    (("at").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.wallet.change_calls)
+                    .iter()
+                    .map(|__pyv_22| {
+                        let __pyt_23 = (__pyv_22);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_23.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        let mut record = (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("error")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "error")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("apply_uncertain").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_failed_ledger_rewrites_failed_without_reapplying(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:810:8)
+        self.wallet.balances.insert(ME, 100);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:812:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        let mut record = self.kv.store[(op)
+        self.applied.store[(op)
             .get("id")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
+            .clone()] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("failed")).unwrap(),
+                    ),
+                    (
+                        ("error").to_string(),
+                        serde_json::to_value(&("insufficient_funds")).unwrap(),
+                    ),
+                    (("at").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.wallet.change_calls)
+                    .iter()
+                    .map(|__pyv_26| {
+                        let __pyt_27 = (__pyv_26);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_27.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_27.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        let mut record = (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("error")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "error")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("insufficient_funds").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_normal_flow_writes_applied_ledger(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:823:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut entry = self.applied.store[(op)
-            .get("id")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
+        let mut entry = (self.applied.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("applied").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("appliedAmount")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "appliedAmount")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __a = __xlate_py_from_json(
+                &((entry)
+                    .get("metricRecorded")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "metricRecorded")))
+                    .clone()),
+            );
+            let __b = __XlatePyVal::Bool((true));
+            if !(matches!(__a, __XlatePyVal::Bool(true))) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not {}", __xlate_py_repr(&__a), __xlate_py_repr(&__b)),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.wallet.change_calls).len() as i64) as i128),
@@ -3336,20 +3937,53 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_failed_op_writes_failed_ledger(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:835:8)
+        self.wallet.balances.insert(ME, 100);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut entry = self.applied.store[(op)
-            .get("id")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut entry = (self.applied.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((entry)
+                    .get("error")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "error")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("insufficient_funds").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.wallet.change_calls).len() as i64) as i128),
@@ -3357,19 +3991,72 @@ impl TestAppliedLedger {
             self.__base.long_message,
             None,
         );
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:845:8)
+        (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone()["status"] = serde_json::to_value(&("pending")).unwrap();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut record = self.kv.store[(op)
-            .get("id")
-            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-            .clone()];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut record = (self.kv.store)
+            .get(
+                ((op)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone())
+                .as_str()
+                .unwrap_or(""),
+            )
+            .unwrap_or_else(|| {
+                __xlate_raise(
+                    "KeyError",
+                    format!(
+                        "'{}'",
+                        (op).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    ),
+                )
+            })
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("failed").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((record)
+                    .get("error")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "error")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("insufficient_funds").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.wallet.change_calls).len() as i64) as i128),
@@ -3379,20 +4066,75 @@ impl TestAppliedLedger {
         );
     }
     pub async fn test_applying_write_failure_blocks_apply(&mut self) {
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:853:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
         self.applied.fail_set_call_numbers = std::collections::HashSet::from([1]);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.wallet.change_calls)
+                    .iter()
+                    .map(|__pyv_30| {
+                        let __pyt_31 = (__pyv_30);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_31.0).to_string()),
+                            __XlatePyVal::Int((*(&__pyt_31.1)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("pending").to_string()),
+            self.__base.long_message,
+            None,
         );
         self.applied.fail_set_call_numbers = std::collections::HashSet::new();
         self._age_claim(__str_of(
@@ -3404,41 +4146,172 @@ impl TestAppliedLedger {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_terminal_ops_prune_their_ledger(&mut self) {
         let mut op_id = "op-done-ledger";
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:868:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:869:8)
+        self.kv.store[op_id] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (("id").to_string(), serde_json::to_value(&(op_id)).unwrap()),
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("done")).unwrap(),
+                    ),
+                    (
+                        ("appliedAt").to_string(),
+                        serde_json::to_value(&(100)).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
+        self.applied.store[op_id] = serde_json::to_value(
+            &(serde_json::Value::Object(
+                vec![
+                    (
+                        ("status").to_string(),
+                        serde_json::to_value(&("applied")).unwrap(),
+                    ),
+                    (
+                        ("appliedAmount").to_string(),
+                        serde_json::to_value(&(300)).unwrap(),
+                    ),
+                    (
+                        ("metricRecorded").to_string(),
+                        serde_json::to_value(&(true)).unwrap(),
+                    ),
+                    (("at").to_string(), serde_json::to_value(&(1)).unwrap()),
+                ]
+                .into_iter()
+                .collect(),
+            )),
+        )
+        .unwrap();
         self.worker._last_full_scan_ms = 0;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((op_id).to_string()),
+            __xlate_py_from_json(&(self.applied.store)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((op_id).to_string()),
+            __xlate_py_from_json(&(self.kv.store)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_worker_without_applied_kv_keeps_old_behavior(&mut self) {
         let mut worker = wb.WorldBoxEconomyWorker();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:888:8)
+        self.wallet.balances.insert(ME, 1000);
         let mut op = self.add_op(HashMap::from([("amount".to_string(), 300)]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(self.applied.store)),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3732,9 +4605,12 @@ impl TestAdaptiveEconomyLoop {
     pub async fn test_loop_survives_poll_exceptions_and_cancels(&mut self) {
         // import asyncio (mapped)
         let mut calls = HashMap::from([("n".to_string(), 0)]);
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FlakyWorker {}
         impl FlakyWorker {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn poll_once(&self) -> i64 {
                 (calls)
                     .get("n")
@@ -3792,9 +4668,12 @@ impl TestAdaptiveEconomyLoop {
         // import asyncio (mapped)
         let mut ready = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
         let mut polled = todo!("UNIMPLEMENTED: `asyncio.Event()` requires an async runtime (tokio/async-std) and is unsupported");
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Worker {}
         impl Worker {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn poll_once(&self) -> i64 {
                 polled.set();
                 0
@@ -3834,7 +4713,7 @@ pub fn test_apply_metric_aggregates_by_reason() {
             .collect(),
         ),
         120,
-        5000,
+        Some(5000),
     );
     if !(rec
         == serde_json::Value::Object(
@@ -3883,7 +4762,7 @@ pub fn test_apply_metric_aggregates_by_reason() {
             .collect(),
         ),
         30,
-        4800,
+        Some(4800),
     );
     rec = apply_metric(
         &rec,
@@ -3902,7 +4781,7 @@ pub fn test_apply_metric_aggregates_by_reason() {
             .collect(),
         ),
         50,
-        4800,
+        Some(4800),
     );
     rec = apply_metric(
         &rec,
@@ -4019,8 +4898,8 @@ pub fn test_wbstate_lines_format() {
     use crate::core::support::worldbox::state::build_state_lines;
     let mut lines = build_state_lines(
         "123".to_string(),
-        1500,
-        serde_json::Value::Object(
+        Some(1500),
+        Some(serde_json::Value::Object(
             vec![
                 (("hp").to_string(), serde_json::to_value(&(80)).unwrap()),
                 (("hunger").to_string(), serde_json::to_value(&(55)).unwrap()),
@@ -4064,8 +4943,8 @@ pub fn test_wbstate_lines_format() {
             ]
             .into_iter()
             .collect(),
-        ),
-        serde_json::Value::Object(
+        )),
+        Some(serde_json::Value::Object(
             vec![
                 (
                     ("space").to_string(),
@@ -4076,7 +4955,7 @@ pub fn test_wbstate_lines_format() {
             ]
             .into_iter()
             .collect(),
-        ),
+        )),
         None,
         "テスト国",
         "king",
@@ -4103,9 +4982,55 @@ pub fn test_wbstate_lines_format() {
     }
 }
 
-// UNIMPLEMENTED: class MatchingKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_economy.py:1037:0)
+#[derive(Clone)]
+pub struct MatchingKV {
+    pub __base: FakeKV,
+    pub matching_calls: i64,
+    pub load_all_calls: i64,
+    pub deleted: Vec<String>,
+}
+impl MatchingKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: FakeKV::__xlate_placeholder(),
+            matching_calls: 0i64,
+            load_all_calls: 0i64,
+            deleted: Vec::new(),
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.__base = FakeKV::new();
+        __this.matching_calls = 0;
+        __this.load_all_calls = 0;
+        __this.deleted = vec![];
+        __this
+    }
+    // UNIMPLEMENTED: return type of `load_all` cannot be determined uniquely from its return statements (tests/test_worldbox_economy.py:1046:4)
+    // UNIMPLEMENTED: function `load_matching` has unannotated parameter(s): match (tests/test_worldbox_economy.py:1050:4)
+    // UNIMPLEMENTED: function `delete` has unannotated parameter(s): key (tests/test_worldbox_economy.py:1057:4)
+}
 
-// UNIMPLEMENTED: class CountingMetricsKV: inheritance from FakeKV is not supported in v1 (tests/test_worldbox_economy.py:1062:0)
+#[derive(Clone)]
+pub struct CountingMetricsKV {
+    pub __base: FakeKV,
+    pub set_calls: i64,
+}
+impl CountingMetricsKV {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: FakeKV::__xlate_placeholder(),
+            set_calls: 0i64,
+        }
+    }
+    pub fn new() -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.__base = FakeKV::new();
+        __this.set_calls = 0;
+        __this
+    }
+    // UNIMPLEMENTED: function `set` has unannotated parameter(s): key, value (tests/test_worldbox_economy.py:1067:4)
+}
 
 pub struct TestPendingFastPath {
     pub __base: __XlateTestCase,
@@ -4221,7 +5146,7 @@ impl TestPendingFastPath {
     pub fn setUp(&mut self) {
         self.kv = MatchingKV::new();
         self.wallet = FakeWallet::new();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:1078:8)
+        self.wallet.balances.insert(ME, 100000);
         self.store = FakeEconomyStore::new(100000, 0);
         self.history = vec![];
         self.metrics = CountingMetricsKV::new();
@@ -4273,13 +5198,36 @@ impl TestPendingFastPath {
             .collect(),
         );
         op.update(overrides);
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:1110:8)
+        self.kv.__base.store[(op)
+            .get("id")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+            .clone()] = serde_json::to_value(&(op)).unwrap();
         op
     }
     pub async fn test_poll_uses_matching_not_full_scan(&mut self) {
         let mut op = self.add_op(serde_json::Value::Object(vec![].into_iter().collect()));
         for i in 0..50 {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_worldbox_economy.py:1116:12)
+            self.kv.__base.store[format!("old-{}", i)] = serde_json::to_value(
+                &(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("id").to_string(),
+                            serde_json::to_value(&(format!("old-{}", i))).unwrap(),
+                        ),
+                        (
+                            ("status").to_string(),
+                            serde_json::to_value(&("done")).unwrap(),
+                        ),
+                        (
+                            ("appliedAt").to_string(),
+                            serde_json::to_value(&(i)).unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                )),
+            )
+            .unwrap();
         }
         self.worker._last_full_scan_ms =
             crate::core::general::circulation::worldbox_economy::_now_ms();
@@ -4299,11 +5247,52 @@ impl TestPendingFastPath {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.__base.store)
+                    .get(
+                        ((op)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone())
+                        .as_str()
+                        .unwrap_or(""),
+                    )
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!(
+                                "'{}'",
+                                (op).get("id")
+                                    .unwrap_or_else(|| __xlate_raise(
+                                        "KeyError",
+                                        format!("'{}'", "id")
+                                    ))
+                                    .clone()
+                            ),
+                        )
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (self
+                    .wallet
+                    .balances
+                    .get(ME)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", ME)))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((100000 - 100) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_full_scan_prunes_terminal_ops(&mut self) {
@@ -4313,13 +5302,48 @@ impl TestPendingFastPath {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (self.kv.deleted)
+                    .iter()
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("term-0").to_string()),
+                __XlatePyVal::Str(("term-1").to_string()),
+                __XlatePyVal::Str(("term-2").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("term-3").to_string()),
+            __xlate_py_from_json(&(self.kv.__base.store)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("term-4").to_string()),
+            __xlate_py_from_json(&(self.kv.__base.store)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((self.kv.__base.store)
+                    .get((op["id"]) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("status")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_metrics_are_batched_until_flush(&mut self) {
@@ -4345,7 +5369,15 @@ impl TestPendingFastPath {
             self.__base.long_message,
             None,
         );
-        let (mut record) = self.metrics.store.values().into_iter().collect::<Vec<_>>();
+        let (mut record) = self
+            .metrics
+            .__base
+            .store
+            .as_object()
+            .unwrap()
+            .values()
+            .into_iter()
+            .collect::<Vec<_>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

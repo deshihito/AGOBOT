@@ -2409,6 +2409,437 @@ impl std::fmt::Display for __XlateTextInput {
     }
 }
 
+// ---- Components V2 value objects (discord.py 2.7.1 payloads) ----
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateTextDisplay(std::rc::Rc<std::cell::RefCell<(String, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateTextDisplay {
+    fn new(content: String, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((content, id))))
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(10));
+        __m.insert(
+            "content".to_string(),
+            serde_json::Value::String(__t.0.clone()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_content(&self) -> String {
+        self.0.borrow().0.clone()
+    }
+    fn set_content(&self, __v: String) {
+        self.0.borrow_mut().0 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::TextDisplay(self)
+    }
+}
+impl PartialEq for __XlateTextDisplay {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateTextDisplay {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<TextDisplay content={:?}>", self.0.borrow().0)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateSeparator(std::rc::Rc<std::cell::RefCell<(bool, i64, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateSeparator {
+    fn new(visible: bool, spacing: i64, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            visible, spacing, id,
+        ))))
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(14));
+        __m.insert("divider".to_string(), serde_json::json!(__t.0));
+        __m.insert("spacing".to_string(), serde_json::json!(__t.1));
+        if let Some(__id) = __t.2 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_visible(&self) -> bool {
+        self.0.borrow().0
+    }
+    fn set_visible(&self, __v: bool) {
+        self.0.borrow_mut().0 = __v;
+    }
+    fn get_spacing(&self) -> i64 {
+        self.0.borrow().1
+    }
+    fn set_spacing(&self, __v: i64) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().2
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().2 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Separator(self)
+    }
+}
+impl PartialEq for __XlateSeparator {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateSeparator {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let __t = self.0.borrow();
+        write!(__f, "<Separator visible={} spacing={}>", __t.0, __t.1)
+    }
+}
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateMediaGalleryItem {
+    media: String,
+    description: Option<String>,
+    spoiler: bool,
+}
+#[allow(dead_code)]
+impl __XlateMediaGalleryItem {
+    fn new(media: String, description: Option<String>, spoiler: bool) -> Self {
+        Self {
+            media,
+            description,
+            spoiler,
+        }
+    }
+    fn to_dict(&self) -> serde_json::Value {
+        let mut __media = serde_json::Map::new();
+        __media.insert(
+            "url".to_string(),
+            serde_json::Value::String(self.media.clone()),
+        );
+        let mut __m = serde_json::Map::new();
+        __m.insert("media".to_string(), serde_json::Value::Object(__media));
+        __m.insert("spoiler".to_string(), serde_json::json!(self.spoiler));
+        if let Some(__d) = &self.description {
+            __m.insert(
+                "description".to_string(),
+                serde_json::Value::String(__d.clone()),
+            );
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_media(&self) -> String {
+        self.media.clone()
+    }
+    fn set_media(&mut self, __v: String) {
+        self.media = __v;
+    }
+    fn get_description(&self) -> Option<String> {
+        self.description.clone()
+    }
+    fn set_description(&mut self, __v: Option<String>) {
+        self.description = __v;
+    }
+    fn get_spoiler(&self) -> bool {
+        self.spoiler
+    }
+    fn set_spoiler(&mut self, __v: bool) {
+        self.spoiler = __v;
+    }
+}
+impl std::fmt::Display for __XlateMediaGalleryItem {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGalleryItem media={:?}>", self.media)
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateMediaGallery(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateMediaGalleryItem>, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateMediaGallery {
+    fn new(items: Vec<__XlateMediaGalleryItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((items, id))))
+    }
+    fn add_item(&self, media: String, description: Option<String>, spoiler: bool) -> Self {
+        self.0
+            .borrow_mut()
+            .0
+            .push(__XlateMediaGalleryItem::new(media, description, spoiler));
+        self.clone()
+    }
+    fn append_item(&self, __item: __XlateMediaGalleryItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_items(&self) -> Vec<__XlateMediaGalleryItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(12));
+        __m.insert(
+            "items".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__i| __i.to_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::MediaGallery(self)
+    }
+}
+impl PartialEq for __XlateMediaGallery {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateMediaGallery {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<MediaGallery items={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateActionRow(std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>)>>);
+#[allow(dead_code)]
+impl __XlateActionRow {
+    fn new(children: Vec<__XlateUiItem>, id: Option<i64>) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((children, id))))
+    }
+    fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(1));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.1 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::ActionRow(self)
+    }
+}
+impl PartialEq for __XlateActionRow {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateActionRow {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<ActionRow children={}>", self.0.borrow().0.len())
+    }
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateContainer(
+    std::rc::Rc<std::cell::RefCell<(Vec<__XlateUiItem>, Option<i64>, bool, Option<i64>)>>,
+);
+#[allow(dead_code)]
+impl __XlateContainer {
+    fn new(
+        children: Vec<__XlateUiItem>,
+        accent: Option<i64>,
+        spoiler: bool,
+        id: Option<i64>,
+    ) -> Self {
+        Self(std::rc::Rc::new(std::cell::RefCell::new((
+            children, accent, spoiler, id,
+        ))))
+    }
+    fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.0.borrow_mut().0.push(__item);
+        self.clone()
+    }
+    fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        let mut __t = self.0.borrow_mut();
+        if let Some(__pos) = __t.0.iter().position(|__c| __c == __item) {
+            __t.0.remove(__pos);
+        }
+        drop(__t);
+        self.clone()
+    }
+    fn clear_items(&self) -> Self {
+        self.0.borrow_mut().0.clear();
+        self.clone()
+    }
+    fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.0.borrow().0.clone()
+    }
+    fn get_accent_colour(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn get_accent_color(&self) -> Option<i64> {
+        self.0.borrow().1
+    }
+    fn set_accent_colour(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn set_accent_color(&self, __v: Option<i64>) {
+        self.0.borrow_mut().1 = __v;
+    }
+    fn get_spoiler(&self) -> bool {
+        self.0.borrow().2
+    }
+    fn set_spoiler(&self, __v: bool) {
+        self.0.borrow_mut().2 = __v;
+    }
+    fn get_id(&self) -> Option<i64> {
+        self.0.borrow().3
+    }
+    fn set_id(&self, __v: Option<i64>) {
+        self.0.borrow_mut().3 = __v;
+    }
+    fn get_width(&self) -> i64 {
+        5
+    }
+    fn width(&self) -> i64 {
+        5
+    }
+    fn to_component_dict(&self) -> serde_json::Value {
+        let __t = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("type".to_string(), serde_json::json!(17));
+        __m.insert(
+            "accent_color".to_string(),
+            match __t.1 {
+                Some(__c) => serde_json::json!(__c),
+                None => serde_json::Value::Null,
+            },
+        );
+        __m.insert("spoiler".to_string(), serde_json::json!(__t.2));
+        __m.insert(
+            "components".to_string(),
+            serde_json::Value::Array(__t.0.iter().map(|__c| __c.to_component_dict()).collect()),
+        );
+        if let Some(__id) = __t.3 {
+            __m.insert("id".to_string(), serde_json::json!(__id));
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn into_item(self) -> __XlateUiItem {
+        __XlateUiItem::Container(self)
+    }
+}
+impl PartialEq for __XlateContainer {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateContainer {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Container children={}>", self.0.borrow().0.len())
+    }
+}
+
 // ---- Item union (View / Modal children) ----
 #[derive(Clone)]
 #[allow(dead_code)]
@@ -2416,6 +2847,11 @@ enum __XlateUiItem {
     Button(__XlateButton),
     Select(__XlateSelect),
     TextInput(__XlateTextInput),
+    TextDisplay(__XlateTextDisplay),
+    Separator(__XlateSeparator),
+    MediaGallery(__XlateMediaGallery),
+    ActionRow(__XlateActionRow),
+    Container(__XlateContainer),
 }
 #[allow(dead_code)]
 impl __XlateUiItem {
@@ -2424,6 +2860,11 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.width(),
             __XlateUiItem::Select(__s) => __s.width(),
             __XlateUiItem::TextInput(__t) => __t.width(),
+            __XlateUiItem::TextDisplay(__t) => __t.width(),
+            __XlateUiItem::Separator(__t) => __t.width(),
+            __XlateUiItem::MediaGallery(__t) => __t.width(),
+            __XlateUiItem::ActionRow(__t) => __t.width(),
+            __XlateUiItem::Container(__t) => __t.width(),
         }
     }
     fn row(&self) -> Option<i64> {
@@ -2431,6 +2872,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_row(),
             __XlateUiItem::Select(__s) => __s.get_row(),
             __XlateUiItem::TextInput(__t) => __t.get_row(),
+            _ => None,
         }
     }
     fn rendered_row(&self) -> Option<i64> {
@@ -2438,6 +2880,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.0.borrow().rendered_row,
             __XlateUiItem::Select(__s) => __s.0.borrow().rendered_row,
             __XlateUiItem::TextInput(__t) => __t.0.borrow().rendered_row,
+            _ => None,
         }
     }
     fn set_rendered_row(&self, __v: Option<i64>) {
@@ -2445,6 +2888,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.0.borrow_mut().rendered_row = __v,
             __XlateUiItem::Select(__s) => __s.0.borrow_mut().rendered_row = __v,
             __XlateUiItem::TextInput(__t) => __t.0.borrow_mut().rendered_row = __v,
+            _ => {}
         }
     }
     fn to_component_dict(&self) -> serde_json::Value {
@@ -2452,6 +2896,11 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.to_component_dict(),
             __XlateUiItem::Select(__s) => __s.to_component_dict(),
             __XlateUiItem::TextInput(__t) => __t.to_component_dict(),
+            __XlateUiItem::TextDisplay(__t) => __t.to_component_dict(),
+            __XlateUiItem::Separator(__t) => __t.to_component_dict(),
+            __XlateUiItem::MediaGallery(__t) => __t.to_component_dict(),
+            __XlateUiItem::ActionRow(__t) => __t.to_component_dict(),
+            __XlateUiItem::Container(__t) => __t.to_component_dict(),
         }
     }
     fn get_custom_id(&self) -> Option<String> {
@@ -2459,6 +2908,7 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_custom_id(),
             __XlateUiItem::Select(__s) => Some(__s.get_custom_id()),
             __XlateUiItem::TextInput(__t) => Some(__t.get_custom_id()),
+            _ => None,
         }
     }
     fn get_label(&self) -> Option<String> {
@@ -2466,20 +2916,21 @@ impl __XlateUiItem {
             __XlateUiItem::Button(__b) => __b.get_label(),
             __XlateUiItem::Select(_) => None,
             __XlateUiItem::TextInput(__t) => __t.get_label(),
+            _ => None,
         }
     }
     fn get_disabled(&self) -> bool {
         match self {
             __XlateUiItem::Button(__b) => __b.get_disabled(),
             __XlateUiItem::Select(__s) => __s.get_disabled(),
-            __XlateUiItem::TextInput(_) => false,
+            _ => false,
         }
     }
     fn set_disabled(&self, __v: bool) {
         match self {
             __XlateUiItem::Button(__b) => __b.set_disabled(__v),
             __XlateUiItem::Select(__s) => __s.set_disabled(__v),
-            __XlateUiItem::TextInput(_) => {}
+            _ => {}
         }
     }
     fn get_row(&self) -> Option<i64> {
@@ -2501,7 +2952,7 @@ impl __XlateUiItem {
         match self {
             __XlateUiItem::Select(__s) => __s.get_placeholder(),
             __XlateUiItem::TextInput(__t) => __t.get_placeholder(),
-            __XlateUiItem::Button(_) => None,
+            _ => None,
         }
     }
     fn into_item(self) -> __XlateUiItem {
@@ -2514,6 +2965,11 @@ impl PartialEq for __XlateUiItem {
             (__XlateUiItem::Button(__a), __XlateUiItem::Button(__b)) => __a == __b,
             (__XlateUiItem::Select(__a), __XlateUiItem::Select(__b)) => __a == __b,
             (__XlateUiItem::TextInput(__a), __XlateUiItem::TextInput(__b)) => __a == __b,
+            (__XlateUiItem::TextDisplay(__a), __XlateUiItem::TextDisplay(__b)) => __a == __b,
+            (__XlateUiItem::Separator(__a), __XlateUiItem::Separator(__b)) => __a == __b,
+            (__XlateUiItem::MediaGallery(__a), __XlateUiItem::MediaGallery(__b)) => __a == __b,
+            (__XlateUiItem::ActionRow(__a), __XlateUiItem::ActionRow(__b)) => __a == __b,
+            (__XlateUiItem::Container(__a), __XlateUiItem::Container(__b)) => __a == __b,
             _ => false,
         }
     }
@@ -2529,6 +2985,11 @@ impl std::fmt::Display for __XlateUiItem {
             __XlateUiItem::Button(__b) => write!(__f, "{}", __b),
             __XlateUiItem::Select(__s) => write!(__f, "{}", __s),
             __XlateUiItem::TextInput(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::TextDisplay(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Separator(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::MediaGallery(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::ActionRow(__t) => write!(__f, "{}", __t),
+            __XlateUiItem::Container(__t) => write!(__f, "{}", __t),
         }
     }
 }
@@ -2932,7 +3393,7 @@ impl __XlateModal {
                     );
                     __out.push(serde_json::Value::Object(__m));
                 }
-                __XlateUiItem::Button(_) => {
+                _ => {
                     __out.push(__child.to_component_dict());
                 }
             }
@@ -3006,6 +3467,409 @@ impl std::fmt::Display for __XlateModal {
             },
             __m.children.len()
         )
+    }
+}
+
+// ===== discord.py Cog/Bot registration runtime (2.7.1 metadata) =====
+#[derive(Clone, Debug)]
+#[allow(dead_code)]
+struct __XlateCog {
+    meta: serde_json::Value,
+}
+#[allow(dead_code)]
+impl __XlateCog {
+    fn new(meta: serde_json::Value) -> Self {
+        Self { meta }
+    }
+    fn placeholder() -> Self {
+        Self {
+            meta: serde_json::Value::Null,
+        }
+    }
+    fn get_qualified_name(&self) -> String {
+        self.meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+    fn get_description(&self) -> String {
+        self.meta
+            .get("description")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string()
+    }
+}
+impl PartialEq for __XlateCog {
+    fn eq(&self, __other: &Self) -> bool {
+        self.meta == __other.meta
+    }
+}
+impl std::fmt::Display for __XlateCog {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Cog {}>", self.get_qualified_name())
+    }
+}
+// Merge a base Cog's registration metadata with a subclass's own:
+// qualified_name/description come from the subclass; prefix and
+// app commands are inherited and overridden by name (keeping the
+// base position, as discord.py collects them through the MRO);
+// listeners accumulate base-first.
+#[allow(dead_code)]
+fn __xlate_cog_meta_merge(
+    __base: serde_json::Value,
+    __own: serde_json::Value,
+) -> serde_json::Value {
+    if __base.is_null() {
+        return __own;
+    }
+    let __merge_named = |__key: &str| -> serde_json::Value {
+        let mut __out: Vec<serde_json::Value> = Vec::new();
+        if let Some(__arr) = __base.get(__key).and_then(|__v| __v.as_array()) {
+            __out.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __own.get(__key).and_then(|__v| __v.as_array()) {
+            for __item in __arr {
+                let __name = __item
+                    .get("name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default();
+                if let Some(__pos) = __out.iter().position(|__e| {
+                    __e.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        == __name
+                }) {
+                    __out[__pos] = __item.clone();
+                } else {
+                    __out.push(__item.clone());
+                }
+            }
+        }
+        serde_json::Value::Array(__out)
+    };
+    let mut __listeners: Vec<serde_json::Value> = Vec::new();
+    if let Some(__arr) = __base.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    if let Some(__arr) = __own.get("listeners").and_then(|__v| __v.as_array()) {
+        __listeners.extend(__arr.iter().cloned());
+    }
+    let mut __m = serde_json::Map::new();
+    __m.insert(
+        "qualified_name".to_string(),
+        __own
+            .get("qualified_name")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert(
+        "description".to_string(),
+        __own
+            .get("description")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null),
+    );
+    __m.insert("commands".to_string(), __merge_named("commands"));
+    __m.insert("app_commands".to_string(), __merge_named("app_commands"));
+    __m.insert(
+        "listeners".to_string(),
+        serde_json::Value::Array(__listeners),
+    );
+    serde_json::Value::Object(__m)
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateCommandTree(std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>);
+#[allow(dead_code)]
+impl __XlateCommandTree {
+    fn add_command(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __cmds = self.0.borrow_mut();
+        if __cmds.iter().any(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__cmds);
+            __xlate_raise(
+                "CommandAlreadyRegistered",
+                format!("Command '{}' already registered.", __name),
+            );
+        }
+        __cmds.push(__meta);
+    }
+    fn remove_command(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __cmds = self.0.borrow_mut();
+        if let Some(__pos) = __cmds.iter().position(|__c| {
+            __c.get("name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            Some(__cmds.remove(__pos))
+        } else {
+            None
+        }
+    }
+    fn get_commands(&self) -> Vec<serde_json::Value> {
+        self.0.borrow().clone()
+    }
+}
+impl PartialEq for __XlateCommandTree {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateCommandTree {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<CommandTree commands={}>", self.0.borrow().len())
+    }
+}
+#[allow(dead_code)]
+struct __XlateBotInner {
+    command_prefix: serde_json::Value,
+    cogs: Vec<serde_json::Value>,
+    commands: Vec<serde_json::Value>,
+    app_commands: std::rc::Rc<std::cell::RefCell<Vec<serde_json::Value>>>,
+    listeners: Vec<serde_json::Value>,
+}
+#[derive(Clone)]
+#[allow(dead_code)]
+struct __XlateBot(std::rc::Rc<std::cell::RefCell<__XlateBotInner>>);
+#[allow(dead_code)]
+impl __XlateBot {
+    fn new(command_prefix: serde_json::Value, help_command: bool) -> Self {
+        let mut __commands: Vec<serde_json::Value> = Vec::new();
+        if help_command {
+            // discord.py's default help command, registered before
+            // any cog command (oracle-measured metadata).
+            let mut __m = serde_json::Map::new();
+            __m.insert("name".to_string(), serde_json::json!("help"));
+            __m.insert("aliases".to_string(), serde_json::json!([]));
+            __m.insert("help".to_string(), serde_json::json!("Shows this message"));
+            __m.insert("brief".to_string(), serde_json::Value::Null);
+            __m.insert("description".to_string(), serde_json::json!(""));
+            __m.insert("usage".to_string(), serde_json::Value::Null);
+            __m.insert("hidden".to_string(), serde_json::json!(false));
+            __m.insert("enabled".to_string(), serde_json::json!(true));
+            __m.insert(
+                "params".to_string(),
+                serde_json::json!([{
+                    "name": "command",
+                    "annotation": "Optional[str]",
+                    "required": false,
+                    "has_default": true,
+                    "default": null,
+                }]),
+            );
+            __commands.push(serde_json::Value::Object(__m));
+        }
+        Self(std::rc::Rc::new(std::cell::RefCell::new(__XlateBotInner {
+            command_prefix,
+            cogs: Vec::new(),
+            commands: __commands,
+            app_commands: std::rc::Rc::new(std::cell::RefCell::new(Vec::new())),
+            listeners: Vec::new(),
+        })))
+    }
+    fn placeholder() -> Self {
+        Self::new(serde_json::Value::Null, false)
+    }
+    fn add_cog(&self, __meta: serde_json::Value) {
+        let __name = __meta
+            .get("qualified_name")
+            .and_then(|__v| __v.as_str())
+            .unwrap_or_default()
+            .to_string();
+        let mut __b = self.0.borrow_mut();
+        if __b.cogs.iter().any(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        }) {
+            drop(__b);
+            __xlate_raise(
+                "ClientException",
+                format!("Cog named '{}' already loaded", __name),
+            );
+        }
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            __b.commands.extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            __b.app_commands.borrow_mut().extend(__arr.iter().cloned());
+        }
+        if let Some(__arr) = __meta.get("listeners").and_then(|__v| __v.as_array()) {
+            for __l in __arr {
+                let mut __m = serde_json::Map::new();
+                __m.insert("cog".to_string(), serde_json::Value::String(__name.clone()));
+                __m.insert("event".to_string(), __l.clone());
+                __b.listeners.push(serde_json::Value::Object(__m));
+            }
+        }
+        __b.cogs.push(__meta);
+    }
+    fn remove_cog(&self, __name: &str) -> Option<serde_json::Value> {
+        let mut __b = self.0.borrow_mut();
+        let __pos = __b.cogs.iter().position(|__c| {
+            __c.get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                == __name
+        })?;
+        let __meta = __b.cogs.remove(__pos);
+        if let Some(__arr) = __meta.get("commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.commands.retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        if let Some(__arr) = __meta.get("app_commands").and_then(|__v| __v.as_array()) {
+            let __names: Vec<String> = __arr
+                .iter()
+                .filter_map(|__c| {
+                    __c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .map(|__s| __s.to_string())
+                })
+                .collect();
+            __b.app_commands.borrow_mut().retain(|__c| {
+                !__names.contains(
+                    &__c.get("name")
+                        .and_then(|__v| __v.as_str())
+                        .unwrap_or_default()
+                        .to_string(),
+                )
+            });
+        }
+        __b.listeners.retain(|__l| {
+            __l.get("cog")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                != __name
+        });
+        Some(__meta)
+    }
+    fn get_cog_meta(&self, __name: &str) -> Option<serde_json::Value> {
+        self.0
+            .borrow()
+            .cogs
+            .iter()
+            .find(|__c| {
+                __c.get("qualified_name")
+                    .and_then(|__v| __v.as_str())
+                    .unwrap_or_default()
+                    == __name
+            })
+            .cloned()
+    }
+    fn get_cogs(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        for __c in &__b.cogs {
+            let __name = __c
+                .get("qualified_name")
+                .and_then(|__v| __v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            __m.insert(__name, __c.clone());
+        }
+        serde_json::Value::Object(__m)
+    }
+    fn get_command_prefix(&self) -> serde_json::Value {
+        self.0.borrow().command_prefix.clone()
+    }
+    fn get_tree(&self) -> __XlateCommandTree {
+        __XlateCommandTree(self.0.borrow().app_commands.clone())
+    }
+    fn registration_snapshot(&self) -> serde_json::Value {
+        let __b = self.0.borrow();
+        let mut __m = serde_json::Map::new();
+        __m.insert("command_prefix".to_string(), __b.command_prefix.clone());
+        __m.insert(
+            "cogs".to_string(),
+            serde_json::Value::Array(
+                __b.cogs
+                    .iter()
+                    .map(|__c| {
+                        __c.get("qualified_name")
+                            .cloned()
+                            .unwrap_or(serde_json::Value::Null)
+                    })
+                    .collect(),
+            ),
+        );
+        __m.insert(
+            "commands".to_string(),
+            serde_json::Value::Array(__b.commands.clone()),
+        );
+        __m.insert(
+            "app_commands".to_string(),
+            serde_json::Value::Array(__b.app_commands.borrow().clone()),
+        );
+        __m.insert(
+            "listeners".to_string(),
+            serde_json::Value::Array(__b.listeners.clone()),
+        );
+        serde_json::Value::Object(__m)
+    }
+}
+impl PartialEq for __XlateBot {
+    fn eq(&self, __other: &Self) -> bool {
+        std::rc::Rc::ptr_eq(&self.0, &__other.0)
+    }
+}
+impl std::fmt::Debug for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "{}", self)
+    }
+}
+impl std::fmt::Display for __XlateBot {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Bot cogs={}>", self.0.borrow().cogs.len())
+    }
+}
+// Opaque transport values: only their identity as command
+// callback parameters is modelled.
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateContext;
+#[derive(Clone, Debug, PartialEq)]
+#[allow(dead_code)]
+struct __XlateInteraction;
+impl std::fmt::Display for __XlateContext {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Context>")
+    }
+}
+impl std::fmt::Display for __XlateInteraction {
+    fn fmt(&self, __f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(__f, "<Interaction>")
     }
 }
 
@@ -3096,7 +3960,7 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
             && item > 0
             && !result.contains(&item)
         {
-            result.push(item);
+            result.push(item.clone());
         }
         if ((result).len() as i64) >= limit {
             break;
@@ -3594,6 +4458,11 @@ pub struct TicketPanelView {
     pub __base: __XlateView,
 }
 impl TicketPanelView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+        }
+    }
     pub fn new(types: Option<Vec<Value>>) -> Self {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
@@ -3661,6 +4530,11 @@ pub struct TicketRoomView {
     pub __base: __XlateView,
 }
 impl TicketRoomView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+        }
+    }
     pub fn new(room_id: i64, closed: bool, assignable: bool) -> Self {
         let __base: __XlateView = __XlateView::new(Some(180.0f64));
         let mut __this = Self { __base };
@@ -3735,32 +4609,1618 @@ impl TicketRoomView {
     }
 }
 
-// UNIMPLEMENTED: class TicketModeSelect: inheritance from discord.ui.Select is not supported in v1 (core/support/ticket/cog.py:244:0)
+#[derive(Clone)]
+pub struct TicketModeSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: TicketSettingsView,
+}
+impl TicketModeSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_15 = Some("設営タイプを選択".to_string());
+            let __ui_16 = vec![
+                __XlateSelectOption::new(
+                    "プライベートスレッド".to_string(),
+                    TICKET_MODE_THREAD.to_string(),
+                    None,
+                    None,
+                    (parent.settings)
+                        .get("mode")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                        .clone()
+                        .as_str()
+                        == Some(TICKET_MODE_THREAD),
+                ),
+                __XlateSelectOption::new(
+                    "専用チャンネル".to_string(),
+                    TICKET_MODE_CHANNEL.to_string(),
+                    None,
+                    None,
+                    (parent.settings)
+                        .get("mode")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                        .clone()
+                        .as_str()
+                        == Some(TICKET_MODE_CHANNEL),
+                ),
+            ];
+            let __ui_17 = Some(1);
+            __XlateSelect::new(
+                3i64,
+                None,
+                __ui_15,
+                1i64,
+                1i64,
+                false,
+                true,
+                __ui_16,
+                Vec::new(),
+                Vec::new(),
+                __ui_17,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:256:4)
+}
 
-// UNIMPLEMENTED: class TicketChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/ticket/cog.py:261:0)
+#[derive(Clone)]
+pub struct TicketChannelSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: TicketSettingsView,
+}
+impl TicketChannelSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_18 = Some("公開パネルを設置するチャンネルを選択".to_string());
+            let __ui_19 = vec![0i64, 5i64];
+            let __ui_20 = 1;
+            let __ui_21 = 1;
+            let __ui_22 = Some(0);
+            __XlateSelect::new(
+                8i64,
+                None,
+                __ui_18,
+                __ui_20,
+                __ui_21,
+                false,
+                false,
+                Vec::new(),
+                __ui_19,
+                Vec::new(),
+                __ui_22,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:270:4)
+}
 
-// UNIMPLEMENTED: class TicketCategorySelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/ticket/cog.py:275:0)
+#[derive(Clone)]
+pub struct TicketCategorySelect {
+    pub __base: __XlateSelect,
+    pub parent_view: TicketSettingsView,
+}
+impl TicketCategorySelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_23 = Some("チケットチャンネルのカテゴリを選択".to_string());
+            let __ui_24 = vec![4i64];
+            let __ui_25 = 1;
+            let __ui_26 = 1;
+            let __ui_27 = Some(2);
+            __XlateSelect::new(
+                8i64,
+                None,
+                __ui_23,
+                __ui_25,
+                __ui_26,
+                false,
+                false,
+                Vec::new(),
+                __ui_24,
+                Vec::new(),
+                __ui_27,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:284:4)
+}
 
-// UNIMPLEMENTED: class TicketViewerRoleSelect: inheritance from discord.ui.RoleSelect is not supported in v1 (core/support/ticket/cog.py:289:0)
+#[derive(Clone)]
+pub struct TicketViewerRoleSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: TicketSettingsView,
+}
+impl TicketViewerRoleSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_28 = Some("閲覧を許可するロールを選択".to_string());
+            let __ui_29 = 0;
+            let __ui_30 = 10;
+            let __ui_31 = Some(3);
+            __XlateSelect::new(
+                6i64,
+                None,
+                __ui_28,
+                __ui_29,
+                __ui_30,
+                false,
+                false,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                __ui_31,
+                None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:294:4)
+}
 
-// UNIMPLEMENTED: class TicketAdvancedButton: inheritance from discord.ui.Button is not supported in v1 (core/support/ticket/cog.py:299:0)
+#[derive(Clone)]
+pub struct TicketAdvancedButton {
+    pub __base: __XlateButton,
+    pub parent_view: TicketSettingsView,
+}
+impl TicketAdvancedButton {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateButton::new(2i64, None, false, None, None, None, None, None, None),
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketSettingsView) -> Self {
+        let __base: __XlateButton =
+            __XlateButton::new(2i64, None, false, None, None, None, None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: TicketSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        __this.__base = {
+            let __ui_32 = Some("詳細設定（ユーザー・期限・操作権限）".to_string());
+            let __ui_33 = 2i64;
+            let __ui_34 = Some(4);
+            __XlateButton::new(
+                __ui_33, __ui_32, false, None, None, None, __ui_34, None, None,
+            )
+        };
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn get_label(&self) -> Option<String> {
+        self.__base.get_label()
+    }
+    pub fn set_label(&self, __v: Option<String>) {
+        self.__base.set_label(__v)
+    }
+    pub fn get_custom_id(&self) -> Option<String> {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: Option<String>) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_url(&self) -> Option<String> {
+        self.__base.get_url()
+    }
+    pub fn set_url(&self, __v: Option<String>) {
+        self.__base.set_url(__v)
+    }
+    pub fn get_style(&self) -> i64 {
+        self.__base.get_style()
+    }
+    pub fn set_style(&self, __v: i64) {
+        self.__base.set_style(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_emoji(&self) -> Option<__XlatePartialEmoji> {
+        self.__base.get_emoji()
+    }
+    pub fn set_emoji(&self, __v: Option<__XlatePartialEmoji>) {
+        self.__base.set_emoji(__v)
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_sku_id(&self) -> Option<i64> {
+        self.__base.get_sku_id()
+    }
+    pub fn set_sku_id(&self, __v: Option<i64>) {
+        self.__base.set_sku_id(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:304:4)
+}
 
-// UNIMPLEMENTED: class TicketSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/ticket/cog.py:310:0)
+#[derive(Clone)]
+pub struct TicketSettingsView {
+    pub __base: __XlateView,
+    pub cog: TicketCog,
+    pub settings: Value,
+    pub notice: Option<String>,
+}
+impl TicketSettingsView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TicketCog::__xlate_placeholder(),
+            settings: serde_json::Value::Null,
+            notice: None,
+        }
+    }
+    pub fn new(cog: TicketCog, settings: &Value, notice: Option<String>) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TicketCog::__xlate_placeholder(),
+            settings: serde_json::Value::Null,
+            notice: None,
+        };
+        __this.__base = {
+            let __ui_35 = Some(300 as f64);
+            __XlateView::new(__ui_35)
+        };
+        __this.cog = cog.clone();
+        __this.settings = settings.clone();
+        __this.notice = notice.clone();
+        __this
+            .clone()
+            .add_item(TicketChannelSelect::new(__this).into_item());
+        __this
+            .clone()
+            .add_item(TicketModeSelect::new(__this).into_item());
+        __this
+            .clone()
+            .add_item(TicketCategorySelect::new(__this).into_item());
+        __this
+            .clone()
+            .add_item(TicketViewerRoleSelect::new(__this).into_item());
+        __this
+            .clone()
+            .add_item(TicketAdvancedButton::new(__this).into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `can_manage` has unannotated parameter(s): interaction (core/support/ticket/cog.py:323:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        _ticket_embed(&self.settings, self.notice)
+    }
+    // UNIMPLEMENTED: function `save_and_refresh` has unannotated parameter(s): interaction (core/support/ticket/cog.py:329:4)
+}
 
-// UNIMPLEMENTED: class TicketIdsModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/ticket/cog.py:338:0)
+#[derive(Clone)]
+pub struct TicketIdsModal {
+    pub __base: __XlateModal,
+    pub parent_view: TicketAdvancedSettingsView,
+    pub key: String,
+    pub ids: __XlateTextInput,
+}
+impl TicketIdsModal {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateModal::new(Some(String::new()), None, None),
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+            key: String::new(),
+            ids: __XlateTextInput::new(None, 1i64, None, None, None, true, None, None, None, None),
+        }
+    }
+    pub fn new(
+        parent: TicketAdvancedSettingsView,
+        key: String,
+        title: String,
+        label: String,
+    ) -> Self {
+        let __base: __XlateModal = __XlateModal::new(None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+            key: String::new(),
+            ids: __XlateTextInput::new(None, 1i64, None, None, None, true, None, None, None, None),
+        };
+        __this.__base = {
+            let __ui_36 = Some(title.clone());
+            __XlateModal::new(__ui_36, None, None)
+        };
+        __this.parent_view = parent.clone();
+        __this.key = key.clone();
+        let mut current = {
+            let __v = ((parent.settings)
+                .get(key.as_str())
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", key.as_str())))
+                .clone());
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .map(|x| __str_of(&x))
+        .join(" ");
+        __this.ids = {
+            let __ui_37 = Some(label.clone());
+            let __ui_38 = Some(__xlate_slice_str(&current, None, Some(400 as i64), None));
+            let __ui_39 = Some(400);
+            let __ui_40 = false;
+            __XlateTextInput::new(
+                __ui_37, 1i64, None, None, __ui_38, __ui_40, None, __ui_39, None, None,
+            )
+        };
+        __this.clone().add_item(__this.ids.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/ticket/cog.py:350:4)
+}
 
-// UNIMPLEMENTED: class TicketTypesModal: inheritance from discord.ui.Modal is not supported in v1 (core/support/ticket/cog.py:363:0)
+#[derive(Clone)]
+pub struct TicketTypesModal {
+    pub __base: __XlateModal,
+    pub parent_view: TicketAdvancedSettingsView,
+    pub types_input: __XlateTextInput,
+}
+impl TicketTypesModal {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateModal::new(Some(String::new()), None, None),
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+            types_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        }
+    }
+    pub fn new(parent: TicketAdvancedSettingsView) -> Self {
+        let __base: __XlateModal = __XlateModal::new(None, None, None);
+        let mut __this = Self {
+            __base,
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+            types_input: __XlateTextInput::new(
+                None, 1i64, None, None, None, true, None, None, None, None,
+            ),
+        };
+        __this.__base = {
+            let __ui_41 = Some("チケット種別を編集".to_string());
+            __XlateModal::new(__ui_41, None, None)
+        };
+        __this.parent_view = parent.clone();
+        __this.types_input = {
+            let __ui_42 = Some("種別（1行に1つ、最大5件）".to_string());
+            let __ui_43 = 2i64;
+            let __ui_44 = Some(__xlate_slice_str(
+                &format_ticket_types({
+                    let __v = (__get(&parent.settings, "types")).clone();
+                    if __truthy(&__v) {
+                        __v
+                    } else {
+                        vec![]
+                    }
+                }),
+                None,
+                Some(1000 as i64),
+                None,
+            ));
+            let __ui_45 = Some(1000);
+            let __ui_46 = false;
+            let __ui_47 = Some("例: 質問 | カテゴリID | 操作ロールID\n不具合報告\n（IDは開発者モードをオンにして右クリック→「IDをコピー」）".to_string());
+            __XlateTextInput::new(
+                __ui_42, __ui_43, None, __ui_47, __ui_44, __ui_46, None, __ui_45, None, None,
+            )
+        };
+        __this.clone().add_item(__this.types_input.into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn to_dict(&self) -> serde_json::Value {
+        self.__base.to_dict()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_title(&self) -> String {
+        self.__base.get_title()
+    }
+    pub fn set_title(&self, __v: String) {
+        self.__base.set_title(__v)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `on_submit` has unannotated parameter(s): interaction (core/support/ticket/cog.py:377:4)
+}
 
-// UNIMPLEMENTED: class TicketTranscriptChannelSelect: inheritance from discord.ui.ChannelSelect is not supported in v1 (core/support/ticket/cog.py:383:0)
+#[derive(Clone)]
+pub struct TicketTranscriptChannelSelect {
+    pub __base: __XlateSelect,
+    pub parent_view: TicketAdvancedSettingsView,
+}
+impl TicketTranscriptChannelSelect {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateSelect::new(
+                3i64,
+                None,
+                None,
+                1i64,
+                1i64,
+                false,
+                true,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            ),
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+        }
+    }
+    pub fn new(parent: TicketAdvancedSettingsView) -> Self {
+        let __base: __XlateSelect = __XlateSelect::new(
+            3i64,
+            None,
+            None,
+            1i64,
+            1i64,
+            false,
+            true,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            None,
+            None,
+        );
+        let mut __this = Self {
+            __base,
+            parent_view: TicketAdvancedSettingsView::__xlate_placeholder(),
+        };
+        __this.parent_view = parent.clone();
+        let mut current = __get(&parent.settings, "transcript_channel_id");
+        __this.__base = todo!(
+            "UNIMPLEMENTED: discord.ui.ChannelSelect keyword 'default_values' type is not provable"
+        );
+        __this
+    }
+    pub fn to_component_dict(&self) -> serde_json::Value {
+        self.__base.to_component_dict()
+    }
+    pub fn into_item(&self) -> __XlateUiItem {
+        self.__base.clone().into_item()
+    }
+    pub fn append_option(&self, __opt: __XlateSelectOption) {
+        self.__base.append_option(__opt)
+    }
+    pub fn get_custom_id(&self) -> String {
+        self.__base.get_custom_id()
+    }
+    pub fn set_custom_id(&self, __v: String) {
+        self.__base.set_custom_id(__v)
+    }
+    pub fn get_placeholder(&self) -> Option<String> {
+        self.__base.get_placeholder()
+    }
+    pub fn set_placeholder(&self, __v: Option<String>) {
+        self.__base.set_placeholder(__v)
+    }
+    pub fn get_min_values(&self) -> i64 {
+        self.__base.get_min_values()
+    }
+    pub fn set_min_values(&self, __v: i64) {
+        self.__base.set_min_values(__v)
+    }
+    pub fn get_max_values(&self) -> i64 {
+        self.__base.get_max_values()
+    }
+    pub fn set_max_values(&self, __v: i64) {
+        self.__base.set_max_values(__v)
+    }
+    pub fn get_disabled(&self) -> bool {
+        self.__base.get_disabled()
+    }
+    pub fn set_disabled(&self, __v: bool) {
+        self.__base.set_disabled(__v)
+    }
+    pub fn get_required(&self) -> bool {
+        self.__base.get_required()
+    }
+    pub fn set_required(&self, __v: bool) {
+        self.__base.set_required(__v)
+    }
+    pub fn get_options(&self) -> Vec<__XlateSelectOption> {
+        self.__base.get_options()
+    }
+    pub fn set_options(&self, __v: Vec<__XlateSelectOption>) {
+        self.__base.set_options(__v)
+    }
+    pub fn get_channel_types(&self) -> Vec<i64> {
+        self.__base.get_channel_types()
+    }
+    pub fn set_channel_types(&self, __v: Vec<i64>) {
+        self.__base.set_channel_types(__v)
+    }
+    pub fn get_default_values(&self) -> Vec<__XlateSelectDefaultValue> {
+        self.__base.get_default_values()
+    }
+    pub fn set_default_values(&self, __v: Vec<__XlateSelectDefaultValue>) {
+        self.__base.set_default_values(__v)
+    }
+    pub fn get_values(&self) -> Vec<String> {
+        self.__base.get_values()
+    }
+    pub fn get_row(&self) -> Option<i64> {
+        self.__base.get_row()
+    }
+    pub fn set_row(&self, __v: Option<i64>) {
+        self.__base.set_row(__v)
+    }
+    pub fn get_id(&self) -> Option<i64> {
+        self.__base.get_id()
+    }
+    pub fn set_id(&self, __v: Option<i64>) {
+        self.__base.set_id(__v)
+    }
+    pub fn get_width(&self) -> i64 {
+        self.__base.get_width()
+    }
+    // UNIMPLEMENTED: function `callback` has unannotated parameter(s): interaction (core/support/ticket/cog.py:397:4)
+}
 
-// UNIMPLEMENTED: class TicketAdvancedSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/ticket/cog.py:402:0)
+#[derive(Clone)]
+pub struct TicketAdvancedSettingsView {
+    pub __base: __XlateView,
+    pub cog: TicketCog,
+    pub settings: Value,
+}
+impl TicketAdvancedSettingsView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TicketCog::__xlate_placeholder(),
+            settings: serde_json::Value::Null,
+        }
+    }
+    pub fn new(cog: TicketCog, settings: &Value) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TicketCog::__xlate_placeholder(),
+            settings: serde_json::Value::Null,
+        };
+        __this.__base = {
+            let __ui_53 = Some(300 as f64);
+            __XlateView::new(__ui_53)
+        };
+        __this.cog = cog.clone();
+        __this.settings = settings.clone();
+        __this.clone().add_item(
+            {
+                let __ui_54 = Some("閲覧ユーザーを設定".to_string());
+                let __ui_55 = 2i64;
+                let __ui_56 = Some("ticket_adv:viewers".to_string());
+                let __ui_57 = Some(0);
+                __XlateButton::new(
+                    __ui_55, __ui_54, false, __ui_56, None, None, __ui_57, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_58 = Some("閲覧ロールを設定".to_string());
+                let __ui_59 = 2i64;
+                let __ui_60 = Some("ticket_adv:viewer_roles".to_string());
+                let __ui_61 = Some(0);
+                __XlateButton::new(
+                    __ui_59, __ui_58, false, __ui_60, None, None, __ui_61, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_62 = Some("操作ユーザーを設定".to_string());
+                let __ui_63 = 2i64;
+                let __ui_64 = Some("ticket_adv:operators".to_string());
+                let __ui_65 = Some(1);
+                __XlateButton::new(
+                    __ui_63, __ui_62, false, __ui_64, None, None, __ui_65, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_66 = Some("操作ロールを設定".to_string());
+                let __ui_67 = 2i64;
+                let __ui_68 = Some("ticket_adv:operator_roles".to_string());
+                let __ui_69 = Some(1);
+                __XlateButton::new(
+                    __ui_67, __ui_66, false, __ui_68, None, None, __ui_69, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_70 = Some("自動削除期限を変更".to_string());
+                let __ui_71 = 2i64;
+                let __ui_72 = Some("ticket_adv:delete_cycle".to_string());
+                let __ui_73 = Some(2);
+                __XlateButton::new(
+                    __ui_71, __ui_70, false, __ui_72, None, None, __ui_73, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_74 = Some("作成者の操作権限を切替".to_string());
+                let __ui_75 = 2i64;
+                let __ui_76 = Some("ticket_adv:user_manage".to_string());
+                let __ui_77 = Some(2);
+                __XlateButton::new(
+                    __ui_75, __ui_74, false, __ui_76, None, None, __ui_77, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_78 = Some("種別を編集".to_string());
+                let __ui_79 = 2i64;
+                let __ui_80 = Some("ticket_adv:types".to_string());
+                let __ui_81 = Some(2);
+                __XlateButton::new(
+                    __ui_79, __ui_78, false, __ui_80, None, None, __ui_81, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_82 = Some("公開パネルを送信".to_string());
+                let __ui_83 = 1i64;
+                let __ui_84 = Some("ticket_adv:send_panel".to_string());
+                let __ui_85 = Some(3);
+                __XlateButton::new(
+                    __ui_83, __ui_82, false, __ui_84, None, None, __ui_85, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this.clone().add_item(
+            {
+                let __ui_86 = Some("設定画面に戻る".to_string());
+                let __ui_87 = 2i64;
+                let __ui_88 = Some("ticket_adv:back".to_string());
+                let __ui_89 = Some(3);
+                __XlateButton::new(
+                    __ui_87, __ui_86, false, __ui_88, None, None, __ui_89, None, None,
+                )
+            }
+            .into_item(),
+        );
+        __this
+            .clone()
+            .add_item(TicketTranscriptChannelSelect::new(__this).into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    pub fn embed(&self) -> __XlateEmbed {
+        _ticket_embed(&self.settings, "詳細設定")
+    }
+    // UNIMPLEMENTED: function `save_and_refresh` has unannotated parameter(s): interaction (core/support/ticket/cog.py:421:4)
+}
 
-// UNIMPLEMENTED: class TicketAssignView: inheritance from discord.ui.View is not supported in v1 (core/support/ticket/cog.py:430:0)
+#[derive(Clone)]
+pub struct TicketAssignView {
+    pub __base: __XlateView,
+    pub cog: TicketCog,
+    pub room_id: i64,
+}
+impl TicketAssignView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TicketCog::__xlate_placeholder(),
+            room_id: 0i64,
+        }
+    }
+    pub fn new(cog: TicketCog, room_id: i64) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TicketCog::__xlate_placeholder(),
+            room_id: 0i64,
+        };
+        __this.__base = {
+            let __ui_90 = Some(300 as f64);
+            __XlateView::new(__ui_90)
+        };
+        __this.cog = cog.clone();
+        __this.room_id = room_id;
+        let mut select = {
+            let __ui_91 = Some("担当にするメンバー".to_string());
+            let __ui_92 = 1;
+            let __ui_93 = 1;
+            __XlateSelect::new(
+                5i64,
+                None,
+                __ui_91,
+                __ui_92,
+                __ui_93,
+                false,
+                false,
+                Vec::new(),
+                Vec::new(),
+                Vec::new(),
+                None,
+                None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/ticket/cog.py:436:8)
+        __this.clone().add_item(select.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_on_select` has unannotated parameter(s): interaction (core/support/ticket/cog.py:439:4)
+}
 
-// UNIMPLEMENTED: class TicketAssignGuideView: inheritance from discord.ui.View is not supported in v1 (core/support/ticket/cog.py:444:0)
+#[derive(Clone)]
+pub struct TicketAssignGuideView {
+    pub __base: __XlateView,
+    pub cog: TicketCog,
+}
+impl TicketAssignGuideView {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateView::new(Some(180.0f64)),
+            cog: TicketCog::__xlate_placeholder(),
+        }
+    }
+    pub fn new(cog: TicketCog) -> Self {
+        let __base: __XlateView = __XlateView::new(Some(180.0f64));
+        let mut __this = Self {
+            __base,
+            cog: TicketCog::__xlate_placeholder(),
+        };
+        __this.__base = {
+            let __ui_94 = Some(300 as f64);
+            __XlateView::new(__ui_94)
+        };
+        __this.cog = cog.clone();
+        let mut button = {
+            let __ui_95 = Some("詳細設定を開く".to_string());
+            let __ui_96 = 1i64;
+            let __ui_97 = Some("ticket_assign_guide:advanced".to_string());
+            let __ui_98 = Some(0);
+            __XlateButton::new(
+                __ui_96, __ui_95, false, __ui_97, None, None, __ui_98, None, None,
+            )
+        };
+        // UNIMPLEMENTED: assignment to discord UI .callback attribute is unsupported (core/support/ticket/cog.py:458:8)
+        __this.clone().add_item(button.clone().into_item());
+        __this
+    }
+    pub fn add_item(&self, __item: __XlateUiItem) -> Self {
+        self.__base.add_item(__item);
+        self.clone()
+    }
+    pub fn remove_item(&self, __item: &__XlateUiItem) -> Self {
+        self.__base.remove_item(__item);
+        self.clone()
+    }
+    pub fn clear_items(&self) -> Self {
+        self.__base.clear_items();
+        self.clone()
+    }
+    pub fn to_components(&self) -> serde_json::Value {
+        self.__base.to_components()
+    }
+    pub fn stop(&self) {
+        self.__base.stop()
+    }
+    pub fn is_finished(&self) -> bool {
+        self.__base.is_finished()
+    }
+    pub fn wait(&self) -> bool {
+        self.__base.wait()
+    }
+    pub fn get_children(&self) -> Vec<__XlateUiItem> {
+        self.__base.get_children()
+    }
+    pub fn get_timeout(&self) -> Option<f64> {
+        self.__base.get_timeout()
+    }
+    pub fn set_timeout(&self, __v: Option<f64>) {
+        self.__base.set_timeout(__v)
+    }
+    pub fn get_id(&self) -> String {
+        self.__base.get_id()
+    }
+    // UNIMPLEMENTED: function `_open_advanced` has unannotated parameter(s): interaction (core/support/ticket/cog.py:461:4)
+    pub fn embed(&self) -> __XlateEmbed {
+        __XlateEmbed::new(Some("チケット担当アサイン".to_string()), Some("担当者の指定は、開いているチケットルーム内の「担当」ボタンから行います（アサイン画面はルームごとに開くため、設定画面からは直接開けません）。\n閲覧・操作できるユーザー/ロールや種別ごとの操作ロールは、詳細設定で変更できます。".to_string()), None, Some(16777215), None)
+    }
+}
 
-// UNIMPLEMENTED: class TicketCog: inheritance from commands.Cog is not supported in v1 (core/support/ticket/cog.py:481:0)
+#[derive(Clone)]
+pub struct TicketCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub _delete_tasks: Value,
+}
+impl TicketCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("TicketCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String("".to_string()),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![serde_json::Value::String(
+                        "on_interaction".to_string(),
+                    )]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            _delete_tasks: serde_json::Value::Null,
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this._delete_tasks = serde_json::Value::Object(vec![].into_iter().collect());
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "TicketCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "".to_string()
+    }
+    pub async fn save_settings(&self, guild_id: i64, settings: &Value) {
+        (crate::core::support::guild_settings::get_store().update(guild_id, TICKET_SECTION)).await;
+    }
+    // UNIMPLEMENTED: function `show_settings` has unannotated parameter(s): interaction (core/support/ticket/cog.py:489:4)
+    // UNIMPLEMENTED: function `show_advanced` has unannotated parameter(s): interaction (core/support/ticket/cog.py:497:4)
+    // UNIMPLEMENTED: function `show_advanced_settings` has unannotated parameter(s): interaction (core/support/ticket/cog.py:500:4)
+    // UNIMPLEMENTED: function `show_assign_guide` has unannotated parameter(s): interaction (core/support/ticket/cog.py:513:4)
+    // UNIMPLEMENTED: function `send_settings_panel` has unannotated parameter(s): interaction (core/support/ticket/cog.py:519:4)
+    // UNIMPLEMENTED: function `_members_for_roles` has unannotated parameter(s): guild (core/support/ticket/cog.py:556:4)
+    // UNIMPLEMENTED: function `_allowed_ids` has unannotated parameter(s): guild (core/support/ticket/cog.py:564:4)
+    // UNIMPLEMENTED: function `create_ticket` has unannotated parameter(s): interaction (core/support/ticket/cog.py:569:4)
+    // UNIMPLEMENTED: function `_room_owner_id` has unannotated parameter(s): room (core/support/ticket/cog.py:642:4)
+    // UNIMPLEMENTED: function `_can_operate` has unannotated parameter(s): interaction, room (core/support/ticket/cog.py:651:4)
+    // UNIMPLEMENTED: function `_fetch_room` has unannotated parameter(s): guild (core/support/ticket/cog.py:662:4)
+    // UNIMPLEMENTED: function `assign_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:671:4)
+    // UNIMPLEMENTED: function `set_assignee` has unannotated parameter(s): interaction (core/support/ticket/cog.py:689:4)
+    // UNIMPLEMENTED: function `_save_transcript` has unannotated parameter(s): guild (core/support/ticket/cog.py:711:4)
+    // UNIMPLEMENTED: function `close_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:746:4)
+    // UNIMPLEMENTED: function `reopen_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:778:4)
+    // UNIMPLEMENTED: function `delete_room` has unannotated parameter(s): interaction (core/support/ticket/cog.py:806:4)
+    pub async fn _delete_later(&self, room_id: i64, delay: i64) {
+        // UNIMPLEMENTED: except handler for unmodeled exception `asyncio.CancelledError` is unsupported (inheritance hierarchy cannot be verified statically) (core/support/ticket/cog.py:832:8)
+    }
+    // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/ticket/cog.py:850:4)
+    // UNIMPLEMENTED: function `handle_advanced` has unannotated parameter(s): interaction (core/support/ticket/cog.py:873:4)
+}
 
-// UNIMPLEMENTED: function `setup` has unannotated parameter(s): bot (core/support/ticket/cog.py:906:0)
+pub async fn setup(bot: __XlateBot) {
+    {
+        let __bot = bot.clone();
+        __bot.add_cog(TicketCog::new(bot).__xlate_cog_meta())
+    };
+}
 
 fn main() {}

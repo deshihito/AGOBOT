@@ -2633,6 +2633,12 @@ pub struct FakeContent {
     pub _offset: i64,
 }
 impl FakeContent {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _body: Vec::new(),
+            _offset: 0i64,
+        }
+    }
     pub fn new(body: Vec<u8>) -> Self {
         Self {
             _body: body,

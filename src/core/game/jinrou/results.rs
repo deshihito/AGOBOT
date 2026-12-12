@@ -844,8 +844,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
+#[derive(Clone)]
 pub struct ResultsMixin {}
 impl ResultsMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_send_exile_summary` has unannotated parameter(s): game, lines (core/game/jinrou/results.py:29:4)
     // UNIMPLEMENTED: function `_record_wins` has unannotated parameter(s): game, user_ids (core/game/jinrou/results.py:34:4)
     // UNIMPLEMENTED: function `_record_team_win` has unannotated parameter(s): game (core/game/jinrou/results.py:44:4)

@@ -3312,7 +3312,7 @@ impl SnapshotRoundtripTest {
         let mut ok = crate::core::game::hub::game_restore::save_session(
             "jinrou".to_string(),
             123,
-            456,
+            Some(456),
             &serde_json::Value::Object(
                 vec![
                     (
@@ -3408,7 +3408,7 @@ impl SnapshotRoundtripTest {
                 (crate::core::game::hub::game_restore::save_session(
                     "no_such_game".to_string(),
                     1,
-                    1,
+                    Some(1),
                     &serde_json::Value::Object(vec![].into_iter().collect()),
                 )),
             ),

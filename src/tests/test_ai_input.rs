@@ -2137,7 +2137,7 @@ impl FakeAttachment {
         __this
     }
     pub async fn read(&mut self) -> Option<Value> {
-        self.data
+        self.data.clone()
     }
 }
 
@@ -2351,7 +2351,7 @@ impl AiInputTest {
                 (supports_images(
                     "kiosapi".to_string(),
                     "vision-model".to_string(),
-                    serde_json::Value::Object(
+                    Some(serde_json::Value::Object(
                         vec![(
                             ("chat_capabilities").to_string(),
                             (serde_json::Value::Object(
@@ -2372,7 +2372,7 @@ impl AiInputTest {
                         )]
                         .into_iter()
                         .collect(),
-                    ),
+                    )),
                 )),
             ),
             self.__base.long_message,
@@ -2405,7 +2405,7 @@ impl AiInputTest {
                 (supports_images(
                     "kiosapi".to_string(),
                     "claude-example".to_string(),
-                    HashMap::from([("id".to_string(), "claude-example")]),
+                    Some(HashMap::from([("id".to_string(), "claude-example")])),
                 )),
             ),
             self.__base.long_message,

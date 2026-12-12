@@ -2739,7 +2739,7 @@ impl InsiderGameTest {
         let mut g = InsiderGame::new(
             vec![10, 20, 30, 40],
             "ねこ",
-            __XlateRandom::new_seeded(2),
+            Some(__XlateRandom::new_seeded(2)),
             3,
         );
         g.answer_question();

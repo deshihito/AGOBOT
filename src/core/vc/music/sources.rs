@@ -1333,8 +1333,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_music")))
 }
 
+#[derive(Clone)]
 pub struct SourcesMixin {}
 impl SourcesMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `get_yt_info` has unannotated parameter(s): url_or_search (core/vc/music/sources.py:41:4)
     pub fn _spotify_playlist_id(value: String) -> Option<String> {
         let mut r#match = SPOTIFY_PLAYLIST_RE.search(value.trim().to_string());

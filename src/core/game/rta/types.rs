@@ -252,6 +252,16 @@ impl std::fmt::Display for _Reminder {
     }
 }
 impl _Reminder {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            message_id: String::new(),
+            guild_id: 0i64,
+            channel_id: 0i64,
+            kind: String::new(),
+            due_ts: 0.0f64,
+            overdue: false,
+        }
+    }
     pub fn new(
         message_id: String,
         guild_id: i64,

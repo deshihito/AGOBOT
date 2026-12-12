@@ -2,8 +2,8 @@
  "source": "core/vc/voicechanger/entry.py",
  "from": "python",
  "to": "rust",
- "total": 26,
- "full": 7,
+ "total": 29,
+ "full": 10,
  "partial": 3,
  "unsupported": [
   {
@@ -97,10 +97,10 @@
    "reason": "inheritance from SessionMixin, RestoreMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/vc/voicechanger/entry.py:33:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/voicechanger/entry.py:34:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

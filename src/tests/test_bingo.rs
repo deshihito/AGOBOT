@@ -2981,7 +2981,7 @@ impl FakeMessage {
         __this
     }
     pub async fn edit(&mut self, kwargs: HashMap<String, Value>) -> FakeMessage {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
         if kwargs.contains_key("content") {
             self.content = Some(
                 kwargs
@@ -3092,9 +3092,9 @@ impl DrawCycleTest {
         __errs
     }
     pub async fn test_draw_once_is_single_message_tease_then_reveal(&mut self) {
+        use crate::core::game::bingo::cog::Bingo;
         use crate::core::game::bingo::cog::DRAW_INTERVAL;
         use crate::core::game::bingo::cog::TEASE_SECONDS;
-        // UNIMPLEMENTED: project import `core.game.bingo.cog` has unresolved symbol(s): Bingo (tests/test_bingo.py:116:8)
         __xlate_assert_eq(
             __XlatePyVal::Int((DRAW_INTERVAL) as i128),
             __XlatePyVal::Int((10) as i128),
@@ -3107,7 +3107,7 @@ impl DrawCycleTest {
             self.__base.long_message,
             None,
         );
-        let mut cog = Bingo(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
+        let mut cog = Bingo::new(todo!("UNIMPLEMENTED: unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"));
         let mut session = BingoSession(vec![1, 2]);
         let mut channel = FakeChannel::new();
         let mut sleeps = vec![];

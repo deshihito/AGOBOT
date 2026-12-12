@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/entry.py",
  "from": "python",
  "to": "rust",
- "total": 42,
- "full": 12,
+ "total": 45,
+ "full": 15,
  "partial": 9,
  "unsupported": [
   {
@@ -121,10 +121,10 @@
    "reason": "inheritance from ConnectMixin, RestoreMixin, ManageMixin, ChatMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/vc/globalvc/entry.py:118:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/globalvc/entry.py:119:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   },
   {
    "src": "core/vc/globalvc/entry.py:24:4",

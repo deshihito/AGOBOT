@@ -2668,9 +2668,12 @@ pub const MODELS_PAYLOAD: &[(&str, &[&[(&str, &str)]])] = &[(
 
 // UNIMPLEMENTED: function `load_cog` has unannotated parameter(s): name (tests/test_ai_deepai_code.py:36:0)
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Typing {}
 impl Typing {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn __aenter__(&self) -> Typing {
         self
     }
@@ -2721,7 +2724,7 @@ impl FakeResponse {
         false
     }
     pub async fn json(&mut self) -> Option<Value> {
-        self._payload
+        self._payload.clone()
     }
     pub async fn read(&mut self) -> Vec<u8> {
         Vec::<u8>::new()

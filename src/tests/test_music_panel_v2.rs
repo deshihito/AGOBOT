@@ -2362,7 +2362,7 @@ impl _FakeResponder {
     }
     pub async fn defer(&mut self) {}
     pub async fn send(&mut self, kwargs: HashMap<String, Value>) -> __XlateNamespace {
-        self.sent.push(kwargs);
+        self.sent.push(kwargs.clone());
         self.message
     }
 }

@@ -2043,8 +2043,8 @@ impl FakeQuery {
             order_desc: None,
             lim: None,
         };
-        __this.db = db;
-        __this.table = table;
+        __this.db = db.clone();
+        __this.table = table.clone();
         __this.op = "select".to_string();
         __this.values = ();
         __this.filters = serde_json::Value::Object(vec![].into_iter().collect());
@@ -2080,7 +2080,7 @@ impl FakeQuery {
             .collect::<Vec<_>>();
         if self.op.as_str() == "insert" {
             let mut row = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
-            rows.push(row);
+            rows.push(row.clone());
             return __XlateNamespace::new(vec![(
                 "data".to_string(),
                 serde_json::to_value(&(vec![(row).clone()])).unwrap(),
@@ -2382,9 +2382,12 @@ impl RatingTest {
         );
     }
     pub async fn test_db_error_does_not_break_game_end(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Broken {}
         impl Broken {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `table` has unannotated parameter(s): _ (tests/test_jinrou_rating.py:125:12)
         }
         self.r#use(Broken());

@@ -2,9 +2,9 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 228,
- "full": 176,
- "partial": 18,
+ "total": 342,
+ "full": 272,
+ "partial": 19,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
@@ -28,7 +28,7 @@
    "src": "core/game/shogi/cog.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel, safe_delete, paginate_labels"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel, safe_delete, paginate_labels"
   },
   {
    "src": "core/game/shogi/cog.py:17:0",
@@ -193,16 +193,118 @@
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "core/game/shogi/cog.py:527:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/shogi/cog.py:918:0",
+   "src": "core/game/shogi/cog.py:532:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `_needs_promote_choice` has unannotated parameter(s): s, from_pos, to_pos"
+  },
+  {
+   "src": "core/game/shogi/cog.py:540:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_begin_promote_choice` has unannotated parameter(s): s, channel, from_pos, to_pos"
+  },
+  {
+   "src": "core/game/shogi/cog.py:550:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_promote_choice` has unannotated parameter(s): interaction, s, promote"
+  },
+  {
+   "src": "core/game/shogi/cog.py:572:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_redraw_page` has unannotated parameter(s): interaction, s, items, page"
+  },
+  {
+   "src": "core/game/shogi/cog.py:587:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_select` has unannotated parameter(s): interaction, s, labels, label, page"
+  },
+  {
+   "src": "core/game/shogi/cog.py:641:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_coordinate_input` has unannotated parameter(s): interaction, s, text"
+  },
+  {
+   "src": "core/game/shogi/cog.py:670:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_hand` has unannotated parameter(s): interaction, s"
+  },
+  {
+   "src": "core/game/shogi/cog.py:681:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `handle_cancel` has unannotated parameter(s): interaction, s"
+  },
+  {
+   "src": "core/game/shogi/cog.py:693:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+  },
+  {
+   "src": "core/game/shogi/cog.py:734:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_update_board_msg` has unannotated parameter(s): channel, description, labels, selected, page"
+  },
+  {
+   "src": "core/game/shogi/cog.py:762:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shogi/cog.py:778:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shogi/cog.py:848:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/shogi/cog.py:849:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/shogi/cog.py:852:32",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:856:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/shogi/cog.py:863:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:872:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/shogi/cog.py:905:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
   },
   {
    "src": "core/game/shogi/cog.py:192:0",
@@ -313,6 +415,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/shogi/cog.py:862:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/shogi/cog.py:51:14",

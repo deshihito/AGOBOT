@@ -2,8 +2,8 @@
  "source": "core/game/nyokki/cog.py",
  "from": "python",
  "to": "rust",
- "total": 50,
- "full": 36,
+ "total": 56,
+ "full": 43,
  "partial": 7,
  "unsupported": [
   {
@@ -22,7 +22,7 @@
    "src": "core/game/nyokki/cog.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, original_response_or_none, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): original_response_or_none, safe_delete"
   },
   {
    "src": "core/game/nyokki/cog.py:26:0",
@@ -41,12 +41,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/nyokki/cog.py:364:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

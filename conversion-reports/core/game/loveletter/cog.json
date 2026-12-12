@@ -2,8 +2,8 @@
  "source": "core/game/loveletter/cog.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 21,
+ "total": 52,
+ "full": 35,
  "partial": 4,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/game/loveletter/cog.py:19:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/loveletter/cog.py:20:0",
@@ -55,16 +55,34 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/loveletter/cog.py:173:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/loveletter/cog.py:308:0",
+   "src": "core/game/loveletter/cog.py:178:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:213:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_match` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:239:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_turn` has unannotated parameter(s): session"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:261:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_auto_play` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/loveletter/cog.py:269:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce` has unannotated parameter(s): session, event"
   }
  ],
  "partial_notes": [

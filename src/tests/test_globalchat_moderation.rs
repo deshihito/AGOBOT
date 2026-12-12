@@ -2783,8 +2783,8 @@ impl FakeChannel {
         let mut __this = Self {
             hook: __XlateNamespace::new(),
         };
-        __this.id = cid;
-        __this.guild = guild;
+        __this.id = cid.clone();
+        __this.guild = guild.clone();
         __this.hook = __XlateNamespace::new(vec![("name".to_string(), serde_json::to_value(&("GlobalChat-Webhook")).unwrap()), ("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         __this
     }
@@ -2961,9 +2961,9 @@ impl CogTest {
     pub async fn asyncSetUp(&mut self) {
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        crate::core::support::guild_settings::set_store(
+        crate::core::support::guild_settings::set_store(Some(
             crate::core::support::guild_settings::GuildSettings::new(KVStore("guild_settings")),
-        );
+        ));
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.g1 = guild(1);
         self.g2 = guild(2);

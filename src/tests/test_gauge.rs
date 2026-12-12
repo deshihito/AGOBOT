@@ -2688,7 +2688,7 @@ impl GaugeGameTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.game = GaugeGame::new(vec![1, 2], vec![3, 4], __XlateRandom::new_seeded(5));
+        self.game = GaugeGame::new(vec![1, 2], vec![3, 4], Some(__XlateRandom::new_seeded(5)));
     }
     pub fn test_round_flow_and_counter(&mut self) {
         let mut g = self.game;

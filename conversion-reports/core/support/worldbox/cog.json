@@ -2,8 +2,8 @@
  "source": "core/support/worldbox/cog.py",
  "from": "python",
  "to": "rust",
- "total": 29,
- "full": 17,
+ "total": 34,
+ "full": 28,
  "partial": 1,
  "unsupported": [
   {
@@ -31,46 +31,10 @@
    "reason": "project import `core.support.terminal.cog` has unresolved symbol(s): ALLOWED_USER_IDS"
   },
   {
-   "src": "core/support/worldbox/cog.py:37:20",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:37:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Container` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:38:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `TextDisplay` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:38:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_item` has no rule"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:39:8",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI add_item argument type is not a provable item"
-  },
-  {
    "src": "core/support/worldbox/cog.py:42:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:95:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

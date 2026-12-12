@@ -1950,11 +1950,16 @@ fn __xlate_assert_count_eq(
 
 // project import `core.general` resolved via crate::
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct MemoryStore {
     pub data: Value,
 }
 impl MemoryStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),
@@ -2203,21 +2208,21 @@ impl RecordTest {
     pub async fn test_record_safely_swallows_store_errors(&mut self) {
         // UNIMPLEMENTED: class BrokenStore: inheritance from MemoryStore is not supported in v1 (tests/test_action_usage.py:82:8)
         (crate::core::general::action_usage::record_safely(
-            GUILD,
-            USER,
+            Some(GUILD),
+            Some(USER),
             "general:status".to_string(),
             BrokenStore(),
         ))
         .await;
         (crate::core::general::action_usage::record_safely(
             None,
-            USER,
+            Some(USER),
             "general:status".to_string(),
             self.store,
         ))
         .await;
         (crate::core::general::action_usage::record_safely(
-            GUILD,
+            Some(GUILD),
             None,
             "general:status".to_string(),
             self.store,

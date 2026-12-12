@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 153,
- "full": 130,
- "partial": 8,
+ "total": 318,
+ "full": 271,
+ "partial": 18,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:15:0",
@@ -16,7 +16,7 @@
    "src": "core/game/shinkei/cog.py:17:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/shinkei/cog.py:22:0",
@@ -85,16 +85,100 @@
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "core/game/shinkei/cog.py:177:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/shinkei/cog.py:442:0",
+   "src": "core/game/shinkei/cog.py:182:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:219:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:219:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:221:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_notice` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:227:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:234:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:246:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play_turn` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:267:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `idle_turn` has unannotated parameter(s): channel, uid"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:298:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_flip` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:318:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:355:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `member_ref` has no rule"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:362:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:366:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:376:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:385:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:429:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -133,6 +217,30 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:354:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:359:23",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:360:22",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:375:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/shinkei/cog.py:36:10",

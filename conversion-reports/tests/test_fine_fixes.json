@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 1411,
- "full": 1077,
+ "full": 1078,
  "partial": 118,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.common` has unresolved symbol(s): MONEY_PRISON_BLOCKED_VALUES"
-  },
-  {
-   "src": "tests/test_fine_fixes.py:34:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
    "src": "tests/test_fine_fixes.py:36:0",

@@ -3548,7 +3548,7 @@ impl ExecuteCraftTest {
             "1".to_string(),
             "scrap".to_string(),
             "scrap".to_string(),
-            __XlateRandom::new_seeded(7),
+            Some(__XlateRandom::new_seeded(7)),
             None,
             1.0,
         );
@@ -3635,7 +3635,7 @@ impl ExecuteCraftTest {
                 "1".to_string(),
                 "scrap".to_string(),
                 "scrap".to_string(),
-                __XlateRandom::new_seeded(7),
+                Some(__XlateRandom::new_seeded(7)),
                 None,
                 1.0,
             );
@@ -3664,7 +3664,7 @@ impl ExecuteCraftTest {
                 "1".to_string(),
                 "scrap".to_string(),
                 "metal_piece".to_string(),
-                __XlateRandom::new_seeded(7),
+                Some(__XlateRandom::new_seeded(7)),
                 None,
                 1.0,
             );
@@ -3694,7 +3694,7 @@ impl ExecuteCraftTest {
                 "1".to_string(),
                 "scrap".to_string(),
                 "fee_pass".to_string(),
-                __XlateRandom::new_seeded(7),
+                Some(__XlateRandom::new_seeded(7)),
                 None,
                 1.0,
             );
@@ -3722,7 +3722,7 @@ impl ExecuteCraftTest {
             "1".to_string(),
             "gold_scrap".to_string(),
             "gold_scrap".to_string(),
-            __XlateRandom::new_seeded(3),
+            Some(__XlateRandom::new_seeded(3)),
             None,
             1.0,
         );

@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 498,
- "full": 430,
- "partial": 39,
+ "total": 566,
+ "full": 499,
+ "partial": 40,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/events.py:12:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/events.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/events.py:18:0",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:64:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/events.py:64:28",
@@ -115,16 +109,10 @@
    "reason": "function `create` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/server_assist/features/events.py:222:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/events.py:240:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
+   "src": "core/support/server_assist/features/events.py:230:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/server_assist/features/events.py:275:4",

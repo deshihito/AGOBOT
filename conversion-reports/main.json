@@ -2,9 +2,9 @@
  "source": "main.py",
  "from": "python",
  "to": "rust",
- "total": 118,
- "full": 97,
- "partial": 7,
+ "total": 261,
+ "full": 216,
+ "partial": 18,
  "unsupported": [
   {
    "src": "main.py:2:0",
@@ -31,16 +31,94 @@
    "reason": "inheritance from logging.Handler is not supported in v1"
   },
   {
-   "src": "main.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Bot is not supported in v1"
+   "src": "main.py:74:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "main.py:79:14",
+   "node": "MethodCall",
+   "rule": "py-class-inherit",
+   "reason": "super().close() has no provable base implementation"
+  },
+  {
+   "src": "main.py:92:20",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "main.py:106:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "main.py:113:26",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "main.py:118:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get_channel` has no rule"
+  },
+  {
+   "src": "main.py:120:16",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "main.py:127:12",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "main.py:130:12",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.create_task()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "main.py:134:8",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "main.py:140:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_guild_join` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "main.py:149:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_guild_remove` has unannotated parameter(s): guild"
+  },
+  {
+   "src": "main.py:172:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `snapshot_count` has unannotated parameter(s): cog_name"
+  },
+  {
+   "src": "main.py:190:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
   },
   {
    "src": "main.py:221:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `sync_application_commands` has unannotated parameter(s): client"
+   "reason": "return type of `sync_application_commands` cannot be determined uniquely from its return statements"
   },
   {
    "src": "main.py:242:0",
@@ -115,6 +193,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `collections` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "main.py:88:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "main.py:261:0",

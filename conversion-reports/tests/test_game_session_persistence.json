@@ -2,8 +2,8 @@
  "source": "tests/test_game_session_persistence.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 48,
+ "total": 73,
+ "full": 49,
  "partial": 6,
  "unsupported": [
   {

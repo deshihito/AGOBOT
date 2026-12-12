@@ -3271,7 +3271,7 @@ impl _FakeMessage {
         __this
     }
     pub async fn edit(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
     }
 }
 
@@ -3311,10 +3311,10 @@ impl _FakeInteraction {
         __this
     }
     pub async fn original_response(&mut self) -> _FakeMessage {
-        self._original
+        self._original.clone()
     }
     pub async fn edit_original_response(&mut self, kwargs: HashMap<String, Value>) {
-        self._original.edits.push(kwargs);
+        self._original.edits.push(kwargs.clone());
     }
 }
 
@@ -3672,7 +3672,13 @@ impl PayPrisonRecheckTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_safety_money.py:261:4)
+    pub fn _cog(&mut self) -> WalletCog {
+        let mut bot = _FakeBot::new(
+            serde_json::Value::Object(vec![].into_iter().collect()),
+            serde_json::Value::Null,
+        );
+        crate::core::general::wallet::cog::WalletCog::new(bot)
+    }
     pub fn test_pay_blocked_while_imprisoned(&mut self) {
         let mut cog = self._cog();
         let mut interaction = _FakeInteraction::new(1);
@@ -3953,7 +3959,7 @@ impl PayConfirmFlowTest {
         let (mut wallet, mut receiver, mut general) = self._setup();
         let mut view = PayConfirmView(general, 1, receiver, 500);
         let mut message = _FakeMessage::new();
-        view.message = message;
+        view.message = message.clone();
         __xlate_block_on(view.on_timeout());
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -4170,7 +4176,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy", "sell"));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (args, modal, kwargs, cog, interaction) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (kwargs, modal, interaction, cog, args) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }
@@ -4224,9 +4230,12 @@ impl ItemBuyRefundFailureTest {
         let tmp = __td_37.name();
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
         let mut calls = HashMap::from([("n".to_string(), 0)]);
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Wallet {}
         impl _Wallet {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_money.py:482:16)
         }
         let mut bot = _FakeBot::new(
@@ -4260,9 +4269,12 @@ impl ItemBuyRefundFailureTest {
         let __td_38 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_38.name();
         let mut store = items_core.ItemStore(std::path::PathBuf::from(tmp).join("items.json"));
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct _Wallet {}
         impl _Wallet {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_money.py:506:16)
         }
         let mut bot = _FakeBot::new(

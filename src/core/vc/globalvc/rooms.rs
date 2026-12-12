@@ -650,6 +650,23 @@ impl std::fmt::Display for RoomConfig {
     }
 }
 impl RoomConfig {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            owner_id: 0i64,
+            owner_guild_id: 0i64,
+            max_servers: 0i64,
+            private: false,
+            password: String::new(),
+            description: String::new(),
+            created_at: 0.0f64,
+            permanent: false,
+            theme: String::new(),
+            theme_auto: false,
+            text_chat: false,
+            language: String::new(),
+        }
+    }
     pub fn new(
         name: String,
         owner_id: i64,

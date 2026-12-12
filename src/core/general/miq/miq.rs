@@ -1381,7 +1381,7 @@ pub fn _miq_split_units(text: String) -> Vec<String> {
             }
             break;
         }
-        units.push(unit);
+        units.push(unit.clone());
     }
     units
 }
@@ -1647,13 +1647,13 @@ pub fn _miq_clean_text(text: Option<String>) -> String {
     for ch in text.chars().map(|__c| __c.to_string()) {
         let mut o = __xlate_ord(&ch);
         if ch.as_str() == "\n" {
-            out.push(ch);
+            out.push(ch.clone());
         } else if ch.as_str() == "\t" || o < 32 {
             out.push(" ".to_string());
         } else if (8203, 65279).contains(&o) {
             continue;
         } else {
-            out.push(ch);
+            out.push(ch.clone());
         }
     }
     let mut cleaned = __XlatePattern::new(&"\\n{3,}")
@@ -1856,8 +1856,12 @@ pub fn miq_is_refusing(user_id: Option<i64>) -> bool {
 
 // UNIMPLEMENTED: function `is_miq_trigger` has unannotated parameter(s): message, bot_user (core/general/miq/miq.py:1112:0)
 
+#[derive(Clone)]
 pub struct MiqMixin {}
 impl MiqMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn _miq_cooldown_ok(&self, user_id: i64) -> bool {
         let mut now = __xlate_monotonic();
         if now - self._miq_last.get(user_id, 0.0) < MIQ_COOLDOWN {

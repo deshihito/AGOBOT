@@ -1020,6 +1020,14 @@ impl std::fmt::Display for QuakePoint {
     }
 }
 impl QuakePoint {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            pref: String::new(),
+            addr: String::new(),
+            scale: 0i64,
+            is_area: false,
+        }
+    }
     pub fn new(pref: String, addr: String, scale: i64, is_area: bool) -> Self {
         Self {
             pref,
@@ -1089,6 +1097,20 @@ impl std::fmt::Display for QuakeEvent {
     }
 }
 impl QuakeEvent {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            key: String::new(),
+            occurred_at: None,
+            issue_time: None,
+            issue_type: String::new(),
+            hypocenter_name: String::new(),
+            magnitude: None,
+            depth_km: None,
+            max_scale: 0i64,
+            domestic_tsunami: String::new(),
+            points: Vec::new(),
+        }
+    }
     pub fn new(
         key: String,
         occurred_at: Option<__XlateDatetime>,
@@ -1161,7 +1183,7 @@ pub fn group_points(points: Vec<QuakePoint>, max_names: i64) -> Vec<(i64, Vec<St
             .entry(point.scale)
             .or_insert(vec![])
             .clone()
-            .push(point);
+            .push(point.clone());
     }
     if !(!(by_scale).is_empty()) {
         return vec![];

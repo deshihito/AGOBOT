@@ -202,6 +202,17 @@ impl std::fmt::Display for AgentProfile {
     }
 }
 impl AgentProfile {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            role: String::new(),
+            model: String::new(),
+            enabled: false,
+            max_steps: 0i64,
+            tools: Vec::new(),
+            system_prompt_extra: String::new(),
+        }
+    }
     pub fn new(
         name: String,
         role: String,
@@ -256,6 +267,15 @@ impl std::fmt::Display for GlobalSettings {
     }
 }
 impl GlobalSettings {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            parallelism: 0i64,
+            web_search_enabled: false,
+            same_error_limit: 0i64,
+            bad_tool_call_limit: 0i64,
+            command_timeout: 0i64,
+        }
+    }
     pub fn new(
         parallelism: i64,
         web_search_enabled: bool,
@@ -291,6 +311,13 @@ impl std::fmt::Display for HarnessConfig {
     }
 }
 impl HarnessConfig {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            main: AgentProfile::__xlate_placeholder(),
+            subagents: Vec::new(),
+            settings: GlobalSettings::__xlate_placeholder(),
+        }
+    }
     pub fn new(main: AgentProfile, subagents: Vec<AgentProfile>, settings: GlobalSettings) -> Self {
         Self {
             main,

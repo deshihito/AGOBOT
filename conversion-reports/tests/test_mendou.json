@@ -2,8 +2,8 @@
  "source": "tests/test_mendou.py",
  "from": "python",
  "to": "rust",
- "total": 680,
- "full": 620,
+ "total": 686,
+ "full": 631,
  "partial": 26,
  "unsupported": [
   {
@@ -109,28 +109,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_mendou.py:132:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.mendou.cog` has unresolved symbol(s): Mendou"
-  },
-  {
-   "src": "tests/test_mendou.py:134:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `Mendou` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_mendou.py:134:21",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:136:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_mendou.py:137:20",
@@ -143,12 +125,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:139:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_mendou.py:141:18",
@@ -185,12 +161,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_mendou.py:156:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `apply_accept` has no rule"
   },
   {
    "src": "tests/test_mendou.py:157:8",

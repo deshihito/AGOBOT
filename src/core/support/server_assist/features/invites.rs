@@ -661,7 +661,8 @@ pub use crate::core::support::server_assist::ui::channel_label;
 pub use crate::core::support::server_assist::ui::notice_line;
 pub use crate::core::support::server_assist::ui::AssistFeatureView;
 
-// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field (core/support/server_assist/features/invites.py:12:0)
+pub use crate::core::support::server_assist::ui::AssistChannelSelect;
+// UNIMPLEMENTED: project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field (core/support/server_assist/features/invites.py:12:0)
 
 pub use crate::core::support::messages::ASSIST_MANAGE_REQUIRED;
 

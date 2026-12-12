@@ -2,8 +2,8 @@
  "source": "core/general/entry.py",
  "from": "python",
  "to": "rust",
- "total": 111,
- "full": 62,
+ "total": 114,
+ "full": 65,
  "partial": 29,
  "unsupported": [
   {
@@ -121,10 +121,10 @@
    "reason": "inheritance from MiqMixin, MiqLineMixin, MemeMixin, FastHtmlMixin, BgCutoutMixin, Story54Mixin, LevelUpMixin, TranslationMixin, ShortcutsMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/general/entry.py:821:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/entry.py:822:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

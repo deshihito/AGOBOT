@@ -28,8 +28,12 @@ pub fn __data_SECTION() -> &'static String {
 
 // UNIMPLEMENTED: class CommentGachaSettingsView: inheritance from discord.ui.View is not supported in v1 (core/support/commentgacha.py:99:0)
 
+#[derive(Clone)]
 pub struct CommentGachaSupportMixin {}
 impl CommentGachaSupportMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `show_commentgacha_settings` has unannotated parameter(s): interaction (core/support/commentgacha.py:174:4)
 }
 

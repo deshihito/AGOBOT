@@ -2982,15 +2982,26 @@ impl _TableQuery {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakeDbClient {
+    pub row: Option<Value>,
     pub fail_rpc: bool,
+    pub rpc_calls: Vec<String>,
 }
 impl _FakeDbClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            row: None,
+            fail_rpc: false,
+            rpc_calls: Vec::new(),
+        }
+    }
     pub fn new(fail_rpc: bool) -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_economy_pool_db.py:89:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_economy_pool_db.py:91:8)
-        Self { fail_rpc }
+        Self {
+            row: None,
+            fail_rpc,
+            rpc_calls: vec![],
+        }
     }
     // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_economy_pool_db.py:94:4)
     // UNIMPLEMENTED: function `table` has unannotated parameter(s): name (tests/test_economy_pool_db.py:97:4)
@@ -3146,37 +3157,101 @@ impl EconomyPoolDbTest {
     pub fn test_seed_migrates_json_state_to_db(&mut self) {
         let mut client = _FakeDbClient::new(false);
         let mut store = self._store(client);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
         store.snapshot();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            match &(store._db_mode) {
+                Some(__pyv_1) => __XlatePyVal::Bool(*(__pyv_1)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["treasury"])),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["total_recycled"])),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("economy_pool_seed").to_string()),
+            __XlatePyVal::List(
+                (client.rpc_calls)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_pay_house_uses_db_and_leaves_json_untouched(&mut self) {
         let mut client = _FakeDbClient::new(false);
         let mut store = self._store(client);
         let mut breakdown = store.pay_house(1200);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (breakdown)
+                    .iter()
+                    .map(|(__pyk_6, __pyv_7)| {
+                        (
+                            __XlatePyVal::Str((__pyk_6).to_string()),
+                            __XlatePyVal::Int((*(__pyv_7)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("paid").to_string()),
+                    __XlatePyVal::Int((1200) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("pool").to_string()),
+                    __XlatePyVal::Int((1000) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("treasury").to_string()),
+                    __XlatePyVal::Int((200) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["treasury"])),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["total_house_paid"])),
+            __XlatePyVal::Int((1200) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -3190,43 +3265,95 @@ impl EconomyPoolDbTest {
             None,
         );
         store.refund_house(breakdown);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["treasury"])),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["total_house_paid"])),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_add_loss_and_mining_pay_refund_use_db(&mut self) {
         let mut client = _FakeDbClient::new(false);
         let mut store = self._store(client);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (store.add_loss(1000))
+                    .iter()
+                    .map(|(__pyk_10, __pyv_11)| {
+                        (
+                            __XlatePyVal::Str((__pyk_10).to_string()),
+                            __XlatePyVal::Int((*(__pyv_11)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("pool").to_string()),
+                    __XlatePyVal::Int((700) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("treasury").to_string()),
+                    __XlatePyVal::Int((300) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((1700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["treasury"])),
+            __XlatePyVal::Int((800) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["total_recycled"])),
+            __XlatePyVal::Int((1007) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pay(200)) as i128),
+            __XlatePyVal::Int((200) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((1500) as i128),
+            self.__base.long_message,
+            None,
         );
         store.refund(50);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((1550) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["total_paid"])),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_weekly_release_applies_via_cas(&mut self) {
@@ -3237,20 +3364,35 @@ impl EconomyPoolDbTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_economy_pool_db.py:233:8)
         let mut now = __XlateDatetime::new(2026, 11, 17, 0, 0, 0, 0, Some(__data_JST()));
         let mut moved = store.maybe_weekly_release();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((moved) as i128),
+            __XlatePyVal::Int((2000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["treasury"])),
+            __XlatePyVal::Int((8000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["pool"])),
+            __XlatePyVal::Int((3000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(client.row["last_release_date"])),
+            __XlatePyVal::Str(("2026-11-17").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.maybe_weekly_release()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_snapshot_picks_up_external_db_changes(&mut self) {
@@ -3259,23 +3401,72 @@ impl EconomyPoolDbTest {
         store.snapshot();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_economy_pool_db.py:247:8)
         let mut snap = store.snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("pool")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((4242) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_fallback_to_json_when_rpc_unavailable(&mut self) {
         let mut client = _FakeDbClient::new(true);
         let mut store = self._store(client);
         let mut breakdown = store.pay_house(300);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (breakdown)
+                    .iter()
+                    .map(|(__pyk_14, __pyv_15)| {
+                        (
+                            __XlatePyVal::Str((__pyk_14).to_string()),
+                            __XlatePyVal::Int((*(__pyv_15)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("paid").to_string()),
+                    __XlatePyVal::Int((300) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("pool").to_string()),
+                    __XlatePyVal::Int((300) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("treasury").to_string()),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            match &(store._db_mode) {
+                Some(__pyv_17) => __XlatePyVal::Bool(*(__pyv_17)),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(client.row) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         store.flush();
         let mut saved = serde_json::from_str::<serde_json::Value>(
             &std::fs::read_to_string(&self.json_path).unwrap(),
@@ -3309,12 +3500,30 @@ impl EconomyPoolDbTest {
     pub fn test_explicit_json_backend_never_touches_db(&mut self) {
         let mut client = _FakeDbClient::new(false);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_economy_pool_db.py:265:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (client.rpc_calls)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(client.row) {
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

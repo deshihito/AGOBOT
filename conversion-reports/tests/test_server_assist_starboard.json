@@ -34,13 +34,13 @@
    "src": "tests/test_server_assist_starboard.py:46:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `author` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `reactions` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_starboard.py:60:0",
    "node": "Class",
    "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "reason": "field `send` has no usable type annotation (from the __init__ parameter)"
   },
   {
    "src": "tests/test_server_assist_starboard.py:82:4",

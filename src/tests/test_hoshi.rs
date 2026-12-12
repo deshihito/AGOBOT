@@ -2598,7 +2598,7 @@ impl HoshiFlowTest {
         __errs
     }
     pub fn test_place_and_challenge_requires_own_stack(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(1));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2619,7 +2619,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_successful_challenge(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(1));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2674,7 +2674,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_bomb_fail_loses_a_disc(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(4));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(4)));
         place_all(g, HashMap::from([(10, FLOWER), (20, BOMB), (30, FLOWER)]));
         g.challenge(10, 3);
         g.pass_bid(20);
@@ -2710,7 +2710,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_bid_raise_changes_challenger(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(1));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
         g.challenge(10, 1);
         __xlate_assert_true(
@@ -2748,7 +2748,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_two_wins_finish_game(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(1));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         for _ in 0..2 {
             place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
             g.challenge(10, 1);
@@ -2774,7 +2774,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_flip_must_start_with_own_stack(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(1));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
         g.challenge(10, 2);
         g.pass_bid(20);
@@ -2784,7 +2784,7 @@ impl HoshiFlowTest {
         );
     }
     pub fn test_elimination_by_disc_loss(&mut self) {
-        let mut g = HoshiGame::new(vec![10, 20, 30], __XlateRandom::new_seeded(2));
+        let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(2)));
         g.owned.insert(
             10,
             HashMap::from([((FLOWER).clone(), 0), ((BOMB).clone(), 0)]),

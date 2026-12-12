@@ -268,8 +268,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_karaoke")))
 }
 
+#[derive(Clone)]
 pub struct SessionMixin {}
 impl SessionMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_get_or_create_webhook` has unannotated parameter(s): channel (core/vc/karaoke/session.py:39:4)
     // UNIMPLEMENTED: return type of `_karaoke_impl` cannot be determined uniquely from its return statements (core/vc/karaoke/session.py:47:4)
     // UNIMPLEMENTED: return type of `_score` cannot be determined uniquely from its return statements (core/vc/karaoke/session.py:67:4)

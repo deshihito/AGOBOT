@@ -2,8 +2,8 @@
  "source": "core/general/quick/cog.py",
  "from": "python",
  "to": "rust",
- "total": 27,
- "full": 10,
+ "total": 41,
+ "full": 24,
  "partial": 1,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/general/quick/cog.py:27:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.general.prompt_view` has unresolved symbol(s): OwnerPromptView"
   },
   {
    "src": "core/general/quick/cog.py:42:0",
@@ -91,16 +85,22 @@
    "reason": "inheritance from OwnerPromptView is not supported in v1"
   },
   {
-   "src": "core/general/quick/cog.py:223:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/general/quick/cog.py:257:0",
+   "src": "core/general/quick/cog.py:229:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "return type of `quick` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/quick/cog.py:251:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@quick.autocomplete(\"action\")` is unsupported by default"
+  },
+  {
+   "src": "core/general/quick/cog.py:251:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `quick_action_autocomplete` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

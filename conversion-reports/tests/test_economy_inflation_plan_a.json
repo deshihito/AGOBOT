@@ -2,8 +2,8 @@
  "source": "tests/test_economy_inflation_plan_a.py",
  "from": "python",
  "to": "rust",
- "total": 1239,
- "full": 1036,
+ "total": 1240,
+ "full": 1037,
  "partial": 102,
  "unsupported": [
   {
@@ -19,10 +19,10 @@
    "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_economy_inflation_plan_a.py:58:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _FakeWallet is not supported in v1"
+   "src": "tests/test_economy_inflation_plan_a.py:61:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:74:4",

@@ -410,7 +410,7 @@ pub fn _safe_name(name: String) -> String {
         {
             continue;
         }
-        out.push(ch);
+        out.push(ch.clone());
     }
     {
         let __v = (out.join("").trim().to_string()).clone();

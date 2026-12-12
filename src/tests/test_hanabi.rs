@@ -2595,7 +2595,7 @@ impl DeckTest {
     pub fn test_hand_sizes(&mut self) {
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((HanabiGame::new(vec![1, 2], __XlateRandom::new_seeded(1))
+                ((HanabiGame::new(vec![1, 2], Some(__XlateRandom::new_seeded(1)))
                     .hands
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
@@ -2608,7 +2608,7 @@ impl DeckTest {
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((HanabiGame::new(vec![1, 2, 3, 4], __XlateRandom::new_seeded(1))
+                ((HanabiGame::new(vec![1, 2, 3, 4], Some(__XlateRandom::new_seeded(1)))
                     .hands
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
@@ -2623,7 +2623,7 @@ impl DeckTest {
 }
 
 pub fn rigged_game() -> HanabiGame {
-    let mut g = HanabiGame::new(vec![10, 20], __XlateRandom::new_seeded(0));
+    let mut g = HanabiGame::new(vec![10, 20], Some(__XlateRandom::new_seeded(0)));
     g.hands = HashMap::from([
         (
             10,

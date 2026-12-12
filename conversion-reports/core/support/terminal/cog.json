@@ -2,9 +2,9 @@
  "source": "core/support/terminal/cog.py",
  "from": "python",
  "to": "rust",
- "total": 44,
- "full": 29,
- "partial": 5,
+ "total": 87,
+ "full": 69,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/terminal/cog.py:3:0",
@@ -49,22 +49,34 @@
    "reason": "function `open_modal_normal` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/terminal/cog.py:161:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/terminal/cog.py:167:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
+  },
+  {
+   "src": "core/support/terminal/cog.py:180:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
+  },
+  {
+   "src": "core/support/terminal/cog.py:185:11",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .author is unsupported"
+  },
+  {
+   "src": "core/support/terminal/cog.py:188:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   },
   {
    "src": "core/support/terminal/cog.py:191:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `guild_list_messages` has unannotated parameter(s): guilds"
-  },
-  {
-   "src": "core/support/terminal/cog.py:206:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [
@@ -91,6 +103,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/support/terminal/cog.py:187:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

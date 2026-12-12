@@ -2183,7 +2183,7 @@ impl SupportPanelPagingTest {
         use crate::core::support::panel::ACTION_PAGE_SIZE;
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView, support_action_pages (tests/test_panel_warps.py:133:8)
         for (genre, items) in SUPPORT_ACTIONS_BY_GENRE.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (view, ids) escape into enclosing scope (tests/test_panel_warps.py:136:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (ids, view) escape into enclosing scope (tests/test_panel_warps.py:136:12)
         }
     }
     pub fn test_small_genre_has_no_pager(&mut self) {

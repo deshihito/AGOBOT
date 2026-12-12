@@ -2,9 +2,9 @@
  "source": "core/game/hub/game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 182,
- "full": 167,
- "partial": 5,
+ "total": 312,
+ "full": 293,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/game/hub/game_v2.py:18:0",
@@ -25,10 +25,22 @@
    "reason": "function `assert_within_limits` has unannotated parameter(s): view"
   },
   {
-   "src": "core/game/hub/game_v2.py:91:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.LayoutView is not supported in v1"
+   "src": "core/game/hub/game_v2.py:115:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_error` has unannotated parameter(s): interaction, item"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:134:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `interaction_check` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:154:41",
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.TextDisplay argument types are not provable"
   },
   {
    "src": "core/game/hub/game_v2.py:184:0",
@@ -97,6 +109,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:155:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/hub/game_v2.py:158:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

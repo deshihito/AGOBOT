@@ -2,9 +2,9 @@
  "source": "core/help/help/cog.py",
  "from": "python",
  "to": "rust",
- "total": 232,
- "full": 202,
- "partial": 6,
+ "total": 342,
+ "full": 294,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/help/help/cog.py:11:0",
@@ -139,16 +139,118 @@
    "reason": "inheritance from commands.HelpCommand is not supported in v1"
   },
   {
-   "src": "core/help/help/cog.py:484:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/help/help/cog.py:534:0",
+   "src": "core/help/help/cog.py:497:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function catalog: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/help/help/cog.py:510:21",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `guard` has no rule"
+  },
+  {
+   "src": "core/help/help/cog.py:514:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `find_command` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/help/help/cog.py:516:22",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .response is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:516:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/help/help/cog.py:516:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/help/help/cog.py:520:20",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `wrap_panel_view` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/help/help/cog.py:520:73",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:521:18",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .response is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:521:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/help/help/cog.py:521:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/help/help/cog.py:522:18",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_from_interaction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/help/help/cog.py:524:42",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .user is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:526:14",
+   "node": "Attribute",
+   "rule": "py-discord-cog",
+   "reason": "discord transport attribute .response is unsupported"
+  },
+  {
+   "src": "core/help/help/cog.py:526:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/help/help/cog.py:526:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send_message` has no rule"
+  },
+  {
+   "src": "core/help/help/cog.py:527:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `track_panel_from_interaction` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/help/help/cog.py:530:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@help.autocomplete(\"command\")` is unsupported by default"
+  },
+  {
+   "src": "core/help/help/cog.py:530:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `help_command_autocomplete` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -181,6 +283,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

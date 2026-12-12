@@ -899,7 +899,7 @@ pub fn parse_board(raw: &Value) -> Vec<Value> {
         if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
             continue;
         }
-        board.push(entry);
+        board.push(entry.clone());
     }
     board
 }
@@ -926,7 +926,7 @@ pub fn append_board_entry(board: Vec<Value>, entry: &Value, now_ms: i64) -> Vec<
         })
         .map(|e| *e)
         .collect::<Vec<_>>();
-    merged.push(entry);
+    merged.push(entry.clone());
     let mut fresh = merged
         .iter()
         .filter(|e| {

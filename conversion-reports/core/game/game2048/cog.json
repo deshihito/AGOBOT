@@ -2,8 +2,8 @@
  "source": "core/game/game2048/cog.py",
  "from": "python",
  "to": "rust",
- "total": 33,
- "full": 18,
+ "total": 43,
+ "full": 30,
  "partial": 4,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_2048, render_cached"
-  },
-  {
-   "src": "core/game/game2048/cog.py:22:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/game2048/cog.py:23:0",
@@ -61,16 +55,10 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/game2048/cog.py:112:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/game2048/cog.py:123:0",
+   "src": "core/game/game2048/cog.py:116:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [
@@ -101,5 +89,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

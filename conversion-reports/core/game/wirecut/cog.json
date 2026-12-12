@@ -2,8 +2,8 @@
  "source": "core/game/wirecut/cog.py",
  "from": "python",
  "to": "rust",
- "total": 168,
- "full": 139,
+ "total": 239,
+ "full": 199,
  "partial": 9,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.board_image` has unresolved symbol(s): render_cached, render_wirecut_board"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:23:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
   },
   {
    "src": "core/game/wirecut/cog.py:24:0",
@@ -115,16 +109,88 @@
    "reason": "inheritance from discord.ui.View is not supported in v1"
   },
   {
-   "src": "core/game/wirecut/cog.py:151:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/wirecut/cog.py:339:0",
+   "src": "core/game/wirecut/cog.py:158:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:196:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:232:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_mine` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:247:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_declare` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:252:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_info` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:260:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:262:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:264:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:268:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_send_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:272:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_refresh_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:284:8",
+   "node": "Try",
+   "rule": "py-try-var-escape",
+   "reason": "variable(s) assigned inside `try`/`except` (pos) escape into enclosing scope"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:288:31",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `rack` has no rule"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:292:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_declare` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/wirecut/cog.py:320:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_info` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

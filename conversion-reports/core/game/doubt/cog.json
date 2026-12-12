@@ -2,9 +2,9 @@
  "source": "core/game/doubt/cog.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 125,
- "partial": 10,
+ "total": 181,
+ "full": 143,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/doubt/cog.py:5:0",
@@ -28,7 +28,7 @@
    "src": "core/game/doubt/cog.py:9:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/doubt/cog.py:10:0",
@@ -115,16 +115,58 @@
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "core/game/doubt/cog.py:268:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/doubt/cog.py:447:0",
+   "src": "core/game/doubt/cog.py:274:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `send_main_screen` has unannotated parameter(s): channel, game"
+  },
+  {
+   "src": "core/game/doubt/cog.py:296:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `declare_winner` has unannotated parameter(s): channel, game, winner_id"
+  },
+  {
+   "src": "core/game/doubt/cog.py:313:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_from_hub` has unannotated parameter(s): channel, player_ids, join_view"
+  },
+  {
+   "src": "core/game/doubt/cog.py:341:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `start_game` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/doubt/cog.py:350:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/doubt/cog.py:357:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_recruit` has unannotated parameter(s): channel, host_id, interaction"
+  },
+  {
+   "src": "core/game/doubt/cog.py:369:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_pass` has unannotated parameter(s): channel, game, user_id"
+  },
+  {
+   "src": "core/game/doubt/cog.py:383:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_doubt` has unannotated parameter(s): channel, game, user_id"
+  },
+  {
+   "src": "core/game/doubt/cog.py:434:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
   }
  ],
  "partial_notes": [
@@ -187,6 +229,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_player_id` inferred as `Value`"
+  },
+  {
+   "src": "core/game/doubt/cog.py:272:26",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

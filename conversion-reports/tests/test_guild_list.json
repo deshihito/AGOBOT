@@ -16,7 +16,7 @@
    "src": "tests/test_guild_list.py:15:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS, TerminalCog, guild_list_messages"
+   "reason": "project import `cogs.support` has unresolved symbol(s): ALLOWED_USER_IDS, guild_list_messages"
   },
   {
    "src": "tests/test_guild_list.py:18:0",

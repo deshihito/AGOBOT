@@ -275,8 +275,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_transcription")))
 }
 
+#[derive(Clone)]
 pub struct SessionMixin {}
 impl SessionMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_get_or_create_webhook` has unannotated parameter(s): channel (core/vc/transcription/session.py:40:4)
     // UNIMPLEMENTED: function `_transcribe_impl` has unannotated parameter(s): target_channel (core/vc/transcription/session.py:49:4)
     // UNIMPLEMENTED: function `_build_sender` has unannotated parameter(s): webhook, notice_channel (core/vc/transcription/session.py:66:4)

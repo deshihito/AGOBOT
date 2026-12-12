@@ -2,8 +2,8 @@
  "source": "core/general/omikuji/cog.py",
  "from": "python",
  "to": "rust",
- "total": 21,
- "full": 12,
+ "total": 26,
+ "full": 17,
  "partial": 4,
  "unsupported": [
   {
@@ -31,10 +31,10 @@
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "core/general/omikuji/cog.py:149:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/omikuji/cog.py:150:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

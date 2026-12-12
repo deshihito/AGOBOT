@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 413,
- "full": 334,
+ "full": 339,
  "partial": 35,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `tests.test_sokunuke_rta_improvements` has unresolved symbol(s): use_store"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:36:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:49:34",
@@ -211,34 +205,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_boardnotify_ad_slot.py:172:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:173:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
-  },
-  {
    "src": "tests/test_boardnotify_ad_slot.py:179:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:180:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_boardnotify_ad_slot.py:181:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
   },
   {
    "src": "tests/test_boardnotify_ad_slot.py:188:25",

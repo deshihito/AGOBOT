@@ -2,8 +2,8 @@
  "source": "core/vc/radio.py",
  "from": "python",
  "to": "rust",
- "total": 157,
- "full": 133,
+ "total": 163,
+ "full": 140,
  "partial": 5,
  "unsupported": [
   {
@@ -113,12 +113,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/vc/radio.py:447:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

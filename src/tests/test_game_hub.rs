@@ -1993,7 +1993,7 @@ pub use crate::tests::game_fakes::FakeMessage;
 pub use crate::core::game::hub::game_guides::GAME_ORDER;
 // UNIMPLEMENTED: project import `core.game.hub.game_guides` has unresolved symbol(s): GAME_GUIDES (tests/test_game_hub.py:26:0)
 
-// UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_game_hub.py:27:0)
+pub use crate::core::support::panel_v2::PanelLayoutView;
 
 // UNIMPLEMENTED: class HubBot: inheritance from FakeBot is not supported in v1 (tests/test_game_hub.py:30:0)
 
@@ -2329,28 +2329,118 @@ impl GameHubTest {
         self.channel = FakeChannel::new(400, self.guild, "game".to_string());
         self.host = FakeMember::new(1, self.guild, ());
         self.bot = HubBot::new(vec![serde_json::to_value(&(self.channel)).unwrap()]);
-        self.hub = Some(serde_json::to_value(&(self.bot.add(game.GameHub(self.bot)))).unwrap());
+        self.hub = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::hub::cog::GameHub::new(self.bot))),
+            )
+            .unwrap(),
+        );
         self.jinrou =
             Some(serde_json::to_value(&(self.bot.add(jinrou.JinrouCog(self.bot)))).unwrap());
-        self.wordwolf =
-            Some(serde_json::to_value(&(self.bot.add(wordwolf.CustomWordWolf(self.bot)))).unwrap());
-        self.uno = Some(serde_json::to_value(&(self.bot.add(uno.Uno(self.bot)))).unwrap());
-        self.doubt = Some(serde_json::to_value(&(self.bot.add(doubt.Doubt(self.bot)))).unwrap());
-        self.ngword = Some(serde_json::to_value(&(self.bot.add(ngword.NGWord(self.bot)))).unwrap());
-        self.shiritori =
-            Some(serde_json::to_value(&(self.bot.add(shiritori.OdaiShiritori(self.bot)))).unwrap());
-        self.janken = Some(serde_json::to_value(&(self.bot.add(janken.Janken(self.bot)))).unwrap());
-        self.wordle = Some(serde_json::to_value(&(self.bot.add(wordle.Wordle(self.bot)))).unwrap());
-        self.shinkei =
-            Some(serde_json::to_value(&(self.bot.add(shinkei.Shinkei(self.bot)))).unwrap());
-        self.babanuki =
-            Some(serde_json::to_value(&(self.bot.add(babanuki.Babanuki(self.bot)))).unwrap());
-        self.guess = Some(serde_json::to_value(&(self.bot.add(guess.Guess(self.bot)))).unwrap());
-        self.flash = Some(
-            serde_json::to_value(&(self.bot.add(flash.FlashMentalArithmetic(self.bot)))).unwrap(),
+        self.wordwolf = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::wordwolf::cog::CustomWordWolf::new(
+                        self.bot,
+                    ))),
+            )
+            .unwrap(),
         );
-        self.daifugo =
-            Some(serde_json::to_value(&(self.bot.add(daifugo.Daifugo(self.bot)))).unwrap());
+        self.uno = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::uno::cog::Uno::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.doubt = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::doubt::cog::Doubt::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.ngword = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::support::ngword::cog::NGWord::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.shiritori = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::shiritori::cog::OdaiShiritori::new(
+                        self.bot,
+                    ))),
+            )
+            .unwrap(),
+        );
+        self.janken = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::janken::cog::Janken::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.wordle = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::wordle::cog::Wordle::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.shinkei = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::shinkei::cog::Shinkei::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.babanuki = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::babanuki::cog::Babanuki::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.guess = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::guess::cog::Guess::new(self.bot))),
+            )
+            .unwrap(),
+        );
+        self.flash = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::flash::cog::FlashMentalArithmetic::new(
+                        self.bot,
+                    ))),
+            )
+            .unwrap(),
+        );
+        self.daifugo = Some(
+            serde_json::to_value(
+                &(self
+                    .bot
+                    .add(crate::core::game::daifugo::cog::Daifugo::new(self.bot))),
+            )
+            .unwrap(),
+        );
     }
     pub async fn open_hub(&mut self) -> FakeMessage {
         let mut inter = FakeInteraction::new(self.host, self.channel, (), ());
@@ -2428,7 +2518,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, rules, inter, message, back, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, labels, back_panel, back, message, rules) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -2523,7 +2613,7 @@ impl GameHubTest {
             let __t = (("participant", "admin"));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (g, user, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -2546,8 +2636,11 @@ impl GameHubTest {
         );
     }
     pub async fn test_guess_and_flash_open_forms(&mut self) {
-        for (game_id, modal_cls) in (("guess", guess.GuessModal), ("flash", flash.FlashModal)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
+        for (game_id, modal_cls) in (
+            ("guess", crate::core::game::guess::cog::GuessModal),
+            ("flash", crate::core::game::flash::cog::FlashModal),
+        ) {
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {

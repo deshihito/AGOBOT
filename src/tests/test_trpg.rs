@@ -3129,7 +3129,7 @@ impl SuccessLevelTest {
             __xlate_assert_true(
                 __XlatePyVal::Bool(
                     ({
-                        let __cmp_0 = crate::core::game::trpg::system::roll_d100(rng);
+                        let __cmp_0 = crate::core::game::trpg::system::roll_d100(Some(rng));
                         (1 <= __cmp_0) && (__cmp_0 <= 100)
                     }),
                 ),
@@ -3224,7 +3224,7 @@ impl CharacterTest {
     }
     pub fn test_abilities_roll_range(&mut self) {
         let mut abilities =
-            crate::core::game::trpg::system::roll_abilities(__XlateRandom::new_seeded(3));
+            crate::core::game::trpg::system::roll_abilities(Some(__XlateRandom::new_seeded(3)));
         __xlate_assert_eq(
             __xlate_py_set_of(__XlatePyVal::Dict(
                 (abilities)
@@ -3345,7 +3345,7 @@ impl PackTest {
     }
     pub fn test_packs_shape(&mut self) {
         for pack in PACKS.values() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (scenario, table, key, skill, skills) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (skill, key, table, scenario, skills) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }

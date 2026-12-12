@@ -1,7 +1,5 @@
 //! ハイ＆ローの同点フロー（2026-11-07）: 同点→選択パネル→続ける/やめる/時間切れ。
 
-use serde_json::Value;
-
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2016,7 +2014,8 @@ pub use crate::tests::game_fakes::FakeMessage;
 
 pub use crate::core::game::highlow::highlow::HighLowGame;
 
-// UNIMPLEMENTED: project import `core.game.highlow.cog` has unresolved symbol(s): HighLow, HighLowPanel (tests/test_highlow_tie_flow.py:8:0)
+pub use crate::core::game::highlow::cog::HighLow;
+// UNIMPLEMENTED: project import `core.game.highlow.cog` has unresolved symbol(s): HighLowPanel (tests/test_highlow_tie_flow.py:8:0)
 
 // UNIMPLEMENTED: return type of `make_game` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:11:0)
 
@@ -2025,7 +2024,7 @@ pub struct HighLowTieFlowTest {
     pub guild: FakeGuild,
     pub channel: FakeChannel,
     pub owner: FakeMember,
-    pub cog: Option<Value>,
+    pub cog: HighLow,
 }
 impl HighLowTieFlowTest {
     pub fn new() -> Self {
@@ -2042,7 +2041,7 @@ impl HighLowTieFlowTest {
                 serde_json::Value::Null,
                 serde_json::Value::Null,
             ),
-            cog: None,
+            cog: crate::core::game::highlow::cog::HighLow::new(serde_json::Value::Null),
         };
         __this
     }
@@ -2158,7 +2157,7 @@ impl HighLowTieFlowTest {
         self.guild = FakeGuild::new(77);
         self.channel = FakeChannel::new(770, self.guild, "game".to_string());
         self.owner = FakeMember::new(1, self.guild, ());
-        self.cog = Some(serde_json::to_value(&(HighLow(__XlateNamespace::new(vec![])))).unwrap());
+        self.cog = HighLow::new(__XlateNamespace::new(vec![]));
     }
     // UNIMPLEMENTED: return type of `_tie_panel` cannot be determined uniquely from its return statements (tests/test_highlow_tie_flow.py:30:4)
     pub async fn test_tie_shows_choice_buttons_and_streak_kept(&mut self) {

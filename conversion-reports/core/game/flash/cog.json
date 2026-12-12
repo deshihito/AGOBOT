@@ -2,8 +2,8 @@
  "source": "core/game/flash/cog.py",
  "from": "python",
  "to": "rust",
- "total": 9,
- "full": 2,
+ "total": 41,
+ "full": 33,
  "partial": 2,
  "unsupported": [
   {
@@ -19,22 +19,28 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/flash/cog.py:10:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/flash/cog.py:30:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/flash/cog.py:112:0",
+   "src": "core/game/flash/cog.py:19:2",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/flash/cog.py:35:2",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/flash/cog.py:39:2",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/flash/cog.py:104:2",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record_line` has unannotated parameter(s): user_id"
   }
  ],
  "partial_notes": [

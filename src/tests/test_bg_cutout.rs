@@ -2680,7 +2680,27 @@ impl _FakeInteraction {
     }
 }
 
-// UNIMPLEMENTED: class _Harness: inheritance from BgCutoutMixin is not supported in v1 (tests/test_bg_cutout.py:148:0)
+#[derive(Clone)]
+pub struct _Harness {
+    pub __base: BgCutoutMixin,
+    pub bot: _FakeBot,
+    pub _bgcut_last_issue: Value,
+}
+impl _Harness {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: BgCutoutMixin::__xlate_placeholder(),
+            bot: _FakeBot::__xlate_placeholder(),
+            _bgcut_last_issue: serde_json::Value::Null,
+        }
+    }
+    pub fn new(bot: _FakeBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this._bgcut_last_issue = serde_json::Value::Object(vec![].into_iter().collect());
+        __this
+    }
+}
 
 pub struct FlowTest {
     pub __base: __XlateTestCase,
@@ -2784,7 +2804,7 @@ impl FlowTest {
     pub async fn test_start_shows_purpose_panel_publicly(&mut self) {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness._bgcut_start(interaction)).await;
+        (harness.__base._bgcut_start(interaction)).await;
         let (mut args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2798,7 +2818,7 @@ impl FlowTest {
     pub async fn test_choose_issues_link_ephemerally_and_edits_panel(&mut self) {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        let mut view = bg_cutout.BgCutoutStartView(harness, 42);
+        let mut view = crate::core::general::bg_cutout::BgCutoutStartView::new(harness, 42);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:169:8)
         let (mut _args, mut ekwargs) = interaction.response.edit_message.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2844,7 +2864,7 @@ impl FlowTest {
     pub async fn test_choose_without_key_reports_unavailable(&mut self) {
         let mut harness = _Harness::new(());
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        let mut view = bg_cutout.BgCutoutStartView(harness, 42);
+        let mut view = crate::core::general::bg_cutout::BgCutoutStartView::new(harness, 42);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_bg_cutout.py:199:8)
         let (mut _fargs, mut fkwargs) = interaction.followup.send.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
@@ -2859,7 +2879,7 @@ impl FlowTest {
         let mut harness = _Harness::new(());
         harness._bgcut_last_issue[42] = serde_json::to_value(&(__xlate_monotonic())).unwrap();
         let mut interaction = _FakeInteraction::new(42, 7, 100);
-        (harness._bgcut_start(interaction)).await;
+        (harness.__base._bgcut_start(interaction)).await;
         let (mut _args, mut kwargs) = interaction.response.send_message.call_args;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -3227,7 +3247,7 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness._bgcut_post_pending_results()).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((self.channel.sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -3312,7 +3332,7 @@ impl PollerTest {
             .into_iter()
             .collect(),
         ));
-        (self.harness._bgcut_post_pending_results()).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (self.channel.sent)
@@ -3367,7 +3387,7 @@ impl PollerTest {
                 .into_iter()
                 .collect(),
         ));
-        (self.harness._bgcut_post_pending_results()).await;
+        (self.harness.__base._bgcut_post_pending_results(_NOW)).await;
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (kv.deleted)

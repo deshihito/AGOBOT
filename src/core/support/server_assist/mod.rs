@@ -382,6 +382,15 @@ impl std::fmt::Display for Feature {
     }
 }
 impl Feature {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            key: String::new(),
+            label: String::new(),
+            description: String::new(),
+            order: 0i64,
+            module_name: String::new(),
+        }
+    }
     pub fn new(
         key: String,
         label: String,
@@ -532,7 +541,7 @@ pub fn usable_text_channels(guild: &Value) -> Vec<Value> {
         if me.is_some() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/support/server_assist/__init__.py:90:12)
         }
-        usable.push(channel);
+        usable.push(channel.clone());
     }
     __xlate_slice_vec(&usable, None, Some(25 as i64), None)
 }

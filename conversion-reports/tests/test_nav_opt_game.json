@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 463,
- "full": 355,
+ "full": 357,
  "partial": 28,
  "unsupported": [
   {
@@ -271,12 +271,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): GameHubView, GameSelect, game_select_pages"
   },
   {
-   "src": "tests/test_nav_opt_game.py:117:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
-  },
-  {
    "src": "tests/test_nav_opt_game.py:119:15",
    "node": "Call",
    "rule": null,
@@ -383,12 +377,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView, GameHubView, GameSelect"
-  },
-  {
-   "src": "tests/test_nav_opt_game.py:150:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
    "src": "tests/test_nav_opt_game.py:152:15",

@@ -2,9 +2,9 @@
  "source": "tests/test_server_setup.py",
  "from": "python",
  "to": "rust",
- "total": 247,
- "full": 192,
- "partial": 24,
+ "total": 197,
+ "full": 153,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_server_setup.py:9:0",
@@ -109,46 +109,10 @@
    "reason": "function `fake_interaction` has unannotated parameter(s): guild, user_id, roles"
   },
   {
-   "src": "tests/test_server_setup.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_setup.py:115:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_server_setup.py:119:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ServerSetup` has no rule"
-  },
-  {
-   "src": "tests/test_server_setup.py:122:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_setup.py:122:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_server_setup.py:124:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `reload` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_server_setup.py:129:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `labels` has unannotated parameter(s): view"
+   "src": "tests/test_server_setup.py:108:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_server_setup.py:133:0",
@@ -283,30 +247,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
-  },
-  {
-   "src": "tests/test_server_setup.py:110:19",
-   "node": "Call",
-   "rule": "py-stdlib-tempfile",
-   "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
-  },
-  {
-   "src": "tests/test_server_setup.py:118:19",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_server_setup.py:118:69",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_server_setup.py:121:4",
-   "node": "Function",
-   "rule": "return-type-inference",
-   "reason": "return type of `new_store` inferred as `GuildSettings`"
   },
   {
    "src": "tests/test_server_setup.py:12:20",

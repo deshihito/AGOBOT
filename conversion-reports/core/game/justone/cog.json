@@ -2,9 +2,9 @@
  "source": "core/game/justone/cog.py",
  "from": "python",
  "to": "rust",
- "total": 28,
- "full": 17,
- "partial": 4,
+ "total": 199,
+ "full": 177,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/game/justone/cog.py:12:0",
@@ -19,34 +19,94 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/justone/cog.py:16:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/justone/cog.py:29:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/justone/cog.py:46:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/justone/cog.py:58:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/justone/cog.py:239:0",
+   "src": "core/game/justone/cog.py:37:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/justone/cog.py:54:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/justone/cog.py:66:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/justone/cog.py:110:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/justone/cog.py:133:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/justone/cog.py:161:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_round_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/justone/cog.py:195:29",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `all_hints_in` has no rule"
+  },
+  {
+   "src": "core/game/justone/cog.py:201:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `kept_hints` has no rule"
+  },
+  {
+   "src": "core/game/justone/cog.py:206:81",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `values` has no rule"
+  },
+  {
+   "src": "core/game/justone/cog.py:212:8",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_guess` has unannotated parameter(s): inter"
+  },
+  {
+   "src": "core/game/justone/cog.py:218:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/justone/cog.py:221:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/justone/cog.py:221:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `edit` has no rule"
+  },
+  {
+   "src": "core/game/justone/cog.py:223:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `apply_guess` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/justone/cog.py:230:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce_result` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -73,6 +133,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/justone/cog.py:63:34",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

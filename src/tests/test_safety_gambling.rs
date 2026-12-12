@@ -3100,7 +3100,23 @@ impl _FakeWallet {
     }
 }
 
-// UNIMPLEMENTED: class _RefundFailWallet: inheritance from _FakeWallet is not supported in v1 (tests/test_safety_gambling.py:80:0)
+#[derive(Clone)]
+pub struct _RefundFailWallet {
+    pub __base: _FakeWallet,
+}
+impl _RefundFailWallet {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: _FakeWallet::__xlate_placeholder(),
+        }
+    }
+    pub fn new(balances: HashMap<String, i64>) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.__base = _FakeWallet::new(balances.clone());
+        __this
+    }
+    // UNIMPLEMENTED: function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with (tests/test_safety_gambling.py:83:4)
+}
 
 #[derive(Debug)]
 pub struct _FakeBot {

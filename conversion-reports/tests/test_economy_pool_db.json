@@ -2,8 +2,8 @@
  "source": "tests/test_economy_pool_db.py",
  "from": "python",
  "to": "rust",
- "total": 397,
- "full": 308,
+ "total": 543,
+ "full": 483,
  "partial": 23,
  "unsupported": [
   {
@@ -61,18 +61,6 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_economy_pool_db.py:89:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:91:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "tests/test_economy_pool_db.py:94:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -121,10 +109,10 @@
    "reason": "method `_store` has unannotated parameter `client`"
   },
   {
-   "src": "tests/test_economy_pool_db.py:190:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_economy_pool_db.py:190:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pool_balance` has no rule"
   },
   {
    "src": "tests/test_economy_pool_db.py:192:8",
@@ -133,64 +121,10 @@
    "reason": "method `snapshot` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:193:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:194:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:195:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:196:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:197:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_pool_db.py:202:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pay_house` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:203:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:204:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:205:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:206:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_pool_db.py:210:8",
@@ -199,76 +133,22 @@
    "reason": "method `refund_house` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:211:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_economy_pool_db.py:218:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:212:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:218:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:219:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:220:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:222:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_economy_pool_db.py:222:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `pay` has no rule"
   },
   {
    "src": "tests/test_economy_pool_db.py:224:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `refund` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:225:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:226:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_pool_db.py:231:8",
@@ -301,34 +181,16 @@
    "reason": "method `maybe_weekly_release` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:236:8",
+   "src": "tests/test_economy_pool_db.py:241:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_economy_pool_db.py:237:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:238:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:239:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:241:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_economy_pool_db.py:241:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `maybe_weekly_release` has no rule"
   },
   {
    "src": "tests/test_economy_pool_db.py:246:8",
@@ -349,34 +211,10 @@
    "reason": "method `snapshot` has no rule"
   },
   {
-   "src": "tests/test_economy_pool_db.py:249:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_pool_db.py:254:20",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `pay_house` has no rule"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:255:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:256:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:257:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_pool_db.py:258:8",
@@ -389,18 +227,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:268:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_pool_db.py:269:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

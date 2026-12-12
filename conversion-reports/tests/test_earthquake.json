@@ -2,8 +2,8 @@
  "source": "tests/test_earthquake.py",
  "from": "python",
  "to": "rust",
- "total": 974,
- "full": 854,
+ "total": 975,
+ "full": 856,
  "partial": 29,
  "unsupported": [
   {
@@ -407,12 +407,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:304:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
   },
   {
    "src": "tests/test_earthquake.py:309:4",

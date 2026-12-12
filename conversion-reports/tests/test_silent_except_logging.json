@@ -2,8 +2,8 @@
  "source": "tests/test_silent_except_logging.py",
  "from": "python",
  "to": "rust",
- "total": 663,
- "full": 537,
+ "total": 658,
+ "full": 532,
  "partial": 52,
  "unsupported": [
   {

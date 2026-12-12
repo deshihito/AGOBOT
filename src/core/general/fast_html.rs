@@ -744,8 +744,12 @@ pub fn create_fast_html_token(cdn_url: String, now: Option<f64>) -> Option<(Stri
 
 // UNIMPLEMENTED: class FastHtmlResultView: inheritance from discord.ui.View is not supported in v1 (core/general/fast_html.py:138:0)
 
+#[derive(Clone)]
 pub struct FastHtmlMixin {}
 impl FastHtmlMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_fast_html_start` has unannotated parameter(s): interaction (core/general/fast_html.py:183:4)
     // UNIMPLEMENTED: function `_fast_html_wait_for_file` has unannotated parameter(s): interaction, key, event (core/general/fast_html.py:214:4)
 }

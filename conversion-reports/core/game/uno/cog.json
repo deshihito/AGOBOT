@@ -2,9 +2,9 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 149,
- "full": 123,
- "partial": 11,
+ "total": 294,
+ "full": 245,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/game/uno/cog.py:1:0",
@@ -28,7 +28,7 @@
    "src": "core/game/uno/cog.py:5:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
   },
   {
    "src": "core/game/uno/cog.py:7:0",
@@ -85,16 +85,142 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/uno/cog.py:524:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/uno/cog.py:937:0",
+   "src": "core/game/uno/cog.py:529:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `autoplay_turn` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:576:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `uno_declaration_timer` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:608:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/uno/cog.py:646:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `force_end` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/uno/cog.py:658:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `end_game` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:675:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_uno_game` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:699:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_player_name` has unannotated parameter(s): channel, player_id"
+  },
+  {
+   "src": "core/game/uno/cog.py:711:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_board_file` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:745:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_hand_file` has unannotated parameter(s): player_id"
+  },
+  {
+   "src": "core/game/uno/cog.py:756:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `send_game_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/uno/cog.py:812:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_snapshot` has unannotated parameter(s): channel, awaiting_color"
+  },
+  {
+   "src": "core/game/uno/cog.py:834:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/uno/cog.py:841:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/uno/cog.py:850:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/uno/cog.py:905:18",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .get_channel() is unsupported"
+  },
+  {
+   "src": "core/game/uno/cog.py:907:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/uno/cog.py:909:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `record_win` has no rule"
+  },
+  {
+   "src": "core/game/uno/cog.py:911:22",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `cached_display_name` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/uno/cog.py:924:16",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `stop` has no rule"
+  },
+  {
+   "src": "core/game/uno/cog.py:927:16",
+   "node": "Try",
+   "rule": "py-try-unmodeled-exc",
+   "reason": "except handler for unmodeled exception `discord.NotFound` is unsupported (inheritance hierarchy cannot be verified statically)"
+  },
+  {
+   "src": "core/game/uno/cog.py:931:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/game/uno/cog.py:934:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/game/uno/cog.py:934:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `send` has no rule"
   }
  ],
  "partial_notes": [
@@ -163,6 +289,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_turn_idx` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/uno/cog.py:840:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/cog.py:916:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

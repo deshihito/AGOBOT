@@ -3006,7 +3006,7 @@ impl WelcomeDispatchRefreshTest {
             self.__base.long_message,
             None,
         );
-        crate::core::support::guild_settings::set_store(store);
+        crate::core::support::guild_settings::set_store(Some(store));
         let mut sent = vec![];
         // UNIMPLEMENTED: function `fake_send` has unannotated parameter(s): guild, member, kind, settings_value (tests/test_db_health_regressions.py:127:12)
         let mut original_send = crate::core::support::server_assist::features::welcome::_send;
@@ -3244,9 +3244,12 @@ impl PartyRankingHealthTest {
     }
     pub async fn test_remote_disabled_recovers_after_cooldown(&mut self) {
         // project import `core.game.hub` resolved via crate::
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct MissingRPC {}
         impl MissingRPC {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             // UNIMPLEMENTED: function `rpc` has unannotated parameter(s): name, params (tests/test_db_health_regressions.py:217:12)
         }
         let mut ranking =
@@ -3326,12 +3329,12 @@ impl SokunukeConcurrentJoinTest {
         __errs
     }
     pub async fn test_concurrent_joins_do_not_lose_entries(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta (tests/test_db_health_regressions.py:234:8)
+        use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut kv = KVStore("guild_settings");
         let mut store = GuildSettings::new(kv);
-        crate::core::support::guild_settings::set_store(store);
+        crate::core::support::guild_settings::set_store(Some(store));
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (tests/test_db_health_regressions.py:240:12)
         __td_8.exit();
         todo!(

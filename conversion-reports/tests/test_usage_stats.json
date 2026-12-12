@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 469,
- "full": 359,
+ "full": 360,
  "partial": 47,
  "unsupported": [
   {
@@ -341,12 +341,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_usage_stats.py:170:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): UsageStatsCog"
   },
   {
    "src": "tests/test_usage_stats.py:172:8",

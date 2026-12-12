@@ -2,8 +2,8 @@
  "source": "core/game/dice/cog.py",
  "from": "python",
  "to": "rust",
- "total": 95,
- "full": 83,
+ "total": 102,
+ "full": 91,
  "partial": 5,
  "unsupported": [
   {
@@ -35,12 +35,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/dice/cog.py:84:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   },
   {
    "src": "core/game/dice/cog.py:14:12",

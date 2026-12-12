@@ -2036,7 +2036,8 @@ fn __xlate_assert_count_eq(
 
 // project import `core.game.sokunuke_rta` resolved via crate::
 
-// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, _global_best_records (tests/test_sokunuke_global_ranking.py:25:0)
+pub use crate::core::game::sokunuke_rta::cog::SokuNukeRta;
+// UNIMPLEMENTED: project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): _global_best_records (tests/test_sokunuke_global_ranking.py:25:0)
 
 pub use crate::core::support::guild_settings::GuildSettings;
 
@@ -2307,9 +2308,12 @@ impl AllSectionsTest {
         __errs
     }
     pub fn test_returns_only_matching_dict_sections_as_copies(&mut self) {
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct StubKV {}
         impl StubKV {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub fn load_local(&self) -> Value {
                 serde_json::Value::Object(
                     vec![
@@ -2645,7 +2649,12 @@ impl GlobalLeaderboardTest {
                 serde_json::to_value(&(followup)).unwrap(),
             ),
         ]);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(
+            interaction,
+            "global".to_string(),
+            false,
+        ))
+        .await;
         let mut kwargs = followup.get_attr("send").await_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2693,7 +2702,12 @@ impl GlobalLeaderboardTest {
                 serde_json::to_value(&(followup)).unwrap(),
             ),
         ]);
-        (SokuNukeRta(__XlateNamespace::new(vec![])).leaderboard(interaction)).await;
+        (SokuNukeRta::new(__XlateNamespace::new(vec![])).leaderboard(
+            interaction,
+            "global".to_string(),
+            false,
+        ))
+        .await;
         let mut kwargs = followup.get_attr("send").await_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -150,8 +150,8 @@ impl _Query {
             op: String::new(),
             window: None,
         };
-        __this.db = db;
-        __this.table = table;
+        __this.db = db.clone();
+        __this.table = table.clone();
         __this.op = "select".to_string();
         __this.payload = ();
         __this.filters = vec![];

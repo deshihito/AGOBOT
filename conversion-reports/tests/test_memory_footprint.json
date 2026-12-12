@@ -2,7 +2,7 @@
  "source": "tests/test_memory_footprint.py",
  "from": "python",
  "to": "rust",
- "total": 315,
+ "total": 313,
  "full": 243,
  "partial": 16,
  "unsupported": [
@@ -29,18 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.member_access` has unresolved symbol(s): build_intents, get_or_fetch_member, list_all_members"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:40:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_memory_footprint.py:40:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Bot` has no rule"
   },
   {
    "src": "tests/test_memory_footprint.py:43:12",
@@ -75,8 +63,8 @@
   {
    "src": "tests/test_memory_footprint.py:50:18",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .close() is unsupported"
   },
   {
    "src": "tests/test_memory_footprint.py:53:18",

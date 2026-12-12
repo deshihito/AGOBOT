@@ -2,8 +2,8 @@
  "source": "core/support/api_client.py",
  "from": "python",
  "to": "rust",
- "total": 246,
- "full": 185,
+ "total": 257,
+ "full": 197,
  "partial": 12,
  "unsupported": [
   {
@@ -59,12 +59,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/api_client.py:68:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
   },
   {
    "src": "core/support/api_client.py:70:4",

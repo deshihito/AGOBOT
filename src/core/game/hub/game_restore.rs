@@ -471,8 +471,8 @@ pub fn save_session(
                     .collect(),
                 );
                 let mut store = get_store();
-                store.set_entry(game_id, (channel_id as i64), entry);
-                store.maybe_flush();
+                store.set_entry(game_id, (channel_id as i64), Some(entry));
+                store.__base.maybe_flush();
                 return Some(true);
                 None
             }));
@@ -529,7 +529,7 @@ pub fn clear_session(game_id: String, channel_id: i64) -> bool {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<bool> {
                 let mut store = get_store();
                 store.set_entry(game_id, (channel_id as i64), None);
-                store.maybe_flush();
+                store.__base.maybe_flush();
                 return Some(true);
                 None
             }));

@@ -1124,6 +1124,69 @@ impl std::fmt::Display for __XlateDatetime {
         write!(f, "{}", self.isoformat().replace('T', " "))
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2891,7 +2954,30 @@ impl _Role {
     }
 }
 
-// UNIMPLEMENTED: class _Member: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_role_shop.py:40:0)
+#[derive(Debug)]
+pub struct _Member {
+    pub id: i64,
+    pub roles: Vec<String>,
+    pub guild_permissions: __XlateNamespace,
+    pub added: Vec<String>,
+    pub removed: Vec<String>,
+}
+impl _Member {
+    pub fn new(user_id: i64, manage_roles: bool) -> Self {
+        Self {
+            id: user_id,
+            roles: vec![],
+            guild_permissions: __XlateNamespace::new(vec![(
+                "manage_roles".to_string(),
+                serde_json::to_value(&(manage_roles)).unwrap(),
+            )]),
+            added: vec![],
+            removed: vec![],
+        }
+    }
+    // UNIMPLEMENTED: function `add_roles` has unannotated parameter(s): role, reason (tests/test_role_shop.py:48:4)
+    // UNIMPLEMENTED: function `remove_roles` has unannotated parameter(s): role, reason (tests/test_role_shop.py:52:4)
+}
 
 // UNIMPLEMENTED: class _Guild: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_role_shop.py:57:0)
 
@@ -2984,7 +3070,7 @@ impl ProductHelpersTest {
     pub fn test_validation(&mut self) {
         let __ut_res_0 = __xlate_catch(|| {
             crate::core::general::role_shop::role_shop::with_product(
-                serde_json::Value::Object(vec![].into_iter().collect()),
+                Some(serde_json::Value::Object(vec![].into_iter().collect())),
                 1,
                 0,
                 30,
@@ -3000,7 +3086,7 @@ impl ProductHelpersTest {
         );
         let __ut_res_1 = __xlate_catch(|| {
             crate::core::general::role_shop::role_shop::with_product(
-                serde_json::Value::Object(vec![].into_iter().collect()),
+                Some(serde_json::Value::Object(vec![].into_iter().collect())),
                 1,
                 100,
                 0,
@@ -3016,7 +3102,7 @@ impl ProductHelpersTest {
         );
         let __ut_res_2 = __xlate_catch(|| {
             crate::core::general::role_shop::role_shop::with_product(
-                serde_json::Value::Object(vec![].into_iter().collect()),
+                Some(serde_json::Value::Object(vec![].into_iter().collect())),
                 1,
                 100,
                 366,
@@ -3052,19 +3138,21 @@ impl ProductHelpersTest {
             crate::core::general::role_shop::role_shop::with_product(section, 1, 200, 7);
         __xlate_assert_eq(
             __xlate_py_from_json(
-                &(crate::core::general::role_shop::role_shop::find_product(section, 1)["price"]),
+                &(crate::core::general::role_shop::role_shop::find_product(Some(section), 1)
+                    ["price"]),
             ),
             __XlatePyVal::Int((200) as i128),
             self.__base.long_message,
             None,
         );
-        section = crate::core::general::role_shop::role_shop::without_product(section, 1);
+        section = crate::core::general::role_shop::role_shop::without_product(Some(section), 1);
         {
-            let __v = match &(crate::core::general::role_shop::role_shop::find_product(section, 1))
-            {
-                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
-                None => __XlatePyVal::Null,
-            };
+            let __v =
+                match &(crate::core::general::role_shop::role_shop::find_product(Some(section), 1))
+                {
+                    Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                    None => __XlatePyVal::Null,
+                };
             if !matches!(__v, __XlatePyVal::Null) {
                 __xlate_assert_fail(
                     self.__base.long_message,
@@ -3075,7 +3163,7 @@ impl ProductHelpersTest {
         };
         __xlate_assert_eq(
             __XlatePyVal::Int(
-                ((crate::core::general::role_shop::role_shop::products(section)).len() as i64)
+                ((crate::core::general::role_shop::role_shop::products(Some(section))).len() as i64)
                     as i128,
             ),
             __XlatePyVal::Int((9) as i128),

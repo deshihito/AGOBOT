@@ -850,6 +850,16 @@ impl std::fmt::Display for DayForecast {
     }
 }
 impl DayForecast {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            date: String::new(),
+            weather_code: String::new(),
+            weather_text: String::new(),
+            pop: None,
+            temp_min: None,
+            temp_max: None,
+        }
+    }
     pub fn new(
         date: String,
         weather_code: String,
@@ -908,6 +918,16 @@ impl std::fmt::Display for WeeklyDay {
     }
 }
 impl WeeklyDay {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            date: String::new(),
+            weather_code: String::new(),
+            pop: None,
+            temp_min: None,
+            temp_max: None,
+            reliability: String::new(),
+        }
+    }
     pub fn new(
         date: String,
         weather_code: String,

@@ -418,7 +418,7 @@ pub fn analyze_pitch_layers(pcm_bytes: Vec<u8>, top_k: i64) -> Vec<(String, Stri
             {
                 seen_midi.insert(res[2 as usize]);
             };
-            results.push(res);
+            results.push(res.clone());
         }
     }
     results
@@ -438,8 +438,12 @@ pub fn format_notes(detected: Vec<(String, String, i64)>) -> Vec<String> {
         .collect::<Vec<_>>()
 }
 
+#[derive(Clone)]
 pub struct PitchMixin {}
 impl PitchMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `pitch_command` cannot be determined uniquely from its return statements (core/vc/rec/pitch.py:83:4)
 }
 

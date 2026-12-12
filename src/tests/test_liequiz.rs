@@ -2629,7 +2629,7 @@ impl LieQuizFlowTest {
         self.session = LieQuizSession::new(
             vec![10, 20, 30],
             vec![("質問？".to_string(), "本物".to_string())],
-            __XlateRandom::new_seeded(1),
+            Some(__XlateRandom::new_seeded(1)),
         );
         self.session.next_round();
     }

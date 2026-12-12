@@ -483,6 +483,14 @@ impl std::fmt::Display for Route {
     }
 }
 impl Route {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            model: String::new(),
+            base_url: String::new(),
+            api_key: String::new(),
+        }
+    }
     pub fn new(name: String, model: String, base_url: String, api_key: String) -> Self {
         Self {
             name,
@@ -523,6 +531,13 @@ impl std::fmt::Display for Answer {
     }
 }
 impl Answer {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            text: String::new(),
+            provider: String::new(),
+            model: String::new(),
+        }
+    }
     pub fn new(text: String, provider: String, model: String) -> Self {
         Self {
             text,

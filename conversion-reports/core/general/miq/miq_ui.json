@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq_ui.py",
  "from": "python",
  "to": "rust",
- "total": 32,
- "full": 16,
+ "total": 57,
+ "full": 37,
  "partial": 1,
  "unsupported": [
   {
@@ -13,10 +13,34 @@
    "reason": "project import `miq` has unresolved symbol(s): MIQ_DEFAULT_PREFS, MIQ_FORMATS, miq_get_prefs, miq_resolve_format, miq_save_prefs"
   },
   {
+   "src": "core/general/miq/miq_ui.py:23:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .parent_view attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:23:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .field attribute is unsupported"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:24:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
    "src": "core/general/miq/miq_ui.py:21:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Button is not supported in v1"
+   "node": "Call",
+   "rule": "py-discord-ui",
+   "reason": "discord.ui.Button keyword 'style' type is not provable"
+  },
+  {
+   "src": "core/general/miq/miq_ui.py:31:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `callback` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/general/miq/miq_ui.py:37:0",
@@ -107,5 +131,7 @@
  ],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

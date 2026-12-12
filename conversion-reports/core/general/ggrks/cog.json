@@ -2,8 +2,8 @@
  "source": "core/general/ggrks/cog.py",
  "from": "python",
  "to": "rust",
- "total": 5,
- "full": 0,
+ "total": 33,
+ "full": 28,
  "partial": 0,
  "unsupported": [
   {
@@ -25,20 +25,22 @@
    "reason": "import `urllib.parse` has no Rust mapping"
   },
   {
-   "src": "core/general/ggrks/cog.py:5:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/ggrks/cog.py:14:26",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `quote` has no rule"
   },
   {
-   "src": "core/general/ggrks/cog.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/ggrks/cog.py:23:14",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .send() is unsupported"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

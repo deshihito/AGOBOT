@@ -97,6 +97,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -2124,7 +2132,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (promote, drop_type, game, move, source, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (move, source, drop_type, promote, game, dest) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -2163,7 +2171,7 @@ impl BoardAiTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:54:8)
+        game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
         __xlate_assert_true(
             __XlatePyVal::Bool((game.make_move((3, 3), (2, 3), true, None))),
             self.__base.long_message,
@@ -2171,7 +2179,10 @@ impl BoardAiTest {
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         game.turn = Color.SENTE;
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:59:8)
+        (game.hands)
+            .get((Color.SENTE) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()[PieceType.ROOK] = serde_json::to_value(&(1)).unwrap();
         __xlate_assert_true(
             __XlatePyVal::Bool((game.make_move((), (4, 4), false, PieceType.ROOK))),
             self.__base.long_message,
@@ -2180,28 +2191,55 @@ impl BoardAiTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((game.hands)
+                    .get((Color.SENTE) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get((PieceType.ROOK) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_shogi_rejects_a_move_that_leaves_own_king_in_check(&mut self) {
         let mut game = self.empty_shogi();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:66:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:67:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:68:8)
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
         __xlate_assert_false(
             __XlatePyVal::Bool((game.make_move((7, 4), (7, 3), false, None))),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = {
+                let _ = (__xlate_index(&__xlate_index(&game.board, 7 as i64), 4 as i64));
+                __XlatePyVal::Null
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_shogi_legal_destinations_exclude_check_leaving_moves(&mut self) {
         let mut game = self.empty_shogi();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:74:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:75:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:76:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:77:8)
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType.BISHOP, Color.SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
+        game.board[0 as usize][0 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2209,7 +2247,7 @@ impl BoardAiTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:86:8)
+        game.board[7 as usize][4 as usize] = Piece::new(PieceType.ROOK, Color.SENTE, false);
         let mut destinations = game.legal_destinations(7, 4);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -2218,9 +2256,9 @@ impl BoardAiTest {
     }
     pub fn test_shogi_ai_candidates_include_promote_and_non_promote(&mut self) {
         let mut game = self.empty_shogi();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:93:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:94:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:95:8)
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
+        game.board[0 as usize][0 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
+        game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
         let mut candidates = _shogi_candidates(game);
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2230,10 +2268,10 @@ impl BoardAiTest {
     }
     pub fn test_shogi_detects_checkmate(&mut self) {
         let mut game = self.empty_shogi();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:107:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:108:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:109:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:110:8)
+        game.board[8 as usize][8 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
+        game.board[0 as usize][8 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
+        game.board[8 as usize][0 as usize] = Piece::new(PieceType.ROOK, Color.GOTE, false);
+        game.board[6 as usize][6 as usize] = Piece::new(PieceType.BISHOP, Color.GOTE, false);
         __xlate_assert_true(
             __XlatePyVal::Bool((game.is_in_check(Color.SENTE))),
             self.__base.long_message,
@@ -2369,9 +2407,12 @@ impl ShogiMoveFlowTest {
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
         ))[0 as usize];
         let mut labels = vec![("A", source), ("B", destination)];
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Response {}
         impl Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn defer(&self) {
                 ()
             }
@@ -2586,9 +2627,12 @@ impl ShogiPaginationTest {
                     .collect::<Vec<_>>()
             })
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:233:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:234:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:235:8)
+        game.board[8 as usize][4 as usize] = Piece::new(PieceType.KING, Color.SENTE, false);
+        game.board[0 as usize][4 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
+        (game.hands)
+            .get((Color.SENTE) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone()[PieceType.ROOK] = serde_json::to_value(&(1)).unwrap();
         game.turn = Color.SENTE;
         game
     }
@@ -2769,9 +2813,12 @@ impl ShogiPageTurnTest {
         session.selected_drop = PieceType.ROOK;
         let mut drops = game.get_drop_squares(PieceType.ROOK);
         let mut labels = make_labels(drops);
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct Response {}
         impl Response {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub async fn defer(&self) {
                 ()
             }

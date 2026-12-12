@@ -2,9 +2,9 @@
  "source": "tests/test_wordwolf_sessions.py",
  "from": "python",
  "to": "rust",
- "total": 113,
- "full": 91,
- "partial": 17,
+ "total": 46,
+ "full": 30,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_wordwolf_sessions.py:20:0",
@@ -13,28 +13,10 @@
    "reason": "project import `game_fakes` has unresolved symbol(s): fast_time, press, real_sleep"
   },
   {
-   "src": "tests/test_wordwolf_sessions.py:35:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `wordwolf.CustomWordWolf` has no rule"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:40:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `_start` has unannotated parameter `channel`"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:51:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:88:8",
-   "node": "With",
-   "rule": "py-with",
-   "reason": "`with` context manager is unsupported"
+   "src": "tests/test_wordwolf_sessions.py:26:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -61,24 +43,6 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:33:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:34:25",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_wordwolf_sessions.py:35:43",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_wordwolf_sessions.py:15:20",

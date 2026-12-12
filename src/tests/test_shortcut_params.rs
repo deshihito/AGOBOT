@@ -2042,11 +2042,16 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::general::action_registry::ParamSpec;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct MemoryStore {
     pub data: Value,
 }
 impl MemoryStore {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new() -> Self {
         Self {
             data: serde_json::Value::Object(vec![].into_iter().collect()),

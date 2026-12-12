@@ -2,8 +2,8 @@
  "source": "tests/test_hcd_copy_fixes.py",
  "from": "python",
  "to": "rust",
- "total": 226,
- "full": 183,
+ "total": 229,
+ "full": 190,
  "partial": 20,
  "unsupported": [
   {
@@ -116,30 +116,6 @@
   },
   {
    "src": "tests/test_hcd_copy_fixes.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:105:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): LocalizationCog"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:107:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `LocalizationCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:107:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `language_embed` has no rule"
-  },
-  {
-   "src": "tests/test_hcd_copy_fixes.py:108:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

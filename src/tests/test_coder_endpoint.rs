@@ -1983,8 +1983,12 @@ fn __xlate_assert_count_eq(
 
 pub use crate::core::general::ai::coder_service::CoderReply;
 
+#[derive(Clone)]
 pub struct ReadyBot {}
 impl ReadyBot {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     fn __classvar_coder_loop() -> __XlateObject {
         static DATA: std::sync::OnceLock<__XlateObject> = std::sync::OnceLock::new();
         DATA.get_or_init(|| __XlateObject::new()).clone()

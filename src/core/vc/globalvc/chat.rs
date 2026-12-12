@@ -273,8 +273,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.sio_globalVC")))
 }
 
+#[derive(Clone)]
 pub struct ChatMixin {}
 impl ChatMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: return type of `_chat_connect_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/chat.py:39:4)
     // UNIMPLEMENTED: return type of `_chat_disconnect_impl` cannot be determined uniquely from its return statements (core/vc/globalvc/chat.py:94:4)
     // UNIMPLEMENTED: function `_auto_link_text_chat` has unannotated parameter(s): guild, channel, room (core/vc/globalvc/chat.py:102:4)

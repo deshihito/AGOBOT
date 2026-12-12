@@ -2,9 +2,9 @@
  "source": "core/game/connect4/cog.py",
  "from": "python",
  "to": "rust",
- "total": 94,
- "full": 72,
- "partial": 8,
+ "total": 132,
+ "full": 101,
+ "partial": 9,
  "unsupported": [
   {
    "src": "core/game/connect4/cog.py:12:0",
@@ -40,7 +40,7 @@
    "src": "core/game/connect4/cog.py:21:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel"
   },
   {
    "src": "core/game/connect4/cog.py:35:0",
@@ -79,16 +79,64 @@
    "reason": "unknown function `board_image_panel` (no rule; not defined in this module)"
   },
   {
-   "src": "core/game/connect4/cog.py:152:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/connect4/cog.py:339:0",
+   "src": "core/game/connect4/cog.py:157:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `player_label` has unannotated parameter(s): game, color"
+  },
+  {
+   "src": "core/game/connect4/cog.py:161:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+  },
+  {
+   "src": "core/game/connect4/cog.py:197:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_teardown` has unannotated parameter(s): channel_id, g"
+  },
+  {
+   "src": "core/game/connect4/cog.py:203:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/connect4/cog.py:215:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/connect4/cog.py:265:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_snapshot` has unannotated parameter(s): g"
+  },
+  {
+   "src": "core/game/connect4/cog.py:282:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/connect4/cog.py:288:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/connect4/cog.py:297:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/connect4/cog.py:330:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored` has unannotated parameter(s): channel, g"
   }
  ],
  "partial_notes": [
@@ -139,6 +187,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_user` inferred as `Value`"
+  },
+  {
+   "src": "core/game/connect4/cog.py:287:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

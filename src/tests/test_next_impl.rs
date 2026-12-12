@@ -5398,11 +5398,16 @@ impl DailyBonusTest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _GachaStubRng {
     pub rarity: String,
 }
 impl _GachaStubRng {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            rarity: String::new(),
+        }
+    }
     pub fn new(rarity: String) -> Self {
         Self { rarity }
     }

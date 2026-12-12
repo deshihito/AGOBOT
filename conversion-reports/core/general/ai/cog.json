@@ -2,8 +2,8 @@
  "source": "core/general/ai/cog.py",
  "from": "python",
  "to": "rust",
- "total": 265,
- "full": 226,
+ "total": 294,
+ "full": 251,
  "partial": 23,
  "unsupported": [
   {
@@ -28,7 +28,7 @@
    "src": "core/general/ai/cog.py:35:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_reply_without_localization` has unannotated parameter(s): ctx"
+   "reason": "return type of `_reply_without_localization` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/general/ai/cog.py:112:8",
@@ -85,22 +85,46 @@
    "reason": "function `_with_history` has unannotated parameter(s): options"
   },
   {
-   "src": "core/general/ai/cog.py:198:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/general/ai/cog.py:204:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@commands.cooldown(1, 5.0, commands.BucketType.user)` is unsupported by default"
   },
   {
-   "src": "core/general/ai/cog.py:553:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/general/ai/cog.py:580:0",
+   "src": "core/general/ai/cog.py:204:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "return type of `ai` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/ai/cog.py:428:4",
+   "node": "Decorator",
+   "rule": "py-decorator",
+   "reason": "decorator `@ai.error` is unsupported by default"
+  },
+  {
+   "src": "core/general/ai/cog.py:428:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `ai_error` has unannotated parameter(s): error"
+  },
+  {
+   "src": "core/general/ai/cog.py:444:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `open_chat` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/ai/cog.py:447:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `panel_chat` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/general/ai/cog.py:565:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

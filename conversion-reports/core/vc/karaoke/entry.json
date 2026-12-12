@@ -2,8 +2,8 @@
  "source": "core/vc/karaoke/entry.py",
  "from": "python",
  "to": "rust",
- "total": 39,
- "full": 13,
+ "total": 42,
+ "full": 16,
  "partial": 8,
  "unsupported": [
   {
@@ -103,10 +103,10 @@
    "reason": "inheritance from SessionMixin, RestoreMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/vc/karaoke/entry.py:166:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/karaoke/entry.py:167:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   },
   {
    "src": "core/vc/karaoke/entry.py:24:4",

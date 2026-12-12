@@ -1977,7 +1977,7 @@ impl FakeResponse {
         false
     }
     pub async fn edit_message(&mut self, kwargs: HashMap<String, Value>) {
-        self.edits.push(kwargs);
+        self.edits.push(kwargs.clone());
     }
     pub async fn defer(&mut self, kwargs: HashMap<String, Value>) {}
 }

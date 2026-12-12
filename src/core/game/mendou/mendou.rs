@@ -916,7 +916,7 @@ impl MendouGame {
     }
     pub fn peek(&mut self, user_id: i64) -> Option<String> {
         if self.chain_active() && user_id == self.holder {
-            return self.card;
+            return self.card.clone();
         }
         None
     }

@@ -2593,12 +2593,18 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeRole {
     pub id: i64,
     pub mention: String,
 }
 impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            mention: String::new(),
+        }
+    }
     pub fn new(role_id: i64) -> Self {
         Self {
             id: role_id,
@@ -2627,7 +2633,7 @@ impl FakeMessage {
     }
 }
 
-// UNIMPLEMENTED: class FakeChannel: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:37:0)
+// UNIMPLEMENTED: class FakeChannel: field `members` has no usable type annotation (from the __init__ parameter) (tests/test_server_assist_tempvoice.py:37:0)
 
 pub struct FakeGuild {
     pub id: i64,

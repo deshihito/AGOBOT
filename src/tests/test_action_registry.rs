@@ -3161,8 +3161,8 @@ impl SpecValidationTest {
                 "number".to_string(),
                 false,
                 (),
-                10,
-                1,
+                Some(10 as f64),
+                Some(1 as f64),
                 "".to_string(),
             );
         });
@@ -3181,8 +3181,8 @@ impl SpecValidationTest {
                 "int".to_string(),
                 false,
                 99,
-                1,
-                10,
+                Some(1 as f64),
+                Some(10 as f64),
                 "".to_string(),
             );
         });
@@ -3224,8 +3224,8 @@ impl SpecValidationTest {
             "number".to_string(),
             false,
             1.0,
-            0.1,
-            30.0,
+            Some(0.1),
+            Some(30.0),
             "".to_string(),
         );
         let mut spec = crate::core::general::action_registry::make_action(

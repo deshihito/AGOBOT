@@ -2,8 +2,8 @@
  "source": "tests/test_news_notify.py",
  "from": "python",
  "to": "rust",
- "total": 969,
- "full": 848,
+ "total": 997,
+ "full": 883,
  "partial": 26,
  "unsupported": [
   {
@@ -67,12 +67,6 @@
    "reason": "method `update` has no rule"
   },
   {
-   "src": "tests/test_news_notify.py:123:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "tests/test_news_notify.py:125:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -127,12 +121,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:169:23",
    "node": "MethodCall",
    "rule": null,
@@ -140,12 +128,6 @@
   },
   {
    "src": "tests/test_news_notify.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:172:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -182,12 +164,6 @@
   },
   {
    "src": "tests/test_news_notify.py:184:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:185:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -415,12 +391,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_news_notify.py:412:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_news_notify.py:420:14",
    "node": "MethodCall",
    "rule": null,
@@ -434,18 +404,6 @@
   },
   {
    "src": "tests/test_news_notify.py:424:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:426:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_news_notify.py:427:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

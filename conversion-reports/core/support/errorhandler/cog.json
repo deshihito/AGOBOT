@@ -2,8 +2,8 @@
  "source": "core/support/errorhandler/cog.py",
  "from": "python",
  "to": "rust",
- "total": 211,
- "full": 176,
+ "total": 269,
+ "full": 232,
  "partial": 4,
  "unsupported": [
   {
@@ -181,16 +181,28 @@
    "reason": "function `app_has_local_handler` has unannotated parameter(s): interaction"
   },
   {
-   "src": "core/support/errorhandler/cog.py:164:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/support/errorhandler/cog.py:167:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/errorhandler/cog.py:234:0",
+   "src": "core/support/errorhandler/cog.py:173:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:179:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_command_error` has unannotated parameter(s): error"
+  },
+  {
+   "src": "core/support/errorhandler/cog.py:201:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_app_command_error` has unannotated parameter(s): interaction, error"
   }
  ],
  "partial_notes": [

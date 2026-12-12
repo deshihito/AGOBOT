@@ -2,8 +2,8 @@
  "source": "core/general/weather/cog.py",
  "from": "python",
  "to": "rust",
- "total": 35,
- "full": 14,
+ "total": 43,
+ "full": 23,
  "partial": 6,
  "unsupported": [
   {
@@ -89,12 +89,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/general/weather/cog.py:510:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

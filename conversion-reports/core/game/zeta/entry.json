@@ -2,8 +2,8 @@
  "source": "core/game/zeta/entry.py",
  "from": "python",
  "to": "rust",
- "total": 30,
- "full": 13,
+ "total": 36,
+ "full": 20,
  "partial": 8,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/zeta/entry.py:322:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

@@ -2,9 +2,9 @@
  "source": "core/general/action_registry.py",
  "from": "python",
  "to": "rust",
- "total": 930,
- "full": 851,
- "partial": 56,
+ "total": 935,
+ "full": 858,
+ "partial": 60,
  "unsupported": [
   {
    "src": "core/general/action_registry.py:184:4",
@@ -61,46 +61,10 @@
    "reason": "function `_check_param_range` has unannotated parameter(s): param"
   },
   {
-   "src": "core/general/action_registry.py:381:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "core/general/action_registry.py:382:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `register_many` has no rule"
-  },
-  {
-   "src": "core/general/action_registry.py:387:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/general/action_registry.py:395:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/general/action_registry.py:407:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/action_registry.py:410:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/general/action_registry.py:413:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
   },
   {
    "src": "core/general/action_registry.py:420:0",
@@ -357,6 +321,12 @@
    "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "core/general/action_registry.py:381:45",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
    "src": "core/general/action_registry.py:391:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -369,16 +339,34 @@
    "reason": "tuple() lowered to Vec"
   },
   {
+   "src": "core/general/action_registry.py:395:21",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "core/general/action_registry.py:410:15",
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
   },
   {
+   "src": "core/general/action_registry.py:410:38",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
+  },
+  {
    "src": "core/general/action_registry.py:413:15",
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "core/general/action_registry.py:413:38",
+   "node": "Call",
+   "rule": "py-dict-method",
+   "reason": "dict values lowered to Vec (insertion order not preserved)"
   },
   {
    "src": "core/general/action_registry.py:442:0",

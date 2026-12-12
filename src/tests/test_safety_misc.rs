@@ -3465,7 +3465,8 @@ impl AllStatsGateTest {
         __errs
     }
     pub async fn test_allowed_user_ids_check(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog, is_all_stats_allowed (tests/test_safety_misc.py:59:8)
+        use crate::core::support::allstats::cog::is_all_stats_allowed;
+        // UNIMPLEMENTED: project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog (tests/test_safety_misc.py:59:8)
         let mut allowed = __XlateNamespace::new(vec![(
             "author".to_string(),
             serde_json::to_value(
@@ -3492,9 +3493,15 @@ impl AllStatsGateTest {
             )
             .unwrap(),
         )]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((is_all_stats_allowed(allowed)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((is_all_stats_allowed(denied)).await)),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
@@ -4203,7 +4210,7 @@ impl MusicImplGateTest {
         ]);
         let mut sent = vec![];
         async fn send(kwargs: HashMap<String, Value>) {
-            sent.push(kwargs);
+            sent.push(kwargs.clone());
         }
         let mut ctx = __XlateNamespace::new(vec![
             ("guild".to_string(), serde_json::to_value(&(guild)).unwrap()),
@@ -4316,18 +4323,18 @@ impl RoleShopDefenseTest {
         todo!("UNIMPLEMENTED: method `_setup_cog` has unannotated parameter `tmp`")
     }
     pub async fn test_register_denied_without_manage_roles(&mut self) {
-        // UNIMPLEMENTED: project import `tests.test_role_shop` has unresolved symbol(s): _Member (tests/test_safety_misc.py:302:8)
+        use crate::tests::test_role_shop::_Member;
         let __td_7 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_7.name();
         let (mut cog, mut guild, mut role) = self._setup_cog(tmp);
-        let mut plain = _Member(7);
+        let mut plain = _Member::new(7, false);
         let mut message = (cog.register_product(guild, role, 1000, 30)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut snapshot = (cog.snapshot(guild, 7)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut admin = _Member(8);
+        let mut admin = _Member::new(8, true);
         message = (cog.register_product(guild, role, 1000, 30)).await;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         message = (cog.unregister_product(guild, role.id)).await;
@@ -4448,7 +4455,7 @@ impl GiveawayManageViewTest {
     pub async fn test_host_admin_and_others(&mut self) {
         use crate::core::game::giveaway::cog::ManageView;
         // UNIMPLEMENTED: project import `core.game.giveaway.cog` has unresolved symbol(s): RUNNING (tests/test_safety_misc.py:353:8)
-        let mut view = ManageView::new(__XlateObject::new(), 123, RUNNING, 10);
+        let mut view = ManageView::new(__XlateObject::new(), 123, RUNNING, Some(10));
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id, manage_guild (tests/test_safety_misc.py:357:8)
         __xlate_assert_true(
             __XlatePyVal::Bool(((view.interaction_check(interaction(10))).await)),
@@ -4650,7 +4657,7 @@ impl JankenPrisonTest {
         let mut guild = FakeGuild::new(77);
         let mut channel = FakeChannel::new(700, guild, "game".to_string());
         let mut host = FakeMember::new(1, guild, ());
-        let mut cog = j.Janken(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:437:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(
@@ -4668,7 +4675,7 @@ impl JankenPrisonTest {
         let mut channel = FakeChannel::new(700, guild, "game".to_string());
         let mut host = FakeMember::new(1, guild, ());
         let mut other = FakeMember::new(2, guild, ());
-        let mut cog = j.Janken(__XlateNamespace::new(vec![]));
+        let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
         let mut game =
             crate::core::game::janken::cog::JankenGame::new(channel.id, guild.id, host.id);
         game.wager = 100;
@@ -4688,7 +4695,7 @@ impl JankenPrisonTest {
             "get_cog".to_string(),
             serde_json::to_value(&(|name| if name == "WalletCog" { wallet } else { () })).unwrap(),
         )]);
-        let mut cog = j.Janken(bot);
+        let mut cog = crate::core::game::janken::cog::Janken::new(bot);
         let mut game = crate::core::game::janken::cog::JankenGame::new(700, 77, 1);
         game.wager = 50;
         game.players = HashMap::from([
@@ -5147,27 +5154,27 @@ impl PanelCooldownTest {
         use crate::core::game::hub::game_v2::InteractionCooldown;
         let mut cooldown = InteractionCooldown::new(1.0);
         __xlate_assert_true(
-            __XlatePyVal::Bool((cooldown.check(1, 100.0))),
+            __XlatePyVal::Bool((cooldown.check(1, Some(100.0)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_false(
-            __XlatePyVal::Bool((cooldown.check(1, 100.5))),
+            __XlatePyVal::Bool((cooldown.check(1, Some(100.5)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((cooldown.check(2, 100.5))),
+            __XlatePyVal::Bool((cooldown.check(2, Some(100.5)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((cooldown.check(1, 101.0))),
+            __XlatePyVal::Bool((cooldown.check(1, Some(101.0)))),
             self.__base.long_message,
             None,
         );
         __xlate_assert_almost_eq(
-            __XlatePyVal::Float((cooldown.remaining(1, 101.5))),
+            __XlatePyVal::Float((cooldown.remaining(1, Some(101.5)))),
             __XlatePyVal::Float((0.5)),
             None,
             None,
@@ -5177,14 +5184,24 @@ impl PanelCooldownTest {
         );
     }
     pub async fn test_game_panel_view_enforces_cooldown(&mut self) {
-        // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (tests/test_safety_misc.py:680:8)
-        let mut panel = GamePanelView("t", "b");
+        use crate::core::game::hub::game_v2::GamePanelView;
+        let mut panel = GamePanelView::new("t".to_string(), "b".to_string(), 600, None);
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_safety_misc.py:684:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(2))).await)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_board_entry_panel_chains_super_check(&mut self) {
         // UNIMPLEMENTED: project import `core.game.minesweeper.cog` has unresolved symbol(s): DifficultyPanel (tests/test_safety_misc.py:694:8)

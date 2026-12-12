@@ -2951,8 +2951,8 @@ impl FakeMember {
             roles: Vec::new(),
             on_remove: None,
         };
-        __this.id = user_id;
-        __this.guild = guild;
+        __this.id = user_id.clone();
+        __this.guild = guild.clone();
         __this.display_name = format!("user{}", __str_of(&user_id));
         __this.roles = vec![];
         __this.on_remove = None;

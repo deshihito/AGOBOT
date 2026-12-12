@@ -2,22 +2,10 @@
  "source": "tests/test_minesweeper.py",
  "from": "python",
  "to": "rust",
- "total": 236,
- "full": 216,
+ "total": 242,
+ "full": 225,
  "partial": 5,
  "unsupported": [
-  {
-   "src": "tests/test_minesweeper.py:20:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:25:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_minesweeper.py:30:20",
    "node": "GeneratorExp",
@@ -80,12 +68,6 @@
   },
   {
    "src": "tests/test_minesweeper.py:73:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_minesweeper.py:74:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

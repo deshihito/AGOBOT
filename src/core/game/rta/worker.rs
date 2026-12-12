@@ -689,8 +689,12 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.disboard_rta")))
 }
 
+#[derive(Clone)]
 pub struct WorkerMixin {}
 impl WorkerMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: decorator `@tasks.loop(seconds=RECONCILE_SECONDS)` is unsupported by default (core/game/rta/worker.py:29:4)
     pub async fn reminder_worker(&self) {
         // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/game/rta/worker.py:30:8)
@@ -742,7 +746,7 @@ impl WorkerMixin {
             }
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/game/rta/worker.py:70:12)
             if now_ts - rem.due_ts > STALE_SECONDS {
-                expire.push(mid);
+                expire.push(mid.clone());
                 continue;
             }
             candidates.push(rem);

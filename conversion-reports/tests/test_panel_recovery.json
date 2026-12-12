@@ -2,9 +2,9 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 755,
- "full": 591,
- "partial": 72,
+ "total": 656,
+ "full": 517,
+ "partial": 67,
  "unsupported": [
   {
    "src": "tests/test_panel_recovery.py:10:0",
@@ -47,12 +47,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:26:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView"
   },
   {
    "src": "tests/test_panel_recovery.py:27:0",
@@ -253,36 +247,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_panel_recovery.py:150:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:152:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:153:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_panel_recovery.py:174:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -295,88 +259,10 @@
    "reason": "function `make_interaction` has unannotated parameter(s): custom_id, done, type_"
   },
   {
-   "src": "tests/test_panel_recovery.py:205:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `panel_recovery.PanelRecoveryCog` has no rule"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:207:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `dispatch` has unannotated parameter `interaction`"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:212:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `reopened_panel` has unannotated parameter `calls`"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:233:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (panel_type, calls) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:239:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:240:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:245:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (calls) escape into enclosing scope"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:253:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:256:24",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `panel_recovery.PanelRecoveryCog` has no rule"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:257:36",
-   "node": "Call",
-   "rule": "py-call-default",
-   "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:260:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:261:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:262:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:265:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_panel_recovery.py:196:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_panel_recovery.py:281:0",
@@ -449,12 +335,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:373:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_recovery` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_panel_recovery.py:381:8",
@@ -693,42 +573,6 @@
    "reason": "return type of `catalog` inferred as `Option<Value>`"
   },
   {
-   "src": "tests/test_panel_recovery.py:199:26",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:200:24",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:201:26",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:202:23",
-   "node": "Call",
-   "rule": "py-builtin-object",
-   "reason": "object() sentinel with identity equality; repr address differs"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:232:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:243:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
    "src": "tests/test_panel_recovery.py:325:35",
    "node": "Call",
    "rule": "py-builtin-object",
@@ -847,6 +691,12 @@
    "node": "Call",
    "rule": "py-builtin-object",
    "reason": "object() sentinel with identity equality; repr address differs"
+  },
+  {
+   "src": "tests/test_panel_recovery.py:373:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_recovery` inferred as `PanelRecoveryCog`"
   },
   {
    "src": "tests/test_panel_recovery.py:389:16",

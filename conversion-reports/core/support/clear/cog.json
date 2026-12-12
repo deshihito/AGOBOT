@@ -2,8 +2,8 @@
  "source": "core/support/clear/cog.py",
  "from": "python",
  "to": "rust",
- "total": 8,
- "full": 3,
+ "total": 18,
+ "full": 14,
  "partial": 0,
  "unsupported": [
   {
@@ -25,20 +25,16 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/support/clear/cog.py:9:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/clear/cog.py:60:0",
+   "src": "core/support/clear/cog.py:13:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `clear` has unannotated parameter(s): interaction, amount, member"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

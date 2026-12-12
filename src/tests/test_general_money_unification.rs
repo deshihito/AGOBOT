@@ -2950,7 +2950,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, cog, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (calls, panel_cog, cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -3079,7 +3079,7 @@ impl ShowPanelCategoryTest {
             let __t = ((("market", "買う"), ("play", "スロット"), ("more", "送金")));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, panel, interaction) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, interaction, panel) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
         __td_14.exit();
     }

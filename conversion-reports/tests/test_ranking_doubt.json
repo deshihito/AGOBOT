@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 57,
- "full": 49,
+ "full": 50,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_doubt.py:20:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `doubt.Doubt` has no rule"
-  },
   {
    "src": "tests/test_ranking_doubt.py:22:8",
    "node": "Assign",

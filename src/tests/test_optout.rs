@@ -2053,7 +2053,7 @@ impl FakeStore {
         __this
     }
     pub fn load_local(&mut self) -> Value {
-        self.data
+        self.data.clone()
     }
     pub async fn set<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `set` has unannotated parameter `key`")
@@ -2548,9 +2548,12 @@ impl ImakitaEnforcementTest {
         let mut trigger = fake_message(3, "今北産業", "asker", 1);
         let mut kept = fake_message(2, "残る話題", "alice", 2);
         let mut dropped = fake_message(1, "消える話題", "bob", 3);
-        #[derive(Debug)]
+        #[derive(Clone, Debug)]
         pub struct FakeChannel {}
         impl FakeChannel {
+            pub fn __xlate_placeholder() -> Self {
+                Self {}
+            }
             pub const id: i64 = 10;
             // UNIMPLEMENTED: function `history` has unannotated parameter(s): limit (tests/test_optout.py:170:12)
         }

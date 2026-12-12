@@ -2544,7 +2544,7 @@ impl FakeTextChannel {
             webhook: __XlateNamespace::new(),
         };
         __this.id = channel_id;
-        __this.guild = guild;
+        __this.guild = guild.clone();
         __this.name = format!("text{}", channel_id);
         __this.sent = vec![];
         __this.webhook = __XlateNamespace::new(vec![
@@ -2627,8 +2627,8 @@ impl FakeVoiceChannel {
             members: None,
             connect_calls: 0i64,
         };
-        __this.id = channel_id;
-        __this.guild = guild;
+        __this.id = channel_id.clone();
+        __this.guild = guild.clone();
         __this.name = format!("vc{}", __str_of(&channel_id));
         __this.members = Some(
             serde_json::to_value(
@@ -2657,7 +2657,7 @@ impl FakeVoiceChannel {
     pub async fn connect(&mut self, kwargs: HashMap<String, Value>) -> FakeVC {
         self.connect_calls += 1;
         let mut vc = FakeVC::new(serde_json::to_value(&(self)).unwrap());
-        self.guild.voice_client = vc;
+        self.guild.voice_client = vc.clone();
         vc
     }
 }

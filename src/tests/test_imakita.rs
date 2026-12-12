@@ -2036,7 +2036,7 @@ impl FakeChannel {
     }
 }
 
-// UNIMPLEMENTED: class FakeMessage: field `id` has no usable type annotation (from the __init__ parameter) (tests/test_imakita.py:21:0)
+// UNIMPLEMENTED: class FakeMessage: field `reply` has no usable type annotation (from the __init__ parameter) (tests/test_imakita.py:21:0)
 
 pub struct ImakitaSummaryTest {
     pub __base: __XlateTestCase,
@@ -2173,7 +2173,7 @@ impl ImakitaSummaryTest {
             )
             .unwrap(),
         );
-        trigger.channel = channel;
+        trigger.channel = channel.clone();
         let (mut client, mut create) = self.make_client(
             self.completion("・話題は最初の話題から新しい話題へ移行。\n・決定事項なし。"),
             (),
@@ -2245,7 +2245,7 @@ impl ImakitaSummaryTest {
     }
     pub async fn test_groq_404_and_429_use_generic_user_message(&mut self) {
         for (status, error_type) in ((404, NotFoundError), (429, RateLimitError)) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (client, trigger, error, _, response, cog) escape into enclosing scope (tests/test_imakita.py:80:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, response, client, error, _, trigger) escape into enclosing scope (tests/test_imakita.py:80:12)
         }
     }
     pub async fn test_messages_without_trigger_are_ignored(&mut self) {

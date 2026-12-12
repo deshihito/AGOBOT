@@ -2,9 +2,9 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 592,
- "full": 488,
- "partial": 34,
+ "total": 606,
+ "full": 500,
+ "partial": 35,
  "unsupported": [
   {
    "src": "tests/test_role_shop.py:25:0",
@@ -19,10 +19,16 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_role_shop.py:40:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_role_shop.py:48:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `add_roles` has unannotated parameter(s): role, reason"
+  },
+  {
+   "src": "tests/test_role_shop.py:52:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `remove_roles` has unannotated parameter(s): role, reason"
   },
   {
    "src": "tests/test_role_shop.py:57:0",
@@ -481,6 +487,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_role_shop.py:44:33",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_role_shop.py:88:0",

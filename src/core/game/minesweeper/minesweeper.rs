@@ -9,6 +9,10 @@
 //! （wide/expert）として追加している。COLS/ROWS は従来サイズの定数として
 //! 互換のために残す。
 
+use std::collections::HashSet;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -727,9 +731,13 @@ pub fn __data_DIFFICULTIES() -> &'static Value {
     })
 }
 
+#[derive(Clone)]
 pub struct MinesweeperBoard {
     pub difficulty: String,
     pub rng: __XlateRandom,
+    pub mines: HashSet<Value>,
+    pub opened: HashSet<Value>,
+    pub flags: HashSet<Value>,
     pub started: bool,
     pub exploded: (),
     pub cleared: bool,
@@ -743,9 +751,6 @@ impl MinesweeperBoard {
             );
         }
         // UNIMPLEMENTED: assignment target is unsupported (core/game/minesweeper/minesweeper.py:33:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:35:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:36:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/minesweeper/minesweeper.py:37:8)
         Self {
             difficulty,
             rng: {
@@ -756,6 +761,9 @@ impl MinesweeperBoard {
                     __XlateRandom::new_unseeded()
                 }
             },
+            mines: std::collections::HashSet::new(),
+            opened: std::collections::HashSet::new(),
+            flags: std::collections::HashSet::new(),
             started: false,
             exploded: (),
             cleared: false,

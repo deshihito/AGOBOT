@@ -2,8 +2,8 @@
  "source": "core/general/judge_comment/cog.py",
  "from": "python",
  "to": "rust",
- "total": 6,
- "full": 1,
+ "total": 67,
+ "full": 63,
  "partial": 0,
  "unsupported": [
   {
@@ -25,20 +25,16 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/judge_comment/cog.py:6:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/general/judge_comment/cog.py:121:0",
+   "src": "core/general/judge_comment/cog.py:56:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_message` has unannotated parameter(s): message"
   }
  ],
  "partial_notes": [],
  "llm_filled": 0,
  "elapsed_ms": 0.0,
- "dependencies": []
+ "dependencies": [
+  "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }"
+ ]
 }

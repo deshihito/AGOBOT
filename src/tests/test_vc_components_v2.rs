@@ -2394,7 +2394,7 @@ impl EmbedV2Test {
     pub fn test_we_embed_becomes_layout_view_with_text(&mut self) {
         use crate::core::support::embeds::we;
         use crate::core::support::panel_v2::as_embed_v2;
-        let mut view = as_embed_v2(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"));
+        let mut view = as_embed_v2(Some(todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature")));
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut texts = all_items(view)
             .iter()
@@ -2411,7 +2411,7 @@ impl EmbedV2Test {
         use crate::core::support::panel_v2::as_embed_v2;
         let mut embed = __XlateEmbed::new(Some("メンバー".to_string()), None, None, None, None);
         embed.set_image("attachment://gvc_members.png".to_string());
-        let mut view = as_embed_v2(embed);
+        let mut view = as_embed_v2(Some(embed));
         let mut galleries = all_items(view)
             .iter()
             .filter(|i| todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
@@ -2475,7 +2475,8 @@ impl PanelWrapTest {
         __errs
     }
     pub fn test_search_view_wraps(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, wrap_panel_view (tests/test_vc_components_v2.py:62:8)
+        use crate::core::support::panel_v2::PanelLayoutView;
+        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (tests/test_vc_components_v2.py:62:8)
         use crate::core::vc::music::search::SearchMixin;
         let mut embed = __XlateEmbed::new(Some("検索結果".to_string()), None, None, None, None);
         let mut view = SearchMixin.SearchView(
@@ -2495,7 +2496,7 @@ impl PanelWrapTest {
     }
     pub fn test_playlist_library_view_wraps(&mut self) {
         use crate::core::support::panel_v2::as_panel_v2;
-        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView (tests/test_vc_components_v2.py:75:8)
+        use crate::core::support::panel_v2::PanelLayoutView;
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): PlaylistLibraryView (tests/test_vc_components_v2.py:76:8)
         let mut view = PlaylistLibraryView(
             __XlateNamespace::new(vec![]),
@@ -2506,7 +2507,8 @@ impl PanelWrapTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_spatial_view_embed_and_wrap(&mut self) {
-        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): PanelLayoutView, wrap_panel_view (tests/test_vc_components_v2.py:84:8)
+        use crate::core::support::panel_v2::PanelLayoutView;
+        // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): wrap_panel_view (tests/test_vc_components_v2.py:84:8)
         // UNIMPLEMENTED: project import `core.vc.music.spatial` has unresolved symbol(s): SpatialControlView (tests/test_vc_components_v2.py:85:8)
         let mut cog = __XlateNamespace::new(vec![(
             "get_state".to_string(),

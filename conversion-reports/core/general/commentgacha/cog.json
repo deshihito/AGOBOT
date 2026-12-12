@@ -2,8 +2,8 @@
  "source": "core/general/commentgacha/cog.py",
  "from": "python",
  "to": "rust",
- "total": 371,
- "full": 323,
+ "total": 376,
+ "full": 328,
  "partial": 36,
  "unsupported": [
   {
@@ -73,10 +73,10 @@
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "core/general/commentgacha/cog.py:334:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/general/commentgacha/cog.py:335:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

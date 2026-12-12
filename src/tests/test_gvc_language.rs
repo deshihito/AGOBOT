@@ -2834,7 +2834,7 @@ impl EffectiveFilterTest {
     }
     pub fn test_default_follows_server_locale(&mut self) {
         __xlate_assert_eq(
-            match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+            match &(crate::core::vc::globalvc::lang::effective_filter_lang(Some(10))) {
                 Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2846,7 +2846,7 @@ impl EffectiveFilterTest {
     pub fn test_override_code(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_language.py:127:8)
         __xlate_assert_eq(
-            match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+            match &(crate::core::vc::globalvc::lang::effective_filter_lang(Some(10))) {
                 Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
                 None => __XlatePyVal::Null,
             },
@@ -2858,7 +2858,7 @@ impl EffectiveFilterTest {
     pub fn test_override_all_means_no_filter(&mut self) {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_gvc_language.py:131:8)
         {
-            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang(10)) {
+            let __v = match &(crate::core::vc::globalvc::lang::effective_filter_lang(Some(10))) {
                 Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             };

@@ -1515,8 +1515,12 @@ pub fn youtube_video_id(url: Option<String>) -> Option<String> {
     })
 }
 
+#[derive(Clone)]
 pub struct AutoplayMixin {}
 impl AutoplayMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_note_track_started` has unannotated parameter(s): entry, requester_id, auto, title, source_input, is_yt, b62_id, artist (core/vc/music/autoplay.py:60:4)
     pub fn _note_track_finished(&self, guild_id: i64, completed: bool) {
         let mut state = self.get_state(guild_id);

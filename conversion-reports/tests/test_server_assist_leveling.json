@@ -2,8 +2,8 @@
  "source": "tests/test_server_assist_leveling.py",
  "from": "python",
  "to": "rust",
- "total": 194,
- "full": 148,
+ "total": 207,
+ "full": 161,
  "partial": 22,
  "unsupported": [
   {
@@ -25,10 +25,10 @@
    "reason": "project import `core.support.storage` has unresolved symbol(s): KVStore"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:24:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "field `id` has no usable type annotation (from the __init__ parameter)"
+   "src": "tests/test_server_assist_leveling.py:32:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `__ge__` has unannotated parameter(s): other"
   },
   {
    "src": "tests/test_server_assist_leveling.py:43:25",

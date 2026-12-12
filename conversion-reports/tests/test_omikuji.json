@@ -28,7 +28,7 @@
    "src": "tests/test_omikuji.py:65:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope"
   },
   {
    "src": "tests/test_omikuji.py:119:8",

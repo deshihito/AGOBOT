@@ -2,8 +2,8 @@
  "source": "core/game/liequiz/cog.py",
  "from": "python",
  "to": "rust",
- "total": 31,
- "full": 20,
+ "total": 61,
+ "full": 49,
  "partial": 4,
  "unsupported": [
   {
@@ -25,28 +25,34 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/liequiz/cog.py:17:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/game/liequiz/cog.py:32:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/game/liequiz/cog.py:52:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/liequiz/cog.py:199:0",
+   "src": "core/game/liequiz/cog.py:40:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/liequiz/cog.py:57:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/liequiz/cog.py:100:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/game/liequiz/cog.py:120:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/liequiz/cog.py:157:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_vote_phase` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [

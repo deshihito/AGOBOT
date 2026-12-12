@@ -2893,7 +2893,16 @@ pub fn make_item(link: String, hour: i64, feed: String) -> NewsItem {
         feed,
         format!("記事{}", link),
         link,
-        __XlateDatetime::new(2026, 11, 13, hour, 0, 0, 0, Some(__XlateTimezone::utc())),
+        Some(__XlateDatetime::new(
+            2026,
+            11,
+            13,
+            hour,
+            0,
+            0,
+            0,
+            Some(__XlateTimezone::utc()),
+        )),
     )
 }
 
@@ -3289,12 +3298,16 @@ impl NewsSettingsTest {
     }
 }
 
-#[derive(Debug)]
-pub struct FakeChannel {}
+#[derive(Clone, Debug)]
+pub struct FakeChannel {
+    pub sent: Vec<String>,
+}
 impl FakeChannel {
+    pub fn __xlate_placeholder() -> Self {
+        Self { sent: Vec::new() }
+    }
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (tests/test_news_notify.py:123:8)
-        Self {}
+        Self { sent: vec![] }
     }
     // UNIMPLEMENTED: function `send` has unannotated parameter(s): content (tests/test_news_notify.py:125:4)
 }
@@ -3463,8 +3476,16 @@ impl PollTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.channel.sent)
+                    .iter()
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(
@@ -3502,7 +3523,12 @@ impl PollTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("記事c").to_string()),
+            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
         posted = (self.cog.poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3521,8 +3547,16 @@ impl PollTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.channel.sent)
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3752,7 +3786,7 @@ impl FakeResponse {
         __this
     }
     pub async fn text(&mut self) -> String {
-        self._text
+        self._text.clone()
     }
     pub fn raise_for_status(&mut self) {
         if self.status >= 400 {
@@ -3860,12 +3894,12 @@ impl FetchRateLimitTest {
             )
             .unwrap(),
         );
-        let __ut_res_8 = __xlate_catch_future(async {
+        let __ut_res_12 = __xlate_catch_future(async {
             (feeds_mod.fetch_feed(session, "top")).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_8,
+            __ut_res_12,
             "RateLimited",
             "RateLimited",
             None,
@@ -4041,7 +4075,7 @@ impl CustomFeedParseTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4064,7 +4098,7 @@ impl CustomFeedParseTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4319,7 +4353,7 @@ impl CustomFeedSettingsAsyncTest {
                 })
                 .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -4476,8 +4510,16 @@ impl PollCustomFeedTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.channel.sent)
+                    .iter()
+                    .map(|__pyv_22| __XlatePyVal::Str((__pyv_22).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut settings = crate::core::support::guild_settings::news_settings(777);
         __xlate_assert_eq(
@@ -4539,8 +4581,18 @@ impl PollCustomFeedTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("📡 **公式ブログ**").to_string()),
+            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("https://blog.example/3").to_string()),
+            __XlatePyVal::Str((__xlate_index(&self.channel.sent, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
         posted = (self.cog.poll_once()).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -2,9 +2,9 @@
  "source": "core/game/poker/cog.py",
  "from": "python",
  "to": "rust",
- "total": 312,
- "full": 235,
- "partial": 40,
+ "total": 383,
+ "full": 294,
+ "partial": 43,
  "unsupported": [
   {
    "src": "core/game/poker/cog.py:35:0",
@@ -34,7 +34,7 @@
    "src": "core/game/poker/cog.py:43:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView"
   },
   {
    "src": "core/game/poker/cog.py:72:0",
@@ -217,16 +217,70 @@
    "reason": "function `_round_signature` has unannotated parameter(s): r"
   },
   {
-   "src": "core/game/poker/cog.py:563:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/poker/cog.py:890:0",
+   "src": "core/game/poker/cog.py:572:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/poker/cog.py:575:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record_history` has unannotated parameter(s): sender_id, receiver_id, amount, reason"
+  },
+  {
+   "src": "core/game/poker/cog.py:585:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `buy_in` has unannotated parameter(s): t, user, amount"
+  },
+  {
+   "src": "core/game/poker/cog.py:615:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `cash_out` has unannotated parameter(s): t, uid"
+  },
+  {
+   "src": "core/game/poker/cog.py:654:16",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/game/poker/cog.py:672:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/poker/cog.py:702:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_table` has unannotated parameter(s): channel, t"
+  },
+  {
+   "src": "core/game/poker/cog.py:749:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_continue_phase` has unannotated parameter(s): channel, t"
+  },
+  {
+   "src": "core/game/poker/cog.py:771:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_close_table` has unannotated parameter(s): channel, t"
+  },
+  {
+   "src": "core/game/poker/cog.py:791:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_hand` has unannotated parameter(s): channel, t, seated"
+  },
+  {
+   "src": "core/game/poker/cog.py:848:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_showdown` has unannotated parameter(s): channel, t, contributions, folded"
   }
  ],
  "partial_notes": [
@@ -397,6 +451,24 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:648:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/poker/cog.py:650:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/poker/cog.py:653:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

@@ -1912,7 +1912,7 @@ pub fn render_miq_manga_png(
     ]);
     d.ellipse(bubble);
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -1949,12 +1949,12 @@ pub fn render_miq_manga_png(
         ty += lh;
     }
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2013,12 +2013,12 @@ pub fn render_miq_music_png(
     let mut right_edge = W - 60;
     d.text((rx, 64), "N O W  P L A Y I N G");
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2044,7 +2044,7 @@ pub fn render_miq_music_png(
         font_path,
         (255, 255, 255, 255),
     );
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     if !(shown_user).is_empty() {
         _miq_draw_name_units(
             img,
@@ -2058,7 +2058,7 @@ pub fn render_miq_music_png(
         );
     }
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2153,12 +2153,12 @@ pub fn render_miq_news_png(
     let mut img = bg;
     let mut d = ImageDraw.Draw(img, "RGBA");
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2167,9 +2167,9 @@ pub fn render_miq_news_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2258,12 +2258,12 @@ pub fn render_miq_xpost_png(
     let mut sub = (83, 100, 113);
     let mut line_color = (207, 217, 222);
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2272,9 +2272,9 @@ pub fn render_miq_xpost_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2433,12 +2433,12 @@ pub fn render_miq_rpg_png(
     let mut img = bg;
     let mut d = ImageDraw.Draw(img, "RGBA");
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2448,7 +2448,7 @@ pub fn render_miq_rpg_png(
         }
     };
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2569,12 +2569,12 @@ pub fn render_miq_blueprint_png(
         .convert("RGB");
     let mut d = ImageDraw.Draw(img);
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2583,9 +2583,9 @@ pub fn render_miq_blueprint_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2686,7 +2686,7 @@ pub fn render_miq_pixel_png(
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq_styles.py:642:4)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2694,12 +2694,12 @@ pub fn render_miq_pixel_png(
         }
     };
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2804,12 +2804,12 @@ pub fn render_miq_luxury_png(
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq_styles.py:784:4)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2818,9 +2818,9 @@ pub fn render_miq_luxury_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -2933,12 +2933,12 @@ pub fn render_miq_tate_png(
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq_styles.py:845:4)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -2947,9 +2947,9 @@ pub fn render_miq_tate_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {
@@ -3037,12 +3037,12 @@ pub fn render_miq_novel_png(
     // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/miq/miq_styles.py:895:4)
     let (mut W, mut H) = (MIQ_NEW_W, MIQ_NEW_H);
     let mut shown_name = {
-        let __v = (_miq_display_text(name)).clone();
+        let __v = (_miq_display_text(Some(name))).clone();
         if !__v.is_empty() {
             __v
         } else {
             {
-                let __v = (_miq_display_text(username)).clone();
+                let __v = (_miq_display_text(Some(username))).clone();
                 if !__v.is_empty() {
                     __v
                 } else {
@@ -3051,9 +3051,9 @@ pub fn render_miq_novel_png(
             }
         }
     };
-    let mut shown_user = _miq_display_text(username);
+    let mut shown_user = _miq_display_text(Some(username));
     let mut shown_text = {
-        let __v = (_miq_display_text(text)).clone();
+        let __v = (_miq_display_text(Some(text))).clone();
         if !__v.is_empty() {
             __v
         } else {

@@ -2,8 +2,8 @@
  "source": "core/support/logs.py",
  "from": "python",
  "to": "rust",
- "total": 64,
- "full": 34,
+ "total": 65,
+ "full": 36,
  "partial": 2,
  "unsupported": [
   {
@@ -29,12 +29,6 @@
    "node": "Assign",
    "rule": "py-discord-ui",
    "reason": "assignment to discord UI .action_label attribute is unsupported"
-  },
-  {
-   "src": "core/support/logs.py:56:31",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method button_label has no rule"
   },
   {
    "src": "core/support/logs.py:59:18",

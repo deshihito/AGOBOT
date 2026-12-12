@@ -615,8 +615,12 @@ pub fn _current_branch(d: &PathBuf) -> String {
     }
 }
 
+#[derive(Clone)]
 pub struct LocalGitBackend {}
 impl LocalGitBackend {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub fn push(&self, root: &PathBuf, message: Option<String>, repo: Option<String>) -> String {
         let mut d = _resolve_repo(&std::path::PathBuf::from(root), repo);
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {

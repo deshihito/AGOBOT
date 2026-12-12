@@ -3404,14 +3404,17 @@ impl SelectCandidateTest {
     }
     pub fn test_excluded_history_falls_through_to_related(&mut self) {
         let (mut picked, mut kind) = crate::core::vc::music::history::select_autoplay_candidate(
-            HashMap::from([(10, vec![_track("h1", 1, (), (), true, ())])]),
-            vec![
+            Some(HashMap::from([(
+                10,
+                vec![_track("h1", 1, (), (), true, ())],
+            )])),
+            Some(vec![
                 _track("r1", 1, (), (), true, ()),
                 _track("r2", 1, (), (), true, ()),
-            ],
+            ]),
             None,
             std::collections::HashSet::from(["h1".to_string(), "r1".to_string()]),
-            __XlateRandom::new_seeded(0),
+            Some(__XlateRandom::new_seeded(0)),
             None,
         );
         todo!(
@@ -3427,15 +3430,18 @@ impl SelectCandidateTest {
     pub fn test_all_excluded_returns_none(&mut self) {
         {
             let __v = match &(crate::core::vc::music::history::select_autoplay_candidate(
-                HashMap::from([(10, vec![_track("h1", 1, (), (), true, ())])]),
-                vec![_track("r1", 1, (), (), true, ())],
-                vec![_track("g1", 1, (), (), true, ())],
+                Some(HashMap::from([(
+                    10,
+                    vec![_track("h1", 1, (), (), true, ())],
+                )])),
+                Some(vec![_track("r1", 1, (), (), true, ())]),
+                Some(vec![_track("g1", 1, (), (), true, ())]),
                 std::collections::HashSet::from([
                     "h1".to_string(),
                     "r1".to_string(),
                     "g1".to_string(),
                 ]),
-                __XlateRandom::new_seeded(0),
+                Some(__XlateRandom::new_seeded(0)),
                 None,
             )) {
                 Some(__pyv_2) => {

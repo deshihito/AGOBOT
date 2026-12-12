@@ -932,6 +932,13 @@ impl std::fmt::Display for AutoplayResult {
     }
 }
 impl AutoplayResult {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            action: serde_json::Value::Null,
+            source: String::new(),
+            notice: String::new(),
+        }
+    }
     pub fn new(action: &Value, source: String, notice: String) -> Self {
         Self {
             action,

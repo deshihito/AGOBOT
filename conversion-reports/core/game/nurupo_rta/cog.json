@@ -2,8 +2,8 @@
  "source": "core/game/nurupo_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 82,
- "full": 50,
+ "total": 107,
+ "full": 69,
  "partial": 7,
  "unsupported": [
   {
@@ -139,22 +139,58 @@
    "reason": "function `_rank_of` has unannotated parameter(s): rows"
   },
   {
-   "src": "core/game/nurupo_rta/cog.py:192:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/game/nurupo_rta/cog.py:198:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _lock: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:201:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function _get_settings: return type annotation has no Rust equivalent in v1"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:206:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `_save` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:213:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:251:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_record` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:280:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_announce` has unannotated parameter(s): message, guild_records"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:326:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `build_board` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:392:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `leaderboard` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:406:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/game/nurupo_rta/cog.py:488:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [

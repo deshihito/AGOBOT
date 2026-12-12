@@ -277,6 +277,12 @@ impl std::fmt::Display for TextLink {
     }
 }
 impl TextLink {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            guild_id: 0i64,
+            channel_id: 0i64,
+        }
+    }
     pub fn new(guild_id: i64, channel_id: i64) -> Self {
         Self {
             guild_id,

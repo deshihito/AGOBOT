@@ -2,8 +2,8 @@
  "source": "core/game/giveaway/cog.py",
  "from": "python",
  "to": "rust",
- "total": 258,
- "full": 231,
+ "total": 278,
+ "full": 254,
  "partial": 8,
  "unsupported": [
   {
@@ -61,24 +61,6 @@
    "reason": "assignment to discord UI .message_id attribute is unsupported"
   },
   {
-   "src": "core/game/giveaway/cog.py:92:12",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method _add has no rule"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:93:12",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method _add has no rule"
-  },
-  {
-   "src": "core/game/giveaway/cog.py:95:12",
-   "node": "MethodCall",
-   "rule": "py-discord-ui",
-   "reason": "discord UI method _add has no rule"
-  },
-  {
    "src": "core/game/giveaway/cog.py:97:4",
    "node": "Function",
    "rule": "py-fn-def",
@@ -115,10 +97,10 @@
    "reason": "inheritance from commands.Cog is not supported in v1"
   },
   {
-   "src": "core/game/giveaway/cog.py:423:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/game/giveaway/cog.py:424:22",
+   "node": "Call",
+   "rule": "py-call-default",
+   "reason": "default argument requires non-literal expression or unsupported parameter signature"
   }
  ],
  "partial_notes": [

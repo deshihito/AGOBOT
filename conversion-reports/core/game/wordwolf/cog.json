@@ -2,9 +2,9 @@
  "source": "core/game/wordwolf/cog.py",
  "from": "python",
  "to": "rust",
- "total": 225,
- "full": 191,
- "partial": 10,
+ "total": 623,
+ "full": 586,
+ "partial": 11,
  "unsupported": [
   {
    "src": "core/game/wordwolf/cog.py:10:0",
@@ -16,7 +16,7 @@
    "src": "core/game/wordwolf/cog.py:12:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, original_response_or_none, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, original_response_or_none, safe_delete"
   },
   {
    "src": "core/game/wordwolf/cog.py:13:0",
@@ -73,18 +73,6 @@
    "reason": "method `copy` has no rule"
   },
   {
-   "src": "core/game/wordwolf/cog.py:97:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/wordwolf/cog.py:97:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_content` has no rule"
-  },
-  {
    "src": "core/game/wordwolf/cog.py:98:14",
    "node": "Call",
    "rule": null,
@@ -133,22 +121,46 @@
    "reason": "method `execute_challenge` has unannotated parameter `challenger`"
   },
   {
-   "src": "core/game/wordwolf/cog.py:164:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
+   "src": "core/game/wordwolf/cog.py:233:11",
+   "node": "Compare",
+   "rule": "py-identity-cmp",
+   "reason": "object identity comparison (`is` / `is not`) on class/dataclass instances is unsupported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:234:12",
+   "node": "Delete",
+   "rule": null,
+   "reason": "statement Delete is not supported in v1"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:236:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_session_for` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:252:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:273:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_message` has unannotated parameter(s): message"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:285:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `end_game` has unannotated parameter(s): channel, result"
   },
   {
    "src": "core/game/wordwolf/cog.py:323:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "inheritance from GamePanelView is not supported in v1"
-  },
-  {
-   "src": "core/game/wordwolf/cog.py:350:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
   }
  ],
  "partial_notes": [
@@ -211,6 +223,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:178:26",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

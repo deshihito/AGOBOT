@@ -2,9 +2,9 @@
  "source": "tests/test_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 3064,
- "full": 2605,
- "partial": 167,
+ "total": 3102,
+ "full": 2652,
+ "partial": 169,
  "unsupported": [
   {
    "src": "tests/test_gambling.py:28:0",
@@ -1309,18 +1309,6 @@
    "reason": "method `send_modal` has unannotated parameter `modal`"
   },
   {
-   "src": "tests/test_gambling.py:754:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_gambling.py:762:8",
-   "node": "AnnAssign",
-   "rule": "py-ann-assign",
-   "reason": "annotated assignment target is unsupported"
-  },
-  {
    "src": "tests/test_gambling.py:779:0",
    "node": "Function",
    "rule": "py-fn-def",
@@ -1357,12 +1345,6 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:815:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gambling.py:822:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1397,12 +1379,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:837:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:843:12",
@@ -1445,12 +1421,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:861:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:864:12",
@@ -1501,12 +1471,6 @@
    "reason": "method `callback` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:893:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gambling.py:903:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1517,12 +1481,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:906:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:907:12",
@@ -1573,12 +1531,6 @@
    "reason": "method `on_submit` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:925:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gambling.py:929:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -1607,12 +1559,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:942:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:946:12",
@@ -1663,12 +1609,6 @@
    "reason": "method `on_submit` has no rule"
   },
   {
-   "src": "tests/test_gambling.py:965:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gambling.py:975:19",
    "node": "Call",
    "rule": null,
@@ -1691,12 +1631,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `on_submit` has no rule"
-  },
-  {
-   "src": "tests/test_gambling.py:982:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gambling.py:986:12",
@@ -2512,6 +2446,18 @@
   },
   {
    "src": "tests/test_gambling.py:732:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gambling.py:752:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_gambling.py:760:0",
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"

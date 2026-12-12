@@ -2,9 +2,9 @@
  "source": "core/game/othello/cog.py",
  "from": "python",
  "to": "rust",
- "total": 117,
- "full": 82,
- "partial": 9,
+ "total": 155,
+ "full": 112,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/othello/cog.py:7:0",
@@ -28,7 +28,7 @@
    "src": "core/game/othello/cog.py:13:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, board_image_panel"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel"
   },
   {
    "src": "core/game/othello/cog.py:14:0",
@@ -145,16 +145,58 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/othello/cog.py:262:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/othello/cog.py:470:0",
+   "src": "core/game/othello/cog.py:267:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `player_label` has unannotated parameter(s): game, color"
+  },
+  {
+   "src": "core/game/othello/cog.py:272:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction, mode, difficulty"
+  },
+  {
+   "src": "core/game/othello/cog.py:313:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/othello/cog.py:324:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play_loop` has unannotated parameter(s): channel, g"
+  },
+  {
+   "src": "core/game/othello/cog.py:390:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_save_snapshot` has unannotated parameter(s): g"
+  },
+  {
+   "src": "core/game/othello/cog.py:409:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_clear_snapshot` has unannotated parameter(s): channel_id"
+  },
+  {
+   "src": "core/game/othello/cog.py:416:12",
+   "node": "Try",
+   "rule": "py-try-await",
+   "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/game/othello/cog.py:425:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_restore_session` has unannotated parameter(s): channel_id, entry"
+  },
+  {
+   "src": "core/game/othello/cog.py:458:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run_restored_session` has unannotated parameter(s): channel, g"
   },
   {
    "src": "core/game/othello/cog.py:25:13",
@@ -211,6 +253,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current_user` inferred as `Value`"
+  },
+  {
+   "src": "core/game/othello/cog.py:415:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/othello/cog.py:28:14",

@@ -2,9 +2,9 @@
  "source": "tests/test_judge_cog_collision.py",
  "from": "python",
  "to": "rust",
- "total": 188,
- "full": 145,
- "partial": 14,
+ "total": 186,
+ "full": 143,
+ "partial": 18,
  "unsupported": [
   {
    "src": "tests/test_judge_cog_collision.py:13:0",
@@ -103,18 +103,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_judge_cog_collision.py:95:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_cog` has no rule"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:96:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_cog` has no rule"
-  },
-  {
    "src": "tests/test_judge_cog_collision.py:97:16",
    "node": "MethodCall",
    "rule": null,
@@ -147,26 +135,14 @@
   {
    "src": "tests/test_judge_cog_collision.py:103:22",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:115:38",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_cog` has no rule"
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .close() is unsupported"
   },
   {
    "src": "tests/test_judge_cog_collision.py:115:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assertIsInstance` has no rule"
-  },
-  {
-   "src": "tests/test_judge_cog_collision.py:117:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_cog` has no rule"
   },
   {
    "src": "tests/test_judge_cog_collision.py:116:16",
@@ -177,8 +153,8 @@
   {
    "src": "tests/test_judge_cog_collision.py:120:22",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `close` has no rule"
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .close() is unsupported"
   }
  ],
  "partial_notes": [
@@ -207,10 +183,34 @@
    "reason": "return type of `_install_needle_stub` inferred as `bool`"
   },
   {
+   "src": "tests/test_judge_cog_collision.py:95:24",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:96:26",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
    "src": "tests/test_judge_cog_collision.py:100:33",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:115:38",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
+  },
+  {
+   "src": "tests/test_judge_cog_collision.py:117:20",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "get_cog returns registration metadata, not the typed cog instance"
   },
   {
    "src": "tests/test_judge_cog_collision.py:21:15",

@@ -671,6 +671,13 @@ impl std::fmt::Display for CoderReply {
     }
 }
 impl CoderReply {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            text: String::new(),
+            provider: String::new(),
+            model: String::new(),
+        }
+    }
     pub fn new(text: String, provider: String, model: String) -> Self {
         Self {
             text,
@@ -823,7 +830,7 @@ pub fn _extract_result(stdout: String) -> (String, String) {
             .to_string();
             continue;
         }
-        body_lines.push(line);
+        body_lines.push(line.clone());
     }
     if !(run_dir).is_empty() {
         for name in {

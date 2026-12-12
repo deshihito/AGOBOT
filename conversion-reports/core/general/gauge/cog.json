@@ -2,9 +2,9 @@
  "source": "core/general/gauge/cog.py",
  "from": "python",
  "to": "rust",
- "total": 49,
- "full": 35,
- "partial": 4,
+ "total": 86,
+ "full": 70,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/gauge/cog.py:14:0",
@@ -19,52 +19,58 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/general/gauge/cog.py:19:0",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView"
-  },
-  {
-   "src": "core/general/gauge/cog.py:36:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GamePanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/gauge/cog.py:37:44",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `discord.MediaGalleryItem` has no rule"
-  },
-  {
-   "src": "core/general/gauge/cog.py:37:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `MediaGallery` has no rule"
-  },
-  {
-   "src": "core/general/gauge/cog.py:37:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `add_extra` has no rule"
-  },
-  {
-   "src": "core/general/gauge/cog.py:41:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Modal is not supported in v1"
-  },
-  {
-   "src": "core/general/gauge/cog.py:57:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/general/gauge/cog.py:269:0",
+   "src": "core/general/gauge/cog.py:49:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `on_submit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/gauge/cog.py:63:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/general/gauge/cog.py:99:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_run` has unannotated parameter(s): channel, state"
+  },
+  {
+   "src": "core/general/gauge/cog.py:124:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_play` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/general/gauge/cog.py:152:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_psychic_panel` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/general/gauge/cog.py:180:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `begin_guess` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/general/gauge/cog.py:212:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_counter_phase` has unannotated parameter(s): channel"
+  },
+  {
+   "src": "core/general/gauge/cog.py:244:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_reveal` has unannotated parameter(s): channel, result"
+  },
+  {
+   "src": "core/general/gauge/cog.py:254:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_finish` has unannotated parameter(s): channel"
   }
  ],
  "partial_notes": [
@@ -91,6 +97,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/gauge/cog.py:61:39",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

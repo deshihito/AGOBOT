@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 1169,
- "full": 896,
- "partial": 107,
+ "total": 753,
+ "full": 575,
+ "partial": 83,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -28,7 +28,7 @@
    "src": "tests/test_sokunuke_rta_improvements.py:29:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokuNukeRta, SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel"
+   "reason": "project import `core.game.sokunuke_rta.cog` has unresolved symbol(s): SokunukeBoardView, SokunukeNotifyChannelSelect, SokunukeSettingsView, _global_worst_records, _rank_of, _resolve_notify_channel"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:42:34",
@@ -157,18 +157,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:133:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:134:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:136:18",
    "node": "MethodCall",
    "rule": null,
@@ -229,18 +217,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:156:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:157:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:158:18",
    "node": "MethodCall",
    "rule": null,
@@ -259,18 +235,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:164:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:165:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:166:29",
    "node": "MethodCall",
    "rule": null,
@@ -283,22 +247,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:173:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:176:56",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:177:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sokunuke_command` has no rule"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:181:8",
@@ -313,136 +265,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:198:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:201:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:201:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:202:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:203:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:206:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:206:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:207:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:208:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:212:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:212:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:214:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:217:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:217:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:218:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:219:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:225:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:225:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `build_board` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:226:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:227:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_sokunuke_rta_improvements.py:185:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:232:4",
@@ -691,18 +517,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:377:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:378:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:379:8",
    "node": "MethodCall",
    "rule": null,
@@ -719,18 +533,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:384:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:385:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_member_remove` has no rule"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:386:8",
@@ -763,244 +565,16 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:403:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `make_view` has unannotated parameter `settings`"
+   "src": "tests/test_sokunuke_rta_improvements.py:402:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:414:4",
-   "node": "Function",
-   "rule": "py-stdlib-unittest",
-   "reason": "method `button` has unannotated parameter `view`"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:422:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:425:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:427:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:428:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:429:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:430:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:431:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:436:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:437:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:438:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:439:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:440:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:445:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:446:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:447:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:454:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:455:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:456:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:457:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:461:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:463:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:464:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:465:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:470:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:474:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:480:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:481:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sokunuke_command` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:484:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:486:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:492:56",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:493:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sokunuke_command` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:495:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:496:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sokunuke_command` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:498:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:510:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SokuNukeRta` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:515:20",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:526:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `on_voice_state_update` has no rule"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:527:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `assert_awaited_once` has no rule"
+   "src": "tests/test_sokunuke_rta_improvements.py:505:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   }
  ],
  "partial_notes": [
@@ -1162,12 +736,6 @@
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:176:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:198:31",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
@@ -1372,108 +940,6 @@
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:397:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:422:17",
-   "node": "ListComp",
-   "rule": "py-listcomp",
-   "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:452:26",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:460:30",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:472:40",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:478:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:479:30",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:480:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:490:22",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:492:21",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:510:31",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:513:18",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:516:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:517:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:518:31",
-   "node": "DictLit",
-   "rule": "py-dict",
-   "reason": "dict literal lowered to HashMap"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:519:16",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:523:17",
-   "node": "Call",
-   "rule": "py-import-types",
-   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:524:16",
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"

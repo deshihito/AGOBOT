@@ -1443,6 +1443,12 @@ impl std::fmt::Display for TTSSettings {
     }
 }
 impl TTSSettings {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            pitch: 0.0f64,
+            speed: 0.0f64,
+        }
+    }
     pub fn new(pitch: f64, speed: f64) -> Self {
         Self { pitch, speed }
     }

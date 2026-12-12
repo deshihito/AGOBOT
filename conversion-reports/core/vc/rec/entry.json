@@ -2,8 +2,8 @@
  "source": "core/vc/rec/entry.py",
  "from": "python",
  "to": "rust",
- "total": 71,
- "full": 37,
+ "total": 76,
+ "full": 42,
  "partial": 11,
  "unsupported": [
   {
@@ -139,10 +139,10 @@
    "reason": "inheritance from SessionMixin, PitchMixin, EchoMixin, RestoreMixin, DeliverMixin, commands.Cog is not supported in v1"
   },
   {
-   "src": "core/vc/rec/entry.py:104:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "src": "core/vc/rec/entry.py:106:10",
+   "node": "MethodCall",
+   "rule": "py-discord-cog",
+   "reason": "discord transport method .add_cog() is unsupported"
   }
  ],
  "partial_notes": [

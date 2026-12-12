@@ -2,9 +2,9 @@
  "source": "core/support/server_assist/features/stickyroles.py",
  "from": "python",
  "to": "rust",
- "total": 258,
- "full": 225,
- "partial": 20,
+ "total": 296,
+ "full": 261,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/server_assist/features/stickyroles.py:7:0",
@@ -16,7 +16,7 @@
    "src": "core/support/server_assist/features/stickyroles.py:11:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistChannelSelect, AssistToggleButton, required_field"
+   "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): AssistToggleButton, required_field"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:13:0",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `KVStore` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/server_assist/features/stickyroles.py:48:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/stickyroles.py:48:28",
@@ -79,10 +73,16 @@
    "reason": "method `delete` has no rule"
   },
   {
-   "src": "core/support/server_assist/features/stickyroles.py:118:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from AssistFeatureView is not supported in v1"
+   "src": "core/support/server_assist/features/stickyroles.py:124:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:125:8",
+   "node": "MethodCall",
+   "rule": "py-discord-ui",
+   "reason": "discord UI add_item argument type is not a provable item"
   }
  ],
  "partial_notes": [
@@ -127,6 +127,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/support/server_assist/features/stickyroles.py:119:4",
+   "node": "Assign",
+   "rule": "py-class-var",
+   "reason": "class variable lowered to a lazily initialised static; access clones the value"
   }
  ],
  "llm_filled": 0,

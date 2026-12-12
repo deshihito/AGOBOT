@@ -2,9 +2,9 @@
  "source": "tests/test_janken_escrow.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 311,
- "partial": 12,
+ "total": 362,
+ "full": 322,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_janken_escrow.py:13:0",
@@ -29,12 +29,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "addCleanup callable form is unsupported"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:51:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_cog` cannot be determined uniquely from its return statements"
   },
   {
    "src": "tests/test_janken_escrow.py:56:4",
@@ -217,6 +211,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_janken_escrow.py:51:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_cog` inferred as `Janken`"
   },
   {
    "src": "tests/test_janken_escrow.py:140:23",

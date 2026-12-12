@@ -4215,10 +4215,16 @@ pub fn is_reset_state(rows: Vec<Value>, pool_raw: &Value) -> bool {
 
 // UNIMPLEMENTED: class UsersIO: inheritance from Protocol is not supported in v1 (tools/economy_reset.py:101:0)
 
+#[derive(Clone)]
 pub struct DbApiUsersIO {
     pub _db: Value,
 }
 impl DbApiUsersIO {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _db: serde_json::Value::Null,
+        }
+    }
     pub fn new(db: &Value) -> Self {
         Self { _db: db }
     }

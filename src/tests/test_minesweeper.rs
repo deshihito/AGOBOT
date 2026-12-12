@@ -2610,13 +2610,35 @@ impl BoardTest {
                 self.__base.long_message,
                 None,
             );
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Set(
+                    (board.mines)
+                        .iter()
+                        .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_open_number_cell_does_not_flood_wrongly(&mut self) {
         let mut board = self.make("normal".to_string());
         board.open((2, 2));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Set(
+                (board.opened)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_flag_toggle(&mut self) {
         let mut board = self.make("normal".to_string());
@@ -2636,7 +2658,7 @@ impl BoardTest {
             __XlatePyVal::Set(
                 (board.open(cell))
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
                     .collect(),
             ),
             __XlatePyVal::Set(vec![]),
@@ -2777,7 +2799,20 @@ impl BigBoardTest {
                     }
                 };
                 todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-                todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+                __xlate_assert_not_in(
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((5) as i128),
+                        __XlatePyVal::Int((5) as i128),
+                    ]),
+                    __XlatePyVal::Set(
+                        (board.mines)
+                            .iter()
+                            .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                            .collect(),
+                    ),
+                    self.__base.long_message,
+                    None,
+                );
             }
         }
     }

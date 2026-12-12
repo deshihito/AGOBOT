@@ -2605,13 +2605,20 @@ pub use crate::core::support::server_assist::discover_features;
 
 pub use crate::tests::fake_kv_supabase::FakeKVSupabase;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeRole {
     pub id: i64,
     pub name: String,
     pub managed: bool,
 }
 impl FakeRole {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            name: String::new(),
+            managed: false,
+        }
+    }
     pub fn new(role_id: i64, name: String) -> Self {
         Self {
             id: role_id,
@@ -2679,11 +2686,14 @@ impl FakeUser {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct FakeMessage {
     pub id: i64,
 }
 impl FakeMessage {
+    pub fn __xlate_placeholder() -> Self {
+        Self { id: 0i64 }
+    }
     pub fn new(message_id: i64) -> Self {
         Self { id: message_id }
     }

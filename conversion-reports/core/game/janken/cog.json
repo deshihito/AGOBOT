@@ -2,9 +2,9 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 242,
- "full": 201,
- "partial": 26,
+ "total": 315,
+ "full": 265,
+ "partial": 29,
  "unsupported": [
   {
    "src": "core/game/janken/cog.py:24:0",
@@ -22,7 +22,7 @@
    "src": "core/game/janken/cog.py:28:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView, LobbyView, safe_delete"
+   "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, safe_delete"
   },
   {
    "src": "core/game/janken/cog.py:31:0",
@@ -85,16 +85,52 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/janken/cog.py:236:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/game/janken/cog.py:446:0",
+   "src": "core/game/janken/cog.py:243:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "return type of `_wallet` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/janken/cog.py:246:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `start_recruit` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/janken/cog.py:277:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `run_game` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/janken/cog.py:294:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `play_round` has unannotated parameter(s): channel, rng"
+  },
+  {
+   "src": "core/game/janken/cog.py:337:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_collect_wagers` has unannotated parameter(s): g"
+  },
+  {
+   "src": "core/game/janken/cog.py:368:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_pay_winners` has unannotated parameter(s): g, winners"
+  },
+  {
+   "src": "core/game/janken/cog.py:407:16",
+   "node": "Try",
+   "rule": "py-try-loop-jump",
+   "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:421:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `finish` has unannotated parameter(s): channel, winners"
   }
  ],
  "partial_notes": [
@@ -193,6 +229,24 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/janken/cog.py:399:15",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/game/janken/cog.py:401:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/janken/cog.py:404:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   }
  ],
  "llm_filled": 0,

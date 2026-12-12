@@ -2,8 +2,8 @@
  "source": "tests/test_safety_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 632,
- "full": 490,
+ "total": 633,
+ "full": 491,
  "partial": 64,
  "unsupported": [
   {
@@ -37,10 +37,10 @@
    "reason": "method `_change_balance` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_safety_gambling.py:80:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from _FakeWallet is not supported in v1"
+   "src": "tests/test_safety_gambling.py:83:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_change_balance` has unannotated parameter(s): user_id, delta, require_funds, create_with"
   },
   {
    "src": "tests/test_safety_gambling.py:96:4",

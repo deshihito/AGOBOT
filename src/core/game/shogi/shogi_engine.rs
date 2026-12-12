@@ -2,6 +2,114 @@
 //! Shogi Game Engine
 //! Supports basic rules including drops, promotion, nifu (two pawns), and simple check detection.
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
+#[derive(Debug, Clone)]
+struct __XlateExc {
+    kind: String,
+    msg: String,
+}
+impl std::fmt::Display for __XlateExc {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.msg)
+    }
+}
+fn __xlate_install_exc_hook() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        let prev = std::panic::take_hook();
+        std::panic::set_hook(std::boxed::Box::new(move |info| {
+            if info.payload().is::<__XlateExc>() {
+                return;
+            }
+            prev(info);
+        }));
+    });
+}
+fn __xlate_raise(kind: &str, msg: String) -> ! {
+    __xlate_install_exc_hook();
+    std::panic::panic_any(__XlateExc {
+        kind: kind.to_string(),
+        msg,
+    })
+}
+fn __xlate_exc_parent(kind: &str) -> Option<&'static str> {
+    match kind {
+        "ZeroDivisionError" | "OverflowError" | "FloatingPointError" => Some("ArithmeticError"),
+        "IndexError" | "KeyError" => Some("LookupError"),
+        "ModuleNotFoundError" => Some("ImportError"),
+        "UnboundLocalError" => Some("NameError"),
+        "NotImplementedError" | "RecursionError" => Some("RuntimeError"),
+        "UnicodeDecodeError" | "UnicodeEncodeError" | "UnicodeTranslateError" => {
+            Some("UnicodeError")
+        }
+        "UnicodeError" | "JSONDecodeError" => Some("ValueError"),
+        "ArgumentError" | "ArgumentTypeError" => Some("Exception"),
+        "IndentationError" => Some("SyntaxError"),
+        "TabError" => Some("IndentationError"),
+        "BrokenPipeError"
+        | "ConnectionAbortedError"
+        | "ConnectionRefusedError"
+        | "ConnectionResetError" => Some("ConnectionError"),
+        "BlockingIOError" | "ChildProcessError" | "ConnectionError" | "FileExistsError"
+        | "FileNotFoundError" | "InterruptedError" | "IsADirectoryError" | "NotADirectoryError"
+        | "PermissionError" | "ProcessLookupError" | "TimeoutError" => Some("OSError"),
+        "IOError" | "EnvironmentError" => Some("OSError"),
+        "CalledProcessError" | "TimeoutExpired" => Some("SubprocessError"),
+        "SubprocessError" => Some("Exception"),
+        "ArithmeticError" | "AssertionError" | "AttributeError" | "BufferError" | "EOFError"
+        | "ImportError" | "LookupError" | "MemoryError" | "NameError" | "OSError"
+        | "ReferenceError" | "RuntimeError" | "StopIteration" | "StopAsyncIteration"
+        | "SyntaxError" | "SystemError" | "TypeError" | "ValueError" | "Warning" | "Error" => {
+            Some("Exception")
+        }
+        "EvalError" | "RangeError" | "URIError" => Some("Error"),
+        "Exception" | "SystemExit" | "KeyboardInterrupt" | "GeneratorExit" => Some("BaseException"),
+        _ => None,
+    }
+}
+fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
+    if expected.is_empty() {
+        return true;
+    }
+    expected.split('|').any(|target| {
+        if target == "BaseException" || exc.kind.split('|').any(|k| k == target) {
+            return true;
+        }
+        let target = target.strip_prefix("subprocess.").unwrap_or(target);
+        let target_norm = if target == "IOError" || target == "EnvironmentError" {
+            "OSError"
+        } else {
+            target
+        };
+        let mut cur: &str = exc.kind.split('|').next().unwrap_or(&exc.kind);
+        loop {
+            let cur_norm = if cur == "IOError" || cur == "EnvironmentError" {
+                "OSError"
+            } else {
+                cur
+            };
+            if cur_norm == target_norm {
+                return true;
+            }
+            match __xlate_exc_parent(cur) {
+                Some(parent) => cur = parent,
+                None => return false,
+            }
+        }
+    })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+
 // import dataclasses (mapped)
 
 // typing import (List, Optional, Tuple, Dict) (erased)
@@ -70,17 +178,64 @@ impl Piece {
     }
 }
 
-pub struct ShogiGame {}
+#[derive(Debug)]
+pub struct ShogiGame {
+    pub board: Vec<Vec<()>>,
+    pub hands: Value,
+    pub turn: Color,
+    pub move_history: Vec<Value>,
+}
 impl ShogiGame {
     pub fn new() -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:54:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:55:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:59:8)
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/game/shogi/shogi_engine.py:60:8)
-        self._setup_initial();
-        Self {}
+        let mut __this = Self {
+            board: Vec::new(),
+            hands: serde_json::Value::Null,
+            turn: Color::new(),
+            move_history: Vec::new(),
+        };
+        __this.board = (0..9)
+            .collect::<Vec<i64>>()
+            .iter()
+            .map(|_| {
+                (0..9)
+                    .collect::<Vec<i64>>()
+                    .iter()
+                    .map(|_| ())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        __this.hands = serde_json::Value::Object(
+            vec![
+                (
+                    (Color::SENTE).to_string(),
+                    serde_json::to_value(
+                        &(PieceType
+                            .into_iter()
+                            .map(|pt| (pt, 0))
+                            .collect::<std::collections::HashMap<_, _>>()),
+                    )
+                    .unwrap(),
+                ),
+                (
+                    (Color::GOTE).to_string(),
+                    serde_json::to_value(
+                        &(PieceType
+                            .into_iter()
+                            .map(|pt| (pt, 0))
+                            .collect::<std::collections::HashMap<_, _>>()),
+                    )
+                    .unwrap(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
+        __this.turn = Color::SENTE;
+        __this.move_history = vec![];
+        __this._setup_initial();
+        __this
     }
-    pub fn _setup_initial(&self) {
+    pub fn _setup_initial(&mut self) {
         let mut sente_back = vec![
             PieceType::LANCE.to_string(),
             PieceType::KNIGHT.to_string(),
@@ -98,12 +253,12 @@ impl ShogiGame {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:73:12)
+            self.board[8 as usize][f as usize] = Piece::new(pt, Color::SENTE, false);
         }
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:82:8)
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:83:8)
+        self.board[7 as usize][1 as usize] = Piece::new(PieceType::BISHOP, Color::SENTE, false);
+        self.board[7 as usize][7 as usize] = Piece::new(PieceType::ROOK, Color::SENTE, false);
         for f in 0..9 {
-            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:87:12)
+            self.board[6 as usize][f as usize] = Piece::new(PieceType::PAWN, Color::SENTE, false);
         }
         let mut gote_back = vec![
             PieceType::LANCE.to_string(),
@@ -122,16 +277,20 @@ impl ShogiGame {
             .enumerate()
             .map(|(__i, __x)| (__i as i64 + 0, __x))
         {
-            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:95:12)
+            self.board[0 as usize][f as usize] = Piece::new(pt, Color::GOTE, false);
         }
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:98:8)
-        // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:99:8)
+        self.board[1 as usize][1 as usize] = Piece::new(PieceType::ROOK, Color::GOTE, false);
+        self.board[1 as usize][7 as usize] = Piece::new(PieceType::BISHOP, Color::GOTE, false);
         for f in 0..9 {
-            // UNIMPLEMENTED: assignment target is unsupported (core/game/shogi/shogi_engine.py:103:12)
+            self.board[2 as usize][f as usize] = Piece::new(PieceType::PAWN, Color::GOTE, false);
         }
     }
-    // UNIMPLEMENTED: function _generate_moves: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:105:4)
-    pub fn can_promote(&self, piece: Piece, from_rank: i64, to_rank: i64) -> bool {
+    pub fn _generate_moves<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!(
+            "UNIMPLEMENTED: method `_generate_moves` return type annotation has no Rust equivalent"
+        )
+    }
+    pub fn can_promote(&mut self, piece: Piece, from_rank: i64, to_rank: i64) -> bool {
         if !(piece.is_promotable()) || piece.promoted {
             return false;
         }
@@ -142,21 +301,71 @@ impl ShogiGame {
         };
         zone.contains(&from_rank) || zone.contains(&to_rank)
     }
-    pub fn is_nifu(&self, color: Color, file: i64) -> bool {
+    pub fn is_nifu(&mut self, color: Color, file: i64) -> bool {
         for r in 0..9 {
-            let mut p = self.board[r as usize][file as usize];
-            if p && p.color == color && p.r#type == PieceType::PAWN && !(p.promoted) {
+            let mut p = __xlate_index(&__xlate_index(&self.board, r as i64), file as i64);
+            if {
+                let __v = (p).clone();
+                if __v {
+                    {
+                        let __v = (p.color == color).clone();
+                        if __v {
+                            {
+                                let __v = (p.r#type == PieceType::PAWN).clone();
+                                if __v {
+                                    !(p.promoted)
+                                } else {
+                                    __v
+                                }
+                            }
+                        } else {
+                            __v
+                        }
+                    }
+                } else {
+                    __v
+                }
+            } {
                 return true;
             }
         }
         false
     }
-    // UNIMPLEMENTED: function get_drop_squares: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:184:4)
-    // UNIMPLEMENTED: function `_apply_move_unchecked` has unannotated parameter(s): from_pos, to_pos, promote, drop_type (core/game/shogi/shogi_engine.py:209:4)
-    // UNIMPLEMENTED: function `_move_is_legal` has unannotated parameter(s): from_pos, to_pos, promote, drop_type, validate_uchifuzume (core/game/shogi/shogi_engine.py:242:4)
-    // UNIMPLEMENTED: function `make_move` has unannotated parameter(s): from_pos, to_pos (core/game/shogi/shogi_engine.py:279:4)
-    // UNIMPLEMENTED: function `is_square_attacked` has unannotated parameter(s): position (core/game/shogi/shogi_engine.py:286:4)
-    pub fn is_in_check(&self, color: Color) -> bool {
+    pub fn get_drop_squares<__T0>(&mut self, __arg0: __T0) {
+        todo!("UNIMPLEMENTED: method `get_drop_squares` return type annotation has no Rust equivalent")
+    }
+    pub fn _apply_move_unchecked<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) {
+        todo!("UNIMPLEMENTED: method `_apply_move_unchecked` has unannotated parameter `from_pos`")
+    }
+    pub fn _move_is_legal<__T0, __T1, __T2, __T3, __T4>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+        __arg4: __T4,
+    ) -> bool {
+        todo!("UNIMPLEMENTED: method `_move_is_legal` has unannotated parameter `from_pos`")
+    }
+    pub fn make_move<__T0, __T1, __T2, __T3>(
+        &mut self,
+        __arg0: __T0,
+        __arg1: __T1,
+        __arg2: __T2,
+        __arg3: __T3,
+    ) -> bool {
+        todo!("UNIMPLEMENTED: method `make_move` has unannotated parameter `from_pos`")
+    }
+    pub fn is_square_attacked<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) -> bool {
+        todo!("UNIMPLEMENTED: method `is_square_attacked` has unannotated parameter `position`")
+    }
+    pub fn is_in_check(&mut self, color: Color) -> bool {
         let mut king =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported")
                 .into_iter()
@@ -172,12 +381,99 @@ impl ShogiGame {
                 },
             )
     }
-    // UNIMPLEMENTED: function `has_legal_move` has unannotated parameter(s): validate_uchifuzume (core/game/shogi/shogi_engine.py:304:4)
-    // UNIMPLEMENTED: function `is_checkmate` has unannotated parameter(s): validate_uchifuzume (core/game/shogi/shogi_engine.py:329:4)
-    // UNIMPLEMENTED: function legal_destinations: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:333:4)
-    // UNIMPLEMENTED: function get_selectable_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:355:4)
-    // UNIMPLEMENTED: function get_legal_selectable_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:365:4)
-    // UNIMPLEMENTED: function get_hand_pieces: return type annotation has no Rust equivalent in v1 (core/game/shogi/shogi_engine.py:379:4)
+    pub fn has_legal_move(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
+        color = {
+            let __v = (color).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                self.turn
+            }
+        };
+        let mut original_turn = self.turn;
+        self.turn = color;
+        {
+            __xlate_install_exc_hook();
+            let mut __try_ret_1: Option<bool> = None;
+            let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                || -> Option<bool> {
+                    for r in 0..9 {
+                        for f in 0..9 {
+                            let mut piece =
+                                __xlate_index(&__xlate_index(&self.board, r as i64), f as i64);
+                            if !(piece) || piece.color != color {
+                                continue;
+                            }
+                            for dest in self._generate_moves(r, f) {
+                                if self._move_is_legal((r, f), dest, false, (), validate_uchifuzume)
+                                {
+                                    return Some(true);
+                                }
+                                if self.can_promote(piece, r, todo!("UNIMPLEMENTED: untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type")) && self._move_is_legal((r, f), dest, true, (), validate_uchifuzume) {
+                                return Some(true);
+                            }
+                            }
+                        }
+                    }
+                    for piece_type in self.get_hand_pieces() {
+                        for dest in self.get_drop_squares(piece_type) {
+                            if self._move_is_legal((), dest, false, piece_type, validate_uchifuzume)
+                            {
+                                return Some(true);
+                            }
+                        }
+                    }
+                    return Some(false);
+                    None
+                },
+            ));
+            match __try_res_0 {
+                Ok(__r) => {
+                    if __r.is_some() {
+                        __try_ret_1 = __r;
+                    } else {
+                    }
+                }
+                Err(__payload) => {
+                    __try_pend_2 = Some(__payload);
+                }
+            }
+            self.turn = original_turn;
+            if let Some(__p) = __try_pend_2 {
+                std::panic::resume_unwind(__p);
+            }
+            if let Some(__v) = __try_ret_1 {
+                return __v;
+            }
+        }
+        unreachable!();
+    }
+    pub fn is_checkmate(&mut self, color: Option<Color>, validate_uchifuzume: bool) -> bool {
+        color = {
+            let __v = (color).clone();
+            if __v.is_some() {
+                __v
+            } else {
+                self.turn
+            }
+        };
+        self.is_in_check(color) && !(self.has_legal_move(color, validate_uchifuzume))
+    }
+    pub fn legal_destinations<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
+        todo!("UNIMPLEMENTED: method `legal_destinations` return type annotation has no Rust equivalent")
+    }
+    pub fn get_selectable_pieces(&mut self) {
+        todo!("UNIMPLEMENTED: method `get_selectable_pieces` return type annotation has no Rust equivalent")
+    }
+    pub fn get_legal_selectable_pieces(&mut self) {
+        todo!("UNIMPLEMENTED: method `get_legal_selectable_pieces` return type annotation has no Rust equivalent")
+    }
+    pub fn get_hand_pieces(&mut self) {
+        todo!(
+            "UNIMPLEMENTED: method `get_hand_pieces` return type annotation has no Rust equivalent"
+        )
+    }
 }
 
 fn main() {}

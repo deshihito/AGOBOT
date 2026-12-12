@@ -2,9 +2,9 @@
  "source": "core/support/localization/cog.py",
  "from": "python",
  "to": "rust",
- "total": 88,
- "full": 71,
- "partial": 3,
+ "total": 221,
+ "full": 193,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/localization/cog.py:4:0",
@@ -67,28 +67,70 @@
    "reason": "unknown function `setattr` (no rule; not defined in this module)"
   },
   {
-   "src": "core/support/localization/cog.py:63:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.Select is not supported in v1"
-  },
-  {
-   "src": "core/support/localization/cog.py:81:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from discord.ui.View is not supported in v1"
-  },
-  {
-   "src": "core/support/localization/cog.py:92:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from commands.Cog is not supported in v1"
-  },
-  {
-   "src": "core/support/localization/cog.py:153:0",
+   "src": "core/support/localization/cog.py:74:4",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `setup` has unannotated parameter(s): bot"
+   "reason": "function `callback` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/localization/cog.py:99:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `ensure_loaded` has no rule"
+  },
+  {
+   "src": "core/support/localization/cog.py:100:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/cog.py:101:11",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/localization/cog.py:102:20",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "core/support/localization/cog.py:103:15",
+   "node": "Call",
+   "rule": "py-isinstance",
+   "reason": "isinstance target/class is not statically known"
+  },
+  {
+   "src": "core/support/localization/cog.py:103:42",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `strip` has no rule"
+  },
+  {
+   "src": "core/support/localization/cog.py:109:14",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
+  },
+  {
+   "src": "core/support/localization/cog.py:109:14",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `update` has no rule"
+  },
+  {
+   "src": "core/support/localization/cog.py:120:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `show_language_settings` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/support/localization/cog.py:128:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `on_raw_reaction_add` has unannotated parameter(s): payload"
   }
  ],
  "partial_notes": [
@@ -109,6 +151,30 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/support/localization/cog.py:68:20",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

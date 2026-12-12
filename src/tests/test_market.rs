@@ -3981,7 +3981,7 @@ impl ChartMathTest {
                 .collect(),
             ),
         ];
-        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, now);
+        let mut buckets = crate::core::general::market::market::ohlc_buckets(history, 5, Some(now));
         __xlate_assert_eq(
             __XlatePyVal::Int(((buckets).len() as i64) as i128),
             __XlatePyVal::Int((3) as i128),

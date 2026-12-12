@@ -3001,9 +3001,12 @@ impl LimitFieldValueTests {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct _FakeTyping {}
 impl _FakeTyping {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     pub async fn __aenter__(&self) {
         ()
     }

@@ -185,6 +185,11 @@ impl std::fmt::Display for APIResponse {
     }
 }
 impl APIResponse {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            data: serde_json::Value::Null,
+        }
+    }
     pub fn new(data: &Value) -> Self {
         Self { data }
     }
@@ -238,13 +243,48 @@ pub fn _json_default(value: &Value) -> Value {
     );
 }
 
+#[derive(Clone)]
 pub struct _Query {
     pub client: APIClient,
+    pub payload: Value,
 }
 impl _Query {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            client: APIClient::__xlate_placeholder(),
+            payload: serde_json::Value::Null,
+        }
+    }
     pub fn new(client: APIClient, table: String) -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/support/api_client.py:68:8)
-        Self { client }
+        Self {
+            client,
+            payload: serde_json::Value::Object(
+                vec![
+                    (
+                        ("table").to_string(),
+                        serde_json::to_value(&(table)).unwrap(),
+                    ),
+                    (
+                        ("action").to_string(),
+                        serde_json::to_value(&("select")).unwrap(),
+                    ),
+                    (
+                        ("columns").to_string(),
+                        serde_json::to_value(&("*")).unwrap(),
+                    ),
+                    (
+                        ("filters").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    (
+                        ("order").to_string(),
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
+        }
     }
     // UNIMPLEMENTED: function select: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:70:4)
     // UNIMPLEMENTED: function insert: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:74:4)
@@ -267,7 +307,7 @@ impl _Query {
     // UNIMPLEMENTED: function limit: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:131:4)
     // UNIMPLEMENTED: function range: return type annotation has no Rust equivalent in v1 (core/support/api_client.py:135:4)
     pub fn execute(&self) -> APIResponse {
-        self.client._execute("/v1/query".to_string(), self.payload)
+        self.client._execute("/v1/query".to_string(), &self.payload)
     }
 }
 
@@ -327,12 +367,20 @@ impl _RPC {
     }
 }
 
+#[derive(Clone)]
 pub struct APIClient {
     pub base_url: String,
     pub api_key: String,
     pub timeout: f64,
 }
 impl APIClient {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            base_url: String::new(),
+            api_key: String::new(),
+            timeout: 0.0f64,
+        }
+    }
     pub fn new(base_url: String, api_key: String, timeout: f64) -> Self {
         Self {
             base_url: {

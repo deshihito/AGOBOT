@@ -506,6 +506,18 @@ impl std::fmt::Display for ParamSpec {
     }
 }
 impl ParamSpec {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            name: String::new(),
+            label: String::new(),
+            r#type: String::new(),
+            required: false,
+            default: serde_json::Value::Null,
+            min_value: None,
+            max_value: None,
+            help: String::new(),
+        }
+    }
     pub fn new(
         name: String,
         label: String,
@@ -731,6 +743,20 @@ impl std::fmt::Display for ActionSpec {
     }
 }
 impl ActionSpec {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: String::new(),
+            root: String::new(),
+            value: String::new(),
+            label: String::new(),
+            genre: String::new(),
+            genre_label: String::new(),
+            description: String::new(),
+            permission: None,
+            risk: String::new(),
+            executor: String::new(),
+        }
+    }
     pub fn new(
         id: String,
         root: String,
@@ -951,21 +977,30 @@ pub fn make_action(
     )
 }
 
-pub struct ActionRegistry {}
+#[derive(Clone)]
+pub struct ActionRegistry {
+    pub _by_id: HashMap<String, ActionSpec>,
+}
 impl ActionRegistry {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            _by_id: std::collections::HashMap::new(),
+        }
+    }
     pub fn new(specs: Vec<ActionSpec>) -> Self {
-        // UNIMPLEMENTED: annotated assignment target is unsupported (core/general/action_registry.py:381:8)
         self.register_many(specs);
-        Self {}
+        Self {
+            _by_id: HashMap::new(),
+        }
     }
     pub fn register(&self, spec: ActionSpec) -> ActionSpec {
-        if self._by_id.contains(&spec.id) {
+        if self._by_id.contains_key(&spec.id) {
             __xlate_raise(
                 "ValueError",
                 format!("{}", format!("アクション id が重複しています: {}", spec.id)),
             );
         }
-        // UNIMPLEMENTED: assignment target is unsupported (core/general/action_registry.py:387:8)
+        self._by_id.insert(spec.id, spec);
         spec
     }
     pub fn register_many(&self, specs: Vec<ActionSpec>) {
@@ -974,36 +1009,53 @@ impl ActionRegistry {
         }
     }
     pub fn all(&self) -> Vec<ActionSpec> {
-        self._by_id.values().into_iter().collect::<Vec<_>>()
+        self._by_id
+            .values()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
+            .collect::<Vec<_>>()
     }
     pub fn __len__(&self) -> i64 {
         ((self._by_id).len() as i64)
     }
     pub fn __contains__(&self, action_id: String) -> bool {
-        self._by_id.contains(&action_id)
+        self._by_id.contains_key(&action_id)
     }
     pub fn by_id(&self, action_id: String) -> ActionSpec {
-        self._by_id[action_id]
+        self._by_id
+            .get(&action_id)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", action_id)))
+            .clone()
     }
     pub fn get(&self, action_id: String, default: Option<ActionSpec>) -> Option<ActionSpec> {
-        Some(self._by_id.get(action_id, default))
+        Some(self._by_id.get(&action_id).cloned().unwrap_or(default))
     }
     pub fn by_root(&self, root: String) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
             .filter(|spec| spec.root == root)
             .map(|spec| spec)
-            .into_iter()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>()
     }
     pub fn for_surface(&self, surface: String) -> Vec<ActionSpec> {
         self._by_id
             .values()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
             .filter(|spec| spec.surfaces.contains(&surface))
             .map(|spec| spec)
-            .into_iter()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>()
     }
 }

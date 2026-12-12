@@ -1017,6 +1017,7 @@ pub const PERSONAS: &[&[(&str, &str)]] = &[
 
 pub const _STRENGTH_PATTERN: &[&str] = &["強", "中", "弱", "中", "弱", "強", "中"];
 
+#[derive(Clone)]
 pub struct VirtualPlayer {
     pub id: i64,
     pub display_name: String,
@@ -1024,6 +1025,14 @@ pub struct VirtualPlayer {
     pub bot: bool,
 }
 impl VirtualPlayer {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            id: 0i64,
+            display_name: String::new(),
+            name: String::new(),
+            bot: false,
+        }
+    }
     pub fn new(player_id: i64, display_name: String) -> Self {
         Self {
             id: player_id,

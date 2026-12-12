@@ -846,15 +846,19 @@ pub use crate::core::game::jinrou::game::JinrouGame;
 
 // UNIMPLEMENTED: project import `core.game.jinrou.views` has unresolved symbol(s): NightActionView, RoleCheckView (core/game/jinrou/gameloop.py:25:0)
 
-// UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): GamePanelView (core/game/jinrou/gameloop.py:26:0)
+pub use crate::core::game::hub::game_v2::GamePanelView;
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();
     DATA.get_or_init(|| __XlateLogger::new(&format!("{}", "cogs.jinrou")))
 }
 
+#[derive(Clone)]
 pub struct GameLoopMixin {}
 impl GameLoopMixin {
+    pub fn __xlate_placeholder() -> Self {
+        Self {}
+    }
     // UNIMPLEMENTED: function `_start_game_loop` has unannotated parameter(s): channel (core/game/jinrou/gameloop.py:32:4)
     // UNIMPLEMENTED: function `run_discussion` has unannotated parameter(s): game, seconds, title (core/game/jinrou/gameloop.py:134:4)
     // UNIMPLEMENTED: function `run_night_phase` has unannotated parameter(s): game (core/game/jinrou/gameloop.py:172:4)

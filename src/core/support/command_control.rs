@@ -525,6 +525,13 @@ impl std::fmt::Display for Verdict {
     }
 }
 impl Verdict {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            allowed: false,
+            reason: None,
+            retry_after: None,
+        }
+    }
     pub fn new(allowed: bool, reason: Option<String>, retry_after: Option<f64>) -> Self {
         Self {
             allowed,
