@@ -357,6 +357,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "tests/test_exp_save.py:265:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
@@ -367,6 +373,12 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_exp_save.py:268:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   }
  ],
  "llm_filled": 0,

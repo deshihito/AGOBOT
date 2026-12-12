@@ -2842,7 +2842,13 @@ impl WorldBoxStateCog {
     }
     pub async fn _balance(&self, user_id: String) -> Option<i64> {
         let mut cog = self.bot.get_cog_meta("CirculationCog");
-        let mut reader = getattr(cog, "_balance", ());
+        let mut reader = {
+            let __xlate_default = serde_json::to_value(&(())).unwrap();
+            (cog)
+                .as_ref()
+                .and_then(|__v| __v.get("_balance").cloned())
+                .unwrap_or(__xlate_default)
+        };
         if reader.is_none() {
             return { None };
         }

@@ -1958,7 +1958,9 @@ pub fn _clean_state(raw: &Value) -> Value {
                     continue;
                 }
                 let mut count = __get(&entry, "count");
-                if !((count.is_i64() || count.is_u64()) || count.is_f64()) || (count as i64) <= 0 {
+                if !((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
+                    || (count as i64) <= 0
+                {
                     continue;
                 }
                 let mut expires = __get(&entry, "expires");
@@ -1973,7 +1975,10 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 ("expires").to_string(),
                                 serde_json::to_value(
                                     &(if (expires.is_string()) {
-                                        (expires).clone()
+                                        serde_json::to_value(
+                                            &(expires.as_str().unwrap().to_string()),
+                                        )
+                                        .unwrap()
                                     } else {
                                         {
                                             let _ = (());

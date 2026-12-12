@@ -2,8 +2,8 @@
  "source": "core/game/gacha/gacha.py",
  "from": "python",
  "to": "rust",
- "total": 649,
- "full": 620,
+ "total": 648,
+ "full": 619,
  "partial": 26,
  "unsupported": [
   {

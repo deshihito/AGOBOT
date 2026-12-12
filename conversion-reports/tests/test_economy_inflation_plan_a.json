@@ -237,6 +237,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_economy_inflation_plan_a.py:179:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_economy_inflation_plan_a.py:203:4",
    "node": "Function",
    "rule": "return-type-inference",
@@ -459,6 +465,18 @@
    "reason": "return type of `_reset_fixture` inferred as `(_FakeUsersIO, PathBuf)`"
   },
   {
+   "src": "tests/test_economy_inflation_plan_a.py:438:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:443:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_economy_inflation_plan_a.py:458:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -483,6 +501,30 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_economy_inflation_plan_a.py:486:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:492:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:498:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:501:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_economy_inflation_plan_a.py:505:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -505,6 +547,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_economy_inflation_plan_a.py:527:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_economy_inflation_plan_a.py:26:0",

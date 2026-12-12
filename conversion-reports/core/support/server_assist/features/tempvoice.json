@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 721,
- "full": 616,
+ "full": 617,
  "partial": 58,
  "unsupported": [
   {
@@ -23,12 +23,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/server_assist/features/tempvoice.py:100:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/support/server_assist/features/tempvoice.py:144:4",

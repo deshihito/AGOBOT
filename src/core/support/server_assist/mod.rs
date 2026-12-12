@@ -450,8 +450,27 @@ pub fn has_manage_permission(interaction: &Value) -> bool {
 }
 
 pub fn as_int(value: &Value) -> Option<i64> {
-    (if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) {
-        Some((value).clone())
+    (if (value.is_boolean() || value.is_i64() || value.is_u64())
+        && !({
+            let _ = &{
+                let __v = &(value);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+    {
+        Some({
+            let __v = &(value);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        })
     } else {
         {
             let _ = (());

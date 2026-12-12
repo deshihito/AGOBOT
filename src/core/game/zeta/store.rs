@@ -2,6 +2,23 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -280,15 +297,26 @@ impl CustomSituationStore {
     }
     pub fn _write(&mut self, payload: String) {
         {
-            match std::fs::create_dir_all(
-                &self
-                    .path
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            ) {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &self
+                        .path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &self
+                        .path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
@@ -314,15 +342,46 @@ impl CustomSituationStore {
         unreachable!();
     }
     pub fn list(&mut self, user_id: i64) -> Vec<Value> {
-        let mut entries = self._root().get(format!("{}", user_id), vec![]);
-        entries
-            .into_iter()
-            .filter(|e| {
-                todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    && e.get("id")
-            })
-            .map(|e| e)
-            .collect::<Vec<_>>()
+        let mut entries = match &(self._root()) {
+            Some(__xlate_dict) => __get_or(
+                &__xlate_dict,
+                &format!("{}", user_id),
+                serde_json::to_value(&(vec![])).unwrap(),
+            ),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        };
+        {
+            let __v = (entries);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .filter(|e| {
+            __truthy(
+                &({
+                    let __v = (e.is_object()).clone();
+                    if __v {
+                        (__get(&e, "id")).clone()
+                    } else {
+                        serde_json::to_value(&(__v)).unwrap()
+                    }
+                }),
+            )
+        })
+        .map(|e| e)
+        .collect::<Vec<_>>()
     }
     pub fn get(&mut self, user_id: i64, entry_id: String) -> Option<Value> {
         self.list(user_id)

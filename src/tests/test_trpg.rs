@@ -3430,7 +3430,7 @@ impl PackTest {
             .unwrap()
             .values()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, skill, scenario, skills, table) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, skill, table, skills, scenario) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }

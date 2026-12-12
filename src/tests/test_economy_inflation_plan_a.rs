@@ -3414,9 +3414,8 @@ impl PayHouseTest {
         let __td_8 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_8.name();
         let mut path = std::path::PathBuf::from(tmp).join("economy.json");
-        std::fs::write(
-            &path,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![
                     (("pool").to_string(), serde_json::to_value(&(7)).unwrap()),
                     (
@@ -3427,9 +3426,10 @@ impl PayHouseTest {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut store = crate::core::general::circulation::economy_pool::EconomyPoolStore::new(
             path,
             20,
@@ -4264,9 +4264,8 @@ impl _FakeUsersIO {
 pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
     let mut data_dir = std::path::PathBuf::from(tmp).join("data");
     std::fs::create_dir(&data_dir).unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
-    std::fs::write(
-        &data_dir.join("economy_pool.json"),
-        &serde_json::to_string(&serde_json::Value::Object(
+    {
+        let __s = &serde_json::to_string(&serde_json::Value::Object(
             vec![
                 (("pool").to_string(), serde_json::to_value(&(999)).unwrap()),
                 (
@@ -4301,12 +4300,12 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
             .into_iter()
             .collect(),
         ))
-        .unwrap(),
-    )
-    .unwrap();
-    std::fs::write(
-        &data_dir.join("gambling.json"),
-        &serde_json::to_string(&serde_json::Value::Object(
+        .unwrap();
+        std::fs::write(&data_dir.join("economy_pool.json"), __s).unwrap();
+        __s.chars().count() as i64
+    };
+    {
+        let __s = &serde_json::to_string(&serde_json::Value::Object(
             vec![
                 (
                     ("users").to_string(),
@@ -4369,9 +4368,10 @@ pub fn _reset_fixture(tmp: String) -> (_FakeUsersIO, PathBuf) {
             .into_iter()
             .collect(),
         ))
-        .unwrap(),
-    )
-    .unwrap();
+        .unwrap();
+        std::fs::write(&data_dir.join("gambling.json"), __s).unwrap();
+        __s.chars().count() as i64
+    };
     let mut io = _FakeUsersIO::new(
         serde_json::to_value(
             &(vec![

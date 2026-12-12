@@ -165,6 +165,12 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "code-harness/harness/web/store.py:66:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "code-harness/harness/web/store.py:72:20",
    "node": "SetComp",
    "rule": "py-setcomp",

@@ -1021,7 +1021,7 @@ impl WebApp {
                     let __d = "./web-data".to_string();
                     std::env::var(&"AGO_WEB_DATA").unwrap_or(__d)
                 })
-                .clone()
+                .to_path_buf()
             }),
             store: Store::new(__truediv((self.data as f64), ("app.db" as f64))),
             gateway: ModelGateway::new(),

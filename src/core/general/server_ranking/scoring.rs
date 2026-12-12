@@ -387,8 +387,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
             serde_json::Value::Object(vec![].into_iter().collect())
         }
     };
-    let mut vc_seconds = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-    {
+    let mut vc_seconds = if (vc.is_object()) {
         vc.as_object()
             .unwrap()
             .values()
@@ -398,7 +397,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
         0
     };
     let mut active_ids = std::collections::HashSet::new();
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+    if (users.is_object()) {
         active_ids.extend(
             users
                 .as_object()
@@ -410,7 +409,7 @@ pub fn _day_activity(day: &Value) -> (i64, i64, HashSet<Value>) {
                 .cloned(),
         );
     }
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+    if (vc.is_object()) {
         active_ids.extend(
             vc.as_object()
                 .unwrap()
@@ -444,7 +443,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "today"))),
         );
     let mut start = ((today) - (timedelta()));
-    let mut raw_days = if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+    let mut raw_days = if (snapshot.is_object()) {
         Some((__get(&snapshot, "days")).clone())
     } else {
         {
@@ -456,7 +455,7 @@ pub fn aggregate_guild(snapshot: &Value, period: String, today: __XlateDate) -> 
     let mut messages_total = 0;
     let mut vc_total = 0;
     // UNIMPLEMENTED: annotated assignment `active_union` has an unsupported type annotation (core/general/server_ranking/scoring.py:88:4)
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
+    if (raw_days).as_ref().map_or(false, |__v| (__v.is_object())) {
         for (key, day) in raw_days.iter() {
             // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:91:12)
             if day_date < start || day_date > today {
@@ -520,9 +519,7 @@ pub fn build_rows(
     .iter()
     {
         // UNIMPLEMENTED: `break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported (core/general/server_ranking/scoring.py:129:8)
-        if excluded.contains(&guild_id)
-            || !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known"))
-        {
+        if excluded.contains(&guild_id) || !(snapshot.is_object()) {
             continue;
         }
         let mut agg = aggregate_guild(snapshot, period, today);

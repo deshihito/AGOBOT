@@ -2,8 +2,8 @@
  "source": "tests/test_restore_wiring.py",
  "from": "python",
  "to": "rust",
- "total": 196,
- "full": 146,
+ "total": 210,
+ "full": 162,
  "partial": 24,
  "unsupported": [
   {
@@ -131,18 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_restore_wiring.py:117:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_restore_wiring.py:118:16",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
   },
   {
    "src": "tests/test_restore_wiring.py:129:16",

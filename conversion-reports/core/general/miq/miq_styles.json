@@ -2,8 +2,8 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 2769,
- "full": 2515,
+ "total": 2770,
+ "full": 2521,
  "partial": 45,
  "unsupported": [
   {
@@ -325,12 +325,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:176:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:183:4",
    "node": "Call",
    "rule": "py-pil",
@@ -553,12 +547,6 @@
    "reason": "unknown function `_miq_load_font` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:303:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `int` (no rule; not defined in this module)"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:311:4",
    "node": "Call",
    "rule": "py-pil",
@@ -733,18 +721,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (jst) escape into enclosing scope"
   },
   {
-   "src": "core/general/miq/miq_styles.py:406:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:407:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `astimezone` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:407:78",
    "node": "Call",
    "rule": null,
@@ -773,12 +749,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `Random` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:421:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `int` (no rule; not defined in this module)"
   },
   {
    "src": "core/general/miq/miq_styles.py:432:67",

@@ -17,6 +17,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2208,9 +2223,14 @@ pub fn _run_ffmpeg_task(video_id: String, directory: &PathBuf, manifest: &PathBu
 
 pub fn _prepare_activity_hls(video_id: String) -> Option<PathBuf> {
     {
-        match std::fs::create_dir_all(&_HLS_CACHE_DIR) {
+        let __r = if true {
+            std::fs::create_dir_all(&_HLS_CACHE_DIR)
+        } else {
+            std::fs::create_dir(&_HLS_CACHE_DIR)
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };

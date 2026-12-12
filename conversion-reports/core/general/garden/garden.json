@@ -2,9 +2,9 @@
  "source": "core/general/garden/garden.py",
  "from": "python",
  "to": "rust",
- "total": 1231,
- "full": 1200,
- "partial": 30,
+ "total": 1228,
+ "full": 1199,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/garden/garden.py:485:0",
@@ -157,18 +157,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/general/garden/garden.py:464:44",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "core/general/garden/garden.py:464:44",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "core/general/garden/garden.py:469:8",

@@ -2,8 +2,8 @@
  "source": "core/support/ticket/cog.py",
  "from": "python",
  "to": "rust",
- "total": 1021,
- "full": 936,
+ "total": 1019,
+ "full": 934,
  "partial": 37,
  "unsupported": [
   {

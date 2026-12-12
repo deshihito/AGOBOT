@@ -2035,9 +2035,14 @@ pub fn _run_ffmpeg(video_id: String, directory: &PathBuf, manifest: &PathBuf) {
 
 pub fn _prepare(video_id: String) -> Option<PathBuf> {
     {
-        match std::fs::create_dir_all(&CACHE_DIR) {
+        let __r = if true {
+            std::fs::create_dir_all(&CACHE_DIR)
+        } else {
+            std::fs::create_dir(&CACHE_DIR)
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };
@@ -2134,9 +2139,14 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
     }
     if status.is_none() {
         {
-            match std::fs::create_dir_all(&directory) {
+            let __r = if true {
+                std::fs::create_dir_all(&directory)
+            } else {
+                std::fs::create_dir(&directory)
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
@@ -2146,10 +2156,11 @@ pub fn _prepare(video_id: String) -> Option<PathBuf> {
             .collect::<Vec<std::path::PathBuf>>()
         {
             {
+                let __missing_ok = true;
                 match std::fs::remove_file(&old) {
                     Ok(()) => (),
-                    Err(__e) if __e.kind() == std::io::ErrorKind::NotFound => (),
-                    Err(__e) => panic!("{}", __e),
+                    Err(__e) if __missing_ok && __e.kind() == std::io::ErrorKind::NotFound => (),
+                    Err(__e) => __xlate_raise("OSError", __e.to_string()),
                 }
             };
         }

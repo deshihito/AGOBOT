@@ -40,8 +40,9 @@ pub fn get_model(user_id: i64) -> Option<String> {
         &__global__store().lock().unwrap().clone().load_local(),
         &format!("{}", user_id),
     );
-    (if (value.is_string()) && value.strip() {
-        Some((value).clone())
+    (if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()
+    {
+        Some(value.as_str().unwrap().to_string())
     } else {
         {
             let _ = (());
@@ -62,8 +63,9 @@ pub async fn set_model(user_id: i64, model: String) {
 
 pub fn get_image_model(user_id: i64) -> Option<String> {
     let mut value = __get(&__data__image_store().load_local(), &format!("{}", user_id));
-    (if (value.is_string()) && value.strip() {
-        Some((value).clone())
+    (if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()
+    {
+        Some(value.as_str().unwrap().to_string())
     } else {
         {
             let _ = (());
@@ -87,8 +89,9 @@ pub fn get_reasoning_effort(user_id: i64) -> Option<String> {
         &__data__reasoning_store().load_local(),
         &format!("{}", user_id),
     );
-    (if (value.is_string()) && value.strip() {
-        Some((value).clone())
+    (if (value.is_string()) && !(value.as_str().unwrap().to_string().trim().to_string()).is_empty()
+    {
+        Some(value.as_str().unwrap().to_string())
     } else {
         {
             let _ = (());

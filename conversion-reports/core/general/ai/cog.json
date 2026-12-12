@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 299,
- "full": 260,
+ "full": 262,
  "partial": 23,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/cog.py:126:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/ai/cog.py:126:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `lower` has no rule"
   },
   {
    "src": "core/general/ai/cog.py:166:0",

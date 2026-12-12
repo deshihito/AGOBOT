@@ -2131,7 +2131,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (drop_type, move, dest, game, source, promote) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (dest, source, move, game, promote, drop_type) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {

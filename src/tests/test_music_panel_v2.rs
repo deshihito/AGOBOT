@@ -4834,10 +4834,10 @@ impl VoiceControlViewEmojiTest {
     pub fn test_no_markup_in_any_label_or_placeholder(&mut self) {
         for child in self._view().get_children() {
             let mut label = getattr(child, "label", ());
-            if {
+            if ({
                 let _ = &label;
                 false
-            } {
+            }) {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str(("<:").to_string()),
                     {
@@ -4849,10 +4849,10 @@ impl VoiceControlViewEmojiTest {
                 );
             }
             let mut placeholder = getattr(child, "placeholder", ());
-            if {
+            if ({
                 let _ = &placeholder;
                 false
-            } {
+            }) {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str(("<:").to_string()),
                     {

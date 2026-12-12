@@ -243,6 +243,88 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
+fn __xlate_parse_int_base(s: &str, base: i64) -> i64 {
+    let bad = || -> ! {
+        __xlate_raise(
+            "ValueError",
+            format!("invalid literal for int() with base {}: '{}'", base, s),
+        )
+    };
+    if base != 0 && !(2..=36).contains(&base) {
+        __xlate_raise(
+            "ValueError",
+            "int() base must be >= 2 and <= 36, or 0".to_string(),
+        );
+    }
+    let t = s.trim();
+    let (neg, rest) = if let Some(r) = t.strip_prefix('-') {
+        (true, r)
+    } else if let Some(r) = t.strip_prefix('+') {
+        (false, r)
+    } else {
+        (false, t)
+    };
+    let lower = rest.to_lowercase();
+    let (mut radix, mut digits) = (base, rest);
+    let mut had_prefix = false;
+    for (prefix, r) in [("0x", 16i64), ("0o", 8), ("0b", 2)] {
+        if lower.starts_with(prefix) {
+            if base == 0 || base == r {
+                radix = r;
+                digits = &rest[2..];
+                had_prefix = true;
+            }
+            break;
+        }
+    }
+    if radix == 0 {
+        radix = 10;
+        // CPython: base 0 rejects leading-zero decimals.
+        let d = digits.trim_start_matches('_');
+        if d.len() > 1 && d.starts_with('0') && d.chars().all(|c| c.is_ascii_digit() || c == '_') {
+            bad();
+        }
+    }
+    if digits.is_empty() {
+        bad();
+    }
+    // Underscores: single, between digits, or one directly
+    // after a 0x/0o/0b prefix.
+    let chars: Vec<char> = digits.chars().collect();
+    for (i, c) in chars.iter().enumerate() {
+        if *c == '_' {
+            let prev_ok = i > 0 && chars[i - 1].is_ascii_alphanumeric();
+            let next_ok = i + 1 < chars.len() && chars[i + 1].is_ascii_alphanumeric();
+            if !next_ok || !(prev_ok || (had_prefix && i == 0)) {
+                bad();
+            }
+        }
+    }
+    let mut value: i128 = 0;
+    let mut any = false;
+    for c in digits.chars() {
+        if c == '_' {
+            continue;
+        }
+        let d = match c.to_digit(radix as u32) {
+            Some(d) => d as i128,
+            None => bad(),
+        };
+        any = true;
+        value = value * (radix as i128) + d;
+        if value > (i64::MAX as i128) + 1 {
+            __xlate_raise("OverflowError", "int value out of i64 range".to_string());
+        }
+    }
+    if !any {
+        bad();
+    }
+    let value = if neg { -value } else { value };
+    if value < i64::MIN as i128 || value > i64::MAX as i128 {
+        __xlate_raise("OverflowError", "int value out of i64 range".to_string());
+    }
+    value as i64
+}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -3240,7 +3322,11 @@ pub fn render_miq_music_png(
     .hexdigest();
     let mut total = 120
         + __pymod(
-            int(__xlate_slice_str(&digest, None, Some(6 as i64), None), 16),
+            {
+                let __t = &__xlate_slice_str(&digest, None, Some(6 as i64), None);
+                let __b = 16;
+                __xlate_parse_int_base(__t, __b)
+            },
             121,
         );
     let mut elapsed = ((total as f64) * 0.52 as i64);
@@ -3488,15 +3574,14 @@ pub fn render_miq_xpost_png(
         .collect::<Vec<i64>>()
         .iter()
         .map(|i| {
-            int(
-                __xlate_slice_str(
-                    &digest,
-                    Some(*i * 4 as i64),
-                    Some((*i + 1) * 4 as i64),
-                    None,
-                ),
-                16,
-            )
+            let __t = &__xlate_slice_str(
+                &digest,
+                Some(*i * 4 as i64),
+                Some((*i + 1) * 4 as i64),
+                None,
+            );
+            let __b = 16;
+            __xlate_parse_int_base(__t, __b)
         })
         .collect::<Vec<_>>();
     let mut counts = vec![
@@ -3674,11 +3759,11 @@ pub fn render_miq_rpg_png(
 
 pub fn _miq_date_str(created_at: Option<__XlateDatetime>) -> String {
     // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (jst) escape into enclosing scope (core/general/miq/miq_styles.py:399:4)
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-        let mut dt = if created_at.tzinfo.is_some() {
-            created_at.astimezone(jst)
+    if (created_at).is_some() {
+        let mut dt = if created_at.clone().unwrap().tzinfo.is_some() {
+            created_at.clone().unwrap().astimezone(jst)
         } else {
-            created_at.replace()
+            created_at.clone().unwrap().replace()
         };
     } else {
         let mut dt = __XlateDatetime::now(Some(jst));
@@ -3713,8 +3798,8 @@ pub fn _miq_rng(text: String, salt: String) -> __XlateRandom {
 }
 
 pub fn _miq_hash_int(text: String, salt: String) -> i64 {
-    int(
-        __xlate_slice_str(
+    {
+        let __t = &__xlate_slice_str(
             &__XlateHash::new(
                 "md5",
                 &format!("{}:{}", salt, {
@@ -3732,9 +3817,10 @@ pub fn _miq_hash_int(text: String, salt: String) -> i64 {
             None,
             Some(8 as i64),
             None,
-        ),
-        16,
-    )
+        );
+        let __b = 16;
+        __xlate_parse_int_base(__t, __b)
+    }
 }
 
 pub fn _miq_special_font_path(needles: Vec<String>) -> Option<String> {

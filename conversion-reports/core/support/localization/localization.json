@@ -2,8 +2,8 @@
  "source": "core/support/localization/localization.py",
  "from": "python",
  "to": "rust",
- "total": 647,
- "full": 584,
+ "total": 648,
+ "full": 586,
  "partial": 35,
  "unsupported": [
   {
@@ -107,12 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `set_field_at` has no rule"
-  },
-  {
-   "src": "core/support/localization/localization.py:168:27",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/localization/localization.py:168:79",
@@ -279,10 +273,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/support/localization/localization.py:72:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "core/support/localization/localization.py:76:33",
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+  },
+  {
+   "src": "core/support/localization/localization.py:80:50",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   }
  ],
  "llm_filled": 0,

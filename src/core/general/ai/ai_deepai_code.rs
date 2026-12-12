@@ -1194,16 +1194,22 @@ pub fn _parse_models(payload: &Value) -> Vec<Value> {
             __get_or(&payload, "models", serde_json::to_value(&(vec![])).unwrap()),
         );
     } else if (payload.is_array()) {
-        raw = (payload).clone();
+        raw = serde_json::to_value(&(payload.as_array().unwrap().clone())).unwrap();
     } else {
         raw = vec![];
     }
     let mut models: Vec<Value> = Vec::new();
     for item in {
         let __v = (if (raw.is_array()) {
-            raw
+            raw.as_array().unwrap().clone()
         } else {
-            serde_json::to_value(&(vec![])).unwrap()
+            {
+                let __src: Vec<String> = (vec![]);
+                __src
+                    .into_iter()
+                    .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                    .collect::<Vec<Value>>()
+            }
         });
         let mut __items: Vec<Value> = Vec::new();
         if let Some(__o) = __v.as_object() {

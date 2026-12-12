@@ -2,8 +2,8 @@
  "source": "core/general/weather/forecast.py",
  "from": "python",
  "to": "rust",
- "total": 751,
- "full": 723,
+ "total": 753,
+ "full": 727,
  "partial": 18,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `aiohttp` has no Rust mapping"
-  },
-  {
-   "src": "core/general/weather/forecast.py:168:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/weather/forecast.py:168:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/weather/forecast.py:269:4",

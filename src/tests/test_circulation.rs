@@ -3526,7 +3526,11 @@ pub fn __data_T0() -> &'static __XlateDatetime {
 
 pub fn _write_state(tmp: String, name: String, payload: &Value) -> PathBuf {
     let mut path = std::path::PathBuf::from(tmp).join(&name);
-    std::fs::write(&path, &serde_json::to_string(&payload).unwrap()).unwrap();
+    {
+        let __s = &serde_json::to_string(&payload).unwrap();
+        std::fs::write(&path, __s).unwrap();
+        __s.chars().count() as i64
+    };
     path
 }
 

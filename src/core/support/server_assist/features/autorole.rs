@@ -2499,26 +2499,38 @@ pub fn settings(guild_id: i64) -> Value {
     let mut role_ids: Vec<i64> = vec![];
     let mut values = __get(&raw, "role_ids");
     if (values.is_array()) {
-        for value in {
-            let __v = (values);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
-            if (value.is_i64() || value.is_u64())
-                && !(value.is_boolean())
-                && !role_ids.contains(&((value).as_i64().unwrap()))
+        for value in values.as_array().unwrap().clone() {
+            if (value.is_boolean() || value.is_i64() || value.is_u64())
+                && !({
+                    let _ = &{
+                        let __v = &(value);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    };
+                    false
+                })
+                && !role_ids.contains(
+                    &({
+                        let __v = &(value);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    }),
+                )
             {
-                role_ids.push((value.clone()).as_i64().unwrap());
+                role_ids.push({
+                    let __v = &(value);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                });
             }
         }
     }

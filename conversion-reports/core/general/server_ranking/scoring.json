@@ -2,8 +2,8 @@
  "source": "core/general/server_ranking/scoring.py",
  "from": "python",
  "to": "rust",
- "total": 339,
- "full": 309,
+ "total": 345,
+ "full": 321,
  "partial": 12,
  "unsupported": [
   {
@@ -11,24 +11,6 @@
    "node": "Import",
    "rule": "py-import-typing",
    "reason": "import `typing` has runtime use (Mapping) and is not erased"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:54:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:56:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:58:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/server_ranking/scoring.py:83:20",
@@ -43,22 +25,10 @@
    "reason": "unknown function `timedelta` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/server_ranking/scoring.py:84:39",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
    "src": "core/general/server_ranking/scoring.py:88:4",
    "node": "AnnAssign",
    "rule": "py-type-unsupported",
    "reason": "annotated assignment `active_union` has an unsupported type annotation"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:89:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/server_ranking/scoring.py:91:12",
@@ -89,12 +59,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/server_ranking/scoring.py:133:39",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/server_ranking/scoring.py:138:20",

@@ -3746,7 +3746,11 @@ impl UsageStatsStoreTest {
         let __td_5 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_5.name();
         let mut path = std::path::PathBuf::from(tmp).join("usage_stats.json");
-        std::fs::write(&path, &"{not json").unwrap();
+        {
+            let __s = &"{not json";
+            std::fs::write(&path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut store =
             crate::core::support::usage_stats::usage_stats::UsageStatsStore::new(path, 100, 300.0);
         __xlate_assert_eq(

@@ -874,8 +874,7 @@ pub fn _fast_html_display_name(filename: String) -> String {
 }
 
 pub fn fast_html_cdn_url_ok(url: Option<String>) -> bool {
-    todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-        && url.startswith(FAST_HTML_CDN_PREFIXES)
+    (url).is_some() && url.clone().unwrap().starts_with(&FAST_HTML_CDN_PREFIXES)
 }
 
 pub fn _b64url_encode(raw: Vec<u8>) -> String {

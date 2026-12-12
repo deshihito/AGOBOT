@@ -261,6 +261,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_store_data_paths.py:122:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_store_data_paths.py:127:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -285,6 +291,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_store_data_paths.py:136:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_store_data_paths.py:141:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -295,6 +307,18 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:144:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:145:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_store_data_paths.py:155:8",
@@ -309,6 +333,24 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_store_data_paths.py:158:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:159:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:160:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_store_data_paths.py:166:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -319,6 +361,18 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:169:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:170:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_store_data_paths.py:171:28",

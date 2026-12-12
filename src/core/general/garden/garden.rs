@@ -40,6 +40,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -234,28 +249,6 @@ fn __xlate_slice_str(
         .into_iter()
         .map(|__i| __chars[__i])
         .collect()
-}
-fn __xlate_slice_value(
-    __v: &serde_json::Value,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> serde_json::Value {
-    match __v {
-        serde_json::Value::Array(__a) => serde_json::Value::Array(
-            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
-                .into_iter()
-                .map(|__i| __a[__i].clone())
-                .collect(),
-        ),
-        serde_json::Value::String(__s) => {
-            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
-        }
-        _ => __xlate_raise(
-            "TypeError",
-            "value is not subscriptable with a slice".to_string(),
-        ),
-    }
 }
 fn __xlate_fmt_f64(__v: f64) -> String {
     if __v.is_nan() {
@@ -2436,22 +2429,14 @@ pub fn _clean_user(raw: &Value) -> Value {
     }
     let mut pots = __get(&raw, "pots");
     if (pots.is_array()) {
-        let mut cleaned = {
-            let __v = (__xlate_slice_value(&pots, None, Some(POT_COUNT as i64), None));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .map(|p| _clean_plant(&(p)))
+        let mut cleaned = __xlate_slice_vec(
+            &pots.as_array().unwrap().clone(),
+            None,
+            Some(POT_COUNT as i64),
+            None,
+        )
+        .iter()
+        .map(|p| _clean_plant(&(*p)))
         .collect::<Vec<_>>();
         cleaned.extend({
             let __seq = (vec![()]);
@@ -2570,7 +2555,12 @@ pub fn _clean_state(raw: &Value) -> Value {
         .into_iter()
         .collect(),
     );
-    if (raw.is_object()) && (__get(&raw, "users").is_object()) {
+    if (raw.is_object())
+        && ({
+            let __v = &(__get(&raw, "users"));
+            (__v.is_object())
+        })
+    {
         for (user_id, entry) in (raw)
             .get("users")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))

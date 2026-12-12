@@ -166,26 +166,28 @@ pub const MAX_BLOCKED_CHANNELS: i64 = 25;
 pub fn _clean_channel_ids(value: &Value) -> Vec<i64> {
     let mut result: Vec<i64> = vec![];
     if (value.is_array()) {
-        for item in {
-            let __v = (value);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
-            if (item.is_boolean()) || !(item.is_i64() || item.is_u64()) {
+        for item in value.as_array().unwrap().clone() {
+            if (item.is_boolean()) || !(item.is_boolean() || item.is_i64() || item.is_u64()) {
                 continue;
             }
-            if !result.contains(&((item).as_i64().unwrap())) {
-                result.push((item.clone()).as_i64().unwrap());
+            if !result.contains(
+                &({
+                    let __v = &(item);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                }),
+            ) {
+                result.push({
+                    let __v = &(item);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                });
             }
             if ((result).len() as i64) >= MAX_BLOCKED_CHANNELS {
                 break;

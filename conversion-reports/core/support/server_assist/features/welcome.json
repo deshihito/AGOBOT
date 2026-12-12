@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/welcome.py",
  "from": "python",
  "to": "rust",
- "total": 1013,
- "full": 936,
+ "total": 1014,
+ "full": 938,
  "partial": 30,
  "unsupported": [
   {
@@ -173,12 +173,6 @@
    "node": "Call",
    "rule": "py-pil",
    "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
-  },
-  {
-   "src": "core/support/server_assist/features/welcome.py:232:7",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/support/server_assist/features/welcome.py:235:37",

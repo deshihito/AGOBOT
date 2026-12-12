@@ -983,25 +983,69 @@ pub fn supports_images(provider: String, model: String, metadata: Option<Value>)
             model_id == *candidate || model_id.starts_with(&format!("{}{}", *candidate, "-"))
         });
     }
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !((metadata).as_ref().map_or(false, |__v| (__v.is_object()))) {
         return false;
     }
-    let mut chat = metadata.get("chat_capabilities")
-        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
-    let mut upstream = metadata.get("upstream_metadata")
-        || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+    let mut chat = {
+        let __v = (match &(metadata) {
+            Some(__xlate_dict) => __get(&__xlate_dict, "chat_capabilities"),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        })
+        .clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
+    let mut upstream = {
+        let __v = (match &(metadata) {
+            Some(__xlate_dict) => __get(&__xlate_dict, "upstream_metadata"),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        })
+        .clone();
+        if __truthy(&(__v)) {
+            (__v).clone()
+        } else {
+            serde_json::Value::Object(vec![].into_iter().collect())
+        }
+    };
     let mut modality_values = (
-        metadata.get("input_modalities"),
-        metadata.get("modalities"),
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            chat.get("input_modalities")
-        } else {
-            ()
+        match &(metadata) {
+            Some(__xlate_dict) => __get(&__xlate_dict, "input_modalities"),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
         },
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-            upstream.get("input_modalities")
+        match &(metadata) {
+            Some(__xlate_dict) => __get(&__xlate_dict, "modalities"),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        },
+        if (chat.is_object()) {
+            Some((__get(&chat, "input_modalities")).clone())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
+        },
+        if (upstream.is_object()) {
+            Some((__get(&upstream, "input_modalities")).clone())
+        } else {
+            {
+                let _ = (());
+                None
+            }
         },
     );
     modality_values.into_iter().any(|values| {

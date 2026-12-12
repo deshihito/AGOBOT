@@ -81,6 +81,12 @@
    "reason": "os.environ values are modelled as UTF-8 strings"
   },
   {
+   "src": "core/game/trpg/store.py:35:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "core/game/trpg/store.py:39:12",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
@@ -91,6 +97,18 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/game/trpg/store.py:47:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/game/trpg/store.py:49:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "core/game/trpg/store.py:52:12",

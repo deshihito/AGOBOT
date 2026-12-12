@@ -161,14 +161,24 @@ pub fn __py_main(spec_path: String) -> i64 {
             .clone(),
     );
     {
-        match std::fs::create_dir_all(
-            &log_path
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf(),
-        ) {
+        let __r = if true {
+            std::fs::create_dir_all(
+                &log_path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        } else {
+            std::fs::create_dir(
+                &log_path
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };
@@ -249,7 +259,11 @@ pub fn __py_main(spec_path: String) -> i64 {
                         .clone(),
                     profile,
                 );
-                std::fs::write(&result_path, &serde_json::to_string(&result).unwrap()).unwrap();
+                {
+                    let __s = &serde_json::to_string(&result).unwrap();
+                    std::fs::write(&result_path, __s).unwrap();
+                    __s.chars().count() as i64
+                };
                 return Some(if result.get("status") == "completed" {
                     0
                 } else {
@@ -272,9 +286,8 @@ pub fn __py_main(spec_path: String) -> i64 {
                             || -> Option<i64> {
                                 let exc: String = __exc.msg.clone();
                                 _log(format!("worker failed: {}: {}", "str".to_string(), exc));
-                                std::fs::write(
-                                    &result_path,
-                                    &serde_json::to_string(&serde_json::Value::Object(
+                                {
+                                    let __s = &serde_json::to_string(&serde_json::Value::Object(
                                         vec![
                                             (
                                                 ("status").to_string(),
@@ -291,9 +304,10 @@ pub fn __py_main(spec_path: String) -> i64 {
                                         .into_iter()
                                         .collect(),
                                     ))
-                                    .unwrap(),
-                                )
-                                .unwrap();
+                                    .unwrap();
+                                    std::fs::write(&result_path, __s).unwrap();
+                                    __s.chars().count() as i64
+                                };
                                 return Some(1);
                                 None
                             },

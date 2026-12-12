@@ -111,6 +111,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_game_hub_round5.py:45:14",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_game_hub_round5.py:46:8",
    "node": "For",
    "rule": "py-for-iter",

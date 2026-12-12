@@ -1486,15 +1486,26 @@ impl GameRecordsStore {
         self._last_flush = __xlate_monotonic();
         drop(__lock_0);
         {
-            match std::fs::create_dir_all(
-                &self
-                    ._path
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            ) {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &self
+                        ._path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &self
+                        ._path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
@@ -1509,7 +1520,11 @@ impl GameRecordsStore {
             )
             .trim_start_matches('.'),
         );
-        std::fs::write(&tmp, &serde_json::to_string(&payload).unwrap()).unwrap();
+        {
+            let __s = &serde_json::to_string(&payload).unwrap();
+            std::fs::write(&tmp, __s).unwrap();
+            __s.chars().count() as i64
+        };
         std::fs::rename(&tmp, &self._path).unwrap();
     }
     pub fn _maybe_flush(&self) {

@@ -2,9 +2,9 @@
  "source": "tests/test_v2_embed_guard.py",
  "from": "python",
  "to": "rust",
- "total": 165,
+ "total": 164,
  "full": 134,
- "partial": 18,
+ "partial": 19,
  "unsupported": [
   {
    "src": "tests/test_v2_embed_guard.py:17:0",
@@ -65,18 +65,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:67:33",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_v2_embed_guard.py:67:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "tests/test_v2_embed_guard.py:68:37",
@@ -163,6 +151,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `_violations` inferred as `Vec<String>`"
+  },
+  {
+   "src": "tests/test_v2_embed_guard.py:67:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_v2_embed_guard.py:74:8",

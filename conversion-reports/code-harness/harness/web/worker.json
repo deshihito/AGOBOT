@@ -99,10 +99,34 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "code-harness/harness/web/worker.py:26:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:29:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "code-harness/harness/web/worker.py:32:8",
    "node": "With",
    "rule": "py-with-open",
    "reason": "with open(..., 'a') lowered to std::fs file handle"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:46:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "code-harness/harness/web/worker.py:50:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "code-harness/harness/web/worker.py:18:0",

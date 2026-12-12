@@ -2,9 +2,9 @@
  "source": "core/support/legacy.py",
  "from": "python",
  "to": "rust",
- "total": 129,
- "full": 107,
- "partial": 8,
+ "total": 114,
+ "full": 92,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/support/legacy.py:18:0",
@@ -23,36 +23,6 @@
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.ensure_future()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "core/support/legacy.py:54:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/legacy.py:59:50",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/legacy.py:63:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/legacy.py:63:78",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/support/legacy.py:67:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/legacy.py:75:4",

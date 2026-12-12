@@ -22,6 +22,9 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -2329,13 +2332,75 @@ impl RestoreWiringTest {
             ]
             .into_iter()
         } {
-            for cog_name in RestoreWiringTest::__classvar_game_cogs()
-                .lock()
-                .unwrap()
-                .clone()
-                .get(game_id, vec![])
-            {
-                // UNIMPLEMENTED: subTest parameter type cannot be proven (tests/test_restore_wiring.py:118:16)
+            for cog_name in {
+                let __v = (match &(RestoreWiringTest::__classvar_game_cogs()
+                    .lock()
+                    .unwrap()
+                    .clone())
+                {
+                    Some(__xlate_dict) => __get_or(
+                        &__xlate_dict,
+                        game_id,
+                        serde_json::to_value(&(vec![])).unwrap(),
+                    ),
+                    None => __xlate_raise(
+                        "AttributeError",
+                        "'NoneType' object has no attribute 'get'".to_string(),
+                    ),
+                });
+                let mut __items: Vec<Value> = Vec::new();
+                if let Some(__o) = __v.as_object() {
+                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                } else if let Some(__a) = __v.as_array() {
+                    __items = __a.clone();
+                } else if let Some(__s) = __v.as_str() {
+                    __items = __s
+                        .chars()
+                        .map(|__c| Value::String(__c.to_string()))
+                        .collect();
+                }
+                __items.into_iter()
+            } {
+                let __ut_label_9 = vec![
+                    format!(
+                        "game_id={}",
+                        __xlate_py_repr(&__XlatePyVal::Str((game_id).to_string()))
+                    ),
+                    format!(
+                        "cog={}",
+                        __xlate_py_repr(&__xlate_py_from_json(&(cog_name)))
+                    ),
+                ]
+                .join(", ");
+                let __ut_res_8 = __xlate_catch(|| {
+                    __xlate_assert_in(
+                        __xlate_py_from_json(&(cog_name)),
+                        match &(RestoreWiringTest::__classvar_dispatch()
+                            .lock()
+                            .unwrap()
+                            .clone())
+                        {
+                            Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                            None => __XlatePyVal::Null,
+                        },
+                        self.__base.long_message,
+                        Some(format!(
+                            "{}",
+                            format!(
+                                "{}（{}）が main.py の復旧ディスパッチにありません",
+                                __str_of(&cog_name),
+                                game_id
+                            )
+                        )),
+                    );
+                });
+                if let Err((__kind, __msg)) = __ut_res_8 {
+                    if __kind == "AssertionError" {
+                        self.__base.sub_failures.push((__ut_label_9, __kind, __msg));
+                    } else {
+                        __xlate_raise(&__kind, __msg);
+                    }
+                }
             }
         }
     }

@@ -522,7 +522,10 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<Value>> {
-                    parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    parsed = serde_json::from_str::<serde_json::Value>(
+                        &raw.as_str().unwrap().to_string(),
+                    )
+                    .unwrap();
                     None
                 },
             ));
@@ -639,7 +642,9 @@ pub fn build_state_lines(
                 let __t = ((30, 80, 160, 300));
                 vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
             }
-            .filter(|t| ((xp.is_i64() || xp.is_u64()) || xp.is_f64()) && xp >= **t)
+            .filter(|t| {
+                ((xp.is_boolean() || xp.is_i64() || xp.is_u64()) || xp.is_f64()) && xp >= **t
+            })
             .count() as i64;
         }
     }
@@ -662,7 +667,9 @@ pub fn build_state_lines(
     let mut top: Vec<(String, i64)> = vec![];
     if (items.is_object()) {
         for (item_id, count) in items.as_object().unwrap().iter() {
-            if ((count.is_i64() || count.is_u64()) || count.is_f64()) && count > 0 {
+            if ((count.is_boolean() || count.is_i64() || count.is_u64()) || count.is_f64())
+                && count > 0
+            {
                 total += (count as i64);
                 top.push((format!("{}", item_id), (count as i64)));
             }

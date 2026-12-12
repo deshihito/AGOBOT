@@ -12,11 +12,6 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
-fn __str_of(v: &serde_json::Value) -> String {
-    v.as_str()
-        .map(|s| s.to_string())
-        .unwrap_or_else(|| v.to_string())
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2425,15 +2420,31 @@ impl AssistFeatureView {
 pub fn channel_label(channel_id: &Value) -> String {
     if __truthy(
         &({
-            let __v = (channel_id.is_i64() || channel_id.is_u64()).clone();
+            let __v =
+                (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64()).clone();
             if __v {
-                (channel_id).clone()
+                ({
+                    let __v = &(channel_id);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                })
+                .clone()
             } else {
                 serde_json::to_value(&(__v)).unwrap()
             }
         }),
     ) {
-        format!("<#{}>", __str_of(&channel_id))
+        format!("<#{}>", {
+            let __v = &(channel_id);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        })
     } else {
         "未設定".to_string()
     }

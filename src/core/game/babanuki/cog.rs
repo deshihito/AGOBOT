@@ -13,6 +13,31 @@
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __pymod(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
@@ -1473,7 +1498,15 @@ impl BabanukiGame {
                 &order,
                 __pymod(self.turn_index + k, ((order).len() as i64)) as i64,
             );
-            if self.hands.get(uid) {
+            if __truthy(
+                &(match &(self.hands) {
+                    Some(__xlate_dict) => __get(&__xlate_dict, uid),
+                    None => __xlate_raise(
+                        "AttributeError",
+                        "'NoneType' object has no attribute 'get'".to_string(),
+                    ),
+                }),
+            ) {
                 return Some(uid);
             }
         }
@@ -1506,7 +1539,16 @@ impl BabanukiGame {
             }
             __items.into_iter()
         } {
-            if !(self.hands.get(uid)) && !self.finished.contains(&(uid)) {
+            if !(__truthy(
+                &(match &(self.hands) {
+                    Some(__xlate_dict) => __get(&__xlate_dict, uid),
+                    None => __xlate_raise(
+                        "AttributeError",
+                        "'NoneType' object has no attribute 'get'".to_string(),
+                    ),
+                }),
+            )) && !self.finished.contains(&(uid))
+            {
                 self.finished.push(uid.clone());
             }
         }
@@ -1598,7 +1640,14 @@ impl Babanuki {
                 format!(
                     "{}: {}枚",
                     g.name(uid),
-                    ((g.hands.get(uid, vec![])).len() as i64)
+                    __len(&match &(g.hands) {
+                        Some(__xlate_dict) =>
+                            __get_or(&__xlate_dict, uid, serde_json::to_value(&(vec![])).unwrap()),
+                        None => __xlate_raise(
+                            "AttributeError",
+                            "'NoneType' object has no attribute 'get'".to_string()
+                        ),
+                    })
                 ),
                 if g.finished.contains(&(uid)) {
                     "（上がり）"

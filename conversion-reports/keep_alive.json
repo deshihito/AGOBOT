@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 676,
  "full": 556,
- "partial": 54,
+ "partial": 56,
  "unsupported": [
   {
    "src": "keep_alive.py:6:0",
@@ -217,22 +217,10 @@
    "reason": "method `start` has no rule"
   },
   {
-   "src": "keep_alive.py:310:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
    "src": "keep_alive.py:310:40",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `poll` has no rule"
-  },
-  {
-   "src": "keep_alive.py:313:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
   },
   {
    "src": "keep_alive.py:314:15",
@@ -595,6 +583,12 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging % args modelled with format!"
+  },
+  {
+   "src": "keep_alive.py:336:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
   },
   {
    "src": "keep_alive.py:539:12",

@@ -2,9 +2,9 @@
  "source": "core/support/server_analytics/store.py",
  "from": "python",
  "to": "rust",
- "total": 334,
- "full": 291,
- "partial": 37,
+ "total": 331,
+ "full": 290,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/support/server_analytics/store.py:81:0",
@@ -169,18 +169,6 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:190:28",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "core/support/server_analytics/store.py:190:28",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "core/support/server_analytics/store.py:200:4",

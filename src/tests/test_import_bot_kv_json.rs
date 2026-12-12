@@ -2586,9 +2586,8 @@ impl ImportBotKVTest {
         self.temp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
         self.snapshot = std::path::PathBuf::from(self.temp.name()).join("bot_kv.json");
-        std::fs::write(
-            &self.snapshot,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![
                     (
                         ("guild_settings").to_string(),
@@ -2664,9 +2663,10 @@ impl ImportBotKVTest {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&self.snapshot, __s).unwrap();
+            __s.chars().count() as i64
+        };
     }
     pub fn test_snapshot_parses_namespaces_and_pending_journal(&mut self) {
         let (mut normal, mut pending) =

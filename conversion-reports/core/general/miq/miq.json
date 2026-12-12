@@ -669,6 +669,12 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/miq/miq.py:1028:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "core/general/miq/miq.py:1030:4",
    "node": "With",
    "rule": "py-with-open",

@@ -4165,9 +4165,8 @@ pub fn render_welcome_card(
     }
     todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     let mut sub = format!("{} へようこそ！", guild_shown);
-    if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") && member_count >= 0
-    {
-        sub.push_str(&format!(" • メンバー {}人", member_count));
+    if (member_count).is_some() && member_count.unwrap() >= 0 {
+        sub.push_str(&format!(" • メンバー {}人", member_count.unwrap()));
     }
     let mut sub_font = _card_font(px(30.0));
     while sub_font.size > px(20.0) && todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)") > right - TX {
@@ -4214,9 +4213,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("welcome_channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "welcome_channel_id").is_i64()
-                        || __get(&raw, "welcome_channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "welcome_channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "welcome_channel_id")).clone()
                     } else {
                         {
@@ -4230,9 +4230,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("goodbye_channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "goodbye_channel_id").is_i64()
-                        || __get(&raw, "goodbye_channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "goodbye_channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "goodbye_channel_id")).clone()
                     } else {
                         {
@@ -4377,10 +4378,10 @@ pub fn build_embed(member: &Value, guild: &Value, template: String, kind: String
             .unwrap_or(serde_json::to_value(&("サーバー")).unwrap()),
         label
     );
-    if {
+    if ({
         let _ = &count;
         false
-    } && count >= 0
+    }) && count >= 0
     {
         footer.push_str(&format!(" • {}人", count));
     }

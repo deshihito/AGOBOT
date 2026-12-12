@@ -231,6 +231,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_usage_stats.py:85:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_usage_stats.py:93:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -249,6 +255,18 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_usage_stats.py:100:40",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_usage_stats.py:110:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_usage_stats.py:114:8",
    "node": "Import",
    "rule": "py-import-stdlib",
@@ -265,6 +283,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_usage_stats.py:118:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_usage_stats.py:127:51",

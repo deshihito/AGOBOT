@@ -6050,7 +6050,16 @@ impl Wordle {
                 ),
                 (
                     ("message_id").to_string(),
-                    serde_json::to_value(&(getattr(g.message, "id", ()))).unwrap(),
+                    serde_json::to_value(
+                        &({
+                            let __xlate_default = serde_json::to_value(&(())).unwrap();
+                            (g.message)
+                                .as_ref()
+                                .and_then(|__v| __v.get("id").cloned())
+                                .unwrap_or(__xlate_default)
+                        }),
+                    )
+                    .unwrap(),
                 ),
                 (
                     ("started_at").to_string(),
@@ -6175,7 +6184,9 @@ impl Wordle {
         }
         g.guesses = guesses;
         let mut started_at = __get(&state, "started_at");
-        if ((started_at.is_i64() || started_at.is_u64()) || started_at.is_f64()) {
+        if ((started_at.is_boolean() || started_at.is_i64() || started_at.is_u64())
+            || started_at.is_f64())
+        {
             g.started_at = (started_at as f64);
         }
         let mut message_id = __get(&state, "message_id");

@@ -2,9 +2,9 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 662,
- "full": 602,
- "partial": 22,
+ "total": 659,
+ "full": 599,
+ "partial": 23,
  "unsupported": [
   {
    "src": "core/game/wordle/cog.py:22:0",
@@ -143,12 +143,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "return type of `submit_guess` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "core/game/wordle/cog.py:268:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/wordle/cog.py:273:4",

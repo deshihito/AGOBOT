@@ -2,8 +2,8 @@
  "source": "tests/test_api_server.py",
  "from": "python",
  "to": "rust",
- "total": 212,
- "full": 150,
+ "total": 213,
+ "full": 152,
  "partial": 9,
  "unsupported": [
   {
@@ -119,12 +119,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `stop` has no rule"
-  },
-  {
-   "src": "tests/test_api_server.py:84:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_api_server.py:85:8",

@@ -2,34 +2,28 @@
  "source_repo": "deshihito/BOT",
  "source_commit": "efb87c49a7e8104b4c106eed17e13b64e018d1b0",
  "engine_repo": "deshihito/code-xlate",
- "engine_commit": "8426955d978f5a69bb21d490ba8c31975a87d01d",
+ "engine_commit": "200e8acdfb278d717496a457b15efb2193ec13c2",
  "engine": "xlate 4.5.0 (Rust core, convert-project)",
  "files_total": 922,
- "total_nodes": 263419,
- "full": 233412,
- "partial": 14187,
- "converted_nodes": 247599,
- "unsupported": 15820,
- "node_coverage_percent": 93.99,
+ "total_nodes": 263423,
+ "full": 233525,
+ "partial": 14219,
+ "converted_nodes": 247744,
+ "unsupported": 15679,
+ "node_coverage_percent": 94.05,
  "dependencies": [
   "regex = \"1\"",
   "serde_json = { version = \"1.0\", features = [\"preserve_order\"] }",
   "unicode-normalization = \"0.1\"",
   "zip = { version = \"2\", default-features = false, features = [\"deflate\"] }"
  ],
- "rustfmt_ok": 924,
- "rustfmt_fail": 5,
- "rustfmt_failures": [
-  "src/core/general/ai/cog.rs",
-  "src/core/general/ai/mod.rs",
-  "src/core/general/mod.rs",
-  "src/core/mod.rs",
-  "src/lib.rs"
- ],
+ "rustfmt_ok": 929,
+ "rustfmt_fail": 0,
+ "rustfmt_failures": [],
  "unsupported_by_node": [
   [
    "Call",
-   5927
+   5876
   ],
   [
    "Function",
@@ -37,11 +31,11 @@
   ],
   [
    "Import",
-   2477
+   2475
   ],
   [
    "MethodCall",
-   2319
+   2236
   ],
   [
    "Class",
@@ -49,11 +43,11 @@
   ],
   [
    "Try",
-   285
+   284
   ],
   [
    "With",
-   284
+   283
   ],
   [
    "Assign",
@@ -61,7 +55,7 @@
   ],
   [
    "Slice",
-   103
+   100
   ],
   [
    "JoinedStr",
@@ -171,7 +165,7 @@
   ],
   [
    "keyword arguments are not supported",
-   441
+   430
   ],
   [
    "import `discord` has no Rust mapping",
@@ -186,16 +180,16 @@
    269
   ],
   [
-   "method `get` has no rule",
-   250
-  ],
-  [
    "`with` context manager is unsupported",
    240
   ],
   [
+   "method `get` has no rule",
+   223
+  ],
+  [
    "isinstance target/class is not statically known",
-   208
+   183
   ],
   [
    "unittest.mock is unsupported (mock patching requires indirection the converter does not model)",
@@ -203,7 +197,7 @@
   ],
   [
    "unknown function `getattr` (no rule; not defined in this module)",
-   138
+   128
   ],
   [
    "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)",
@@ -219,7 +213,7 @@
   ],
   [
    "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported",
-   103
+   100
   ],
   [
    "function `callback` has unannotated parameter(s): interaction",
@@ -264,10 +258,6 @@
   [
    "project import `core.vc.voice_session` has unresolved symbol(s): get_manager",
    60
-  ],
-  [
-   "method `strip` has no rule",
-   55
   ],
   [
    "import `discord.opus` has no Rust mapping",
@@ -324,15 +314,19 @@
   [
    "addCleanup callable form is unsupported",
    41
+  ],
+  [
+   "method `callback` has no rule",
+   41
   ]
  ],
  "worst_files": [
   {
    "file": "core/general/miq/miq_styles.py",
-   "total": 2769,
-   "full": 2515,
+   "total": 2770,
+   "full": 2521,
    "partial": 45,
-   "unsupported": 209
+   "unsupported": 204
   },
   {
    "file": "tests/test_miq_formats.py",
@@ -370,17 +364,17 @@
    "unsupported": 136
   },
   {
-   "file": "tests/test_luna_ai.py",
-   "total": 3628,
-   "full": 3368,
-   "partial": 135,
-   "unsupported": 125
-  },
-  {
    "file": "tests/test_command_catalog.py",
    "total": 1378,
    "full": 1173,
    "partial": 81,
+   "unsupported": 124
+  },
+  {
+   "file": "tests/test_luna_ai.py",
+   "total": 3629,
+   "full": 3370,
+   "partial": 135,
    "unsupported": 124
   },
   {
@@ -476,10 +470,10 @@
   },
   {
    "file": "core/game/shogi/cog.py",
-   "total": 664,
-   "full": 570,
-   "partial": 27,
-   "unsupported": 67
+   "total": 661,
+   "full": 567,
+   "partial": 28,
+   "unsupported": 66
   },
   {
    "file": "core/general/web_search.py",
@@ -490,16 +484,9 @@
   },
   {
    "file": "core/support/quest.py",
-   "total": 925,
-   "full": 832,
+   "total": 923,
+   "full": 830,
    "partial": 27,
-   "unsupported": 66
-  },
-  {
-   "file": "keep_alive.py",
-   "total": 676,
-   "full": 556,
-   "partial": 54,
    "unsupported": 66
   },
   {
@@ -515,6 +502,13 @@
    "full": 565,
    "partial": 63,
    "unsupported": 65
+  },
+  {
+   "file": "keep_alive.py",
+   "total": 676,
+   "full": 556,
+   "partial": 56,
+   "unsupported": 64
   },
   {
    "file": "tests/test_panel_recovery.py",

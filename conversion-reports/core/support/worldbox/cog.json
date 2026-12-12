@@ -2,9 +2,9 @@
  "source": "core/support/worldbox/cog.py",
  "from": "python",
  "to": "rust",
- "total": 178,
- "full": 164,
- "partial": 3,
+ "total": 176,
+ "full": 162,
+ "partial": 4,
  "unsupported": [
   {
    "src": "core/support/worldbox/cog.py:19:0",
@@ -41,12 +41,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/support/worldbox/cog.py:52:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/worldbox/cog.py:55:8",

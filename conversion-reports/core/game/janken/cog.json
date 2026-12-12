@@ -231,6 +231,12 @@
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
   },
   {
+   "src": "core/game/janken/cog.py:87:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "core/game/janken/cog.py:89:16",
    "node": "For",
    "rule": "py-for-iter",
@@ -247,6 +253,18 @@
    "node": "MethodCall",
    "rule": "py-stdlib-logging",
    "reason": "logging exc_info traceback is not reproduced"
+  },
+  {
+   "src": "core/game/janken/cog.py:107:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/game/janken/cog.py:109:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "core/game/janken/cog.py:112:12",

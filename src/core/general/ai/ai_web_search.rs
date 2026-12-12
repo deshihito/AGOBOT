@@ -258,30 +258,21 @@ pub async fn answer_with_web_search(
     fn message_content(message: &Value) -> String {
         let mut content = __get(&message, "content");
         if (content.is_array()) {
-            return ({
-                let __v = (content);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .filter(|part| {
-                (part.is_object())
-                    && std::collections::HashSet::from([
-                        "text".to_string(),
-                        "output_text".to_string(),
-                    ])
-                    .contains(&__get(&part, "type"))
-            })
-            .map(|part| format!("{}", __get_str(&part, "text", ""))))
+            return (content
+                .as_array()
+                .unwrap()
+                .clone()
+                .iter()
+                .cloned()
+                .filter(|part| {
+                    (part.is_object())
+                        && std::collections::HashSet::from([
+                            "text".to_string(),
+                            "output_text".to_string(),
+                        ])
+                        .contains(&__get(&part, "type"))
+                })
+                .map(|part| format!("{}", __get_str(&part, "text", ""))))
             .collect::<Vec<_>>()
             .join("\n")
             .trim()

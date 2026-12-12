@@ -6,7 +6,7 @@ use std::collections::HashSet;
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `collections.abc` has no Rust mapping (core/support/api_retry.py:5:0)
+// import collections.abc (mapped)
 
 // UNIMPLEMENTED: import `typing` has runtime use (TypeVar) and is not erased (core/support/api_retry.py:6:0)
 

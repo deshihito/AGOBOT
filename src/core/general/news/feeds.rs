@@ -19,6 +19,16 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
+fn __truthy(v: &serde_json::Value) -> bool {
+    match v {
+        serde_json::Value::Null => false,
+        serde_json::Value::Bool(b) => *b,
+        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        serde_json::Value::String(s) => !s.is_empty(),
+        serde_json::Value::Array(a) => !a.is_empty(),
+        serde_json::Value::Object(o) => !o.is_empty(),
+    }
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -1039,7 +1049,7 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
             None
         }
     };
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !((articles).as_ref().map_or(false, |__v| (__v.is_array()))) {
         return vec![];
     }
     let mut items: Vec<NewsItem> = vec![];
@@ -1050,16 +1060,30 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
             .map(|__x| __str_of(&(__x)))
             .collect::<HashSet<String>>()
     };
-    for entry in articles.into_iter() {
-        if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    for entry in articles.as_ref().unwrap().as_array().unwrap().clone() {
+        if !(entry.is_object()) {
             continue;
         }
-        let mut title = format!("{}", entry.get("title") || !("").is_empty())
-            .trim()
-            .to_string();
-        let mut link = format!("{}", entry.get("url") || !("").is_empty())
-            .trim()
-            .to_string();
+        let mut title = __str_of(&{
+            let __v = (__get(&entry, "title")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
+        let mut link = __str_of(&{
+            let __v = (__get(&entry, "url")).clone();
+            if __truthy(&(__v)) {
+                (__v).clone()
+            } else {
+                serde_json::Value::String(("").to_string())
+            }
+        })
+        .trim()
+        .to_string();
         if !(!(title).is_empty()) || !(!(link).is_empty()) || seen_links.contains(&link) {
             continue;
         }
@@ -1070,7 +1094,14 @@ pub fn parse_doc(text: String, topic_key: String, limit: i64) -> Vec<NewsItem> {
             topic_key,
             title,
             link,
-            _parse_seendate(format!("{}", entry.get("seendate") || !("").is_empty())),
+            _parse_seendate(__str_of(&{
+                let __v = (__get(&entry, "seendate")).clone();
+                if __truthy(&(__v)) {
+                    (__v).clone()
+                } else {
+                    serde_json::Value::String(("").to_string())
+                }
+            })),
         ));
         if ((items).len() as i64) >= limit {
             break;

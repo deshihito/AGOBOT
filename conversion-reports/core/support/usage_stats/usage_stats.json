@@ -165,6 +165,18 @@
    "reason": "naive now() modelled in UTC"
   },
   {
+   "src": "core/support/usage_stats/usage_stats.py:149:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/support/usage_stats/usage_stats.py:151:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "core/support/usage_stats/usage_stats.py:161:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",

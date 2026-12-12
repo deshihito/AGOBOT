@@ -1191,6 +1191,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_miq_formats.py:900:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_miq_formats.py:927:34",
    "node": "Call",
    "rule": "py-builtin-tuple",

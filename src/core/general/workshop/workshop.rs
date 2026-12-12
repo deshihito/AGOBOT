@@ -1285,8 +1285,33 @@ pub fn _clean_state(raw: &Value) -> Value {
                 .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "lifespan_cycles")))
                 .clone() as i64);
                 let mut raw_left = __get(&machine, "cycles_left");
-                if (raw_left.is_i64() || raw_left.is_u64()) && !(raw_left.is_boolean()) {
-                    let mut cycles_left = std::cmp::min(std::cmp::max(raw_left, 0), lifespan);
+                if (raw_left.is_boolean() || raw_left.is_i64() || raw_left.is_u64())
+                    && !({
+                        let _ = &{
+                            let __v = &(raw_left);
+                            if let Some(__b) = __v.as_bool() {
+                                __b as i64
+                            } else {
+                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                            }
+                        };
+                        false
+                    })
+                {
+                    let mut cycles_left = std::cmp::min(
+                        std::cmp::max(
+                            {
+                                let __v = &(raw_left);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            },
+                            0,
+                        ),
+                        lifespan,
+                    );
                 } else {
                     let mut cycles_left = lifespan;
                 }
@@ -1294,7 +1319,11 @@ pub fn _clean_state(raw: &Value) -> Value {
                     machines.push(serde_json::Value::Object(
                         vec![
                             (("tier").to_string(), (tier).clone()),
-                            (("anchor").to_string(), (anchor).clone()),
+                            (
+                                ("anchor").to_string(),
+                                serde_json::to_value(&(anchor.as_str().unwrap().to_string()))
+                                    .unwrap(),
+                            ),
                             (
                                 ("cycles_left").to_string(),
                                 serde_json::to_value(&(cycles_left)).unwrap(),
@@ -1336,16 +1365,30 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (__get(&job, "a"), __get(&job, "b"), __get(&job, "ready_at"));
             if (a.is_string())
                 && (b.is_string())
-                && ITEM_DEFS.get(&a).is_some()
-                && ITEM_DEFS.get(&b).is_some()
+                && ITEM_DEFS.get(&a.as_str().unwrap().to_string()).is_some()
+                && ITEM_DEFS.get(&b.as_str().unwrap().to_string()).is_some()
                 && (ready_at.is_string())
-                && crate::core::general::workshop::craft::find_recipe(a, b).is_some()
+                && crate::core::general::workshop::craft::find_recipe(
+                    a.as_str().unwrap().to_string(),
+                    b.as_str().unwrap().to_string(),
+                )
+                .is_some()
             {
                 commissions.push(serde_json::Value::Object(
                     vec![
-                        (("a").to_string(), (a).clone()),
-                        (("b").to_string(), (b).clone()),
-                        (("ready_at").to_string(), (ready_at).clone()),
+                        (
+                            ("a").to_string(),
+                            serde_json::to_value(&(a.as_str().unwrap().to_string())).unwrap(),
+                        ),
+                        (
+                            ("b").to_string(),
+                            serde_json::to_value(&(b.as_str().unwrap().to_string())).unwrap(),
+                        ),
+                        (
+                            ("ready_at").to_string(),
+                            serde_json::to_value(&(ready_at.as_str().unwrap().to_string()))
+                                .unwrap(),
+                        ),
                     ]
                     .into_iter()
                     .collect(),
@@ -1371,11 +1414,37 @@ pub fn _clean_state(raw: &Value) -> Value {
         if (streak_raw.is_object()) {
             let mut days = __get(&streak_raw, "days");
             let mut last = __get(&streak_raw, "last");
-            if (days.is_i64() || days.is_u64()) && days > 0 && (last.is_string()) {
+            if (days.is_boolean() || days.is_i64() || days.is_u64())
+                && {
+                    let __v = &(days);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                } > 0
+                && (last.is_string())
+            {
                 streak = serde_json::Value::Object(
                     vec![
-                        (("days").to_string(), (days).clone()),
-                        (("last").to_string(), (last).clone()),
+                        (
+                            ("days").to_string(),
+                            serde_json::to_value(
+                                &({
+                                    let __v = &(days);
+                                    if let Some(__b) = __v.as_bool() {
+                                        __b as i64
+                                    } else {
+                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                    }
+                                }),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("last").to_string(),
+                            serde_json::to_value(&(last.as_str().unwrap().to_string())).unwrap(),
+                        ),
                     ]
                     .into_iter()
                     .collect(),

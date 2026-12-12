@@ -549,10 +549,12 @@ pub fn partner_creatives_from_records(
         }
         let mut text = __get(&record, "text");
         let mut url = __get(&record, "url");
-        if !(text.is_string()) || !(text.strip()) {
+        if !(text.is_string())
+            || !(!(text.as_str().unwrap().to_string().trim().to_string()).is_empty())
+        {
             continue;
         }
-        if !(url.is_string()) || !(url.startswith("https://")) {
+        if !(url.is_string()) || !(url.as_str().unwrap().to_string().starts_with(&"https://")) {
             continue;
         }
         let mut name = __get(&record, "guild_name");
@@ -561,18 +563,18 @@ pub fn partner_creatives_from_records(
                 &({
                     let __v = (name.is_string()).clone();
                     if __v {
-                        (name).clone()
+                        (name.as_str().unwrap().to_string()).clone()
                     } else {
                         serde_json::to_value(&(__v)).unwrap()
                     }
                 }),
             ) {
-                __str_of(&name)
+                format!("{}", name.as_str().unwrap().to_string())
             } else {
                 "パートナー".to_string()
             },
-            text,
-            url,
+            text.as_str().unwrap().to_string(),
+            url.as_str().unwrap().to_string(),
         ));
     }
     result

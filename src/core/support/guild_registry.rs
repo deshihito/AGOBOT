@@ -778,10 +778,10 @@ pub fn _structure(guild: &Value) -> Value {
         if !({
             let _ = &channel_id;
             false
-        }) || {
+        }) || ({
             let _ = &channel_id;
             false
-        } {
+        }) {
             continue;
         }
         let mut ctype = {
@@ -888,10 +888,10 @@ pub fn _structure(guild: &Value) -> Value {
         if !({
             let _ = &role_id;
             false
-        }) || {
+        }) || ({
             let _ = &role_id;
             false
-        } {
+        }) {
             continue;
         }
         roles.push(serde_json::Value::Object(
@@ -982,10 +982,10 @@ pub fn _structure(guild: &Value) -> Value {
         if !({
             let _ = &member_id;
             false
-        }) || {
+        }) || ({
             let _ = &member_id;
             false
-        } {
+        }) {
             continue;
         }
         bots.push(serde_json::Value::Object(
@@ -1052,10 +1052,10 @@ pub fn _structure(guild: &Value) -> Value {
         ()
     };
     let mut bot_info = ();
-    if {
+    if ({
         let _ = &me_id;
         false
-    } && !({
+    }) && !({
         let _ = &me_id;
         false
     }) {
@@ -1235,10 +1235,10 @@ impl GuildRegistry {
             if !({
                 let _ = &guild_id;
                 false
-            }) || {
+            }) || ({
                 let _ = &guild_id;
                 false
-            } {
+            }) {
                 continue;
             }
             {

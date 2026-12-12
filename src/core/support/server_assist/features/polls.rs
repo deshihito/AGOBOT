@@ -26,19 +26,26 @@ fn __str_of(v: &serde_json::Value) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
 }
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
     }
     a / b
+}
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
 }
 #[derive(Debug, Clone)]
 struct __XlateExc {
@@ -2768,9 +2775,30 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
+                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                        && !({
+                            let _ = &{
+                                let __v = &(channel_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            };
+                            false
+                        })
                     {
-                        (channel_id).clone()
+                        serde_json::to_value(
+                            &({
+                                let __v = &(channel_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap()
                     } else {
                         {
                             let _ = (());
@@ -2805,21 +2833,13 @@ pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
     for index in 0..count {
         let mut users: Value = vec![];
         if (raw.is_array())
-            && index < __len(&raw)
-            && ((raw)
-                .get((index) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone()
-                .is_array())
+            && index < ((raw.as_array().unwrap().clone()).len() as i64)
+            && ({
+                let __v = &(__xlate_index(&raw.as_array().unwrap().clone(), index as i64));
+                (__v.is_array())
+            })
         {
-            users = (raw)
-                .get((index) as usize)
-                .unwrap_or_else(|| {
-                    __xlate_raise("IndexError", "list index out of range".to_string())
-                })
-                .clone();
+            users = __xlate_index(&raw.as_array().unwrap().clone(), index as i64);
         }
         votes.push(
             {
@@ -2837,7 +2857,7 @@ pub fn _normalized_votes(entry: &Value, count: i64) -> Vec<Vec<i64>> {
                 }
                 __items.into_iter()
             }
-            .filter(|user| (user.is_i64() || user.is_u64()))
+            .filter(|user| (user.is_boolean() || user.is_i64() || user.is_u64()))
             .map(|user| (user as i64))
             .collect::<Vec<_>>(),
         );
@@ -3165,9 +3185,23 @@ impl PollVoteSelect {
                 false,
             )];
         }
-        let mut multiple = entry.is_some()
-            && __truthy(&(__get(&entry.clone().unwrap(), "multiple")))
-            && ((options).len() as i64) > 1;
+        let mut multiple = __truthy(
+            &({
+                let __v = (entry.is_some()).clone();
+                if __v {
+                    {
+                        let __v = (__get(&entry.clone().unwrap(), "multiple")).clone();
+                        if __truthy(&(__v)) {
+                            serde_json::to_value(&(((options).len() as i64) > 1)).unwrap()
+                        } else {
+                            (__v).clone()
+                        }
+                    }
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        );
         __this.__base = {
             let __ui_5 = Some(
                 if entry.is_some() {

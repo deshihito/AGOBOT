@@ -2,33 +2,15 @@
  "source": "scripts/sync_locales.py",
  "from": "python",
  "to": "rust",
- "total": 452,
- "full": 385,
- "partial": 53,
+ "total": 450,
+ "full": 386,
+ "partial": 57,
  "unsupported": [
   {
    "src": "scripts/sync_locales.py:29:4",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `replace` has unannotated parameter(s): match"
-  },
-  {
-   "src": "scripts/sync_locales.py:43:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:45:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:45:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:52:4",
@@ -41,30 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:53:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_suffix` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:54:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/sync_locales.py:54:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
-  },
-  {
-   "src": "scripts/sync_locales.py:55:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
   },
   {
    "src": "scripts/sync_locales.py:79:0",
@@ -177,6 +135,12 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "scripts/sync_locales.py:45:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "scripts/sync_locales.py:48:11",
    "node": "DictComp",
    "rule": "py-dictcomp",
@@ -187,6 +151,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict items lowered to Vec (insertion order not preserved)"
+  },
+  {
+   "src": "scripts/sync_locales.py:54:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "scripts/sync_locales.py:62:14",

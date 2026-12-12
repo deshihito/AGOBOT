@@ -2,22 +2,10 @@
  "source": "core/game/lottery.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 294,
+ "total": 316,
+ "full": 298,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "core/game/lottery.py:80:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/lottery.py:80:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
-  },
   {
    "src": "core/game/lottery.py:159:0",
    "node": "Class",

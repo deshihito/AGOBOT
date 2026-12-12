@@ -3786,7 +3786,11 @@ impl AtomicSaveTest {
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
         let mut target = std::path::PathBuf::from(tmp).join("global_channels.json");
-        std::fs::write(&target, &"{壊れたJSON").unwrap();
+        {
+            let __s = &"{壊れたJSON";
+            std::fs::write(&target, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut cog = object.__new__(GlobalChatCog);
         cog.save_file = target.to_string_lossy().into_owned();
         cog.active_channels = cog.load_channels();

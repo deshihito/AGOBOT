@@ -2751,7 +2751,9 @@ pub async fn _find_owned(guild_id: i64, owner_id: i64) -> Option<Value> {
 pub fn settings(guild_id: i64) -> Value {
     let mut raw = get_settings(guild_id, KEY.to_string());
     let mut template = __get(&raw, "name_template");
-    if !(template.is_string()) || !(template.strip()) {
+    if !(template.is_string())
+        || !(!(template.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         template = DEFAULT_TEMPLATE;
     }
     let mut limit: i64 = 0i64;
@@ -2818,9 +2820,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("join_channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "join_channel_id").is_i64()
-                        || __get(&raw, "join_channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "join_channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "join_channel_id")).clone()
                     } else {
                         {

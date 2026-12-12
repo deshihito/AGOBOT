@@ -2,9 +2,9 @@
  "source": "code-harness/harness/prepass.py",
  "from": "python",
  "to": "rust",
- "total": 415,
- "full": 373,
- "partial": 24,
+ "total": 427,
+ "full": 388,
+ "partial": 29,
  "unsupported": [
   {
    "src": "code-harness/harness/prepass.py:27:4",
@@ -49,58 +49,10 @@
    "reason": "method `relative_to` has no rule"
   },
   {
-   "src": "code-harness/harness/prepass.py:48:33",
+   "src": "code-harness/harness/prepass.py:57:11",
    "node": "MethodCall",
    "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:49:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:49:40",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:56:4",
-   "node": "Try",
-   "rule": "py-try-var-escape",
-   "reason": "variable(s) assigned inside `try`/`except` (data) escape into enclosing scope"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:62:18",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:66:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `count` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:66:37",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `endswith` has no rule"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:117:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "code-harness/harness/prepass.py:117:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
+   "reason": "method `stat` has no rule"
   },
   {
    "src": "code-harness/harness/prepass.py:138:12",
@@ -157,6 +109,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:48:33",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
    "src": "code-harness/harness/prepass.py:73:12",
@@ -223,6 +181,12 @@
    "node": "Call",
    "rule": "py-builtin-set",
    "reason": "set lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "code-harness/harness/prepass.py:117:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "code-harness/harness/prepass.py:119:12",

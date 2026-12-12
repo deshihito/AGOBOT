@@ -3442,24 +3442,18 @@ pub fn _users(entry: &Value, field: String) -> Vec<i64> {
     if !(raw.is_array()) {
         return vec![];
     }
-    {
-        let __v = (raw);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    }
-    .filter(|user| (user.is_i64() || user.is_u64()))
-    .map(|user| (user as i64))
-    .collect::<Vec<_>>()
+    raw.as_array()
+        .unwrap()
+        .clone()
+        .iter()
+        .filter(|user| {
+            ({
+                let __v = &(**user);
+                (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+            })
+        })
+        .map(|user| (*user as i64))
+        .collect::<Vec<_>>()
 }
 
 pub fn _status_label(entry: &Value) -> String {

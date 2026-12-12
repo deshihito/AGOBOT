@@ -613,15 +613,26 @@ impl Store {
         };
         __this.db_path = std::path::PathBuf::from(db_path);
         {
-            match std::fs::create_dir_all(
-                &__this
-                    .db_path
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            ) {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &__this
+                        .db_path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &__this
+                        .db_path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };

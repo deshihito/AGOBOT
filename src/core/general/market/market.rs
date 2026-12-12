@@ -236,28 +236,6 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
-fn __xlate_slice_value(
-    __v: &serde_json::Value,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> serde_json::Value {
-    match __v {
-        serde_json::Value::Array(__a) => serde_json::Value::Array(
-            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
-                .into_iter()
-                .map(|__i| __a[__i].clone())
-                .collect(),
-        ),
-        serde_json::Value::String(__s) => {
-            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
-        }
-        _ => __xlate_raise(
-            "TypeError",
-            "value is not subscriptable with a slice".to_string(),
-        ),
-    }
-}
 struct __XlateMt19937 {
     mt: [u32; 624],
     index: usize,
@@ -1625,9 +1603,10 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
-        if ((__get(&raw, &key).is_i64() || __get(&raw, &key).is_u64())
-            || __get(&raw, &key).is_f64())
-        {
+        if ({
+            let __v = &(__get(&raw, &key));
+            ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64())
+        }) {
             state[key] = serde_json::to_value(
                 &((raw)
                     .get(key.as_str())
@@ -1641,9 +1620,10 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         let __t = (("pool_aga".to_string(), "burned_aga".to_string()));
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
-        if ((__get(&raw, &key).is_i64() || __get(&raw, &key).is_u64())
-            || __get(&raw, &key).is_f64())
-        {
+        if ({
+            let __v = &(__get(&raw, &key));
+            ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64())
+        }) {
             state[key] = serde_json::to_value(
                 &((raw)
                     .get(key.as_str())
@@ -1653,9 +1633,10 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
             .unwrap();
         }
     }
-    if ((__get(&raw, "pool_token").is_i64() || __get(&raw, "pool_token").is_u64())
-        || __get(&raw, "pool_token").is_f64())
-    {
+    if ({
+        let __v = &(__get(&raw, "pool_token"));
+        ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64())
+    }) {
         state["pool_token"] = serde_json::to_value(
             &((raw)
                 .get("pool_token")
@@ -1673,7 +1654,10 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
         ));
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
-        if (__get(&raw, &key).is_string()) {
+        if ({
+            let __v = &(__get(&raw, &key));
+            (__v.is_string())
+        }) {
             state[key] = serde_json::to_value(
                 &((raw)
                     .get(key.as_str())
@@ -1683,7 +1667,10 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
             .unwrap();
         }
     }
-    if (__get(&raw, "halt_until").is_string()) {
+    if ({
+        let __v = &(__get(&raw, "halt_until"));
+        (__v.is_string())
+    }) {
         state["halt_until"] = serde_json::to_value(
             &((raw)
                 .get("halt_until")
@@ -1704,7 +1691,9 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
                 .iter()
                 .filter_map(|__comp_item| {
                     let (k, v) = __comp_item.clone();
-                    if ((v.is_i64() || v.is_u64()) || v.is_f64()) && (v as f64) > 0.0 {
+                    if ((v.is_boolean() || v.is_i64() || v.is_u64()) || v.is_f64())
+                        && (v as f64) > 0.0
+                    {
                         Some((format!("{}", k), (v as f64)))
                     } else {
                         None
@@ -1717,24 +1706,17 @@ pub fn _clean_state(raw: &Value, now: __XlateDatetime) -> Value {
     let mut history = __get(&raw, "history");
     if (history.is_array()) {
         let mut cleaned: Vec<Value> = Vec::new();
-        for entry in {
-            let __v = (__xlate_slice_value(&history, Some(-HISTORY_KEEP as i64), None, None));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
+        for entry in __xlate_slice_vec(
+            &history.as_array().unwrap().clone(),
+            Some(-HISTORY_KEEP as i64),
+            None,
+            None,
+        ) {
             if (entry.is_object())
-                && ((__get(&entry, "rate").is_i64() || __get(&entry, "rate").is_u64())
-                    || __get(&entry, "rate").is_f64())
+                && ({
+                    let __v = &(__get(&entry, "rate"));
+                    ((__v.is_boolean() || __v.is_i64() || __v.is_u64()) || __v.is_f64())
+                })
             {
                 cleaned.push(serde_json::Value::Object(
                     vec![

@@ -351,13 +351,15 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
         .get("guild")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if guild.is_some() && {
-        let _ = &{
-            let _ = &guild;
-            ()
-        };
-        false
-    } {
+    if guild.is_some()
+        && ({
+            let _ = &{
+                let _ = &guild;
+                ()
+            };
+            false
+        })
+    {
         return guild.id;
     }
     let mut parent = sender
@@ -369,10 +371,10 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
             let _ = &parent;
             ()
         };
-        if {
+        if ({
             let _ = &value;
             false
-        } {
+        }) {
             return {
                 let _ = (value);
                 None
@@ -384,10 +386,10 @@ pub fn guild_id_for_sender(sender: &Value) -> Option<i64> {
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     {
-        let _ = (if {
+        let _ = (if ({
             let _ = &value;
             false
-        } {
+        }) {
             {
                 let _ = (value);
                 None
@@ -408,10 +410,10 @@ pub fn _translate_embed(embed: &Value, locale: String) {
         vec![__t.0.clone(), __t.1.clone()].into_iter()
     } {
         let mut value = getattr(embed, attribute, ());
-        if {
+        if ({
             let _ = &value;
             false
-        } {
+        }) {
             setattr(embed, attribute, translate_text(value, locale));
         }
     }
@@ -419,26 +421,30 @@ pub fn _translate_embed(embed: &Value, locale: String) {
         .get("footer")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if footer.is_some() && {
-        let _ = &{
-            let _ = &footer;
-            ()
-        };
-        false
-    } {
+    if footer.is_some()
+        && ({
+            let _ = &{
+                let _ = &footer;
+                ()
+            };
+            false
+        })
+    {
         embed.set_footer();
     }
     let mut author = embed
         .get("author")
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
-    if author.is_some() && {
-        let _ = &{
-            let _ = &author;
-            ()
-        };
-        false
-    } {
+    if author.is_some()
+        && ({
+            let _ = &{
+                let _ = &author;
+                ()
+            };
+            false
+        })
+    {
         embed.set_author();
     }
     for (index, field) in embed
@@ -463,7 +469,11 @@ pub fn _translate_view(view: &Value, locale: String) {
     };
     fn visit(item: &Value) {
         if item.is_none()
-            || todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+            || (item.is_string()
+                || false
+                || (item.is_boolean() || item.is_i64() || item.is_u64())
+                || item.is_f64()
+                || item.is_boolean())
             || visited.contains(&id(item))
         {
             return;
@@ -489,10 +499,10 @@ pub fn _translate_view(view: &Value, locale: String) {
             .into_iter()
         } {
             let mut value = getattr(item, attribute, ());
-            if {
+            if ({
                 let _ = &value;
                 false
-            } {
+            }) {
                 {
                     __xlate_install_exc_hook();
                     let mut __try_ret_1: Option<()> = None;

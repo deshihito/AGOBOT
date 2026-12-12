@@ -162,25 +162,55 @@ impl Responder {
         __this
     }
     pub fn guild(&mut self) {
-        getattr(self.source, "guild", ())
+        {
+            let __xlate_default = serde_json::to_value(&(())).unwrap();
+            (self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("guild").cloned())
+                .unwrap_or(__xlate_default)
+        }
     }
     pub fn guild_id(&mut self) -> Option<i64> {
         let mut guild = self.guild();
         if guild.is_some() {
             guild.id
         } else {
-            getattr(self.source, "guild_id", ())
+            {
+                let __xlate_default = serde_json::to_value(&(())).unwrap();
+                (self.source)
+                    .as_ref()
+                    .and_then(|__v| __v.get("guild_id").cloned())
+                    .unwrap_or(__xlate_default)
+            }
         }
     }
     pub fn user(&mut self) {
         if self.is_interaction {
-            getattr(self.source, "user", ())
+            {
+                let __xlate_default = serde_json::to_value(&(())).unwrap();
+                (self.source)
+                    .as_ref()
+                    .and_then(|__v| __v.get("user").cloned())
+                    .unwrap_or(__xlate_default)
+            }
         } else {
-            getattr(self.source, "author", ())
+            {
+                let __xlate_default = serde_json::to_value(&(())).unwrap();
+                (self.source)
+                    .as_ref()
+                    .and_then(|__v| __v.get("author").cloned())
+                    .unwrap_or(__xlate_default)
+            }
         }
     }
     pub fn channel(&mut self) {
-        getattr(self.source, "channel", ())
+        {
+            let __xlate_default = serde_json::to_value(&(())).unwrap();
+            (self.source)
+                .as_ref()
+                .and_then(|__v| __v.get("channel").cloned())
+                .unwrap_or(__xlate_default)
+        }
     }
     pub fn voice_client(&mut self) {
         let mut guild = self.guild();

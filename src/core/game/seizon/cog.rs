@@ -1784,10 +1784,10 @@ pub fn _is_gateway_html_error(exc: Exception) -> bool {
         return true;
     }
     let mut details = getattr(exc, "details", ());
-    if {
+    if ({
         let _ = &details;
         false
-    } && details.lower().contains(&"<html")
+    }) && details.lower().contains(&"<html")
     {
         return true;
     }
@@ -1825,7 +1825,20 @@ pub fn _parse_ts(value: String) -> __XlateDatetime {
     if dt.tzinfo {
         dt
     } else {
-        dt.replace_tzinfo(Some(__XlateTimezone::utc()))
+        {
+            let __obj = dt;
+            let __xlate_kw_tzinfo = Some(__XlateTimezone::utc());
+            __XlateDatetime::new(
+                __obj.date.year,
+                __obj.date.month,
+                __obj.date.day,
+                __obj.hour,
+                __obj.minute,
+                __obj.second,
+                __obj.microsecond,
+                __xlate_kw_tzinfo,
+            )
+        }
     }
 }
 

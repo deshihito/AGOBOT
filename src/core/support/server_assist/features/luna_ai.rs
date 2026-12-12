@@ -5100,12 +5100,13 @@ pub fn _normalize_custom(raw: &Value) -> Option<Value> {
     if {
         let __v = (persona_id.is_string()).clone();
         if __v {
-            __data__PERSONA_ID_RE().match_(&persona_id)
+            __data__PERSONA_ID_RE().match_(&persona_id.as_str().unwrap().to_string())
         } else {
             __v
         }
     } {
-        cleaned.as_mut().unwrap()["id"] = serde_json::to_value(&(persona_id.clone())).unwrap();
+        cleaned.as_mut().unwrap()["id"] =
+            serde_json::to_value(&(persona_id.as_str().unwrap().to_string().clone())).unwrap();
     }
     Some(cleaned.clone().unwrap())
 }
@@ -5134,7 +5135,16 @@ pub fn persona_key(custom: &Value) -> String {
 pub fn with_persona_id(cleaned: &Value, existing_custom: &Value) -> Value {
     let mut result = serde_json::to_value(&(cleaned)).unwrap_or(serde_json::Value::Null);
     let mut existing = _normalize_custom(existing_custom);
-    if existing.is_some() && __truthy(&(__get(&existing.clone().unwrap(), "id"))) {
+    if __truthy(
+        &({
+            let __v = (existing.is_some()).clone();
+            if __v {
+                (__get(&existing.clone().unwrap(), "id")).clone()
+            } else {
+                serde_json::to_value(&(__v)).unwrap()
+            }
+        }),
+    ) {
         // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:583:8)
     } else if !(result.get("id")) {
         // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/luna_ai.py:585:8)
@@ -5222,7 +5232,11 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
             let __v = (raw_channel.is_none()).clone();
             if __v {
                 {
-                    let __v = (__get(&raw, "channel_ids").is_array()).clone();
+                    let __v = ({
+                        let __v = &(__get(&raw, "channel_ids"));
+                        (__v.is_array())
+                    })
+                    .clone();
                     if __v {
                         (raw)
                             .get("channel_ids")
@@ -5745,10 +5759,10 @@ pub fn message_to_turn(message: &Value) -> Option<Value> {
         let _ = &author;
         ()
     };
-    let mut author_id = if {
+    let mut author_id = if ({
         let _ = &raw_id;
         false
-    } && !({
+    }) && !({
         let _ = &raw_id;
         false
     }) {
@@ -5824,9 +5838,25 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
                 let __v = (name).clone();
                 if !(__v).is_empty() {
                     {
-                        let __v = (author_id.is_i64() || author_id.is_u64()).clone();
+                        let __v =
+                            (author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())
+                                .clone();
                         if __v {
-                            serde_json::to_value(&(!(author_id.is_boolean()))).unwrap()
+                            serde_json::to_value(
+                                &(!({
+                                    let _ = &{
+                                        let __v = &(author_id);
+                                        if let Some(__b) = __v.as_bool() {
+                                            __b as i64
+                                        } else {
+                                            __v.as_i64()
+                                                .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                        }
+                                    };
+                                    false
+                                })),
+                            )
+                            .unwrap()
                         } else {
                             serde_json::to_value(&(__v)).unwrap()
                         }
@@ -5847,7 +5877,14 @@ pub fn _dup_speaker_names(turns: Vec<Value>) -> HashSet<String> {
                             .collect::<HashSet<i64>>()
                     })
                     .clone()
-                    .insert(author_id);
+                    .insert({
+                        let __v = &(author_id);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    });
             };
         }
     }
@@ -5918,13 +5955,35 @@ pub fn format_turn_lines(turns: &Value, luna_name: String) -> String {
         let mut author_id = __get(&turn, "author_id");
         if !(__truthy(&(__get(&turn, "is_luna"))))
             && dup_names.contains(&name)
-            && (author_id.is_i64() || author_id.is_u64())
-            && !(author_id.is_boolean())
+            && (author_id.is_boolean() || author_id.is_i64() || author_id.is_u64())
+            && !({
+                let _ = &{
+                    let __v = &(author_id);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
+                false
+            })
         {
             name = format!(
                 "{}#{}",
                 name,
-                __xlate_slice_str(&__str_of(&author_id), Some(-4 as i64), None, None)
+                __xlate_slice_str(
+                    &format!("{}", {
+                        let __v = &(author_id);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    }),
+                    Some(-4 as i64),
+                    None,
+                    None
+                )
             );
         }
         let mut content = __str_of(&{
@@ -6087,7 +6146,7 @@ pub fn prune_keep_from_id(recent_ids_desc: &Value) -> Option<i64> {
         __items.into_iter()
     }
     .filter(|value| {
-        ((value.is_i64() || value.is_u64()) || value.is_f64())
+        ((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
             || (!__str_of(&value).is_empty()
                 && __str_of(&value).chars().all(|__c| __c.is_numeric()))
     })
@@ -6222,8 +6281,30 @@ pub fn _append_turn_sync(client: &Value, channel_id: i64, guild_id: i64, turn: &
                 (
                     ("author_id").to_string(),
                     serde_json::to_value(
-                        &(if (raw_id.is_i64() || raw_id.is_u64()) && !(raw_id.is_boolean()) {
-                            (raw_id).clone()
+                        &(if (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64())
+                            && !({
+                                let _ = &{
+                                    let __v = &(raw_id);
+                                    if let Some(__b) = __v.as_bool() {
+                                        __b as i64
+                                    } else {
+                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                    }
+                                };
+                                false
+                            })
+                        {
+                            serde_json::to_value(
+                                &({
+                                    let __v = &(raw_id);
+                                    if let Some(__b) = __v.as_bool() {
+                                        __b as i64
+                                    } else {
+                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                    }
+                                }),
+                            )
+                            .unwrap()
                         } else {
                             {
                                 let _ = (());

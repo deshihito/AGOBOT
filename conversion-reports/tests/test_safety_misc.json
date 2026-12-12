@@ -783,6 +783,12 @@
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
+   "src": "tests/test_safety_misc.py:77:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_safety_misc.py:85:23",
    "node": "DictLit",
    "rule": "py-dict",
@@ -807,6 +813,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_safety_misc.py:107:27",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_safety_misc.py:114:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -825,6 +837,12 @@
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
   },
   {
+   "src": "tests/test_safety_misc.py:121:31",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_safety_misc.py:127:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -837,10 +855,28 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_safety_misc.py:129:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tests/test_safety_misc.py:137:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_safety_misc.py:147:14",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_safety_misc.py:164:17",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_safety_misc.py:173:0",

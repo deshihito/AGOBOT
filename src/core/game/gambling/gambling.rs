@@ -61,14 +61,6 @@ fn __str_of(v: &serde_json::Value) -> String {
         .map(|s| s.to_string())
         .unwrap_or_else(|| v.to_string())
 }
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1081,8 +1073,26 @@ pub fn _clean_user(raw: &Value) -> Value {
         vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
     } {
         let mut value = __get(&raw, &key);
-        if (value.is_i64() || value.is_u64()) && value > 0 {
-            user[key] = serde_json::to_value(&(value)).unwrap();
+        if (value.is_boolean() || value.is_i64() || value.is_u64()) && {
+            let __v = &(value);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        } > 0
+        {
+            user[key] = serde_json::to_value(
+                &({
+                    let __v = &(value);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                }),
+            )
+            .unwrap();
         }
     }
     let mut mode = __get(&raw, "internal_mode");
@@ -1100,9 +1110,16 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
     if kind.as_str() == Some("slot") {
         let mut remaining = __get(&raw, "remaining");
         let mut total = __get(&raw, "total");
-        if (remaining.is_i64() || remaining.is_u64())
-            && remaining > 0
-            && (total.is_i64() || total.is_u64())
+        if (remaining.is_boolean() || remaining.is_i64() || remaining.is_u64())
+            && {
+                let __v = &(remaining);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
+            && (total.is_boolean() || total.is_i64() || total.is_u64())
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -1110,8 +1127,34 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                         ("kind").to_string(),
                         serde_json::to_value(&("slot")).unwrap(),
                     ),
-                    (("remaining").to_string(), (remaining).clone()),
-                    (("total").to_string(), (total).clone()),
+                    (
+                        ("remaining").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = &(remaining);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
+                    (
+                        ("total").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = &(total);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
                 ]
                 .into_iter()
                 .collect(),
@@ -1123,12 +1166,27 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
         let mut bet = __get(&raw, "bet");
         let mut multiplier = __get(&raw, "multiplier");
         let mut streak = __get(&raw, "streak");
-        if (bet.is_i64() || bet.is_u64())
-            && bet > 0
-            && ((multiplier.is_i64() || multiplier.is_u64()) || multiplier.is_f64())
+        if (bet.is_boolean() || bet.is_i64() || bet.is_u64())
+            && {
+                let __v = &(bet);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
+            && ((multiplier.is_boolean() || multiplier.is_i64() || multiplier.is_u64())
+                || multiplier.is_f64())
             && multiplier >= 1.0
-            && (streak.is_i64() || streak.is_u64())
-            && streak >= 0
+            && (streak.is_boolean() || streak.is_i64() || streak.is_u64())
+            && {
+                let __v = &(streak);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } >= 0
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -1136,12 +1194,38 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                         ("kind").to_string(),
                         serde_json::to_value(&("double")).unwrap(),
                     ),
-                    (("bet").to_string(), (bet).clone()),
+                    (
+                        ("bet").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = &(bet);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
                     (
                         ("multiplier").to_string(),
                         serde_json::to_value(&(multiplier as f64)).unwrap(),
                     ),
-                    (("streak").to_string(), (streak).clone()),
+                    (
+                        ("streak").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = &(streak);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
                 ]
                 .into_iter()
                 .collect(),
@@ -1153,44 +1237,31 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
         let mut bet = __get(&raw, "bet");
         let mut player = __get(&raw, "player");
         let mut dealer = __get(&raw, "dealer");
-        if (bet.is_i64() || bet.is_u64())
-            && bet > 0
+        if (bet.is_boolean() || bet.is_i64() || bet.is_u64())
+            && {
+                let __v = &(bet);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
             && (player.is_array())
-            && __len(&player) >= 2
-            && {
-                let __v = (player);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .all(|c| (*c.is_i64() || *c.is_u64()))
+            && ((player.as_array().unwrap().clone()).len() as i64) >= 2
+            && player.as_array().unwrap().clone().iter().all(|c| {
+                ({
+                    let __v = &(*c);
+                    (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                })
+            })
             && (dealer.is_array())
-            && __len(&dealer) >= 2
-            && {
-                let __v = (dealer);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .all(|c| (*c.is_i64() || *c.is_u64()))
+            && ((dealer.as_array().unwrap().clone()).len() as i64) >= 2
+            && dealer.as_array().unwrap().clone().iter().all(|c| {
+                ({
+                    let __v = &(*c);
+                    (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                })
+            })
         {
             return Some(serde_json::Value::Object(
                 vec![
@@ -1198,50 +1269,43 @@ pub fn _clean_session(raw: &Value) -> Option<Value> {
                         ("kind").to_string(),
                         serde_json::to_value(&("blackjack")).unwrap(),
                     ),
-                    (("bet").to_string(), (bet).clone()),
+                    (
+                        ("bet").to_string(),
+                        serde_json::to_value(
+                            &({
+                                let __v = &(bet);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap(),
+                    ),
                     (
                         ("player").to_string(),
                         serde_json::to_value(
-                            &({
-                                let __v = (player);
-                                let mut __items: Vec<Value> = Vec::new();
-                                if let Some(__o) = __v.as_object() {
-                                    __items =
-                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                                } else if let Some(__a) = __v.as_array() {
-                                    __items = __a.clone();
-                                } else if let Some(__s) = __v.as_str() {
-                                    __items = __s
-                                        .chars()
-                                        .map(|__c| Value::String(__c.to_string()))
-                                        .collect();
-                                }
-                                __items.into_iter()
-                            }
-                            .collect::<Vec<_>>()),
+                            &(player
+                                .as_array()
+                                .unwrap()
+                                .clone()
+                                .iter()
+                                .cloned()
+                                .collect::<Vec<_>>()),
                         )
                         .unwrap(),
                     ),
                     (
                         ("dealer").to_string(),
                         serde_json::to_value(
-                            &({
-                                let __v = (dealer);
-                                let mut __items: Vec<Value> = Vec::new();
-                                if let Some(__o) = __v.as_object() {
-                                    __items =
-                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                                } else if let Some(__a) = __v.as_array() {
-                                    __items = __a.clone();
-                                } else if let Some(__s) = __v.as_str() {
-                                    __items = __s
-                                        .chars()
-                                        .map(|__c| Value::String(__c.to_string()))
-                                        .collect();
-                                }
-                                __items.into_iter()
-                            }
-                            .collect::<Vec<_>>()),
+                            &(dealer
+                                .as_array()
+                                .unwrap()
+                                .clone()
+                                .iter()
+                                .cloned()
+                                .collect::<Vec<_>>()),
                         )
                         .unwrap(),
                     ),
@@ -1265,10 +1329,18 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     let mut creator = __get(&raw, "creator");
     if !(__truthy(
         &({
-            let __v = (bet.is_i64() || bet.is_u64()).clone();
+            let __v = (bet.is_boolean() || bet.is_i64() || bet.is_u64()).clone();
             if __v {
                 {
-                    let __v = (bet > 0).clone();
+                    let __v = ({
+                        let __v = &(bet);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    } > 0)
+                        .clone();
                     if __v {
                         (creator).clone()
                     } else {
@@ -1287,40 +1359,22 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     let mut hands: HashMap<String, Vec<i64>> = HashMap::new();
     if (hands_raw.is_object()) {
         for (uid, cards) in hands_raw.as_object().unwrap().iter() {
-            if (cards.is_array()) && {
-                let __v = (cards);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .all(|c| (*c.is_i64() || *c.is_u64()))
+            if (cards.is_array())
+                && cards.as_array().unwrap().clone().iter().all(|c| {
+                    ({
+                        let __v = &(*c);
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    })
+                })
             {
                 hands.insert(format!("{}", uid), {
-                    let __src: Vec<Value> = ({
-                        let __v = (cards);
-                        let mut __items: Vec<Value> = Vec::new();
-                        if let Some(__o) = __v.as_object() {
-                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                        } else if let Some(__a) = __v.as_array() {
-                            __items = __a.clone();
-                        } else if let Some(__s) = __v.as_str() {
-                            __items = __s
-                                .chars()
-                                .map(|__c| Value::String(__c.to_string()))
-                                .collect();
-                        }
-                        __items.into_iter()
-                    }
-                    .collect::<Vec<_>>());
+                    let __src: Vec<Value> = (cards
+                        .as_array()
+                        .unwrap()
+                        .clone()
+                        .iter()
+                        .cloned()
+                        .collect::<Vec<_>>());
                     __src
                         .into_iter()
                         .map(|__x| (__x).as_i64().unwrap())
@@ -1331,23 +1385,13 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
     }
     let mut stood_raw = __get(&raw, "stood");
     let mut stood = if (stood_raw.is_array()) {
-        {
-            let __v = (stood_raw);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .map(|u| __str_of(&u))
-        .collect::<Vec<_>>()
+        stood_raw
+            .as_array()
+            .unwrap()
+            .clone()
+            .iter()
+            .map(|u| __str_of(&*u))
+            .collect::<Vec<_>>()
     } else {
         vec![]
     };
@@ -1356,7 +1400,17 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
         vec![
             (
                 ("bet").to_string(),
-                serde_json::to_value(&(bet as i64)).unwrap(),
+                serde_json::to_value(
+                    &({
+                        let __v = &(bet);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    } as i64),
+                )
+                .unwrap(),
             ),
             (
                 ("creator").to_string(),
@@ -1398,7 +1452,9 @@ pub fn _clean_duel(raw: &Value) -> Option<Value> {
             (
                 ("created_at").to_string(),
                 serde_json::to_value(
-                    &(if ((created.is_i64() || created.is_u64()) || created.is_f64()) {
+                    &(if ((created.is_boolean() || created.is_i64() || created.is_u64())
+                        || created.is_f64())
+                    {
                         serde_json::to_value(&(created as f64)).unwrap()
                     } else {
                         serde_json::to_value(&(0.0)).unwrap()

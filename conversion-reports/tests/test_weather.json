@@ -183,6 +183,12 @@
    "reason": "return type of `load_fixture` inferred as `Value`"
   },
   {
+   "src": "tests/test_weather.py:29:22",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_weather.py:46:8",
    "node": "For",
    "rule": "py-for-iter",

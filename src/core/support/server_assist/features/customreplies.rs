@@ -42,6 +42,21 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -3837,7 +3852,7 @@ pub fn _normalize(raw: &Value) -> Option<Value> {
     })
     .trim()
     .to_string();
-    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("trigger").to_string(), serde_json::to_value(&(__xlate_slice_str(&trigger, None, Some(100 as i64), None))).unwrap()), (("response").to_string(), serde_json::to_value(&(__xlate_slice_str(&response, None, Some(1500 as i64), None))).unwrap()), (("role_id").to_string(), serde_json::to_value(&(if ((role_id.is_i64() || role_id.is_u64())) && !((role_id.is_boolean())) { (role_id).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("match").to_string(), serde_json::to_value(&(if __get(&raw, "match").as_str() == Some("contains") { serde_json::Value::String(("contains").to_string()) } else { serde_json::Value::String(("exact").to_string()) })).unwrap()), (("reaction").to_string(), serde_json::to_value(&({ let __v = (__xlate_slice_str(&reaction, None, Some(32 as i64), None)).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("trigger").to_string(), serde_json::to_value(&(__xlate_slice_str(&trigger, None, Some(100 as i64), None))).unwrap()), (("response").to_string(), serde_json::to_value(&(__xlate_slice_str(&response, None, Some(1500 as i64), None))).unwrap()), (("role_id").to_string(), serde_json::to_value(&(if ((role_id.is_boolean() || role_id.is_i64() || role_id.is_u64())) && !(({ let _ = &{ let __v = &(role_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) { serde_json::to_value(&({ let __v = &(role_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("match").to_string(), serde_json::to_value(&(if __get(&raw, "match").as_str() == Some("contains") { serde_json::Value::String(("contains").to_string()) } else { serde_json::Value::String(("exact").to_string()) })).unwrap()), (("reaction").to_string(), serde_json::to_value(&({ let __v = (__xlate_slice_str(&reaction, None, Some(32 as i64), None)).clone(); if !(__v).is_empty() { Some(__v) } else { { let _ = (()); None } } })).unwrap())].into_iter().collect()))
 }
 
 pub fn _trigger_key(value: String) -> String {
@@ -3933,10 +3948,30 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("min_role_id").to_string(),
                 serde_json::to_value(
-                    &(if (min_role_id.is_i64() || min_role_id.is_u64())
-                        && !(min_role_id.is_boolean())
+                    &(if (min_role_id.is_boolean() || min_role_id.is_i64() || min_role_id.is_u64())
+                        && !({
+                            let _ = &{
+                                let __v = &(min_role_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            };
+                            false
+                        })
                     {
-                        (min_role_id).clone()
+                        serde_json::to_value(
+                            &({
+                                let __v = &(min_role_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap()
                     } else {
                         {
                             let _ = (());
@@ -4074,7 +4109,7 @@ pub fn _has_min_role(author: &Value, min_role_id: i64) -> bool {
 }
 
 pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
-    if !(role_id.is_i64() || role_id.is_u64()) {
+    if !(role_id.is_boolean() || role_id.is_i64() || role_id.is_u64()) {
         return;
     }
     if { let __v = (author.get("roles").cloned().unwrap_or(serde_json::to_value(&(vec![])).unwrap())).clone(); if !(__v).is_empty() { __v } else { vec![] } }.iter().any(|role| { let _ = &*role; () } == role_id) {
@@ -4088,7 +4123,14 @@ pub async fn _grant_role(guild: &Value, author: &Value, role_id: &Value) {
         let _ = &get_role;
         false
     } {
-        get_role(role_id)
+        get_role({
+            let __v = &(role_id);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        })
     } else {
         ()
     };

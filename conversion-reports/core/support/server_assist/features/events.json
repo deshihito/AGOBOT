@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/events.py",
  "from": "python",
  "to": "rust",
- "total": 722,
- "full": 620,
+ "total": 721,
+ "full": 619,
  "partial": 66,
  "unsupported": [
   {

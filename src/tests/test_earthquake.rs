@@ -5503,7 +5503,22 @@ impl PlanPostsTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.now = __XlateDatetime::now(Some(__data_JST())).replace();
+        self.now = {
+            let __obj = __XlateDatetime::now(Some(__data_JST()));
+            let __xlate_kw_microsecond = 0;
+            __XlateDatetime::new(
+                __obj.date.year,
+                __obj.date.month,
+                __obj.date.day,
+                __obj.hour,
+                __obj.minute,
+                __obj.second,
+                __xlate_kw_microsecond,
+                __obj
+                    .offset_min
+                    .map(|__o| __XlateTimezone { offset_min: __o }),
+            )
+        };
         self.occurred = Some(
             serde_json::to_value(
                 &((self.now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 3, 0, 0))),

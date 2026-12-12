@@ -909,6 +909,12 @@
    "reason": "return type of `site_command_keys` inferred as `HashSet<String>`"
   },
   {
+   "src": "tests/test_command_catalog.py:153:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_command_catalog.py:154:15",
    "node": "SetComp",
    "rule": "py-setcomp",
@@ -961,6 +967,18 @@
    "node": "SetComp",
    "rule": "py-setcomp",
    "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "tests/test_command_catalog.py:184:51",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tests/test_command_catalog.py:184:51",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_command_catalog.py:189:14",
@@ -1033,6 +1051,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_command_catalog.py:269:19",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_command_catalog.py:290:12",

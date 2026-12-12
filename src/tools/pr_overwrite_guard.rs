@@ -4158,7 +4158,13 @@ pub fn __py_main() -> i64 {
             } {
                 continue;
             }
-            if head_lines.get(stripped, 0) > 0 {
+            if (head_lines)
+                .iter()
+                .find(|(__k, _)| __k == &stripped)
+                .map(|(_, __v)| __v.clone())
+                .unwrap_or(0)
+                > 0
+            {
                 (head_lines)
                     .iter()
                     .find(|(__ck, _)| __ck.as_str() == (stripped).as_str())

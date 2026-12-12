@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 604,
- "full": 554,
+ "full": 555,
  "partial": 35,
  "unsupported": [
   {
@@ -77,12 +77,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "tools/pr_overwrite_guard.py:200:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tools/pr_overwrite_guard.py:203:19",

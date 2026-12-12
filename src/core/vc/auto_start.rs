@@ -397,7 +397,10 @@ pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value 
     let mut settings: Value = serde_json::Value::Object(vec![].into_iter().collect());
     for (key, _label, _session_feature) in __data_AUTO_START_FEATURES() {
         settings[key] = serde_json::to_value(
-            &(if (__get(&raw, &key).is_boolean()) {
+            &(if ({
+                let __v = &(__get(&raw, &key));
+                (__v.is_boolean())
+            }) {
                 (__get(&raw, &key)).clone()
             } else {
                 serde_json::to_value(&(false)).unwrap()
@@ -407,10 +410,15 @@ pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value 
     }
     let mut room = __get(&raw, "global_room");
     settings["global_room"] = serde_json::to_value(
-        &(if (room.is_string()) && room.strip() {
-            room.strip()
+        &(if (room.is_string())
+            && !(room.as_str().unwrap().to_string().trim().to_string()).is_empty()
+        {
+            Some(room.as_str().unwrap().to_string().trim().to_string())
         } else {
-            ()
+            {
+                let _ = (());
+                None
+            }
         }),
     )
     .unwrap();
@@ -420,13 +428,13 @@ pub fn get_vc_auto_start_settings(store: GuildSettings, guild_id: i64) -> Value 
             &({
                 let __v = (password.is_string()).clone();
                 if __v {
-                    (password).clone()
+                    (password.as_str().unwrap().to_string()).clone()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
             }),
         ) {
-            Some((password).clone())
+            Some(password.as_str().unwrap().to_string())
         } else {
             {
                 let _ = (());

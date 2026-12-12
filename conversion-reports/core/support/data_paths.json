@@ -81,6 +81,12 @@
    "reason": "parameter type(s) of `stray_path` inferred from same-module call sites/defaults: module_file: PathBuf"
   },
   {
+   "src": "core/support/data_paths.py:64:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "core/support/data_paths.py:70:0",
    "node": "AnnAssign",
    "rule": "py-global",

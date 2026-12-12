@@ -2,9 +2,9 @@
  "source": "tools/economy_reset.py",
  "from": "python",
  "to": "rust",
- "total": 688,
+ "total": 684,
  "full": 603,
- "partial": 36,
+ "partial": 46,
  "unsupported": [
   {
    "src": "tools/economy_reset.py:33:0",
@@ -97,18 +97,6 @@
    "reason": "method `execute` has no rule"
   },
   {
-   "src": "tools/economy_reset.py:155:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:155:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
-  },
-  {
    "src": "tools/economy_reset.py:161:4",
    "node": "Call",
    "rule": null,
@@ -119,30 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:162:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `with_suffix` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:163:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:163:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_text` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:164:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
   },
   {
    "src": "tools/economy_reset.py:175:30",
@@ -155,36 +119,6 @@
    "node": "DictLit",
    "rule": "py-dict-unpack",
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
-  },
-  {
-   "src": "tools/economy_reset.py:199:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tools/economy_reset.py:199:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:203:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:204:44",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_bytes` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:204:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_bytes` has no rule"
   },
   {
    "src": "tools/economy_reset.py:206:22",
@@ -205,12 +139,6 @@
    "reason": "dict unpacking (`{**d}`) is unsupported in Rust"
   },
   {
-   "src": "tools/economy_reset.py:239:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
-  },
-  {
    "src": "tools/economy_reset.py:241:12",
    "node": "Call",
    "rule": null,
@@ -221,18 +149,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `mkdir` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:242:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_bytes` has no rule"
-  },
-  {
-   "src": "tools/economy_reset.py:242:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `write_bytes` has no rule"
   },
   {
    "src": "tools/economy_reset.py:245:11",
@@ -355,6 +271,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tools/economy_reset.py:155:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "tools/economy_reset.py:163:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
+   "src": "tools/economy_reset.py:199:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
   },
   {
    "src": "tools/economy_reset.py:201:4",

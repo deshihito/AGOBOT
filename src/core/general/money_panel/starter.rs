@@ -286,7 +286,12 @@ pub fn _clean_state(raw: &Value) -> Value {
     let mut users = __get(&raw, "users");
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
-            if (entry.is_object()) && (__get(&entry, "claimed_at").is_string()) {
+            if (entry.is_object())
+                && ({
+                    let __v = &(__get(&entry, "claimed_at"));
+                    (__v.is_string())
+                })
+            {
                 (state)
                     .get("users")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "users")))

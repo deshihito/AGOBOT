@@ -3913,9 +3913,23 @@ impl ServerSetup {
                 return __v;
             }
         }
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && raw.get("locale")
-        {
+        if __truthy(
+            &({
+                let __v = ((raw).as_ref().map_or(false, |__v| (__v.is_object()))).clone();
+                if __v {
+                    (match &(raw) {
+                        Some(__xlate_dict) => __get(&__xlate_dict, "locale"),
+                        None => __xlate_raise(
+                            "AttributeError",
+                            "'NoneType' object has no attribute 'get'".to_string(),
+                        ),
+                    })
+                    .clone()
+                } else {
+                    serde_json::to_value(&(__v)).unwrap()
+                }
+            }),
+        ) {
             return crate::core::support::localization::localization::normalize_locale(
                 &(raw["locale"]),
             );

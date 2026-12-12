@@ -2,6 +2,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2120,7 +2124,13 @@ impl APIServerSecurityTest {
         self.env.stop();
     }
     pub fn test_health_is_ready_without_exposing_credentials(&mut self) {
-        let mut response = self.client.get("/healthz");
+        let mut response = match &(self.client) {
+            Some(__xlate_dict) => __get(&__xlate_dict, "/healthz"),
+            None => __xlate_raise(
+                "AttributeError",
+                "'NoneType' object has no attribute 'get'".to_string(),
+            ),
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -2506,7 +2506,7 @@ impl GameHubTest {
             .unwrap()
             .iter()
         {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (key, heading, command) escape into enclosing scope (tests/test_game_hub.py:105:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (command, key, heading) escape into enclosing scope (tests/test_game_hub.py:105:12)
         }
     }
     pub async fn test_hub_lists_all_games(&mut self) {
@@ -2559,7 +2559,7 @@ impl GameHubTest {
     }
     pub async fn test_detail_and_rules_for_every_game(&mut self) {
         for game_id in (GAME_ORDER).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (rules, back, labels, message, inter, back_panel) escape into enclosing scope (tests/test_game_hub.py:142:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message, back, rules, back_panel, labels) escape into enclosing scope (tests/test_game_hub.py:142:12)
         }
     }
     pub async fn test_global_mode_only_on_jinrou(&mut self) {
@@ -2684,7 +2684,7 @@ impl GameHubTest {
             let __t = (("participant".to_string(), "admin".to_string()));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, g, user) escape into enclosing scope (tests/test_game_hub.py:206:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (user, g, message) escape into enclosing scope (tests/test_game_hub.py:206:12)
         }
     }
     pub async fn test_jinrou_end_refused_for_outsider(&mut self) {
@@ -2739,7 +2739,7 @@ impl GameHubTest {
                 crate::core::game::flash::cog::FlashModal,
             ),
         ) {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (message, inter) escape into enclosing scope (tests/test_game_hub.py:233:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (inter, message) escape into enclosing scope (tests/test_game_hub.py:233:12)
         }
     }
     pub async fn test_recruit_jinrou_opens_local_setup(&mut self) {

@@ -166,7 +166,7 @@
    "src": "tests/test_trpg.py:91:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (key, skill, scenario, skills, table) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (key, skill, table, skills, scenario) escape into enclosing scope"
   },
   {
    "src": "tests/test_trpg.py:103:11",

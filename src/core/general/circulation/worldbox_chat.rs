@@ -220,28 +220,6 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
-fn __xlate_slice_value(
-    __v: &serde_json::Value,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> serde_json::Value {
-    match __v {
-        serde_json::Value::Array(__a) => serde_json::Value::Array(
-            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
-                .into_iter()
-                .map(|__i| __a[__i].clone())
-                .collect(),
-        ),
-        serde_json::Value::String(__s) => {
-            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
-        }
-        _ => __xlate_raise(
-            "TypeError",
-            "value is not subscriptable with a slice".to_string(),
-        ),
-    }
-}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -566,7 +544,10 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<Value>> {
-                    raw = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    raw = serde_json::from_str::<serde_json::Value>(
+                        &raw.as_str().unwrap().to_string(),
+                    )
+                    .unwrap();
                     None
                 },
             ));
@@ -619,20 +600,23 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
     let mut name = __get(&raw, "name");
     let mut text = __get(&raw, "text");
     let mut at = __get(&raw, "at");
-    if !(entry_id.is_string()) || !(__truthy(&(entry_id))) {
+    if !(entry_id.is_string()) || !(!(entry_id.as_str().unwrap().to_string()).is_empty()) {
         return { None };
     }
     if !(channel_id.is_string())
-        || !((__data__CHANNEL_ID_RE().match_(&channel_id))
+        || !((__data__CHANNEL_ID_RE().match_(&channel_id.as_str().unwrap().to_string()))
             .as_ref()
             .is_some_and(|__x| true))
     {
         return { None };
     }
-    if !(name.is_string()) || !(text.is_string()) || !(__truthy(&(text))) {
+    if !(name.is_string())
+        || !(text.is_string())
+        || !(!(text.as_str().unwrap().to_string()).is_empty())
+    {
         return { None };
     }
-    if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+    if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
         return { None };
     }
     let mut status = __get(&raw, "status");
@@ -652,15 +636,37 @@ pub fn parse_outbox_entry(mut raw: &Value) -> Option<Value> {
     let mut claim = __get(&raw, "claim");
     Some(serde_json::Value::Object(
         vec![
-            (("id").to_string(), (entry_id).clone()),
-            (("channelId").to_string(), (channel_id).clone()),
+            (
+                ("id").to_string(),
+                serde_json::to_value(&(entry_id.as_str().unwrap().to_string())).unwrap(),
+            ),
+            (
+                ("channelId").to_string(),
+                serde_json::to_value(&(channel_id.as_str().unwrap().to_string())).unwrap(),
+            ),
             (
                 ("name").to_string(),
-                (__xlate_slice_value(&name, None, Some(24 as i64), None)).clone(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &name.as_str().unwrap().to_string(),
+                        None,
+                        Some(24 as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
             ),
             (
                 ("text").to_string(),
-                (__xlate_slice_value(&text, None, Some(max_len as i64), None)).clone(),
+                serde_json::to_value(
+                    &(__xlate_slice_str(
+                        &text.as_str().unwrap().to_string(),
+                        None,
+                        Some(max_len as i64),
+                        None,
+                    )),
+                )
+                .unwrap(),
             ),
             (
                 ("at").to_string(),
@@ -704,7 +710,7 @@ pub fn claim_is_fresh(claim: &Value, now_seconds: f64) -> bool {
         return false;
     }
     let mut at = __get(&claim, "at");
-    if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+    if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
         return false;
     }
     now_seconds * 1000.0 - (at as f64) < CLAIM_STALE_SECONDS * 1000.0

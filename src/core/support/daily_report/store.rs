@@ -312,7 +312,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("last_sent").to_string(),
                             serde_json::to_value(
                                 &(if (last_sent.is_string()) {
-                                    (last_sent).clone()
+                                    serde_json::to_value(&(last_sent.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());

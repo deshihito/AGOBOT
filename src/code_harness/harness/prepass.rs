@@ -562,10 +562,13 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<PathBuf>> {
                 return Some({
-                    let mut __v = root
-                        .iterdir()
-                        .into_iter()
-                        .filter(|p| p.is_dir() && __truediv((p as f64), (".git" as f64)).exists())
+                    let mut __v = std::fs::read_dir(root)
+                        .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+                        .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+                        .collect::<Vec<std::path::PathBuf>>()
+                        .iter()
+                        .cloned()
+                        .filter(|p| p.is_dir() && p.join(".git").exists())
                         .map(|p| p)
                         .clone();
                     __v.sort();
@@ -620,14 +623,71 @@ pub fn _child_repos(root: &PathBuf) -> Vec<PathBuf> {
 }
 
 pub fn _count_lines(path: &PathBuf) -> Option<i64> {
-    // UNIMPLEMENTED: variable(s) assigned inside `try`/`except` (data) escape into enclosing scope (code-harness/harness/prepass.py:56:4)
-    if todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").contains(&vec![0u8]) {
+    let mut data: Vec<u8> = Vec::new();
+    {
+        __xlate_install_exc_hook();
+        let mut __try_ret_5: Option<Option<i64>> = None;
+        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+        let __try_res_4 =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Option<i64>> {
+                if path.stat().st_size > _MAX_COUNT_BYTES {
+                    return Some({ None });
+                }
+                data = std::fs::read(path).unwrap();
+                None
+            }));
+        match __try_res_4 {
+            Ok(__r) => {
+                if __r.is_some() {
+                    __try_ret_5 = __r;
+                } else {
+                }
+            }
+            Err(__payload) => {
+                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                    let __exc = __exc.clone();
+                    if __xlate_exc_matches(&__exc, "OSError") {
+                        let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<Option<i64>> {
+                                return Some({ None });
+                                None
+                            },
+                        ));
+                        match __h_res_7 {
+                            Ok(__hr) => {
+                                __try_ret_5 = __hr;
+                            }
+                            Err(__hp) => {
+                                __try_pend_6 = Some(__hp);
+                            }
+                        }
+                    } else {
+                        __try_pend_6 = Some(__payload);
+                    }
+                } else {
+                    __try_pend_6 = Some(__payload);
+                }
+            }
+        }
+        if let Some(__p) = __try_pend_6 {
+            std::panic::resume_unwind(__p);
+        }
+        if let Some(__v) = __try_ret_5 {
+            return __v;
+        }
+    }
+    if __xlate_slice_vec(&data, None, Some(8192 as i64), None).contains(&(vec![0u8])) {
         return { None };
     }
-    if !(data) {
+    if !(!(data).is_empty()) {
         return Some(0);
     }
-    data.count(vec![10u8]) + (if data.endswith(vec![10u8]) { 0 } else { 1 })
+    Some(
+        {
+            let __v = vec![10u8];
+            data.iter().filter(|__x| *__x == &__v).count() as i64
+        } + (if data.ends_with(&vec![10u8]) { 0 } else { 1 }),
+    )
 }
 
 pub fn _repo_map(root: &PathBuf, prefix: String) -> String {
@@ -764,12 +824,13 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
     if files.contains("package.json") {
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_5: Option<Vec<String>> = None;
-            let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_9: Option<Vec<String>> = None;
+            let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_8 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Vec<String>> {
                     let mut pkg = serde_json::from_str::<serde_json::Value>(
-                        &__truediv((root as f64), ("package.json" as f64)).read_text(),
+                        &std::fs::read_to_string(__truediv((root as f64), ("package.json" as f64)))
+                            .unwrap(),
                     )
                     .unwrap();
                     let mut scripts = {
@@ -837,10 +898,10 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                     None
                 },
             ));
-            match __try_res_4 {
+            match __try_res_8 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_5 = __r;
+                        __try_ret_9 = __r;
                     } else {
                     }
                 }
@@ -848,29 +909,29 @@ pub fn _detect_commands(root: &PathBuf, files: HashSet<String>) -> Vec<String> {
                     if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
                         let __exc = __exc.clone();
                         if __xlate_exc_matches(&__exc, "OSError|ValueError") {
-                            let __h_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                                || -> Option<Vec<String>> { None },
-                            ));
-                            match __h_res_7 {
+                            let __h_res_11 = std::panic::catch_unwind(
+                                std::panic::AssertUnwindSafe(|| -> Option<Vec<String>> { None }),
+                            );
+                            match __h_res_11 {
                                 Ok(__hr) => {
-                                    __try_ret_5 = __hr;
+                                    __try_ret_9 = __hr;
                                 }
                                 Err(__hp) => {
-                                    __try_pend_6 = Some(__hp);
+                                    __try_pend_10 = Some(__hp);
                                 }
                             }
                         } else {
-                            __try_pend_6 = Some(__payload);
+                            __try_pend_10 = Some(__payload);
                         }
                     } else {
-                        __try_pend_6 = Some(__payload);
+                        __try_pend_10 = Some(__payload);
                     }
                 }
             }
-            if let Some(__p) = __try_pend_6 {
+            if let Some(__p) = __try_pend_10 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_5 {
+            if let Some(__v) = __try_ret_9 {
                 return __v;
             }
         }

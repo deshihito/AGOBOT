@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 656,
- "full": 623,
+ "full": 624,
  "partial": 22,
  "unsupported": [
   {
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_assist.ui` has unresolved symbol(s): required_field"
-  },
-  {
-   "src": "core/support/server_assist/features/embedbuilder.py:159:11",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `int` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/server_assist/features/embedbuilder.py:201:4",

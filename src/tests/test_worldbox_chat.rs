@@ -417,11 +417,13 @@ pub fn test_poll_claims_before_send() {
     }
     if !(__truthy(
         &({
-            let __v = ((seen)
-                .get("claim")
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
-                .clone()
-                .is_object())
+            let __v = ({
+                let __v = &((seen)
+                    .get("claim")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claim")))
+                    .clone());
+                (__v.is_object())
+            })
             .clone();
             if __v {
                 ((seen)

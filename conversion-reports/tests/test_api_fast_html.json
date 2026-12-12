@@ -2,8 +2,8 @@
  "source": "tests/test_api_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 201,
- "full": 159,
+ "total": 202,
+ "full": 161,
  "partial": 9,
  "unsupported": [
   {
@@ -185,12 +185,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_api_fast_html.py:114:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "tests/test_api_fast_html.py:115:8",

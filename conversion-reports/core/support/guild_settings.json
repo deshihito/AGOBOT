@@ -2,8 +2,8 @@
  "source": "core/support/guild_settings.py",
  "from": "python",
  "to": "rust",
- "total": 515,
- "full": 476,
+ "total": 512,
+ "full": 479,
  "partial": 23,
  "unsupported": [
   {
@@ -65,42 +65,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `weather_post_due` has unannotated parameter(s): now"
-  },
-  {
-   "src": "core/support/guild_settings.py:276:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:278:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:280:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:280:29",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "core/support/guild_settings.py:280:55",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/guild_settings.py:280:55",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   }
  ],
  "partial_notes": [

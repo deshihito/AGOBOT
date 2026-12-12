@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 735,
- "full": 653,
+ "full": 655,
  "partial": 22,
  "unsupported": [
   {
@@ -131,18 +131,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_earthquake.py:146:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_earthquake.py:146:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `replace` has no rule"
   },
   {
    "src": "tests/test_earthquake.py:149:4",

@@ -10,20 +10,6 @@ static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
 fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
     v.get(k).unwrap_or(&__XLATE_NULL)
 }
-fn __len(v: &serde_json::Value) -> i64 {
-    match v {
-        serde_json::Value::Array(a) => a.len() as i64,
-        serde_json::Value::Object(o) => o.len() as i64,
-        serde_json::Value::String(s) => s.chars().count() as i64,
-        _ => 0,
-    }
-}
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
 fn __floordiv(a: i64, b: i64) -> i64 {
     if b == 0 {
         __xlate_raise(
@@ -747,10 +733,13 @@ pub fn child_repos(root: &PathBuf) -> Vec<PathBuf> {
         return vec![];
     }
     {
-        let mut __v = root
-            .iterdir()
-            .into_iter()
-            .filter(|p| p.is_dir() && __truediv((p as f64), (".git" as f64)).exists())
+        let mut __v = std::fs::read_dir(root)
+            .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()))
+            .filter_map(|__e| __e.ok().map(|__e| __e.path()))
+            .collect::<Vec<std::path::PathBuf>>()
+            .iter()
+            .cloned()
+            .filter(|p| p.is_dir() && p.join(".git").exists())
             .map(|p| p)
             .clone();
         __v.sort();
@@ -853,7 +842,10 @@ pub fn _compacted(messages: Vec<Value>, keep_recent: i64, cap: i64) -> Vec<Value
         .map(|(__i, __x)| (__i as i64 + 0, __x))
     {
         let mut content = __get(&m, "content");
-        if old.contains(&i) && (content.is_string()) && __len(&content) > cap {
+        if old.contains(&i)
+            && (content.is_string())
+            && ((content.as_str().unwrap().to_string()).chars().count() as i64) > cap
+        {
             m = todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
         }
         out.push(m.clone());

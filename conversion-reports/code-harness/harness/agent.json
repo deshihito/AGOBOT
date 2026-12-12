@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 271,
  "full": 242,
- "partial": 14,
+ "partial": 18,
  "unsupported": [
   {
    "src": "code-harness/harness/agent.py:9:0",
@@ -29,30 +29,6 @@
    "node": "Starred",
    "rule": "py-starred",
    "reason": "starred unpacking expression is unsupported"
-  },
-  {
-   "src": "code-harness/harness/agent.py:65:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:67:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `iterdir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:67:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `is_dir` has no rule"
-  },
-  {
-   "src": "code-harness/harness/agent.py:67:62",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `exists` has no rule"
   },
   {
    "src": "code-harness/harness/agent.py:89:0",
@@ -139,6 +115,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "code-harness/harness/agent.py:67:29",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "directory iteration order is OS-dependent in both languages"
   },
   {
    "src": "code-harness/harness/agent.py:74:8",

@@ -3986,27 +3986,46 @@ pub fn _int_list(value: &Value, limit: i64) -> Vec<i64> {
         return vec![];
     }
     let mut result: Vec<i64> = vec![];
-    for item in {
-        let __v = (value);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
-        if (item.is_i64() || item.is_u64())
-            && !(item.is_boolean())
-            && item > 0
-            && !result.contains(&((item).as_i64().unwrap()))
+    for item in value.as_array().unwrap().clone() {
+        if (item.is_boolean() || item.is_i64() || item.is_u64())
+            && !({
+                let _ = &{
+                    let __v = &(item);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
+                false
+            })
+            && {
+                let __v = &(item);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
+            && !result.contains(
+                &({
+                    let __v = &(item);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                }),
+            )
         {
-            result.push((item.clone()).as_i64().unwrap());
+            result.push({
+                let __v = &(item);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            });
         }
         if ((result).len() as i64) >= limit {
             break;
@@ -4027,21 +4046,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             .map(|__x| __str_of(&(__x)))
             .collect::<HashSet<String>>()
     };
-    for item in {
-        let __v = (value);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
+    for item in value.as_array().unwrap().clone() {
         if !(item.is_object()) {
             continue;
         }
@@ -4067,7 +4072,7 @@ pub fn _normalize_types(value: &Value) -> Vec<Value> {
             seen_names.insert(__xlate_casefold(&name));
         };
         let mut category_id = __get(&item, "category_id");
-        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if ((category_id.is_i64() || category_id.is_u64())) && !((category_id.is_boolean())) && category_id > 0 { (category_id).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
+        result.push(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&item, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("name").to_string(), serde_json::to_value(&(name)).unwrap()), (("category_id").to_string(), serde_json::to_value(&(if ((category_id.is_boolean() || category_id.is_i64() || category_id.is_u64())) && !(({ let _ = &{ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } }; false })) && { let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } } > 0 { serde_json::to_value(&({ let __v = &(category_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("operator_role_ids").to_string(), serde_json::to_value(&(_int_list(__get(&item, "operator_role_ids"), 25))).unwrap())].into_iter().collect()));
         if ((result).len() as i64) >= MAX_TICKET_TYPES {
             break;
         }
@@ -4192,11 +4197,35 @@ pub fn _normalize_assignments(value: &Value) -> HashMap<String, i64> {
     for (key, user_id) in value.as_object().unwrap().iter() {
         if (!format!("{}", key).is_empty()
             && format!("{}", key).chars().all(|__c| __c.is_numeric()))
-            && (user_id.is_i64() || user_id.is_u64())
-            && !(user_id.is_boolean())
-            && user_id > 0
+            && (user_id.is_boolean() || user_id.is_i64() || user_id.is_u64())
+            && !({
+                let _ = &{
+                    let __v = &(user_id);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
+                false
+            })
+            && {
+                let __v = &(user_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
         {
-            result.insert(format!("{}", key), user_id);
+            result.insert(format!("{}", key), {
+                let __v = &(user_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            });
         }
         if ((result).len() as i64) >= 200 {
             break;

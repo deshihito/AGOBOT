@@ -29,6 +29,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1577,13 +1585,24 @@ impl DaifugoGame {
         let mut rest = {
             let mut __v = active.clone();
             let __kf = |u| {
-                (((self.hands.get(u, vec![])).len() as i64), {
-                    let __v = u;
-                    match order.iter().position(|__x| __x == &__v) {
-                        Some(__p) => __p as i64,
-                        None => __xlate_raise("ValueError", "value is not in list".to_string()),
-                    }
-                })
+                (
+                    __len(&match &(self.hands) {
+                        Some(__xlate_dict) => {
+                            __get_or(&__xlate_dict, u, serde_json::to_value(&(vec![])).unwrap())
+                        }
+                        None => __xlate_raise(
+                            "AttributeError",
+                            "'NoneType' object has no attribute 'get'".to_string(),
+                        ),
+                    }),
+                    {
+                        let __v = u;
+                        match order.iter().position(|__x| __x == &__v) {
+                            Some(__p) => __p as i64,
+                            None => __xlate_raise("ValueError", "value is not in list".to_string()),
+                        }
+                    },
+                )
             };
             __v.sort_by(|__a, __b| {
                 __kf(__a)
@@ -1721,7 +1740,14 @@ impl Daifugo {
                 format!(
                     "{}: {}枚",
                     g.name(u),
-                    ((g.hands.get(u, vec![])).len() as i64)
+                    __len(&match &(g.hands) {
+                        Some(__xlate_dict) =>
+                            __get_or(&__xlate_dict, u, serde_json::to_value(&(vec![])).unwrap()),
+                        None => __xlate_raise(
+                            "AttributeError",
+                            "'NoneType' object has no attribute 'get'".to_string()
+                        ),
+                    })
                 ),
                 if g.finished.contains(&(u)) {
                     "（上がり）"

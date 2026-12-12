@@ -4503,10 +4503,10 @@ impl BinjouViewEmojiTest {
         );
         for child in view.clone().get_children() {
             let mut label = getattr(child, "label", ());
-            if {
+            if ({
                 let _ = &label;
                 false
-            } {
+            }) {
                 __xlate_assert_not_in(
                     __XlatePyVal::Str(("<:").to_string()),
                     {

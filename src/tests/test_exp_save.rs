@@ -3728,9 +3728,8 @@ impl ExpFilePathTests {
         let tmp = __td_0.name();
         let mut main = std::path::PathBuf::from(tmp).join("exp.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
-        std::fs::write(
-            &main,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![(
                     ("9101").to_string(),
                     (serde_json::Value::Object(
@@ -3750,12 +3749,12 @@ impl ExpFilePathTests {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
-        std::fs::write(
-            &stray,
-            &serde_json::to_string(&serde_json::Value::Object(
+            .unwrap();
+            std::fs::write(&main, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![
                     (
                         ("9101").to_string(),
@@ -3796,9 +3795,10 @@ impl ExpFilePathTests {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_exp_save.py:275:12)
         __td_0.exit();
         todo!(

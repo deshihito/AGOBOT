@@ -2659,7 +2659,9 @@ pub fn settings(guild_id: i64) -> Value {
     }
     threshold = std::cmp::max(1, std::cmp::min(10, threshold));
     let mut emoji = __get(&raw, "emoji");
-    if !(emoji.is_string()) || !(emoji.strip()) {
+    if !(emoji.is_string())
+        || !(!(emoji.as_str().unwrap().to_string().trim().to_string()).is_empty())
+    {
         emoji = DEFAULT_EMOJI;
     }
     serde_json::Value::Object(
@@ -2676,8 +2678,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "channel_id")).clone()
                     } else {
                         {

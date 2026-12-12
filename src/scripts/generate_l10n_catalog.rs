@@ -339,8 +339,13 @@ pub fn main() {
                     if !(locations.is_array()) {
                         __xlate_raise("AssertionError", String::new());
                     }
-                    if __len(&locations) < 5 {
-                        locations.push(format!("{}:{}", path.relative_to(ROOT), node.lineno));
+                    if ((locations.as_array().unwrap().clone()).len() as i64) < 5 {
+                        locations.as_array_mut().unwrap().push(
+                            serde_json::to_value(
+                                &(format!("{}:{}", path.relative_to(ROOT), node.lineno)),
+                            )
+                            .unwrap(),
+                        );
                     }
                 }
             }

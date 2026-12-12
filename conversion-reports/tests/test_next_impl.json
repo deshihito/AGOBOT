@@ -2,8 +2,8 @@
  "source": "tests/test_next_impl.py",
  "from": "python",
  "to": "rust",
- "total": 2749,
- "full": 2569,
+ "total": 2750,
+ "full": 2571,
  "partial": 131,
  "unsupported": [
   {
@@ -211,12 +211,6 @@
    "reason": "method `add_loss` has no rule"
   },
   {
-   "src": "tests/test_next_impl.py:785:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
    "src": "tests/test_next_impl.py:809:17",
    "node": "Call",
    "rule": null,
@@ -385,6 +379,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_next_impl.py:159:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "tests/test_next_impl.py:177:8",

@@ -3,27 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 602,
- "full": 571,
- "partial": 26,
+ "full": 573,
+ "partial": 27,
  "unsupported": [
-  {
-   "src": "core/general/circulation/worldbox_economy.py:149:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `isdigit` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_economy.py:184:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/circulation/worldbox_economy.py:194:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
   {
    "src": "core/general/circulation/worldbox_economy.py:261:0",
    "node": "Class",
@@ -157,6 +139,12 @@
    "node": "SetLit",
    "rule": "py-set",
    "reason": "set literal lowered to HashSet (iteration order unspecified)"
+  },
+  {
+   "src": "core/general/circulation/worldbox_economy.py:149:12",
+   "node": "Call",
+   "rule": "py-str-method",
+   "reason": "unicode character classes may differ in rare codepoints"
   },
   {
    "src": "core/general/circulation/worldbox_economy.py:227:4",

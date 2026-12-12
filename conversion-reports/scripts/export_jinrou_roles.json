@@ -2,9 +2,9 @@
  "source": "scripts/export_jinrou_roles.py",
  "from": "python",
  "to": "rust",
- "total": 244,
+ "total": 243,
  "full": 199,
- "partial": 34,
+ "partial": 35,
  "unsupported": [
   {
    "src": "scripts/export_jinrou_roles.py:13:0",
@@ -23,18 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `ast.parse` has no rule"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:46:26",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "scripts/export_jinrou_roles.py:46:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read_text` has no rule"
   },
   {
    "src": "scripts/export_jinrou_roles.py:47:11",
@@ -129,6 +117,12 @@
    "reason": "module-level data `IMG_DIR` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:46:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:46:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -159,6 +153,18 @@
    "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
+   "src": "scripts/export_jinrou_roles.py:105:18",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:110:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "scripts/export_jinrou_roles.py:111:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -169,6 +175,12 @@
    "node": "Call",
    "rule": "py-stdlib-shutil",
    "reason": "copyfile returns destination path; permissions not copied"
+  },
+  {
+   "src": "scripts/export_jinrou_roles.py:114:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "scripts/export_jinrou_roles.py:115:14",

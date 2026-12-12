@@ -3555,7 +3555,9 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
     {
         let mut sdir = std::path::PathBuf::from(args.clone().get_string("dir"))
             .canonicalize()
-            .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone())
+            .unwrap_or_else(|_| {
+                std::path::PathBuf::from(args.clone().get_string("dir")).to_path_buf()
+            })
             .join(".ago-harness")
             .join("sessions");
         let mut files = if sdir.exists() {
@@ -3615,7 +3617,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
 pub fn _cmd_sessions(args: __XlateArgs) -> i64 {
     let mut sdir = std::path::PathBuf::from(args.clone().get_string("dir"))
         .canonicalize()
-        .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone())
+        .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).to_path_buf())
         .join(".ago-harness")
         .join("sessions");
     if !(sdir.exists()) {
@@ -3669,7 +3671,9 @@ pub fn _cmd_ui(args: __XlateArgs) -> i64 {
         &(path),
         &(std::path::PathBuf::from(args.clone().get_string("dir"))
             .canonicalize()
-            .unwrap_or_else(|_| std::path::PathBuf::from(args.clone().get_string("dir")).clone())),
+            .unwrap_or_else(|_| {
+                std::path::PathBuf::from(args.clone().get_string("dir")).to_path_buf()
+            })),
         args.clone().get_i64("port"),
     );
     0

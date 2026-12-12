@@ -3910,7 +3910,16 @@ impl Shinkei {
                 ),
                 (
                     ("message_id").to_string(),
-                    serde_json::to_value(&(getattr(g.message, "id", ()))).unwrap(),
+                    serde_json::to_value(
+                        &({
+                            let __xlate_default = serde_json::to_value(&(())).unwrap();
+                            (g.message)
+                                .as_ref()
+                                .and_then(|__v| __v.get("id").cloned())
+                                .unwrap_or(__xlate_default)
+                        }),
+                    )
+                    .unwrap(),
                 ),
             ]
             .into_iter()

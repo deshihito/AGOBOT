@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 27,
  "full": 18,
- "partial": 4,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/support/api_retry.py:5:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `collections.abc` has no Rust mapping"
-  },
   {
    "src": "core/support/api_retry.py:6:0",
    "node": "Import",
@@ -43,6 +37,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `time` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/api_retry.py:5:0",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `collections.abc` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/support/api_retry.py:9:0",

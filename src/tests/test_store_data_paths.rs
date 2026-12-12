@@ -2678,7 +2678,11 @@ impl DataPathsHelperTest {
         let tmp = __td_0.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
-        std::fs::write(&canon, &"{\"x\": 1}").unwrap();
+        {
+            let __s = &"{\"x\": 1}";
+            std::fs::write(&canon, __s).unwrap();
+            __s.chars().count() as i64
+        };
         __xlate_assert_eq(
             match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_2) => __xlate_py_from_json((__pyv_2)),
@@ -2732,7 +2736,11 @@ impl DataPathsHelperTest {
         let tmp = __td_8.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
-        std::fs::write(&stray, &"{\"x\": 2}").unwrap();
+        {
+            let __s = &"{\"x\": 2}";
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
         __xlate_assert_eq(
             match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
@@ -2764,8 +2772,16 @@ impl DataPathsHelperTest {
         let tmp = __td_13.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
-        std::fs::write(&canon, &"{\"x\": 1}").unwrap();
-        std::fs::write(&stray, &"{\"x\": 2}").unwrap();
+        {
+            let __s = &"{\"x\": 1}";
+            std::fs::write(&canon, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            let __s = &"{\"x\": 2}";
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
         __xlate_assert_eq(
             match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), true)) {
                 Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
@@ -2799,15 +2815,38 @@ impl DataPathsHelperTest {
         let mut stray = std::path::PathBuf::from(tmp)
             .join("core_data")
             .join("economy_pool.json");
-        std::fs::create_dir_all(
-            &stray
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf(),
-        )
-        .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
-        std::fs::write(&stray, &"{\"pool\": 100000, \"treasury\": 50000}").unwrap();
-        std::fs::write(&canon, &"{\"pool\": 5000, \"treasury\": 1200}").unwrap();
+        {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &stray
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &stray
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
+                Ok(()) => (),
+                Err(__e) if false && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) => __xlate_raise("OSError", __e.to_string()),
+            }
+        };
+        {
+            let __s = &"{\"pool\": 100000, \"treasury\": 50000}";
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            let __s = &"{\"pool\": 5000, \"treasury\": 1200}";
+            std::fs::write(&canon, __s).unwrap();
+            __s.chars().count() as i64
+        };
         __xlate_assert_eq(
             match &(crate::core::support::data_paths::load_migrated(&(canon), &(stray), false)) {
                 Some(__pyv_20) => __xlate_py_from_json((__pyv_20)),
@@ -2833,8 +2872,16 @@ impl DataPathsHelperTest {
         let tmp = __td_21.name();
         let mut canon = std::path::PathBuf::from(tmp).join("a.json");
         let mut stray = std::path::PathBuf::from(tmp).join("b.json");
-        std::fs::write(&canon, &"{\"x\": 1}").unwrap();
-        std::fs::write(&stray, &"{\"x\": 2}").unwrap();
+        {
+            let __s = &"{\"x\": 1}";
+            std::fs::write(&canon, __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            let __s = &"{\"x\": 2}";
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut warned_before = crate::core::support::data_paths::__global__warned_strays()
             .lock()
             .unwrap()

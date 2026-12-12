@@ -105,6 +105,12 @@
    "reason": "module-level data `ROOT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "tests/test_support_worldbox_state.py:23:21",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_support_worldbox_state.py:24:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -147,10 +153,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_support_worldbox_state.py:94:42",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_support_worldbox_state.py:94:8",
    "node": "Call",
    "rule": "py-set-method",
    "reason": "set update lowered to HashSet extend"
+  },
+  {
+   "src": "tests/test_support_worldbox_state.py:96:26",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
   },
   {
    "src": "tests/test_support_worldbox_state.py:95:4",

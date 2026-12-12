@@ -2287,8 +2287,10 @@ impl ShortcutManageDeleteTest {
         let mut new_selects = walk(new_wrapper)
             .iter()
             .filter(|item| {
-                let _ = &**item;
-                false
+                ({
+                    let _ = &**item;
+                    false
+                })
             })
             .map(|item| *item)
             .collect::<Vec<_>>();

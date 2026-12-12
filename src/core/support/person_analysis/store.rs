@@ -208,28 +208,6 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
-fn __xlate_slice_value(
-    __v: &serde_json::Value,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> serde_json::Value {
-    match __v {
-        serde_json::Value::Array(__a) => serde_json::Value::Array(
-            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
-                .into_iter()
-                .map(|__i| __a[__i].clone())
-                .collect(),
-        ),
-        serde_json::Value::String(__s) => {
-            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
-        }
-        _ => __xlate_raise(
-            "TypeError",
-            "value is not subscriptable with a slice".to_string(),
-        ),
-    }
-}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -887,7 +865,7 @@ pub fn _clean_edges(raw: &Value) -> HashMap<String, HashMap<String, i64>> {
             .iter()
             .filter_map(|__comp_item| {
                 let (dst, count) = __comp_item.clone();
-                if (count.is_i64() || count.is_u64()) && count > 0 {
+                if (count.is_boolean() || count.is_i64() || count.is_u64()) && count > 0 {
                     Some((format!("{}", dst), (count as i64)))
                 } else {
                     None
@@ -910,24 +888,20 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
         if !(buckets.is_array()) {
             continue;
         }
-        let mut cleaned = {
-            let __v = (__xlate_slice_value(&buckets, None, Some(24 as i64), None));
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
+        let mut cleaned = __xlate_slice_vec(
+            &buckets.as_array().unwrap().clone(),
+            None,
+            Some(24 as i64),
+            None,
+        )
+        .iter()
         .map(|v| {
-            if (v.is_i64() || v.is_u64()) && v > 0 {
-                (v as i64)
+            if ({
+                let __v = &(*v);
+                (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+            }) && *v > 0
+            {
+                (*v as i64)
             } else {
                 0
             }
@@ -952,7 +926,12 @@ pub fn _clean_hours(raw: &Value) -> HashMap<String, Vec<i64>> {
 
 pub fn _clean_data(raw: &Value) -> Value {
     let mut guilds: Value = serde_json::Value::Object(vec![].into_iter().collect());
-    if (raw.is_object()) && (__get(&raw, "guilds").is_object()) {
+    if (raw.is_object())
+        && ({
+            let __v = &(__get(&raw, "guilds"));
+            (__v.is_object())
+        })
+    {
         for (guild_id, entry) in (raw)
             .get("guilds")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "guilds")))
@@ -971,7 +950,8 @@ pub fn _clean_data(raw: &Value) -> Value {
                         (
                             ("started_at").to_string(),
                             (if (started_at.is_string()) {
-                                (started_at).clone()
+                                serde_json::to_value(&(started_at.as_str().unwrap().to_string()))
+                                    .unwrap()
                             } else {
                                 serde_json::Value::String(("").to_string())
                             })

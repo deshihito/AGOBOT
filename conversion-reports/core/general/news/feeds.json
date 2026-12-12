@@ -2,8 +2,8 @@
  "source": "core/general/news/feeds.py",
  "from": "python",
  "to": "rust",
- "total": 473,
- "full": 413,
+ "total": 474,
+ "full": 419,
  "partial": 18,
  "unsupported": [
   {
@@ -53,36 +53,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "core/general/news/feeds.py:110:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/news/feeds.py:115:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/news/feeds.py:117:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/news/feeds.py:118:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/news/feeds.py:124:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/news/feeds.py:130:0",

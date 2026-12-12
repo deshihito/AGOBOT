@@ -421,12 +421,17 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
                 let __v = (item.is_string()).clone();
                 if __v {
                     {
-                        let __v = (item).clone();
+                        let __v = (item.as_str().unwrap().to_string()).clone();
                         if __truthy(&(__v)) {
                             {
-                                let __v = (!__data_SELF_ACTION_IDS().contains(&item)).clone();
+                                let __v = (!__data_SELF_ACTION_IDS()
+                                    .contains(&item.as_str().unwrap().to_string()))
+                                .clone();
                                 if __v {
-                                    serde_json::to_value(&(!seen.contains(&item))).unwrap()
+                                    serde_json::to_value(
+                                        &(!seen.contains(&item.as_str().unwrap().to_string())),
+                                    )
+                                    .unwrap()
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
@@ -441,9 +446,9 @@ pub fn normalize_settings(mut raw: &Value) -> Value {
             }),
         ) {
             {
-                seen.insert(__str_of(&(item)));
+                seen.insert(item.as_str().unwrap().to_string());
             };
-            actions.push(__str_of(&(item.clone())));
+            actions.push(item.as_str().unwrap().to_string().clone());
         }
     }
     let mut rates: HashMap<String, HashMap<String, i64>> = HashMap::new();

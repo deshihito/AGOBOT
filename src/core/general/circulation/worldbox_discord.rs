@@ -232,28 +232,6 @@ fn __xlate_slice_str(
         .map(|__i| __chars[__i])
         .collect()
 }
-fn __xlate_slice_value(
-    __v: &serde_json::Value,
-    __lo: Option<i64>,
-    __hi: Option<i64>,
-    __step: Option<i64>,
-) -> serde_json::Value {
-    match __v {
-        serde_json::Value::Array(__a) => serde_json::Value::Array(
-            __xlate_slice_indices(__a.len() as i64, __lo, __hi, __step)
-                .into_iter()
-                .map(|__i| __a[__i].clone())
-                .collect(),
-        ),
-        serde_json::Value::String(__s) => {
-            serde_json::Value::String(__xlate_slice_str(__s, __lo, __hi, __step))
-        }
-        _ => __xlate_raise(
-            "TypeError",
-            "value is not subscriptable with a slice".to_string(),
-        ),
-    }
-}
 #[derive(Clone, Debug)]
 struct __XlateLogger {
     name: String,
@@ -605,7 +583,12 @@ pub fn _as_obj(raw: &Value) -> Value {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                    return Some(serde_json::from_str::<serde_json::Value>(&raw).unwrap());
+                    return Some(
+                        serde_json::from_str::<serde_json::Value>(
+                            &raw.as_str().unwrap().to_string(),
+                        )
+                        .unwrap(),
+                    );
                     None
                 }));
             match __try_res_0 {
@@ -673,34 +656,45 @@ pub fn build_directory_entry(
         let mut cid = __get(&ch, "id");
         let mut name = __get(&ch, "name");
         if !(cid.is_string())
-            || !((__data__CHANNEL_ID_RE().match_(&cid))
+            || !((__data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string()))
                 .as_ref()
                 .is_some_and(|__x| true))
-            || seen.contains(&cid)
+            || seen.contains(&cid.as_str().unwrap().to_string())
         {
             continue;
         }
         {
-            seen.insert(cid);
+            seen.insert(cid.as_str().unwrap().to_string());
         };
         result.push(serde_json::Value::Object(
             vec![
-                (("id").to_string(), (cid).clone()),
+                (
+                    ("id").to_string(),
+                    serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap(),
+                ),
                 (
                     ("name").to_string(),
                     (if __truthy(
                         &({
                             let __v = (name.is_string()).clone();
                             if __v {
-                                (name).clone()
+                                (name.as_str().unwrap().to_string()).clone()
                             } else {
                                 serde_json::to_value(&(__v)).unwrap()
                             }
                         }),
                     ) {
-                        __xlate_slice_value(&name, None, Some(100 as i64), None)
+                        serde_json::to_value(
+                            &(__xlate_slice_str(
+                                &name.as_str().unwrap().to_string(),
+                                None,
+                                Some(100 as i64),
+                                None,
+                            )),
+                        )
+                        .unwrap()
                     } else {
-                        (cid).clone()
+                        serde_json::to_value(&(cid.as_str().unwrap().to_string())).unwrap()
                     })
                     .clone(),
                 ),
@@ -708,8 +702,8 @@ pub fn build_directory_entry(
             .into_iter()
             .collect(),
         ));
-        if global_id.is_none() && global_channel_ids.contains(&cid) {
-            global_id = cid;
+        if global_id.is_none() && global_channel_ids.contains(&cid.as_str().unwrap().to_string()) {
+            global_id = Some(cid.as_str().unwrap().to_string());
         }
         if ((result).len() as i64) >= MAX_CHANNELS {
             break;
@@ -796,12 +790,15 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
         if {
             let __v = (cid.is_string()).clone();
             if __v {
-                __data__CHANNEL_ID_RE().match_(&cid)
+                __data__CHANNEL_ID_RE().match_(&cid.as_str().unwrap().to_string())
             } else {
                 __v
             }
         } {
-            return ("channel".to_string(), cid);
+            return (
+                "channel".to_string(),
+                Some(cid.as_str().unwrap().to_string()),
+            );
         }
         return ("none".to_string(), { None });
     }
@@ -812,19 +809,27 @@ pub fn parse_union_link(raw: &Value) -> (String, Option<String>) {
     if {
         let __v = (legacy.is_string()).clone();
         if __v {
-            __data__CHANNEL_ID_RE().match_(&legacy)
+            __data__CHANNEL_ID_RE().match_(&legacy.as_str().unwrap().to_string())
         } else {
             __v
         }
     } {
-        return ("channel".to_string(), legacy);
+        return (
+            "channel".to_string(),
+            Some(legacy.as_str().unwrap().to_string()),
+        );
     }
     ("none".to_string(), { None })
 }
 
 pub fn parse_directory_entry(raw: &Value) -> Option<Value> {
     let mut data = _as_obj(raw);
-    if !(data.is_object()) || !(__get(&data, "channels").is_array()) {
+    if !(data.is_object())
+        || !({
+            let __v = &(__get(&data, "channels"));
+            (__v.is_array())
+        })
+    {
         return { None };
     }
     Some(data)
@@ -846,12 +851,12 @@ pub fn resolve_receive_channel_id(
         return (if {
             let __v = (gid.is_string()).clone();
             if __v {
-                __data__CHANNEL_ID_RE().match_(&gid)
+                __data__CHANNEL_ID_RE().match_(&gid.as_str().unwrap().to_string())
             } else {
                 __v
             }
         } {
-            Some((gid).clone())
+            Some(gid.as_str().unwrap().to_string())
         } else {
             {
                 let _ = (());
@@ -906,35 +911,29 @@ pub fn parse_board(raw: &Value) -> Vec<Value> {
         return vec![];
     }
     let mut board: Vec<Value> = vec![];
-    for entry in {
-        let __v = (data);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
+    for entry in data.as_array().unwrap().clone() {
         if !(entry.is_object()) {
             continue;
         }
         if __get(&entry, "channel").as_str() != Some("union") {
             continue;
         }
-        if !(__get(&entry, "id").is_string()) || !(__truthy(&(__get(&entry, "id")))) {
+        if !({
+            let __v = &(__get(&entry, "id"));
+            (__v.is_string())
+        }) || !(__truthy(&(__get(&entry, "id"))))
+        {
             continue;
         }
-        if !(__get(&entry, "text").is_string()) || !(__truthy(&(__get(&entry, "text")))) {
+        if !({
+            let __v = &(__get(&entry, "text"));
+            (__v.is_string())
+        }) || !(__truthy(&(__get(&entry, "text"))))
+        {
             continue;
         }
         let mut at = __get(&entry, "at");
-        if !((at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
+        if !((at.is_boolean() || at.is_i64() || at.is_u64()) || at.is_f64()) || at <= 0 {
             continue;
         }
         board.push(entry.clone());

@@ -3497,11 +3497,15 @@ pub fn main() {
         let mut args = parser.clone().parse_args_ns(None, None);
         if args.clone().get_string("cmd").as_str() == "dump" {
             let mut data = __xlate_block_on(dump_all());
-            std::fs::write(
-                &std::path::PathBuf::from(args.clone().get_string("out")),
-                &serde_json::to_string(&data).unwrap(),
-            )
-            .unwrap();
+            {
+                let __s = &serde_json::to_string(&data).unwrap();
+                std::fs::write(
+                    &std::path::PathBuf::from(args.clone().get_string("out")),
+                    __s,
+                )
+                .unwrap();
+                __s.chars().count() as i64
+            };
             let mut total = data
                 .as_object()
                 .unwrap()

@@ -2,8 +2,8 @@
  "source": "core/support/quest.py",
  "from": "python",
  "to": "rust",
- "total": 925,
- "full": 832,
+ "total": 923,
+ "full": 830,
  "partial": 27,
  "unsupported": [
   {

@@ -851,7 +851,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (state)
                     .get("claimed")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "claimed")))
-                    .clone()[format!("{}", uid)] = serde_json::to_value(&(day)).unwrap();
+                    .clone()[format!("{}", uid)] =
+                    serde_json::to_value(&(day.as_str().unwrap().to_string())).unwrap();
             }
         }
     }
@@ -1013,15 +1014,28 @@ impl DailyBonusStore {
             let __try_res_7 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
-                        match std::fs::create_dir_all(
-                            &self
-                                .path
-                                .parent()
-                                .unwrap_or(std::path::Path::new(""))
-                                .to_path_buf(),
-                        ) {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &self
+                                    .path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &self
+                                    .path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
                             Ok(()) => (),
-                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
                             Err(__e) => __xlate_raise("OSError", __e.to_string()),
                         }
                     };

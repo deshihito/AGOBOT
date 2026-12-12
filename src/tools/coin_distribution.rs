@@ -3978,7 +3978,10 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<HashMap<String, f64>> {
-                raw = serde_json::from_str::<serde_json::Value>(&market_json.read_text()).unwrap();
+                raw = serde_json::from_str::<serde_json::Value>(
+                    &std::fs::read_to_string(market_json).unwrap(),
+                )
+                .unwrap();
                 None
             },
         ));
@@ -4030,7 +4033,7 @@ pub fn fetch_token_balances(market_json: &PathBuf) -> HashMap<String, f64> {
             None
         }
     };
-    if !(todo!("UNIMPLEMENTED: isinstance target/class is not statically known")) {
+    if !((balances).as_ref().map_or(false, |__v| (__v.is_object()))) {
         return HashMap::new();
     }
     balances

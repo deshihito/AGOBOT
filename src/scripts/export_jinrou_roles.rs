@@ -290,7 +290,7 @@ pub const TEAMS: &[(&str, &str)] = &[
 // UNIMPLEMENTED: function load_help_roles: return type annotation has no Rust equivalent in v1 (scripts/export_jinrou_roles.py:31:0)
 
 pub fn load_use_slug(path: &PathBuf) -> bool {
-    for node in ast.parse(path.read_text()).body {
+    for node in ast.parse(std::fs::read_to_string(path).unwrap()).body {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
             && node.targets.into_iter().any(|t| {
                 todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
@@ -398,9 +398,14 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
         return 0;
     }
     {
-        match std::fs::create_dir_all(&__data_IMG_DIR()) {
+        let __r = if true {
+            std::fs::create_dir_all(&__data_IMG_DIR())
+        } else {
+            std::fs::create_dir(&__data_IMG_DIR())
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };
@@ -444,7 +449,11 @@ pub fn __py_main(argv: Vec<String>) -> i64 {
             };
         }
     }
-    std::fs::write(&__data_OUT_TS(), &ts).unwrap();
+    {
+        let __s = &ts;
+        std::fs::write(&__data_OUT_TS(), __s).unwrap();
+        __s.chars().count() as i64
+    };
     let mut missing = roles
         .iter()
         .filter(|r| {

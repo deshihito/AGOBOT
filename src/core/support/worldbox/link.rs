@@ -392,7 +392,10 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
             let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
             let __try_res_0 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<Option<Value>> {
-                    parsed = serde_json::from_str::<serde_json::Value>(&raw).unwrap();
+                    parsed = serde_json::from_str::<serde_json::Value>(
+                        &raw.as_str().unwrap().to_string(),
+                    )
+                    .unwrap();
                     None
                 },
             ));
@@ -452,7 +455,7 @@ pub fn _as_dict(raw: &Value) -> Option<Value> {
 
 pub fn is_channel_id(value: &Value) -> bool {
     (value.is_string())
-        && (__data__CHANNEL_ID_RE().match_(&value))
+        && (__data__CHANNEL_ID_RE().match_(&value.as_str().unwrap().to_string()))
             .as_ref()
             .is_some_and(|__x| true)
 }

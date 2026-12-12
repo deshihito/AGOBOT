@@ -2,8 +2,8 @@
  "source": "tests/test_luna_ai.py",
  "from": "python",
  "to": "rust",
- "total": 3628,
- "full": 3368,
+ "total": 3629,
+ "full": 3370,
  "partial": 135,
  "unsupported": [
   {
@@ -194,12 +194,6 @@
   },
   {
    "src": "tests/test_luna_ai.py:623:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_luna_ai.py:623:37",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"

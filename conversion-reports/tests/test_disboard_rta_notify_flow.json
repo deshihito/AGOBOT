@@ -2,8 +2,8 @@
  "source": "tests/test_disboard_rta_notify_flow.py",
  "from": "python",
  "to": "rust",
- "total": 592,
- "full": 501,
+ "total": 593,
+ "full": 503,
  "partial": 45,
  "unsupported": [
   {
@@ -128,12 +128,6 @@
   },
   {
    "src": "tests/test_disboard_rta_notify_flow.py:195:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_disboard_rta_notify_flow.py:195:55",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"

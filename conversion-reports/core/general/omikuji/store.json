@@ -2,8 +2,8 @@
  "source": "core/general/omikuji/store.py",
  "from": "python",
  "to": "rust",
- "total": 189,
- "full": 162,
+ "total": 194,
+ "full": 169,
  "partial": 23,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `__init__` has unannotated parameter(s): path"
-  },
-  {
-   "src": "core/general/omikuji/store.py:68:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/omikuji/store.py:68:37",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   },
   {
    "src": "core/general/omikuji/store.py:106:27",
@@ -121,6 +109,18 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to serde_json::Value object"
+  },
+  {
+   "src": "core/general/omikuji/store.py:76:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/general/omikuji/store.py:78:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "core/general/omikuji/store.py:83:12",

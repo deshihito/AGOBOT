@@ -36,6 +36,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -618,24 +633,19 @@ pub fn parse_ids(text: String) -> Vec<i64> {
 pub fn _int_list(value: &Value) -> Vec<i64> {
     {
         let __src: Vec<Value> = (if (value.is_array()) {
-            {
-                let __v = (value);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .filter(|v| (v.is_i64() || v.is_u64()))
-            .map(|v| v)
-            .collect::<Vec<_>>()
+            value
+                .as_array()
+                .unwrap()
+                .clone()
+                .iter()
+                .filter(|v| {
+                    ({
+                        let __v = &(**v);
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    })
+                })
+                .map(|v| *v)
+                .collect::<Vec<_>>()
         } else {
             {
                 let __src: Vec<String> = (vec![]);
@@ -659,24 +669,19 @@ pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
         (
             "ng_words".to_string(),
             if (words.is_array()) {
-                {
-                    let __v = (words);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .filter(|w| (w.is_string()))
-                .map(|w| w)
-                .collect::<Vec<_>>()
+                words
+                    .as_array()
+                    .unwrap()
+                    .clone()
+                    .iter()
+                    .filter(|w| {
+                        ({
+                            let __v = &(**w);
+                            (__v.is_string())
+                        })
+                    })
+                    .map(|w| *w)
+                    .collect::<Vec<_>>()
             } else {
                 {
                     let __src: Vec<String> = (vec![]);

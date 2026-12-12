@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 322,
- "full": 306,
- "partial": 15,
+ "full": 308,
+ "partial": 13,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_chat.py:138:0",
@@ -67,18 +67,6 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "regex syntax modelled by the Rust regex crate; lookaround/backreferences unsupported"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:82:16",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "core/general/circulation/worldbox_chat.py:83:16",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "core/general/circulation/worldbox_chat.py:119:4",

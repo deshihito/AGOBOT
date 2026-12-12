@@ -1595,7 +1595,7 @@ impl ToolExecutor {
         };
         __this.root = std::path::PathBuf::from(root)
             .canonicalize()
-            .unwrap_or_else(|_| std::path::PathBuf::from(root).clone());
+            .unwrap_or_else(|_| std::path::PathBuf::from(root).to_path_buf());
         __this.command_timeout = command_timeout;
         __this.web_enabled = web_enabled;
         __this.git_backend = Some(git_backend);
@@ -1617,11 +1617,11 @@ impl ToolExecutor {
             self.root
                 .join(&rel)
                 .canonicalize()
-                .unwrap_or_else(|_| self.root.join(&rel).clone())
+                .unwrap_or_else(|_| self.root.join(&rel).to_path_buf())
         } else {
             std::path::PathBuf::from(rel)
                 .canonicalize()
-                .unwrap_or_else(|_| std::path::PathBuf::from(rel).clone())
+                .unwrap_or_else(|_| std::path::PathBuf::from(rel).to_path_buf())
         };
         if p != self.root
             && !p
@@ -1790,7 +1790,7 @@ impl ToolExecutor {
         if !(p.is_file()) {
             return format!("ERROR: file not found: {}", path);
         }
-        let mut text = std::fs::read_to_string(&p).unwrap();
+        let mut text = __xlate_bytes_decode_replace(&std::fs::read(&p).unwrap());
         let mut lines = __xlate_splitlines(&text);
         let mut start = std::cmp::max((offset as i64) - 1, 0);
         let mut end = std::cmp::min(start + (limit as i64), ((lines).len() as i64));
@@ -1826,15 +1826,24 @@ impl ToolExecutor {
             return format!("ERROR: {} already exists. Whole-file overwrite is forbidden; use edit_file with an exact old_text match.", path);
         }
         {
-            match std::fs::create_dir_all(
-                &p.parent().unwrap_or(std::path::Path::new("")).to_path_buf(),
-            ) {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &p.parent().unwrap_or(std::path::Path::new("")).to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(&p.parent().unwrap_or(std::path::Path::new("")).to_path_buf())
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
-        std::fs::write(&p, &content).unwrap();
+        {
+            let __s = &content;
+            std::fs::write(&p, __s).unwrap();
+            __s.chars().count() as i64
+        };
         format!(
             "OK: created {} ({} chars)",
             path,
@@ -1857,7 +1866,11 @@ impl ToolExecutor {
                 count
             );
         }
-        std::fs::write(&p, &text.replace(old_text, new_text, 1)).unwrap();
+        {
+            let __s = &text.replace(old_text, new_text, 1);
+            std::fs::write(&p, __s).unwrap();
+            __s.chars().count() as i64
+        };
         format!("OK: edited {}", path)
     }
     pub fn search_code(&mut self, query: String, glob: Option<String>) -> String {

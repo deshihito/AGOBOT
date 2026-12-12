@@ -32,6 +32,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1269,10 +1284,10 @@ pub fn collect_snapshot(
         .cloned()
         .unwrap_or(serde_json::to_value(&(())).unwrap());
     let mut latency_ms: Option<i64> = { None };
-    if {
+    if ({
         let _ = &latency;
         false
-    } && (latency as f64).is_finite()
+    }) && (latency as f64).is_finite()
         && latency >= 0
     {
         latency_ms = Some(__xlate_round_f64(latency * 1000, None) as i64);
@@ -1313,7 +1328,12 @@ pub fn build_history(
     now = (now).as_ref().is_some_and(|__x| true) || datetime.datetime.now(datetime.timezone.utc);
     let mut today = now.astimezone(__data_JST()).date();
     let mut days: HashMap<String, HashMap<String, i64>> = HashMap::new();
-    if (previous.is_object()) && (__get(&previous, "days").is_object()) {
+    if (previous.is_object())
+        && ({
+            let __v = &(__get(&previous, "days"));
+            (__v.is_object())
+        })
+    {
         for (key, value) in (previous)
             .get("days")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))

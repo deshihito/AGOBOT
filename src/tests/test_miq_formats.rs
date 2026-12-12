@@ -6463,7 +6463,7 @@ pub fn __data__AGO_DIR() -> &'static PathBuf {
     DATA.get_or_init(|| {
         std::path::PathBuf::from(g.__file__)
             .canonicalize()
-            .unwrap_or_else(|_| std::path::PathBuf::from(g.__file__).clone())
+            .unwrap_or_else(|_| std::path::PathBuf::from(g.__file__).to_path_buf())
             .parent()
             .unwrap_or(std::path::Path::new(""))
             .to_path_buf()
@@ -7355,9 +7355,8 @@ impl MiqFontPathRegressionTest {
         let tmp = __td_26.name();
         let mut main = std::path::PathBuf::from(tmp).join("miq.json");
         let mut stray = std::path::PathBuf::from(tmp).join("stray.json");
-        std::fs::write(
-            &stray,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![(
                     ("users").to_string(),
                     (serde_json::Value::Object(
@@ -7381,9 +7380,10 @@ impl MiqFontPathRegressionTest {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&stray, __s).unwrap();
+            __s.chars().count() as i64
+        };
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_miq_formats.py:901:12)
         __td_26.exit();
     }

@@ -3385,7 +3385,7 @@ pub fn verify_bgcut_token(token: String, now: Option<f64>) -> Option<Value> {
         return { None };
     }
     let mut exp = __get(&payload, "exp");
-    if !((exp.is_i64() || exp.is_u64()) || exp.is_f64()) || (exp.is_boolean()) {
+    if !((exp.is_boolean() || exp.is_i64() || exp.is_u64()) || exp.is_f64()) || (exp.is_boolean()) {
         return { None };
     }
     let mut current = if now.is_none() {

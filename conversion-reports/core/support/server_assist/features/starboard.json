@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 675,
- "full": 606,
+ "full": 607,
  "partial": 40,
  "unsupported": [
   {
@@ -47,12 +47,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function _lock_for: return type annotation has no Rust equivalent in v1"
-  },
-  {
-   "src": "core/support/server_assist/features/starboard.py:97:41",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/support/server_assist/features/starboard.py:118:12",

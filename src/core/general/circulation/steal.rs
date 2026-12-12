@@ -931,7 +931,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("last").to_string(),
                             serde_json::to_value(
                                 &(if (last.is_string()) {
-                                    (last).clone()
+                                    serde_json::to_value(&(last.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -945,7 +946,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("day").to_string(),
                             serde_json::to_value(
                                 &(if (day.is_string()) {
-                                    (day).clone()
+                                    serde_json::to_value(&(day.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -958,8 +960,28 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("count").to_string(),
                             serde_json::to_value(
-                                &(if (count.is_i64() || count.is_u64()) && count > 0 {
-                                    serde_json::to_value(&(count as i64)).unwrap()
+                                &(if (count.is_boolean() || count.is_i64() || count.is_u64()) && {
+                                    let __v = &(count);
+                                    if let Some(__b) = __v.as_bool() {
+                                        __b as i64
+                                    } else {
+                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                    }
+                                }
+                                    > 0
+                                {
+                                    serde_json::to_value(
+                                        &({
+                                            let __v = &(count);
+                                            if let Some(__b) = __v.as_bool() {
+                                                __b as i64
+                                            } else {
+                                                __v.as_i64()
+                                                    .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                            }
+                                        } as i64),
+                                    )
+                                    .unwrap()
                                 } else {
                                     serde_json::to_value(&(0)).unwrap()
                                 }),
@@ -977,7 +999,12 @@ pub fn _clean_state(raw: &Value) -> Value {
     let mut targets = __get(&raw, "targets");
     if (targets.is_object()) {
         for (uid, entry) in targets.as_object().unwrap().iter() {
-            if (entry.is_object()) && (__get(&entry, "last").is_string()) {
+            if (entry.is_object())
+                && ({
+                    let __v = &(__get(&entry, "last"));
+                    (__v.is_string())
+                })
+            {
                 (state)
                     .get("targets")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "targets")))

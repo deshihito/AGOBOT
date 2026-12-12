@@ -20,6 +20,9 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -4394,9 +4397,8 @@ impl CoinDistributionTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut path = std::path::PathBuf::from(tmp).join("market.json");
-        std::fs::write(
-            &path,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![(
                     ("balances").to_string(),
                     (serde_json::Value::Object(
@@ -4413,9 +4415,10 @@ impl CoinDistributionTest {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (crate::tools::coin_distribution::fetch_token_balances(&(path)))
@@ -6919,7 +6922,15 @@ impl NewItemsTest {
                 20,
                 60.0,
             ),
-            |uid| wallet.balances.get(uid, 0),
+            |uid| match &(wallet.balances) {
+                Some(__xlate_dict) => {
+                    __get_or(&__xlate_dict, uid, serde_json::to_value(&(0)).unwrap())
+                }
+                None => __xlate_raise(
+                    "AttributeError",
+                    "'NoneType' object has no attribute 'get'".to_string(),
+                ),
+            },
             item_store,
             economy,
         );

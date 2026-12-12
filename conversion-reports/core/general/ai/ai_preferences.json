@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 106,
- "full": 96,
+ "full": 99,
  "partial": 3,
  "unsupported": [
   {
@@ -23,24 +23,6 @@
    "node": "Call",
    "rule": "py-call-default",
    "reason": "default argument requires non-literal expression or unsupported parameter signature"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:19:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:28:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_preferences.py:37:47",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/general/ai/ai_preferences.py:48:0",

@@ -794,7 +794,26 @@ pub fn clean_radio_settings(mut raw: &Value) -> Value {
         station = DEFAULT_STATION;
     }
     let mut channel_id = __get(&raw, "channel_id");
-    if !(channel_id.is_i64() || channel_id.is_u64()) || (channel_id.is_boolean()) || channel_id <= 0
+    if !(channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+        || ({
+            let _ = &{
+                let __v = &(channel_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            };
+            false
+        })
+        || {
+            let __v = &(channel_id);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        } <= 0
     {
         channel_id = ();
     }

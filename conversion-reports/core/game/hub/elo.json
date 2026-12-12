@@ -129,6 +129,18 @@
    "reason": "dict comprehension lowered to serde_json::Value object"
   },
   {
+   "src": "core/game/hub/elo.py:95:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/game/hub/elo.py:97:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "core/game/hub/elo.py:104:4",
    "node": "Function",
    "rule": "param-type-inference",

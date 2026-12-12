@@ -369,6 +369,18 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/game/hub/game_records.py:251:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/game/hub/game_records.py:253:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "core/game/hub/game_records.py:263:16",
    "node": "MethodCall",
    "rule": "py-stdlib-logging",

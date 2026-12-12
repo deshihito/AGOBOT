@@ -2,8 +2,8 @@
  "source": "core/game/gambling/gambling.py",
  "from": "python",
  "to": "rust",
- "total": 595,
- "full": 574,
+ "total": 591,
+ "full": 570,
  "partial": 20,
  "unsupported": [
   {

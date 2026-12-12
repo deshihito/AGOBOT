@@ -4631,9 +4631,8 @@ impl SettingsPersistenceTests {
         self.tmp.cleanup();
     }
     pub fn test_legacy_json_without_new_fields_loads_with_defaults(&mut self) {
-        std::fs::write(
-            &self.path,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![(
                     ("7").to_string(),
                     (serde_json::Value::Object(
@@ -4650,9 +4649,10 @@ impl SettingsPersistenceTests {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&self.path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut cog = _cog(&(self.path));
         cog._load_settings();
         let mut cfg = cog.settings[7 as usize];
@@ -4718,9 +4718,8 @@ impl SettingsPersistenceTests {
         );
     }
     pub fn test_invalid_saved_values_fall_back(&mut self) {
-        std::fs::write(
-            &self.path,
-            &serde_json::to_string(&serde_json::Value::Object(
+        {
+            let __s = &serde_json::to_string(&serde_json::Value::Object(
                 vec![(
                     ("7").to_string(),
                     (serde_json::Value::Object(
@@ -4742,9 +4741,10 @@ impl SettingsPersistenceTests {
                 .into_iter()
                 .collect(),
             ))
-            .unwrap(),
-        )
-        .unwrap();
+            .unwrap();
+            std::fs::write(&self.path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut cog = _cog(&(self.path));
         cog._load_settings();
         todo!(

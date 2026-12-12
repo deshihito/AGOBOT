@@ -33,6 +33,11 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 fn __len(v: &serde_json::Value) -> i64 {
     match v {
         serde_json::Value::Array(a) => a.len() as i64,
@@ -4857,9 +4862,16 @@ impl FakeTable {
             .collect::<Vec<_>>();
             for row in rows {
                 if keys
-                    && keys
-                        .into_iter()
-                        .all(|k| format!("{}", row.get(*k)) == format!("{}", self._values.get(*k)))
+                    && keys.into_iter().all(|k| {
+                        format!("{}", row.get(*k))
+                            == __str_of(&match &(self._values) {
+                                Some(__xlate_dict) => __get(&__xlate_dict, *k),
+                                None => __xlate_raise(
+                                    "AttributeError",
+                                    "'NoneType' object has no attribute 'get'".to_string(),
+                                ),
+                            })
+                    })
                 {
                     if !(self._ignore) {
                         row.update(self._values);

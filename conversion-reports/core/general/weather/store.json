@@ -2,8 +2,8 @@
  "source": "core/general/weather/store.py",
  "from": "python",
  "to": "rust",
- "total": 109,
- "full": 92,
+ "total": 114,
+ "full": 99,
  "partial": 14,
  "unsupported": [
   {
@@ -11,18 +11,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `__init__` has unannotated parameter(s): path"
-  },
-  {
-   "src": "core/general/weather/store.py:37:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/weather/store.py:37:37",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
   }
  ],
  "partial_notes": [
@@ -73,6 +61,18 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/weather/store.py:44:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
+   "src": "core/general/weather/store.py:46:12",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
   },
   {
    "src": "core/general/weather/store.py:50:12",

@@ -1436,7 +1436,25 @@ pub const FLUSH_INTERVAL_SECONDS: f64 = 60.0;
 
 pub fn next_draw_time(mut after: __XlateDatetime) -> __XlateDatetime {
     after = after.astimezone(crate::core::general::items::items::__data_JST());
-    let mut candidate = after.replace();
+    let mut candidate = {
+        let __obj = after;
+        let __xlate_kw_hour = DRAW_HOUR;
+        let __xlate_kw_minute = 0;
+        let __xlate_kw_second = 0;
+        let __xlate_kw_microsecond = 0;
+        __XlateDatetime::new(
+            __obj.date.year,
+            __obj.date.month,
+            __obj.date.day,
+            __xlate_kw_hour,
+            __xlate_kw_minute,
+            __xlate_kw_second,
+            __xlate_kw_microsecond,
+            __obj
+                .offset_min
+                .map(|__o| __XlateTimezone { offset_min: __o }),
+        )
+    };
     if candidate <= after {
         candidate += __XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0);
     }
@@ -1465,8 +1483,8 @@ pub fn _clean_round(raw: &Value) -> Option<Value> {
     let mut pool = __get(&raw, "pool");
     let mut closes_at = __get(&raw, "closes_at");
     let mut tickets_raw = __get(&raw, "tickets");
-    if !((round_id.is_i64() || round_id.is_u64())
-        && (pool.is_i64() || pool.is_u64())
+    if !((round_id.is_boolean() || round_id.is_i64() || round_id.is_u64())
+        && (pool.is_boolean() || pool.is_i64() || pool.is_u64())
         && (closes_at.is_string())
         && (tickets_raw.is_object()))
     {
@@ -1474,25 +1492,87 @@ pub fn _clean_round(raw: &Value) -> Option<Value> {
     }
     let mut tickets = serde_json::Value::Object(vec![].into_iter().collect());
     for (uid, count) in tickets_raw.as_object().unwrap().iter() {
-        if (count.is_i64() || count.is_u64()) && count > 0 {
-            tickets[format!("{}", uid)] = serde_json::to_value(&(count as i64)).unwrap();
+        if (count.is_boolean() || count.is_i64() || count.is_u64()) && {
+            let __v = &(count);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        } > 0
+        {
+            tickets[format!("{}", uid)] = serde_json::to_value(
+                &({
+                    let __v = &(count);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                } as i64),
+            )
+            .unwrap();
         }
     }
     let mut boost = __get(&raw, "boost");
     Some(serde_json::Value::Object(
         vec![
-            (("id").to_string(), (round_id).clone()),
+            (
+                ("id").to_string(),
+                serde_json::to_value(
+                    &({
+                        let __v = &(round_id);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    }),
+                )
+                .unwrap(),
+            ),
             (
                 ("pool").to_string(),
-                serde_json::to_value(&(std::cmp::max(0, pool))).unwrap(),
+                serde_json::to_value(
+                    &(std::cmp::max(0, {
+                        let __v = &(pool);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    })),
+                )
+                .unwrap(),
             ),
             (("tickets").to_string(), (tickets).clone()),
-            (("closes_at").to_string(), (closes_at).clone()),
+            (
+                ("closes_at").to_string(),
+                serde_json::to_value(&(closes_at.as_str().unwrap().to_string())).unwrap(),
+            ),
             (
                 ("boost").to_string(),
                 serde_json::to_value(
-                    &(if (boost.is_i64() || boost.is_u64()) && boost > 0 {
-                        serde_json::to_value(&(boost as i64)).unwrap()
+                    &(if (boost.is_boolean() || boost.is_i64() || boost.is_u64()) && {
+                        let __v = &(boost);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    } > 0
+                    {
+                        serde_json::to_value(
+                            &({
+                                let __v = &(boost);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            } as i64),
+                        )
+                        .unwrap()
                     } else {
                         serde_json::to_value(&(0)).unwrap()
                     }),
@@ -1510,21 +1590,7 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
     if !(raw.is_array()) {
         return history;
     }
-    for entry in {
-        let __v = (raw);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
+    for entry in raw.as_array().unwrap().clone() {
         if !(entry.is_object()) {
             continue;
         }
@@ -1552,8 +1618,14 @@ pub fn _clean_history(raw: &Value) -> Vec<Value> {
             __items.into_iter()
         } {
             if (winner.is_object())
-                && (__get(&winner, "user_id").is_string())
-                && (__get(&winner, "prize").is_i64() || __get(&winner, "prize").is_u64())
+                && ({
+                    let __v = &(__get(&winner, "user_id"));
+                    (__v.is_string())
+                })
+                && ({
+                    let __v = &(__get(&winner, "prize"));
+                    (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                })
             {
                 winners.push(serde_json::Value::Object(
                     vec![

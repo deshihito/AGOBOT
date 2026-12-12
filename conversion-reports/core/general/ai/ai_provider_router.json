@@ -2,8 +2,8 @@
  "source": "core/general/ai/ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 716,
- "full": 639,
+ "total": 723,
+ "full": 655,
  "partial": 35,
  "unsupported": [
   {
@@ -143,60 +143,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:240:11",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:242:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:243:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:245:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:245:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:246:40",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:246:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:247:44",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/general/ai/ai_provider_router.py:247:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/ai/ai_provider_router.py:250:8",

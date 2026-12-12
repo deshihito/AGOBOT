@@ -399,6 +399,12 @@
    "reason": "Python `json` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_jinrou_guide.py:59:15",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "read_text modelled as UTF-8 filesystem read; OSError/UnicodeDecodeError surface as panics"
+  },
+  {
    "src": "tests/test_jinrou_guide.py:60:19",
    "node": "SetComp",
    "rule": "py-setcomp",

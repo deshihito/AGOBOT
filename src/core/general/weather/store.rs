@@ -9,6 +9,10 @@ use std::collections::HashMap;
 
 use std::path::PathBuf;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -351,8 +355,17 @@ impl WeatherUserStore {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/weather/store.py:28:4)
     pub fn _load(&self) -> HashMap<String, String> {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
+            && ({
+                let __v = &(match &(raw) {
+                    Some(__xlate_dict) => __get(&__xlate_dict, "last_area"),
+                    None => __xlate_raise(
+                        "AttributeError",
+                        "'NoneType' object has no attribute 'get'".to_string(),
+                    ),
+                });
+                (__v.is_object())
+            })
         {
             return raw["last_area"]
                 .as_object()
@@ -388,15 +401,28 @@ impl WeatherUserStore {
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
-                        match std::fs::create_dir_all(
-                            &self
-                                ._path
-                                .parent()
-                                .unwrap_or(std::path::Path::new(""))
-                                .to_path_buf(),
-                        ) {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
                             Ok(()) => (),
-                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
                             Err(__e) => __xlate_raise("OSError", __e.to_string()),
                         }
                     };
@@ -411,7 +437,11 @@ impl WeatherUserStore {
                         )
                         .trim_start_matches('.'),
                     );
-                    std::fs::write(&tmp, &serde_json::to_string(&payload).unwrap()).unwrap();
+                    {
+                        let __s = &serde_json::to_string(&payload).unwrap();
+                        std::fs::write(&tmp, __s).unwrap();
+                        __s.chars().count() as i64
+                    };
                     std::fs::rename(&tmp, &self._path).unwrap();
                     None
                 }));

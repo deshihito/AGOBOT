@@ -492,7 +492,8 @@ pub fn best_rta_rows(event_rows: Vec<Value>, slowest: bool, limit: i64) -> Vec<V
                         ("completed_at").to_string(),
                         serde_json::to_value(
                             &(if (completed_at.is_string()) {
-                                (completed_at).clone()
+                                serde_json::to_value(&(completed_at.as_str().unwrap().to_string()))
+                                    .unwrap()
                             } else {
                                 {
                                     let _ = (());
@@ -547,7 +548,8 @@ pub fn pool_rta_boards(
                         ("completed_at").to_string(),
                         serde_json::to_value(
                             &(if (completed_at.is_string()) {
-                                (completed_at).clone()
+                                serde_json::to_value(&(completed_at.as_str().unwrap().to_string()))
+                                    .unwrap()
                             } else {
                                 {
                                     let _ = (());
@@ -633,7 +635,10 @@ pub fn _rta_board_entries(
                 (
                     ("at").to_string(),
                     serde_json::to_value(
-                        &(if (__get(&row, "completed_at").is_string()) {
+                        &(if ({
+                            let __v = &(__get(&row, "completed_at"));
+                            (__v.is_string())
+                        }) {
                             (__get(&row, "completed_at")).clone()
                         } else {
                             {
@@ -706,13 +711,13 @@ pub fn _server_board_entries(rows: Vec<Value>, guild_info: HashMap<i64, Value>) 
                             &({
                                 let __v = (icon.is_string()).clone();
                                 if __v {
-                                    (icon).clone()
+                                    (icon.as_str().unwrap().to_string()).clone()
                                 } else {
                                     serde_json::to_value(&(__v)).unwrap()
                                 }
                             }),
                         ) {
-                            (icon).clone()
+                            serde_json::to_value(&(icon.as_str().unwrap().to_string())).unwrap()
                         } else {
                             {
                                 let _ = (());

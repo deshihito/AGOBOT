@@ -3548,7 +3548,8 @@ pub fn load_json(path: &PathBuf) -> HashMap<String, String> {
     if !(path.exists()) {
         return HashMap::new();
     }
-    let mut data = serde_json::from_str::<serde_json::Value>(&path.read_text()).unwrap();
+    let mut data =
+        serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(path).unwrap()).unwrap();
     if !(data.is_object()) {
         __xlate_raise(
             "ValueError",
@@ -3570,29 +3571,36 @@ pub fn load_json(path: &PathBuf) -> HashMap<String, String> {
 
 pub fn save_json(path: &PathBuf, data: HashMap<String, String>) {
     path.parent.mkdir();
-    let mut temporary = path.with_suffix(path.suffix + ".tmp");
-    temporary.write_text(format!(
-        "{}{}",
-        serde_json::to_string(
-            &{
-                let mut __v = data
-                    .iter()
-                    .map(|(__k, __v)| (__k.clone(), __v.clone()))
-                    .collect::<Vec<_>>()
-                    .clone();
-                __v.sort();
-                if false {
-                    __v.reverse();
+    let mut temporary = path.with_extension(path.suffix + ".tmp".trim_start_matches('.'));
+    {
+        let __s = &format!(
+            "{}{}",
+            serde_json::to_string(
+                &{
+                    let mut __v = data
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<_>>()
+                        .clone();
+                    __v.sort();
+                    if false {
+                        __v.reverse();
+                    }
+                    __v
                 }
-                __v
-            }
-            .into_iter()
-            .collect::<std::collections::HashMap<_, _>>()
-        )
-        .unwrap(),
-        "\n"
-    ));
-    temporary.replace(path);
+                .into_iter()
+                .collect::<std::collections::HashMap<_, _>>()
+            )
+            .unwrap(),
+            "\n"
+        );
+        std::fs::write(&temporary, __s).unwrap();
+        __s.chars().count() as i64
+    };
+    {
+        std::fs::rename(&temporary, &path).unwrap();
+        std::path::PathBuf::from(&path)
+    };
 }
 
 pub async fn sync_target(
@@ -3689,11 +3697,11 @@ pub fn commit_and_push(paths: Vec<PathBuf>, message: String, push: bool, remote:
                     relative_paths.push(format!(
                         "{}",
                         path.canonicalize()
-                            .unwrap_or_else(|_| path.clone())
+                            .unwrap_or_else(|_| path.to_path_buf())
                             .relative_to(
                                 __data_ROOT()
                                     .canonicalize()
-                                    .unwrap_or_else(|_| __data_ROOT().clone())
+                                    .unwrap_or_else(|_| __data_ROOT().to_path_buf())
                             )
                     ));
                     None

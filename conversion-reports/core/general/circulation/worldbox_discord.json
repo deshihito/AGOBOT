@@ -2,9 +2,9 @@
  "source": "core/general/circulation/worldbox_discord.py",
  "from": "python",
  "to": "rust",
- "total": 503,
+ "total": 502,
  "full": 465,
- "partial": 36,
+ "partial": 35,
  "unsupported": [
   {
    "src": "core/general/circulation/worldbox_discord.py:101:55",
@@ -133,12 +133,6 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "core/general/circulation/worldbox_discord.py:85:42",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "core/general/circulation/worldbox_discord.py:97:15",

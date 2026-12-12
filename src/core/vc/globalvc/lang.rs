@@ -400,13 +400,13 @@ pub fn lang_override(guild_id: i64) -> Option<String> {
         &({
             let __v = (raw.is_string()).clone();
             if __v {
-                raw
+                raw.as_str().unwrap().to_string()
             } else {
                 serde_json::to_value(&(__v)).unwrap()
             }
         }),
     ) {
-        Some(__str_of(&(raw)))
+        Some(raw.as_str().unwrap().to_string())
     } else {
         {
             let _ = (());

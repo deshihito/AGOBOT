@@ -2150,7 +2150,7 @@ pub fn _violations_in_source(src: String, label: String) -> Vec<String> {
 
 pub fn _violations(path: &PathBuf) -> Vec<String> {
     _violations_in_source(
-        path.read_text(),
+        std::fs::read_to_string(path).unwrap(),
         format!("{}", path.relative_to(__data_REPO_ROOT())),
     )
 }

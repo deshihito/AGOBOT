@@ -41,6 +41,21 @@ fn __len(v: &serde_json::Value) -> i64 {
         _ => 0,
     }
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2613,13 +2628,13 @@ pub fn _normalize_state(raw: &Value) -> Value {
             &({
                 let __v = (last_word.is_string()).clone();
                 if __v {
-                    (last_word).clone()
+                    (last_word.as_str().unwrap().to_string()).clone()
                 } else {
                     serde_json::to_value(&(__v)).unwrap()
                 }
             }),
         ) {
-            Some(__str_of(&last_word))
+            Some(format!("{}", last_word.as_str().unwrap().to_string()))
         } else {
             {
                 let _ = (());
@@ -2631,24 +2646,19 @@ pub fn _normalize_state(raw: &Value) -> Value {
     let mut used = __get(&raw, "used");
     if (used.is_array()) {
         state["used"] = serde_json::to_value(
-            &({
-                let __v = (used);
-                let mut __items: Vec<Value> = Vec::new();
-                if let Some(__o) = __v.as_object() {
-                    __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                } else if let Some(__a) = __v.as_array() {
-                    __items = __a.clone();
-                } else if let Some(__s) = __v.as_str() {
-                    __items = __s
-                        .chars()
-                        .map(|__c| Value::String(__c.to_string()))
-                        .collect();
-                }
-                __items.into_iter()
-            }
-            .filter(|word| (word.is_string()))
-            .map(|word| __str_of(&word))
-            .collect::<Vec<_>>()),
+            &(used
+                .as_array()
+                .unwrap()
+                .clone()
+                .iter()
+                .filter(|word| {
+                    ({
+                        let __v = &(**word);
+                        (__v.is_string())
+                    })
+                })
+                .map(|word| __str_of(&*word))
+                .collect::<Vec<_>>()),
         )
         .unwrap();
     }
@@ -2662,10 +2672,37 @@ pub fn _normalize_state(raw: &Value) -> Value {
     } {
         let mut value = __get(&raw, &field);
         state[field] = serde_json::to_value(
-            &(if (value.is_i64() || value.is_u64()) && !(value.is_boolean()) && value >= 0 {
-                (value).clone()
+            &(if (value.is_boolean() || value.is_i64() || value.is_u64())
+                && !({
+                    let _ = &{
+                        let __v = &(value);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    };
+                    false
+                })
+                && {
+                    let __v = &(value);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                } >= 0
+            {
+                {
+                    let __v = &(value);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                }
             } else {
-                serde_json::to_value(&(0)).unwrap()
+                0
             }),
         )
         .unwrap();
@@ -2683,7 +2720,9 @@ pub fn _normalize_state(raw: &Value) -> Value {
                     .iter()
                     .filter_map(|__comp_item| {
                         let (user_id, count) = __comp_item.clone();
-                        if (count.is_i64() || count.is_u64()) && !(count.is_boolean()) && count > 0
+                        if (count.is_boolean() || count.is_i64() || count.is_u64())
+                            && !(count.is_boolean())
+                            && count > 0
                         {
                             Some((format!("{}", user_id), (count).clone()))
                         } else {

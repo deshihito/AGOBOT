@@ -2904,16 +2904,32 @@ impl PyFileTreeTests {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut root = std::path::PathBuf::from(tmp);
-        std::fs::write(&root.join("main.py"), &"x").unwrap();
-        std::fs::write(&root.join("note.txt"), &"x").unwrap();
+        {
+            let __s = &"x";
+            std::fs::write(&root.join("main.py"), __s).unwrap();
+            __s.chars().count() as i64
+        };
+        {
+            let __s = &"x";
+            std::fs::write(&root.join("note.txt"), __s).unwrap();
+            __s.chars().count() as i64
+        };
         std::fs::create_dir(&root.join("pkg"))
             .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
-        std::fs::write(&root.join("pkg").join("mod.py"), &"x").unwrap();
+        {
+            let __s = &"x";
+            std::fs::write(&root.join("pkg").join("mod.py"), __s).unwrap();
+            __s.chars().count() as i64
+        };
         std::fs::create_dir(&root.join("empty"))
             .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
         std::fs::create_dir(&root.join("__pycache__"))
             .unwrap_or_else(|__e| __xlate_raise("OSError", __e.to_string()));
-        std::fs::write(&root.join("__pycache__").join("cached.py"), &"x").unwrap();
+        {
+            let __s = &"x";
+            std::fs::write(&root.join("__pycache__").join("cached.py"), __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut tree = self._tree(root);
         __td_0.exit();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -2932,7 +2948,11 @@ impl PyFileTreeTests {
     pub fn test_no_py_files(&mut self) {
         let __td_1 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_1.name();
-        std::fs::write(&std::path::PathBuf::from(tmp).join("a.txt"), &"x").unwrap();
+        {
+            let __s = &"x";
+            std::fs::write(&std::path::PathBuf::from(tmp).join("a.txt"), __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut tree = self._tree(tmp);
         __td_1.exit();
         todo!(

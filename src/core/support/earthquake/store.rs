@@ -541,22 +541,34 @@ impl PostedEvents {
             let __try_res_7 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
-                        match std::fs::create_dir_all(
-                            &self
-                                ._path
-                                .parent()
-                                .unwrap_or(std::path::Path::new(""))
-                                .to_path_buf(),
-                        ) {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
                             Ok(()) => (),
-                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
                             Err(__e) => __xlate_raise("OSError", __e.to_string()),
                         }
                     };
                     let mut tmp = self._path.with_extension(".tmp".trim_start_matches('.'));
-                    std::fs::write(
-                        &tmp,
-                        &serde_json::to_string(&serde_json::Value::Object(
+                    {
+                        let __s = &serde_json::to_string(&serde_json::Value::Object(
                             vec![(
                                 ("posted").to_string(),
                                 serde_json::to_value(&(self._state)).unwrap(),
@@ -564,9 +576,10 @@ impl PostedEvents {
                             .into_iter()
                             .collect(),
                         ))
-                        .unwrap(),
-                    )
-                    .unwrap();
+                        .unwrap();
+                        std::fs::write(&tmp, __s).unwrap();
+                        __s.chars().count() as i64
+                    };
                     {
                         std::fs::rename(&tmp, &self._path).unwrap();
                         std::path::PathBuf::from(&self._path)

@@ -1328,8 +1328,23 @@ pub fn _clean_stats(raw: &Value) -> HashMap<String, i64> {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut value = __get(&raw, activity);
-            if (value.is_i64() || value.is_u64()) && value > 0 {
-                stats.insert(activity.to_string(), value);
+            if (value.is_boolean() || value.is_i64() || value.is_u64()) && {
+                let __v = &(value);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 0
+            {
+                stats.insert(activity.to_string(), {
+                    let __v = &(value);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                });
             }
         }
     }
@@ -1375,8 +1390,34 @@ pub fn _clean_state(raw: &Value) -> Value {
                                 (
                                     ("points").to_string(),
                                     serde_json::to_value(
-                                        &(if (points.is_i64() || points.is_u64()) && points > 0 {
-                                            serde_json::to_value(&(points as i64)).unwrap()
+                                        &(if (points.is_boolean()
+                                            || points.is_i64()
+                                            || points.is_u64())
+                                            && {
+                                                let __v = &(points);
+                                                if let Some(__b) = __v.as_bool() {
+                                                    __b as i64
+                                                } else {
+                                                    __v.as_i64().unwrap_or_else(|| {
+                                                        __v.as_u64().unwrap() as i64
+                                                    })
+                                                }
+                                            } > 0
+                                        {
+                                            serde_json::to_value(
+                                                &({
+                                                    let __v = &(points);
+                                                    if let Some(__b) = __v.as_bool() {
+                                                        __b as i64
+                                                    } else {
+                                                        __v.as_i64().unwrap_or_else(|| {
+                                                            __v.as_u64().unwrap() as i64
+                                                        })
+                                                    }
+                                                }
+                                                    as i64),
+                                            )
+                                            .unwrap()
                                         } else {
                                             serde_json::to_value(&(0)).unwrap()
                                         }),
@@ -1455,8 +1496,26 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("total_points").to_string(),
                                 serde_json::to_value(
-                                    &(if (total.is_i64() || total.is_u64()) && total > 0 {
-                                        (total as i64)
+                                    &(if (total.is_boolean() || total.is_i64() || total.is_u64())
+                                        && {
+                                            let __v = &(total);
+                                            if let Some(__b) = __v.as_bool() {
+                                                __b as i64
+                                            } else {
+                                                __v.as_i64()
+                                                    .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                            }
+                                        } > 0
+                                    {
+                                        ({
+                                            let __v = &(total);
+                                            if let Some(__b) = __v.as_bool() {
+                                                __b as i64
+                                            } else {
+                                                __v.as_i64()
+                                                    .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                            }
+                                        } as i64)
                                     } else {
                                         members
                                             .as_object()
@@ -1499,9 +1558,32 @@ pub fn _clean_state(raw: &Value) -> Value {
                             (
                                 ("level_announced").to_string(),
                                 serde_json::to_value(
-                                    &(if (announced.is_i64() || announced.is_u64()) && announced > 0
+                                    &(if (announced.is_boolean()
+                                        || announced.is_i64()
+                                        || announced.is_u64())
+                                        && {
+                                            let __v = &(announced);
+                                            if let Some(__b) = __v.as_bool() {
+                                                __b as i64
+                                            } else {
+                                                __v.as_i64()
+                                                    .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                            }
+                                        } > 0
                                     {
-                                        serde_json::to_value(&(announced as i64)).unwrap()
+                                        serde_json::to_value(
+                                            &({
+                                                let __v = &(announced);
+                                                if let Some(__b) = __v.as_bool() {
+                                                    __b as i64
+                                                } else {
+                                                    __v.as_i64().unwrap_or_else(|| {
+                                                        __v.as_u64().unwrap() as i64
+                                                    })
+                                                }
+                                            } as i64),
+                                        )
+                                        .unwrap()
                                     } else {
                                         serde_json::to_value(&(1)).unwrap()
                                     }),
@@ -1550,13 +1632,36 @@ pub fn _clean_state(raw: &Value) -> Value {
         }
     }
     let mut next_id = __get(&raw, "next_id");
-    if (next_id.is_i64() || next_id.is_u64()) && next_id > 0 {
-        state["next_id"] = serde_json::to_value(&(next_id)).unwrap();
+    if (next_id.is_boolean() || next_id.is_i64() || next_id.is_u64()) && {
+        let __v = &(next_id);
+        if let Some(__b) = __v.as_bool() {
+            __b as i64
+        } else {
+            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+        }
+    } > 0
+    {
+        state["next_id"] = serde_json::to_value(
+            &({
+                let __v = &(next_id);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            }),
+        )
+        .unwrap();
     }
     let mut cooldowns = __get(&raw, "cooldowns");
     if (cooldowns.is_object()) {
         for (uid, entry) in cooldowns.as_object().unwrap().iter() {
-            if (entry.is_object()) && (__get(&entry, "until").is_string()) {
+            if (entry.is_object())
+                && ({
+                    let __v = &(__get(&entry, "until"));
+                    (__v.is_string())
+                })
+            {
                 (state)
                     .get("cooldowns")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cooldowns")))
@@ -1603,7 +1708,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                 (state)
                     .get("bonus_claims")
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bonus_claims")))
-                    .clone()[format!("{}", uid)] = serde_json::to_value(&(day)).unwrap();
+                    .clone()[format!("{}", uid)] =
+                    serde_json::to_value(&(day.as_str().unwrap().to_string())).unwrap();
             }
         }
     }

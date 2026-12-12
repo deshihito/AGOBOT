@@ -1294,7 +1294,12 @@ pub fn _clean_state(raw: &Value) -> Value {
     let mut users = __get(&raw, "users");
     if (users.is_object()) {
         for (uid, entry) in users.as_object().unwrap().iter() {
-            if (entry.is_object()) && (__get(&entry, "until").is_string()) {
+            if (entry.is_object())
+                && ({
+                    let __v = &(__get(&entry, "until"));
+                    (__v.is_string())
+                })
+            {
                 let mut cleaned = serde_json::Value::Object(
                     vec![
                         (
@@ -1333,7 +1338,10 @@ pub fn _clean_state(raw: &Value) -> Value {
                     ));
                     vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
                 } {
-                    if (__get(&entry, &key).is_string()) {
+                    if ({
+                        let __v = &(__get(&entry, &key));
+                        (__v.is_string())
+                    }) {
                         cleaned[key] = serde_json::to_value(
                             &((entry)
                                 .get(key.as_str())
@@ -1346,8 +1354,26 @@ pub fn _clean_state(raw: &Value) -> Value {
                     }
                 }
                 let mut attempts = __get(&entry, "jb_attempts");
-                if (attempts.is_i64() || attempts.is_u64()) && attempts > 0 {
-                    cleaned["jb_attempts"] = serde_json::to_value(&(attempts)).unwrap();
+                if (attempts.is_boolean() || attempts.is_i64() || attempts.is_u64()) && {
+                    let __v = &(attempts);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                } > 0
+                {
+                    cleaned["jb_attempts"] = serde_json::to_value(
+                        &({
+                            let __v = &(attempts);
+                            if let Some(__b) = __v.as_bool() {
+                                __b as i64
+                            } else {
+                                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                            }
+                        }),
+                    )
+                    .unwrap();
                 }
                 (state)
                     .get("users")

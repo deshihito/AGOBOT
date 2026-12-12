@@ -264,7 +264,7 @@ pub fn data_path(filename: String) -> PathBuf {
 pub fn stray_path(module_file: &PathBuf, filename: String) -> PathBuf {
     std::path::PathBuf::from(module_file)
         .canonicalize()
-        .unwrap_or_else(|_| std::path::PathBuf::from(module_file).clone())
+        .unwrap_or_else(|_| std::path::PathBuf::from(module_file).to_path_buf())
         .parent()
         .unwrap_or(std::path::Path::new(""))
         .to_path_buf()

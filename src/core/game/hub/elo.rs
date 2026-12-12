@@ -523,15 +523,26 @@ impl EloStore {
     }
     pub fn _flush(&self) {
         {
-            match std::fs::create_dir_all(
-                &self
-                    ._path
-                    .parent()
-                    .unwrap_or(std::path::Path::new(""))
-                    .to_path_buf(),
-            ) {
+            let __r = if true {
+                std::fs::create_dir_all(
+                    &self
+                        ._path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            } else {
+                std::fs::create_dir(
+                    &self
+                        ._path
+                        .parent()
+                        .unwrap_or(std::path::Path::new(""))
+                        .to_path_buf(),
+                )
+            };
+            match __r {
                 Ok(()) => (),
-                Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
                 Err(__e) => __xlate_raise("OSError", __e.to_string()),
             }
         };
@@ -546,7 +557,11 @@ impl EloStore {
             )
             .trim_start_matches('.'),
         );
-        std::fs::write(&tmp, &serde_json::to_string(&self._data).unwrap()).unwrap();
+        {
+            let __s = &serde_json::to_string(&self._data).unwrap();
+            std::fs::write(&tmp, __s).unwrap();
+            __s.chars().count() as i64
+        };
         std::fs::rename(&tmp, &self._path).unwrap();
     }
     // UNIMPLEMENTED: function `_key` has unannotated parameter(s): guild_id, user_id (core/game/hub/elo.py:101:4)

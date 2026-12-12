@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autoreact.py",
  "from": "python",
  "to": "rust",
- "total": 342,
- "full": 296,
+ "total": 341,
+ "full": 297,
  "partial": 24,
  "unsupported": [
   {
@@ -23,18 +23,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `clear` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:47:42",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/support/server_assist/features/autoreact.py:48:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/support/server_assist/features/autoreact.py:68:4",

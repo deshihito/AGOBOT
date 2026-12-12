@@ -4331,7 +4331,12 @@ pub fn _read_json(path: &PathBuf) -> Value {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Value> {
-                return Some(serde_json::from_str::<serde_json::Value>(&path.read_text()).unwrap());
+                return Some(
+                    serde_json::from_str::<serde_json::Value>(
+                        &std::fs::read_to_string(path).unwrap(),
+                    )
+                    .unwrap(),
+                );
                 None
             }));
         match __try_res_0 {
@@ -4382,9 +4387,16 @@ pub fn _read_json(path: &PathBuf) -> Value {
 
 pub fn _write_json(path: &PathBuf, payload: &Value) {
     path.parent.mkdir();
-    let mut tmp = path.with_suffix(path.suffix + ".tmp");
-    tmp.write_text(serde_json::to_string(&payload).unwrap());
-    tmp.replace(path);
+    let mut tmp = path.with_extension(path.suffix + ".tmp".trim_start_matches('.'));
+    {
+        let __s = &serde_json::to_string(&payload).unwrap();
+        std::fs::write(&tmp, __s).unwrap();
+        __s.chars().count() as i64
+    };
+    {
+        std::fs::rename(&tmp, &path).unwrap();
+        std::path::PathBuf::from(&path)
+    };
 }
 
 pub fn describe_current(users_io: UsersIO, data_dir: &PathBuf) -> Value {
@@ -4449,7 +4461,18 @@ pub fn apply_reset(
     if is_reset_state(rows, &(pool_raw)) {
         return todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust");
     }
-    backup_dir.mkdir();
+    {
+        let __r = if true {
+            std::fs::create_dir_all(backup_dir)
+        } else {
+            std::fs::create_dir(backup_dir)
+        };
+        match __r {
+            Ok(()) => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) => __xlate_raise("OSError", __e.to_string()),
+        }
+    };
     _write_json(
         __truediv((backup_dir as f64), ("users.json" as f64)),
         &(serde_json::to_value(&(rows)).unwrap()),
@@ -4460,7 +4483,12 @@ pub fn apply_reset(
     } {
         let mut source = __truediv((data_dir as f64), (name as f64));
         if source.exists() {
-            __truediv((backup_dir as f64), (name as f64)).write_bytes(source.read_bytes());
+            {
+                let __d = std::fs::read(source).unwrap();
+                let __n = __d.len() as i64;
+                std::fs::write(__truediv((backup_dir as f64), (name as f64)), &__d).unwrap();
+                __n
+            };
         }
     }
     _write_json(
@@ -4523,21 +4551,7 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
             ),
         );
     }
-    for row in {
-        let __v = (rows);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
+    for row in rows.as_array().unwrap().clone() {
         users_io.set_balance(
             __str_of(
                 &(row)
@@ -4571,7 +4585,12 @@ pub fn restore_backup(users_io: UsersIO, data_dir: &PathBuf, backup_dir: &PathBu
         if source.exists() {
             let mut target = __truediv((data_dir as f64), (name as f64));
             target.parent.mkdir();
-            target.write_bytes(source.read_bytes());
+            {
+                let __d = std::fs::read(source).unwrap();
+                let __n = __d.len() as i64;
+                std::fs::write(target, &__d).unwrap();
+                __n
+            };
         }
     }
     let mut after = users_io.fetch_all();

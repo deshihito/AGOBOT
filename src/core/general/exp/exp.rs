@@ -279,14 +279,24 @@ pub fn __global__EXP_LOCK() -> &'static std::sync::Mutex<()> {
 
 pub fn _write_exp_file(payload: String) {
     {
-        match std::fs::create_dir_all(
-            &EXP_FILE
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf(),
-        ) {
+        let __r = if true {
+            std::fs::create_dir_all(
+                &EXP_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        } else {
+            std::fs::create_dir(
+                &EXP_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };

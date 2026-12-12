@@ -18,6 +18,8 @@ use std::collections::HashMap;
 
 use std::collections::HashSet;
 
+type Counter = Vec<(String, i64)>;
+
 use serde_json::Value;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -868,12 +870,15 @@ impl MendouGame {
         if self.finished() || self.chain_active() || user_id != self.starter {
             return false;
         }
-        if self
+        if (self
             .hands
             .get(&user_id)
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", user_id)))
-            .clone()
-            .get(kind, 0)
+            .clone())
+        .iter()
+        .find(|(__k, _)| __k == &kind)
+        .map(|(_, __v)| __v.clone())
+        .unwrap_or(0)
             <= 0
         {
             return false;

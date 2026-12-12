@@ -1439,8 +1439,17 @@ impl OmikujiStore {
     // UNIMPLEMENTED: function `__init__` has unannotated parameter(s): path (core/general/omikuji/store.py:59:4)
     pub fn _load(&self) -> Value {
         let mut raw = crate::core::support::data_paths::read_json(&(self._path));
-        if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
+        if (raw).as_ref().map_or(false, |__v| (__v.is_object()))
+            && ({
+                let __v = &(match &(raw) {
+                    Some(__xlate_dict) => __get(&__xlate_dict, "entries"),
+                    None => __xlate_raise(
+                        "AttributeError",
+                        "'NoneType' object has no attribute 'get'".to_string(),
+                    ),
+                });
+                (__v.is_object())
+            })
         {
             return serde_json::Value::Object(
                 raw["entries"]
@@ -1479,15 +1488,28 @@ impl OmikujiStore {
             let __try_res_0 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     {
-                        match std::fs::create_dir_all(
-                            &self
-                                ._path
-                                .parent()
-                                .unwrap_or(std::path::Path::new(""))
-                                .to_path_buf(),
-                        ) {
+                        let __r = if true {
+                            std::fs::create_dir_all(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        } else {
+                            std::fs::create_dir(
+                                &self
+                                    ._path
+                                    .parent()
+                                    .unwrap_or(std::path::Path::new(""))
+                                    .to_path_buf(),
+                            )
+                        };
+                        match __r {
                             Ok(()) => (),
-                            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+                            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => {
+                                ()
+                            }
                             Err(__e) => __xlate_raise("OSError", __e.to_string()),
                         }
                     };
@@ -1502,7 +1524,11 @@ impl OmikujiStore {
                         )
                         .trim_start_matches('.'),
                     );
-                    std::fs::write(&tmp, &serde_json::to_string(&payload).unwrap()).unwrap();
+                    {
+                        let __s = &serde_json::to_string(&payload).unwrap();
+                        std::fs::write(&tmp, __s).unwrap();
+                        __s.chars().count() as i64
+                    };
                     std::fs::rename(&tmp, &self._path).unwrap();
                     None
                 }));

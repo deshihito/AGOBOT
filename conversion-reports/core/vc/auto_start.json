@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 250,
- "full": 211,
+ "full": 213,
  "partial": 20,
  "unsupported": [
   {
@@ -47,18 +47,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/vc/auto_start.py:97:72",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
-  },
-  {
-   "src": "core/vc/auto_start.py:97:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `strip` has no rule"
   },
   {
    "src": "core/vc/auto_start.py:103:0",

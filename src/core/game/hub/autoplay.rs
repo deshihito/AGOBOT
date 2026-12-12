@@ -25,16 +25,6 @@
 
 use serde_json::Value;
 
-fn __truthy(v: &serde_json::Value) -> bool {
-    match v {
-        serde_json::Value::Null => false,
-        serde_json::Value::Bool(b) => *b,
-        serde_json::Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
-        serde_json::Value::String(s) => !s.is_empty(),
-        serde_json::Value::Array(a) => !a.is_empty(),
-        serde_json::Value::Object(o) => !o.is_empty(),
-    }
-}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -951,9 +941,9 @@ impl AutoplayResult {
 pub fn _label(action: &Value) -> String {
     __str_of(
         &(if (action.is_string()) {
-            (action).clone()
+            action.as_str().unwrap().to_string()
         } else {
-            serde_json::to_value(&(serde_json::to_string(&action).unwrap())).unwrap()
+            serde_json::to_string(&action).unwrap()
         }),
     )
 }
@@ -1036,15 +1026,8 @@ pub fn _extract_answer(data: &Value) -> Value {
         };
     }
     if (data.is_array()) {
-        return (if __truthy(&(data)) {
-            _extract_answer(
-                &((data)
-                    .get((0) as usize)
-                    .unwrap_or_else(|| {
-                        __xlate_raise("IndexError", "list index out of range".to_string())
-                    })
-                    .clone()),
-            )
+        return (if !(data.as_array().unwrap().clone()).is_empty() {
+            _extract_answer(&(__xlate_index(&data.as_array().unwrap().clone(), 0 as i64)))
         } else {
             {
                 let _ = (());
@@ -1067,13 +1050,30 @@ pub fn _match(answer: &Value, legal_actions: Vec<Value>) -> (bool, Value) {
         .iter()
         .map(|a| _label(&(*a)))
         .collect::<Vec<_>>();
-    if (answer.is_i64() || answer.is_u64()) {
+    if (answer.is_boolean() || answer.is_i64() || answer.is_u64()) {
         return {
             let __t = (if {
-                let __cmp_0 = answer;
+                let __cmp_0 = {
+                    let __v = &(answer);
+                    if let Some(__b) = __v.as_bool() {
+                        __b as i64
+                    } else {
+                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                    }
+                };
                 (0 <= __cmp_0) && (__cmp_0 < ((legal_actions).len() as i64))
             } {
-                (true, __xlate_index(&legal_actions, answer as i64))
+                (
+                    true,
+                    __xlate_index(&legal_actions, {
+                        let __v = &(answer);
+                        if let Some(__b) = __v.as_bool() {
+                            __b as i64
+                        } else {
+                            __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                        }
+                    } as i64),
+                )
             } else {
                 {
                     let __t = ((false, ()));

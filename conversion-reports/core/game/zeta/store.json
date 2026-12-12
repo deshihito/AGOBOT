@@ -2,8 +2,8 @@
  "source": "core/game/zeta/store.py",
  "from": "python",
  "to": "rust",
- "total": 102,
- "full": 65,
+ "total": 104,
+ "full": 70,
  "partial": 17,
  "unsupported": [
   {
@@ -77,24 +77,6 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
-  },
-  {
-   "src": "core/game/zeta/store.py:87:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/game/zeta/store.py:88:38",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/game/zeta/store.py:88:62",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/game/zeta/store.py:93:4",
@@ -193,6 +175,12 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "core/game/zeta/store.py:69:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
   },
   {
    "src": "core/game/zeta/store.py:71:8",

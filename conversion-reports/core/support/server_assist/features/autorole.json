@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/autorole.py",
  "from": "python",
  "to": "rust",
- "total": 219,
- "full": 196,
+ "total": 218,
+ "full": 195,
  "partial": 13,
  "unsupported": [
   {

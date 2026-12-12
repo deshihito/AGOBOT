@@ -6474,7 +6474,7 @@ impl TradeModalFiniteTest {
                 let __t = (("buy".to_string(), "sell".to_string()));
                 vec![__t.0.clone(), __t.1.clone()].into_iter()
             } {
-                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (args, modal, cog, interaction, kwargs) escape into enclosing scope (tests/test_safety_money.py:452:16)
+                // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (kwargs, args, modal, cog, interaction) escape into enclosing scope (tests/test_safety_money.py:452:16)
             }
         }
     }

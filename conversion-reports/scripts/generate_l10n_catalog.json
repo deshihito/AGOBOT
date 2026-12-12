@@ -2,8 +2,8 @@
  "source": "scripts/generate_l10n_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 123,
- "full": 99,
+ "total": 122,
+ "full": 98,
  "partial": 8,
  "unsupported": [
   {

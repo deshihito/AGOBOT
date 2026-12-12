@@ -4072,7 +4072,11 @@ impl RefundOrphanedFlushOrderTest {
             .into_iter()
             .collect(),
         );
-        std::fs::write(&path, &serde_json::to_string(&state).unwrap()).unwrap();
+        {
+            let __s = &serde_json::to_string(&state).unwrap();
+            std::fs::write(&path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
             path,
             Some(__XlateRandom::new_seeded(42)),

@@ -891,7 +891,10 @@ pub fn validate_params(spec: ActionSpec, params: Option<Value>) -> Value {
     if !((params).as_ref().is_some_and(|__x| __truthy(__x))) {
         return serde_json::Value::Object(vec![].into_iter().collect());
     }
-    if !(params.clone().unwrap().is_object()) {
+    if !({
+        let __v = &(params.clone().unwrap());
+        (__v.is_object())
+    }) {
         __xlate_raise(
             "ValueError",
             format!("{}", "params は辞書で指定してください。"),

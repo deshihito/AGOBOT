@@ -255,6 +255,12 @@
    "reason": "parameter type(s) of `_write_state` inferred from same-module call sites/defaults: payload: Value"
   },
   {
+   "src": "tests/test_circulation.py:53:4",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_circulation.py:61:0",
    "node": "Class",
    "rule": "py-class-data",

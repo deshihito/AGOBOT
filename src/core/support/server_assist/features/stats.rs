@@ -2509,7 +2509,9 @@ pub fn _counts(guild: &Value) -> HashMap<String, i64> {
 }
 
 pub fn _as_epoch(value: &Value) -> f64 {
-    if (value.is_boolean()) || !((value.is_i64() || value.is_u64()) || value.is_f64()) {
+    if (value.is_boolean())
+        || !((value.is_boolean() || value.is_i64() || value.is_u64()) || value.is_f64())
+    {
         return 0.0;
     }
     (value as f64)
@@ -2581,10 +2583,10 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         .into_iter()
         .collect(),
     );
-    let mut renames = if {
+    let mut renames = if ({
         let _ = &guild_id;
         false
-    } {
+    }) {
         _last_renames_by_channel(guild_id)
     } else {
         serde_json::Value::Object(vec![].into_iter().collect())
@@ -2617,10 +2619,10 @@ pub async fn update_stats(guild: &Value, current: &Value, force: bool) {
         if !(force) && now - renames.get(channel_id, 0.0) < MIN_RENAME_INTERVAL_SECONDS {
             continue;
         }
-        if {
+        if ({
             let _ = &guild_id;
             false
-        } {
+        }) {
             // UNIMPLEMENTED: assignment target is unsupported (core/support/server_assist/features/stats.py:128:12)
             (_record_renames(guild_id, renames, now)).await;
         }

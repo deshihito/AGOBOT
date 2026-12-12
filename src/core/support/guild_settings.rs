@@ -463,7 +463,10 @@ impl GuildSettings {
                 .iter()
                 .filter_map(|__comp_item| {
                     let (guild_id, sections) = __comp_item.clone();
-                    if (__get(&sections, &section).is_object()) {
+                    if ({
+                        let __v = &(__get(&sections, &section));
+                        (__v.is_object())
+                    }) {
                         Some((
                             guild_id,
                             ((sections)
@@ -610,16 +613,13 @@ pub fn autoplay_enabled(guild_id: Option<i64>) -> bool {
     }
     let mut value = __get(&raw, "enabled");
     (if (value.is_boolean()) {
-        (value).clone()
+        value.as_bool().unwrap()
     } else {
-        serde_json::to_value(
-            &(AUTOPLAY_DEFAULTS
-                .iter()
-                .find(|(__k, _)| *__k == "enabled")
-                .map(|(_, __v)| *__v)
-                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")))),
-        )
-        .unwrap()
+        AUTOPLAY_DEFAULTS
+            .iter()
+            .find(|(__k, _)| *__k == "enabled")
+            .map(|(_, __v)| *__v)
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "enabled")))
     })
     .as_bool()
     .unwrap()
@@ -665,7 +665,11 @@ pub fn weather_settings(guild_id: i64) -> Value {
         serde_json::to_value(&(__data_WEATHER_DEFAULTS())).unwrap_or(serde_json::Value::Null);
     if __truthy(
         &({
-            let __v = (__get(&raw, "default_area").is_string()).clone();
+            let __v = ({
+                let __v = &(__get(&raw, "default_area"));
+                (__v.is_string())
+            })
+            .clone();
             if __v {
                 (raw)
                     .get("default_area")
@@ -684,7 +688,10 @@ pub fn weather_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    if (__get(&raw, "post_enabled").is_boolean()) {
+    if ({
+        let __v = &(__get(&raw, "post_enabled"));
+        (__v.is_boolean())
+    }) {
         result["post_enabled"] = serde_json::to_value(
             &((raw)
                 .get("post_enabled")
@@ -693,7 +700,10 @@ pub fn weather_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    if (__get(&raw, "post_channel_id").is_i64() || __get(&raw, "post_channel_id").is_u64()) {
+    if ({
+        let __v = &(__get(&raw, "post_channel_id"));
+        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+    }) {
         result["post_channel_id"] = serde_json::to_value(
             &((raw)
                 .get("post_channel_id")
@@ -704,7 +714,11 @@ pub fn weather_settings(guild_id: i64) -> Value {
     }
     if __truthy(
         &({
-            let __v = (__get(&raw, "post_time").is_string()).clone();
+            let __v = ({
+                let __v = &(__get(&raw, "post_time"));
+                (__v.is_string())
+            })
+            .clone();
             if __v {
                 (raw)
                     .get("post_time")
@@ -725,7 +739,11 @@ pub fn weather_settings(guild_id: i64) -> Value {
     }
     if __truthy(
         &({
-            let __v = (__get(&raw, "posted_date").is_string()).clone();
+            let __v = ({
+                let __v = &(__get(&raw, "posted_date"));
+                (__v.is_string())
+            })
+            .clone();
             if __v {
                 (raw)
                     .get("posted_date")
@@ -826,7 +844,10 @@ pub fn news_settings(guild_id: i64) -> Value {
     result["custom_feeds"] = serde_json::to_value(&(vec![])).unwrap();
     result["custom_seen"] = serde_json::to_value(&(vec![])).unwrap();
     result["custom_seeded"] = serde_json::to_value(&(vec![])).unwrap();
-    if (__get(&raw, "enabled").is_boolean()) {
+    if ({
+        let __v = &(__get(&raw, "enabled"));
+        (__v.is_boolean())
+    }) {
         result["enabled"] = serde_json::to_value(
             &((raw)
                 .get("enabled")
@@ -835,7 +856,10 @@ pub fn news_settings(guild_id: i64) -> Value {
         )
         .unwrap();
     }
-    if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64()) {
+    if ({
+        let __v = &(__get(&raw, "channel_id"));
+        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+    }) {
         result["channel_id"] = serde_json::to_value(
             &((raw)
                 .get("channel_id")
@@ -846,35 +870,29 @@ pub fn news_settings(guild_id: i64) -> Value {
     }
     let mut feeds = __get(&raw, "feeds");
     if (feeds.is_array()) {
-        let mut cleaned = {
-            let __v = (feeds);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        }
-        .filter(|key| {
-            __truthy(
-                &({
-                    let __v = (key.is_string()).clone();
-                    if __v {
-                        key
-                    } else {
-                        serde_json::to_value(&(__v)).unwrap()
-                    }
-                }),
-            )
-        })
-        .map(|key| key)
-        .collect::<Vec<_>>();
+        let mut cleaned = feeds
+            .as_array()
+            .unwrap()
+            .clone()
+            .iter()
+            .filter(|key| {
+                __truthy(
+                    &({
+                        let __v = ({
+                            let __v = &(**key);
+                            (__v.is_string())
+                        })
+                        .clone();
+                        if __v {
+                            **key
+                        } else {
+                            serde_json::to_value(&(__v)).unwrap()
+                        }
+                    }),
+                )
+            })
+            .map(|key| *key)
+            .collect::<Vec<_>>();
         if !(cleaned).is_empty() {
             result["feeds"] = serde_json::to_value(&(cleaned)).unwrap();
         }
@@ -883,35 +901,29 @@ pub fn news_settings(guild_id: i64) -> Value {
     if (seen.is_array()) {
         result["seen"] = serde_json::to_value(
             &(__xlate_slice_vec(
-                &{
-                    let __v = (seen);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .filter(|link| {
-                    __truthy(
-                        &({
-                            let __v = (link.is_string()).clone();
-                            if __v {
-                                link
-                            } else {
-                                serde_json::to_value(&(__v)).unwrap()
-                            }
-                        }),
-                    )
-                })
-                .map(|link| link)
-                .collect::<Vec<_>>(),
+                &seen
+                    .as_array()
+                    .unwrap()
+                    .clone()
+                    .iter()
+                    .filter(|link| {
+                        __truthy(
+                            &({
+                                let __v = ({
+                                    let __v = &(**link);
+                                    (__v.is_string())
+                                })
+                                .clone();
+                                if __v {
+                                    **link
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        )
+                    })
+                    .map(|link| *link)
+                    .collect::<Vec<_>>(),
                 Some(-NEWS_SEEN_LIMIT as i64),
                 None,
                 None,
@@ -922,32 +934,48 @@ pub fn news_settings(guild_id: i64) -> Value {
     let mut raw_feeds = __get(&raw, "custom_feeds");
     if (raw_feeds.is_array()) {
         let mut cleaned_feeds: Vec<Value> = Vec::new();
-        for entry in {
-            let __v = (raw_feeds);
-            let mut __items: Vec<Value> = Vec::new();
-            if let Some(__o) = __v.as_object() {
-                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-            } else if let Some(__a) = __v.as_array() {
-                __items = __a.clone();
-            } else if let Some(__s) = __v.as_str() {
-                __items = __s
-                    .chars()
-                    .map(|__c| Value::String(__c.to_string()))
-                    .collect();
-            }
-            __items.into_iter()
-        } {
+        for entry in raw_feeds.as_array().unwrap().clone() {
             if !(entry.is_object()) {
                 continue;
             }
             let mut name = __get(&entry, "name");
             let mut url = __get(&entry, "url");
             if (name.is_string())
-                && name.strip()
+                && !(name.as_str().unwrap().to_string().trim().to_string()).is_empty()
                 && (url.is_string())
-                && url.startswith(("https://".to_string(), "http://".to_string()))
+                && (url.as_str().unwrap().to_string().starts_with(&"https://")
+                    || url.as_str().unwrap().to_string().starts_with(&"http://"))
             {
-                cleaned_feeds.push(serde_json::Value::Object(vec![(("name").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap()), (("url").to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).unwrap())].into_iter().collect()));
+                cleaned_feeds.push(serde_json::Value::Object(
+                    vec![
+                        (
+                            ("name").to_string(),
+                            serde_json::to_value(
+                                &(__xlate_slice_str(
+                                    &name.as_str().unwrap().to_string().trim().to_string(),
+                                    None,
+                                    Some(50 as i64),
+                                    None,
+                                )),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("url").to_string(),
+                            serde_json::to_value(
+                                &(__xlate_slice_str(
+                                    &url.as_str().unwrap().to_string().trim().to_string(),
+                                    None,
+                                    Some(500 as i64),
+                                    None,
+                                )),
+                            )
+                            .unwrap(),
+                        ),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ));
             }
             if ((cleaned_feeds).len() as i64) >= MAX_CUSTOM_FEEDS {
                 break;
@@ -959,35 +987,29 @@ pub fn news_settings(guild_id: i64) -> Value {
     if (custom_seen.is_array()) {
         result["custom_seen"] = serde_json::to_value(
             &(__xlate_slice_vec(
-                &{
-                    let __v = (custom_seen);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .filter(|link| {
-                    __truthy(
-                        &({
-                            let __v = (link.is_string()).clone();
-                            if __v {
-                                link
-                            } else {
-                                serde_json::to_value(&(__v)).unwrap()
-                            }
-                        }),
-                    )
-                })
-                .map(|link| link)
-                .collect::<Vec<_>>(),
+                &custom_seen
+                    .as_array()
+                    .unwrap()
+                    .clone()
+                    .iter()
+                    .filter(|link| {
+                        __truthy(
+                            &({
+                                let __v = ({
+                                    let __v = &(**link);
+                                    (__v.is_string())
+                                })
+                                .clone();
+                                if __v {
+                                    **link
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        )
+                    })
+                    .map(|link| *link)
+                    .collect::<Vec<_>>(),
                 Some(-NEWS_SEEN_LIMIT as i64),
                 None,
                 None,
@@ -999,35 +1021,29 @@ pub fn news_settings(guild_id: i64) -> Value {
     if (custom_seeded.is_array()) {
         result["custom_seeded"] = serde_json::to_value(
             &(__xlate_slice_vec(
-                &{
-                    let __v = (custom_seeded);
-                    let mut __items: Vec<Value> = Vec::new();
-                    if let Some(__o) = __v.as_object() {
-                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-                    } else if let Some(__a) = __v.as_array() {
-                        __items = __a.clone();
-                    } else if let Some(__s) = __v.as_str() {
-                        __items = __s
-                            .chars()
-                            .map(|__c| Value::String(__c.to_string()))
-                            .collect();
-                    }
-                    __items.into_iter()
-                }
-                .filter(|u| {
-                    __truthy(
-                        &({
-                            let __v = (u.is_string()).clone();
-                            if __v {
-                                u
-                            } else {
-                                serde_json::to_value(&(__v)).unwrap()
-                            }
-                        }),
-                    )
-                })
-                .map(|u| u)
-                .collect::<Vec<_>>(),
+                &custom_seeded
+                    .as_array()
+                    .unwrap()
+                    .clone()
+                    .iter()
+                    .filter(|u| {
+                        __truthy(
+                            &({
+                                let __v = ({
+                                    let __v = &(**u);
+                                    (__v.is_string())
+                                })
+                                .clone();
+                                if __v {
+                                    **u
+                                } else {
+                                    serde_json::to_value(&(__v)).unwrap()
+                                }
+                            }),
+                        )
+                    })
+                    .map(|u| *u)
+                    .collect::<Vec<_>>(),
                 None,
                 Some(MAX_CUSTOM_FEEDS as i64),
                 None,

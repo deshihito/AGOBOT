@@ -938,7 +938,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("last").to_string(),
                             serde_json::to_value(
                                 &(if (last.is_string()) {
-                                    (last).clone()
+                                    serde_json::to_value(&(last.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -951,8 +952,27 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("session_left").to_string(),
                             serde_json::to_value(
-                                &(if (left.is_i64() || left.is_u64()) && left > 0 {
-                                    serde_json::to_value(&(left as i64)).unwrap()
+                                &(if (left.is_boolean() || left.is_i64() || left.is_u64()) && {
+                                    let __v = &(left);
+                                    if let Some(__b) = __v.as_bool() {
+                                        __b as i64
+                                    } else {
+                                        __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                    }
+                                } > 0
+                                {
+                                    serde_json::to_value(
+                                        &({
+                                            let __v = &(left);
+                                            if let Some(__b) = __v.as_bool() {
+                                                __b as i64
+                                            } else {
+                                                __v.as_i64()
+                                                    .unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                            }
+                                        } as i64),
+                                    )
+                                    .unwrap()
                                 } else {
                                     serde_json::to_value(&(0)).unwrap()
                                 }),
@@ -967,7 +987,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("last_dig").to_string(),
                             serde_json::to_value(
                                 &(if (last_dig.is_string()) {
-                                    (last_dig).clone()
+                                    serde_json::to_value(&(last_dig.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());
@@ -980,7 +1001,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                         (
                             ("session_debt").to_string(),
                             serde_json::to_value(
-                                &(if ((debt.is_i64() || debt.is_u64()) || debt.is_f64())
+                                &(if ((debt.is_boolean() || debt.is_i64() || debt.is_u64())
+                                    || debt.is_f64())
                                     && !(debt.is_boolean())
                                     && debt > 0
                                 {
@@ -995,7 +1017,8 @@ pub fn _clean_state(raw: &Value) -> Value {
                             ("ready_at").to_string(),
                             serde_json::to_value(
                                 &(if (ready_at.is_string()) {
-                                    (ready_at).clone()
+                                    serde_json::to_value(&(ready_at.as_str().unwrap().to_string()))
+                                        .unwrap()
                                 } else {
                                     {
                                         let _ = (());

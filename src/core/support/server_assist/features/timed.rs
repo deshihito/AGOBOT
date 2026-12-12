@@ -3892,10 +3892,13 @@ pub fn _normalize_reminder(raw: &Value) -> Option<Value> {
     .to_string();
     let mut due = _parse_due_at(__get(&raw, "due_at"));
     let mut user_id = __get(&raw, "user_id");
-    if !(!(message).is_empty()) || due.is_none() || !(user_id.is_i64() || user_id.is_u64()) {
+    if !(!(message).is_empty())
+        || due.is_none()
+        || !(user_id.is_boolean() || user_id.is_i64() || user_id.is_u64())
+    {
         return { None };
     }
-    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("user_id").to_string(), (user_id).clone()), (("channel_id").to_string(), serde_json::to_value(&(if ((__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())) { (__get(&raw, "channel_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(500 as i64), None))).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due.clone().unwrap().astimezone(__XlateTimezone::utc()).isoformat())).unwrap())].into_iter().collect()))
+    Some(serde_json::Value::Object(vec![(("id").to_string(), serde_json::to_value(&(format!("{}", __truthy(&(__get(&raw, "id"))) || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported")))).unwrap()), (("user_id").to_string(), serde_json::to_value(&({ let __v = &(user_id); if let Some(__b) = __v.as_bool() { __b as i64 } else { __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64) } })).unwrap()), (("channel_id").to_string(), serde_json::to_value(&(if ({ let __v = &(__get(&raw, "channel_id")); ((__v.is_boolean() || __v.is_i64() || __v.is_u64())) }) { (__get(&raw, "channel_id")).clone() } else { { let _ = (()); serde_json::Value::Null } })).unwrap()), (("message").to_string(), serde_json::to_value(&(__xlate_slice_str(&message, None, Some(500 as i64), None))).unwrap()), (("due_at").to_string(), serde_json::to_value(&(due.clone().unwrap().astimezone(__XlateTimezone::utc()).isoformat())).unwrap())].into_iter().collect()))
 }
 
 pub fn settings(guild_id: i64) -> Value {
@@ -3998,8 +4001,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "channel_id").is_i64() || __get(&raw, "channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "channel_id")).clone()
                     } else {
                         {

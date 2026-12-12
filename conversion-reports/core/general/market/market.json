@@ -2,9 +2,9 @@
  "source": "core/general/market/market.py",
  "from": "python",
  "to": "rust",
- "total": 480,
- "full": 448,
- "partial": 30,
+ "total": 476,
+ "full": 446,
+ "partial": 28,
  "unsupported": [
   {
    "src": "core/general/market/market.py:202:0",
@@ -121,18 +121,6 @@
    "node": "DictComp",
    "rule": "py-dictcomp",
    "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
-  },
-  {
-   "src": "core/general/market/market.py:185:21",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
-  },
-  {
-   "src": "core/general/market/market.py:185:21",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a dynamic Value (array/string only)"
   },
   {
    "src": "core/general/market/market.py:185:8",

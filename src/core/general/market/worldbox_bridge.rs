@@ -1391,7 +1391,7 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     }
     let mut op_id = __get(&raw, "id");
     if !(op_id.is_string())
-        || !((__data_OP_ID_RE().match_(&op_id))
+        || !((__data_OP_ID_RE().match_(&op_id.as_str().unwrap().to_string()))
             .as_ref()
             .is_some_and(|__x| true))
     {
@@ -1403,7 +1403,7 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     }
     let mut user_id = __get(&raw, "userId");
     if !(user_id.is_string())
-        || !((__data_DISCORD_ID_RE().match_(&user_id))
+        || !((__data_DISCORD_ID_RE().match_(&user_id.as_str().unwrap().to_string()))
             .as_ref()
             .is_some_and(|__x| true))
     {
@@ -1411,25 +1411,59 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
     }
     let mut op: Value = serde_json::Value::Object(
         vec![
-            (("id").to_string(), (op_id).clone()),
+            (
+                ("id").to_string(),
+                serde_json::to_value(&(op_id.as_str().unwrap().to_string())).unwrap(),
+            ),
             (("kind").to_string(), (kind).clone()),
-            (("userId").to_string(), (user_id).clone()),
+            (
+                ("userId").to_string(),
+                serde_json::to_value(&(user_id.as_str().unwrap().to_string())).unwrap(),
+            ),
         ]
         .into_iter()
         .collect(),
     );
     if kind.as_str() == Some(KIND_BUY) {
         let mut amount = __get(&raw, "amountAga");
-        if (amount.is_boolean()) || !(amount.is_i64() || amount.is_u64()) {
+        if (amount.is_boolean()) || !(amount.is_boolean() || amount.is_i64() || amount.is_u64()) {
             return { None };
         }
-        if amount < 1 || amount > 1000000 {
+        if {
+            let __v = &(amount);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        } < 1
+            || {
+                let __v = &(amount);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 1000000
+        {
             return { None };
         }
-        op["amountAga"] = serde_json::to_value(&(amount)).unwrap();
+        op["amountAga"] = serde_json::to_value(
+            &({
+                let __v = &(amount);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            }),
+        )
+        .unwrap();
     } else if kind.as_str() == Some(KIND_SELL) {
         let mut amount = __get(&raw, "tokenAmount");
-        if (amount.is_boolean()) || !((amount.is_i64() || amount.is_u64()) || amount.is_f64()) {
+        if (amount.is_boolean())
+            || !((amount.is_boolean() || amount.is_i64() || amount.is_u64()) || amount.is_f64())
+        {
             return { None };
         }
         amount = (amount as f64);
@@ -1439,13 +1473,39 @@ pub fn parse_market_op(raw: &Value) -> Option<Value> {
         op["tokenAmount"] = serde_json::to_value(&(amount)).unwrap();
     } else {
         let mut count = __get(&raw, "count");
-        if (count.is_boolean()) || !(count.is_i64() || count.is_u64()) {
+        if (count.is_boolean()) || !(count.is_boolean() || count.is_i64() || count.is_u64()) {
             return { None };
         }
-        if count < 1 || count > 100000 {
+        if {
+            let __v = &(count);
+            if let Some(__b) = __v.as_bool() {
+                __b as i64
+            } else {
+                __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+            }
+        } < 1
+            || {
+                let __v = &(count);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            } > 100000
+        {
             return { None };
         }
-        op["count"] = serde_json::to_value(&(count)).unwrap();
+        op["count"] = serde_json::to_value(
+            &({
+                let __v = &(count);
+                if let Some(__b) = __v.as_bool() {
+                    __b as i64
+                } else {
+                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                }
+            }),
+        )
+        .unwrap();
     }
     Some(op)
 }

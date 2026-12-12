@@ -2,8 +2,8 @@
  "source": "core/general/commentgacha/settings.py",
  "from": "python",
  "to": "rust",
- "total": 131,
- "full": 125,
+ "total": 130,
+ "full": 124,
  "partial": 4,
  "unsupported": [
   {

@@ -24,6 +24,21 @@ fn __truediv(a: f64, b: f64) -> f64 {
     }
     a / b
 }
+fn __floordiv(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise(
+            "ZeroDivisionError",
+            "integer division or modulo by zero".to_string(),
+        );
+    }
+    let q = a / b;
+    let r = a % b;
+    if r != 0 && ((a < 0) != (b < 0)) {
+        q - 1
+    } else {
+        q
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2691,14 +2706,24 @@ pub fn __global__MIQ_LOCK() -> &'static std::sync::Mutex<()> {
 
 pub fn _miq_write_file(payload: String) {
     {
-        match std::fs::create_dir_all(
-            &MIQ_FILE
-                .parent()
-                .unwrap_or(std::path::Path::new(""))
-                .to_path_buf(),
-        ) {
+        let __r = if true {
+            std::fs::create_dir_all(
+                &MIQ_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        } else {
+            std::fs::create_dir(
+                &MIQ_FILE
+                    .parent()
+                    .unwrap_or(std::path::Path::new(""))
+                    .to_path_buf(),
+            )
+        };
+        match __r {
             Ok(()) => (),
-            Err(__e) if __e.kind() == std::io::ErrorKind::AlreadyExists => (),
+            Err(__e) if true && __e.kind() == std::io::ErrorKind::AlreadyExists => (),
             Err(__e) => __xlate_raise("OSError", __e.to_string()),
         }
     };

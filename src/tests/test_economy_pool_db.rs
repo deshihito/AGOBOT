@@ -3229,7 +3229,11 @@ impl EconomyPoolDbTest {
             .into_iter()
             .collect(),
         );
-        std::fs::write(&self.json_path, &serde_json::to_string(&self.seed).unwrap()).unwrap();
+        {
+            let __s = &serde_json::to_string(&self.seed).unwrap();
+            std::fs::write(&self.json_path, __s).unwrap();
+            __s.chars().count() as i64
+        };
         self._env = Some(serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.patch.dict is unsupported (mock patching requires indirection the converter does not model)"))).unwrap());
         self._env.start();
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");

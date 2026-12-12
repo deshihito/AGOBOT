@@ -3036,9 +3036,10 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("log_channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (__get(&raw, "log_channel_id").is_i64()
-                        || __get(&raw, "log_channel_id").is_u64())
-                    {
+                    &(if ({
+                        let __v = &(__get(&raw, "log_channel_id"));
+                        (__v.is_boolean() || __v.is_i64() || __v.is_u64())
+                    }) {
                         (__get(&raw, "log_channel_id")).clone()
                     } else {
                         {

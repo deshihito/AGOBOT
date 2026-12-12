@@ -275,7 +275,7 @@ impl __XlateLogger {
 
 // import time (mapped)
 
-// UNIMPLEMENTED: import `collections.abc` has no Rust mapping (core/general/ai/sarashina.py:17:0)
+// import collections.abc (mapped)
 
 // typing import (Any) (erased)
 

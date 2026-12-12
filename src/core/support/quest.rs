@@ -3197,34 +3197,20 @@ pub fn parse_quest_regions(data: Vec<u8>) -> HashMap<String, QuestRegion> {
         );
     }
     let mut result: HashMap<String, QuestRegion> = HashMap::new();
-    for row in {
-        let __v = (rows);
-        let mut __items: Vec<Value> = Vec::new();
-        if let Some(__o) = __v.as_object() {
-            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
-        } else if let Some(__a) = __v.as_array() {
-            __items = __a.clone();
-        } else if let Some(__s) = __v.as_str() {
-            __items = __s
-                .chars()
-                .map(|__c| Value::String(__c.to_string()))
-                .collect();
-        }
-        __items.into_iter()
-    } {
+    for row in rows.as_array().unwrap().clone() {
         if !(row.is_object()) {
             continue;
         }
         let mut raw_id = __get(&row, "id");
         if (raw_id.is_boolean())
-            || !(raw_id.is_string() || (raw_id.is_i64() || raw_id.is_u64()))
+            || !(raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))
             || !(!(__str_of(&raw_id).trim().to_string()).is_empty())
         {
             continue;
         }
         let mut regions = __get(&row, "regions");
         if (regions.is_array()) {
-            let (mut include, mut exclude) = (regions, vec![]);
+            let (mut include, mut exclude) = (regions.as_array().unwrap().clone(), vec![]);
         } else if (regions.is_object()) {
             let (mut include, mut exclude) = (
                 {
@@ -3476,11 +3462,11 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
             __xlate_raise("QuestError|Exception|Exception", format!("{}", "JSONは配列、または {\"quests\": [...]} の形式にしてください。"));
         }
         let mut items: Vec<QuestItem> = vec![];
-        for row in { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() } {
+        for row in rows.as_array().unwrap().clone() {
             if !((row.is_object())) {
                 continue;
             }
-            if (__get(&row, "config").is_object()) || row.get("rewards_config").is_some() || (__get(&row, "messages").is_object()) {
+            if ({ let __v = &(__get(&row, "config")); (__v.is_object()) }) || row.get("rewards_config").is_some() || ({ let __v = &(__get(&row, "messages")); (__v.is_object()) }) {
                 let mut converted = _quest_from_discord(row);
                 if converted.is_some() {
                     items.push(converted.clone().unwrap().clone());
@@ -3488,13 +3474,13 @@ pub fn parse_quest_feed(mut data: Vec<u8>) -> Vec<QuestItem> {
                 continue;
             }
             let mut raw_id = __get(&row, "id");
-            if (raw_id.is_boolean()) || !((raw_id.is_string() || (raw_id.is_i64() || raw_id.is_u64()))) || !(!(__str_of(&raw_id).trim().to_string()).is_empty()) {
+            if (raw_id.is_boolean()) || !((raw_id.is_string() || (raw_id.is_boolean() || raw_id.is_i64() || raw_id.is_u64()))) || !(!(__str_of(&raw_id).trim().to_string()).is_empty()) {
                 continue;
             }
             items.push(QuestItem::new(__xlate_slice_str(&__str_of(&raw_id).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "title")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { { let __v = (__get(&row, "quest_name")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } } } } } }).trim().to_string(), None, Some(200 as i64), None), { let __v = (_quest_http_url(__get(&row, "url"))).clone(); if (__v).as_ref().is_some_and(|__x| !__x.is_empty()) { __v.unwrap() } else { "".to_string() } }, __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "reward_type")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(30 as i64), None), __xlate_slice_str(&__str_of(&{ let __v = (__get(&row, "game")).clone(); if __truthy(&(__v)) { (__v).clone() } else { serde_json::Value::String(("").to_string()) } }).trim().to_string(), None, Some(100 as i64), None), if __truthy(&(__get(&row, "ends_at"))) { Some(__str_of(&(row).get("ends_at").unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "ends_at"))).clone())) } else { { let _ = (()); None } }, _quest_http_url(__get(&row, "image"))));
         }
-        if __truthy(&({ let __v = (rows).clone(); if __truthy(&(__v)) { serde_json::to_value(&(!(!(items).is_empty()))).unwrap() } else { __v } })) {
-            let mut sample = { let __v = (rows); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.filter(|r| (r.is_object())).map(|r| r).iter().cloned().next().unwrap_or(());
+        if __truthy(&({ let __v = (rows.as_array().unwrap().clone()).clone(); if !(__v).is_empty() { serde_json::to_value(&(!(!(items).is_empty()))).unwrap() } else { serde_json::to_value(&(__v)).unwrap() } })) {
+            let mut sample = rows.as_array().unwrap().clone().iter().cloned().filter(|r| (r.is_object())).map(|r| r).iter().cloned().next().unwrap_or(());
             let mut keys = if (sample).as_ref().is_some_and(|__x| __truthy(__x)) { __xlate_slice_vec(&{ let __v = (sample.clone().unwrap()); let mut __items: Vec<Value> = Vec::new(); if let Some(__o) = __v.as_object() { __items = __o.keys().map(|__k| Value::String(__k.clone())).collect(); } else if let Some(__a) = __v.as_array() { __items = __a.clone(); } else if let Some(__s) = __v.as_str() { __items = __s.chars().map(|__c| Value::String(__c.to_string())).collect(); } __items.into_iter() }.collect::<Vec<_>>(), None, Some(12 as i64), None).join(", ") } else { "?".to_string() };
             __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }

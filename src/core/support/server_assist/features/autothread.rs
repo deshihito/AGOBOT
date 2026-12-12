@@ -539,9 +539,30 @@ pub fn settings(guild_id: i64) -> Value {
             (
                 ("channel_id").to_string(),
                 serde_json::to_value(
-                    &(if (channel_id.is_i64() || channel_id.is_u64()) && !(channel_id.is_boolean())
+                    &(if (channel_id.is_boolean() || channel_id.is_i64() || channel_id.is_u64())
+                        && !({
+                            let _ = &{
+                                let __v = &(channel_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            };
+                            false
+                        })
                     {
-                        (channel_id).clone()
+                        serde_json::to_value(
+                            &({
+                                let __v = &(channel_id);
+                                if let Some(__b) = __v.as_bool() {
+                                    __b as i64
+                                } else {
+                                    __v.as_i64().unwrap_or_else(|| __v.as_u64().unwrap() as i64)
+                                }
+                            }),
+                        )
+                        .unwrap()
                     } else {
                         {
                             let _ = (());

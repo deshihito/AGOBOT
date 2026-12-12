@@ -414,7 +414,11 @@ pub fn load_config(explicit: Option<String>) -> (HarnessConfig, PathBuf) {
 
 pub fn save_config(cfg: HarnessConfig, explicit: Option<String>) -> PathBuf {
     let mut path = config_path(explicit);
-    std::fs::write(&path, &serde_json::to_string(&cfg.to_dict()).unwrap()).unwrap();
+    {
+        let __s = &serde_json::to_string(&cfg.to_dict()).unwrap();
+        std::fs::write(&path, __s).unwrap();
+        __s.chars().count() as i64
+    };
     path
 }
 

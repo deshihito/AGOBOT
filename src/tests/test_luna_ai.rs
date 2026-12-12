@@ -8,6 +8,10 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -6736,7 +6740,16 @@ impl FakePostgrestQuery {
                 .map(|k| *k.trim().to_string())
                 .collect::<Vec<_>>();
             for row in rows {
-                if keys.iter().all(|k| row.get(*k) == self.payload.get(*k)) {
+                if keys.iter().all(|k| {
+                    row.get(*k)
+                        == match &(self.payload) {
+                            Some(__xlate_dict) => __get(&__xlate_dict, &*k),
+                            None => __xlate_raise(
+                                "AttributeError",
+                                "'NoneType' object has no attribute 'get'".to_string(),
+                            ),
+                        }
+                }) {
                     row.update(self.payload);
                     return __XlateNamespace::new(vec![(
                         "data".to_string(),

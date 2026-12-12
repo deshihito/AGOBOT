@@ -52,7 +52,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (drop_type, move, dest, game, source, promote) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (dest, source, move, game, promote, drop_type) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",

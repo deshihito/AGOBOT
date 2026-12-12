@@ -171,6 +171,12 @@
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
   },
   {
+   "src": "tests/test_import_bot_kv_json.py:55:8",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "write_text modelled as UTF-8 filesystem write; OSError surfaces as a panic"
+  },
+  {
    "src": "tests/test_import_bot_kv_json.py:83:14",
    "node": "ListComp",
    "rule": "py-listcomp",

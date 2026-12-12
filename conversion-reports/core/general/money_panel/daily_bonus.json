@@ -111,6 +111,12 @@
    "reason": "logging exc_info traceback is not reproduced"
   },
   {
+   "src": "core/general/money_panel/daily_bonus.py:99:16",
+   "node": "Call",
+   "rule": "py-import-stdlib",
+   "reason": "mkdir mode/permissions are not modelled"
+  },
+  {
    "src": "core/general/money_panel/daily_bonus.py:100:16",
    "node": "With",
    "rule": "py-with-open",
