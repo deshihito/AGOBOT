@@ -4,7 +4,7 @@
  "to": "rust",
  "total": 261,
  "full": 238,
- "partial": 7,
+ "partial": 8,
  "unsupported": [
   {
    "src": "core/general/omikuji/render.py:22:0",
@@ -67,12 +67,6 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "core/general/omikuji/render.py:292:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/omikuji/render.py:298:8",
    "node": "Call",
    "rule": null,
@@ -133,6 +127,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/general/omikuji/render.py:292:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/omikuji/render.py:297:13",

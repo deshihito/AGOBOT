@@ -2,8 +2,8 @@
  "source": "core/support/bot_fixer.py",
  "from": "python",
  "to": "rust",
- "total": 55,
- "full": 28,
+ "total": 53,
+ "full": 26,
  "partial": 6,
  "unsupported": [
   {

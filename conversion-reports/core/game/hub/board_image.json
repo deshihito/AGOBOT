@@ -2,21 +2,15 @@
  "source": "core/game/hub/board_image.py",
  "from": "python",
  "to": "rust",
- "total": 1047,
- "full": 942,
- "partial": 11,
+ "total": 851,
+ "full": 768,
+ "partial": 15,
  "unsupported": [
   {
    "src": "core/game/hub/board_image.py:23:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH"
-  },
-  {
-   "src": "core/game/hub/board_image.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/game/hub/board_image.py:38:0",
@@ -37,208 +31,82 @@
    "reason": "function `_centered` has unannotated parameter(s): draw, cx, cy, text, font, fill"
   },
   {
-   "src": "core/game/hub/board_image.py:80:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:81:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
    "src": "core/game/hub/board_image.py:84:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:90:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:90:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:92:23",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:92:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:94:16",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:94:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:99:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:99:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:110:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:111:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:121:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:121:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:123:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:124:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:124:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:128:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:128:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:129:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:129:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:132:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:132:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:134:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:134:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:136:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:136:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:137:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:137:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:139:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:139:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/hub/board_image.py:164:0",
@@ -353,30 +221,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `render_card_rows` has unannotated parameter(s): rows"
-  },
-  {
-   "src": "core/game/hub/board_image.py:753:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:756:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/game/hub/board_image.py:762:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/hub/board_image.py:762:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
   },
   {
    "src": "core/game/hub/board_image.py:766:0",
@@ -591,6 +435,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/hub/board_image.py:25:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/game/hub/board_image.py:30:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -621,10 +471,28 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/game/hub/board_image.py:99:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+  },
+  {
    "src": "core/game/hub/board_image.py:120:20",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/game/hub/board_image.py:139:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
+  },
+  {
+   "src": "core/game/hub/board_image.py:762:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   },
   {
    "src": "core/game/hub/board_image.py:817:0",

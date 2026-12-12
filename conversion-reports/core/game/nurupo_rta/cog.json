@@ -2,9 +2,9 @@
  "source": "core/game/nurupo_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 107,
- "full": 69,
- "partial": 9,
+ "total": 110,
+ "full": 71,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/nurupo_rta/cog.py:23:0",
@@ -139,10 +139,10 @@
    "reason": "function _get_settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/nurupo_rta/cog.py:206:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_save` cannot be determined uniquely from its return statements"
+   "src": "core/game/nurupo_rta/cog.py:207:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/game/nurupo_rta/cog.py:213:4",
@@ -235,6 +235,12 @@
    "node": "Call",
    "rule": "py-dict-method",
    "reason": "dict mutation on a Value receiver is not aliased"
+  },
+  {
+   "src": "core/game/nurupo_rta/cog.py:206:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_save` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

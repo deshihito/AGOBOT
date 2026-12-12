@@ -2192,8 +2192,27 @@ impl PartyRankingTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((r.memory)
+                    .get(((1, "ngword".to_string())) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((10) as i128),
+                    __XlatePyVal::Int((2) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((20) as i128),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_missing_function_falls_back_to_memory(&mut self) {
@@ -2213,7 +2232,11 @@ impl PartyRankingTest {
             false,
             self.__base.long_message,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r.remote_disabled)),
+            self.__base.long_message,
+            None,
+        );
         (r.record_win(1, 10, "ngword".to_string())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((client.calls).len() as i64) as i128),
@@ -2241,8 +2264,11 @@ impl PartyRankingTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(r.memory)),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_no_client(&mut self) {

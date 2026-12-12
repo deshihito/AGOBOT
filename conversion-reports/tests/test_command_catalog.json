@@ -2,9 +2,9 @@
  "source": "tests/test_command_catalog.py",
  "from": "python",
  "to": "rust",
- "total": 1351,
- "full": 1142,
- "partial": 77,
+ "total": 1391,
+ "full": 1185,
+ "partial": 81,
  "unsupported": [
   {
    "src": "tests/test_command_catalog.py:11:0",
@@ -145,12 +145,6 @@
    "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_command_catalog.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_command_catalog.py:111:60",
    "node": "Call",
    "rule": null,
@@ -173,12 +167,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:131:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_command_catalog.py:133:16",
@@ -187,16 +175,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:134:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_catalog.py:137:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_command_catalog.py:134:51",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `split` has no rule"
   },
   {
    "src": "tests/test_command_catalog.py:141:25",
@@ -209,18 +191,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_command_catalog.py:145:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_catalog.py:148:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_command_catalog.py:158:54",
@@ -253,19 +223,7 @@
    "reason": "unknown function `registered_commands` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_command_catalog.py:170:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_command_catalog.py:172:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_command_catalog.py:177:16",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -379,10 +337,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:262:8",
+   "src": "tests/test_command_catalog.py:262:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:267:12",
@@ -391,10 +349,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_command_catalog.py:271:8",
+   "src": "tests/test_command_catalog.py:271:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:277:8",
@@ -403,10 +361,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_command_catalog.py:279:8",
+   "src": "tests/test_command_catalog.py:279:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `validate_catalog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_command_catalog.py:287:12",
@@ -439,7 +397,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_command_catalog.py:321:15",
+   "src": "tests/test_command_catalog.py:321:44",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `dict` (no rule; not defined in this module)"
@@ -927,6 +885,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "tests/test_command_catalog.py:134:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
    "src": "tests/test_command_catalog.py:135:8",
    "node": "For",
    "rule": "py-for-iter",
@@ -1099,6 +1063,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_command_catalog.py:321:43",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_command_catalog.py:325:8",

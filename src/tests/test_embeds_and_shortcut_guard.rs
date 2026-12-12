@@ -2226,7 +2226,21 @@ impl MessageShortcutGuardTest {
         let mut registry = crate::core::general::action_registry::default_registry();
         for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
             let mut spec = registry.get(action_id, { None });
-            todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(spec) {
+                    Some(__pyv_9) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_9)), "ActionSpec".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+                if matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        "unexpectedly None".to_string(),
+                        Some(format!("{}", action_id)),
+                    );
+                }
+            };
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
             todo!(
                 "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"

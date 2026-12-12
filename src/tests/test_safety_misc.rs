@@ -3541,7 +3541,7 @@ impl AllStatsGateTest {
                 &(__XlateNamespace::new(vec![(
                     "id".to_string(),
                     serde_json::to_value(
-                        &(iter(ALLOWED_USER_IDS)
+                        &(ALLOWED_USER_IDS
                             .into_iter()
                             .next()
                             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))),
@@ -3844,7 +3844,7 @@ impl ServerSetupChannelListTest {
             .iter()
             .map(|i| 100000000000000000 + *i)
             .collect::<Vec<_>>();
-        let mut text = channel_list_text(ids);
+        let mut text = channel_list_text(ids, 1024);
         __xlate_assert_cmp(
             __XlatePyVal::Int(((text).len() as i64) as i128),
             __XlatePyVal::Int((1024) as i128),
@@ -4456,9 +4456,15 @@ impl RoleShopDefenseTest {
         let mut register_view = RegisterRoleView(cog, guild, 42);
         let mut owner = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(42)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
         let mut other = __XlateNamespace::new(vec![("user".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("id".to_string(), serde_json::to_value(&(43)).unwrap())]))).unwrap()), ("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("send_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]))).unwrap())]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((register_view.interaction_check(owner)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((register_view.interaction_check(other)).await)),
+            self.__base.long_message,
+            None,
         );
         let mut delete_view = DeleteProductView(
             cog,
@@ -4479,9 +4485,15 @@ impl RoleShopDefenseTest {
             )],
             42,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((delete_view.interaction_check(owner)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((delete_view.interaction_check(other)).await)),
+            self.__base.long_message,
+            None,
         );
         __td_8.exit();
     }
@@ -4765,8 +4777,11 @@ impl JankenPrisonTest {
         let mut cog = crate::core::game::janken::cog::Janken::new(__XlateNamespace::new(vec![]));
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:437:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cog.games)),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_join_with_wager_blocked(&mut self) {
@@ -4794,12 +4809,15 @@ impl JankenPrisonTest {
         let mut game =
             crate::core::game::janken::cog::JankenGame::new(channel.id, guild.id, host.id);
         game.wager = 100;
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_safety_misc.py:456:8)
+        game.players[host.id] = serde_json::to_value(&(host)).unwrap();
         let mut view = crate::core::game::janken::cog::JoinView::new(cog, game);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_misc.py:458:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((2) as i128),
+            __xlate_py_from_json(&(game.players)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_collect_wagers_precheck_blocks_all_debits(&mut self) {
@@ -4885,20 +4903,40 @@ impl AIToolsRiskTest {
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut candidates = registry
             .all()
-            .into_iter()
+            .iter()
             .filter(|spec| {
-                spec.surfaces.contains(&"aitools")
-                    && spec.risk != "blocked"
+                (**spec).surfaces.contains(&"aitools")
+                    && (**spec).risk.as_str() != "blocked"
                     && !action_registry
                         .MESSAGE_SHORTCUT_BLOCKED_IDS
-                        .contains(&spec.id)
+                        .contains(&(**spec).id)
             })
-            .map(|spec| spec.id)
+            .map(|spec| (*spec).id)
             .collect::<std::collections::HashSet<_>>();
         for action_id in action_registry.MESSAGE_SHORTCUT_BLOCKED_IDS.iter().cloned() {
-            todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
+            __xlate_assert_not_in(
+                __XlatePyVal::Str((action_id).to_string()),
+                __XlatePyVal::Set(
+                    (candidates)
+                        .iter()
+                        .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                        .collect(),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("vc:join").to_string()),
+            __XlatePyVal::Set(
+                (candidates)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -4954,19 +4992,19 @@ impl SystemRandomTest {
     }
     pub fn test_lottery_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `core.game.lottery` has unresolved symbol(s): LotteryStore (tests/test_safety_misc.py:516:8)
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut path = std::path::PathBuf::from(tmp).join("lottery.json");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(42);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_10.exit();
+        __td_14.exit();
     }
     pub fn test_gacha_default_rng_is_system_random_but_injection_kept(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GachaCog (tests/test_safety_misc.py:526:8)
         // project import `core.game.gacha` resolved via crate::
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(
             std::path::PathBuf::from(tmp).join("gacha.json"),
             20,
@@ -4976,12 +5014,12 @@ impl SystemRandomTest {
             "get_cog".to_string(),
             serde_json::to_value(&(|name| ())).unwrap(),
         )]);
-        let mut cog = GachaCog(bot);
+        let mut cog = GachaCog::new(bot, store, ());
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         let mut injected = __XlateRandom::new_seeded(7);
-        cog = GachaCog(bot);
+        cog = GachaCog::new(bot, store, injected);
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
-        __td_11.exit();
+        __td_15.exit();
     }
 }
 
@@ -5055,8 +5093,8 @@ impl RefundFailureTest {
         // project import `core.general.workshop` resolved via crate::
         // project import `core.general.items` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): WorkshopCog (tests/test_safety_misc.py:573:8)
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut price = ((workshop_core.MACHINE_TIERS)
             .get("small")
             .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "small")))
@@ -5088,19 +5126,33 @@ impl RefundFailureTest {
             )
             .unwrap(),
         )]);
-        let mut cog = WorkshopCog(bot);
+        let mut cog = WorkshopCog::new(
+            bot,
+            crate::core::general::workshop::workshop::WorkshopStore::new(
+                std::path::PathBuf::from(tmp).join("workshop.json"),
+                Some(__XlateRandom::new_seeded(42)),
+                20,
+                60.0,
+            ),
+            crate::core::general::items::items::ItemStore::new(
+                std::path::PathBuf::from(tmp).join("items.json"),
+                Some(__XlateRandom::new_seeded(42)),
+                20,
+                60.0,
+            ),
+        );
         // UNIMPLEMENTED: function `fail_add` has unannotated parameter(s): uid, tier_id (tests/test_safety_misc.py:587:12)
         cog.workshop_store.add_machine = fail_add;
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:591:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_12.exit();
+        __td_16.exit();
     }
     pub fn test_clan_create_refund_failure_is_reported(&mut self) {
         // project import `core.game.clan` resolved via crate::
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): ClanCog (tests/test_safety_misc.py:598:8)
-        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_13.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_17.name();
         let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(20000)).unwrap())]
                 .into_iter()
@@ -5122,13 +5174,20 @@ impl RefundFailureTest {
             )
             .unwrap(),
         )]);
-        let mut cog = ClanCog(bot);
+        let mut cog = ClanCog::new(
+            bot,
+            crate::core::game::clan::clan::ClanStore::new(
+                std::path::PathBuf::from(tmp).join("clans.json"),
+                20,
+                60.0,
+            ),
+        );
         // UNIMPLEMENTED: function `fail_create` has unannotated parameter(s): uid, name (tests/test_safety_misc.py:607:12)
         cog.store.create = fail_create;
         // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (message) escape into enclosing scope (tests/test_safety_misc.py:611:12)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_13.exit();
+        __td_17.exit();
     }
 }
 
@@ -5184,8 +5243,8 @@ impl GachaCreditFailureTest {
     pub fn test_duplicate_credit_failure_is_not_shown_as_success(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: project import `tests.test_gacha` has unresolved symbol(s): _FixedRandom (tests/test_safety_misc.py:629:8)
-        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_14.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
                 .into_iter()
@@ -5200,13 +5259,13 @@ impl GachaCreditFailureTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_14.exit();
+        __td_18.exit();
     }
     pub fn test_exception_after_debit_refunds(&mut self) {
         use crate::tests::test_gacha::_Wallet;
         // UNIMPLEMENTED: class ExplodingRandom: inheritance from random.Random is not supported in v1 (tests/test_safety_misc.py:653:8)
-        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_15.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
                 .into_iter()
@@ -5214,14 +5273,19 @@ impl GachaCreditFailureTest {
         ));
         let mut cog = self._cog(tmp, wallet, ExplodingRandom());
         let mut message = __xlate_block_on(cog.execute_pull(1, 1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("返金しました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((10000) as i128),
             self.__base.long_message,
             None,
         );
-        __td_15.exit();
+        __td_19.exit();
     }
 }
 
@@ -5371,12 +5435,20 @@ impl PanelCooldownTest {
         )]);
         let mut panel = DifficultyPanel((), owner);
         // UNIMPLEMENTED: function `interaction` has unannotated parameter(s): user_id (tests/test_safety_misc.py:699:8)
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(2))).await)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((panel.interaction_check(interaction(1))).await)),
+            self.__base.long_message,
+            None,
         );
     }
 }

@@ -2,81 +2,15 @@
  "source": "core/general/story54.py",
  "from": "python",
  "to": "rust",
- "total": 317,
- "full": 291,
- "partial": 3,
+ "total": 282,
+ "full": 269,
+ "partial": 5,
  "unsupported": [
   {
    "src": "core/general/story54.py:12:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `miq.miq` has unresolved symbol(s): _MIQ_ASSET_FONTS, _miq_load_font"
-  },
-  {
-   "src": "core/general/story54.py:62:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "core/general/story54.py:68:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:69:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:73:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:73:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:76:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:76:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:85:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:85:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:90:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:90:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
   },
   {
    "src": "core/general/story54.py:99:11",
@@ -87,14 +21,8 @@
   {
    "src": "core/general/story54.py:108:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:108:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/story54.py:110:18",
@@ -105,32 +33,14 @@
   {
    "src": "core/general/story54.py:111:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:111:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/story54.py:113:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/story54.py:113:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/general/story54.py:117:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/story54.py:121:0",
@@ -153,10 +63,22 @@
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
   },
   {
+   "src": "core/general/story54.py:62:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/story54.py:100:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/story54.py:117:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

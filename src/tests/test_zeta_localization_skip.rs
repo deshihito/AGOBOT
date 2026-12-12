@@ -2204,7 +2204,7 @@ impl ZetaWebhookSkipTest {
     }
     pub async fn test_webhook_send_skips_localization(&mut self) {
         let mut cog = ZetaModoki(__XlateNamespace::new(vec![]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zeta_localization_skip.py:43:8)
+        cog.active_personas[555] = serde_json::to_value(&(_persona())).unwrap();
         let mut webhook = __XlateNamespace::new(vec![("send".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut channel = __XlateNamespace::new(vec![(
             "id".to_string(),
@@ -2290,7 +2290,7 @@ impl ZetaHistoryOriginalTest {
     }
     pub async fn test_history_keeps_generated_text_verbatim(&mut self) {
         let mut cog = ZetaModoki(__XlateNamespace::new(vec![]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zeta_localization_skip.py:62:8)
+        cog.active_personas[777] = serde_json::to_value(&(_persona())).unwrap();
         let mut original = "（笑顔で）やあ！今日は良い天気だね。設定の話は後にしよう。";
         async fn fake_chat(_args: Vec<Value>, _kwargs: HashMap<String, Value>) -> String {
             original.to_string()
@@ -2299,12 +2299,41 @@ impl ZetaHistoryOriginalTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut history = cog.chat_histories[777 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut history = (cog.chat_histories)
+            .get((777) as usize)
+            .unwrap_or_else(|| __xlate_raise("IndexError", "list index out of range".to_string()))
+            .clone();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((history)
+                    .get((-1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("bot")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bot")))
+                .clone()),
+            ),
+            __XlatePyVal::Str((original).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((history)
+                    .get((-1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("user")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("おはよう").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

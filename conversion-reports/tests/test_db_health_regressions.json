@@ -2,8 +2,8 @@
  "source": "tests/test_db_health_regressions.py",
  "from": "python",
  "to": "rust",
- "total": 460,
- "full": 394,
+ "total": 462,
+ "full": 397,
  "partial": 32,
  "unsupported": [
   {
@@ -179,12 +179,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `MissingRPC` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_db_health_regressions.py:226:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_db_health_regressions.py:227:8",

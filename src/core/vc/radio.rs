@@ -827,7 +827,7 @@ pub fn clean_radio_settings(raw: &Value) -> Value {
 }
 
 pub fn radio_settings(guild_id: i64) -> Value {
-    clean_radio_settings(get_store().get(guild_id, SECTION.to_string()))
+    clean_radio_settings(&(get_store().get(guild_id, SECTION.to_string())))
 }
 
 pub async fn save_radio_settings(guild_id: i64, values: HashMap<String, Value>) -> Value {

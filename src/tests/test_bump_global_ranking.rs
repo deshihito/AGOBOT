@@ -2070,7 +2070,21 @@ impl UnifiedBoardGenreTest {
             .into_iter()
         } {
             todo!("UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(registry.get(format!("general:{}", value), { None })) {
+                    Some(__pyv_1) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "ActionSpec".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        Some(format!("{}", value)),
+                    );
+                }
+            };
         }
     }
     pub fn test_rankings_genre_keeps_only_bundle_and_asset(&mut self) {
@@ -2095,7 +2109,21 @@ impl UnifiedBoardGenreTest {
         // project import `core.general` resolved via crate::
         let mut spec = crate::core::general::action_registry::default_registry()
             .get("general:rta_board".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_3) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2105,7 +2133,10 @@ impl UnifiedBoardGenreTest {
         let mut specs = crate::core::general::action_registry::default_registry()
             ._by_id
             .values()
-            .into_iter()
+            .cloned()
+            .collect::<Vec<_>>()
+            .iter()
+            .cloned()
             .collect::<Vec<_>>();
         __xlate_assert_eq(
             __XlatePyVal::Int(((specs).len() as i64) as i128),
@@ -2116,9 +2147,9 @@ impl UnifiedBoardGenreTest {
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 ((specs
-                    .into_iter()
-                    .filter(|s| s.root == "general")
-                    .map(|s| s)
+                    .iter()
+                    .filter(|s| (**s).root.as_str() == "general")
+                    .map(|s| *s)
                     .collect::<Vec<_>>())
                 .len() as i64) as i128,
             ),

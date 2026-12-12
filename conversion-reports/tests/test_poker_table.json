@@ -2,8 +2,8 @@
  "source": "tests/test_poker_table.py",
  "from": "python",
  "to": "rust",
- "total": 526,
- "full": 432,
+ "total": 571,
+ "full": 489,
  "partial": 44,
  "unsupported": [
   {
@@ -31,46 +31,10 @@
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:33:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:36:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_poker_table.py:40:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_poker_table.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:51:12",
@@ -79,52 +43,16 @@
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:55:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:56:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:58:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_poker_table.py:62:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_poker_table.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_poker_table.py:69:12",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `BettingRound` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_poker_table.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_poker_table.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_poker_table.py:76:12",

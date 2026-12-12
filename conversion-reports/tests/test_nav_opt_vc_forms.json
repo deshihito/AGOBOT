@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_vc_forms.py",
  "from": "python",
  "to": "rust",
- "total": 272,
- "full": 236,
+ "total": 289,
+ "full": 260,
  "partial": 8,
  "unsupported": [
   {
@@ -91,40 +91,16 @@
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_vc_forms.py:62:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:62:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `VoicePanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_vc_forms.py:63:47",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_nav_opt_vc_forms.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nav_opt_vc_forms.py:68:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.hub` has unresolved symbol(s): VoiceHistorySelect, VoicePanelView"
-  },
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:70:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `VoicePanelView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_vc_forms.py:71:29",
@@ -145,18 +121,6 @@
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_vc_forms.py:77:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:77:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameHubView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_vc_forms.py:78:47",
    "node": "Call",
    "rule": "py-isinstance",
@@ -164,12 +128,6 @@
   },
   {
    "src": "tests/test_nav_opt_vc_forms.py:80:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_vc_forms.py:81:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

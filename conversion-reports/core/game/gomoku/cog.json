@@ -2,9 +2,9 @@
  "source": "core/game/gomoku/cog.py",
  "from": "python",
  "to": "rust",
- "total": 127,
- "full": 94,
- "partial": 10,
+ "total": 218,
+ "full": 175,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/gomoku/cog.py:13:0",
@@ -25,12 +25,6 @@
    "reason": "import `discord.ext` has no Rust mapping"
   },
   {
-   "src": "core/game/gomoku/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/game/gomoku/cog.py:21:0",
    "node": "Import",
    "rule": "project-import",
@@ -43,10 +37,40 @@
    "reason": "project import `core.game.gomoku.gomoku` has unresolved symbol(s): BLACK, EMPTY, WHITE, choose_ai_move, is_full, is_win_at, legal_moves, new_board, winner"
   },
   {
-   "src": "core/game/gomoku/cog.py:39:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_wood_base` cannot be determined uniquely from its return statements"
+   "src": "core/game/gomoku/cog.py:48:15",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `copy` has no rule"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:58:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:59:10",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:59:10",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:60:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:63:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `copy` has no rule"
   },
   {
    "src": "core/game/gomoku/cog.py:66:0",
@@ -177,6 +201,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/gomoku/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/game/gomoku/cog.py:24:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -187,6 +217,18 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:39:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_wood_base` inferred as `__XlateImage`"
+  },
+  {
+   "src": "core/game/gomoku/cog.py:53:4",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/game/gomoku/cog.py:139:0",

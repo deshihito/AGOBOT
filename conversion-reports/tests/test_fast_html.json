@@ -2,9 +2,9 @@
  "source": "tests/test_fast_html.py",
  "from": "python",
  "to": "rust",
- "total": 273,
- "full": 212,
- "partial": 23,
+ "total": 328,
+ "full": 269,
+ "partial": 25,
  "unsupported": [
   {
    "src": "tests/test_fast_html.py:17:0",
@@ -37,22 +37,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_fast_html.py:89:8",
+   "src": "tests/test_fast_html.py:89:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_fast_html_attachment` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:90:8",
+   "src": "tests/test_fast_html.py:90:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_fast_html_attachment` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:93:8",
+   "src": "tests/test_fast_html.py:93:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_attachment_error` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_fast_html.py:94:16",
@@ -61,52 +61,46 @@
    "reason": "unknown function `fast_html_attachment_error` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:95:8",
+   "src": "tests/test_fast_html.py:103:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:103:8",
+   "src": "tests/test_fast_html.py:104:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:104:8",
+   "src": "tests/test_fast_html.py:105:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:105:8",
+   "src": "tests/test_fast_html.py:106:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:106:8",
+   "src": "tests/test_fast_html.py:107:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:107:8",
+   "src": "tests/test_fast_html.py:108:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_fast_html.py:108:8",
+   "src": "tests/test_fast_html.py:109:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `fast_html_cdn_url_ok` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_fast_html.py:117:20",
@@ -205,31 +199,13 @@
    "reason": "inheritance from _PinnedKey, unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_fast_html.py:358:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_fast_html.py:376:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_fast_html.py:382:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_fast_html.py:383:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_fast_html.py:384:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -355,6 +331,18 @@
    "node": "Class",
    "rule": "py-class-data",
    "reason": "untyped fields modelled as Option<Value> dynamic fields; unprovable methods are generic stubs"
+  },
+  {
+   "src": "tests/test_fast_html.py:358:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_ai_candidate_ids` inferred as `HashSet<String>`"
+  },
+  {
+   "src": "tests/test_fast_html.py:361:11",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_fast_html.py:375:17",

@@ -2,8 +2,8 @@
  "source": "core/game/majority/cog.py",
  "from": "python",
  "to": "rust",
- "total": 51,
- "full": 35,
+ "total": 76,
+ "full": 59,
  "partial": 6,
  "unsupported": [
   {
@@ -37,10 +37,16 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/game/majority/cog.py:47:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/majority/cog.py:55:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/majority/cog.py:58:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_answer` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/majority/cog.py:72:4",

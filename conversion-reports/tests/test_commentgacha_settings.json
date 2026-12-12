@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 647,
- "full": 548,
- "partial": 40,
+ "full": 551,
+ "partial": 41,
  "unsupported": [
   {
    "src": "tests/test_commentgacha_settings.py:15:0",
@@ -67,12 +67,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:102:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:103:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -107,12 +101,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:124:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `dispatch` has no rule"
   },
   {
    "src": "tests/test_commentgacha_settings.py:125:8",
@@ -241,10 +229,22 @@
    "reason": "method `set_store` has no rule"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:309:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
+   "src": "tests/test_commentgacha_settings.py:310:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.commentgacha` has unresolved symbol(s): CommentGachaSettingsView"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:312:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `CommentGachaSettingsView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:312:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_commentgacha_settings.py:315:8",
@@ -269,24 +269,6 @@
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:324:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:325:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_commentgacha_settings.py:326:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_commentgacha_settings.py:335:22",
@@ -319,12 +301,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:344:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_toggle` has no rule"
-  },
-  {
    "src": "tests/test_commentgacha_settings.py:347:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -343,16 +319,16 @@
    "reason": "isinstance target/class is not statically known"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:356:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "src": "tests/test_commentgacha_settings.py:355:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._values attribute is unsupported"
   },
   {
-   "src": "tests/test_commentgacha_settings.py:364:14",
+   "src": "tests/test_commentgacha_settings.py:356:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_toggle` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_commentgacha_settings.py:365:8",
@@ -499,6 +475,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_local` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_commentgacha_settings.py:309:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_view` inferred as `CommentGachaSettingsView`"
   },
   {
    "src": "tests/test_commentgacha_settings.py:318:18",

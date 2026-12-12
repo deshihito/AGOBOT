@@ -2,21 +2,15 @@
  "source": "tests/test_hanafuda_image.py",
  "from": "python",
  "to": "rust",
- "total": 591,
- "full": 512,
- "partial": 28,
+ "total": 618,
+ "full": 544,
+ "partial": 30,
  "unsupported": [
   {
    "src": "tests/test_hanafuda_image.py:12:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "tests/test_hanafuda_image.py:20:0",
@@ -55,25 +49,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hanafuda_image.py:46:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:50:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:54:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -169,25 +145,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_hanafuda_image.py:112:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_hanafuda_image.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_hanafuda_image.py:123:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -327,6 +285,12 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_hanafuda_image.py:17:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "tests/test_hanafuda_image.py:64:18",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -385,6 +349,12 @@
    "node": "Call",
    "rule": "py-builtin-next",
    "reason": "next() modelled on a cloned iterator snapshot"
+  },
+  {
+   "src": "core/game/hub/board_image.py:1376:35",
+   "node": "Call",
+   "rule": "py-builtin-set",
+   "reason": "set lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "core/game/hub/board_image.py:1376:35",

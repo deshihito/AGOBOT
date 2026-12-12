@@ -2,8 +2,8 @@
  "source": "tests/test_person_analysis.py",
  "from": "python",
  "to": "rust",
- "total": 629,
- "full": 531,
+ "total": 662,
+ "full": 569,
  "partial": 50,
  "unsupported": [
   {
@@ -43,10 +43,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:59:8",
+   "src": "tests/test_person_analysis.py:59:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:62:18",
@@ -55,10 +55,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:63:8",
+   "src": "tests/test_person_analysis.py:63:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:66:18",
@@ -67,10 +67,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:70:8",
+   "src": "tests/test_person_analysis.py:70:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:73:18",
@@ -79,10 +79,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:77:8",
+   "src": "tests/test_person_analysis.py:77:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:80:18",
@@ -91,10 +91,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_person_analysis.py:81:8",
+   "src": "tests/test_person_analysis.py:81:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `message_targets` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_person_analysis.py:84:0",
@@ -122,30 +122,6 @@
   },
   {
    "src": "tests/test_person_analysis.py:183:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:217:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:218:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:219:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:220:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -188,12 +164,6 @@
   },
   {
    "src": "tests/test_person_analysis.py:268:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_person_analysis.py:273:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

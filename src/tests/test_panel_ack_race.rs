@@ -4317,13 +4317,13 @@ impl ReportCallbackErrorTest {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_panel_ack_race.py:98:12)
         }
     }
     pub async fn test_normal_error_still_notifies(&mut self) {
         // UNIMPLEMENTED: project import `core.support.common` has unresolved symbol(s): report_callback_error (tests/test_panel_ack_race.py:106:8)
         let mut interaction = fake_interaction(true);
-        (report_callback_error(interaction, "テスト用")).await;
+        (report_callback_error(interaction, "テスト用", RuntimeError("boom"))).await;
         interaction.get_attr("followup").send.assert_awaited_once();
         let (mut args, mut _kwargs) = interaction.get_attr("followup").send.call_args;
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");

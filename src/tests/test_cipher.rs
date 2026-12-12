@@ -2248,8 +2248,10 @@ impl CipherGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_first_round_intercept_rejected(&mut self) {
@@ -2281,7 +2283,11 @@ impl CipherGameTest {
         );
         game.start_round();
         play_round(game, wrong_code(game.codes[0 as usize]), (), (), ());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.winner) {
                 Some(__pyv_12) => __XlatePyVal::Int((*(__pyv_12)) as i128),
@@ -2305,7 +2311,11 @@ impl CipherGameTest {
         );
         game.start_round();
         play_round(game, (), (), (), game.codes[0 as usize]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.winner) {
                 Some(__pyv_14) => __XlatePyVal::Int((*(__pyv_14)) as i128),
@@ -2320,7 +2330,11 @@ impl CipherGameTest {
         let mut game = make_game();
         game.round_index = MAX_ROUNDS - 1;
         play_round(game, (), (), (), ());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.winner) {
                 Some(__pyv_16) => __XlatePyVal::Int((*(__pyv_16)) as i128),
@@ -2340,7 +2354,11 @@ impl CipherGameTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.winner) {
                 Some(__pyv_18) => __XlatePyVal::Int((*(__pyv_18)) as i128),

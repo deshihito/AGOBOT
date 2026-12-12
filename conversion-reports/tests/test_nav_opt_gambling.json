@@ -2,45 +2,21 @@
  "source": "tests/test_nav_opt_gambling.py",
  "from": "python",
  "to": "rust",
- "total": 87,
- "full": 61,
- "partial": 5,
+ "total": 121,
+ "full": 94,
+ "partial": 7,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_gambling.py:7:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog` cannot be determined uniquely from its return statements"
+   "src": "tests/test_nav_opt_gambling.py:8:4",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.game` has unresolved symbol(s): GamblingCog"
   },
   {
    "src": "tests/test_nav_opt_gambling.py:15:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): _blackjack_embed, _dice_embed, _double_embed, _slot_embed"
-  },
-  {
-   "src": "tests/test_nav_opt_gambling.py:18:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_gambling.py:18:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_double_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_gambling.py:19:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_blackjack_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_gambling.py:19:48",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_dice_embed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_gambling.py:20:12",
@@ -53,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): _slot_embed"
-  },
-  {
-   "src": "tests/test_nav_opt_gambling.py:25:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_slot_embed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_gambling.py:26:8",
@@ -121,6 +91,30 @@
    "reason": "unknown function `DiceView` (no rule; not defined in this module)"
   },
   {
+   "src": "tests/test_nav_opt_gambling.py:42:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `SlotView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:42:39",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DoubleView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:43:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `BlackjackView` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:43:44",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `DiceView` (no rule; not defined in this module)"
+  },
+  {
    "src": "tests/test_nav_opt_gambling.py:45:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -139,6 +133,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:7:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog` inferred as `GamblingCog`"
+  },
+  {
+   "src": "tests/test_nav_opt_gambling.py:10:23",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_nav_opt_gambling.py:18:8",

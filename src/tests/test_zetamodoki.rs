@@ -2258,8 +2258,24 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_deepai_receives_persona_and_ordered_conversation_history(&mut self) {
         let mut cog = ZetaModoki::new(());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:10:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:11:8)
+        cog.active_personas[123] = serde_json::to_value(&(PRESETS["alice"])).unwrap();
+        cog.chat_histories[123] = serde_json::to_value(
+            &(vec![serde_json::Value::Object(
+                vec![
+                    (
+                        ("user").to_string(),
+                        serde_json::to_value(&("雨が強いね")).unwrap(),
+                    ),
+                    (
+                        ("bot").to_string(),
+                        serde_json::to_value(&("そうですね。")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            )]),
+        )
+        .unwrap();
         let mut request = serde_json::Value::Object(vec![].into_iter().collect());
         let mut sent_deltas = vec![];
         // UNIMPLEMENTED: function `fake_chat` has unannotated parameter(s): model, messages, max_tokens, timeout_seconds (tests/test_zetamodoki.py:15:8)
@@ -2359,11 +2375,38 @@ impl ZetaModokiDeepAITests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((cog.chat_histories)
+                    .get((123) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get((-1) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("user").to_string()),
+                    __XlatePyVal::Str(("本が好き？").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("bot").to_string()),
+                    __XlatePyVal::Str(("窓の外を見ます。").to_string()),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((123) as i128),
+            __xlate_py_from_json(&(cog.failed_requests)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_model_can_be_overridden_for_this_feature(&mut self) {
@@ -2379,31 +2422,79 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_empty_model_reply_does_not_add_an_invalid_turn(&mut self) {
         let mut cog = ZetaModoki::new(());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:60:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:61:8)
+        cog.active_personas[123] = serde_json::to_value(&(PRESETS["alice"])).unwrap();
+        cog.chat_histories[123] = serde_json::to_value(&(vec![])).unwrap();
         async fn empty_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) -> String {
             "".to_string()
         }
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_zetamodoki.py:66:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cog.chat_histories)
+                    .get((123) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cog.failed_requests)
+                    .get((123) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("user_id").to_string()),
+                    __XlatePyVal::Int((7) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("user_input").to_string()),
+                    __XlatePyVal::Str(("こんにちは").to_string()),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_error_is_available_for_the_original_user_to_retry(&mut self) {
         let mut cog = ZetaModoki::new(());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:75:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:76:8)
+        cog.active_personas[123] = serde_json::to_value(&(PRESETS["alice"])).unwrap();
+        cog.chat_histories[123] = serde_json::to_value(&(vec![])).unwrap();
         async fn failing_chat(args: Vec<Value>, kwargs: HashMap<String, Value>) {
             __xlate_raise("RuntimeError", format!("{}", "temporary error"));
         }
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_zetamodoki.py:81:8)
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((cog.failed_requests)
+                    .get((123) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("user_id").to_string()),
+                    __XlatePyVal::Int((99) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("user_input").to_string()),
+                    __XlatePyVal::Str(("もう一度").to_string()),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_views_show_only_relevant_buttons(&mut self) {
@@ -2448,7 +2539,7 @@ impl ZetaModokiDeepAITests {
     }
     pub async fn test_split_messages_have_controls_only_on_the_last_part(&mut self) {
         let mut cog = ZetaModoki::new(());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_zetamodoki.py:114:8)
+        cog.active_personas[123] = serde_json::to_value(&(PRESETS["alice"])).unwrap();
         // UNIMPLEMENTED: class FakeWebhook: field `calls` has no usable type annotation (from the __init__ parameter) (tests/test_zetamodoki.py:116:8)
         let mut webhook = FakeWebhook();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_zetamodoki.py:125:8)

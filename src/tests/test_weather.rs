@@ -2879,7 +2879,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_weather.py:14:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_weather.py:16:0)
+// PIL import (subset mapped)
 
 // project import `core.general.weather` resolved via crate::
 

@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 428,
- "full": 347,
+ "full": 348,
  "partial": 31,
  "unsupported": [
   {
@@ -173,12 +173,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `_process_elo_ratings` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_rating.py:108:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `reverse` has no rule"
   },
   {
    "src": "tests/test_jinrou_rating.py:109:14",

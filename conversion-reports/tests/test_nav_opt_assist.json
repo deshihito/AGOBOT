@@ -2,131 +2,29 @@
  "source": "tests/test_nav_opt_assist.py",
  "from": "python",
  "to": "rust",
- "total": 99,
- "full": 79,
- "partial": 3,
+ "total": 30,
+ "full": 27,
+ "partial": 2,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_assist.py:11:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:31:8",
-   "node": "Import",
-   "rule": "project-import",
-   "reason": "project import `cogs.support` has unresolved symbol(s): SUPPORT_ACTIONS_BY_GENRE"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:34:25",
-   "node": "DictComp",
-   "rule": "py-list-comprehension",
-   "reason": "comprehensions with multiple generators are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:42:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:43:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:44:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:45:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:47:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:48:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:66:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:69:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `by_root` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:70:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `startswith` has no rule"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:71:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:72:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:73:16",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_nav_opt_assist.py:23:0",
+   "node": "Class",
+   "rule": "py-class-data",
+   "reason": "inheritance from unittest.TestCase is not supported in v1"
   }
  ],
  "partial_notes": [
   {
-   "src": "tests/test_nav_opt_assist.py:41:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
+   "src": "tests/test_nav_opt_assist.py:11:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_ai_candidate_ids` inferred as `HashSet<String>`"
   },
   {
-   "src": "tests/test_nav_opt_assist.py:65:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
-  },
-  {
-   "src": "tests/test_nav_opt_assist.py:69:8",
-   "node": "For",
-   "rule": "py-for-iter",
-   "reason": "for-loop over iterable lowered to Rust for-in"
+   "src": "tests/test_nav_opt_assist.py:14:11",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   }
  ],
  "llm_filled": 0,

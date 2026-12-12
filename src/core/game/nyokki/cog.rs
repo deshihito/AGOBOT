@@ -1256,6 +1256,7 @@ pub const REACTION_COLLISION: &str = "💥";
 
 pub const REACTION_WRONG: &str = "❌";
 
+#[derive(Debug)]
 pub struct _Match {
     pub channel: Option<Value>,
     pub session: NyokkiSession,

@@ -2,9 +2,9 @@
  "source": "core/game/shinkei/cog.py",
  "from": "python",
  "to": "rust",
- "total": 322,
- "full": 279,
- "partial": 16,
+ "total": 362,
+ "full": 316,
+ "partial": 17,
  "unsupported": [
   {
    "src": "core/game/shinkei/cog.py:15:0",
@@ -67,10 +67,22 @@
    "reason": "inheritance from discord.ui.Button is not supported in v1"
   },
   {
-   "src": "core/game/shinkei/cog.py:131:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/shinkei/cog.py:140:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:140:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": ":0:0",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `clone` has no rule"
   },
   {
    "src": "core/game/shinkei/cog.py:153:0",
@@ -211,6 +223,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `current` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/shinkei/cog.py:143:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "core/game/shinkei/cog.py:354:23",

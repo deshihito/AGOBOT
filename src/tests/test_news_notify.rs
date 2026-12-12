@@ -3006,8 +3006,22 @@ impl ParseDocTest {
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
     pub fn test_non_json_returns_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (parse_doc(
+                    ("Please limit your query").to_string(),
+                    "top".to_string(),
+                    20,
+                ))
+                .iter()
+                .map(|__pyv_3| {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "NewsItem".to_string())
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_topic_table(&mut self) {
@@ -3078,8 +3092,18 @@ impl SelectNewTest {
         ];
         let (mut fresh, mut seeded) = select_new(items, vec![], 5);
         __xlate_assert_true(__XlatePyVal::Bool((seeded)), self.__base.long_message, None);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (fresh)
+                    .iter()
+                    .map(|__pyv_5| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "NewsItem".to_string())
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_new_items_oldest_first(&mut self) {
@@ -3094,7 +3118,7 @@ impl SelectNewTest {
             __XlatePyVal::List(
                 (fresh.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3124,7 +3148,7 @@ impl SelectNewTest {
             __XlatePyVal::List(
                 (fresh.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3615,12 +3639,12 @@ impl FetchRateLimitTest {
             )
             .unwrap(),
         );
-        let __ut_res_8 = __xlate_catch_future(async {
+        let __ut_res_10 = __xlate_catch_future(async {
             (crate::core::general::news::feeds::fetch_feed(session, "top".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_8,
+            __ut_res_10,
             "RateLimited",
             "RateLimited",
             None,
@@ -3686,7 +3710,7 @@ impl CustomFeedParseTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3710,7 +3734,7 @@ impl CustomFeedParseTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).link).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3728,11 +3752,37 @@ impl CustomFeedParseTest {
         );
     }
     pub fn test_garbage_returns_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::news::feeds::parse_feed_xml(
+                    ("not xml at all").to_string(),
+                    25,
+                ))
+                .iter()
+                .map(|__pyv_16| {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_16)), "NewsItem".to_string())
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (crate::core::general::news::feeds::parse_feed_xml(
+                    "<html></html>".to_string(),
+                    25,
+                ))
+                .iter()
+                .map(|__pyv_18| {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_18)), "NewsItem".to_string())
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4048,7 +4098,7 @@ impl CustomFeedSettingsAsyncTest {
                 })
                 .collect::<Vec<_>>())
                 .iter()
-                .map(|__pyv_16| __xlate_py_from_json((__pyv_16)))
+                .map(|__pyv_20| __xlate_py_from_json((__pyv_20)))
                 .collect(),
             ),
             __XlatePyVal::List(vec![

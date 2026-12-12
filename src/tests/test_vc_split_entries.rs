@@ -2174,7 +2174,35 @@ impl GenreListTest {
     }
     pub fn test_old_community_shortcut_rederives_genre(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.hub` has unresolved symbol(s): VoicePanelView (tests/test_vc_split_entries.py:61:8)
-        let mut view = VoicePanelView(());
+        let mut view = VoicePanelView::new(
+            (),
+            (),
+            false,
+            serde_json::Value::Object(
+                vec![(
+                    ("action").to_string(),
+                    (serde_json::Value::Object(
+                        vec![
+                            (
+                                ("genre").to_string(),
+                                serde_json::to_value(&("community")).unwrap(),
+                            ),
+                            (
+                                ("value").to_string(),
+                                serde_json::to_value(&("match_start")).unwrap(),
+                            ),
+                        ]
+                        .into_iter()
+                        .collect(),
+                    ))
+                    .clone(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
+            (),
+            (),
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2918,7 +2946,7 @@ impl MusicPanelSpatialButtonTest {
     }
     pub fn test_layout_last_row_has_autoplay_and_spatial_buttons(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, SpatialPanelButton, build_music_panel_layout (tests/test_vc_split_entries.py:281:8)
-        let mut layout = build_music_panel_layout(self._fake_cog(), 1, "panel text");
+        let mut layout = build_music_panel_layout(self._fake_cog(), 1, "panel text", ());
         let mut last_row = layout.children[0 as usize].children[-1 as usize];
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIsInstance: argument type cannot be proven for assertion comparison");

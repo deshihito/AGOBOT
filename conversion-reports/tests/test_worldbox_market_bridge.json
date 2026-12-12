@@ -2,8 +2,8 @@
  "source": "tests/test_worldbox_market_bridge.py",
  "from": "python",
  "to": "rust",
- "total": 349,
- "full": 325,
+ "total": 353,
+ "full": 331,
  "partial": 10,
  "unsupported": [
   {
@@ -67,22 +67,10 @@
    "reason": "function `make_bridge` has unannotated parameter(s): kv, buy, sell, convert, store"
   },
   {
-   "src": "tests/test_worldbox_market_bridge.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_worldbox_market_bridge.py:115:8",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `ng_buy` has unannotated parameter(s): user_id, amount"
-  },
-  {
-   "src": "tests/test_worldbox_market_bridge.py:153:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_worldbox_market_bridge.py:156:0",

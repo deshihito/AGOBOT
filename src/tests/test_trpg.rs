@@ -3426,7 +3426,7 @@ impl PackTest {
     }
     pub fn test_packs_shape(&mut self) {
         for pack in PACKS.as_object().unwrap().values() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (scenario, key, table, skills, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (table, key, scenario, skills, skill) escape into enclosing scope (tests/test_trpg.py:91:12)
         }
     }
 }

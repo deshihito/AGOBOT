@@ -2,8 +2,8 @@
  "source": "tests/test_nav_opt_round2_support.py",
  "from": "python",
  "to": "rust",
- "total": 37,
- "full": 21,
+ "total": 58,
+ "full": 48,
  "partial": 8,
  "unsupported": [
   {
@@ -13,46 +13,10 @@
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
-   "src": "tests/test_nav_opt_round2_support.py:14:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_support.py:14:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_support.py:17:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_support.py:18:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_nav_opt_round2_support.py:21:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_support.py:23:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_round2_support.py:25:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -2674,13 +2674,21 @@ impl BoardTest {
     pub fn test_explosion(&mut self) {
         let mut board = self.make("normal".to_string());
         board.open((0, 0));
-        let mut mine = iter(board.mines)
-            .into_iter()
+        let mut mine = board
+            .mines
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         board.open(mine);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let _ = (board.exploded);
+                __XlatePyVal::Null
+            },
+            __xlate_py_from_json(&(mine)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((board.cleared)),

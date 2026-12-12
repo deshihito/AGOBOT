@@ -2,8 +2,8 @@
  "source": "tests/test_visibility_public.py",
  "from": "python",
  "to": "rust",
- "total": 403,
- "full": 322,
+ "total": 410,
+ "full": 333,
  "partial": 25,
  "unsupported": [
   {
@@ -55,12 +55,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
   },
   {
-   "src": "tests/test_visibility_public.py:57:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameDetailView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_visibility_public.py:61:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -97,12 +91,6 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): GameDetailView"
   },
   {
-   "src": "tests/test_visibility_public.py:78:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GameDetailView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_visibility_public.py:81:14",
    "node": "MethodCall",
    "rule": null,
@@ -137,18 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `pathlib.Path` has no rule"
-  },
-  {
-   "src": "tests/test_visibility_public.py:112:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_visibility_public.py:112:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MarketCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_visibility_public.py:115:12",

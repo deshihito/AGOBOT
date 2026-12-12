@@ -2776,8 +2776,11 @@ impl LiarDiceGameTest {
                 None,
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.total_dice) as i128),
+            __XlatePyVal::Int((15) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_bid_turn_rotation(&mut self) {
@@ -2788,7 +2791,12 @@ impl LiarDiceGameTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Int((game.current) as i128),
+            __XlatePyVal::Int((first) as i128),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.bid) {
                 Some(__pyv_3) => {
@@ -2807,8 +2815,14 @@ impl LiarDiceGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.bidder) {
+                Some(__pyv_6) => __XlatePyVal::Int((*(__pyv_6)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((first) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_illegal_bid_rejected(&mut self) {
@@ -2849,8 +2863,11 @@ impl LiarDiceGameTest {
         } else {
             bidder
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["loser"])),
+            __XlatePyVal::Int((loser) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -2864,15 +2881,21 @@ impl LiarDiceGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.round_starter) {
+                Some(__pyv_10) => __XlatePyVal::Int((*(__pyv_10)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((loser) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_challenge_impossible_bid_bidder_loses(&mut self) {
         let mut game = self.make();
         let mut bidder = game.current;
-        game.bid = (game.total_dice + 1, 6);
-        game.bidder = bidder;
+        game.bid = Some((game.total_dice + 1, 6));
+        game.bidder = Some(bidder);
         game._set_turn_to(game._next_alive(bidder));
         let mut challenger = game.current;
         let mut result = game.challenge(challenger);
@@ -2881,8 +2904,11 @@ impl LiarDiceGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(result["loser"])),
+            __XlatePyVal::Int((bidder) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -2917,7 +2943,11 @@ impl LiarDiceGameTest {
                 );
             }
         };
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.winner) {
                 Some(__pyv_14) => __XlatePyVal::Int((*(__pyv_14)) as i128),

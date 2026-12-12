@@ -2163,19 +2163,68 @@ impl SettingsTest {
     }
     pub async fn test_defaults_empty(&mut self) {
         let mut store = make_store();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(get_settings(store, 42))),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
         let mut store = make_store();
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut loaded = get_settings(store, 42);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((loaded)
+                    .get(format!("{}", TARGET_ID).as_str())
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", format!("{}", TARGET_ID).as_str()),
+                        )
+                    })
+                    .clone())
+                .get("allowed_channel_ids")
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", "allowed_channel_ids"))
+                })
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((10) as i128),
+                __XlatePyVal::Int((20) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((loaded)
+                    .get(format!("{}", TARGET_ID).as_str())
+                    .unwrap_or_else(|| {
+                        __xlate_raise(
+                            "KeyError",
+                            format!("'{}'", format!("{}", TARGET_ID).as_str()),
+                        )
+                    })
+                    .clone())
+                .get("rate")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                .clone()),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("count").to_string()),
+                    __XlatePyVal::Int((3) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("window_seconds").to_string()),
+                    __XlatePyVal::Int((600) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_entry_without_channels_is_dropped(&mut self) {
@@ -2975,7 +3024,11 @@ impl EnforceTest {
     }
     pub async fn test_deletes_outside_allowed_channel(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, true, (), (), false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((message.deleted)),
             self.__base.long_message,
@@ -2984,8 +3037,10 @@ impl EnforceTest {
     }
     pub async fn test_keeps_inside_allowed_channel(&mut self) {
         let mut message = FakeMessage::new(42, 10, 2222, true, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -2996,8 +3051,10 @@ impl EnforceTest {
     pub async fn test_self_bot_never_targeted(&mut self) {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -3007,13 +3064,19 @@ impl EnforceTest {
     }
     pub async fn test_webhook_excluded(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, true, 555, (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_slash_response_deleted_outside_allowed_channel(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, true, TARGET_ID, TARGET_ID, false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((message.deleted)),
             self.__base.long_message,
@@ -3022,8 +3085,10 @@ impl EnforceTest {
     }
     pub async fn test_slash_response_kept_inside_allowed_channel(&mut self) {
         let mut message = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -3035,8 +3100,10 @@ impl EnforceTest {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         bot_control._counter.reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((first.deleted)),
@@ -3044,7 +3111,11 @@ impl EnforceTest {
             None,
         );
         let mut second = FakeMessage::new(42, 10, 2222, true, TARGET_ID, TARGET_ID, false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, second, self.store)).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((second.deleted)),
             self.__base.long_message,
@@ -3055,8 +3126,10 @@ impl EnforceTest {
         let mut hook_id = 5555;
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, hook_id, true, hook_id, (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -3067,8 +3140,10 @@ impl EnforceTest {
     pub async fn test_self_slash_response_never_targeted(&mut self) {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         let mut message = FakeMessage::new(42, 99, SELF_ID, true, SELF_ID, SELF_ID, false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -3078,22 +3153,28 @@ impl EnforceTest {
     }
     pub async fn test_human_author_excluded(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, false, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_dm_excluded(&mut self) {
         let mut message = FakeMessage::new((), 99, 2222, true, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_rate_limit_one_per_minute_deletes_second(&mut self) {
         (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await;
         bot_control._counter.reset();
         let mut first = FakeMessage::new(42, 10, 2222, true, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, first, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((first.deleted)),
@@ -3101,7 +3182,11 @@ impl EnforceTest {
             None,
         );
         let mut second = FakeMessage::new(42, 10, 2222, true, (), (), false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, second, self.store)).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool((second.deleted)),
             self.__base.long_message,
@@ -3110,14 +3195,18 @@ impl EnforceTest {
     }
     pub async fn test_delete_failure_does_not_raise(&mut self) {
         let mut message = FakeMessage::new(42, 99, 2222, true, (), (), true);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_unconfigured_guild_untouched(&mut self) {
         let mut message = FakeMessage::new(777, 99, 2222, true, (), (), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((enforce_message(SELF_ID, message, self.store)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((message.deleted)),
@@ -3244,7 +3333,7 @@ impl PanelTest {
             .into_iter()
             .collect(),
         );
-        let mut panel = BotFixerPanel(
+        let mut panel = BotFixerPanel::new(
             (),
             serde_json::Value::Object(
                 vec![
@@ -3265,10 +3354,12 @@ impl PanelTest {
                 .collect(),
             ),
             bot_settings,
+            (),
+            (),
         );
-        panel.area = "bot";
+        panel.area = "bot".to_string();
         panel._build();
-        panel.bot_target = TARGET_ID;
+        panel.bot_target = Some(TARGET_ID);
         panel._build();
     }
 }

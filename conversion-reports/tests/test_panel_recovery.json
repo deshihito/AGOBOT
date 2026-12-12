@@ -2,7 +2,7 @@
  "source": "tests/test_panel_recovery.py",
  "from": "python",
  "to": "rust",
- "total": 666,
+ "total": 665,
  "full": 532,
  "partial": 67,
  "unsupported": [
@@ -83,12 +83,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_recovery.py:65:21",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_panel_recovery.py:66:8",

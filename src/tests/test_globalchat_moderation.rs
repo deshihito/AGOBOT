@@ -2715,27 +2715,50 @@ impl RateLimiterTest {
             || __xlate_index(&now, 0 as i64),
         );
         for _ in 0..5 {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool(((rl.check(1)).0)),
+                self.__base.long_message,
+                None,
+            );
             __xlate_index(&now, 0 as i64) += ((1) as f64);
         }
         let (mut ok, mut wait, mut first) = rl.check(1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Bool((ok)),
+                __XlatePyVal::Float((wait)),
+                __XlatePyVal::Bool((first)),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Bool((false)),
+                __XlatePyVal::Int((30) as i128),
+                __XlatePyVal::Bool((true)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((rl.check(2)).0)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_index(&now, 0 as i64) += ((5) as f64);
         let (mut ok, mut wait, mut first) = rl.check(1);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(__XlatePyVal::Bool((ok)), self.__base.long_message, None);
+        __xlate_assert_false(__XlatePyVal::Bool((first)), self.__base.long_message, None);
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((wait)),
+            __XlatePyVal::Int((25) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
         __xlate_index(&now, 0 as i64) += ((100) as f64);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((rl.check(1)).0)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_window_slides(&mut self) {
         let mut now = vec![0.0];
@@ -2747,7 +2770,11 @@ impl RateLimiterTest {
             || __xlate_index(&now, 0 as i64),
         );
         for _ in 0..20 {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool(((rl.check(1)).0)),
+                self.__base.long_message,
+                None,
+            );
             __xlate_index(&now, 0 as i64) += 2.5;
         }
     }
@@ -2762,14 +2789,20 @@ impl RateLimiterTest {
         );
         rl.check(1);
         rl.check(1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(((rl.check(1)).1)),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_index(&now, 0 as i64) += ((11) as f64);
         rl.check(1);
         rl.check(1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float(((rl.check(1)).1)),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

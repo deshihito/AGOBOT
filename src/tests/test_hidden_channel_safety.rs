@@ -2475,29 +2475,112 @@ impl HelperTest {
         __errs
     }
     pub fn test_is_hidden_channel(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (is_hidden_channel(FakeChannel::new(
+                    serde_json::to_value(&(1)).unwrap(),
+                    serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
+                    0,
+                    serde_json::Value::Null,
+                    serde_json::Value::Null,
+                ))),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (is_hidden_channel(FakeChannel::new(
+                    serde_json::to_value(&(2)).unwrap(),
+                    serde_json::to_value(&("general")).unwrap(),
+                    0,
+                    serde_json::Value::Null,
+                    serde_json::Value::Null,
+                ))),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_hidden_channel(__XlateNamespace::new(vec![])))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_hidden_channel(()))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_channel_display_name(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (channel_display_name(
+                    FakeChannel::new(
+                        serde_json::to_value(&(1)).unwrap(),
+                        serde_json::to_value(&("general")).unwrap(),
+                        0,
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                    ),
+                    "（閲覧できないチャンネル）",
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("general").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (channel_display_name(
+                    FakeChannel::new(
+                        serde_json::to_value(&(2)).unwrap(),
+                        serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
+                        0,
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                    ),
+                    "（閲覧できないチャンネル）",
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str((HIDDEN_CHANNEL_LABEL).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (channel_display_name(
+                    FakeChannel::new(
+                        serde_json::to_value(&(3)).unwrap(),
+                        serde_json::to_value(&(HIDDEN_CHANNEL_NAME)).unwrap(),
+                        0,
+                        serde_json::Value::Null,
+                        serde_json::Value::Null,
+                    ),
+                    "チャンネル",
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("チャンネル").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (channel_display_name(
+                    __XlateNamespace::new(vec![(
+                        "name".to_string(),
+                        serde_json::to_value(&(())).unwrap(),
+                    )]),
+                    "（閲覧できないチャンネル）",
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str((HIDDEN_CHANNEL_LABEL).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2950,8 +3033,11 @@ impl SyncCategoryPermsTest {
             (FakeSyncChannel(1), FakeSyncChannel(2), FakeSyncChannel(3));
         let mut category = __XlateNamespace::new(vec![("guild".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("default_role".to_string(), serde_json::to_value(&(FakeRole(0))).unwrap())]))).unwrap()), ("channels".to_string(), serde_json::to_value(&(vec![ok1, bad, ok2])).unwrap()), ("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut count = (sync_category_perms(category, role)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((count) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");

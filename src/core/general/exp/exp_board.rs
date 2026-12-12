@@ -218,10 +218,11 @@ fn __xlate_slice_str(
 
 // import io (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/exp/exp_board.py:13:0)
+// PIL import (subset mapped)
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/general/exp/exp_board.py:15:0)
 
+pub use crate::core::leaderboard_image::circle_avatar;
 pub use crate::core::leaderboard_image::BoardRow;
 pub use crate::core::leaderboard_image::BG;
 pub use crate::core::leaderboard_image::BOARD_W;
@@ -230,7 +231,7 @@ pub use crate::core::leaderboard_image::INK;
 pub use crate::core::leaderboard_image::MUTE;
 pub use crate::core::leaderboard_image::PODIUM_H;
 pub use crate::core::leaderboard_image::ROW_H;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): circle_avatar, draw_bar, fit_text, render_leaderboard_png (core/general/exp/exp_board.py:16:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, render_leaderboard_png (core/general/exp/exp_board.py:16:0)
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _font, _text_w (core/general/exp/exp_board.py:20:0)
 

@@ -2,8 +2,8 @@
  "source": "tests/test_safety_jinrou.py",
  "from": "python",
  "to": "rust",
- "total": 748,
- "full": 684,
+ "total": 744,
+ "full": 680,
  "partial": 31,
  "unsupported": [
   {
@@ -99,14 +99,14 @@
   {
    "src": "tests/test_safety_jinrou.py:137:30",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:137:30",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:137:54",
@@ -147,14 +147,14 @@
   {
    "src": "tests/test_safety_jinrou.py:162:30",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:162:30",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_safety_jinrou.py:162:54",

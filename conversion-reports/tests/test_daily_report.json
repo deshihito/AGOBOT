@@ -2,8 +2,8 @@
  "source": "tests/test_daily_report.py",
  "from": "python",
  "to": "rust",
- "total": 359,
- "full": 297,
+ "total": 420,
+ "full": 382,
  "partial": 28,
  "unsupported": [
   {
@@ -23,66 +23,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_store` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_daily_report.py:37:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:38:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:39:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:40:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:49:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:51:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:54:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:55:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:66:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:67:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_daily_report.py:101:4",
@@ -113,90 +53,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_cog` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_daily_report.py:135:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:136:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_due_reports` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:137:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:142:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_due_reports` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:143:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:149:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:150:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_due_reports` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:151:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:152:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:158:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_opt_in` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:159:31",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `send_due_reports` has no rule"
-  },
-  {
-   "src": "tests/test_daily_report.py:160:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:169:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_daily_report.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_daily_report.py:171:8",

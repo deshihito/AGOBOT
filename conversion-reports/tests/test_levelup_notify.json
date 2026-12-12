@@ -2,8 +2,8 @@
  "source": "tests/test_levelup_notify.py",
  "from": "python",
  "to": "rust",
- "total": 537,
- "full": 448,
+ "total": 591,
+ "full": 507,
  "partial": 33,
  "unsupported": [
   {
@@ -61,22 +61,10 @@
    "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_levelup_notify.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_levelup_notify.py:93:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_levelup_notify.py:97:14",
@@ -85,34 +73,16 @@
    "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_levelup_notify.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_levelup_notify.py:99:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_levelup_notify.py:100:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_levelup_notify.py:103:14",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_levelup_notify.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_levelup_notify.py:110:4",
@@ -247,10 +217,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:244:8",
+   "src": "tests/test_levelup_notify.py:244:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:245:8",
@@ -277,10 +247,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:255:8",
+   "src": "tests/test_levelup_notify.py:255:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:260:17",
@@ -295,10 +265,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:265:8",
+   "src": "tests/test_levelup_notify.py:265:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:268:18",
@@ -313,10 +283,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:272:8",
+   "src": "tests/test_levelup_notify.py:272:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:277:17",
@@ -331,10 +301,10 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tests/test_levelup_notify.py:282:8",
+   "src": "tests/test_levelup_notify.py:282:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_levelup_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_levelup_notify.py:286:24",

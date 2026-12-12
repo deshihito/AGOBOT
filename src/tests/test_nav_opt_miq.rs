@@ -2099,9 +2099,21 @@ impl MiqPurificationTest {
         .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut registry = crate::core::general::action_registry::default_registry();
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(registry.get("general:miq_help".to_string(), { None })) {
+                Some(__pyv_4) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_4)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut spec = registry.get("general:miq_settings".to_string(), { None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2128,8 +2140,24 @@ impl MiqPurificationTest {
         // UNIMPLEMENTED: project import `core.general.miq.miq_ui` has unresolved symbol(s): MiqSettingsView (tests/test_nav_opt_miq.py:31:8)
         let mut view = MiqSettingsView(__XlateNamespace::new(vec![]), 123);
         let mut embed = view.embed();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("引用画像にする").to_string()),
+            match &(embed.description) {
+                Some(__pyv_6) => __XlatePyVal::Str((__pyv_6).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("@BOT miq").to_string()),
+            match &(embed.description) {
+                Some(__pyv_8) => __XlatePyVal::Str((__pyv_8).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

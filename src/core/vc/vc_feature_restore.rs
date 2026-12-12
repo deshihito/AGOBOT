@@ -255,11 +255,11 @@ pub fn save_feature(feature: String, guild_id: i64, entry: &Value) {
         let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_0 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut store = voice_restore.get_store();
+                let mut store = crate::core::vc::voice_restore::get_store();
                 let mut payload = serde_json::to_value(&(entry)).unwrap_or(serde_json::Value::Null);
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:44:8)
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:45:8)
-                store.set_entry(SECTION, _key(guild_id, feature), payload);
+                store.set_entry(SECTION.to_string(), _key(guild_id, feature), payload);
                 store.maybe_flush();
                 None
             }));
@@ -318,14 +318,14 @@ pub fn update_settings(feature: String, guild_id: i64, settings: &Value) {
         let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_4 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut store = voice_restore.get_store();
-                let mut entry = store.get_entry(SECTION, _key(guild_id, feature));
+                let mut store = crate::core::vc::voice_restore::get_store();
+                let mut entry = store.get_entry(SECTION.to_string(), _key(guild_id, feature));
                 if entry.is_none() {
                     return Some(());
                 }
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:62:8)
                 // UNIMPLEMENTED: assignment target is unsupported (core/vc/vc_feature_restore.py:63:8)
-                store.set_entry(SECTION, _key(guild_id, feature), entry);
+                store.set_entry(SECTION.to_string(), _key(guild_id, feature), entry);
                 store.maybe_flush();
                 None
             }));
@@ -384,8 +384,8 @@ pub fn clear_feature(feature: String, guild_id: i64) {
         let mut __try_pend_10: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_8 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                let mut store = voice_restore.get_store();
-                store.set_entry(SECTION, _key(guild_id, feature), ());
+                let mut store = crate::core::vc::voice_restore::get_store();
+                store.set_entry(SECTION.to_string(), _key(guild_id, feature), { None });
                 store.maybe_flush();
                 None
             }));
@@ -463,7 +463,7 @@ pub fn flush_store() {
         let mut __try_pend_14: Option<Box<dyn std::any::Any + Send>> = None;
         let __try_res_12 =
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
-                voice_restore.get_store().flush();
+                crate::core::vc::voice_restore::get_store().flush();
                 None
             }));
         match __try_res_12 {

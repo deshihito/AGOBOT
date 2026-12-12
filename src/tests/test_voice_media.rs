@@ -2221,7 +2221,11 @@ impl SharedAudioSourceTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((remove_audio_source(vc, "tts", (), false))),
+            self.__base.long_message,
+            None,
+        );
         let mut remaining = array.array("h");
         remaining.frombytes(vc.source.read());
         __xlate_assert_true(

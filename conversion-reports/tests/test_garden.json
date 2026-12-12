@@ -2,8 +2,8 @@
  "source": "tests/test_garden.py",
  "from": "python",
  "to": "rust",
- "total": 622,
- "full": 604,
+ "total": 623,
+ "full": 606,
  "partial": 11,
  "unsupported": [
   {
@@ -26,12 +26,6 @@
   },
   {
    "src": "tests/test_garden.py:268:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_garden.py:274:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

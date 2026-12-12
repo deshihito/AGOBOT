@@ -2,9 +2,9 @@
  "source": "tests/test_leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 380,
- "full": 319,
- "partial": 11,
+ "total": 362,
+ "full": 306,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_leaderboard_image.py:11:0",
@@ -13,28 +13,16 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_leaderboard_image.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:18:0",
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `make_rows` has unannotated parameter(s): n"
   },
   {
-   "src": "tests/test_leaderboard_image.py:31:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:31:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_leaderboard_image.py:32:8",
@@ -55,16 +43,10 @@
    "reason": "method `getpixel` has no rule"
   },
   {
-   "src": "tests/test_leaderboard_image.py:42:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:42:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_leaderboard_image.py:43:8",
@@ -73,16 +55,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_leaderboard_image.py:49:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:49:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_leaderboard_image.py:50:8",
@@ -97,16 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_leaderboard_image.py:65:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:65:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_leaderboard_image.py:66:8",
@@ -127,16 +97,10 @@
    "reason": "method `render_leaderboard_png` has no rule"
   },
   {
-   "src": "tests/test_leaderboard_image.py:72:25",
-   "node": "Call",
-   "rule": null,
-   "reason": "module function `io.BytesIO` has no rule"
-  },
-  {
    "src": "tests/test_leaderboard_image.py:72:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_leaderboard_image.py:75:8",
@@ -271,16 +235,16 @@
    "reason": "project import `core.support.public_share` has unresolved symbol(s): PublicShareView"
   },
   {
-   "src": "tests/test_leaderboard_image.py:159:15",
+   "src": "tests/test_leaderboard_image.py:161:33",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_leaderboard_image.py:159:15",
+   "src": "tests/test_leaderboard_image.py:161:33",
    "node": "Call",
    "rule": null,
-   "reason": "unknown function `PublicShareView` (no rule; not defined in this module)"
+   "reason": "module function `discord.File` has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:164:54",
@@ -297,8 +261,8 @@
   {
    "src": "tests/test_leaderboard_image.py:166:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_leaderboard_image.py:168:8",
@@ -319,6 +283,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_leaderboard_image.py:13:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_leaderboard_image.py:135:19",

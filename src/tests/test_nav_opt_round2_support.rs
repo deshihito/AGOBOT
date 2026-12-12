@@ -2047,7 +2047,7 @@ impl SupportPublicPanelTest {
     }
     pub fn test_interaction_check(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_nav_opt_round2_support.py:12:8)
-        let mut panel = SupportPanelView(());
+        let mut panel = SupportPanelView::new((), (), false, (), (), 111);
         let mut owner = __XlateNamespace::new(vec![(
             "user".to_string(),
             serde_json::to_value(
@@ -2068,14 +2068,20 @@ impl SupportPublicPanelTest {
             )
             .unwrap(),
         )]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_block_on(panel.interaction_check(owner)))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((__xlate_block_on(panel.interaction_check(other)))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_owner_means_unrestricted(&mut self) {
         // UNIMPLEMENTED: project import `core.support.panel` has unresolved symbol(s): SupportPanelView (tests/test_nav_opt_round2_support.py:21:8)
-        let mut panel = SupportPanelView(());
+        let mut panel = SupportPanelView::new((), (), false, (), (), ());
         let mut anyone = __XlateNamespace::new(vec![(
             "user".to_string(),
             serde_json::to_value(
@@ -2086,7 +2092,11 @@ impl SupportPublicPanelTest {
             )
             .unwrap(),
         )]);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((__xlate_block_on(panel.interaction_check(anyone)))),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

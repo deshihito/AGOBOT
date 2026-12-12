@@ -2,9 +2,9 @@
  "source": "tests/test_support.py",
  "from": "python",
  "to": "rust",
- "total": 1039,
- "full": 818,
- "partial": 94,
+ "total": 1098,
+ "full": 885,
+ "partial": 95,
  "unsupported": [
   {
    "src": "tests/test_support.py:4:0",
@@ -193,18 +193,6 @@
    "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_support.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support.py:122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support.py:123:63",
    "node": "Call",
    "rule": "py-isinstance",
@@ -227,12 +215,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support.py:131:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support.py:136:20",
@@ -337,10 +319,10 @@
    "reason": "method `assert_not_awaited` has no rule"
   },
   {
-   "src": "tests/test_support.py:220:8",
+   "src": "tests/test_support.py:221:12",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_binjou_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support.py:226:15",
@@ -353,12 +335,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `SupportCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support.py:228:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support.py:240:8",
@@ -439,12 +415,6 @@
    "reason": "unknown function `AutoReactSettingsView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_support.py:280:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support.py:286:57",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -469,10 +439,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_support.py:303:8",
+   "src": "tests/test_support.py:303:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_vc_log_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support.py:309:8",
@@ -547,22 +517,16 @@
    "reason": "method `make_cog` has unannotated parameter `section`"
   },
   {
-   "src": "tests/test_support.py:359:8",
+   "src": "tests/test_support.py:359:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_activity_log_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_support.py:360:21",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_activity_log_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support.py:361:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support.py:369:15",
@@ -581,24 +545,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `hasattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support.py:376:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support.py:377:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support.py:378:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support.py:389:8",
@@ -1039,6 +985,12 @@
    "node": "Call",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
+  },
+  {
+   "src": "tests/test_support.py:362:12",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_support.py:365:37",

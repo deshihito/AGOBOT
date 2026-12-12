@@ -2,27 +2,15 @@
  "source": "tests/test_uno_board.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 302,
- "partial": 10,
+ "total": 311,
+ "full": 299,
+ "partial": 11,
  "unsupported": [
-  {
-   "src": "tests/test_uno_board.py:7:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "tests/test_uno_board.py:13:4",
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_uno_board.py:87:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
   }
  ],
  "partial_notes": [
@@ -31,6 +19,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_uno_board.py:7:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_uno_board.py:31:4",

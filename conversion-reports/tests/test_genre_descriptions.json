@@ -2,8 +2,8 @@
  "source": "tests/test_genre_descriptions.py",
  "from": "python",
  "to": "rust",
- "total": 321,
- "full": 301,
+ "total": 329,
+ "full": 313,
  "partial": 6,
  "unsupported": [
   {
@@ -41,30 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `overview_embed` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:45:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:46:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:47:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_genre_descriptions.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_genre_descriptions.py:108:8",

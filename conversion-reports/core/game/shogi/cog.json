@@ -2,9 +2,9 @@
  "source": "core/game/shogi/cog.py",
  "from": "python",
  "to": "rust",
- "total": 340,
- "full": 272,
- "partial": 19,
+ "total": 689,
+ "full": 597,
+ "partial": 24,
  "unsupported": [
   {
    "src": "core/game/shogi/cog.py:8:0",
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel, safe_delete, paginate_labels"
-  },
-  {
-   "src": "core/game/shogi/cog.py:17:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/game/shogi/cog.py:19:0",
@@ -79,10 +73,28 @@
    "reason": "function `choose_ai_move` has unannotated parameter(s): game, difficulty"
   },
   {
-   "src": "core/game/shogi/cog.py:160:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _shogi_background: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/shogi/cog.py:172:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:173:14",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:174:15",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:184:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `copy` has no rule"
   },
   {
    "src": "core/game/shogi/cog.py:198:8",
@@ -91,34 +103,106 @@
    "reason": "`for ... else` is unsupported"
   },
   {
-   "src": "core/game/shogi/cog.py:208:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _draw_piece_base: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/shogi/cog.py:212:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
-   "src": "core/game/shogi/cog.py:229:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _draw_piece: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/shogi/cog.py:215:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.putpixel is unsupported (color shape not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:216:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:216:11",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/game/shogi/cog.py:217:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:221:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:222:10",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:223:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:225:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:239:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:242:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:243:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:244:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
   },
   {
    "src": "core/game/shogi/cog.py:260:26",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/shogi/cog.py:261:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
-   "src": "core/game/shogi/cog.py:264:4",
-   "node": "Function",
-   "rule": "py-class-data",
-   "reason": "method `_piece_img` return type annotation has no Rust equivalent"
+   "src": "core/game/shogi/cog.py:278:21",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.rotate is unsupported (operation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/shogi/cog.py:279:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.thumbnail is unsupported (resampling filter is not proven pixel-identical)"
   },
   {
    "src": "core/game/shogi/cog.py:283:4",
@@ -163,10 +247,40 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/shogi/cog.py:453:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/shogi/cog.py:465:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/shogi/cog.py:465:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .session attribute is unsupported"
+  },
+  {
+   "src": "core/game/shogi/cog.py:467:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/shogi/cog.py:469:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/shogi/cog.py:472:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_promote` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shogi/cog.py:475:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_not_promote` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/shogi/cog.py:482:0",
@@ -339,6 +453,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/shogi/cog.py:17:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/game/shogi/cog.py:21:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -373,6 +493,12 @@
    "node": "AnnAssign",
    "rule": "py-global",
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
+  },
+  {
+   "src": "core/game/shogi/cog.py:176:8",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
   },
   {
    "src": "core/game/shogi/cog.py:195:0",

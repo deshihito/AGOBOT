@@ -2,9 +2,9 @@
  "source": "tests/test_store_data_paths.py",
  "from": "python",
  "to": "rust",
- "total": 564,
- "full": 476,
- "partial": 54,
+ "total": 591,
+ "full": 503,
+ "partial": 57,
  "unsupported": [
   {
    "src": "tests/test_store_data_paths.py:28:0",
@@ -191,24 +191,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_entry` has unannotated parameter `name`"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:501:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:502:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_store_data_paths.py:507:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -361,6 +343,24 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:501:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:502:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_store_data_paths.py:507:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_store_data_paths.py:30:0",

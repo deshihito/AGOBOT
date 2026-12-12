@@ -3576,7 +3576,21 @@ impl RegistrationTest {
         use crate::core::general::action_registry::default_registry;
         // UNIMPLEMENTED: project import `core.general.action_registry` has unresolved symbol(s): SUPPORT_AI_EXCLUDED_VALUES (tests/test_server_analytics.py:435:8)
         let mut spec = default_registry().get("support:server_analytics".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_11) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_genre_membership(&mut self) {

@@ -2,9 +2,9 @@
  "source": "core/game/seizon/analysis.py",
  "from": "python",
  "to": "rust",
- "total": 401,
- "full": 360,
- "partial": 8,
+ "total": 278,
+ "full": 254,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/game/seizon/analysis.py:25:0",
@@ -31,178 +31,64 @@
    "reason": "return type of `_font` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/seizon/analysis.py:122:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:131:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:132:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
    "src": "core/game/seizon/analysis.py:137:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:137:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:142:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:142:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:150:8",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:150:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:152:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:152:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:153:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:153:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:154:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:154:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:164:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:164:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:166:19",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:166:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:167:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:167:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:172:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:172:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:173:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:173:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/seizon/analysis.py:177:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:177:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:180:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/seizon/analysis.py:180:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   }
  ],
  "partial_notes": [
@@ -243,6 +129,12 @@
    "reason": "module-level data `_FONT_PATH` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/game/seizon/analysis.py:122:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/game/seizon/analysis.py:148:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -253,6 +145,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/seizon/analysis.py:180:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

@@ -2726,14 +2726,23 @@ impl RecordFilterTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&picked, 0 as i64).text).to_string()),
+            __XlatePyVal::Str(("みんなでゲームする鯖です").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&picked, 0 as i64).url).to_string()),
+            __XlatePyVal::Str(("https://discord.gg/example").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&picked, 0 as i64).name).to_string()),
+            __XlatePyVal::Str(("対象鯖").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_approved_statuses_are_excluded(&mut self) {
@@ -2746,7 +2755,30 @@ impl RecordFilterTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::List(
+                    (self.select(serde_json::Value::Object(
+                        vec![(
+                            ("a1").to_string(),
+                            (record(HashMap::from([(
+                                "status".to_string(),
+                                serde_json::to_value(&(status)).unwrap(),
+                            )])))
+                            .clone(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .iter()
+                    .map(|__pyv_1| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "Creative".to_string())
+                    })
+                    .collect(),
+                ),
+                __XlatePyVal::List(vec![]),
+                self.__base.long_message,
+                Some(format!("{}", status)),
+            );
         }
     }
     pub fn test_expires_at_is_ignored(&mut self) {
@@ -2827,11 +2859,49 @@ impl RecordFilterTest {
         );
     }
     pub fn test_guild_removed_from_registry_is_excluded(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.select(serde_json::Value::Object(
+                    vec![(
+                        ("a1").to_string(),
+                        (record(HashMap::from([(
+                            "guild_id".to_string(),
+                            serde_json::Value::String(("999").to_string()),
+                        )])))
+                        .clone(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .iter()
+                .map(|__pyv_3| {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "Creative".to_string())
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (self.select(
+                    serde_json::Value::Object(
+                        vec![(("a1").to_string(), (record(HashMap::new())).clone())]
+                            .into_iter()
+                            .collect(),
+                    ),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ))
+                .iter()
+                .map(|__pyv_5| {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_5)), "Creative".to_string())
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_broken_records_are_skipped_not_fatal(&mut self) {
@@ -2877,8 +2947,11 @@ impl RecordFilterTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&picked, 0 as i64).text).to_string()),
+            __XlatePyVal::Str(("みんなでゲームする鯖です").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_order_is_stable_by_key(&mut self) {
@@ -2915,8 +2988,19 @@ impl RecordFilterTest {
             .collect(),
         );
         let mut picked = self.select(records);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (picked.iter().map(|c| (*c).text).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("一番目").to_string()),
+                __XlatePyVal::Str(("二番目").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }

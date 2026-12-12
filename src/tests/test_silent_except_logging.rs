@@ -3024,7 +3024,7 @@ impl SupportBulkRoleLoggingTests {
                 serde_json::to_value(&(vec![member])).unwrap(),
             ),
         ]);
-        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, skipped, affected) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
+        // UNIMPLEMENTED: variable(s) assigned inside `with self.assertLogs` (failed, affected, skipped) escape into enclosing scope (tests/test_silent_except_logging.py:132:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

@@ -1222,7 +1222,7 @@ impl std::fmt::Display for __XlateInteraction {
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/connect4/cog.py:15:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/connect4/cog.py:16:0)
+// PIL import (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 

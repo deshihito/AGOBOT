@@ -2,8 +2,8 @@
  "source": "tests/test_worldbox_economy.py",
  "from": "python",
  "to": "rust",
- "total": 680,
- "full": 614,
+ "total": 688,
+ "full": 626,
  "partial": 17,
  "unsupported": [
   {
@@ -175,34 +175,10 @@
    "reason": "unknown function `FlakyWorker` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_worldbox_economy.py:949:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:952:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_worldbox_economy.py:957:18",
    "node": "Call",
    "rule": "py-asyncio-runtime",
    "reason": "`asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:959:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_worldbox_economy.py:961:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_worldbox_economy.py:962:14",

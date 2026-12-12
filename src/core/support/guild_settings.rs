@@ -374,6 +374,7 @@ pub const NAMESPACE: &str = "guild_settings";
 
 pub const RELOAD_INTERVAL: f64 = 60.0;
 
+#[derive(Debug)]
 pub struct GuildSettings {
     pub kv: KVStore,
     pub _data: Value,

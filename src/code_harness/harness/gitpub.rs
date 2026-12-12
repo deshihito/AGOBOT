@@ -750,7 +750,7 @@ impl LocalGitBackend {
             .into_iter()
             .next()
             .unwrap_or("");
-        format!("OK: pull request created: {}", !(url).is_empty() || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))
+        format!("OK: pull request created: {}", url || todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))
     }
 }
 

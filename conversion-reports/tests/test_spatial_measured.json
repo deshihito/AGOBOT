@@ -2,9 +2,9 @@
  "source": "tests/test_spatial_measured.py",
  "from": "python",
  "to": "rust",
- "total": 636,
- "full": 530,
- "partial": 16,
+ "total": 630,
+ "full": 536,
+ "partial": 17,
  "unsupported": [
   {
    "src": "tests/test_spatial_measured.py:5:0",
@@ -91,12 +91,6 @@
    "reason": "unknown function `FakeCog` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_spatial_measured.py:108:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `SpatialControlView` has no rule"
-  },
-  {
    "src": "tests/test_spatial_measured.py:109:24",
    "node": "Call",
    "rule": null,
@@ -109,37 +103,7 @@
    "reason": "method `_make_src` has unannotated parameter `state`"
   },
   {
-   "src": "tests/test_spatial_measured.py:139:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read` has no rule"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:144:36",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `max` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:149:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_spatial_measured.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:155:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `read` has no rule"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:156:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -225,20 +189,14 @@
   {
    "src": "tests/test_spatial_measured.py:244:22",
    "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MagicMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:245:39",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:245:39",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MagicMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:250:8",
@@ -255,50 +213,26 @@
   {
    "src": "tests/test_spatial_measured.py:256:37",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:256:37",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:257:43",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:257:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:258:28",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:258:28",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:259:35",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:259:35",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `AsyncMock` (no rule; not defined in this module)"
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
    "src": "tests/test_spatial_measured.py:261:14",
@@ -509,18 +443,6 @@
    "node": "Call",
    "rule": null,
    "reason": "module function `_np.zeros` has no rule"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:392:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_fdn_reverb` has no rule"
-  },
-  {
-   "src": "tests/test_spatial_measured.py:395:21",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_fdn_reverb` has no rule"
   },
   {
    "src": "tests/test_spatial_measured.py:397:38",

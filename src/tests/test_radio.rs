@@ -4618,21 +4618,48 @@ impl StationListTest {
             __XlatePyVal::Int(((ids).len() as i64) as i128),
             __XlatePyVal::Int(
                 ((ids
-                    .into_iter()
-                    .copied()
+                    .iter()
+                    .cloned()
                     .collect::<std::collections::HashSet<_>>())
                 .len() as i64) as i128,
             ),
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((DEFAULT_STATION).to_string()),
+            __XlatePyVal::Dict(
+                (STATION_BY_ID)
+                    .iter()
+                    .map(|(__pyk_2, __pyv_3)| {
+                        (
+                            __XlatePyVal::Str((__pyk_2).to_string()),
+                            __XlatePyVal::Repr(format!("{:?}", (__pyv_3)), "Station".to_string()),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_urls_are_https_streams(&mut self) {
         for station in STATIONS {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool((station.url.starts_with(&"https://"))),
+                self.__base.long_message,
+                Some(format!("{}", station.id)),
+            );
+            __xlate_assert_true(
+                __XlatePyVal::Str((station.name).to_string()),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_true(
+                __XlatePyVal::Str((station.desc).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
 }
@@ -5387,8 +5414,11 @@ impl RadioFlowTest {
             (),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((station.id).to_string()),
+            __XlatePyVal::Str(("lush").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut session = cog.manager.get(guild.id);
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
@@ -5516,16 +5546,34 @@ impl PanelViewTest {
             .iter()
             .map(|item| r#type(*item).__name__)
             .collect::<Vec<_>>();
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("Select").to_string()),
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ({
+                    let __v = "Button".to_string();
+                    kinds.iter().filter(|__x| *__x == &__v).count() as i64
+                }) as i128,
+            ),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut select = view
             .clone()
             .get_children()
             .iter()
             .cloned()
-            .filter(|i| r#type(i).__name__ == "Select")
+            .filter(|i| r#type(i).__name__.as_str() == "Select")
             .map(|i| i)
             .iter()
             .cloned()

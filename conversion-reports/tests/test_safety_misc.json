@@ -2,9 +2,9 @@
  "source": "tests/test_safety_misc.py",
  "from": "python",
  "to": "rust",
- "total": 1160,
- "full": 906,
- "partial": 108,
+ "total": 1226,
+ "full": 991,
+ "partial": 111,
  "unsupported": [
   {
    "src": "tests/test_safety_misc.py:24:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.allstats.cog` has unresolved symbol(s): ALLOWED_USER_IDS, SystemStatsCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:63:49",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:69:8",
@@ -137,12 +131,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.server_setup.cog` has unresolved symbol(s): channel_list_text"
-  },
-  {
-   "src": "tests/test_safety_misc.py:148:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `channel_list_text` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:150:8",
@@ -415,34 +403,10 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_safety_misc.py:339:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:340:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_misc.py:342:26",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `DeleteProductView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_misc.py:344:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:345:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:353:8",
@@ -511,18 +475,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_misc.py:441:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:456:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
-  {
    "src": "tests/test_safety_misc.py:458:8",
    "node": "With",
    "rule": "py-with",
@@ -530,12 +482,6 @@
   },
   {
    "src": "tests/test_safety_misc.py:462:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:463:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -557,18 +503,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_not_awaited` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:500:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:501:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:509:8",
@@ -619,34 +553,10 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): GachaCog"
   },
   {
-   "src": "tests/test_safety_misc.py:531:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:531:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GachaCog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_safety_misc.py:532:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_misc.py:534:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:534:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GachaCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:535:12",
@@ -665,18 +575,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): WorkshopCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:580:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:580:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `WorkshopCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:587:12",
@@ -707,18 +605,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): ClanCog"
-  },
-  {
-   "src": "tests/test_safety_misc.py:604:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_safety_misc.py:604:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ClanCog` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_safety_misc.py:607:12",
@@ -763,12 +649,6 @@
    "reason": "unknown function `_FixedRandom` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:634:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_pull` has no rule"
-  },
-  {
    "src": "tests/test_safety_misc.py:638:12",
    "node": "Function",
    "rule": "py-fn-def",
@@ -809,18 +689,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ExplodingRandom` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_safety_misc.py:660:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `execute_pull` has no rule"
-  },
-  {
-   "src": "tests/test_safety_misc.py:661:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_safety_misc.py:684:8",
@@ -865,22 +733,22 @@
    "reason": "function `interaction` has unannotated parameter(s): user_id"
   },
   {
-   "src": "tests/test_safety_misc.py:704:8",
+   "src": "tests/test_safety_misc.py:704:55",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:705:8",
+   "src": "tests/test_safety_misc.py:705:54",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_misc.py:707:8",
+   "src": "tests/test_safety_misc.py:707:55",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `interaction` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

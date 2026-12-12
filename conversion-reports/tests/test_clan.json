@@ -2,75 +2,15 @@
  "source": "tests/test_clan.py",
  "from": "python",
  "to": "rust",
- "total": 351,
- "full": 300,
- "partial": 26,
+ "total": 417,
+ "full": 385,
+ "partial": 27,
  "unsupported": [
   {
    "src": "tests/test_clan.py:21:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_store` has unannotated parameter `tmp`"
-  },
-  {
-   "src": "tests/test_clan.py:28:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:30:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:40:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:46:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:47:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:48:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:65:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:69:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:70:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:73:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_clan.py:80:4",
@@ -91,67 +31,7 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_clan.py:118:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_clan` has no rule"
-  },
-  {
-   "src": "tests/test_clan.py:119:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:123:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_clan` has no rule"
-  },
-  {
-   "src": "tests/test_clan.py:124:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:132:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_clan` has no rule"
-  },
-  {
-   "src": "tests/test_clan.py:133:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_clan.py:134:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:140:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_clan` has no rule"
-  },
-  {
-   "src": "tests/test_clan.py:141:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `create_clan` has no rule"
-  },
-  {
-   "src": "tests/test_clan.py:142:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_clan.py:158:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -217,6 +97,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_clan.py:69:29",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_clan.py:76:0",

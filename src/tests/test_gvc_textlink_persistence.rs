@@ -2583,7 +2583,7 @@ impl TextLinkTestCase {
             .entry(room_name)
             .or_insert(vec![])
             .clone()
-            .push(link);
+            .push(link.clone());
         textlink.CHANNEL_TO_ROOM.insert(channel_id, room_name);
         link
     }

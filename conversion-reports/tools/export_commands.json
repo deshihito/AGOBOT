@@ -2,9 +2,9 @@
  "source": "tools/export_commands.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 60,
- "partial": 20,
+ "total": 175,
+ "full": 134,
+ "partial": 24,
  "unsupported": [
   {
    "src": "tools/export_commands.py:15:0",
@@ -49,10 +49,52 @@
    "reason": "`with` context manager is unsupported"
   },
   {
-   "src": "tools/export_commands.py:99:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `load_offline_bot` cannot be determined uniquely from its return statements"
+   "src": "tools/export_commands.py:101:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
+  },
+  {
+   "src": "tools/export_commands.py:102:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord.ext` has no Rust mapping"
+  },
+  {
+   "src": "tools/export_commands.py:106:15",
+   "node": "Call",
+   "rule": "py-asyncio-runtime",
+   "reason": "`asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"
+  },
+  {
+   "src": "tools/export_commands.py:118:24",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `find_spec` has no rule"
+  },
+  {
+   "src": "tools/export_commands.py:121:8",
+   "node": "With",
+   "rule": "py-with",
+   "reason": "`with` context manager is unsupported"
+  },
+  {
+   "src": "tools/export_commands.py:126:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
+  },
+  {
+   "src": "tools/export_commands.py:126:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tools/export_commands.py:126:25",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "tools/export_commands.py:132:0",
@@ -151,6 +193,24 @@
    "node": "Call",
    "rule": "py-import-stdlib",
    "reason": "os.environ values are modelled as UTF-8 strings"
+  },
+  {
+   "src": "tools/export_commands.py:99:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `load_offline_bot` inferred as `(__XlateBot, Value)`"
+  },
+  {
+   "src": "tools/export_commands.py:104:10",
+   "node": "Call",
+   "rule": "py-discord-cog",
+   "reason": "discord.Intents not modelled (transport); registration container only"
+  },
+  {
+   "src": "tools/export_commands.py:113:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
    "src": "tools/export_commands.py:27:20",

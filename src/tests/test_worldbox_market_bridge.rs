@@ -2962,8 +2962,11 @@ impl PollOnceTest {
             .collect(),
         ));
         let mut handled = (make_bridge(kv, (), (), (), ()).poll_once(10)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((handled) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut record = kv.records["op-12345678"];
         __xlate_assert_eq(
@@ -3182,8 +3185,11 @@ impl PollOnceTest {
             .collect(),
         ));
         let mut handled = (make_bridge(kv, (), (), (), ()).poll_once(10)).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((handled) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

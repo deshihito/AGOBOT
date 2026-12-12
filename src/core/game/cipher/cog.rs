@@ -3697,15 +3697,7 @@ impl CodeSelectView {
         __this.kind = kind.clone();
         let mut options = ALL_CODES
             .iter()
-            .map(|c| {
-                __XlateSelectOption::new(
-                    format!("{}", code_label(*c)),
-                    format!("{}", code_label(*c)),
-                    None,
-                    None,
-                    false,
-                )
-            })
+            .map(|c| __XlateSelectOption::new(code_label(*c), code_label(*c), None, None, false))
             .collect::<Vec<_>>();
         let mut select = {
             let __ui_6 = Some(

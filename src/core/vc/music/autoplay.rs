@@ -1694,7 +1694,7 @@ impl AutoplayMixin {
             let mut picked = crate::core::vc::music::history::select_autoplay_candidate(
                 histories,
                 related,
-                global_pool,
+                Some(global_pool),
                 exclude,
                 random,
                 state.get("autoplay_last_user_id"),

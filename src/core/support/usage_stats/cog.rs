@@ -15,6 +15,16 @@
 //! 権限は cogs/terminal.py の ALLOWED_USER_IDS（bot_admin）を流用し、
 //! 対象外のユーザには無言で何も返さない（!check_api と同じ流儀）。
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -1628,20 +1638,78 @@ impl UsageStatsCog {
             return;
         }
         let mut data = crate::core::support::usage_stats::usage_stats::get_store().snapshot();
-        let mut commands_count = data.get("commands")
-            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
-        let mut actions_count = data.get("actions")
-            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
-        let mut total_commands = commands_count.values().into_iter().sum::<i64>();
-        let mut total_actions = actions_count.values().into_iter().sum::<i64>();
+        let mut commands_count = {
+            let __v = (__get(&data, "commands")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut actions_count = {
+            let __v = (__get(&data, "actions")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut total_commands = commands_count
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .sum::<i64>();
+        let mut total_actions = actions_count
+            .as_object()
+            .unwrap()
+            .values()
+            .cloned()
+            .collect::<Vec<serde_json::Value>>()
+            .iter()
+            .cloned()
+            .sum::<i64>();
         let mut today = __XlateDatetime::now(Some(usage_stats.JST))
             .date()
             .isoformat();
-        let mut today_bucket = data.get("daily")
-            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect()))).get(today)
-            || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
-        let mut today_commands = (today_bucket.get("commands") || (0 != 0) as i64);
-        let mut today_actions = (today_bucket.get("actions") || (0 != 0) as i64);
+        let mut today_bucket = {
+            let __v = (__get(
+                &{
+                    let __v = (__get(&data, "daily")).clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                },
+                &today,
+            ))
+            .clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::Value::Object(vec![].into_iter().collect())
+            }
+        };
+        let mut today_commands = ({
+            let __v = (__get(&today_bucket, "commands")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(0)).unwrap()
+            }
+        } as i64);
+        let mut today_actions = ({
+            let __v = (__get(&today_bucket, "actions")).clone();
+            if __truthy(&__v) {
+                (__v).clone()
+            } else {
+                serde_json::to_value(&(0)).unwrap()
+            }
+        } as i64);
         let mut embed = __XlateEmbed::new(
             Some("📊 利用統計（管理者向け）".to_string()),
             None,
@@ -1649,7 +1717,7 @@ impl UsageStatsCog {
             Some(__XlateColor::blue().value),
             Some(__XlateDatetime::now(Some(usage_stats.JST)).isoformat()),
         );
-        embed.add_field("概要".to_string(), format!("**集計期間:** {} 〜 {}\n**リクエスト総数:** {} 件（コマンド呼び出し {} 件 + アクション実行 {} 件）\n**本日:** {} 件（コマンド {} 件 + アクション {} 件）", _started_date(data.get("started_at", "")), today, total_commands + total_actions, total_commands, total_actions, today_commands + today_actions, today_commands, today_actions), false);
+        embed.add_field("概要".to_string(), format!("**集計期間:** {} 〜 {}\n**リクエスト総数:** {} 件（コマンド呼び出し {} 件 + アクション実行 {} 件）\n**本日:** {} 件（コマンド {} 件 + アクション {} 件）", _started_date(__get_str(&data, "started_at", "")), today, total_commands + total_actions, total_commands, total_actions, today_commands + today_actions, today_commands, today_actions), false);
         let mut guild_field = (self._guild_growth_field()).await;
         if guild_field.is_some() {
             embed.add_field(

@@ -1,5 +1,16 @@
 //! 四目並べ（core/game/connect4/connect4.py）のテスト。落下・勝敗判定・脅威検出AI。
 
+fn __pymod(a: i64, b: i64) -> i64 {
+    if b == 0 {
+        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
+    }
+    let r = a % b;
+    if r != 0 && ((r < 0) != (b < 0)) {
+        r + b
+    } else {
+        r
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1984,11 +1995,19 @@ impl DropTest {
     }
     pub fn test_piece_falls_to_bottom(&mut self) {
         let mut board = new_board();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((drop(board, 3, R))),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((drop(board, 3, Y))),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -1996,13 +2015,27 @@ impl DropTest {
     pub fn test_full_column_rejected(&mut self) {
         let mut board = new_board();
         for i in 0..6 {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool((drop(board, 0, if __pymod(i, 2) == 0 { R } else { Y }))),
+                self.__base.long_message,
+                None,
+            );
         }
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((drop(board, 0, R))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Int((0) as i128),
+            __XlatePyVal::List(
+                (legal_moves(board))
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2073,8 +2106,10 @@ impl WinTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_full(board))),
+            self.__base.long_message,
+            None,
         );
     }
 }

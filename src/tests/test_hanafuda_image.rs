@@ -2650,7 +2650,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_hanafuda_image.py:17:0)
+// PIL import (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -2728,20 +2728,33 @@ impl HanafudaRenderTest {
         for cid in 0..48 {
             let mut data = render_hanafuda(cid, 88);
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Bytes((data).clone()),
+                __XlatePyVal::Bytes((render_hanafuda(cid, 88)).clone()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_back_is_red_and_differs_from_faces(&mut self) {
         let mut data = render_hanafuda((), 88);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((data).clone()),
+            __XlatePyVal::Bytes((render_hanafuda((), 88)).clone()),
+            self.__base.long_message,
+            None,
         );
         let (mut r, mut g, mut b) = card_pixel(data, 0.5, 0.5, 88);
         todo!(
             "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
         );
         for cid in 0..48 {
-            todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_ne(
+                __XlatePyVal::Bytes((data).clone()),
+                __XlatePyVal::Bytes((render_hanafuda(cid, 88)).clone()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_invalid_id(&mut self) {
@@ -2953,12 +2966,29 @@ impl HanafudaComposeTest {
             1024,
             std::collections::HashSet::new(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((plain).clone()),
+            __XlatePyVal::Bytes(
+                (render_hanafuda_hand(
+                    hand,
+                    "あなたの手札",
+                    88,
+                    1024,
+                    std::collections::HashSet::new(),
+                ))
+                .clone(),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut highlighted =
             render_hanafuda_hand(hand, (), 88, 1024, std::collections::HashSet::from([0, 3]));
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((plain).clone()),
+            __XlatePyVal::Bytes((highlighted).clone()),
+            self.__base.long_message,
+            None,
+        );
         let mut one = render_hanafuda_hand(vec![0], (), 88, 1024, std::collections::HashSet::new());
         let mut expected = std::cmp::max(
             120,
@@ -2991,8 +3021,11 @@ impl HanafudaComposeTest {
             (("あいて のカス（3枚）").to_string(), vec![10, 11, 46]),
         ];
         let mut data = render_hanafuda_rows(rows, (), 60, 1024);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((data).clone()),
+            __XlatePyVal::Bytes((render_hanafuda_rows(rows, (), 60, 1024)).clone()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -2,7 +2,7 @@
  "source": "core/general/garden/cog.py",
  "from": "python",
  "to": "rust",
- "total": 127,
+ "total": 126,
  "full": 115,
  "partial": 4,
  "unsupported": [
@@ -29,12 +29,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.panel_v2` has unresolved symbol(s): edit_panel_v2"
-  },
-  {
-   "src": "core/general/garden/cog.py:42:21",
-   "node": "JoinedStr",
-   "rule": "py-fstring",
-   "reason": "f-string format spec `.0f` on a value whose type is not statically known is unsupported"
   },
   {
    "src": "core/general/garden/cog.py:44:26",

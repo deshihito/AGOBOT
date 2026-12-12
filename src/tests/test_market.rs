@@ -7,6 +7,14 @@
 
 use std::collections::HashMap;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 fn __truediv(a: f64, b: f64) -> f64 {
     if b == 0.0 {
         __xlate_raise("ZeroDivisionError", "division by zero".to_string());
@@ -3633,7 +3641,7 @@ impl RateEngineTest {
         )));
         // import math (mapped)
         __xlate_assert_cmp(
-            __XlatePyVal::Float((((__truediv((after as f64), (before as f64)) as f64).ln()).abs())),
+            __XlatePyVal::Float((((__truediv(after, before) as f64).ln()).abs())),
             __XlatePyVal::Float((crate::core::general::market::market::TICK_CLAMP + 0.000000001)),
             "less_equal",
             self.__base.long_message,
@@ -3645,8 +3653,8 @@ impl RateEngineTest {
         let __td_3 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_3.name();
         let mut store = _store(tmp, _QuietRandom::new());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:73:12)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:74:12)
+        store._state["rate"] = serde_json::to_value(&(300.0)).unwrap();
+        store._state["day_open_rate"] = serde_json::to_value(&(300.0)).unwrap();
         let mut after = store.tick(Some(__XlateDatetime::new(
             2026,
             1,
@@ -3657,9 +3665,19 @@ impl RateEngineTest {
             0,
             Some(market.JST),
         )));
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((after)),
+            __XlatePyVal::Float((300.0)),
+            "less",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((after)),
+            __XlatePyVal::Float((290.0)),
+            "greater",
+            self.__base.long_message,
+            None,
         );
         __td_3.exit();
     }
@@ -3672,12 +3690,39 @@ impl RateEngineTest {
         store.token_balance("1".to_string());
         store.snapshot();
         let mut after = store.snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((before)
+                    .get("rate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                    .clone()),
+            ),
+            __xlate_py_from_json(
+                &((after)
+                    .get("rate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rate")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int(((before["history"]).len() as i64) as i128),
-            __XlatePyVal::Int(((after["history"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(before)
+                        .get("history")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "history")))
+                        .clone(),
+                )) as i128,
+            ),
+            __XlatePyVal::Int(
+                (__len(
+                    &(after)
+                        .get("history")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "history")))
+                        .clone(),
+                )) as i128,
+            ),
             self.__base.long_message,
             None,
         );
@@ -3688,13 +3733,60 @@ impl RateEngineTest {
         let tmp = __td_5.name();
         let mut store = _store(tmp, _QuietRandom::new());
         let mut now = __XlateDatetime::new(2026, 1, 2, 12, 0, 0, 0, Some(market.JST));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:94:12)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:98:12)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:99:12)
+        store._state["history"] = serde_json::to_value(
+            &(vec![
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("t").to_string(),
+                            serde_json::to_value(
+                                &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)))
+                                    .isoformat()),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("rate").to_string(),
+                            serde_json::to_value(&(100.0)).unwrap(),
+                        ),
+                        (("volume").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+                serde_json::Value::Object(
+                    vec![
+                        (
+                            ("t").to_string(),
+                            serde_json::to_value(
+                                &(((now) - (__XlateTimedelta::from_parts(0, 0, 0, 0, 5, 0, 0)))
+                                    .isoformat()),
+                            )
+                            .unwrap(),
+                        ),
+                        (
+                            ("rate").to_string(),
+                            serde_json::to_value(&(112.0)).unwrap(),
+                        ),
+                        (("volume").to_string(), serde_json::to_value(&(0)).unwrap()),
+                    ]
+                    .into_iter()
+                    .collect(),
+                ),
+            ]),
+        )
+        .unwrap();
+        store._state["rate"] = serde_json::to_value(&(112.0)).unwrap();
+        store._state["day_open_rate"] = serde_json::to_value(&(112.0)).unwrap();
         store.tick(Some(now));
         let (mut halted, mut reason) = store.halt_status(now);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(__XlatePyVal::Bool((halted)), self.__base.long_message, None);
+        __xlate_assert_in(
+            __XlatePyVal::Str(("サーキットブレーカー").to_string()),
+            __XlatePyVal::Str((reason).to_string()),
+            self.__base.long_message,
+            None,
+        );
         let __ut_res_6 = __xlate_catch(|| {
             store.validate_buy(100, Some(now), { None }, { None });
         });
@@ -3764,24 +3856,72 @@ impl TradeTest {
         let tmp = __td_7.name();
         let mut store = _store(tmp, ());
         let mut quote = store.quote_buy(10000, { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((quote)
+                    .get("fee")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fee")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((quote)
+                    .get("net_aga")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net_aga")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((9900) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((quote)
+                    .get("tokens")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tokens")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((99.0)),
+            self.__base.long_message,
+            None,
         );
         let mut sell = store.quote_sell(10.0, { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((sell)
+                    .get("gross_aga")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "gross_aga")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((sell)
+                    .get("fee")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "fee")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((sell)
+                    .get("net_aga")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net_aga")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((990) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_7.exit();
     }
@@ -3806,8 +3946,15 @@ impl TradeTest {
             None,
         );
         let mut cap = store.trade_cap_aga({ None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((cap) as i128),
+            __XlatePyVal::Int(
+                ((crate::core::general::market::market::POOL_SEED_AGA as f64)
+                    * crate::core::general::market::market::TRADE_CAP_POOL_RATIO as i64)
+                    as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
         store.validate_buy(cap, { None }, { None }, { None });
         let __ut_res_10 = __xlate_catch(|| {
@@ -3838,19 +3985,35 @@ impl TradeTest {
                 user_aga -= amount;
             } else {
                 let mut balance = store.token_balance(uid);
-                if balance < 1 {
+                if balance < 1.0 {
                     continue;
                 }
-                let mut amount =
-                    __xlate_round_f64(rng.uniform(0.2, std::cmp::min(balance, 50.0)), Some(2));
+                let mut amount = __xlate_round_f64(rng.uniform(0.2, (balance).min(50.0)), Some(2));
                 store.validate_sell(uid, amount, { None }, { None }, { None });
                 let mut result = store.apply_sell(uid, amount, { None });
-                user_aga += result["net_aga"];
+                user_aga += (result)
+                    .get("net_aga")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "net_aga")))
+                    .clone();
             }
         }
         let mut state = store.snapshot();
-        let mut total_tokens =
-            state["pool_token"] + state["balances"].values().into_iter().sum::<i64>();
+        let mut total_tokens = (state)
+            .get("pool_token")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool_token")))
+            .clone()
+            + (state)
+                .get("balances")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balances")))
+                .clone()
+                .as_object()
+                .unwrap()
+                .values()
+                .cloned()
+                .collect::<Vec<serde_json::Value>>()
+                .iter()
+                .cloned()
+                .sum::<i64>();
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3891,16 +4054,52 @@ impl TradeTest {
         let __td_15 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_15.name();
         let mut store = _store(tmp, ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:172:12)
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:174:12)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_market.py:175:12)
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        store._state["pool_token"] = serde_json::to_value(
+            &(crate::core::general::market::market::TOTAL_TOKEN_SUPPLY * 0.01),
+        )
+        .unwrap();
+        {
+            let __v = match &(store
+                .side_halt("buy".to_string(), __XlateDatetime::now(Some(market.JST))))
+            {
+                Some(__pyv_17) => __XlatePyVal::Str((__pyv_17).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        store._state["pool_token"] =
+            serde_json::to_value(&(crate::core::general::market::market::TOTAL_TOKEN_SUPPLY))
+                .unwrap();
+        store._state["pool_aga"] = serde_json::to_value(
+            &((crate::core::general::market::market::POOL_SEED_AGA as f64) * 0.01 as i64),
+        )
+        .unwrap();
+        {
+            let __v = match &(store
+                .side_halt("sell".to_string(), __XlateDatetime::now(Some(market.JST))))
+            {
+                Some(__pyv_19) => __XlatePyVal::Str((__pyv_19).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         __td_15.exit();
     }
     pub fn test_persistence_roundtrip(&mut self) {
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut store = _store(tmp, ());
         store.apply_buy("123".to_string(), 10000, { None });
         let mut rate = store.tick(Some(__XlateDatetime::new(
@@ -3915,15 +4114,21 @@ impl TradeTest {
         )));
         store.flush();
         let mut loaded = _store(tmp, ());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((loaded.token_balance("123".to_string()))),
+            __XlatePyVal::Float((99.0)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((loaded.rate())),
+            __XlatePyVal::Float((rate)),
+            self.__base.long_message,
+            None,
         );
         let mut state = loaded.snapshot();
         todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        __td_16.exit();
+        __td_20.exit();
     }
 }
 
@@ -4073,7 +4278,7 @@ impl ChartMathTest {
         );
         {
             let __v = match &(__xlate_index(&ma, 18 as i64)) {
-                Some(__pyv_18) => __XlatePyVal::Float(*(__pyv_18)),
+                Some(__pyv_22) => __XlatePyVal::Float(*(__pyv_22)),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -4086,7 +4291,7 @@ impl ChartMathTest {
         };
         __xlate_assert_eq(
             match &(__xlate_index(&ma, 19 as i64)) {
-                Some(__pyv_20) => __XlatePyVal::Float(*(__pyv_20)),
+                Some(__pyv_24) => __XlatePyVal::Float(*(__pyv_24)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Float((1.0)),

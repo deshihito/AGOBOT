@@ -4506,14 +4506,23 @@ impl TreasuryOutletTest {
         let tmp = __td_9.name();
         let mut store = self._store(tmp);
         store.add_loss(100000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.maybe_weekly_release(Some(__data_T0()))) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((30000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((70000) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_9.exit();
     }
@@ -4526,23 +4535,50 @@ impl TreasuryOutletTest {
         let mut released = store.maybe_weekly_release(Some(
             ((__data_T0()) + (__XlateTimedelta::from_parts(7, 0, 0, 0, 0, 0, 0))),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((released) as i128),
+            __XlatePyVal::Int((6000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((24000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((76000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_released")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_released")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((6000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.maybe_weekly_release(Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(8, 0, 0, 0, 0, 0, 0))),
+                ))) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((24000) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_10.exit();
     }
@@ -4554,11 +4590,28 @@ impl TreasuryOutletTest {
         store.maybe_weekly_release(Some(__data_T0()));
         store.flush();
         let mut loaded = self._store(tmp);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((loaded.snapshot())
+                    .get("last_release_date")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "last_release_date"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("2026-01-01").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (loaded.maybe_weekly_release(Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0))),
+                ))) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_11.exit();
     }
@@ -4567,31 +4620,60 @@ impl TreasuryOutletTest {
         let tmp = __td_12.name();
         let mut store = self._store(tmp);
         store.add_loss(100000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.lottery_boost_amount(Some(__data_T0()))) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.take_lottery_boost()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         store.add_loss(2000000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((630000) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut boost = store.lottery_boost_amount(Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((boost) as i128),
+            __XlatePyVal::Int((65000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((565000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.take_lottery_boost()) as i128),
+            __XlatePyVal::Int((65000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.take_lottery_boost()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_boosted")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_boosted")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((65000) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_12.exit();
     }
@@ -4605,18 +4687,40 @@ impl TreasuryOutletTest {
             60.0,
         );
         let mut pool = store.add_to_pool(5000, Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((pool) as i128),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut current = store.current_round(Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((current)
+                    .get("pool")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((current)
+                    .get("boost")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "boost")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((5000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.add_to_pool(0, Some(__data_T0()))) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_13.exit();
     }
@@ -4787,22 +4891,42 @@ impl ClanLevelTest {
         store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
         store.add_points("2".to_string(), 600, Some("mining".to_string()));
         let mut clan = store.get("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(clan["total_points"])),
+            __XlatePyVal::Int((600) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(clan["level"])),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((clan["stats"])
+                    .get("mining")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mining")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         store.leave("2".to_string(), Some(__data_T0()));
         clan = store.get("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(clan["total_points"])),
+            __XlatePyVal::Int((600) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(clan["level"])),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_19.exit();
     }
@@ -4832,35 +4956,76 @@ impl ClanLevelTest {
         let tmp = __td_22.name();
         let mut store = self._store(tmp);
         store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(store.pending_level_up("1".to_string())) {
+                Some(__pyv_24) => __XlatePyVal::Int((*(__pyv_24)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         store.add_points("1".to_string(), 500, { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(store.pending_level_up("1".to_string())) {
+                Some(__pyv_26) => __XlatePyVal::Int((*(__pyv_26)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         store.mark_level_announced("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(store.pending_level_up("1".to_string())) {
+                Some(__pyv_28) => __XlatePyVal::Int((*(__pyv_28)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         __td_22.exit();
     }
     pub fn test_invite_code_flow(&mut self) {
-        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_23.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let mut store = self._store(tmp);
         let mut clan = store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
-        let mut code = clan["invite_code"];
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        let mut joined = store.join_by_code("2".to_string(), code, Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut code = (clan)
+            .get("invite_code")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "invite_code")))
+            .clone();
+        __xlate_assert_true(
+            __xlate_py_from_json(&(code)),
+            self.__base.long_message,
+            None,
         );
-        let __ut_res_24 = __xlate_catch(|| {
+        let mut joined = store.join_by_code("2".to_string(), __str_of(&(code)), Some(__data_T0()));
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((joined)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_30 = __xlate_catch(|| {
             store.join_by_code("3".to_string(), "WRONG-CODE".to_string(), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
-            __ut_res_24,
+            __ut_res_30,
             "ClanError",
             "ClanError",
             None,
@@ -4868,12 +5033,17 @@ impl ClanLevelTest {
             None,
         );
         let mut new_code = store.regenerate_invite_code("1".to_string());
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        let __ut_res_25 = __xlate_catch(|| {
-            store.join_by_code("3".to_string(), code, Some(__data_T0()));
+        __xlate_assert_ne(
+            __XlatePyVal::Str((new_code).to_string()),
+            __xlate_py_from_json(&(code)),
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_31 = __xlate_catch(|| {
+            store.join_by_code("3".to_string(), __str_of(&(code)), Some(__data_T0()));
         });
         let _ = __xlate_check_raises(
-            __ut_res_25,
+            __ut_res_31,
             "ClanError",
             "ClanError",
             None,
@@ -4881,31 +5051,31 @@ impl ClanLevelTest {
             None,
         );
         store.join_by_code("3".to_string(), new_code, Some(__data_T0()));
-        __td_23.exit();
+        __td_29.exit();
     }
     pub fn test_rename_rules(&mut self) {
-        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_26.name();
+        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_32.name();
         let mut store = self._store(tmp);
         store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
         store.create("9".to_string(), "別クラン".to_string(), Some(__data_T0()));
         store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
-        let __ut_res_27 = __xlate_catch(|| {
+        let __ut_res_33 = __xlate_catch(|| {
             store.rename("2".to_string(), "新名前".to_string());
         });
         let _ = __xlate_check_raises(
-            __ut_res_27,
+            __ut_res_33,
             "ClanError",
             "ClanError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_28 = __xlate_catch(|| {
+        let __ut_res_34 = __xlate_catch(|| {
             store.rename("1".to_string(), "別クラン".to_string());
         });
         let _ = __xlate_check_raises(
-            __ut_res_28,
+            __ut_res_34,
             "ClanError",
             "ClanError",
             None,
@@ -4913,25 +5083,41 @@ impl ClanLevelTest {
             None,
         );
         let mut renamed = store.rename("1".to_string(), "テスト".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((renamed)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("テスト").to_string()),
+            self.__base.long_message,
+            None,
         );
         renamed = store.rename("1".to_string(), "新テスト".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((renamed)
+                    .get("name")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "name")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("新テスト").to_string()),
+            self.__base.long_message,
+            None,
         );
-        __td_26.exit();
+        __td_32.exit();
     }
     pub fn test_rejoin_cooldowns(&mut self) {
-        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_29.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut store = self._store(tmp);
         store.create("1".to_string(), "テスト".to_string(), Some(__data_T0()));
         store.create("9".to_string(), "別クラン".to_string(), Some(__data_T0()));
         store.join("2".to_string(), "1".to_string(), Some(__data_T0()));
         store.join("3".to_string(), "1".to_string(), Some(__data_T0()));
         store.kick("1".to_string(), "2".to_string(), Some(__data_T0()));
-        let __ut_res_30 = __xlate_catch(|| {
+        let __ut_res_36 = __xlate_catch(|| {
             store.join(
                 "2".to_string(),
                 "2".to_string(),
@@ -4939,7 +5125,7 @@ impl ClanLevelTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_30,
+            __ut_res_36,
             "ClanError",
             "ClanError",
             None,
@@ -4952,7 +5138,7 @@ impl ClanLevelTest {
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(3, 0, 0, 0, 0, 0, 0)))),
         );
         store.leave("3".to_string(), Some(__data_T0()));
-        let __ut_res_31 = __xlate_catch(|| {
+        let __ut_res_37 = __xlate_catch(|| {
             store.join(
                 "3".to_string(),
                 "2".to_string(),
@@ -4960,7 +5146,7 @@ impl ClanLevelTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_31,
+            __ut_res_37,
             "ClanError",
             "ClanError",
             None,
@@ -4972,20 +5158,44 @@ impl ClanLevelTest {
             "2".to_string(),
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(5, 0, 0, 0, 0, 0, 0)))),
         );
-        __td_29.exit();
+        __td_35.exit();
     }
     pub fn test_bonus_claim_once_per_day(&mut self) {
-        let __td_32 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_32.name();
+        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_38.name();
         let mut store = self._store(tmp);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store.try_claim_bonus("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store.try_claim_bonus("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.try_claim_bonus(
+                    "1".to_string(),
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
         store.unclaim_bonus("1".to_string());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_32.exit();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.try_claim_bonus(
+                    "1".to_string(),
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __td_38.exit();
     }
 }
 
@@ -5024,8 +5234,8 @@ impl ClanBonusCogTest {
         __errs
     }
     pub fn test_claim_clan_bonus_grants_box_once(&mut self) {
-        let __td_33 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_33.name();
+        let __td_39 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_39.name();
         let mut store = crate::core::game::clan::clan::ClanStore::new(
             std::path::PathBuf::from(tmp).join("clans.json"),
             20,
@@ -5059,16 +5269,36 @@ impl ClanBonusCogTest {
         );
         let mut cog = ClanCog::new(bot, store);
         let mut message = __xlate_block_on(cog.claim_clan_bonus(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("宝箱×1").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count("1".to_string(), "treasure_box".to_string(), { None })) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         message = __xlate_block_on(cog.claim_clan_bonus(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("受け取り済み").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
         );
-        __td_33.exit();
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count("1".to_string(), "treasure_box".to_string(), { None })) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_39.exit();
     }
 }
 
@@ -5203,8 +5433,8 @@ impl PartyBonusTest {
         todo!("UNIMPLEMENTED: method `_gacha_store` has unannotated parameter `tmp`")
     }
     pub fn test_mining_party_bonus_pays_from_pool(&mut self) {
-        let __td_34 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_34.name();
+        let __td_40 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_40.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(vec![].into_iter().collect()),
             false,
@@ -5259,7 +5489,12 @@ impl PartyBonusTest {
         );
         cog.economy_store.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("編成ボーナスで追加でもう1回掘れた").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((crate::core::general::wallet::cog::NEW_USER_BALANCE + 500) as i128),
@@ -5269,11 +5504,11 @@ impl PartyBonusTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_34.exit();
+        __td_40.exit();
     }
     pub fn test_mining_without_party_is_unchanged(&mut self) {
-        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_35.name();
+        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_41.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(vec![].into_iter().collect()),
             false,
@@ -5305,8 +5540,11 @@ impl PartyBonusTest {
         );
         cog.economy_store.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("編成ボーナス").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
@@ -5314,7 +5552,7 @@ impl PartyBonusTest {
             self.__base.long_message,
             None,
         );
-        __td_35.exit();
+        __td_41.exit();
     }
 }
 
@@ -5367,23 +5605,53 @@ impl DailyBonusTest {
         __errs
     }
     pub fn test_store_claim_cycle(&mut self) {
-        let __td_36 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_36.name();
+        let __td_42 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_42.name();
         let mut store = crate::core::general::money_panel::daily_bonus::DailyBonusStore::new(Some(
             std::path::PathBuf::from(tmp).join("daily.json"),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store.claimed_today("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store.try_claim("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store.claimed_today("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store.try_claim("1".to_string(), Some(__data_T0())))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.try_claim(
+                    "1".to_string(),
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
         store.unclaim("1".to_string());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        __td_36.exit();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.try_claim(
+                    "1".to_string(),
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __td_42.exit();
     }
     pub fn _panel_cog<__T0, __T1, __T2, __T3>(
         &mut self,
@@ -5395,8 +5663,8 @@ impl DailyBonusTest {
         todo!("UNIMPLEMENTED: method `_panel_cog` has unannotated parameter `tmp`")
     }
     pub fn test_claim_grants_coins_and_box_by_chance(&mut self) {
-        let __td_37 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_37.name();
+        let __td_43 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_43.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
@@ -5416,8 +5684,27 @@ impl DailyBonusTest {
             (),
         );
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(
+                (format!(
+                    "{} AGO",
+                    __xlate_pyformat_i64(
+                        crate::core::general::money_panel::daily_bonus::DAILY_BONUS_COINS,
+                        ","
+                    )
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("宝箱×1").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int(
@@ -5426,11 +5713,21 @@ impl DailyBonusTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count("1".to_string(), "treasure_box".to_string(), { None })) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         message = __xlate_block_on(cog.claim_daily_bonus(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("受け取り済み").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int(
@@ -5439,11 +5736,11 @@ impl DailyBonusTest {
             self.__base.long_message,
             None,
         );
-        __td_37.exit();
+        __td_43.exit();
     }
     pub fn test_claim_blocked_while_imprisoned(&mut self) {
-        let __td_38 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_38.name();
+        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_44.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
@@ -5461,14 +5758,19 @@ impl DailyBonusTest {
         prison_store.imprison("1".to_string(), 30, 0.0, "", ());
         let (mut cog, mut _items) = self._panel_cog(tmp, wallet, (), prison_store);
         let mut message = __xlate_block_on(cog.claim_daily_bonus(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("逮捕").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((100) as i128),
             self.__base.long_message,
             None,
         );
-        __td_38.exit();
+        __td_44.exit();
     }
 }
 
@@ -5607,21 +5909,24 @@ impl PityTest {
         );
     }
     pub fn test_store_pity_roundtrip(&mut self) {
-        let __td_39 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_39.name();
+        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_45.name();
         let mut path = std::path::PathBuf::from(tmp).join("gacha.json");
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
         store.set_pity("1".to_string(), 42);
         store.flush();
         let mut loaded = crate::core::game::gacha::gacha::GachaStore::new(path, 20, 60.0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((loaded.pity("1".to_string())) as i128),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_39.exit();
+        __td_45.exit();
     }
     pub fn test_collection_shows_pity_remaining(&mut self) {
-        let __td_40 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_40.name();
+        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_46.name();
         let mut store = crate::core::game::gacha::gacha::GachaStore::new(
             std::path::PathBuf::from(tmp).join("gacha.json"),
             20,
@@ -5633,8 +5938,23 @@ impl PityTest {
             serde_json::to_value(&(store)).unwrap(),
         )]);
         let mut embed = collection_embed(cog, 1);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_40.exit();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("天井まで あと89回").to_string()),
+            __XlatePyVal::Str(
+                ({
+                    let __v = (embed.description).clone();
+                    if __v.is_some() {
+                        __v.unwrap()
+                    } else {
+                        "".to_string()
+                    }
+                })
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __td_46.exit();
     }
 }
 
@@ -5694,17 +6014,17 @@ impl DuelCoreTest {
         todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `tmp`")
     }
     pub fn test_min_bet_and_self_join_rejected(&mut self) {
-        let __td_41 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_41.name();
+        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_47.name();
         let mut store = self._store(tmp, ());
-        let __ut_res_42 = __xlate_catch(|| {
+        let __ut_res_48 = __xlate_catch(|| {
             store.create_duel(
                 "1".to_string(),
                 crate::core::game::gambling::gambling::DUEL_MIN_BET - 1,
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_42,
+            __ut_res_48,
             "ItemError",
             "ItemError",
             None,
@@ -5712,22 +6032,22 @@ impl DuelCoreTest {
             None,
         );
         store.create_duel("1".to_string(), 500);
-        let __ut_res_43 = __xlate_catch(|| {
+        let __ut_res_49 = __xlate_catch(|| {
             store.join_duel("1".to_string(), "1".to_string());
         });
         let _ = __xlate_check_raises(
-            __ut_res_43,
+            __ut_res_49,
             "ItemError",
             "ItemError",
             None,
             self.__base.long_message,
             None,
         );
-        __td_41.exit();
+        __td_47.exit();
     }
     pub fn test_stand_off_picks_higher_total(&mut self) {
-        let __td_44 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_44.name();
+        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_50.name();
         let mut store = self._store(
             tmp,
             _StubRng::new(
@@ -5739,78 +6059,204 @@ impl DuelCoreTest {
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((store.duel_stand("1".to_string()))
+                    .get("finished")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "finished")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut result = store.duel_stand("2".to_string());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("finished")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "finished")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("winner")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        __td_44.exit();
+        {
+            let __v = match &(store.duel_of("1".to_string())) {
+                Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __td_50.exit();
     }
     pub fn test_bust_loses_immediately(&mut self) {
-        let __td_45 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_45.name();
+        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_53.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 9, 10, 6, 5]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut result = store.duel_hit("1".to_string());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("finished")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "finished")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("winner")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("2").to_string()),
+            self.__base.long_message,
+            None,
         );
-        __td_45.exit();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("bust")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bust")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __td_53.exit();
     }
     pub fn test_draw_when_totals_equal(&mut self) {
-        let __td_46 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_46.name();
+        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_54.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 8, 9, 9]);
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         store.duel_stand("1".to_string());
         let mut result = store.duel_stand("2".to_string());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("draw")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "draw")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        __td_46.exit();
+        {
+            let __v = __xlate_py_from_json(
+                &((result)
+                    .get("winner")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __td_54.exit();
     }
     pub fn test_cancel_and_orphan_refunds_cover_both_sides(&mut self) {
-        let __td_47 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_47.name();
+        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_55.name();
         let mut store = self._store(tmp, ());
         store._rng = _CardRng::new(vec![10, 9, 10, 6]);
         store.create_duel("1".to_string(), 500);
         let mut result = store.cancel_duel("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("refunds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refunds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("user_id").to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("amount").to_string()),
+                    __XlatePyVal::Int((500) as i128),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut refunds = store.orphaned_refunds();
         let mut duel_refunds = refunds
-            .into_iter()
-            .filter(|r| r["kind"] == "bj_duel")
-            .map(|r| r)
+            .iter()
+            .filter(|r| {
+                (**r)
+                    .get("kind")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "kind")))
+                    .clone()
+                    .as_str()
+                    == Some("bj_duel")
+            })
+            .map(|r| *r)
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_true(
-            __XlatePyVal::Bool((duel_refunds.into_iter().all(|r| *r["amount"] == 500))),
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (duel_refunds.iter().cloned().map(|r| {
+                    (r).get("user_id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_id")))
+                        .clone()
+                }))
+                .iter()
+                .map(|__pyv_57| __xlate_py_from_json((__pyv_57)))
+                .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1").to_string()),
+                __XlatePyVal::Str(("2").to_string()),
+            ]),
             self.__base.long_message,
             None,
         );
-        __td_47.exit();
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (duel_refunds.iter().all(|r| {
+                    (*r).get("amount")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "amount")))
+                        .clone()
+                        == 500
+                })),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __td_55.exit();
     }
 }
 
@@ -5867,8 +6313,8 @@ impl DuelCogTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_full_flow_winner_takes_pot(&mut self) {
-        let __td_48 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_48.name();
+        let __td_58 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_58.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![
@@ -5882,7 +6328,12 @@ impl DuelCogTest {
         );
         let mut cog = self._cog(tmp, wallet, vec![10, 9, 10, 6]);
         let mut message = __xlate_block_on(cog.execute_duel_create(1, 500));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("対決を作成").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((9500) as i128),
@@ -5890,7 +6341,12 @@ impl DuelCogTest {
             None,
         );
         message = __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("対決開始").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["2"])),
             __XlatePyVal::Int((9500) as i128),
@@ -5899,7 +6355,12 @@ impl DuelCogTest {
         );
         __xlate_block_on(cog.execute_duel_stand(1));
         message = __xlate_block_on(cog.execute_duel_stand(2));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("勝ち").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((10500) as i128),
@@ -5912,11 +6373,11 @@ impl DuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_48.exit();
+        __td_58.exit();
     }
     pub fn test_draw_refunds_both(&mut self) {
-        let __td_49 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_49.name();
+        let __td_59 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_59.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![
@@ -5933,7 +6394,12 @@ impl DuelCogTest {
         __xlate_block_on(cog.execute_duel_join(2, "1".to_string()));
         __xlate_block_on(cog.execute_duel_stand(1));
         let mut message = __xlate_block_on(cog.execute_duel_stand(2));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("引き分け").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((10000) as i128),
@@ -5946,11 +6412,11 @@ impl DuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_49.exit();
+        __td_59.exit();
     }
     pub fn test_cancel_refunds_creator(&mut self) {
-        let __td_50 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_50.name();
+        let __td_60 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_60.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
@@ -5962,14 +6428,19 @@ impl DuelCogTest {
         let mut cog = self._cog(tmp, wallet, vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("返金").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((10000) as i128),
             self.__base.long_message,
             None,
         );
-        __td_50.exit();
+        __td_60.exit();
     }
 }
 
@@ -6107,8 +6578,8 @@ impl NewItemsTest {
         );
     }
     pub fn test_slot_spin_accepts_suppression_flag(&mut self) {
-        let __td_53 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_53.name();
+        let __td_63 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_63.name();
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
             std::path::PathBuf::from(tmp).join("gambling.json"),
             Some(__XlateRandom::new_seeded(7)),
@@ -6117,12 +6588,17 @@ impl NewItemsTest {
         );
         store.start_slot("1".to_string(), 10);
         let mut result = store.spin_slot("1".to_string(), true, 0.5);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_53.exit();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("reels").to_string()),
+            __xlate_py_from_json(&(result)),
+            self.__base.long_message,
+            None,
+        );
+        __td_63.exit();
     }
     pub fn test_mining_no_fail(&mut self) {
-        let __td_54 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_54.name();
+        let __td_64 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_64.name();
         let mut store = crate::core::game::mining::MiningStore::new(
             std::path::PathBuf::from(tmp).join("mining.json"),
             _StubRng::new(
@@ -6150,7 +6626,16 @@ impl NewItemsTest {
         );
         store.start_session("1".to_string(), Some(__data_T0()), false);
         let mut failed = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((failed)
+                    .get("failed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "failed")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut store2 = crate::core::game::mining::MiningStore::new(
             std::path::PathBuf::from(tmp).join("mining2.json"),
             _StubRng::new(
@@ -6175,17 +6660,32 @@ impl NewItemsTest {
         );
         store2.start_session("1".to_string(), Some(__data_T0()), false);
         let mut result = store2.dig("1".to_string(), 10000, Some(__data_T0()), true);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((result)
+                    .get("failed")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "failed")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("coins")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "coins")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_54.exit();
+        __td_64.exit();
     }
     pub fn test_mining_direct_session(&mut self) {
-        let __td_55 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_55.name();
+        let __td_65 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_65.name();
         let mut store = crate::core::game::mining::MiningStore::new(
             std::path::PathBuf::from(tmp).join("mining.json"),
             _StubRng::new(
@@ -6209,22 +6709,64 @@ impl NewItemsTest {
             60.0,
         );
         store.start_session("1".to_string(), Some(__data_T0()), true);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((store.status("1".to_string(), Some(__data_T0())))
+                    .get("direct")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "direct")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut result = store.dig("1".to_string(), 10000, Some(__data_T0()), false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("direct")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "direct")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("jackpot")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "jackpot")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("extra")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "extra")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1500) as i128),
+            self.__base.long_message,
+            None,
         );
         store.dig("1".to_string(), 10000, Some(__data_T0()), false);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((store.status("1".to_string(), Some(__data_T0())))
+                    .get("direct")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "direct")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        __td_55.exit();
+        __td_65.exit();
     }
     pub fn test_prison_miner_is_the_only_prison_exception(&mut self) {
-        let __td_56 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_56.name();
+        let __td_66 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_66.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(vec![].into_iter().collect()),
             false,
@@ -6273,7 +6815,12 @@ impl NewItemsTest {
         );
         cog.economy_store.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("逮捕").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         item_store.add(
             "1".to_string(),
             crate::core::general::items::items::PRISON_MINER_ITEM,
@@ -6282,17 +6829,36 @@ impl NewItemsTest {
             { None },
         );
         message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("採掘しました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count(
+                    "1".to_string(),
+                    crate::core::general::items::items::PRISON_MINER_ITEM,
+                    { None },
+                )) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_56.exit();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("逮捕").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __td_66.exit();
     }
     pub fn test_devil_reward_pays_double_on_lucky_roll(&mut self) {
-        let __td_57 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_57.name();
+        let __td_67 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_67.name();
         let mut wallet = _FakeWallet::new(
             serde_json::Value::Object(
                 vec![(("1").to_string(), serde_json::to_value(&(0)).unwrap())]
@@ -6320,7 +6886,7 @@ impl NewItemsTest {
             60.0,
             { None },
         );
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_next_impl.py:780:12)
+        economy._state["pool"] = serde_json::to_value(&(100000)).unwrap();
         let mut bot = _FakeBot::new(
             serde_json::to_value(
                 &(serde_json::Value::Object(
@@ -6351,22 +6917,50 @@ impl NewItemsTest {
             serde_json::to_value(&(vec![serde_json::to_value(&(0.9)).unwrap()])).unwrap(),
             serde_json::Value::Null,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (__xlate_block_on(cog._try_devil_reward("1".to_string(), 1000))) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count(
+                    "1".to_string(),
+                    crate::core::general::items::items::DEVIL_REWARD_ITEM,
+                    { None },
+                )) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         cog._rng = _StubRng::new(
             serde_json::to_value(&(())).unwrap(),
             serde_json::to_value(&(vec![serde_json::to_value(&(0.1)).unwrap()])).unwrap(),
             serde_json::Value::Null,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (__xlate_block_on(cog._try_devil_reward("1".to_string(), 1000))) as i128,
+            ),
+            __XlatePyVal::Int((2000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (item_store.count(
+                    "1".to_string(),
+                    crate::core::general::items::items::DEVIL_REWARD_ITEM,
+                    { None },
+                )) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
@@ -6374,7 +6968,7 @@ impl NewItemsTest {
             self.__base.long_message,
             None,
         );
-        __td_57.exit();
+        __td_67.exit();
     }
 }
 
@@ -6481,13 +7075,23 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(embed.description) {
+                Some(__pyv_69) => __XlatePyVal::Str((__pyv_69).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut fields = embed
             .fields
-            .into_iter()
-            .map(|field| (field.name, field.value))
+            .iter()
+            .map(|field| ((*field).name, (*field).value))
             .collect::<std::collections::HashMap<_, _>>();
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -6516,7 +7120,15 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("工房で受け取り").to_string()),
+            match &(embed.description) {
+                Some(__pyv_71) => __XlatePyVal::Str((__pyv_71).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
         embed = status_embed(
             self._status(serde_json::Value::Object(
                 vec![
@@ -6534,7 +7146,15 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("スターター").to_string()),
+            match &(embed.description) {
+                Some(__pyv_73) => __XlatePyVal::Str((__pyv_73).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
         embed = status_embed(
             self._status(serde_json::Value::Object(
                 vec![
@@ -6552,7 +7172,15 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("今日のボーナス").to_string()),
+            match &(embed.description) {
+                Some(__pyv_75) => __XlatePyVal::Str((__pyv_75).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
         embed = status_embed(
             self._status(serde_json::Value::Object(
                 vec![
@@ -6570,9 +7198,19 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(embed.description) {
+                Some(__pyv_77) => __XlatePyVal::Str((__pyv_77).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         embed = status_embed(
             self._status(serde_json::Value::Object(
                 vec![
@@ -6594,7 +7232,15 @@ impl MoneyPanelNextStepTest {
             )),
             false,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("採掘と宝くじ").to_string()),
+            match &(embed.description) {
+                Some(__pyv_79) => __XlatePyVal::Str((__pyv_79).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_active_effects_field(&mut self) {
         let mut embed = status_embed(
@@ -6626,8 +7272,8 @@ impl MoneyPanelNextStepTest {
         );
         let mut fields = embed
             .fields
-            .into_iter()
-            .map(|field| (field.name, field.value))
+            .iter()
+            .map(|field| ((*field).name, (*field).value))
             .collect::<std::collections::HashMap<_, _>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -6647,8 +7293,8 @@ impl MoneyPanelNextStepTest {
         );
         let mut fields = embed
             .fields
-            .into_iter()
-            .map(|field| (field.name, field.value))
+            .iter()
+            .map(|field| ((*field).name, (*field).value))
             .collect::<std::collections::HashMap<_, _>>();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6714,22 +7360,81 @@ impl AssetRankingTest {
             100.0,
             10,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (ranking
+                    .iter()
+                    .map(|row| {
+                        (*row)
+                            .get("user_id")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_81| __xlate_py_from_json((__pyv_81)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("2").to_string()),
+                __XlatePyVal::Str(("3").to_string()),
+                __XlatePyVal::Str(("1").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&ranking, 0 as i64))
+                    .get("total")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1050) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&ranking, 0 as i64))
+                    .get("token_value")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "token_value")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&ranking, 1 as i64))
+                    .get("total")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_limit_and_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (compute_asset_ranking(
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    100.0,
+                    10,
+                ))
+                .iter()
+                .map(|__pyv_83| __xlate_py_from_json((__pyv_83)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut ranking = compute_asset_ranking(
             (0..20)
@@ -6747,8 +7452,16 @@ impl AssetRankingTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&ranking, 0 as i64))
+                    .get("total")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((19) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -6821,14 +7534,42 @@ impl WiringTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut registry = crate::core::general::action_registry::default_registry();
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(registry.get("general:bj_duel".to_string(), { None })) {
+                Some(__pyv_85) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_85)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(registry.get("general:asset_leaderboard".to_string(), { None })) {
+                Some(__pyv_87) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_87)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         __xlate_assert_in(
             __XlatePyVal::Str(("general:bj_duel").to_string()),
             __XlatePyVal::Set(
                 (action_registry.AI_BLOCKED_IDS)
                     .iter()
-                    .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
+                    .map(|__pyv_89| __XlatePyVal::Str((__pyv_89).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

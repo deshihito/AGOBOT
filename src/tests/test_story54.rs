@@ -347,160 +347,6 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-#[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
-impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
-    fn write(&mut self, s: impl AsRef<str>) -> i64 {
-        let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
-        for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
-            self.pos += 1;
-        }
-        chars.len() as i64
-    }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
-    fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let out: String = self.buf[self.pos..].iter().collect();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out: String = self.buf[self.pos..end].iter().collect();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
-#[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
-impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
-    fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
-        for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
-            self.pos += 1;
-        }
-        b.len() as i64
-    }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
-    fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let out = self.buf[self.pos..].to_vec();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out = self.buf[self.pos..end].to_vec();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -2313,7 +2159,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_story54.py:18:0)
+// PIL import (subset mapped)
 
 // project import `cogs.general` resolved via crate::
 
@@ -2524,7 +2370,7 @@ impl RenderTest {
             self.__base.long_message,
             None,
         );
-        let mut img = Image.open(__XlateBytesIO::new(data));
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2586,11 +2432,7 @@ impl RenderTest {
         );
     }
     pub fn test_first_and_last_cells_have_ink(&mut self) {
-        let mut img = Image
-            .open(__XlateBytesIO::new(
-                crate::core::general::story54::render_story54_png(SAMPLE.to_string()),
-            ))
-            .convert("RGB");
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
         let mut cell_w = __floordiv(864, 6);
         let mut cell_h = __floordiv(864, 9);
         // UNIMPLEMENTED: function `has_ink` has unannotated parameter(s): cx, cy (tests/test_story54.py:75:8)
@@ -2784,7 +2626,22 @@ impl GenreReorgTest {
     }
 }
 
-// UNIMPLEMENTED: return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements (tests/test_story54.py:110:0)
+pub fn _ai_candidate_ids() -> HashSet<String> {
+    // project import `core.general` resolved via crate::
+    let mut registry = crate::core::general::action_registry::default_registry();
+    registry
+        .all()
+        .iter()
+        .filter(|spec| {
+            (**spec).surfaces.contains(&"aitools")
+                && (**spec).risk.as_str() != "blocked"
+                && !action_registry
+                    .MESSAGE_SHORTCUT_BLOCKED_IDS
+                    .contains(&(**spec).id)
+        })
+        .map(|spec| (*spec).id)
+        .collect::<std::collections::HashSet<_>>()
+}
 
 pub struct RegistryTest {
     pub __base: __XlateTestCase,
@@ -2830,7 +2687,21 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.get("general:story54".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_13) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2847,7 +2718,21 @@ impl RegistryTest {
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
             let mut spec = registry.get(format!("general:{}", value), { None });
-            todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(spec) {
+                    Some(__pyv_15) => {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_15)), "ActionSpec".to_string())
+                    }
+                    None => __XlatePyVal::Null,
+                };
+                if matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        "unexpectedly None".to_string(),
+                        Some(format!("{}", value)),
+                    );
+                }
+            };
             todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
         }
     }
@@ -2858,14 +2743,22 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (action_registry.AI_BLOCKED_IDS)
                     .iter()
-                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("general:story54").to_string()),
+            __XlatePyVal::Set(
+                (_ai_candidate_ids())
+                    .iter()
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

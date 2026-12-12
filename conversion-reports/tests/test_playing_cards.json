@@ -2,21 +2,15 @@
  "source": "tests/test_playing_cards.py",
  "from": "python",
  "to": "rust",
- "total": 352,
- "full": 285,
- "partial": 11,
+ "total": 394,
+ "full": 331,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_playing_cards.py:11:0",
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `inspect` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_playing_cards.py:15:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "tests/test_playing_cards.py:18:0",
@@ -61,12 +55,6 @@
    "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_playing_cards.py:53:16",
    "node": "Call",
    "rule": null,
@@ -79,46 +67,28 @@
    "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_playing_cards.py:57:27",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:59:12",
+   "src": "tests/test_playing_cards.py:59:50",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:60:8",
+   "src": "tests/test_playing_cards.py:60:46",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_playing_cards.py:61:8",
+   "src": "tests/test_playing_cards.py:65:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:62:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_playing_cards.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `card_spec` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_playing_cards.py:67:12",
@@ -349,6 +319,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_playing_cards.py:15:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_playing_cards.py:28:0",

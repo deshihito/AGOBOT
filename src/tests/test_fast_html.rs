@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use serde_json::Value;
 
 fn __pymod(a: i64, b: i64) -> i64 {
@@ -2607,23 +2609,76 @@ impl AttachmentTest {
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
     pub fn test_skips_non_html(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(_fast_html_attachment(_Msg::new(
+                serde_json::to_value(
+                    &(vec![_Att::new(
+                        "a.png".to_string(),
+                        100,
+                        serde_json::to_value(&(__data_CDN_URL())).unwrap(),
+                    )]),
+                )
+                .unwrap(),
+            ))) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(_fast_html_attachment(_Msg::new(serde_json::to_value(&(vec![])).unwrap())))
+                {
+                    Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_size_limit_precheck(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(fast_html_attachment_error(_Att::new(
+                "page.html".to_string(),
+                FAST_HTML_MAX_BYTES,
+                serde_json::to_value(&(__data_CDN_URL())).unwrap(),
+            ))) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut error = fast_html_attachment_error(_Att::new(
             "page.html".to_string(),
             FAST_HTML_MAX_BYTES + 1,
             serde_json::to_value(&(__data_CDN_URL())).unwrap(),
         ));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("大きすぎます").to_string()),
+            match &(error) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_public_url(&mut self) {
         __xlate_assert_eq(
@@ -2634,22 +2689,46 @@ impl AttachmentTest {
         );
     }
     pub fn test_cdn_url_allowlist(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((fast_html_cdn_url_ok(__data_CDN_URL()))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((fast_html_cdn_url_ok(__data_MEDIA_URL()))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (fast_html_cdn_url_ok("https://example.com/attachments/1/2/a.html")),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (fast_html_cdn_url_ok("http://cdn.discordapp.com/attachments/1/2/a.html")),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (fast_html_cdn_url_ok("https://cdn.discordapp.com/other/1/2/a.html")),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((fast_html_cdn_url_ok(""))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((fast_html_cdn_url_ok(()))),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2771,7 +2850,22 @@ impl _ButtonInteraction {
 
 // UNIMPLEMENTED: class ResultViewDeleteTest: inheritance from _PinnedKey, unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_fast_html.py:323:0)
 
-// UNIMPLEMENTED: return type of `_ai_candidate_ids` cannot be determined uniquely from its return statements (tests/test_fast_html.py:358:0)
+pub fn _ai_candidate_ids() -> HashSet<String> {
+    // project import `core.general` resolved via crate::
+    let mut registry = crate::core::general::action_registry::default_registry();
+    registry
+        .all()
+        .iter()
+        .filter(|spec| {
+            (**spec).surfaces.contains(&"aitools")
+                && (**spec).risk.as_str() != "blocked"
+                && !action_registry
+                    .MESSAGE_SHORTCUT_BLOCKED_IDS
+                    .contains(&(**spec).id)
+        })
+        .map(|spec| (*spec).id)
+        .collect::<std::collections::HashSet<_>>()
+}
 
 pub struct RegistryTest {
     pub __base: __XlateTestCase,
@@ -2818,12 +2912,12 @@ impl RegistryTest {
             __XlatePyVal::Dict(
                 GENERAL_GENRES
                     .iter()
-                    .map(|__pyv_0| {
-                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
-                            let __pyt_1 = (&__pyv_0.1);
+                    .map(|__pyv_8| {
+                        (__XlatePyVal::Str((&__pyv_8.0).to_string()), {
+                            let __pyt_9 = (&__pyv_8.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_9.1).to_string()),
                             ])
                         })
                     })
@@ -2850,19 +2944,41 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut spec = crate::core::general::action_registry::default_registry()
             .get("general:fast_html".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_11) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_11)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("general:fast_html").to_string()),
+            __XlatePyVal::Set(
+                (_ai_candidate_ids())
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_in(
             __XlatePyVal::Str(("general:fast_html").to_string()),
             __XlatePyVal::Set(
                 (action_registry.AI_BLOCKED_IDS)
                     .iter()
-                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                     .collect(),
             ),
             self.__base.long_message,

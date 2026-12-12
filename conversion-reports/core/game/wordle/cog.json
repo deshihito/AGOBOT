@@ -2,8 +2,8 @@
  "source": "core/game/wordle/cog.py",
  "from": "python",
  "to": "rust",
- "total": 431,
- "full": 387,
+ "total": 464,
+ "full": 415,
  "partial": 19,
  "unsupported": [
   {
@@ -91,10 +91,40 @@
    "reason": "inheritance from discord.ui.Modal is not supported in v1"
   },
   {
-   "src": "core/game/wordle/cog.py:158:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/wordle/cog.py:163:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:163:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:165:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:167:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wordle/cog.py:170:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_guess` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/wordle/cog.py:179:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_give_up` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/wordle/cog.py:192:4",

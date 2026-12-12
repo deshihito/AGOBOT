@@ -2605,8 +2605,11 @@ impl DeckTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((card_label((13, "♠".to_string()))).to_string()),
+            __XlatePyVal::Str(("♠K").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

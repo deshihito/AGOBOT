@@ -2,9 +2,9 @@
  "source": "code-harness/harness/ui.py",
  "from": "python",
  "to": "rust",
- "total": 136,
- "full": 114,
- "partial": 10,
+ "total": 132,
+ "full": 112,
+ "partial": 11,
  "unsupported": [
   {
    "src": "code-harness/harness/ui.py:12:0",
@@ -23,24 +23,6 @@
    "node": "Slice",
    "rule": "py-slice",
    "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
-  },
-  {
-   "src": "code-harness/harness/ui.py:38:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/ui.py:38:48",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "code-harness/harness/ui.py:42:43",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
    "src": "code-harness/harness/ui.py:44:4",
@@ -126,7 +108,7 @@
    "src": "code-harness/harness/ui.py:38:30",
    "node": "DictComp",
    "rule": "py-dictcomp",
-   "reason": "dict comprehension lowered to HashMap (insertion order not preserved)"
+   "reason": "dict comprehension lowered to serde_json::Value object"
   }
  ],
  "llm_filled": 0,

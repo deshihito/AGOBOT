@@ -2,8 +2,8 @@
  "source": "tests/test_sudoku.py",
  "from": "python",
  "to": "rust",
- "total": 89,
- "full": 73,
+ "total": 97,
+ "full": 82,
  "partial": 6,
  "unsupported": [
   {
@@ -22,13 +22,13 @@
    "src": "tests/test_sudoku.py:16:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (c, solution, puzzle, r) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (puzzle, r, c, solution) escape into enclosing scope"
   },
   {
    "src": "tests/test_sudoku.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (_, puzzle) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (puzzle, _) escape into enclosing scope"
   },
   {
    "src": "tests/test_sudoku.py:34:17",
@@ -49,22 +49,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sudoku.py:48:8",
+   "src": "tests/test_sudoku.py:56:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `is_complete_and_valid` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sudoku.py:56:8",
+   "src": "tests/test_sudoku.py:59:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sudoku.py:59:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `is_complete_and_valid` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

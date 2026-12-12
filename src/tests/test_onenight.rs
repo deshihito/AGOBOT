@@ -2585,9 +2585,39 @@ impl DeckTest {
                 self.__base.long_message,
                 None,
             );
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Int(
+                    ({
+                        let __v = WOLF;
+                        deck.iter().filter(|__x| *__x == &__v).count() as i64
+                    }) as i128,
+                ),
+                __XlatePyVal::Int((2) as i128),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_eq(
+                __XlatePyVal::Int(
+                    ({
+                        let __v = SEER;
+                        deck.iter().filter(|__x| *__x == &__v).count() as i64
+                    }) as i128,
+                ),
+                __XlatePyVal::Int((1) as i128),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_eq(
+                __XlatePyVal::Int(
+                    ({
+                        let __v = ROBBER;
+                        deck.iter().filter(|__x| *__x == &__v).count() as i64
+                    }) as i128,
+                ),
+                __XlatePyVal::Int((1) as i128),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_session_deals_center(&mut self) {

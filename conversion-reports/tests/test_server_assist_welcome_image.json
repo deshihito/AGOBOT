@@ -2,9 +2,9 @@
  "source": "tests/test_server_assist_welcome_image.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 278,
- "partial": 19,
+ "total": 300,
+ "full": 268,
+ "partial": 21,
  "unsupported": [
   {
    "src": "tests/test_server_assist_welcome_image.py:11:0",
@@ -25,52 +25,16 @@
    "reason": "inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1"
   },
   {
-   "src": "tests/test_server_assist_welcome_image.py:149:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:152:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:153:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_welcome_image.py:153:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:153:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:154:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `tobytes` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_welcome_image.py:162:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:165:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:165:18",
@@ -169,6 +133,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_server_assist_welcome_image.py:149:8",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "tests/test_server_assist_welcome_image.py:162:8",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_server_assist_welcome_image.py:14:15",

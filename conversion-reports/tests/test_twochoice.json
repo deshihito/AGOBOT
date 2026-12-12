@@ -2,9 +2,9 @@
  "source": "tests/test_twochoice.py",
  "from": "python",
  "to": "rust",
- "total": 72,
- "full": 61,
- "partial": 4,
+ "total": 114,
+ "full": 99,
+ "partial": 8,
  "unsupported": [
   {
    "src": "tests/test_twochoice.py:6:0",
@@ -13,40 +13,40 @@
    "reason": "project import `core.game.twochoice.twochoice` has unresolved symbol(s): minority_side, pick_questions, tally"
   },
   {
-   "src": "tests/test_twochoice.py:25:8",
+   "src": "tests/test_twochoice.py:25:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `tally` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_twochoice.py:26:8",
+   "src": "tests/test_twochoice.py:26:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `tally` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_twochoice.py:29:8",
+   "src": "tests/test_twochoice.py:29:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_twochoice.py:30:8",
+   "src": "tests/test_twochoice.py:30:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_twochoice.py:31:8",
+   "src": "tests/test_twochoice.py:31:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_twochoice.py:32:8",
+   "src": "tests/test_twochoice.py:32:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `minority_side` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [
@@ -73,6 +73,30 @@
    "node": "Call",
    "rule": "py-builtin-tuple",
    "reason": "tuple() lowered to Vec"
+  },
+  {
+   "src": "tests/test_twochoice.py:25:31",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_twochoice.py:29:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_twochoice.py:30:39",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_twochoice.py:31:40",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
   }
  ],
  "llm_filled": 0,

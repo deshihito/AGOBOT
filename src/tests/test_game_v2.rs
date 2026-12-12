@@ -4424,8 +4424,11 @@ impl GamePanelV2Test {
             })
             .collect::<Vec<_>>();
         panel.add_row(buttons.clone());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((count_buttons(panel)) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         assert_within_limits(panel);
     }
@@ -4651,7 +4654,7 @@ impl Round4RegistrationTest {
             self.__base.long_message,
             None,
         );
-        let mut pages = game_select_pages();
+        let mut pages = game_select_pages(());
         __xlate_assert_eq(
             __XlatePyVal::Int((pages.into_iter().map(|p| ((p).len() as i64)).sum::<i64>()) as i128),
             __XlatePyVal::Int((48) as i128),

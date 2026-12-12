@@ -5141,32 +5141,78 @@ impl MessageTargetsTest {
     }
     pub fn test_reply_counts_reply_author(&mut self) {
         let mut message = make_message();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message_targets(message))
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Int((*(__pyv_1)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((20) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_mentions_counted(&mut self) {
         let mut message = make_message();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message_targets(message))
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Int((*(__pyv_3)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((20) as i128),
+                __XlatePyVal::Int((30) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_reply_and_mention_deduped(&mut self) {
         let mut message = make_message();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message_targets(message))
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Int((*(__pyv_5)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((20) as i128),
+                __XlatePyVal::Int((30) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_self_and_bots_excluded(&mut self) {
         let mut message = make_message();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message_targets(message))
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Int((*(__pyv_7)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((30) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_bot_reply_author_excluded(&mut self) {
         let mut message = make_message();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (message_targets(message))
+                    .iter()
+                    .map(|__pyv_9| __XlatePyVal::Int((*(__pyv_9)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -5343,13 +5389,13 @@ impl MetricsTest {
         {
             let __v = match &(crate::core::support::person_analysis::metrics::betweenness(edges, 2))
             {
-                Some(__pyv_3) => __XlatePyVal::Dict(
-                    (__pyv_3)
+                Some(__pyv_13) => __XlatePyVal::Dict(
+                    (__pyv_13)
                         .iter()
-                        .map(|(__pyk_4, __pyv_5)| {
+                        .map(|(__pyk_14, __pyv_15)| {
                             (
-                                __XlatePyVal::Int((*(__pyk_4)) as i128),
-                                __XlatePyVal::Float(*(__pyv_5)),
+                                __XlatePyVal::Int((*(__pyk_14)) as i128),
+                                __XlatePyVal::Float(*(__pyv_15)),
                             )
                         })
                         .collect(),
@@ -5374,13 +5420,13 @@ impl MetricsTest {
         let mut clusters = crate::core::support::person_analysis::metrics::components(edges);
         __xlate_assert_eq(
             {
-                let __pyt_6 = (clusters
+                let __pyt_16 = (clusters
                     .get(&1)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
                     .clone());
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_6.0).to_string()),
-                    __XlatePyVal::Int((*(&__pyt_6.1)) as i128),
+                    __XlatePyVal::Str((&__pyt_16.0).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_16.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5392,13 +5438,13 @@ impl MetricsTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_7 = (clusters
+                let __pyt_17 = (clusters
                     .get(&3)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
                     .clone());
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                    __XlatePyVal::Int((*(&__pyt_7.1)) as i128),
+                    __XlatePyVal::Str((&__pyt_17.0).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_17.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5410,13 +5456,13 @@ impl MetricsTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_8 = (clusters
+                let __pyt_18 = (clusters
                     .get(&4)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 4)))
                     .clone());
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_8.0).to_string()),
-                    __XlatePyVal::Int((*(&__pyt_8.1)) as i128),
+                    __XlatePyVal::Str((&__pyt_18.0).to_string()),
+                    __XlatePyVal::Int((*(&__pyt_18.1)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5438,11 +5484,11 @@ impl MetricsTest {
             crate::core::support::person_analysis::metrics::top_partners(edges, 1, 6);
         __xlate_assert_eq(
             {
-                let __pyt_10 = (__xlate_index(&partners, 0 as i64));
+                let __pyt_20 = (__xlate_index(&partners, 0 as i64));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_10.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_10.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_10.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_20.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_20.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_20.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5455,11 +5501,11 @@ impl MetricsTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_12 = (__xlate_index(&partners, 1 as i64));
+                let __pyt_22 = (__xlate_index(&partners, 1 as i64));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_12.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_12.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_12.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_22.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_22.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_22.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5472,11 +5518,11 @@ impl MetricsTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_14 = (__xlate_index(&partners, 2 as i64));
+                let __pyt_24 = (__xlate_index(&partners, 2 as i64));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Int((*(&__pyt_14.0)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_14.1)) as i128),
-                    __XlatePyVal::Int((*(&__pyt_14.2)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_24.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_24.1)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_24.2)) as i128),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5516,7 +5562,7 @@ impl MetricsTest {
             __XlatePyVal::List(
                 (crate::core::support::person_analysis::metrics::peak_hours(Some(hist), 3))
                     .iter()
-                    .map(|__pyv_16| __XlatePyVal::Int((*(__pyv_16)) as i128))
+                    .map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -5543,7 +5589,7 @@ impl MetricsTest {
                     3,
                 ))
                 .iter()
-                .map(|__pyv_18| __XlatePyVal::Int((*(__pyv_18)) as i128))
+                .map(|__pyv_28| __XlatePyVal::Int((*(__pyv_28)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -5554,17 +5600,48 @@ impl MetricsTest {
     pub fn test_analyze_empty_graph(&mut self) {
         let mut result =
             crate::core::support::person_analysis::metrics::analyze(HashMap::new(), 42);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((result.sent) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((result.received) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(result.cluster_label) {
+                Some(__pyv_30) => __XlatePyVal::Str((__pyv_30).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (result.partners)
+                    .iter()
+                    .map(|__pyv_33| {
+                        let __pyt_34 = (__pyv_33);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_34.0)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_34.1)) as i128),
+                            __XlatePyVal::Int((*(&__pyt_34.2)) as i128),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -5730,14 +5807,14 @@ impl RegistrationTest {
         );
         __xlate_assert_eq(
             {
-                let __pyt_20 = (SUPPORT_GENRES
+                let __pyt_36 = (SUPPORT_GENRES
                     .iter()
                     .find(|(__k, _)| *__k == "analysis")
                     .map(|(_, __v)| *__v)
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "analysis"))));
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_20.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_20.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_36.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_36.1).to_string()),
                 ])
             },
             __XlatePyVal::Tuple(vec![
@@ -5770,7 +5847,21 @@ impl RegistrationTest {
         // project import `core.general` resolved via crate::
         let mut spec = crate::core::general::action_registry::default_registry()
             .get("support:person_analysis".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_38) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_38)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5978,8 +6069,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_22| {
-                        let _ = (__pyv_22);
+                    .map(|__pyv_40| {
+                        let _ = (__pyv_40);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -5992,8 +6083,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (admin_ids)
                     .iter()
-                    .map(|__pyv_24| {
-                        let _ = (__pyv_24);
+                    .map(|__pyv_42| {
+                        let _ = (__pyv_42);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6017,8 +6108,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (member_ids)
                     .iter()
-                    .map(|__pyv_26| {
-                        let _ = (__pyv_26);
+                    .map(|__pyv_44| {
+                        let _ = (__pyv_44);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6043,8 +6134,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_28| {
-                        let _ = (__pyv_28);
+                    .map(|__pyv_46| {
+                        let _ = (__pyv_46);
                         __XlatePyVal::Null
                     })
                     .collect(),
@@ -6057,8 +6148,8 @@ impl ViewTest {
             __XlatePyVal::Set(
                 (ids)
                     .iter()
-                    .map(|__pyv_30| {
-                        let _ = (__pyv_30);
+                    .map(|__pyv_48| {
+                        let _ = (__pyv_48);
                         __XlatePyVal::Null
                     })
                     .collect(),

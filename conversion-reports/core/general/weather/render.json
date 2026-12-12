@@ -2,16 +2,10 @@
  "source": "core/general/weather/render.py",
  "from": "python",
  "to": "rust",
- "total": 101,
- "full": 78,
- "partial": 6,
+ "total": 347,
+ "full": 305,
+ "partial": 16,
  "unsupported": [
-  {
-   "src": "core/general/weather/render.py:21:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/general/weather/render.py:23:0",
    "node": "Import",
@@ -46,25 +40,67 @@
    "src": "core/general/weather/render.py:65:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_wrap` has unannotated parameter(s): draw, font"
+   "reason": "function `_wrap` has unannotated parameter(s): font"
   },
   {
-   "src": "core/general/weather/render.py:98:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `draw_weather_icon` has unannotated parameter(s): draw"
+   "src": "core/general/weather/render.py:113:16",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
-   "src": "core/general/weather/render.py:131:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_sun` has unannotated parameter(s): draw"
+   "src": "core/general/weather/render.py:121:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
-   "src": "core/general/weather/render.py:144:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_cloud` has unannotated parameter(s): draw"
+   "src": "core/general/weather/render.py:123:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:126:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/weather/render.py:127:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:140:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:141:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:146:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:149:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:152:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/weather/render.py:164:0",
@@ -73,10 +109,28 @@
    "reason": "function `render_forecast_png` has unannotated parameter(s): forecast"
   },
   {
-   "src": "core/general/weather/render.py:174:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_header` has unannotated parameter(s): draw"
+   "src": "core/general/weather/render.py:176:17",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/weather/render.py:177:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/general/weather/render.py:178:15",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/general/weather/render.py:179:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/weather/render.py:183:0",
@@ -135,10 +189,40 @@
    "reason": "Python `datetime` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/general/weather/render.py:21:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/weather/render.py:34:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `ACCENT` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/general/weather/render.py:109:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/render.py:111:12",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/render.py:118:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/weather/render.py:132:4",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
   }
  ],
  "llm_filled": 0,

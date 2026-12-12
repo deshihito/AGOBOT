@@ -2,8 +2,8 @@
  "source": "tests/test_ai_provider_router.py",
  "from": "python",
  "to": "rust",
- "total": 695,
- "full": 639,
+ "total": 743,
+ "full": 695,
  "partial": 16,
  "unsupported": [
   {
@@ -157,24 +157,6 @@
    "reason": "method `cleanup` has no rule"
   },
   {
-   "src": "tests/test_ai_provider_router.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:109:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ai_provider_router.py:118:8",
    "node": "Function",
    "rule": "py-fn-def",
@@ -194,36 +176,6 @@
   },
   {
    "src": "tests/test_ai_provider_router.py:127:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:142:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:172:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:173:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_provider_router.py:197:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

@@ -239,6 +239,129 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+fn __xlate_splitlines(__s: &str) -> Vec<String> {
+    let mut __out: Vec<String> = Vec::new();
+    let mut __cur = String::new();
+    let mut __chars = __s.chars().peekable();
+    while let Some(__c) = __chars.next() {
+        match __c {
+            '\n' | '\u{b}' | '\u{c}' | '\u{1c}' | '\u{1d}' | '\u{1e}' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => {
+                __out.push(std::mem::take(&mut __cur));
+            }
+            '\r' => {
+                if __chars.peek() == Some(&'\n') {
+                    __chars.next();
+                }
+                __out.push(std::mem::take(&mut __cur));
+            }
+            _ => __cur.push(__c),
+        }
+    }
+    if !__cur.is_empty() {
+        __out.push(__cur);
+    }
+    __out
+}
+fn __xlate_str_find(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return 0;
+    }
+    match __s.find(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_rfind(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64;
+    }
+    match __s.rfind(__sub) {
+        Some(__b) => __s[..__b].chars().count() as i64,
+        None => -1,
+    }
+}
+fn __xlate_str_count(__s: &str, __sub: &str) -> i64 {
+    if __sub.is_empty() {
+        return __s.chars().count() as i64 + 1;
+    }
+    __s.matches(__sub).count() as i64
+}
+fn __xlate_str_pad(__s: &str, __width: i64, __fill: &str, __mode: &str) -> String {
+    let __fill_c = __fill.chars().next().unwrap_or(' ');
+    let __len = __s.chars().count() as i64;
+    if __width <= __len {
+        return __s.to_string();
+    }
+    let __pad = (__width - __len) as usize;
+    match __mode {
+        "ljust" => format!("{}{}", __s, __fill_c.to_string().repeat(__pad)),
+        "rjust" => format!("{}{}", __fill_c.to_string().repeat(__pad), __s),
+        "zfill" => {
+            let __sign_len = if __s.starts_with('+') || __s.starts_with('-') {
+                1
+            } else {
+                0
+            };
+            format!(
+                "{}{}{}",
+                &__s[..__sign_len],
+                "0".repeat(__pad),
+                &__s[__sign_len..]
+            )
+        }
+        _ => {
+            let __left = __pad / 2 + (__pad & __width as usize & 1);
+            let __right = __pad - __left;
+            format!(
+                "{}{}{}",
+                __fill_c.to_string().repeat(__left),
+                __s,
+                __fill_c.to_string().repeat(__right)
+            )
+        }
+    }
+}
+fn __xlate_partition(__s: &str, __sep: &str, __right: bool) -> (String, String, String) {
+    if __sep.is_empty() {
+        __xlate_raise("ValueError", "empty separator".to_string());
+    }
+    let __pos = if __right {
+        __s.rfind(__sep)
+    } else {
+        __s.find(__sep)
+    };
+    match __pos {
+        Some(__b) => (
+            __s[..__b].to_string(),
+            __sep.to_string(),
+            __s[__b + __sep.len()..].to_string(),
+        ),
+        None => {
+            if __right {
+                (String::new(), String::new(), __s.to_string())
+            } else {
+                (__s.to_string(), String::new(), String::new())
+            }
+        }
+    }
+}
+fn __xlate_casefold(__s: &str) -> String {
+    let mut __out = String::new();
+    for __c in __s.chars() {
+        match __c {
+            '\u{df}' | '\u{1e9e}' => __out.push_str("ss"),
+            '\u{fb00}' => __out.push_str("ff"),
+            '\u{fb01}' => __out.push_str("fi"),
+            '\u{fb02}' => __out.push_str("fl"),
+            '\u{fb03}' => __out.push_str("ffi"),
+            '\u{fb04}' => __out.push_str("ffl"),
+            '\u{fb05}' | '\u{fb06}' => __out.push_str("st"),
+            _ => __out.extend(__c.to_lowercase()),
+        }
+    }
+    __out
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2011,8 +2134,35 @@ impl GuildListTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("2 件").to_string()),
+            __XlatePyVal::Str((__xlate_index(&out, 0 as i64)).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&__xlate_index(&out, 0 as i64), &"大");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            __XlatePyVal::Int(
+                ({
+                    let __i = __xlate_str_find(&__xlate_index(&out, 0 as i64), &"小");
+                    if __i < 0 {
+                        __xlate_raise("ValueError", "substring not found".to_string());
+                    }
+                    __i
+                }) as i128,
+            ),
+            "less",
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_split_under_limit(&mut self) {
         let mut out = guild_list_messages(
@@ -2031,12 +2181,19 @@ impl GuildListTest {
             None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((out.into_iter().all(|c| ((*c).len() as i64) <= 1900))),
+            __XlatePyVal::Bool((out.iter().all(|c| ((*c).chars().count() as i64) <= 1900))),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (out.iter()
+                    .map(|c| __xlate_str_count(&c, &"ID "))
+                    .sum::<i64>()) as i128,
+            ),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2086,8 +2243,9 @@ impl GuildCommandTest {
     }
     pub fn test_allowed_user_gets_reply(&mut self) {
         let mut send = self.run_cmd(
-            iter(ALLOWED_USER_IDS)
-                .into_iter()
+            ALLOWED_USER_IDS
+                .iter()
+                .cloned()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())),
         );

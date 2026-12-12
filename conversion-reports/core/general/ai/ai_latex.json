@@ -2,9 +2,9 @@
  "source": "core/general/ai/ai_latex.py",
  "from": "python",
  "to": "rust",
- "total": 1145,
- "full": 1013,
- "partial": 81,
+ "total": 1098,
+ "full": 970,
+ "partial": 83,
  "unsupported": [
   {
    "src": "core/general/ai/ai_latex.py:121:43",
@@ -199,12 +199,6 @@
    "reason": "import `matplotlib` has no Rust mapping"
   },
   {
-   "src": "core/general/ai/ai_latex.py:346:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/ai/ai_latex.py:348:16",
    "node": "Call",
    "rule": null,
@@ -212,15 +206,15 @@
   },
   {
    "src": "core/general/ai/ai_latex.py:349:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/ai/ai_latex.py:350:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "core/general/ai/ai_latex.py:350:12",
@@ -254,57 +248,27 @@
   },
   {
    "src": "core/general/ai/ai_latex.py:355:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:356:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/ai/ai_latex.py:359:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/ai/ai_latex.py:360:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:360:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/ai/ai_latex.py:363:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:363:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:366:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/ai/ai_latex.py:366:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/ai/ai_latex.py:375:4",
@@ -675,6 +639,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/ai/ai_latex.py:346:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/ai/ai_latex.py:350:11",
    "node": "ListComp",
    "rule": "py-listcomp",
@@ -691,6 +661,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/ai/ai_latex.py:366:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

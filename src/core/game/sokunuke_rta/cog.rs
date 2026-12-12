@@ -1,5 +1,7 @@
 //! 即抜けRTAと、開始時のVC自動参加。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 fn __floordiv(a: i64, b: i64) -> i64 {
@@ -1214,7 +1216,9 @@ impl SokuNukeRta {
     }
     // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:183:4)
     // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/sokunuke_rta/cog.py:186:4)
-    // UNIMPLEMENTED: return type of `_save` cannot be determined uniquely from its return statements (core/game/sokunuke_rta/cog.py:191:4)
+    pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+    }
     // UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:195:4)
     // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/game/sokunuke_rta/cog.py:207:4)
     // UNIMPLEMENTED: function `_announce_record` has unannotated parameter(s): member, guild_records (core/game/sokunuke_rta/cog.py:244:4)

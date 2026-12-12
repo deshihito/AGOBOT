@@ -2115,11 +2115,17 @@ impl UserNamesTest {
         user_names._CACHE.clear();
     }
     pub fn test_fallback_format(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((fallback_name(123456789012345678)).to_string()),
+            __XlatePyVal::Str(("ユーザー(…5678)").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((fallback_name("42")).to_string()),
+            __XlatePyVal::Str(("ユーザー(…0042)").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_resolve_prefers_stored_then_cache_then_fetch(&mut self) {
@@ -2153,21 +2159,57 @@ impl UserNamesTest {
             HashMap::from([(1, ("保存次郎").to_string())]),
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (names
+                    .get(&1)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 1)))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("保存次郎").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (names
+                    .get(&2)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 2)))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("キャッシュ太郎").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (names
+                    .get(&3)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 3)))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("取得花子").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (names
+                    .get(&4)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 4)))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("ユーザー(…0004)").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("<@").to_string()),
-            __XlatePyVal::Str((names.values().join("")).to_string()),
+            __XlatePyVal::Str((names.values().cloned().collect::<Vec<_>>().join("")).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2190,8 +2232,17 @@ impl UserNamesTest {
         (resolve_display_names(bot, vec![9], ())).await;
         let mut bot2 = FakeBot::new(serde_json::Value::Null, serde_json::Value::Null);
         let mut names = (resolve_display_names(bot2, vec![9], ())).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (names
+                    .get(&9)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 9)))
+                    .clone())
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("一度だけ").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
@@ -2217,11 +2268,17 @@ impl UserNamesTest {
             )
             .unwrap(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((display_name(bot, 5, ())).await).to_string()),
+            __XlatePyVal::Str(("単独").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((display_name(bot, 6, ())).await).to_string()),
+            __XlatePyVal::Str(("ユーザー(…0006)").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_cached_display_name_sync(&mut self) {
@@ -2236,17 +2293,29 @@ impl UserNamesTest {
             .unwrap(),
             serde_json::Value::Null,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((cached_display_name(bot, 7, ())).to_string()),
+            __XlatePyVal::Str(("同期").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((cached_display_name(bot, 8, ())).to_string()),
+            __XlatePyVal::Str(("ユーザー(…0008)").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((cached_display_name((), 8, ())).to_string()),
+            __XlatePyVal::Str(("ユーザー(…0008)").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((cached_display_name(bot, "abc", ())).to_string()),
+            __XlatePyVal::Str(("ユーザー(…0abc)").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

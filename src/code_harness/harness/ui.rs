@@ -4,8 +4,6 @@
 //! CLI uses, lists free models and sessions, and can start runs in the
 //! background with a live log.
 
-use std::collections::HashMap;
-
 use std::path::PathBuf;
 
 #[derive(Debug, Clone)]
@@ -766,14 +764,20 @@ pub fn _start_run(
                     let mut result =
                         runner.run(task, profile, mode, { None }, false, true, true, 0);
                     state["result"] = serde_json::to_value(
-                        &(result
-                            .items()
-                            .into_iter()
-                            .filter_map(|__comp_item| {
-                                let (k, v) = __comp_item.clone();
-                                Some((k, v))
-                            })
-                            .collect::<std::collections::HashMap<_, _>>()),
+                        &(serde_json::Value::Object(
+                            result
+                                .as_object()
+                                .unwrap()
+                                .iter()
+                                .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                                .collect::<Vec<(String, serde_json::Value)>>()
+                                .iter()
+                                .filter_map(|__comp_item| {
+                                    let (k, v) = __comp_item.clone();
+                                    Some((k, (v).clone()))
+                                })
+                                .collect::<serde_json::Map<_, _>>(),
+                        )),
                     )
                     .unwrap();
                     state["status"] = serde_json::to_value(&("done")).unwrap();
@@ -799,7 +803,7 @@ pub fn _start_run(
                                             vec![(
                                                 ("error").to_string(),
                                                 serde_json::to_value(
-                                                    &(format!("{}: {}", r#type(exc).__name__, exc)),
+                                                    &(format!("{}: {}", "str".to_string(), exc)),
                                                 )
                                                 .unwrap(),
                                             )]

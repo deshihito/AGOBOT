@@ -2,21 +2,15 @@
  "source": "tests/test_board_image.py",
  "from": "python",
  "to": "rust",
- "total": 600,
- "full": 504,
- "partial": 12,
+ "total": 722,
+ "full": 647,
+ "partial": 14,
  "unsupported": [
   {
    "src": "tests/test_board_image.py:10:0",
    "node": "Import",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_board_image.py:12:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "tests/test_board_image.py:15:0",
@@ -37,16 +31,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:42:8",
+   "src": "tests/test_board_image.py:42:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_image.py:43:8",
+   "src": "tests/test_board_image.py:43:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_image.py:54:8",
@@ -61,67 +55,13 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:67:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_image.py:72:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_image.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:104:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:105:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:114:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:116:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -139,22 +79,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:133:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_image.py:138:8",
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "tests/test_board_image.py:139:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_image.py:157:8",
@@ -163,19 +91,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_board_image.py:158:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_image.py:166:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_image.py:167:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -205,34 +121,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_image.py:176:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_image.py:176:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_image.py:177:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `seek` has no rule"
-  },
-  {
-   "src": "tests/test_board_image.py:178:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_image.py:178:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_image.py:179:8",
@@ -277,34 +169,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_image.py:188:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_image.py:188:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_board_image.py:189:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `seek` has no rule"
-  },
-  {
-   "src": "tests/test_board_image.py:190:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_board_image.py:190:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_board_image.py:191:8",
@@ -341,12 +209,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `ShogiGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_image.py:197:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `render` has no rule"
   },
   {
    "src": "tests/test_board_image.py:198:8",
@@ -525,6 +387,12 @@
    "reason": "Python `random` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "tests/test_board_image.py:12:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "tests/test_board_image.py:35:8",
    "node": "Function",
    "rule": "return-type-inference",
@@ -544,6 +412,12 @@
   },
   {
    "src": "tests/test_board_image.py:49:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "tests/test_board_image.py:90:36",
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"

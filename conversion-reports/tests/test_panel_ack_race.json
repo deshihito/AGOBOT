@@ -2,8 +2,8 @@
  "source": "tests/test_panel_ack_race.py",
  "from": "python",
  "to": "rust",
- "total": 297,
- "full": 234,
+ "total": 298,
+ "full": 236,
  "partial": 24,
  "unsupported": [
   {
@@ -52,7 +52,7 @@
    "src": "tests/test_panel_ack_race.py:98:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope"
   },
   {
    "src": "tests/test_panel_ack_race.py:106:8",
@@ -61,16 +61,10 @@
    "reason": "project import `core.support.common` has unresolved symbol(s): report_callback_error"
   },
   {
-   "src": "tests/test_panel_ack_race.py:109:14",
+   "src": "tests/test_panel_ack_race.py:109:71",
    "node": "Call",
    "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_ack_race.py:109:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `report_callback_error` (no rule; not defined in this module)"
+   "reason": "unknown function `RuntimeError` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_panel_ack_race.py:110:8",

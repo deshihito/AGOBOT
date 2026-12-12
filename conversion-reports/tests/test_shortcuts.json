@@ -2,8 +2,8 @@
  "source": "tests/test_shortcuts.py",
  "from": "python",
  "to": "rust",
- "total": 451,
- "full": 377,
+ "total": 454,
+ "full": 381,
  "partial": 31,
  "unsupported": [
   {
@@ -125,12 +125,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_shortcuts.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_shortcuts.py:92:8",

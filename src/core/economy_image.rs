@@ -18,17 +18,18 @@
 
 // import dataclasses (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/economy_image.py:20:0)
+// PIL import (subset mapped)
 
 // UNIMPLEMENTED: project import `core.game.hub.board_image` has unresolved symbol(s): render_cached (core/economy_image.py:22:0)
 
+pub use crate::core::leaderboard_image::circle_avatar;
 pub use crate::core::leaderboard_image::BG;
 pub use crate::core::leaderboard_image::CARD;
 pub use crate::core::leaderboard_image::CARD_BORDER;
 pub use crate::core::leaderboard_image::INK;
 pub use crate::core::leaderboard_image::MUTE;
 pub use crate::core::leaderboard_image::TRACK;
-// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): circle_avatar, draw_bar, fit_text, fmt_int (core/economy_image.py:23:0)
+// UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, fmt_int (core/economy_image.py:23:0)
 
 // UNIMPLEMENTED: project import `core.leaderboard_image` has unresolved symbol(s): _card_rect, _darken, _font, _text_w, _tint (core/economy_image.py:27:0)
 
@@ -169,7 +170,7 @@ impl PanelHero {
     }
 }
 
-// UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): draw, font (core/economy_image.py:67:0)
+// UNIMPLEMENTED: function `_wrap` has unannotated parameter(s): font (core/economy_image.py:67:0)
 
 pub fn _row_height(sub_lines: i64) -> i64 {
     78 + 30 * std::cmp::max(0, sub_lines)

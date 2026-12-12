@@ -124,6 +124,98 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
+fn __xlate_slice_indices(
+    __len: i64,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<usize> {
+    let __step = __step.unwrap_or(1);
+    if __step == 0 {
+        __xlate_raise("ValueError", "slice step cannot be zero".to_string());
+    }
+    let (__lower, __upper) = if __step > 0 {
+        (0i64, __len)
+    } else {
+        (-1i64, __len - 1)
+    };
+    let mut __start = match __lo {
+        None => {
+            if __step > 0 {
+                __lower
+            } else {
+                __upper
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let __stop = match __hi {
+        None => {
+            if __step > 0 {
+                __upper
+            } else {
+                __lower
+            }
+        }
+        Some(mut __v) => {
+            if __v < 0 {
+                __v += __len;
+                if __v < __lower {
+                    __v = __lower;
+                }
+            } else if __v > __upper {
+                __v = __upper;
+            }
+            __v
+        }
+    };
+    let mut __out = Vec::new();
+    if __step > 0 {
+        while __start < __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    } else {
+        while __start > __stop {
+            __out.push(__start as usize);
+            __start += __step;
+        }
+    }
+    __out
+}
+fn __xlate_slice_vec<T: Clone>(
+    __xs: &[T],
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> Vec<T> {
+    __xlate_slice_indices(__xs.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __xs[__i].clone())
+        .collect()
+}
+fn __xlate_slice_str(
+    __s: impl AsRef<str>,
+    __lo: Option<i64>,
+    __hi: Option<i64>,
+    __step: Option<i64>,
+) -> String {
+    let __chars: Vec<char> = __s.as_ref().chars().collect();
+    __xlate_slice_indices(__chars.len() as i64, __lo, __hi, __step)
+        .into_iter()
+        .map(|__i| __chars[__i])
+        .collect()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -4757,59 +4849,119 @@ impl DetectionTest {
             "ｶﾞｯｶﾞｯ".to_string(),
             "あガあガあ".to_string(),
         ] {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool((is_ga(content))),
+                self.__base.long_message,
+                Some(format!("{}", content)),
+            );
         }
     }
     pub fn test_ga_exactly_five_chars_ok_six_ng(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_ga("ガガガガガ"))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("ガガガガガガ"))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("あああああガ"))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("ｶﾞｯｶﾞｯｶﾞｯ"))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_ga_requires_ga_char(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("あっ"))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("ぬるぽ"))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga(""))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga("   "))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_ga(()))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_nurupo_variants(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_nurupo("ぬるぽ"))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_nurupo("ヌルポ"))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_nurupo("ﾇﾙﾎﾟ"))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_nurupo("あのさ、ぬるぽって言ったらｶﾞｯて返すやつ"))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_nurupo("ガッ"))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (is_nurupo(__xlate_slice_str(
+                    &"ぬるぽっぽくない何か",
+                    Some(3 as i64),
+                    None,
+                    None,
+                ))),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_fmt_time_matches_bump_board_format(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_fmt_time(1500)).to_string()),
+            __XlatePyVal::Str(("1.50秒").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_fmt_time(500)).to_string()),
+            __XlatePyVal::Str(("0.50秒").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_fmt_time(60000)).to_string()),
+            __XlatePyVal::Str(("60.00秒").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -5118,14 +5270,108 @@ impl PairAggregationTest {
     }
     pub fn test_pair_best_and_reverse_pair_is_another_combo(&mut self) {
         let mut rows = _pair_records(PairAggregationTest::__classvar_RUNS(), false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("nurupo_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "nurupo_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("ga_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "ga_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed_ms")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed_ms"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_2| {
+                    let __pyt_3 = (__pyv_2);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_3.0)),
+                        __xlate_py_from_json((&__pyt_3.1)),
+                        __xlate_py_from_json((&__pyt_3.2)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Int((1500) as i128),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Int((2000) as i128),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_pair_worst(&mut self) {
         let mut rows = _pair_records(PairAggregationTest::__classvar_RUNS(), true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("nurupo_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "nurupo_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("ga_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "ga_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed_ms")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed_ms"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_6| {
+                    let __pyt_7 = (__pyv_6);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_7.0)),
+                        __xlate_py_from_json((&__pyt_7.1)),
+                        __xlate_py_from_json((&__pyt_7.2)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Int((9000) as i128),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Int((2000) as i128),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_merges_guilds(&mut self) {
@@ -5224,8 +5470,55 @@ impl PairAggregationTest {
             .collect(),
         );
         let mut rows = _global_pair_records(all_settings, false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("nurupo_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "nurupo_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("ga_user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "ga_user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed_ms")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed_ms"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_10| {
+                    let __pyt_11 = (__pyv_10);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_11.0)),
+                        __xlate_py_from_json((&__pyt_11.1)),
+                        __xlate_py_from_json((&__pyt_11.2)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("6").to_string()),
+                    __XlatePyVal::Str(("7").to_string()),
+                    __XlatePyVal::Int((800) as i128),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Int((1200) as i128),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rank_of(&mut self) {
@@ -5247,17 +5540,29 @@ impl PairAggregationTest {
                 .collect(),
             ),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(1000, rows, false)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(1500, rows, false)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(1800, rows, false)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(3000, rows, false)) as i128),
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -5384,8 +5689,8 @@ impl BoardViewTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_2| match (__pyv_2) {
-                        Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    .map(|__pyv_14| match (__pyv_14) {
+                        Some(__pyv_15) => __XlatePyVal::Str((__pyv_15).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -5494,7 +5799,21 @@ impl RegistrationTest {
         // project import `core.general` resolved via crate::
         let mut spec = crate::core::general::action_registry::default_registry()
             .get("general:nurupo_board".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_17) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_17)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

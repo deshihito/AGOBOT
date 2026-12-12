@@ -2770,13 +2770,16 @@ impl YotsubaGameTest {
             None,
         );
         __xlate_assert_eq(
-            __XlatePyVal::Int((game.score_board(owner)) as i128),
+            __XlatePyVal::Int((game.score_board((owner).unwrap())) as i128),
             __XlatePyVal::Int((4) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.total_score) as i128),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rotated_placement_partial_score(&mut self) {
@@ -2862,7 +2865,7 @@ impl YotsubaGameTest {
         let mut owner = game.current_board_owner;
         let mut card_index = __xlate_index(&game.available_cards(), 0 as i64);
         {
-            let __v = match &(game.place(owner, card_index, 0)) {
+            let __v = match &(game.place((owner).unwrap(), card_index, 0)) {
                 Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
                 None => __XlatePyVal::Null,
             };
@@ -2877,15 +2880,25 @@ impl YotsubaGameTest {
     }
     pub fn test_skip_and_finish(&mut self) {
         let mut game = make_game();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.max_score) as i128),
+            __XlatePyVal::Int((12) as i128),
+            self.__base.long_message,
+            None,
         );
         for _ in 0..3 {
             game.skip_board();
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.total_score) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

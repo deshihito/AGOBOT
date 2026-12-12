@@ -2,9 +2,9 @@
  "source": "tests/test_ads_partner_serving.py",
  "from": "python",
  "to": "rust",
- "total": 291,
- "full": 243,
- "partial": 32,
+ "total": 345,
+ "full": 301,
+ "partial": 36,
  "unsupported": [
   {
    "src": "tests/test_ads_partner_serving.py:56:4",
@@ -37,58 +37,10 @@
    "reason": "method `select` has unannotated parameter `records`"
   },
   {
-   "src": "tests/test_ads_partner_serving.py:88:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:94:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_ads_partner_serving.py:103:8",
    "node": "Delete",
    "rule": null,
    "reason": "statement Delete is not supported in v1"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:108:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:109:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:121:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ads_partner_serving.py:129:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_ads_partner_serving.py:132:0",
@@ -259,6 +211,30 @@
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": ":0:0",
+   "node": "DictLit",
+   "rule": "py-dict",
+   "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "tests/test_ads_partner_serving.py:129:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_ads_partner_serving.py:21:20",

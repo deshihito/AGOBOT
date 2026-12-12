@@ -1994,9 +1994,17 @@ impl WinTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_win_at(board, B, 7, 7))),
+            self.__base.long_message,
+            None,
+        );
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_gomoku.py:21:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((is_win_at(board, B, 7, 7))),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2026,8 +2034,10 @@ impl WinTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_full(board))),
+            self.__base.long_message,
+            None,
         );
     }
 }

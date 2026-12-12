@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_ai_fill.py",
  "from": "python",
  "to": "rust",
- "total": 654,
- "full": 587,
+ "total": 659,
+ "full": 594,
  "partial": 25,
  "unsupported": [
   {
@@ -37,19 +37,7 @@
    "reason": "function `role_of` has unannotated parameter(s): game, role"
   },
   {
-   "src": "tests/test_jinrou_ai_fill.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_jinrou_ai_fill.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_jinrou_ai_fill.py:62:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

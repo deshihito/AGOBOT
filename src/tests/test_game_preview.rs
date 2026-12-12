@@ -5338,7 +5338,7 @@ impl CogPanelTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): WireCut (tests/test_game_preview.py:145:8)
         // UNIMPLEMENTED: project import `core.game.wirecut.wirecut` has unresolved symbol(s): WireCutGame (tests/test_game_preview.py:146:8)
         let mut cog = WireCut(FakeBot::new(vec![]));
-        let mut panel = cog._panel(WireCutGame(vec![1, 2]));
+        let mut panel = cog._panel(WireCutGame::new(vec![1, 2], (), (), 4));
         __xlate_assert_in(
             match &(preview_notice_line("wirecut".to_string())) {
                 Some(__pyv_18) => __XlatePyVal::Str((__pyv_18).to_string()),

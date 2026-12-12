@@ -2177,8 +2177,51 @@ impl GlobalBestRecordsTest {
             .collect(),
         );
         let mut rows = _global_best_records(all_settings);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_2| {
+                    let __pyt_3 = (__pyv_2);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_3.0)),
+                        __xlate_py_from_json((&__pyt_3.1)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Float((5.0)),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Float((10.0)),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("4").to_string()),
+                    __XlatePyVal::Float((20.0)),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_broken_rows_are_skipped(&mut self) {
@@ -2250,14 +2293,63 @@ impl GlobalBestRecordsTest {
             .collect(),
         );
         let mut rows = _global_best_records(all_settings);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_6| {
+                    let __pyt_7 = (__pyv_6);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_7.0)),
+                        __xlate_py_from_json((&__pyt_7.1)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("3").to_string()),
+                __XlatePyVal::Float((7.5)),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_global_best_records(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_global_best_records(()))
+                    .iter()
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }

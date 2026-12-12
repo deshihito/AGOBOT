@@ -11,6 +11,8 @@
 //!   全実行を残し、ペアごとの最速/最遅と全サーバー集計は都度導出する。
 //! - 経済には接続しない。ギルド設定トグルは v1 では持たない（常時有効）。
 
+use std::collections::HashMap;
+
 use serde_json::Value;
 
 #[derive(Debug, Clone)]
@@ -783,7 +785,9 @@ impl NurupoRta {
     }
     // UNIMPLEMENTED: function _lock: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:198:4)
     // UNIMPLEMENTED: function _get_settings: return type annotation has no Rust equivalent in v1 (core/game/nurupo_rta/cog.py:201:4)
-    // UNIMPLEMENTED: return type of `_save` cannot be determined uniquely from its return statements (core/game/nurupo_rta/cog.py:206:4)
+    pub async fn _save(&self, guild_id: i64, values: HashMap<String, Value>) -> Value {
+        (todo!("UNIMPLEMENTED: keyword arguments are not supported")).await
+    }
     // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:213:4)
     // UNIMPLEMENTED: function `_record` has unannotated parameter(s): message (core/game/nurupo_rta/cog.py:251:4)
     // UNIMPLEMENTED: function `_announce` has unannotated parameter(s): message, guild_records (core/game/nurupo_rta/cog.py:280:4)

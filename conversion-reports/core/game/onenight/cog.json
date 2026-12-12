@@ -2,8 +2,8 @@
  "source": "core/game/onenight/cog.py",
  "from": "python",
  "to": "rust",
- "total": 54,
- "full": 34,
+ "total": 75,
+ "full": 52,
  "partial": 4,
  "unsupported": [
   {
@@ -61,10 +61,28 @@
    "reason": "inheritance from discord.ui.Select is not supported in v1"
   },
   {
-   "src": "core/game/onenight/cog.py:89:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/onenight/cog.py:94:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/game/onenight/cog.py:94:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .runtime attribute is unsupported"
+  },
+  {
+   "src": "core/game/onenight/cog.py:96:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/onenight/cog.py:99:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_act` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/onenight/cog.py:128:0",

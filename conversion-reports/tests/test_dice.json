@@ -2,8 +2,8 @@
  "source": "tests/test_dice.py",
  "from": "python",
  "to": "rust",
- "total": 323,
- "full": 279,
+ "total": 388,
+ "full": 343,
  "partial": 11,
  "unsupported": [
   {
@@ -19,58 +19,64 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): DiceCog, MAX_DICE_COUNT, MAX_SIDES, MAX_SIDES_DIGITS, parse_dice_message, roll_dice"
   },
   {
-   "src": "tests/test_dice.py:11:8",
+   "src": "tests/test_dice.py:11:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:12:8",
+   "src": "tests/test_dice.py:12:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:13:8",
+   "src": "tests/test_dice.py:13:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:14:8",
+   "src": "tests/test_dice.py:14:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:17:8",
+   "src": "tests/test_dice.py:17:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:18:8",
+   "src": "tests/test_dice.py:18:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:22:12",
+   "src": "tests/test_dice.py:22:30",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:25:8",
+   "src": "tests/test_dice.py:25:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_dice.py:26:8",
+   "src": "tests/test_dice.py:26:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_dice.py:27:25",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `parse_dice_message` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_dice.py:27:8",

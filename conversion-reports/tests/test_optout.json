@@ -2,9 +2,9 @@
  "source": "tests/test_optout.py",
  "from": "python",
  "to": "rust",
- "total": 276,
- "full": 212,
- "partial": 24,
+ "total": 297,
+ "full": 235,
+ "partial": 26,
  "unsupported": [
   {
    "src": "tests/test_optout.py:14:0",
@@ -73,22 +73,16 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_optout.py:77:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
+   "src": "tests/test_optout.py:78:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.optout_ui` has unresolved symbol(s): OptOutSettingsView"
   },
   {
-   "src": "tests/test_optout.py:84:8",
+   "src": "tests/test_optout.py:80:15",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_optout.py:87:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `OptOutSettingsView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_optout.py:93:48",
@@ -125,12 +119,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_optout.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_optout.py:129:8",
@@ -217,18 +205,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_optout.py:181:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_optout.py:181:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `ImakitaSummaryCog` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_optout.py:183:8",
    "node": "With",
    "rule": "py-with",
@@ -283,6 +259,18 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `load_local` inferred as `Value`"
+  },
+  {
+   "src": "tests/test_optout.py:77:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_view` inferred as `OptOutSettingsView`"
+  },
+  {
+   "src": "tests/test_optout.py:80:34",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_optout.py:91:22",

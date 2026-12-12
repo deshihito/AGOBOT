@@ -2,9 +2,9 @@
  "source": "tests/test_justone.py",
  "from": "python",
  "to": "rust",
- "total": 144,
- "full": 132,
- "partial": 3,
+ "total": 165,
+ "full": 158,
+ "partial": 4,
  "unsupported": [
   {
    "src": "tests/test_justone.py:4:0",
@@ -19,46 +19,10 @@
    "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_justone.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_justone.py:20:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_justone.py:23:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `eliminate_duplicates` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_justone.py:24:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_justone.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_justone.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_justone.py:48:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

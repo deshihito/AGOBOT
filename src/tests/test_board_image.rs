@@ -2658,7 +2658,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: unittest.mock is unsupported (mock patching requires indirection the converter does not model) (tests/test_board_image.py:10:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_board_image.py:12:0)
+// PIL import (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -2754,11 +2754,17 @@ impl RenderCacheTest {
         }
         let mut key = ("test-cache".to_string(), __XlateObject::new());
         key = ("test-cache".to_string(), 1);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_cached(key, producer)).clone()),
+            __XlatePyVal::Bytes((vec![112u8, 110u8, 103u8]).clone()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_cached(key, producer)).clone()),
+            __XlatePyVal::Bytes((vec![112u8, 110u8, 103u8]).clone()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(
@@ -2856,15 +2862,23 @@ impl MinesweeperRenderTest {
         let mut states = self.states(4, 5);
         states[0 as usize][1 as usize] = ("flag".to_string(), ());
         states[1 as usize][2 as usize] = ("open".to_string(), 3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_minesweeper(states, (), 40)).clone()),
+            __XlatePyVal::Bytes((render_minesweeper(states, (), 40)).clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_selection_changes_output(&mut self) {
         let mut states = self.states(4, 5);
         let mut plain = render_minesweeper(states, (), 40);
         let mut selected = render_minesweeper(states, (1, 1), 40);
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((plain).clone()),
+            __XlatePyVal::Bytes((selected).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_expert_board_fits_reasonable_width(&mut self) {
         let mut states = self.states(12, 16);
@@ -2876,7 +2890,13 @@ impl MinesweeperRenderTest {
         states[0 as usize][0 as usize] = ("exploded".to_string(), ());
         states[0 as usize][1 as usize] = ("mine".to_string(), ());
         states[2 as usize][2 as usize] = ("open".to_string(), 0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (render_minesweeper(states, (), 40).starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2928,12 +2948,40 @@ impl Render2048Test {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((data).clone()),
+            __XlatePyVal::Bytes((render_2048(board, 96, 10, 10)).clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_empty_board(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (render_2048(
+                    (0..4)
+                        .collect::<Vec<i64>>()
+                        .iter()
+                        .map(|_| {
+                            let __seq = (vec![0]);
+                            let __n = (4).max(0) as usize;
+                            __seq
+                                .iter()
+                                .cloned()
+                                .cycle()
+                                .take(__seq.len() * __n)
+                                .collect::<Vec<_>>()
+                        })
+                        .collect::<Vec<_>>(),
+                    96,
+                    10,
+                    10,
+                )
+                .starts_with(&vec![137u8, 80u8, 78u8, 71u8])),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3010,10 +3058,18 @@ impl SudokuRenderTest {
     }
     pub fn test_determinism_and_selection(&mut self) {
         let (mut board, mut givens) = self.make();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_sudoku(board, givens, (), 52)).clone()),
+            __XlatePyVal::Bytes((render_sudoku(board, givens, (), 52)).clone()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((render_sudoku(board, givens, (), 52)).clone()),
+            __XlatePyVal::Bytes((render_sudoku(board, givens, (0, 1), 52)).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3055,10 +3111,18 @@ impl NonogramRenderTest {
         let mut row_clues = vec![vec![1, 1], vec![3], vec![1]];
         let mut col_clues = vec![vec![2], vec![1], vec![2]];
         let mut grid = vec![vec![1, 0, 0], vec![0, 1, 2], vec![0, 0, 1]];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_nonogram(row_clues, col_clues, grid, (), 44)).clone()),
+            __XlatePyVal::Bytes((render_nonogram(row_clues, col_clues, grid, (), 44)).clone()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((render_nonogram(row_clues, col_clues, grid, (), 44)).clone()),
+            __XlatePyVal::Bytes((render_nonogram(row_clues, col_clues, grid, (1, 1), 44)).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3109,15 +3173,23 @@ impl BingoCardRenderTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((data).clone()),
+            __XlatePyVal::Bytes((render_bingo_card(grid, marked, 56)).clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_marked_cell_changes_output(&mut self) {
         let (mut grid, mut marked) = self.make();
         let mut before = render_bingo_card(grid, marked, 56);
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:138:8)
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((before).clone()),
+            __XlatePyVal::Bytes((render_bingo_card(grid, marked, 56)).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3390,8 +3462,11 @@ impl WirecutRenderTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((data).clone()),
+            __XlatePyVal::Bytes((render_wirecut_board(self.players(8), 40, 3, 4)).clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_large_racks_use_smaller_tiles(&mut self) {
@@ -3432,7 +3507,11 @@ impl WirecutRenderTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((data.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3481,9 +3560,9 @@ impl VersusRenderTest {
         // UNIMPLEMENTED: project import `core.game.gomoku.cog` has unresolved symbol(s): render_board_image (tests/test_board_image.py:173:8)
         let mut board = new_board();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:175:8)
-        let mut first = render_board_image(board);
+        let mut first = render_board_image(board, (7, 7));
         first.seek(0);
-        let mut second = render_board_image(board);
+        let mut second = render_board_image(board, (7, 7));
         second.seek(0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3497,9 +3576,9 @@ impl VersusRenderTest {
         // UNIMPLEMENTED: project import `core.game.connect4.cog` has unresolved symbol(s): HEIGHT, WIDTH, render_board_image (tests/test_board_image.py:185:8)
         let mut board = new_board();
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_image.py:187:8)
-        let mut first = render_board_image(board);
+        let mut first = render_board_image(board, (5, 0));
         first.seek(0);
-        let mut second = render_board_image(board);
+        let mut second = render_board_image(board, (5, 0));
         second.seek(0);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3510,7 +3589,7 @@ impl VersusRenderTest {
     }
     pub fn test_shogi_render_keeps_geometry(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): IMG_H, IMG_W, ShogiGame, ShogiRenderer (tests/test_board_image.py:196:8)
-        let mut out = ShogiRenderer().render(ShogiGame());
+        let mut out = ShogiRenderer().render(ShogiGame(), (), ());
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

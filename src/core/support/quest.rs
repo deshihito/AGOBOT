@@ -3072,7 +3072,7 @@ pub fn parse_quest_feed(data: Vec<u8>) -> Vec<QuestItem> {
         }
         if rows && !(!(items).is_empty()) {
             let mut sample = rows.into_iter().filter(|r| todo!("UNIMPLEMENTED: isinstance target/class is not statically known")).map(|r| r).into_iter().next().unwrap_or(());
-            let mut keys = if { let _ = (sample); false } { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?".to_string() };
+            let mut keys = if sample { todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported").join(", ") } else { "?".to_string() };
             __xlate_raise("QuestError|Exception|Exception", format!("{}", format!("Questの形式を認識できませんでした（先頭項目のキー: {}）。", keys)));
         }
         return items;

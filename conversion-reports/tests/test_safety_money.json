@@ -2,8 +2,8 @@
  "source": "tests/test_safety_money.py",
  "from": "python",
  "to": "rust",
- "total": 1077,
- "full": 950,
+ "total": 1106,
+ "full": 994,
  "partial": 60,
  "unsupported": [
   {
@@ -85,55 +85,13 @@
    "reason": "function `_panel_cog` has unannotated parameter(s): tmp, wallet, prison_store"
   },
   {
-   "src": "tests/test_safety_money.py:172:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_money.py:175:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_safety_money.py:179:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:186:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:190:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:194:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_money.py:202:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:204:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:207:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -152,18 +110,6 @@
   },
   {
    "src": "tests/test_safety_money.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:226:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:227:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -229,18 +175,6 @@
    "reason": "unknown function `PayConfirmView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_safety_money.py:341:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:343:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_money.py:344:20",
    "node": "MethodCall",
    "rule": null,
@@ -283,19 +217,7 @@
    "reason": "return type of `tracked_change` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_safety_money.py:398:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_money.py:399:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:402:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -313,19 +235,7 @@
    "reason": "return type of `tracked_change` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "tests/test_safety_money.py:429:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_safety_money.py:430:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_safety_money.py:433:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -340,7 +250,7 @@
    "src": "tests/test_safety_money.py:452:16",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (args, cog, modal, interaction, kwargs) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (cog, interaction, modal, kwargs, args) escape into enclosing scope"
   },
   {
    "src": "tests/test_safety_money.py:468:8",

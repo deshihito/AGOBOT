@@ -2,8 +2,8 @@
  "source": "tests/test_nyokki.py",
  "from": "python",
  "to": "rust",
- "total": 1113,
- "full": 1054,
+ "total": 1122,
+ "full": 1063,
  "partial": 18,
  "unsupported": [
   {
@@ -37,22 +37,22 @@
    "reason": "function `make_session` has unannotated parameter(s): players, cpus, seed, start"
   },
   {
-   "src": "tests/test_nyokki.py:54:12",
+   "src": "tests/test_nyokki.py:54:29",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nyokki.py:70:12",
+   "src": "tests/test_nyokki.py:70:30",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nyokki.py:71:8",
+   "src": "tests/test_nyokki.py:71:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `parse_declaration` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nyokki.py:80:8",

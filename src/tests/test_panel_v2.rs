@@ -93,6 +93,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -4521,7 +4529,7 @@ impl PanelV2StateTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        wrapped.chess_mode = "cpu";
+        // UNIMPLEMENTED: assignment to discord UI .chess_mode attribute is unsupported (tests/test_panel_v2.py:63:8)
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -4529,7 +4537,9 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_keeps_v2_wrapper(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
+        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+            [1 as usize]
+            .children[0 as usize];
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
@@ -4555,7 +4565,9 @@ impl PanelV2StateTest {
     pub async fn test_voice_genre_dropdown_wraps_legacy_owner_fallback(&mut self) {
         let mut panel = VoicePanelView::new((), (), false, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = wrapped.children[0 as usize].children[1 as usize].children[0 as usize];
+        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+            [1 as usize]
+            .children[0 as usize];
         select._view = panel;
         select._values = vec!["connection".to_string()];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
@@ -4573,7 +4585,9 @@ impl PanelV2StateTest {
     pub async fn test_voice_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = VoicePanelView::new((), "connection", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
+        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+            [2 as usize]
+            .children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
@@ -4585,7 +4599,9 @@ impl PanelV2StateTest {
     pub async fn test_support_action_dropdown_keeps_shortcut_builder_open(&mut self) {
         let mut panel = SupportPanelView::new((), "moderation", true, (), (), ());
         let mut wrapped = as_panel_v2(panel);
-        let mut select = wrapped.children[0 as usize].children[2 as usize].children[0 as usize];
+        let mut select = __xlate_index(&wrapped.clone().get_children(), 0 as i64).children
+            [2 as usize]
+            .children[0 as usize];
         select._values = vec![select.options[0 as usize].value];
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("edit_message".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap()), ("is_done".to_string(), serde_json::to_value(&(|| false)).unwrap())]))).unwrap())]);
         (select.callback(interaction)).await;
@@ -4726,7 +4742,7 @@ impl PanelV2MediaAndTruncationTest {
         embed.set_image("attachment://board.png".to_string());
         embed.set_thumbnail("https://example.com/thumb.png".to_string());
         let mut wrapped = as_panel_v2(self._panel_with_embed(embed));
-        let mut container = wrapped.children[0 as usize];
+        let mut container = __xlate_index(&wrapped.clone().get_children(), 0 as i64);
         let mut galleries = container
             .children
             .into_iter()
@@ -4759,14 +4775,25 @@ impl PanelV2MediaAndTruncationTest {
         );
         embed.set_image("https://example.com/result.png".to_string());
         let mut view = as_embed_v2(Some(embed));
-        let mut container = view.children[0 as usize];
+        let mut container = __xlate_index(&view.clone().get_children(), 0 as i64);
         let mut kinds = container
             .children
             .into_iter()
             .map(|c| r#type(c).__name__)
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (kinds)
+                    .iter()
+                    .map(|__pyv_2| __XlatePyVal::Str((__pyv_2).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("TextDisplay").to_string()),
+                __XlatePyVal::Str(("MediaGallery").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_gallery_without_images(&mut self) {
@@ -4778,9 +4805,21 @@ impl PanelV2MediaAndTruncationTest {
             None,
             None,
         )));
-        let mut container = view.children[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut container = __xlate_index(&view.clone().get_children(), 0 as i64);
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (container
+                    .children
+                    .into_iter()
+                    .map(|c| r#type(c).__name__)
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("TextDisplay").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_long_embed_is_truncated_with_marker_and_warning(&mut self) {
@@ -4847,7 +4886,7 @@ impl PanelV2MediaAndTruncationTest {
             .unwrap(),
         )]);
         let mut file = discord.File(__XlateBytesIO::new(vec![112u8, 110u8, 103u8]));
-        (edit_panel_v2(interaction, wrapped)).await;
+        (edit_panel_v2(interaction, wrapped, vec![file])).await;
         let mut kwargs = edit_message.call_args.kwargs;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4859,8 +4898,8 @@ impl PanelV2MediaAndTruncationTest {
         // UNIMPLEMENTED: project import `core.support.panel_v2` has unresolved symbol(s): edit_message_v2 (tests/test_panel_v2.py:201:8)
         let mut message = __XlateNamespace::new(vec![("edit".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         let mut view = {
-            let __ui_1 = None;
-            __XlateView::new_layout(__ui_1)
+            let __ui_5 = None;
+            __XlateView::new_layout(__ui_5)
         };
         let mut file = discord.File(__XlateBytesIO::new(vec![112u8, 110u8, 103u8]));
         (edit_message_v2(message, view, vec![file])).await;

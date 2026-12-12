@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 207,
- "full": 163,
+ "full": 166,
  "partial": 21,
  "unsupported": [
   {
@@ -103,22 +103,10 @@
    "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_server_assist_leveling.py:212:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_notify_level_rewards` has no rule"
-  },
-  {
    "src": "tests/test_server_assist_leveling.py:213:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `assert_awaited_once_with` has no rule"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:214:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_notify_level_rewards` has no rule"
   },
   {
    "src": "tests/test_server_assist_leveling.py:215:8",
@@ -137,12 +125,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `GeneralCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_server_assist_leveling.py:220:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_notify_level_rewards` has no rule"
   }
  ],
  "partial_notes": [

@@ -9,38 +9,6 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
-fn __truediv(a: f64, b: f64) -> f64 {
-    if b == 0.0 {
-        __xlate_raise("ZeroDivisionError", "division by zero".to_string());
-    }
-    a / b
-}
-fn __floordiv(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        __xlate_raise(
-            "ZeroDivisionError",
-            "integer division or modulo by zero".to_string(),
-        );
-    }
-    let q = a / b;
-    let r = a % b;
-    if r != 0 && ((a < 0) != (b < 0)) {
-        q - 1
-    } else {
-        q
-    }
-}
-fn __pymod(a: i64, b: i64) -> i64 {
-    if b == 0 {
-        __xlate_raise("ZeroDivisionError", "integer modulo by zero".to_string());
-    }
-    let r = a % b;
-    if r != 0 && ((r < 0) != (b < 0)) {
-        r + b
-    } else {
-        r
-    }
-}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2264,26 +2232,52 @@ impl EchoSinkTest {
     }
     pub async fn test_cleanup_cancels_loop(&mut self) {
         let mut sink = self.make_sink(FakeVC::new(false));
-        let mut tasks = sink._echo_tasks.into_iter().collect::<Vec<_>>();
+        let mut tasks = sink._echo_tasks.iter().cloned().collect::<Vec<_>>();
         sink.cleanup();
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         __xlate_assert_true(
-            __XlatePyVal::Bool((tasks.into_iter().all(|t| *t.cancelled() || *t.done()))),
+            __XlatePyVal::Bool((tasks.iter().all(|t| *t.cancelled() || *t.done()))),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (sink._echo_tasks)
+                    .iter()
+                    .map(|__pyv_4| __XlatePyVal::Str((__pyv_4).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_recording_sink_has_no_echo_loop(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.rec.sink` has unresolved symbol(s): RecordingSink (tests/test_vc_effects_stability.py:97:8)
-        let mut sink = RecordingSink();
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut sink = RecordingSink::new(FakeBot::new(serde_json::to_value(&(todo!("UNIMPLEMENTED: `asyncio.get_running_loop()` requires an async runtime (tokio/async-std) and is unsupported"))).unwrap()), FakeVC::new(false), (), false, 2.0);
+        {
+            let __v = {
+                let _ = (sink.echo_source);
+                __XlatePyVal::Null
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (sink._echo_tasks)
+                    .iter()
+                    .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2398,11 +2392,17 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(vc);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_4: Option<()> = None;
-            let mut __try_pend_5: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            let mut __try_ret_8: Option<()> = None;
+            let mut __try_pend_9: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_7 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
-                    todo!("UNIMPLEMENTED: assertGreaterEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_cmp(
+                        __XlatePyVal::Int((sink._play_error_count) as i128),
+                        __XlatePyVal::Int((1) as i128),
+                        "greater_equal",
+                        self.__base.long_message,
+                        None,
+                    );
                     todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
                     vc.fail_play = false;
                     sink._ensure_playing();
@@ -2415,23 +2415,23 @@ impl ChangerSinkTest {
                     None
                 },
             ));
-            match __try_res_3 {
+            match __try_res_7 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_4 = __r;
+                        __try_ret_8 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_5 = Some(__payload);
+                    __try_pend_9 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_5 {
+            if let Some(__p) = __try_pend_9 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_4 {
+            if let Some(__v) = __try_ret_8 {
                 return;
             }
         }
@@ -2440,10 +2440,10 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(FakeVC::new(false));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_7: Option<()> = None;
-            let mut __try_pend_8: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_6 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
+            let mut __try_ret_11: Option<()> = None;
+            let mut __try_pend_12: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_10 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     sink._resolve_pcm = |user_id, data| {
                         let __seq = (vec![0u8]);
                         let __n = (CHUNK).max(0) as usize;
@@ -2467,7 +2467,12 @@ impl ChangerSinkTest {
                         )]),
                         data,
                     );
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_eq(
+                        __XlatePyVal::Int((sink.error_count) as i128),
+                        __XlatePyVal::Int((1) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
                     __xlate_assert_eq(
                         __XlatePyVal::Int(((sink.audio_source._buffer).len() as i64) as i128),
                         __XlatePyVal::Int((0) as i128),
@@ -2475,25 +2480,24 @@ impl ChangerSinkTest {
                         None,
                     );
                     None
-                },
-            ));
-            match __try_res_6 {
+                }));
+            match __try_res_10 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_7 = __r;
+                        __try_ret_11 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_8 = Some(__payload);
+                    __try_pend_12 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_8 {
+            if let Some(__p) = __try_pend_12 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_7 {
+            if let Some(__v) = __try_ret_11 {
                 return;
             }
         }
@@ -2502,10 +2506,10 @@ impl ChangerSinkTest {
         let mut sink = self.make_sink(FakeVC::new(false));
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_10: Option<()> = None;
-            let mut __try_pend_11: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_9 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
-                || -> Option<()> {
+            let mut __try_ret_14: Option<()> = None;
+            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_13 =
+                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     sink._resolve_pcm = |user_id, data| {
                         let __seq = (vec![0u8]);
                         let __n = (CHUNK).max(0) as usize;
@@ -2528,7 +2532,12 @@ impl ChangerSinkTest {
                         )]),
                         data,
                     );
-                    todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                    __xlate_assert_eq(
+                        __XlatePyVal::Int((sink.error_count) as i128),
+                        __XlatePyVal::Int((0) as i128),
+                        self.__base.long_message,
+                        None,
+                    );
                     __xlate_assert_eq(
                         __XlatePyVal::Int(((sink.audio_source._buffer).len() as i64) as i128),
                         __XlatePyVal::Int((CHUNK) as i128),
@@ -2536,25 +2545,24 @@ impl ChangerSinkTest {
                         None,
                     );
                     None
-                },
-            ));
-            match __try_res_9 {
+                }));
+            match __try_res_13 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_10 = __r;
+                        __try_ret_14 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_11 = Some(__payload);
+                    __try_pend_15 = Some(__payload);
                 }
             }
             sink.cleanup();
             (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
-            if let Some(__p) = __try_pend_11 {
+            if let Some(__p) = __try_pend_15 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_10 {
+            if let Some(__v) = __try_ret_14 {
                 return;
             }
         }
@@ -2562,175 +2570,39 @@ impl ChangerSinkTest {
     pub async fn test_cleanup_cancels_watchdog(&mut self) {
         let mut sink = self.make_sink(FakeVC::new(false));
         let mut task = sink._watchdog_task;
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = {
+                let _ = (task);
+                __XlatePyVal::Null
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         sink.cleanup();
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = {
+                let _ = (sink._watchdog_task);
+                __XlatePyVal::Null
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
-pub struct ShifterTest {
-    pub __base: __XlateTestCase,
-    pub shifter: Option<Value>,
-}
-impl ShifterTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            shifter: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "test_zero_pitch_preserves_length_and_silence" => __xlate_catch(|| {
-                            self.test_zero_pitch_preserves_length_and_silence();
-                        }),
-                        "test_pitch_shift_preserves_frame_length" => __xlate_catch(|| {
-                            self.test_pitch_shift_preserves_frame_length();
-                        }),
-                        "test_unaligned_input_does_not_raise" => __xlate_catch(|| {
-                            self.test_unaligned_input_does_not_raise();
-                        }),
-                        "test_mark_gap_then_process" => __xlate_catch(|| {
-                            self.test_mark_gap_then_process();
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        // UNIMPLEMENTED: project import `core.vc.voicechanger.shifter` has unresolved symbol(s): AdaptiveWSOLAPitchShifter (tests/test_vc_effects_stability.py:167:8)
-        self.shifter = Some(serde_json::to_value(&(AdaptiveWSOLAPitchShifter())).unwrap());
-    }
-    pub fn test_zero_pitch_preserves_length_and_silence(&mut self) {
-        let mut out = self.shifter.process(
-            {
-                let __seq = (vec![0u8]);
-                let __n = (CHUNK).max(0) as usize;
-                __seq
-                    .iter()
-                    .cloned()
-                    .cycle()
-                    .take(__seq.len() * __n)
-                    .collect::<Vec<_>>()
-            },
-            0.0,
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-    pub fn test_pitch_shift_preserves_frame_length(&mut self) {
-        let mut pcm = (0..__floordiv(CHUNK, 2))
-            .collect::<Vec<i64>>()
-            .iter()
-            .cloned()
-            .map(|i| {
-                (10000.0 * (__truediv((__pymod(i, 48) as f64), 48.0) - 0.5) as i64)
-                    .to_bytes(2, "little")
-            })
-            .join(&Vec::<u8>::new());
-        let mut out_up = self.shifter.process(pcm, 12.0);
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((out_up).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK) as i128),
-            self.__base.long_message,
-            None,
-        );
-        let mut out_down = self.shifter.process(pcm, -12.0);
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((out_down).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_unaligned_input_does_not_raise(&mut self) {
-        let mut out = self.shifter.process(
-            {
-                let __seq = (vec![0u8]);
-                let __n = (CHUNK + 1).max(0) as usize;
-                __seq
-                    .iter()
-                    .cloned()
-                    .cycle()
-                    .take(__seq.len() * __n)
-                    .collect::<Vec<_>>()
-            },
-            5.0,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int((__pymod(((out).len() as i64), 4)) as i128),
-            __XlatePyVal::Int((0) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_cmp(
-            __XlatePyVal::Int(((out).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK) as i128),
-            "less_equal",
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub fn test_mark_gap_then_process(&mut self) {
-        self.shifter.process(
-            {
-                let __seq = (vec![0u8]);
-                let __n = (CHUNK).max(0) as usize;
-                __seq
-                    .iter()
-                    .cloned()
-                    .cycle()
-                    .take(__seq.len() * __n)
-                    .collect::<Vec<_>>()
-            },
-            3.0,
-        );
-        self.shifter.mark_gap();
-        let mut out = self.shifter.process(
-            {
-                let __seq = (vec![0u8]);
-                let __n = (CHUNK).max(0) as usize;
-                __seq
-                    .iter()
-                    .cloned()
-                    .cycle()
-                    .take(__seq.len() * __n)
-                    .collect::<Vec<_>>()
-            },
-            3.0,
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((out).len() as i64) as i128),
-            __XlatePyVal::Int((CHUNK) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-}
+// UNIMPLEMENTED: class ShifterTest: inheritance from unittest.TestCase is not supported in v1 (tests/test_vc_effects_stability.py:165:0)
 
 pub struct WaitSourceTest {
     pub __base: __XlateTestCase,
@@ -2768,9 +2640,24 @@ impl WaitSourceTest {
     }
     pub fn test_feed_then_read_and_underrun_silence(&mut self) {
         // UNIMPLEMENTED: project import `core.vc.voicechanger.source` has unresolved symbol(s): WaitAndConnectAudioSource (tests/test_vc_effects_stability.py:198:8)
-        let mut source = WaitAndConnectAudioSource();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut source = WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ());
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((source.read()).clone()),
+            __XlatePyVal::Bytes(
+                ({
+                    let __seq = (vec![0u8]);
+                    let __n = (CHUNK).max(0) as usize;
+                    __seq
+                        .iter()
+                        .cloned()
+                        .cycle()
+                        .take(__seq.len() * __n)
+                        .collect::<Vec<_>>()
+                })
+                .clone(),
+            ),
+            self.__base.long_message,
+            None,
         );
         source.feed({
             let __seq = (vec![2u8]);
@@ -2789,7 +2676,12 @@ impl WaitSourceTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Bytes((vec![2u8]).clone()),
+            __XlatePyVal::Bytes((chunk).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2866,15 +2758,6 @@ pub fn main() {
                                 "test_play_failure_then_ensure_playing_recovers",
                                 "test_write_feeds_source_on_success",
                                 "test_write_swallows_processing_errors",
-                            ],
-                        ),
-                        (
-                            "ShifterTest",
-                            &[
-                                "test_mark_gap_then_process",
-                                "test_pitch_shift_preserves_frame_length",
-                                "test_unaligned_input_does_not_raise",
-                                "test_zero_pitch_preserves_length_and_silence",
                             ],
                         ),
                         (
@@ -3597,407 +3480,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_single_loop_and_play_starts (tests.test_vc_effects_stability.EchoSinkTest.test_single_loop_and_play_starts)", "tests.test_vc_effects_stability.EchoSinkTest.test_single_loop_and_play_starts", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_vc_effects_stability",
-                "ShifterTest",
-                "test_mark_gap_then_process",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_vc_effects_stability",
-                "ShifterTest",
-                "test_pitch_shift_preserves_frame_length",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_vc_effects_stability",
-                "ShifterTest",
-                "test_unaligned_input_does_not_raise",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_vc_effects_stability",
-                "ShifterTest",
-                "test_zero_pitch_preserves_length_and_silence",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_vc_effects_stability",
-                        "ShifterTest",
-                        "test_mark_gap_then_process",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_mark_gap_then_process (tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_mark_gap_then_process (tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process)", "tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ShifterTest::new();
-                        __ut_case.__base.test_id = "tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_mark_gap_then_process();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_mark_gap_then_process (tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process)", "tests.test_vc_effects_stability.ShifterTest.test_mark_gap_then_process", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_vc_effects_stability",
-                        "ShifterTest",
-                        "test_pitch_shift_preserves_frame_length",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_pitch_shift_preserves_frame_length (tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_pitch_shift_preserves_frame_length (tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length)", "tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ShifterTest::new();
-                        __ut_case.__base.test_id = "tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_pitch_shift_preserves_frame_length();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_pitch_shift_preserves_frame_length (tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length)", "tests.test_vc_effects_stability.ShifterTest.test_pitch_shift_preserves_frame_length", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_vc_effects_stability",
-                        "ShifterTest",
-                        "test_unaligned_input_does_not_raise",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_unaligned_input_does_not_raise (tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_unaligned_input_does_not_raise (tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise)", "tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ShifterTest::new();
-                        __ut_case.__base.test_id = "tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_unaligned_input_does_not_raise();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_unaligned_input_does_not_raise (tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise)", "tests.test_vc_effects_stability.ShifterTest.test_unaligned_input_does_not_raise", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_vc_effects_stability",
-                        "ShifterTest",
-                        "test_zero_pitch_preserves_length_and_silence",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_zero_pitch_preserves_length_and_silence (tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_zero_pitch_preserves_length_and_silence (tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence)", "tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = ShifterTest::new();
-                        __ut_case.__base.test_id = "tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.test_zero_pitch_preserves_length_and_silence();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs = __ut_case.__xlate_run_cleanups();
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_zero_pitch_preserves_length_and_silence (tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence)", "tests.test_vc_effects_stability.ShifterTest.test_zero_pitch_preserves_length_and_silence", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

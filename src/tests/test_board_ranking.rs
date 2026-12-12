@@ -2267,7 +2267,7 @@ impl OthelloRecordTest {
             .iter()
             .map(|_| vec![othello.BLACK] * 8)
             .collect::<Vec<_>>();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ranking.py:50:8)
+        g.board[0 as usize][0] = serde_json::to_value(&(othello.WHITE)).unwrap();
         (crate::core::game::othello::cog::record_result(g)).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

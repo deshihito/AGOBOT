@@ -2,46 +2,10 @@
  "source": "tests/test_starter.py",
  "from": "python",
  "to": "rust",
- "total": 237,
- "full": 183,
- "partial": 24,
+ "total": 268,
+ "full": 232,
+ "partial": 25,
  "unsupported": [
-  {
-   "src": "tests/test_starter.py:28:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:29:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:30:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:33:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:38:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:40:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_starter.py:47:4",
    "node": "Function",
@@ -67,61 +31,7 @@
    "reason": "method `_cog` has unannotated parameter `tmp`"
   },
   {
-   "src": "tests/test_starter.py:97:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:98:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_starter.py:102:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:106:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:107:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:117:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `collect_status` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:118:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:119:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `claim_starter` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:120:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `collect_status` has no rule"
-  },
-  {
-   "src": "tests/test_starter.py:121:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -133,22 +43,10 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): MoneyPanelView"
   },
   {
-   "src": "tests/test_starter.py:128:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_starter.py:129:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_starter.py:132:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
   },
   {
    "src": "tests/test_starter.py:133:18",
@@ -163,22 +61,10 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): status_embed"
   },
   {
-   "src": "tests/test_starter.py:139:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_starter.py:140:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_starter.py:141:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `status_embed` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_starter.py:142:8",

@@ -2,9 +2,9 @@
  "source": "core/support/panel_recovery/cog.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 32,
- "partial": 6,
+ "total": 50,
+ "full": 36,
+ "partial": 7,
  "unsupported": [
   {
    "src": "core/support/panel_recovery/cog.py:39:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "py-import-external",
    "reason": "import `discord.ext` has no Rust mapping"
-  },
-  {
-   "src": "core/support/panel_recovery/cog.py:47:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_recovery_wait_seconds` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/support/panel_recovery/cog.py:71:0",
@@ -73,6 +67,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/support/panel_recovery/cog.py:47:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_recovery_wait_seconds` inferred as `f64`"
   },
   {
    "src": "core/support/panel_recovery/cog.py:54:0",

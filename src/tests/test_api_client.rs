@@ -2068,9 +2068,23 @@ impl APIClientTest {
         todo!("UNIMPLEMENTED: decorator `@patch('core.support.api_client.requests.post')` on method `test_server_error_becomes_api_error_without_leaking_key` is unsupported (mock patching is not modelled)")
     }
     pub fn test_missing_or_complete_environment(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(create_client_from_env(serde_json::Value::Object(
+                vec![].into_iter().collect(),
+            ))) {
+                Some(__pyv_1) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "APIClient".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut client = create_client_from_env(serde_json::Value::Object(
             vec![
                 (
@@ -2097,11 +2111,11 @@ impl APIClientTest {
         );
     }
     pub fn test_range_validation(&mut self) {
-        let __ut_res_1 = __xlate_catch(|| {
+        let __ut_res_2 = __xlate_catch(|| {
             self.client.table("users".to_string()).range(5, 4);
         });
         let _ = __xlate_check_raises(
-            __ut_res_1,
+            __ut_res_2,
             "ValueError",
             "ValueError",
             None,

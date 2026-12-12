@@ -2,57 +2,123 @@
  "source": "core/game/gambling/blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 658,
- "full": 607,
- "partial": 11,
+ "total": 689,
+ "full": 642,
+ "partial": 13,
  "unsupported": [
-  {
-   "src": "core/game/gambling/blackjack_image.py:25:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/game/gambling/blackjack_image.py:28:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font, circle_avatar"
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): _font"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:127:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_suit` has unannotated parameter(s): draw, color"
+   "reason": "function `_draw_suit` has unannotated parameter(s): color"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:171:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_card_face` has unannotated parameter(s): draw"
+   "src": "core/game/gambling/blackjack_image.py:173:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:186:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _card_back_tile: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/blackjack_image.py:178:16",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:179:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:180:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:192:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:193:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:195:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:200:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:203:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:204:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `_font` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:206:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:207:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:213:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_draw_badge` has unannotated parameter(s): draw, fill, ink"
+   "reason": "function `_draw_badge` has unannotated parameter(s): fill, ink"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:241:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _felt_background: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/gambling/blackjack_image.py:246:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
   },
   {
-   "src": "core/game/gambling/blackjack_image.py:283:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "src": "core/game/gambling/blackjack_image.py:253:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:255:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:257:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:286:17",
@@ -63,14 +129,8 @@
   {
    "src": "core/game/gambling/blackjack_image.py:287:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:287:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:289:15",
@@ -81,38 +141,20 @@
   {
    "src": "core/game/gambling/blackjack_image.py:290:11",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:290:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:292:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:292:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:294:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:294:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:299:17",
@@ -123,26 +165,8 @@
   {
    "src": "core/game/gambling/blackjack_image.py:300:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:300:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:311:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:312:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:323:15",
@@ -153,44 +177,14 @@
   {
    "src": "core/game/gambling/blackjack_image.py:324:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:324:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:325:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:325:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:336:13",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `circle_avatar` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:338:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:339:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:340:16",
@@ -201,50 +195,20 @@
   {
    "src": "core/game/gambling/blackjack_image.py:342:11",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:342:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:346:19",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:346:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:348:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:348:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:353:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/gambling/blackjack_image.py:353:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   }
  ],
  "partial_notes": [
@@ -253,6 +217,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:25:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/game/gambling/blackjack_image.py:38:0",
@@ -313,6 +283,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/gambling/blackjack_image.py:353:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

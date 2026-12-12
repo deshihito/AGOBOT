@@ -2,8 +2,8 @@
  "source": "code-harness/harness/web/worker.py",
  "from": "python",
  "to": "rust",
- "total": 143,
- "full": 109,
+ "total": 139,
+ "full": 107,
  "partial": 20,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:49:31",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "code-harness/harness/web/worker.py:51:45",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `type` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

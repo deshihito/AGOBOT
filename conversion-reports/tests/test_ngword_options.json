@@ -2,8 +2,8 @@
  "source": "tests/test_ngword_options.py",
  "from": "python",
  "to": "rust",
- "total": 305,
- "full": 273,
+ "total": 322,
+ "full": 293,
  "partial": 13,
  "unsupported": [
   {
@@ -17,24 +17,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `msg` has unannotated parameter(s): author, channel, content"
-  },
-  {
-   "src": "tests/test_ngword_options.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ngword_options.py:44:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ngword_options.py:46:12",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
   },
   {
    "src": "tests/test_ngword_options.py:48:58",

@@ -933,8 +933,12 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     if plant["species"].as_str() == Some("bonsai") {
         parts.push(format!("樹形: {}", status.r#trait));
         if status.stage == crate::core::general::garden::garden::STAGE_MATURE {
-            let mut detail = format!("樹形値 {}（{}）", todo!("UNIMPLEMENTED: f-string format spec `.0f` on a value whose type is not statically known is unsupported"), status.form_band);
-            if status.points_to_next_band {
+            let mut detail = format!(
+                "樹形値 {}（{}）",
+                __xlate_pyformat_f64(status.form_points, ".0f"),
+                status.form_band
+            );
+            if (status.points_to_next_band).is_some() {
                 detail.push_str(&format!("、あと{}で格が上がります", todo!("UNIMPLEMENTED: f-string format spec `.0f` on a value whose type is not statically known is unsupported")));
             }
             parts.push(detail.clone());
@@ -942,7 +946,7 @@ pub fn _pot_line(index: i64, plant: Option<Value>, now: i64) -> String {
     }
     if status.fruit_ready {
         parts.push("実がなっています".to_string());
-    } else if status.fruit_in_seconds {
+    } else if (status.fruit_in_seconds).is_some() {
         parts.push(format!(
             "実まで{}",
             crate::core::general::garden::garden::format_duration(status.fruit_in_seconds)

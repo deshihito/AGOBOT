@@ -3160,11 +3160,43 @@ impl ZetaMigrationTest {
             ),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store
+                    .list(111)
+                    .iter()
+                    .map(|e| {
+                        (*e).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_30| __xlate_py_from_json((__pyv_30)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("bbb").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store
+                    .list(222)
+                    .iter()
+                    .map(|e| {
+                        (*e).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_32| __xlate_py_from_json((__pyv_32)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("ccc").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_stray_only_is_loaded(&mut self) {
@@ -3186,8 +3218,24 @@ impl ZetaMigrationTest {
             ),
         );
         let mut store = crate::core::game::zeta::store::CustomSituationStore::new(self.canon);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store
+                    .list(111)
+                    .iter()
+                    .map(|e| {
+                        (*e).get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("aaa").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
 }

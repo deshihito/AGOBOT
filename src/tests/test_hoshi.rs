@@ -2599,8 +2599,11 @@ impl HoshiFlowTest {
     }
     pub fn test_place_and_challenge_requires_own_stack(&mut self) {
         let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((g.challenge(10, 1))),
@@ -2621,8 +2624,11 @@ impl HoshiFlowTest {
     pub fn test_successful_challenge(&mut self) {
         let mut g = HoshiGame::new(vec![10, 20, 30], Some(__XlateRandom::new_seeded(1)));
         place_all(g, HashMap::from([(10, FLOWER), (20, FLOWER), (30, FLOWER)]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((g.challenge(10, 2))),
@@ -2792,8 +2798,11 @@ impl HoshiFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_two_wins_finish_game(&mut self) {

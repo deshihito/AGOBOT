@@ -2758,26 +2758,56 @@ impl KanaLogicTest {
             let __t = ((1, 2, 3, 4));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_shiritori_flow.py:55:12)
+            g.players[uid] = serde_json::to_value(&(uid)).unwrap();
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.next_player()) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         g.accept(1, "ごりら");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.next_player()) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         g.eliminate(2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.next_player()) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         g.accept(3, "らっこ");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.next_player()) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
         g.eliminate(4);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.next_player()) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

@@ -2679,43 +2679,70 @@ impl LogicTest {
             ORDERED.into_iter().collect::<Vec<_>>(),
         );
         for uid in 1..n + 1 {
-            // UNIMPLEMENTED: assignment target is unsupported (tests/test_shinkei_flow.py:31:12)
+            g.players[uid] = serde_json::to_value(&(uid)).unwrap();
         }
-        g.phase = "playing";
+        g.phase = "playing".to_string();
         g
     }
     pub fn test_flip_match_keeps_turn(&mut self) {
         let mut g = self.game(2);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(2, 0)).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 0)).to_string()),
+            __XlatePyVal::Str(("first").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 0)).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 1)).to_string()),
+            __XlatePyVal::Str(("match").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(g.scores)),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 0)).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_flip_miss_then_next(&mut self) {
         let mut g = self.game(2);
         g.flip(1, 0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 2)).to_string()),
+            __XlatePyVal::Str(("miss").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.flip(1, 4)).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
+            self.__base.long_message,
+            None,
         );
         g.next_turn();
         todo!(

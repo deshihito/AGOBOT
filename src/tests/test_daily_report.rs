@@ -2958,13 +2958,25 @@ impl StoreTest {
         let __td_0 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_0.name();
         let mut store = self._store(tmp);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store.is_opted_in("1".to_string()))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store.toggle("1".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((store.is_opted_in("1".to_string()))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((store.toggle("1".to_string()))),
+            self.__base.long_message,
+            None,
         );
         __td_0.exit();
     }
@@ -2975,24 +2987,64 @@ impl StoreTest {
         store.set_opt_in("1".to_string(), true);
         store.set_opt_in("2".to_string(), true);
         store.set_opt_in("3".to_string(), false);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.due_users(Some(__data_T_2059())))
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (store.due_users(Some(__data_T_2100())))
+                    .iter()
+                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1").to_string()),
+                __XlatePyVal::Str(("2").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         store.mark_sent("1".to_string(), Some(__data_T_2100()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.due_users(Some(__data_T_2100())))
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("2").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (store.due_users(Some(
+                    ((__data_T_2100()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0))),
+                )))
+                .iter()
+                .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1").to_string()),
+                __XlatePyVal::Str(("2").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __td_1.exit();
     }
     pub fn test_persistence_round_trip(&mut self) {
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut path = std::path::PathBuf::from(tmp).join("daily_report.json");
         let mut store =
             crate::core::support::daily_report::store::DailyReportStore::new(path, 20, 60.0);
@@ -3001,11 +3053,23 @@ impl StoreTest {
         store.flush();
         let mut reloaded =
             crate::core::support::daily_report::store::DailyReportStore::new(path, 20, 60.0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((reloaded.is_opted_in("1".to_string()))),
+            self.__base.long_message,
+            None,
         );
-        __td_2.exit();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (reloaded.due_users(Some(__data_T_2100())))
+                    .iter()
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __td_10.exit();
     }
 }
 
@@ -3273,14 +3337,17 @@ impl SendTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_sends_only_to_opted_in(&mut self) {
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let (mut user1, mut user2) = (_FakeUser::new(1, false), _FakeUser::new(2, false));
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user1), (2, user2)]));
-        store.set_opt_in("1", true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(__data_T_2100()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.set_opt_in("1".to_string(), true);
+        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        __xlate_assert_eq(
+            __XlatePyVal::Int((sent) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((user1.sent).len() as i64) as i128),
@@ -3298,56 +3365,73 @@ impl SendTest {
             __XlatePyVal::List(
                 (user2.sent)
                     .iter()
-                    .map(|__pyv_5| __XlatePyVal::Str((__pyv_5).to_string()))
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        sent = __xlate_block_on(cog.send_due_reports(__data_T_2100()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        __xlate_assert_eq(
+            __XlatePyVal::Int((sent) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_3.exit();
+        __td_13.exit();
     }
     pub fn test_forbidden_dm_skipped_quietly_and_marked(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut user = _FakeUser::new(1, true);
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
-        store.set_opt_in("1", true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(__data_T_2100()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.set_opt_in("1".to_string(), true);
+        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2100())));
+        __xlate_assert_eq(
+            __XlatePyVal::Int((sent) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.due_users(Some(__data_T_2100())))
+                    .iter()
+                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        __td_6.exit();
+        __td_16.exit();
     }
     pub fn test_before_send_hour_nothing_sent(&mut self) {
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut user = _FakeUser::new(1, false);
         let (mut cog, mut store) = self._cog(tmp, HashMap::from([(1, user)]));
-        store.set_opt_in("1", true);
-        let mut sent = __xlate_block_on(cog.send_due_reports(__data_T_2059()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.set_opt_in("1".to_string(), true);
+        let mut sent = __xlate_block_on(cog.send_due_reports(Some(__data_T_2059())));
+        __xlate_assert_eq(
+            __XlatePyVal::Int((sent) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (user.sent)
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
             self.__base.long_message,
             None,
         );
-        __td_7.exit();
+        __td_19.exit();
     }
 }
 
@@ -3390,11 +3474,17 @@ impl RegistryTest {
     pub fn test_daily_report_action_registered_and_blocked_for_ai(&mut self) {
         use crate::core::general::action_registry::default_registry;
         let mut spec = default_registry().by_id("general:daily_report".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.genre).to_string()),
+            __XlatePyVal::Str(("money").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.risk).to_string()),
+            __XlatePyVal::Str(("blocked").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"

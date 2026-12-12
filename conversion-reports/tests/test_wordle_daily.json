@@ -2,8 +2,8 @@
  "source": "tests/test_wordle_daily.py",
  "from": "python",
  "to": "rust",
- "total": 46,
- "full": 36,
+ "total": 54,
+ "full": 43,
  "partial": 4,
  "unsupported": [
   {
@@ -13,10 +13,22 @@
    "reason": "project import `cogs.game` has unresolved symbol(s): ANSWERS, daily_answer, daily_key"
   },
   {
-   "src": "tests/test_wordle_daily.py:10:8",
+   "src": "tests/test_wordle_daily.py:10:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:10:53",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_wordle_daily.py:14:26",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_wordle_daily.py:14:12",
@@ -29,12 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `daily_answer` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_wordle_daily.py:21:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_wordle_daily.py:24:0",

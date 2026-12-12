@@ -3339,12 +3339,18 @@ impl PartyRankingHealthTest {
         let mut ranking =
             crate::core::game::hub::party_ranking::PartyRanking::new(MissingRPC(), 5.0);
         (ranking.record_win(100, 1, "uno".to_string())).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((ranking.remote_disabled)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
-        ranking._disabled_at = __xlate_monotonic()
-            - (crate::core::game::hub::party_ranking::DISABLED_RETRY_SECONDS + 1.0);
+        ranking._disabled_at = Some(
+            __xlate_monotonic()
+                - (crate::core::game::hub::party_ranking::DISABLED_RETRY_SECONDS + 1.0),
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
     }
 }

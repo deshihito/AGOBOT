@@ -2800,7 +2800,7 @@ impl BumpRtaCogTest {
             "db_api".to_string(),
             serde_json::to_value(&(())).unwrap(),
         )]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_disboard_rta.py:125:8)
+        cog._enabled_cache["123"] = serde_json::to_value(&(false)).unwrap();
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );

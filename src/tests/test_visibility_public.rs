@@ -3494,7 +3494,7 @@ impl GameRankingVisibilityTest {
     }
     pub async fn test_ranking_button_posts_publicly(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GameDetailView (tests/test_visibility_public.py:55:8)
-        let mut view = GameDetailView(__XlateNamespace::new(vec![]), "ngword");
+        let mut view = GameDetailView::new(__XlateNamespace::new(vec![]), "ngword", false, (), ());
         let (mut interaction, mut sent) = fake_interaction();
         let mut embed = __XlateEmbed::new(Some("ranking".to_string()), None, None, None, None);
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_visibility_public.py:61:8)
@@ -3521,7 +3521,7 @@ impl GameRankingVisibilityTest {
             )
             .unwrap(),
         )]);
-        let mut view = GameDetailView(cog, "jinrou");
+        let mut view = GameDetailView::new(cog, "jinrou", false, (), ());
         let (mut interaction, mut sent) = fake_interaction();
         let mut button = find_button(view, "panel:game:rating", ());
         (button.callback(interaction)).await;
@@ -3706,10 +3706,14 @@ impl MarketChartVisibilityTest {
             20,
             60.0,
         );
-        let mut cog = MarketCog(__XlateNamespace::new(vec![(
-            "get_cog".to_string(),
-            serde_json::to_value(&(|_name| ())).unwrap(),
-        )]));
+        let mut cog = MarketCog::new(
+            __XlateNamespace::new(vec![(
+                "get_cog".to_string(),
+                serde_json::to_value(&(|_name| ())).unwrap(),
+            )]),
+            store,
+            (),
+        );
         let (mut interaction, mut sent) = fake_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_visibility_public.py:115:12)
         __xlate_assert_in(

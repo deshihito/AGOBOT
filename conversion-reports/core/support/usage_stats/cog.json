@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 224,
- "full": 200,
- "partial": 4,
+ "full": 207,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/support/usage_stats/cog.py:23:0",
@@ -65,60 +65,6 @@
    "node": "MethodCall",
    "rule": "py-discord-cog",
    "reason": "discord transport method .send() is unsupported"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:110:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:111:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:112:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:113:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `values` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:115:24",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:115:23",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:116:29",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:117:28",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/usage_stats/cog.py:127:51",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/usage_stats/cog.py:151:14",

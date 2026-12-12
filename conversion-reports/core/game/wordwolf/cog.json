@@ -2,8 +2,8 @@
  "source": "core/game/wordwolf/cog.py",
  "from": "python",
  "to": "rust",
- "total": 625,
- "full": 590,
+ "total": 649,
+ "full": 613,
  "partial": 11,
  "unsupported": [
   {
@@ -145,10 +145,16 @@
    "reason": "function `end_game` has unannotated parameter(s): channel, result"
   },
   {
-   "src": "core/game/wordwolf/cog.py:323:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/wordwolf/cog.py:332:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/wordwolf/cog.py:335:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_check` has unannotated parameter(s): interaction"
   }
  ],
  "partial_notes": [

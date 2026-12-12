@@ -2,8 +2,8 @@
  "source": "tests/test_vc_components_v2.py",
  "from": "python",
  "to": "rust",
- "total": 211,
- "full": 160,
+ "total": 212,
+ "full": 165,
  "partial": 20,
  "unsupported": [
   {
@@ -127,18 +127,6 @@
    "reason": "unknown function `SpatialControlView` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_vc_components_v2.py:89:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `embed` has no rule"
-  },
-  {
-   "src": "tests/test_vc_components_v2.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_vc_components_v2.py:91:18",
    "node": "Call",
    "rule": null,
@@ -155,18 +143,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.globalvc.ui` has unresolved symbol(s): _TextChatToggleView"
-  },
-  {
-   "src": "tests/test_vc_components_v2.py:100:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_vc_components_v2.py:100:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_TextChatToggleView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_components_v2.py:101:8",

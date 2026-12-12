@@ -2,9 +2,9 @@
  "source": "tests/test_rta_board.py",
  "from": "python",
  "to": "rust",
- "total": 155,
- "full": 111,
- "partial": 17,
+ "total": 169,
+ "full": 123,
+ "partial": 22,
  "unsupported": [
   {
    "src": "tests/test_rta_board.py:15:0",
@@ -13,10 +13,28 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_rta_board.py:25:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `make_view` cannot be determined uniquely from its return statements"
+   "src": "tests/test_rta_board.py:26:4",
+   "node": "Import",
+   "rule": "py-import-external",
+   "reason": "import `discord` has no Rust mapping"
+  },
+  {
+   "src": "tests/test_rta_board.py:27:4",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.game.rta.views` has unresolved symbol(s): RtaBoardView"
+  },
+  {
+   "src": "tests/test_rta_board.py:30:24",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
+   "src": "tests/test_rta_board.py:32:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "tests/test_rta_board.py:36:0",
@@ -91,18 +109,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_rta_board.py:75:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_scope` has no rule"
-  },
-  {
-   "src": "tests/test_rta_board.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_rta_board.py:78:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -121,18 +127,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_rta_board.py:85:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_make_speed` has no rule"
-  },
-  {
-   "src": "tests/test_rta_board.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_rta_board.py:88:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -143,18 +137,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_rta_board.py:93:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `load` has no rule"
-  },
-  {
-   "src": "tests/test_rta_board.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_rta_board.py:95:8",
@@ -193,6 +175,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_rta_board.py:25:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `make_view` inferred as `(__XlateNamespace, RtaBoardView)`"
+  },
+  {
+   "src": "tests/test_rta_board.py:29:10",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": ":0:0",

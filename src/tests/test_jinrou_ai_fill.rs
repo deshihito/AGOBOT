@@ -2705,11 +2705,20 @@ impl FillAndRolesTest {
     }
     pub fn test_virtual_player_is_clearly_ai(&mut self) {
         let mut vp = crate::core::game::jinrou::ai_fill::VirtualPlayer::new(-5, "ルル".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((vp.display_name).to_string()),
+            __XlatePyVal::Str(("ルル").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int((vp.id) as i128),
+            __XlatePyVal::Int((0) as i128),
+            "less",
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_fill_seats_to_seven(&mut self) {
         let mut game = make_ai_game(2, 7);

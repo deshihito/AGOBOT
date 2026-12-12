@@ -303,7 +303,7 @@ pub fn render_meme_png(
     bottom_text: String,
     font_path: Option<String>,
 ) -> Vec<u8> {
-    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/meme.py:61:4)
+    // PIL import (subset mapped)
     let mut top = __xlate_slice_str(
         &_miq_clean_text(Some(top_text)),
         None,
@@ -352,7 +352,7 @@ pub fn render_meme_png(
         let mut img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS);
     }
     let (mut W, mut H) = img.size;
-    let mut d = ImageDraw.Draw(img);
+    let mut d = todo!("UNIMPLEMENTED: PIL ImageDraw.Draw is unsupported (image type not proven)");
     let mut margin_x = std::cmp::max(10, (W * 0.04 as i64));
     let mut margin_y = std::cmp::max(8, (H * 0.03 as i64));
     let mut max_w = W - margin_x * 2;
@@ -370,7 +370,7 @@ pub fn render_meme_png(
         let mut sw = std::cmp::max(2, __floordiv(size, 9));
         for line in lines {
             if line {
-                d.text((__floordiv(W, 2), y), line);
+                todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
             }
             y += lh;
         }
@@ -413,14 +413,8 @@ impl MemeMixin {
                 .into_iter()
                 .next()
                 .unwrap_or(());
-            if {
-                let _ = (path);
-                false
-            } {
-                return {
-                    let _ = (path);
-                    None
-                };
+            if path {
+                return path;
             }
         }
         _meme_font_path()

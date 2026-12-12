@@ -4839,14 +4839,7 @@ pub async fn _deepai_output_budget(messages: Vec<Value>, max_tokens: i64, model:
         .into_iter()
         .next()
         .unwrap_or(());
-    _deepai_budget_from_catalog(
-        {
-            let _ = (entry);
-            None
-        },
-        messages,
-        max_tokens,
-    )
+    _deepai_budget_from_catalog(entry, messages, max_tokens)
 }
 
 pub async fn _deepai_chat_stream(messages: Vec<Value>, max_tokens: i64, model: Option<String>) {
@@ -6282,7 +6275,7 @@ pub fn build_rag_corpus() -> Vec<Value> {
             std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<Vec<Value>> {
                 use crate::core::general::action_registry::default_action_specs;
                 for spec in default_action_specs() {
-                    if !(spec.description) {
+                    if !(!(spec.description).is_empty()) {
                         continue;
                     }
                     chunks.push(serde_json::Value::Object(
@@ -6303,7 +6296,14 @@ pub fn build_rag_corpus() -> Vec<Value> {
                             ),
                             (
                                 ("keys").to_string(),
-                                serde_json::to_value(&((spec.label, spec.value, spec.id))).unwrap(),
+                                serde_json::to_value(
+                                    &((
+                                        serde_json::to_value(&(spec.label)).unwrap(),
+                                        serde_json::to_value(&(spec.value)).unwrap(),
+                                        serde_json::to_value(&(spec.id)).unwrap(),
+                                    )),
+                                )
+                                .unwrap(),
                             ),
                             (
                                 ("source").to_string(),

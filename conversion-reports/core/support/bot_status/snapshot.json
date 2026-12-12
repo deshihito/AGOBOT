@@ -2,9 +2,9 @@
  "source": "core/support/bot_status/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 413,
- "full": 370,
- "partial": 21,
+ "total": 412,
+ "full": 374,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/support/bot_status/snapshot.py:58:17",
@@ -89,42 +89,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `isoformat` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:188:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:191:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:191:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `items` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:192:15",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:190:33",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/bot_status/snapshot.py:190:69",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
   },
   {
    "src": "core/support/bot_status/snapshot.py:205:18",

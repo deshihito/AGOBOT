@@ -2,8 +2,8 @@
  "source": "core/vc/music/connection.py",
  "from": "python",
  "to": "rust",
- "total": 119,
- "full": 77,
+ "total": 116,
+ "full": 75,
  "partial": 14,
  "unsupported": [
   {
@@ -161,12 +161,6 @@
    "node": "Try",
    "rule": "py-try-unmodeled-exc",
    "reason": "except handler for unmodeled exception `VoiceBusy` is unsupported (inheritance hierarchy cannot be verified statically)"
-  },
-  {
-   "src": "core/vc/music/connection.py:152:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
    "src": "core/vc/music/connection.py:156:8",

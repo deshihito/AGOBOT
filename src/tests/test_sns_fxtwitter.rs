@@ -101,6 +101,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -2196,25 +2204,47 @@ impl ParseFxStatusesTest {
     }
     pub fn test_keeps_only_own_posts(&mut self) {
         let mut items = parse_fx_statuses(STATUSES_PAYLOAD, "jack");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).id).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("1001").to_string()),
+                __XlatePyVal::Str(("1004").to_string()),
+                __XlatePyVal::Str(("1005").to_string()),
+                __XlatePyVal::Str(("1006").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_fields_and_timestamp_priority(&mut self) {
         let mut items = parse_fx_statuses(STATUSES_PAYLOAD, "jack");
-        let mut first = items[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut first = __xlate_index(&items, 0 as i64);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((first.title).to_string()),
+            __XlatePyVal::Str(("first post").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((first.url).to_string()),
+            __XlatePyVal::Str(("https://x.com/jack/status/1001").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((first.author).to_string()),
+            __XlatePyVal::Str(("jack").to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             match &(sns_epoch(first.published)) {
-                Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
+                Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1794030109) as i128),
@@ -2224,12 +2254,21 @@ impl ParseFxStatusesTest {
     }
     pub fn test_created_at_fallback(&mut self) {
         let mut items = parse_fx_statuses(STATUSES_PAYLOAD, "jack");
-        let mut last = items[-1 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut last = __xlate_index(&items, -1 as i64);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((last.id).to_string()),
+            __XlatePyVal::Str(("1006").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(last.published) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("Sat Nov 07 08:41:49 +0000 2026").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_screen_name_case_insensitive(&mut self) {
@@ -2269,12 +2308,20 @@ impl ParseFxStatusesTest {
             .collect(),
         );
         let mut items = parse_fx_statuses(payload, "jack");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (items.iter().map(|i| (*i).id).collect::<Vec<_>>())
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("2001").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_200_code_raises(&mut self) {
-        let __ut_res_2 = __xlate_catch(|| {
+        let __ut_res_8 = __xlate_catch(|| {
             parse_fx_statuses(
                 serde_json::Value::Object(
                     vec![
@@ -2291,18 +2338,18 @@ impl ParseFxStatusesTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_2,
+            __ut_res_8,
             "SnsError",
             "SnsError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_3 = __xlate_catch(|| {
+        let __ut_res_9 = __xlate_catch(|| {
             parse_fx_statuses((), "jack");
         });
         let _ = __xlate_check_raises(
-            __ut_res_3,
+            __ut_res_9,
             "SnsError",
             "SnsError",
             None,
@@ -2314,13 +2361,13 @@ impl ParseFxStatusesTest {
 
 pub struct ParseFxMetricsMediaTest {
     pub __base: __XlateTestCase,
-    pub items: Option<Value>,
+    pub items: HashMap<String, SnsItem>,
 }
 impl ParseFxMetricsMediaTest {
     pub fn new() -> Self {
         let mut __this = Self {
             __base: __XlateTestCase::new(),
-            items: None,
+            items: std::collections::HashMap::new(),
         };
         __this
     }
@@ -2370,96 +2417,330 @@ impl ParseFxMetricsMediaTest {
         __errs
     }
     pub fn setUp(&mut self) {
-        self.items = Some(
-            serde_json::to_value(
-                &(parse_fx_statuses(MEDIA_PAYLOAD, "jack")
-                    .into_iter()
-                    .map(|i| (i.id, i))
-                    .collect::<std::collections::HashMap<_, _>>()),
-            )
-            .unwrap(),
-        );
+        self.items = parse_fx_statuses(MEDIA_PAYLOAD, "jack")
+            .iter()
+            .map(|i| ((*i).id, *i))
+            .collect::<std::collections::HashMap<_, _>>();
     }
     pub fn test_metrics_parsed(&mut self) {
-        let mut item = self.items["3001"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3001")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3001")))
+            .clone();
+        __xlate_assert_eq(
+            match &(item.views) {
+                Some(__pyv_11) => __XlatePyVal::Int((*(__pyv_11)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((131668) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(item.likes) {
+                Some(__pyv_13) => __XlatePyVal::Int((*(__pyv_13)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((333) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(item.reposts) {
+                Some(__pyv_15) => __XlatePyVal::Int((*(__pyv_15)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((32) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_photo_media_parsed(&mut self) {
-        let mut item = self.items["3001"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3001")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3001")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (item
+                    .media
+                    .iter()
+                    .map(|m| ((*m).kind, (*m).url))
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_18| {
+                    let __pyt_19 = (__pyv_18);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_19.1).to_string()),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("photo").to_string()),
+                    __XlatePyVal::Str(
+                        (FX_PHOTO1
+                            .iter()
+                            .find(|(__k, _)| *__k == "url")
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                        .to_string(),
+                    ),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("photo").to_string()),
+                    __XlatePyVal::Str(
+                        (FX_PHOTO2
+                            .iter()
+                            .find(|(__k, _)| *__k == "url")
+                            .map(|(_, __v)| *__v)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                        .to_string(),
+                    ),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_video_media_uses_playable_url_and_thumbnail(&mut self) {
-        let mut item = self.items["3002"];
+        let mut item = self
+            .items
+            .get("3002")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3002")))
+            .clone();
         __xlate_assert_eq(
             __XlatePyVal::Int(((item.media).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        let mut media = item.media[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut media = __xlate_index(&item.media, 0 as i64);
+        __xlate_assert_eq(
+            __XlatePyVal::Str((media.kind).to_string()),
+            __XlatePyVal::Str(("video").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((media.url).to_string()),
+            __XlatePyVal::Str(
+                (FX_VIDEO
+                    .iter()
+                    .find(|(__k, _)| *__k == "url")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(media.thumbnail) {
+                Some(__pyv_21) => __XlatePyVal::Str((__pyv_21).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(
+                (FX_VIDEO
+                    .iter()
+                    .find(|(__k, _)| *__k == "thumbnail_url")
+                    .map(|(_, __v)| *__v)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("{:?}", "thumbnail_url"))
+                    }))
+                .to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_gif_media_becomes_video(&mut self) {
-        let mut item = self.items["3003"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3003")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3003")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (item
+                    .media
+                    .iter()
+                    .map(|m| ((*m).kind, (*m).url))
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_24| {
+                    let __pyt_25 = (__pyv_24);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_25.1).to_string()),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("video").to_string()),
+                __XlatePyVal::Str(
+                    (FX_GIF
+                        .iter()
+                        .find(|(__k, _)| *__k == "url")
+                        .map(|(_, __v)| *__v)
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "url"))))
+                    .to_string(),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_quoted_media_not_included(&mut self) {
-        let mut item = self.items["3004"];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3004")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3004")))
+            .clone();
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (item.media)
+                    .iter()
+                    .map(|__pyv_27| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_27)), "SnsMedia".to_string())
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Tuple(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(item.views) {
+                Some(__pyv_29) => __XlatePyVal::Int((*(__pyv_29)) as i128),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_missing_metrics_and_media(&mut self) {
-        let mut item = self.items["3005"];
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3005")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3005")))
+            .clone();
+        {
+            let __v = match &(item.views) {
+                Some(__pyv_31) => __XlatePyVal::Int((*(__pyv_31)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(item.likes) {
+                Some(__pyv_33) => __XlatePyVal::Int((*(__pyv_33)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(item.reposts) {
+                Some(__pyv_35) => __XlatePyVal::Int((*(__pyv_35)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (item.media)
+                    .iter()
+                    .map(|__pyv_37| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_37)), "SnsMedia".to_string())
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Tuple(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_metric_and_media_types_ignored(&mut self) {
-        let mut item = self.items["3006"];
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut item = self
+            .items
+            .get("3006")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "3006")))
+            .clone();
+        {
+            let __v = match &(item.views) {
+                Some(__pyv_39) => __XlatePyVal::Int((*(__pyv_39)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(item.likes) {
+                Some(__pyv_41) => __XlatePyVal::Int((*(__pyv_41)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(item.reposts) {
+                Some(__pyv_43) => __XlatePyVal::Int((*(__pyv_43)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (item.media)
+                    .iter()
+                    .map(|__pyv_45| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_45)), "SnsMedia".to_string())
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Tuple(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2526,7 +2807,7 @@ impl SnsMetricsTextTest {
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
-                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                Some(__pyv_47) => __XlatePyVal::Str((__pyv_47).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("-# 👁 131,668 · ❤️ 333 · 🔁 32").to_string()),
@@ -2550,7 +2831,7 @@ impl SnsMetricsTextTest {
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
-                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                Some(__pyv_49) => __XlatePyVal::Str((__pyv_49).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("-# 👁 5 · ❤️ 0 · 🔁 0").to_string()),
@@ -2574,7 +2855,7 @@ impl SnsMetricsTextTest {
         );
         __xlate_assert_eq(
             match &(sns_metrics_text(item)) {
-                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                Some(__pyv_51) => __XlatePyVal::Str((__pyv_51).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("-# 👁 12").to_string()),
@@ -2597,7 +2878,7 @@ impl SnsMetricsTextTest {
                 { None },
                 (),
             ))) {
-                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                Some(__pyv_53) => __XlatePyVal::Str((__pyv_53).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2625,7 +2906,7 @@ impl SnsMetricsTextTest {
         );
         {
             let __v = match &(sns_metrics_text(item)) {
-                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                Some(__pyv_55) => __XlatePyVal::Str((__pyv_55).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2753,7 +3034,7 @@ impl XNotifyMessageTest {
             __XlatePyVal::List(
                 (self._gallery_urls(view))
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .map(|__pyv_57| __XlatePyVal::Str((__pyv_57).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -2830,7 +3111,7 @@ impl XNotifyMessageTest {
             __XlatePyVal::List(
                 (self._gallery_urls(view))
                     .iter()
-                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .map(|__pyv_59| __XlatePyVal::Str((__pyv_59).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(
@@ -2864,7 +3145,7 @@ impl XNotifyMessageTest {
             __XlatePyVal::List(
                 (self._gallery_urls(view))
                     .iter()
-                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .map(|__pyv_61| __XlatePyVal::Str((__pyv_61).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2927,11 +3208,17 @@ impl ParseFxProfileTest {
     }
     pub fn test_profile(&mut self) {
         let (mut uid, mut name) = parse_fx_profile(PROFILE_PAYLOAD, "jack");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((uid).to_string()),
+            __XlatePyVal::Str(("12").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((name).to_string()),
+            __XlatePyVal::Str(("jack dorsey").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_protected_raises(&mut self) {
@@ -2958,11 +3245,11 @@ impl ParseFxProfileTest {
             .into_iter()
             .collect(),
         );
-        let __ut_res_20 = __xlate_catch(|| {
+        let __ut_res_62 = __xlate_catch(|| {
             parse_fx_profile(payload, "jack");
         });
         let _ = __xlate_check_raises(
-            __ut_res_20,
+            __ut_res_62,
             "SnsError",
             "SnsError",
             None,
@@ -2971,7 +3258,7 @@ impl ParseFxProfileTest {
         );
     }
     pub fn test_not_found_raises(&mut self) {
-        let __ut_res_21 = __xlate_catch(|| {
+        let __ut_res_63 = __xlate_catch(|| {
             parse_fx_profile(
                 serde_json::Value::Object(
                     vec![
@@ -2988,14 +3275,14 @@ impl ParseFxProfileTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_21,
+            __ut_res_63,
             "SnsError",
             "SnsError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_22 = __xlate_catch(|| {
+        let __ut_res_64 = __xlate_catch(|| {
             parse_fx_profile(
                 serde_json::Value::Object(
                     vec![
@@ -3009,7 +3296,7 @@ impl ParseFxProfileTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_22,
+            __ut_res_64,
             "SnsError",
             "SnsError",
             None,
@@ -3232,12 +3519,12 @@ impl FxFetcherTest {
     pub async fn test_lookup_unknown_user_raises(&mut self) {
         let mut fetcher =
             SnsFetcher::new(_FakeSession::new(serde_json::to_value(&(vec![])).unwrap()));
-        let __ut_res_23 = __xlate_catch_future(async {
+        let __ut_res_65 = __xlate_catch_future(async {
             (fetcher.lookup("x".to_string(), "@nope_nope".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_23,
+            __ut_res_65,
             "SnsError",
             "SnsError",
             None,
@@ -3276,7 +3563,7 @@ impl FxFetcherTest {
         .await;
         {
             let __v = match &(uid) {
-                Some(__pyv_25) => __XlatePyVal::Str((__pyv_25).to_string()),
+                Some(__pyv_67) => __XlatePyVal::Str((__pyv_67).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -3291,7 +3578,7 @@ impl FxFetcherTest {
             __XlatePyVal::List(
                 (items.iter().map(|i| (*i).id).collect::<Vec<_>>())
                     .iter()
-                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
+                    .map(|__pyv_69| __XlatePyVal::Str((__pyv_69).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![
@@ -3328,12 +3615,12 @@ impl FxFetcherTest {
             )
             .unwrap(),
         ));
-        let __ut_res_28 = __xlate_catch_future(async {
+        let __ut_res_70 = __xlate_catch_future(async {
             (fetcher.x_fx_posts("jack".to_string())).await;
         })
         .await;
         let ctx = __xlate_check_raises(
-            __ut_res_28,
+            __ut_res_70,
             "SnsError",
             "SnsError",
             None,
@@ -3371,12 +3658,12 @@ impl FxFetcherTest {
             )
             .unwrap(),
         ));
-        let __ut_res_29 = __xlate_catch_future(async {
+        let __ut_res_71 = __xlate_catch_future(async {
             (fetcher.x_fx_lookup_user("jack".to_string())).await;
         })
         .await;
         let _ = __xlate_check_raises(
-            __ut_res_29,
+            __ut_res_71,
             "SnsError",
             "SnsError",
             None,
@@ -3433,9 +3720,9 @@ impl FxBaseTest {
         };
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_31: Option<()> = None;
-            let mut __try_pend_32: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_30 =
+            let mut __try_ret_73: Option<()> = None;
+            let mut __try_pend_74: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_72 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     __xlate_assert_eq(
                         __XlatePyVal::Str((_sns_fx_base()).to_string()),
@@ -3452,15 +3739,15 @@ impl FxBaseTest {
                     );
                     None
                 }));
-            match __try_res_30 {
+            match __try_res_72 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_31 = __r;
+                        __try_ret_73 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_32 = Some(__payload);
+                    __try_pend_74 = Some(__payload);
                 }
             }
             if old.is_none() {
@@ -3477,10 +3764,10 @@ impl FxBaseTest {
             } else {
                 std::env::set_var(&"FXTWITTER_API_BASE", &old);
             }
-            if let Some(__p) = __try_pend_32 {
+            if let Some(__p) = __try_pend_74 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_31 {
+            if let Some(__v) = __try_ret_73 {
                 return;
             }
         }

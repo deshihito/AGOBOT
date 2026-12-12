@@ -2119,17 +2119,42 @@ impl HelpFooterTest {
     }
     pub fn test_category_pages_have_no_book_legend_footer(&mut self) {
         let mut pages = category_pages(_catalog(), "general");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::List(
+                (pages)
+                    .iter()
+                    .map(|__pyv_1| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_1)), "Embed".to_string())
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for embed in pages {
             todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
-            todo!(
-                "UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison"
+            __xlate_assert_in(
+                __XlatePyVal::Str(("<:book:").to_string()),
+                match &(embed.description) {
+                    Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    None => __XlatePyVal::Null,
+                },
+                self.__base.long_message,
+                None,
             );
         }
     }
     pub fn test_overview_explains_book_icon(&mut self) {
         let mut embed = overview_embed(_catalog());
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((BOOK_LEGEND).to_string()),
+            match &(embed.description) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

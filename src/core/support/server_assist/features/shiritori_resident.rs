@@ -2830,7 +2830,7 @@ pub fn apply_word(state: &Value, word: &Value, user_id: &Value) -> (String, Stri
         .cloned()
         .collect::<std::collections::HashSet<_>>(),
     );
-    if result == "ok" {
+    if result.as_str() == "ok" {
         state["last_word"] = serde_json::to_value(&(text)).unwrap();
         (state)
             .get("used")

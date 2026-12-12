@@ -2642,25 +2642,157 @@ impl DiceParsingTest {
         __errs
     }
     pub fn test_parses_count_and_alias(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("1d100")) {
+                Some(__pyv_3) => {
+                    let __pyt_4 = (__pyv_3);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_4.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_4.1).to_string()),
+                        match (&__pyt_4.2) {
+                            Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_4.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Int((100) as i128),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("3d8")) {
+                Some(__pyv_9) => {
+                    let __pyt_10 = (__pyv_9);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_10.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_10.1).to_string()),
+                        match (&__pyt_10.2) {
+                            Some(__pyv_11) => __XlatePyVal::Int((*(__pyv_11)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_10.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Int((8) as i128),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("4id7")) {
+                Some(__pyv_15) => {
+                    let __pyt_16 = (__pyv_15);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_16.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_16.1).to_string()),
+                        match (&__pyt_16.2) {
+                            Some(__pyv_17) => __XlatePyVal::Int((*(__pyv_17)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_16.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Str(("id").to_string()),
+                __XlatePyVal::Int((7) as i128),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("1d8 int8")) {
+                Some(__pyv_21) => {
+                    let __pyt_22 = (__pyv_21);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_22.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_22.1).to_string()),
+                        match (&__pyt_22.2) {
+                            Some(__pyv_23) => __XlatePyVal::Int((*(__pyv_23)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_22.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Int((8) as i128),
+                __XlatePyVal::Bool((true)),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_parses_any(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("1dany")) {
+                Some(__pyv_27) => {
+                    let __pyt_28 = (__pyv_27);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_28.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_28.1).to_string()),
+                        match (&__pyt_28.2) {
+                            Some(__pyv_29) => __XlatePyVal::Int((*(__pyv_29)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_28.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Null,
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("4idany int8")) {
+                Some(__pyv_33) => {
+                    let __pyt_34 = (__pyv_33);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_34.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_34.1).to_string()),
+                        match (&__pyt_34.2) {
+                            Some(__pyv_35) => __XlatePyVal::Int((*(__pyv_35)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_34.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((4) as i128),
+                __XlatePyVal::Str(("id").to_string()),
+                __XlatePyVal::Null,
+                __XlatePyVal::Bool((true)),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_matching_messages_are_ignored(&mut self) {
@@ -2683,15 +2815,82 @@ impl DiceParsingTest {
             ]
             .into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(parse_dice_message(content)) {
+                    Some(__pyv_39) => {
+                        let __pyt_40 = (__pyv_39);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Int((*(&__pyt_40.0)) as i128),
+                            __XlatePyVal::Str((&__pyt_40.1).to_string()),
+                            match (&__pyt_40.2) {
+                                Some(__pyv_41) => __XlatePyVal::Int((*(__pyv_41)) as i128),
+                                None => __XlatePyVal::Null,
+                            },
+                            __XlatePyVal::Bool(*(&__pyt_40.3)),
+                        ])
+                    }
+                    None => __XlatePyVal::Null,
+                };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        None,
+                    );
+                }
+            };
         }
     }
     pub fn test_invalid_limits_are_marked(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("0d6")) {
+                Some(__pyv_45) => {
+                    let __pyt_46 = (__pyv_45);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_46.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_46.1).to_string()),
+                        match (&__pyt_46.2) {
+                            Some(__pyv_47) => __XlatePyVal::Int((*(__pyv_47)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_46.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((0) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Int((-1) as i128),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(parse_dice_message("1d0")) {
+                Some(__pyv_51) => {
+                    let __pyt_52 = (__pyv_51);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_52.0)) as i128),
+                        __XlatePyVal::Str((&__pyt_52.1).to_string()),
+                        match (&__pyt_52.2) {
+                            Some(__pyv_53) => __XlatePyVal::Int((*(__pyv_53)) as i128),
+                            None => __XlatePyVal::Null,
+                        },
+                        __XlatePyVal::Bool(*(&__pyt_52.3)),
+                    ])
+                }
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Str(("d").to_string()),
+                __XlatePyVal::Int((-1) as i128),
+                __XlatePyVal::Bool((false)),
+            ]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2707,8 +2906,8 @@ impl DiceParsingTest {
             __xlate_assert_true(
                 __XlatePyVal::Bool(
                     ({
-                        let __cmp_0 = result;
-                        (1 <= __cmp_0) && (__cmp_0 <= 6)
+                        let __cmp_60 = result;
+                        (1 <= __cmp_60) && (__cmp_60 <= 6)
                     }),
                 ),
                 self.__base.long_message,
@@ -2866,8 +3065,8 @@ impl DiceCogTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_1 = value;
-                    (1 <= __cmp_1) && (__cmp_1 <= 6)
+                    let __cmp_61 = value;
+                    (1 <= __cmp_61) && (__cmp_61 <= 6)
                 }),
             ),
             self.__base.long_message,
@@ -2888,8 +3087,8 @@ impl DiceCogTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_2 = value;
-                    (3 <= __cmp_2) && (__cmp_2 <= 24)
+                    let __cmp_62 = value;
+                    (3 <= __cmp_62) && (__cmp_62 <= 24)
                 }),
             ),
             self.__base.long_message,
@@ -2924,8 +3123,8 @@ impl DiceCogTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_3 = sides;
-                    (3 <= __cmp_3) && (__cmp_3 <= MAX_SIDES)
+                    let __cmp_63 = sides;
+                    (3 <= __cmp_63) && (__cmp_63 <= MAX_SIDES)
                 }),
             ),
             self.__base.long_message,
@@ -2934,8 +3133,8 @@ impl DiceCogTest {
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_4 = value;
-                    (3 <= __cmp_4) && (__cmp_4 <= sides * 3)
+                    let __cmp_64 = value;
+                    (3 <= __cmp_64) && (__cmp_64 <= sides * 3)
                 }),
             ),
             self.__base.long_message,

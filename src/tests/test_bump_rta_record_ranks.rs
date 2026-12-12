@@ -4714,14 +4714,23 @@ impl RankLineTest {
         __errs
     }
     pub fn test_rank_line(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_rank_line("最速", 3, 15)).to_string()),
+            __XlatePyVal::Str(("最速: サーバー内 **3位** / 全サーバー **15位**").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_rank_line("最速", (), 15)).to_string()),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((_rank_line("最速", 3, ())).to_string()),
+            __XlatePyVal::Str(("").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

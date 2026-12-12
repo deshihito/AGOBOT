@@ -2,8 +2,8 @@
  "source": "core/support/public_ranking/snapshot.py",
  "from": "python",
  "to": "rust",
- "total": 710,
- "full": 644,
+ "total": 711,
+ "full": 646,
  "partial": 30,
  "unsupported": [
   {
@@ -203,12 +203,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/public_ranking/snapshot.py:346:18",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `resolve_display_names` (no rule; not defined in this module)"
   },
   {
    "src": "core/support/public_ranking/snapshot.py:353:0",

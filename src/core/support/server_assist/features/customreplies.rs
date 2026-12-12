@@ -3964,7 +3964,7 @@ pub fn match_reply(replies: Vec<Value>, content: String) -> Option<Value> {
         .next()
         .unwrap_or(());
     if exact.is_some() {
-        return Some(exact);
+        return exact;
     }
     let mut contains = replies
         .iter()

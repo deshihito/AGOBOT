@@ -1,5 +1,7 @@
 //! 究極の二択（core/game/twochoice/twochoice.py）のテスト。お題バンクと集計。
 
+use std::collections::HashMap;
+
 use std::collections::HashSet;
 
 fn __truthy(v: &serde_json::Value) -> bool {
@@ -2691,26 +2693,98 @@ impl TallyTest {
         __errs
     }
     pub fn test_tally(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_1 = (tally(HashMap::from([
+                    (1, ("A").to_string()),
+                    (2, ("A").to_string()),
+                    (3, ("B").to_string()),
+                ])));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((*(&__pyt_1.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_1.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((2) as i128),
+                __XlatePyVal::Int((1) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_3 = (tally(serde_json::Value::Object(vec![].into_iter().collect())));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((*(&__pyt_3.0)) as i128),
+                    __XlatePyVal::Int((*(&__pyt_3.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((0) as i128),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_minority(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(minority_side(HashMap::from([
+                (1, ("A").to_string()),
+                (2, ("A").to_string()),
+                (3, ("B").to_string()),
+            ]))) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("B").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(minority_side(HashMap::from([
+                (1, ("A").to_string()),
+                (2, ("B").to_string()),
+                (3, ("B").to_string()),
+            ]))) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("A").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(minority_side(HashMap::from([
+                (1, ("A").to_string()),
+                (2, ("B").to_string()),
+            ]))) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v =
+                match &(minority_side(serde_json::Value::Object(vec![].into_iter().collect()))) {
+                    Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                    None => __XlatePyVal::Null,
+                };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

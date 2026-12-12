@@ -2667,26 +2667,49 @@ impl EvaluateTest {
         __errs
     }
     pub fn test_empty(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_2 = (evaluate(vec![]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((*(&__pyt_2.0)) as i128),
+                    __XlatePyVal::List(
+                        (&__pyt_2.1)
+                            .iter()
+                            .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                            .collect(),
+                    ),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((0) as i128),
+                __XlatePyVal::List(vec![]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_three_lights_without_rain(&mut self) {
         let (mut points, mut yaku) =
             evaluate(vec![by_tag("crane"), by_tag("curtain"), by_tag("moon")]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"三光")))),
+            __XlatePyVal::Bool((yaku.iter().any(|y| *y.contains("三光")))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_three_lights_with_rain_is_no_yaku(&mut self) {
         let (mut points, _) = evaluate(vec![by_tag("crane"), by_tag("curtain"), by_tag("rain")]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_four_and_five_lights(&mut self) {
@@ -2701,8 +2724,11 @@ impl EvaluateTest {
         }
         .map(|t| by_tag(t))
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(four)).0) as i128),
+            __XlatePyVal::Int((8) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut four_rain = {
             let __t = ((
@@ -2715,8 +2741,11 @@ impl EvaluateTest {
         }
         .map(|t| by_tag(t))
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(four_rain)).0) as i128),
+            __XlatePyVal::Int((7) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut five = {
             let __t = ((
@@ -2737,8 +2766,11 @@ impl EvaluateTest {
         }
         .map(|t| by_tag(t))
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(five)).0) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_inoshikacho_and_extra_tane(&mut self) {
@@ -2752,8 +2784,11 @@ impl EvaluateTest {
         }
         .map(|t| by_tag(t))
         .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(base)).0) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut extra = base
             + vec![if !base.contains(&by_kind("tane", 0)[0 as usize]) {
@@ -2765,8 +2800,11 @@ impl EvaluateTest {
             .into_iter()
             .filter(|c| CARDS[c]["kind"] == "tane")
             .count() as i64;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(extra)).0) as i128),
+            __XlatePyVal::Int((5 + tane_count - 3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_akatan_aotan(&mut self) {
@@ -2789,11 +2827,14 @@ impl EvaluateTest {
             None,
         );
         let (mut points, mut yaku) = evaluate(red);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"赤短")))),
+            __XlatePyVal::Bool((yaku.iter().any(|y| *y.contains("赤短")))),
             self.__base.long_message,
             None,
         );
@@ -2816,49 +2857,67 @@ impl EvaluateTest {
             None,
         );
         let (mut points, mut yaku) = evaluate(blue);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"青短")))),
+            __XlatePyVal::Bool((yaku.iter().any(|y| *y.contains("青短")))),
             self.__base.long_message,
             None,
         );
     }
     pub fn test_count_yaku(&mut self) {
         let mut plain5 = vec![13, 17, 21, 25, 33];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(((evaluate(plain5)).0) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                ((evaluate(
+                    (plain5)
+                        .iter()
+                        .cloned()
+                        .chain((vec![42]).iter().cloned())
+                        .collect::<Vec<_>>(),
+                ))
+                .0) as i128,
+            ),
+            __XlatePyVal::Int((6) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_eq(__XlatePyVal::Int((((evaluate(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).0)) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((evaluate(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).0)) as i128), __XlatePyVal::Int(((5)) as i128), self.__base.long_message, None);
+        __xlate_assert_eq(__XlatePyVal::Int((((evaluate(todo!("UNIMPLEMENTED: slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"))).0)) as i128), __XlatePyVal::Int(((7)) as i128), self.__base.long_message, None);
     }
     pub fn test_tsukimi_hanami(&mut self) {
         let (mut points, mut yaku) = evaluate(vec![by_tag("moon"), by_tag("sake")]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"月見")))),
+            __XlatePyVal::Bool((yaku.iter().any(|y| *y.contains("月見")))),
             self.__base.long_message,
             None,
         );
         let (mut points, mut yaku) = evaluate(vec![by_tag("curtain"), by_tag("sake")]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
-            __XlatePyVal::Bool((yaku.into_iter().any(|y| *y.contains(&"花見")))),
+            __XlatePyVal::Bool((yaku.iter().any(|y| *y.contains("花見")))),
             self.__base.long_message,
             None,
         );
@@ -2878,8 +2937,11 @@ impl EvaluateTest {
             })
             .collect::<Vec<_>>();
         let (mut points, mut yaku) = evaluate(cards);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((points) as i128),
+            __XlatePyVal::Int((5 + 5 + 5) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((yaku).len() as i64) as i128),
@@ -3029,11 +3091,11 @@ impl MatchFlowTest {
             .into_iter()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        let __ut_res_0 = __xlate_catch(|| {
+        let __ut_res_4 = __xlate_catch(|| {
             r#match.play_hand(r#match.current, not_in_hand);
         });
         let _ = __xlate_check_raises(
-            __ut_res_0,
+            __ut_res_4,
             "ValueError",
             "ValueError",
             None,
@@ -3041,7 +3103,7 @@ impl MatchFlowTest {
             None,
         );
         let mut other = if r#match.current == 1 { 2 } else { 1 };
-        let __ut_res_1 = __xlate_catch(|| {
+        let __ut_res_5 = __xlate_catch(|| {
             r#match.play_hand(
                 other,
                 ((r#match.hands)
@@ -3058,7 +3120,7 @@ impl MatchFlowTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_1,
+            __ut_res_5,
             "ValueError",
             "ValueError",
             None,

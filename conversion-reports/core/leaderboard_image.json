@@ -2,16 +2,10 @@
  "source": "core/leaderboard_image.py",
  "from": "python",
  "to": "rust",
- "total": 220,
- "full": 187,
- "partial": 4,
+ "total": 341,
+ "full": 303,
+ "partial": 5,
  "unsupported": [
-  {
-   "src": "core/leaderboard_image.py:22:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/leaderboard_image.py:24:0",
    "node": "Import",
@@ -34,61 +28,31 @@
    "src": "core/leaderboard_image.py:81:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_text_w` has unannotated parameter(s): draw, font"
-  },
-  {
-   "src": "core/leaderboard_image.py:89:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/leaderboard_image.py:89:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "reason": "function `_text_w` has unannotated parameter(s): font"
   },
   {
    "src": "core/leaderboard_image.py:90:11",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/leaderboard_image.py:90:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/leaderboard_image.py:91:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/leaderboard_image.py:93:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/leaderboard_image.py:93:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/leaderboard_image.py:93:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/leaderboard_image.py:95:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getextrema` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.getextrema is unsupported (no proven rule)"
   },
   {
    "src": "core/leaderboard_image.py:98:0",
@@ -100,25 +64,73 @@
    "src": "core/leaderboard_image.py:111:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `fit_text` has unannotated parameter(s): draw, font"
+   "reason": "function `fit_text` has unannotated parameter(s): font"
   },
   {
-   "src": "core/leaderboard_image.py:131:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function placeholder_avatar: return type annotation has no Rust equivalent in v1"
+   "src": "core/leaderboard_image.py:135:10",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (color shape not proven)"
   },
   {
-   "src": "core/leaderboard_image.py:146:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function circle_avatar: return type annotation has no Rust equivalent in v1"
+   "src": "core/leaderboard_image.py:139:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:140:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:151:18",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:151:18",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `convert` has no rule"
+  },
+  {
+   "src": "core/leaderboard_image.py:152:12",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `thumbnail` has no rule"
+  },
+  {
+   "src": "core/leaderboard_image.py:155:22",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `resize` has no rule"
+  },
+  {
+   "src": "core/leaderboard_image.py:158:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:166:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:168:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/leaderboard_image.py:172:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `draw_bar` has unannotated parameter(s): draw, color"
+   "reason": "function `draw_bar` has unannotated parameter(s): color"
   },
   {
    "src": "core/leaderboard_image.py:181:0",
@@ -136,13 +148,25 @@
    "src": "core/leaderboard_image.py:190:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_card_rect` has unannotated parameter(s): draw, box, fill, border"
+   "reason": "function `_card_rect` has unannotated parameter(s): box, fill, border"
   },
   {
-   "src": "core/leaderboard_image.py:200:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_medal` has unannotated parameter(s): draw"
+   "src": "core/leaderboard_image.py:204:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:207:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/leaderboard_image.py:208:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/leaderboard_image.py:216:0",
@@ -205,6 +229,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `dataclasses` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/leaderboard_image.py:22:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   }
  ],
  "llm_filled": 0,

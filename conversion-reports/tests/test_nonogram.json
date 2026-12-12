@@ -2,8 +2,8 @@
  "source": "tests/test_nonogram.py",
  "from": "python",
  "to": "rust",
- "total": 198,
- "full": 180,
+ "total": 217,
+ "full": 199,
  "partial": 6,
  "unsupported": [
   {
@@ -13,28 +13,28 @@
    "reason": "project import `core.game.nonogram.nonogram` has unresolved symbol(s): clues_for"
   },
   {
-   "src": "tests/test_nonogram.py:11:8",
+   "src": "tests/test_nonogram.py:11:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `clues_for` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nonogram.py:12:8",
+   "src": "tests/test_nonogram.py:12:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `clues_for` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nonogram.py:13:8",
+   "src": "tests/test_nonogram.py:13:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `clues_for` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nonogram.py:14:8",
+   "src": "tests/test_nonogram.py:14:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `clues_for` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nonogram.py:26:20",

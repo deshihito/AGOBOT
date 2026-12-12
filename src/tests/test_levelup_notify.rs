@@ -4278,8 +4278,20 @@ impl GetLevelupSettingsTests {
     }
     pub fn test_unset_defaults_to_enabled_without_channel(&mut self) {
         let mut cfg = get_levelup_settings(FakeStore::new(serde_json::Value::Null), GUILD_ID);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cfg)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_stored_values_are_used(&mut self) {
@@ -4300,8 +4312,20 @@ impl GetLevelupSettingsTests {
             )),
             GUILD_ID,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cfg)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Int((555) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_types_fall_back_to_defaults(&mut self) {
@@ -4322,8 +4346,20 @@ impl GetLevelupSettingsTests {
             )),
             GUILD_ID,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cfg)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         cfg = get_levelup_settings(
             store_with(serde_json::Value::Object(
@@ -4336,14 +4372,38 @@ impl GetLevelupSettingsTests {
             )),
             GUILD_ID,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((cfg)
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_non_dict_section_falls_back_to_defaults(&mut self) {
         let mut cfg = get_levelup_settings(store_with(vec!["broken".to_string()]), GUILD_ID);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(cfg)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("enabled").to_string()),
+                    __XlatePyVal::Bool((true)),
+                ),
+                (
+                    __XlatePyVal::Str(("channel_id").to_string()),
+                    __XlatePyVal::Null,
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4935,8 +4995,16 @@ impl LevelUpPanelTests {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((get_levelup_settings(store, GUILD_ID))
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((555) as i128),
+            self.__base.long_message,
+            None,
         );
         panel.refresh.assert_awaited_once();
     }
@@ -4947,8 +5015,16 @@ impl LevelUpPanelTests {
         // UNIMPLEMENTED: assignment to discord UI ._values attribute is unsupported (tests/test_levelup_notify.py:251:8)
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:253:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((get_levelup_settings(store, GUILD_ID))
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((777) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_toggle_button_switches_enabled(&mut self) {
@@ -4966,8 +5042,15 @@ impl LevelUpPanelTests {
         );
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:263:8)
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((get_levelup_settings(store, GUILD_ID))
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         let mut panel2 = self._panel(store, ());
         let mut button2 = LevelUpToggleButton(panel2);
@@ -4981,7 +5064,16 @@ impl LevelUpPanelTests {
             None,
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:270:8)
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((get_levelup_settings(store, GUILD_ID))
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_reset_button_clears_channel(&mut self) {
         let mut store = store_with(serde_json::Value::Object(
@@ -5001,9 +5093,21 @@ impl LevelUpPanelTests {
         );
         let mut interaction = fake_panel_interaction();
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_levelup_notify.py:280:8)
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((get_levelup_settings(store, GUILD_ID))
+                    .get("channel_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "channel_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub async fn test_reset_button_disabled_without_channel(&mut self) {
         let mut panel = self._panel(FakeStore::new(serde_json::Value::Null), ());

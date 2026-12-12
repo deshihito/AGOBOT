@@ -2697,10 +2697,23 @@ impl GaugeGameTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.turn_team).to_string()),
+            __XlatePyVal::Str(("A").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Int((g.psychic) as i128),
+            __xlate_py_from_json(
+                &((g.teams)
+                    .get("A")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "A")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({

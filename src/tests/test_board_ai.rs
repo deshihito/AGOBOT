@@ -2130,7 +2130,7 @@ impl BoardAiTest {
     }
     pub fn test_shogi_difficulties_return_executable_moves(&mut self) {
         for difficulty in 1..11 {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, dest, drop_type, source, promote, move) escape into enclosing scope (tests/test_board_ai.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (game, promote, drop_type, move, dest, source) escape into enclosing scope (tests/test_board_ai.py:28:12)
         }
     }
     pub fn test_shogi_promoted_piece_images_are_not_transparent_placeholders(&mut self) {
@@ -2314,8 +2314,50 @@ impl BoardAiTest {
         game.board[0 as usize][0 as usize] = Piece::new(PieceType.KING, Color.GOTE, false);
         game.board[3 as usize][3 as usize] = Piece::new(PieceType.PAWN, Color.SENTE, false);
         let mut candidates = _shogi_candidates(game);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((3) as i128),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((3) as i128),
+                ]),
+                __XlatePyVal::Bool((false)),
+                __XlatePyVal::Null,
+            ]),
+            __XlatePyVal::List(
+                (candidates)
+                    .iter()
+                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((3) as i128),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((3) as i128),
+                ]),
+                __XlatePyVal::Bool((true)),
+                __XlatePyVal::Null,
+            ]),
+            __XlatePyVal::List(
+                (candidates)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for (source, dest, promote, drop_type) in candidates {
             // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (trial) escape into enclosing scope (tests/test_board_ai.py:101:12)
         }
@@ -2455,7 +2497,7 @@ impl ShogiMoveFlowTest {
         let mut cog = Shogi(());
         cog._update_board_msg = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
-        session.phase = "playing";
+        session.phase = "playing".to_string();
         let mut source = session.game.get_selectable_pieces()[0 as usize];
         let mut destination = session.game._generate_moves(todo!(
             "UNIMPLEMENTED: starred unpacking expression is unsupported"
@@ -2494,7 +2536,11 @@ impl ShogiMoveFlowTest {
         ]);
         (cog.handle_select(interaction, session, dict(labels), "A", 0)).await;
         (cog.handle_select(interaction, session, dict(labels), "B", 0)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2531,8 +2577,11 @@ impl ShogiMoveFlowTest {
             0,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_dest").to_string()),
+            self.__base.long_message,
+            None,
         );
         (cog.handle_select(
             interaction,
@@ -2555,18 +2604,27 @@ impl ShogiMoveFlowTest {
             0,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_promote").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
         (cog.handle_promote_choice(interaction, session, true)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2578,18 +2636,30 @@ impl ShogiMoveFlowTest {
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = self.make_interaction(channel);
         (cog.handle_coordinate_input(interaction, session, "44")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_dest").to_string()),
+            self.__base.long_message,
+            None,
         );
         (cog.handle_coordinate_input(interaction, session, "43")).await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_promote").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
         );
         (cog.handle_promote_choice(interaction, session, false)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
         );
@@ -2601,7 +2671,7 @@ impl ShogiMoveFlowTest {
         let mut cog = Shogi(());
         cog._update_board_msg = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
-        session.phase = "playing";
+        session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = (0..9)
             .collect::<Vec<i64>>()
@@ -2642,8 +2712,11 @@ impl ShogiMoveFlowTest {
             0,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_dest").to_string()),
+            self.__base.long_message,
+            None,
         );
         interaction.get_attr("followup").reset_mock();
         (cog.handle_select(
@@ -2667,11 +2740,16 @@ impl ShogiMoveFlowTest {
             0,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_dest").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2902,7 +2980,7 @@ impl ShogiPageTurnTest {
         let mut cog = Shogi(());
         cog._update_board_msg = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut session = ShogiSession::new(1, 1, 1, "cpu", 5);
-        session.phase = "playing";
+        session.phase = "playing".to_string();
         let mut game = session.game;
         game.board = (0..9)
             .collect::<Vec<i64>>()
@@ -2919,7 +2997,7 @@ impl ShogiPageTurnTest {
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:281:8)
         // UNIMPLEMENTED: assignment target is unsupported (tests/test_board_ai.py:282:8)
         game.turn = Color.SENTE;
-        session.state = "select_drop_dest";
+        session.state = "select_drop_dest".to_string();
         session.selected_drop = PieceType.ROOK;
         let mut drops = game.get_drop_squares(PieceType.ROOK);
         let mut labels = make_labels(drops);
@@ -2936,11 +3014,16 @@ impl ShogiPageTurnTest {
         let mut channel = __XlateNamespace::new(vec![]);
         let mut interaction = __XlateNamespace::new(vec![("response".to_string(), serde_json::to_value(&(Response())).unwrap()), ("message".to_string(), serde_json::to_value(&(__XlateNamespace::new(vec![("channel".to_string(), serde_json::to_value(&(channel)).unwrap())]))).unwrap()), ("channel".to_string(), serde_json::to_value(&(channel)).unwrap()), ("followup".to_string(), serde_json::to_value(&(todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"))).unwrap())]);
         (cog.handle_select(interaction, session, labels, PAGE_NEXT_VALUE, 0)).await;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((session.state).to_string()),
+            __XlatePyVal::Str(("select_drop_dest").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -2961,7 +3044,11 @@ impl ShogiPageTurnTest {
         let (mut page_labels, _, _) = paginate_labels(labels, 1);
         let (mut label, mut dest) = page_labels[0 as usize];
         (cog.handle_select(interaction, session, labels, label, 1)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((session.acted)),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

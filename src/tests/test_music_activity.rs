@@ -2,6 +2,11 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -1999,7 +2004,15 @@ impl YouTubeVideoIdTest {
             )]
             .join(", ");
             let __ut_res_0 = __xlate_catch(|| {
-                todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+                __xlate_assert_eq(
+                    match &(extract_youtube_video_id(url)) {
+                        Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                        None => __XlatePyVal::Null,
+                    },
+                    __XlatePyVal::Str((VIDEO_ID).to_string()),
+                    self.__base.long_message,
+                    None,
+                );
             });
             if let Err((__kind, __msg)) = __ut_res_0 {
                 if __kind == "AssertionError" {
@@ -2011,21 +2024,81 @@ impl YouTubeVideoIdTest {
         }
     }
     pub fn test_rejects_untrusted_or_invalid_urls(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(extract_youtube_video_id(format!(
+                "https://youtube.com.evil.test/watch?v={}",
+                VIDEO_ID
+            ))) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(extract_youtube_video_id(format!(
+                "https://example.com/watch?v={}",
+                VIDEO_ID
+            ))) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(extract_youtube_video_id("https://youtu.be/not-an-id")) {
+                Some(__pyv_9) => __XlatePyVal::Str((__pyv_9).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(extract_youtube_video_id("not a URL")) {
+                Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(extract_youtube_video_id(format!(
+                "{}{}",
+                "https://youtube.com/",
+                ("a").repeat((2049).max(0) as usize)
+            ))) {
+                Some(__pyv_13) => __XlatePyVal::Str((__pyv_13).to_string()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2138,27 +2211,61 @@ impl MusicActivitySnapshotTest {
             true,
             110,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("playing").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("positionSeconds")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "positionSeconds"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((35) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("playbackRate")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "playbackRate")))
+                    .clone()),
+            ),
+            __XlatePyVal::Float((1.5)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("videoId")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "videoId")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str((VIDEO_ID).to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("private-stream-url").to_string()),
-            __XlatePyVal::Str((format!("{}", snapshot)).to_string()),
+            __XlatePyVal::Str((__str_of(&snapshot)).to_string()),
             self.__base.long_message,
             None,
         );
         __xlate_assert_not_in(
             __XlatePyVal::Str(("internal-id").to_string()),
-            __XlatePyVal::Str((format!("{}", snapshot)).to_string()),
+            __XlatePyVal::Str((__str_of(&snapshot)).to_string()),
             self.__base.long_message,
             None,
         );
@@ -2176,11 +2283,29 @@ impl MusicActivitySnapshotTest {
             false,
             110,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("paused").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("positionSeconds")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "positionSeconds"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_youtube_and_invalid_youtube_links_are_unsupported(&mut self) {
@@ -2203,11 +2328,22 @@ impl MusicActivitySnapshotTest {
             true,
             100,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snapshot)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("unsupported").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("videoId").to_string()),
+            __xlate_py_from_json(&(snapshot)),
+            self.__base.long_message,
+            None,
         );
         let mut invalid = build_music_activity_snapshot(
             self.make_state(serde_json::Value::Object(
@@ -2221,24 +2357,61 @@ impl MusicActivitySnapshotTest {
             true,
             100,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((invalid)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("unsupported").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("videoId").to_string()),
+            __xlate_py_from_json(&(invalid)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_idle_loading_and_duration_bounds(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(build_music_activity_snapshot(
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                    false,
+                    100,
+                )),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("status").to_string()),
+                    __XlatePyVal::Str(("idle").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("serverTime").to_string()),
+                    __XlatePyVal::Int((100) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut loading = build_music_activity_snapshot(
             self.make_state(serde_json::Value::Object(vec![].into_iter().collect())),
             false,
             110,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((loading)
+                    .get("status")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "status")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("loading").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut bounded = build_music_activity_snapshot(
             self.make_state(serde_json::Value::Object(
@@ -2258,8 +2431,18 @@ impl MusicActivitySnapshotTest {
             false,
             110,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((bounded)
+                    .get("positionSeconds")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "positionSeconds"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

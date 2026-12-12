@@ -2,8 +2,8 @@
  "source": "tests/test_jinrou_guide.py",
  "from": "python",
  "to": "rust",
- "total": 628,
- "full": 541,
+ "total": 620,
+ "full": 534,
  "partial": 40,
  "unsupported": [
   {
@@ -105,8 +105,8 @@
   {
    "src": "tests/test_jinrou_guide.py:110:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:111:8",
@@ -129,14 +129,8 @@
   {
    "src": "tests/test_jinrou_guide.py:124:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:137:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:141:12",
@@ -183,14 +177,14 @@
   {
    "src": "tests/test_jinrou_guide.py:166:42",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:166:42",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `walk_children` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method walk_children has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:166:67",
@@ -217,16 +211,16 @@
    "reason": "unittest.mock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
+   "src": "tests/test_jinrou_guide.py:187:12",
+   "node": "Call",
+   "rule": "py-stdlib-unittest",
+   "reason": "unittest.mock.patch.object is unsupported (mock patching requires indirection the converter does not model)"
+  },
+  {
    "src": "tests/test_jinrou_guide.py:187:43",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "unittest.mock.MagicMock is unsupported (mock patching requires indirection the converter does not model)"
-  },
-  {
-   "src": "tests/test_jinrou_guide.py:187:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `object` has no rule"
   },
   {
    "src": "tests/test_jinrou_guide.py:188:8",

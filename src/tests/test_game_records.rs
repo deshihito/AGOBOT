@@ -2636,12 +2636,30 @@ impl CogConnectionTest {
             __XlateNamespace::new(vec![]),
         );
         let mut line = cog._record_line(42, 5, 1.0, 1, true);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1回中1回正解").to_string()),
+            __XlatePyVal::Str((line).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("自己ベスト更新").to_string()),
+            __XlatePyVal::Str((line).to_string()),
+            self.__base.long_message,
+            None,
+        );
         line = cog._record_line(42, 5, 1.0, 1, false);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("2回中1回正解").to_string()),
+            __XlatePyVal::Str((line).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("自己ベスト更新").to_string()),
+            __XlatePyVal::Str((line).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_guess_play_records_stats(&mut self) {
@@ -2667,11 +2685,17 @@ impl CogConnectionTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         let mut stats = crate::core::game::hub::game_records::shared().get_guess("42");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((stats["plays"]) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((stats["total_bet"]) as i128),
+            __XlatePyVal::Int((100) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

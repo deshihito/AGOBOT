@@ -2157,8 +2157,36 @@ impl SettingsTest {
     pub async fn test_defaults_all_off(&mut self) {
         let mut store = make_store();
         let mut settings = get_vc_auto_start_settings(store, 42);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(settings)),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("tts").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("transcribe").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("music_panel").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("global").to_string()),
+                    __XlatePyVal::Bool((false)),
+                ),
+                (
+                    __XlatePyVal::Str(("global_room").to_string()),
+                    __XlatePyVal::Null,
+                ),
+                (
+                    __XlatePyVal::Str(("global_password").to_string()),
+                    __XlatePyVal::Null,
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
@@ -2181,12 +2209,36 @@ impl SettingsTest {
         ))
         .await;
         let mut settings = get_vc_auto_start_settings(store, 42);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("tts")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tts")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("transcribe")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "transcribe")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("global_room")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "global_room")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("room1").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_non_bool_values_fall_back_to_off(&mut self) {
@@ -2209,12 +2261,31 @@ impl SettingsTest {
         ))
         .await;
         let mut settings = get_vc_auto_start_settings(store, 42);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("tts")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "tts")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((settings)
+                    .get("global_room")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "global_room")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2315,11 +2386,33 @@ impl PlanTest {
             self.base(serde_json::Value::Object(vec![].into_iter().collect())),
             std::collections::HashSet::from(["music".to_string()]),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (start)
+                    .iter()
+                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (skipped)
+                    .iter()
+                    .map(|__pyv_4| {
+                        let __pyt_5 = (__pyv_4);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_5.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_active_feature_is_skipped_idempotently(&mut self) {
@@ -2331,11 +2424,33 @@ impl PlanTest {
             )),
             std::collections::HashSet::from(["tts".to_string()]),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (start)
+                    .iter()
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (skipped)
+                    .iter()
+                    .map(|__pyv_10| {
+                        let __pyt_11 = (__pyv_10);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_11.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_music_panel_planned_even_when_music_is_owner(&mut self) {
@@ -2350,8 +2465,16 @@ impl PlanTest {
             )),
             std::collections::HashSet::from(["music".to_string()]),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (start)
+                    .iter()
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("music_panel").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_without_room_is_reported_not_started(&mut self) {
@@ -2366,11 +2489,36 @@ impl PlanTest {
             )),
             std::collections::HashSet::from(["music".to_string()]),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (start)
+                    .iter()
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (skipped)
+                    .iter()
+                    .map(|__pyv_18| {
+                        let __pyt_19 = (__pyv_18);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_19.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("global").to_string()),
+                __XlatePyVal::Str(("ルーム名が未設定").to_string()),
+            ])]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_with_room_is_planned(&mut self) {
@@ -2391,11 +2539,33 @@ impl PlanTest {
             )),
             std::collections::HashSet::from(["music".to_string()]),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (start)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("global").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (skipped)
+                    .iter()
+                    .map(|__pyv_24| {
+                        let __pyt_25 = (__pyv_24);
+                        __XlatePyVal::Tuple(vec![
+                            __XlatePyVal::Str((&__pyt_25.0).to_string()),
+                            __XlatePyVal::Str((&__pyt_25.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2969,14 +3139,14 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.guild.text_channel.sent)
                     .iter()
-                    .map(|__pyv_3| {
+                    .map(|__pyv_29| {
                         __XlatePyVal::Dict(
-                            (__pyv_3)
+                            (__pyv_29)
                                 .iter()
-                                .map(|(__pyk_4, __pyv_5)| {
+                                .map(|(__pyk_30, __pyv_31)| {
                                     (
-                                        __XlatePyVal::Str((__pyk_4).to_string()),
-                                        __xlate_py_from_json((__pyv_5)),
+                                        __XlatePyVal::Str((__pyk_30).to_string()),
+                                        __xlate_py_from_json((__pyv_31)),
                                     )
                                 })
                                 .collect(),
@@ -3025,7 +3195,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.guild.text_channel.plain_contents)
                     .iter()
-                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .map(|__pyv_33| __xlate_py_from_json((__pyv_33)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3158,7 +3328,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .map(|__pyv_35| __xlate_py_from_json((__pyv_35)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3193,7 +3363,7 @@ impl RunnerTest {
             __XlatePyVal::List(
                 (self.global_cog.calls)
                     .iter()
-                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
@@ -3341,14 +3511,38 @@ impl AcquireHookTest {
             vc
         }
         guild.vc_channel.connect = connect;
-        let mut manager = VoiceSessionManager(__XlateNamespace::new(vec![]));
+        let mut manager = VoiceSessionManager::new(__XlateNamespace::new(vec![]), 180, 5.0, 0);
         manager.fresh_session_hook = hook;
-        (manager.acquire(guild, guild.vc_channel, "music", human)).await;
+        (manager.acquire(
+            guild,
+            guild.vc_channel,
+            "music".to_string(),
+            human,
+            (),
+            guild.text_channel,
+            false,
+            30.0,
+            ((false) as f64),
+            true,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        (manager.acquire(guild, guild.vc_channel, "tts", human)).await;
+        (manager.acquire(
+            guild,
+            guild.vc_channel,
+            "tts".to_string(),
+            human,
+            (),
+            guild.text_channel,
+            false,
+            30.0,
+            ((false) as f64),
+            true,
+        ))
+        .await;
         (todo!("UNIMPLEMENTED: `asyncio.gather()` requires an async runtime (tokio/async-std) and is unsupported")).await;
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

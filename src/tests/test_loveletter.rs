@@ -2969,8 +2969,14 @@ impl CardEffectTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.current) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
@@ -2982,7 +2988,7 @@ impl CardEffectTest {
             __XlatePyVal::Set(
                 (game.protected)
                     .iter()
-                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .map(|__pyv_13| __xlate_py_from_json((__pyv_13)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3050,7 +3056,7 @@ impl CardEffectTest {
         __xlate_assert_in(
             __XlatePyVal::Int((2) as i128),
             match &(game.alive) {
-                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -3090,11 +3096,11 @@ impl CardEffectTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let __ut_res_14 = __xlate_catch(|| {
+        let __ut_res_16 = __xlate_catch(|| {
             game.play(5, 1, ());
         });
         let _ = __xlate_check_raises(
-            __ut_res_14,
+            __ut_res_16,
             "ValueError",
             "ValueError",
             None,
@@ -3117,11 +3123,11 @@ impl CardEffectTest {
                 .collect::<HashSet<Value>>()
         };
         game.begin_turn();
-        let __ut_res_15 = __xlate_catch(|| {
+        let __ut_res_17 = __xlate_catch(|| {
             game.play(1, 2, 5);
         });
         let _ = __xlate_check_raises(
-            __ut_res_15,
+            __ut_res_17,
             "ValueError",
             "ValueError",
             None,
@@ -3210,7 +3216,7 @@ impl RoundEndTest {
         );
         __xlate_assert_eq(
             match &(game.round_winners) {
-                Some(__pyv_17) => __xlate_py_from_json((__pyv_17)),
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
@@ -3235,7 +3241,7 @@ impl RoundEndTest {
         );
         __xlate_assert_eq(
             match &(game.round_winners) {
-                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -3254,7 +3260,7 @@ impl RoundEndTest {
         );
         __xlate_assert_eq(
             match &(game.round_winners) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
@@ -3343,7 +3349,7 @@ impl FullGameTest {
                 }
                 {
                     let __v = match &(game.game_winner) {
-                        Some(__pyv_23) => __xlate_py_from_json((__pyv_23)),
+                        Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
                         None => __XlatePyVal::Null,
                     };
                     if matches!(__v, __XlatePyVal::Null) {

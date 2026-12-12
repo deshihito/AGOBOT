@@ -2602,24 +2602,57 @@ impl PresetUnitTest {
             .into_iter()
             .collect(),
         );
-        let mut panel = BotFixerPanel(
+        let mut panel = BotFixerPanel::new(
             (),
             settings,
             serde_json::Value::Object(vec![].into_iter().collect()),
+            (),
+            serde_json::Value::Object(
+                vec![(
+                    ("area").to_string(),
+                    serde_json::to_value(&("bot")).unwrap(),
+                )]
+                .into_iter()
+                .collect(),
+            ),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.area).to_string()),
+            __XlatePyVal::Str(("bot").to_string()),
+            self.__base.long_message,
+            None,
         );
-        panel = BotFixerPanel(
+        panel = BotFixerPanel::new(
             (),
             settings,
             serde_json::Value::Object(vec![].into_iter().collect()),
+            (),
+            serde_json::Value::Object(
+                vec![
+                    (
+                        ("area").to_string(),
+                        serde_json::to_value(&("command")).unwrap(),
+                    ),
+                    (
+                        ("purpose").to_string(),
+                        serde_json::to_value(&("rates")).unwrap(),
+                    ),
+                ]
+                .into_iter()
+                .collect(),
+            ),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.area).to_string()),
+            __XlatePyVal::Str(("command").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.purpose).to_string()),
+            __XlatePyVal::Str(("rate").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_command_control_self_excludes_new_bot_fixer_ids(&mut self) {
@@ -2815,13 +2848,19 @@ impl PresetUnitTest {
             .into_iter()
             .collect(),
         );
-        let mut panel = SnsNotifyPanel((), settings);
+        let mut panel = SnsNotifyPanel::new((), settings, (), "x", false);
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut live = SnsNotifyPanel((), settings);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut live = SnsNotifyPanel::new((), settings, (), (), true);
+        __xlate_assert_eq(
+            match &(live.platform) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("youtube").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"

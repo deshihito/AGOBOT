@@ -4540,8 +4540,9 @@ impl CustomIdTest {
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_support_panel(&mut self) {
-        let mut genre = iter(SUPPORT_GENRES)
-            .into_iter()
+        let mut genre = (SUPPORT_GENRES)
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         todo!(

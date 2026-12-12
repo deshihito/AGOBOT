@@ -7,6 +7,14 @@
 
 use std::path::PathBuf;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -2687,7 +2695,7 @@ impl EnsureOfficialRoomsTest {
         let mut saved =
             crate::core::vc::voice_restore::get_store().section("gvc_rooms".to_string());
         __xlate_assert_eq(
-            __XlatePyVal::Int(((saved).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&saved)) as i128),
             __XlatePyVal::Int((2 * ((LOCALE_LABELS).len() as i64)) as i128),
             self.__base.long_message,
             None,

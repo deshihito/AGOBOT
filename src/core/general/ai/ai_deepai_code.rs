@@ -1401,7 +1401,7 @@ pub async fn _ensure_free_model(bare: String) {
         .cloned()
         .next()
         .unwrap_or(());
-    if r#match.is_none() || !(__truthy(&(__get(&r#match, "free")))) {
+    if r#match.is_none() || !(r#match.get("free")) {
         __xlate_raise("DeepAICodeModelNotAllowedError|DeepAICodeError|RuntimeError|Exception", format!("{}", format!("モデル `{}` は AGO では使えません。DeepAI Code は free ティア（Theos を消費しない）モデルだけ利用できます。`/general` の「チャットAIモデルを設定」で選び直してください。", bare)));
     }
 }

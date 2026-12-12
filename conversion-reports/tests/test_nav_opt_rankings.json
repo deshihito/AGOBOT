@@ -2,16 +2,10 @@
  "source": "tests/test_nav_opt_rankings.py",
  "from": "python",
  "to": "rust",
- "total": 63,
- "full": 50,
+ "total": 73,
+ "full": 63,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_nav_opt_rankings.py:13:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_nav_opt_rankings.py:14:8",
    "node": "Call",
@@ -23,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): RankingsView"
-  },
-  {
-   "src": "tests/test_nav_opt_rankings.py:26:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_nav_opt_rankings.py:27:8",
@@ -59,12 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RankingsView` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_rankings.py:38:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

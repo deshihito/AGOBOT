@@ -3,15 +3,9 @@
  "from": "python",
  "to": "rust",
  "total": 2876,
- "full": 2634,
- "partial": 74,
+ "full": 2636,
+ "partial": 75,
  "unsupported": [
-  {
-   "src": "tests/test_miq_formats.py:26:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "tests/test_miq_formats.py:31:0",
    "node": "Function",
@@ -662,9 +656,9 @@
   },
   {
    "src": "tests/test_miq_formats.py:964:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_miq_formats.py:964:14",
@@ -680,9 +674,9 @@
   },
   {
    "src": "tests/test_miq_formats.py:979:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_miq_formats.py:980:8",
@@ -979,19 +973,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_miq_formats.py:1247:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_miq_formats.py:1248:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_miq_formats.py:1260:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -1069,6 +1051,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_miq_formats.py:26:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_miq_formats.py:41:0",

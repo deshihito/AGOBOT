@@ -811,7 +811,7 @@ pub fn fronts_png(game: MendouGame) -> Option<Vec<u8>> {
             .into_iter()
             .collect::<Vec<_>>(),
     );
-    render_cached(key, || render_mendou_rows(rows, (), 880))
+    Some(render_cached(key, || render_mendou_rows(rows, (), 880)))
 }
 
 pub fn hand_png(game: MendouGame, uid: i64) -> Vec<u8> {

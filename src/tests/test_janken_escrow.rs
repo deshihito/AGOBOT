@@ -2729,11 +2729,17 @@ impl JankenEscrowTest {
     pub fn make_game<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
         todo!("UNIMPLEMENTED: method `make_game` has unannotated parameter `players`")
     }
-    // UNIMPLEMENTED: return type of `reload_entries` cannot be determined uniquely from its return statements (tests/test_janken_escrow.py:62:4)
+    pub fn reload_entries(&mut self) -> HashMap<i64, Value> {
+        crate::core::game::janken::cog::EscrowLedger::new(self.path).entries()
+    }
     pub async fn test_collect_records_then_restart_refunds_all(&mut self) {
         let mut cog = self.make_cog();
         let mut game = self.make_game(100, (1, 2, 3));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((cog._collect_wagers(game)).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(self.wallet.balances)),
             __XlatePyVal::Dict(vec![
@@ -2753,8 +2759,41 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_2, __pyv_3)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_2)) as i128),
+                            __xlate_py_from_json((__pyv_3)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Int((700) as i128),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("guild_id").to_string()),
+                        __XlatePyVal::Int((77) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("wager").to_string()),
+                        __XlatePyVal::Int((100) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("users").to_string()),
+                        __XlatePyVal::List(vec![
+                            __XlatePyVal::Int((1) as i128),
+                            __XlatePyVal::Int((2) as i128),
+                            __XlatePyVal::Int((3) as i128),
+                        ]),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
@@ -2777,8 +2816,21 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_6, __pyv_7)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_6)) as i128),
+                            __xlate_py_from_json((__pyv_7)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
         (cog2._refund_orphaned()).await;
         let mut cog3 = self.make_cog();
@@ -2806,7 +2858,11 @@ impl JankenEscrowTest {
     pub async fn test_normal_payout_clears_ledger_no_double_refund(&mut self) {
         let mut cog = self.make_cog();
         let mut game = self.make_game(100, (1, 2, 3));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((cog._collect_wagers(game)).await)),
+            self.__base.long_message,
+            None,
+        );
         (cog._pay_winners(game, vec![1])).await;
         __xlate_assert_eq(
             __xlate_py_from_json(&(self.wallet.balances)),
@@ -2827,11 +2883,32 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (game.escrow)
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_12, __pyv_13)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_12)) as i128),
+                            __xlate_py_from_json((__pyv_13)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
@@ -2858,7 +2935,11 @@ impl JankenEscrowTest {
     pub async fn test_refund_failure_keeps_entry_for_next_startup(&mut self) {
         let mut cog = self.make_cog();
         let mut game = self.make_game(100, (1, 2, 3));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((cog._collect_wagers(game)).await)),
+            self.__base.long_message,
+            None,
+        );
         self.wallet.fail_credit = true;
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;
@@ -2881,8 +2962,41 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_16, __pyv_17)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_16)) as i128),
+                            __xlate_py_from_json((__pyv_17)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Int((700) as i128),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("guild_id").to_string()),
+                        __XlatePyVal::Int((77) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("wager").to_string()),
+                        __XlatePyVal::Int((100) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("users").to_string()),
+                        __XlatePyVal::List(vec![
+                            __XlatePyVal::Int((1) as i128),
+                            __XlatePyVal::Int((2) as i128),
+                            __XlatePyVal::Int((3) as i128),
+                        ]),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
         self.wallet.fail_credit = false;
         let mut cog3 = self.make_cog();
@@ -2906,16 +3020,31 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_20, __pyv_21)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_20)) as i128),
+                            __xlate_py_from_json((__pyv_21)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_collect_failure_rolls_back_and_ledger_matches(&mut self) {
         self.wallet.balances["3"] = serde_json::to_value(&(50)).unwrap();
         let mut cog = self.make_cog();
         let mut game = self.make_game(100, (1, 2, 3));
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((cog._collect_wagers(game)).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __xlate_py_from_json(&(self.wallet.balances)),
@@ -2936,11 +3065,32 @@ impl JankenEscrowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (game.escrow)
+                    .iter()
+                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (self.reload_entries())
+                    .iter()
+                    .map(|(__pyk_26, __pyv_27)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_26)) as i128),
+                            __xlate_py_from_json((__pyv_27)),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
         let mut cog2 = self.make_cog();
         (cog2._refund_orphaned()).await;

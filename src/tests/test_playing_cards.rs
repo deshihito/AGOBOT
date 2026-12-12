@@ -2538,7 +2538,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_playing_cards.py:15:0)
+// PIL import (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 
@@ -2630,43 +2630,89 @@ impl CardRenderTest {
     }
     pub fn test_deterministic(&mut self) {
         let mut spec = card_spec("Q", "H");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_card(spec, 168)).clone()),
+            __XlatePyVal::Bytes((render_card(spec, 168)).clone()),
+            self.__base.long_message,
+            None,
         );
-        let mut hand = vec![card_spec("A", "S"), card_spec("10", "D"), CARD_JOKER, ()];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut hand = vec![
+            Some(card_spec("A", "S")),
+            Some(card_spec("10", "D")),
+            Some({
+                let __t = (CARD_JOKER);
+                (__t.0.to_string(), __t.1.to_string())
+            }),
+            { None },
+        ];
+        __xlate_assert_eq(
+            __XlatePyVal::Bytes((render_card_hand(hand, (), 104, 1024)).clone()),
+            __XlatePyVal::Bytes((render_card_hand(hand, (), 104, 1024)).clone()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_suits_and_ranks_differ(&mut self) {
         let mut base = render_card(card_spec("7", "S"), 168);
         for suit in "HDC".chars().map(|__c| __c.to_string()) {
-            todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_ne(
+                __XlatePyVal::Bytes((base).clone()),
+                __XlatePyVal::Bytes((render_card(card_spec("7", suit), 168)).clone()),
+                self.__base.long_message,
+                None,
+            );
         }
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((base).clone()),
+            __XlatePyVal::Bytes((render_card(card_spec("8", "S"), 168)).clone()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((base).clone()),
+            __XlatePyVal::Bytes((render_card(CARD_JOKER, 168)).clone()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_ne(
+            __XlatePyVal::Bytes((base).clone()),
+            __XlatePyVal::Bytes((render_card((), 168)).clone()),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_card_spec_validation(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_1 = (card_spec("10", "d"));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("10").to_string()),
+                __XlatePyVal::Str(("D").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        let __ut_res_0 = __xlate_catch(|| {
+        let __ut_res_2 = __xlate_catch(|| {
             card_spec("1", "S");
         });
         let _ = __xlate_check_raises(
-            __ut_res_0,
+            __ut_res_2,
             "ValueError",
             "ValueError",
             None,
             self.__base.long_message,
             None,
         );
-        let __ut_res_1 = __xlate_catch(|| {
+        let __ut_res_3 = __xlate_catch(|| {
             card_spec("A", "X");
         });
         let _ = __xlate_check_raises(
-            __ut_res_1,
+            __ut_res_3,
             "ValueError",
             "ValueError",
             None,

@@ -2,9 +2,9 @@
  "source": "tests/test_othello_poker.py",
  "from": "python",
  "to": "rust",
- "total": 328,
- "full": 264,
- "partial": 15,
+ "total": 351,
+ "full": 289,
+ "partial": 16,
  "unsupported": [
   {
    "src": "tests/test_othello_poker.py:11:0",
@@ -25,12 +25,6 @@
    "reason": "project import `core.game.poker.cog` has unresolved symbol(s): evaluate"
   },
   {
-   "src": "tests/test_othello_poker.py:14:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "tests/test_othello_poker.py:19:16",
    "node": "Call",
    "rule": null,
@@ -43,10 +37,10 @@
    "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_othello_poker.py:22:8",
+   "src": "tests/test_othello_poker.py:22:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `play_move` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:23:8",
@@ -67,10 +61,16 @@
    "reason": "unknown function `legal_moves` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_othello_poker.py:28:8",
+   "src": "tests/test_othello_poker.py:28:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `play_move` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_othello_poker.py:28:35",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `new_board` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_othello_poker.py:31:16",
@@ -104,9 +104,9 @@
   },
   {
    "src": "tests/test_othello_poker.py:37:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_othello_poker.py:37:16",
@@ -115,16 +115,10 @@
    "reason": "method `convert` has no rule"
   },
   {
-   "src": "tests/test_othello_poker.py:38:30",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `render_board_image` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_othello_poker.py:38:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_othello_poker.py:38:19",
@@ -139,10 +133,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_othello_poker.py:40:8",
+   "src": "tests/test_othello_poker.py:40:29",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-pil",
+   "reason": "PIL ImageChops.difference is unsupported (image type not proven)"
   },
   {
    "src": "tests/test_othello_poker.py:50:16",
@@ -167,12 +161,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_othello_poker.py:65:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_othello_poker.py:66:8",
@@ -209,12 +197,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_othello_poker.py:93:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_othello_poker.py:94:8",
@@ -319,6 +301,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_othello_poker.py:14:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_othello_poker.py:46:16",

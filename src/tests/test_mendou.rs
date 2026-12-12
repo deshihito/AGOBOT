@@ -2191,7 +2191,11 @@ impl MendouGameTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.chain_active)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             match &(game.holder) {
                 Some(__pyv_9) => __XlatePyVal::Int((*(__pyv_9)) as i128),
@@ -2577,9 +2581,21 @@ impl MendouGameTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (game.winners)
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_starter_without_cards_loses(&mut self) {
@@ -2596,7 +2612,7 @@ impl MendouGameTest {
         );
         __xlate_assert_eq(
             match &(game.loser) {
-                Some(__pyv_21) => __XlatePyVal::Int((*(__pyv_21)) as i128),
+                Some(__pyv_23) => __XlatePyVal::Int((*(__pyv_23)) as i128),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((1) as i128),

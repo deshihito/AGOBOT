@@ -4774,20 +4774,35 @@ impl RankHelpersTest {
                 .collect(),
             ),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(5.0, rows, false)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(10.0, rows, false)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(30.0, rows, false)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(90.0, rows, false)) as i128),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(1.0, vec![], false)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rank_of_slowest(&mut self) {
@@ -4817,17 +4832,29 @@ impl RankHelpersTest {
                 .collect(),
             ),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(90.0, rows, true)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(60.0, rows, true)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(30.0, rows, true)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(5.0, rows, true)) as i128),
+            __XlatePyVal::Int((4) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_rank_of_skips_broken_rows(&mut self) {
@@ -4851,8 +4878,11 @@ impl RankHelpersTest {
             serde_json::Value::String(("junk").to_string()),
             serde_json::Value::Object(vec![].into_iter().collect()),
         ];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((_rank_of(20.0, rows, false)) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_global_worst_records(&mut self) {
@@ -4984,14 +5014,73 @@ impl RankHelpersTest {
             .collect(),
         );
         let mut rows = _global_worst_records(all_settings);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (rows
+                    .iter()
+                    .map(|r| {
+                        (
+                            (*r).get("user_id")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                                })
+                                .clone(),
+                            (*r).get("elapsed")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "elapsed"))
+                                })
+                                .clone(),
+                        )
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_2| {
+                    let __pyt_3 = (__pyv_2);
+                    __XlatePyVal::Tuple(vec![
+                        __xlate_py_from_json((&__pyt_3.0)),
+                        __xlate_py_from_json((&__pyt_3.1)),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("2").to_string()),
+                    __XlatePyVal::Float((300.0)),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("4").to_string()),
+                    __XlatePyVal::Float((200.0)),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("3").to_string()),
+                    __XlatePyVal::Float((10.0)),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_global_worst_records(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (_global_worst_records(()))
+                    .iter()
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -5535,8 +5624,8 @@ impl BoardViewTest {
             __XlatePyVal::List(
                 (labels)
                     .iter()
-                    .map(|__pyv_2| match (__pyv_2) {
-                        Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                    .map(|__pyv_10| match (__pyv_10) {
+                        Some(__pyv_11) => __XlatePyVal::Str((__pyv_11).to_string()),
                         None => __XlatePyVal::Null,
                     })
                     .collect(),
@@ -5776,11 +5865,36 @@ impl ResolveNotifyChannelTest {
     }
     pub fn test_unset_uses_system_channel(&mut self) {
         let mut guild = self.make_guild((), "SYSTEM".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let _ = (_resolve_notify_channel(
+                    guild,
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                __XlatePyVal::Null
+            },
+            __XlatePyVal::Str(("SYSTEM").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let _ = (_resolve_notify_channel(
+                    guild,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("notify_channel_id").to_string(),
+                            serde_json::to_value(&(())).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Null
+            },
+            __XlatePyVal::Str(("SYSTEM").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_designated_channel_wins(&mut self) {
@@ -5808,8 +5922,24 @@ impl ResolveNotifyChannelTest {
             serde_json::Value::Object(vec![].into_iter().collect()),
             "SYSTEM".to_string(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let _ = (_resolve_notify_channel(
+                    guild,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("notify_channel_id").to_string(),
+                            serde_json::to_value(&(888)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Null
+            },
+            __XlatePyVal::Str(("SYSTEM").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_unpostable_channel_falls_back_to_system(&mut self) {
@@ -5829,15 +5959,44 @@ impl ResolveNotifyChannelTest {
             ),
         ]);
         let mut guild = self.make_guild(HashMap::from([(777, custom)]), "SYSTEM".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let _ = (_resolve_notify_channel(
+                    guild,
+                    serde_json::Value::Object(
+                        vec![(
+                            ("notify_channel_id").to_string(),
+                            serde_json::to_value(&(777)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ));
+                __XlatePyVal::Null
+            },
+            __XlatePyVal::Str(("SYSTEM").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_destination_returns_none(&mut self) {
         let mut guild = self.make_guild((), ());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = {
+                let _ = (_resolve_notify_channel(
+                    guild,
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ));
+                __XlatePyVal::Null
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

@@ -2,9 +2,9 @@
  "source": "tests/test_sokunuke_rta_improvements.py",
  "from": "python",
  "to": "rust",
- "total": 771,
- "full": 605,
- "partial": 77,
+ "total": 871,
+ "full": 715,
+ "partial": 78,
  "unsupported": [
   {
    "src": "tests/test_sokunuke_rta_improvements.py:16:0",
@@ -61,88 +61,22 @@
    "reason": "function `use_store` has unannotated parameter(s): case, store"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:75:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:76:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:77:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:83:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:84:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:85:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:86:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_sokunuke_rta_improvements.py:107:15",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:108:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:110:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:110:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:111:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sokunuke_rta_improvements.py:111:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_global_worst_records` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:127:50",
@@ -421,16 +355,16 @@
    "reason": "method `make_guild` has unannotated parameter `channels`"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:325:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:325:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:326:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:327:12",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:333:8",
@@ -445,22 +379,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:341:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:342:12",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:348:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:349:12",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_sokunuke_rta_improvements.py:353:8",
+   "src": "tests/test_sokunuke_rta_improvements.py:353:26",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_resolve_notify_channel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:365:49",
@@ -595,6 +529,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `ensure_loaded` inferred as `()`"
+  },
+  {
+   "src": "tests/test_sokunuke_rta_improvements.py:108:25",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_sokunuke_rta_improvements.py:116:18",

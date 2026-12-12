@@ -2599,9 +2599,21 @@ impl RegistryTest {
     pub fn test_registry_spec(&mut self) {
         let mut spec = crate::core::general::action_registry::default_registry()
             .by_id("support:globalchat".to_string());
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __XlatePyVal::Repr(format!("{:?}", (spec)), "ActionSpec".to_string());
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.genre).to_string()),
+            __XlatePyVal::Str(("notices").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"

@@ -3880,7 +3880,21 @@ impl RegistrationTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.get("general:garden".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_13) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );

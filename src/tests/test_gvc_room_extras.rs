@@ -8,6 +8,8 @@
 
 use std::collections::HashMap;
 
+use std::collections::HashSet;
+
 use std::path::PathBuf;
 
 use serde_json::Value;
@@ -2819,7 +2821,20 @@ impl MembersWiringTest {
             .collect::<Vec<_>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("gvc_members").to_string()),
+            __XlatePyVal::Set(
+                (build_vc_actions()
+                    .iter()
+                    .map(|s| (*s).value)
+                    .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

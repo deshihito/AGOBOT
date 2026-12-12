@@ -2,8 +2,8 @@
  "source": "tests/test_board_ai.py",
  "from": "python",
  "to": "rust",
- "total": 993,
- "full": 872,
+ "total": 1032,
+ "full": 928,
  "partial": 33,
  "unsupported": [
   {
@@ -58,7 +58,7 @@
    "src": "tests/test_board_ai.py:28:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (game, dest, drop_type, source, promote, move) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (game, promote, drop_type, move, dest, source) escape into enclosing scope"
   },
   {
    "src": "tests/test_board_ai.py:37:19",
@@ -101,18 +101,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_shogi_candidates` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:97:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:98:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_ai.py:101:12",
@@ -169,12 +157,6 @@
    "reason": "unknown function `dict` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:136:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_ai.py:137:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -199,24 +181,6 @@
    "reason": "unknown function `Shogi` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_board_ai.py:170:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:173:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:174:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_ai.py:175:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -224,12 +188,6 @@
   },
   {
    "src": "tests/test_board_ai.py:176:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:179:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -251,30 +209,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Shogi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:190:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:193:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:194:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:197:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_ai.py:198:8",
@@ -325,28 +259,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_board_ai.py:217:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_ai.py:218:8",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset_mock` has no rule"
-  },
-  {
-   "src": "tests/test_board_ai.py:222:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:223:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_ai.py:224:8",
@@ -481,18 +397,6 @@
    "reason": "unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)"
   },
   {
-   "src": "tests/test_board_ai.py:301:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_board_ai.py:302:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_board_ai.py:303:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -515,12 +419,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `paginate_labels` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_board_ai.py:313:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_board_ai.py:314:8",

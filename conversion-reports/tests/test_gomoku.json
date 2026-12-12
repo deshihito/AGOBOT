@@ -2,8 +2,8 @@
  "source": "tests/test_gomoku.py",
  "from": "python",
  "to": "rust",
- "total": 205,
- "full": 173,
+ "total": 217,
+ "full": 185,
  "partial": 0,
  "unsupported": [
   {
@@ -31,10 +31,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gomoku.py:20:8",
+   "src": "tests/test_gomoku.py:20:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `is_win_at` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_gomoku.py:21:8",
@@ -43,10 +43,10 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "tests/test_gomoku.py:22:8",
+   "src": "tests/test_gomoku.py:22:24",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `is_win_at` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_gomoku.py:23:8",
@@ -115,10 +115,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_gomoku.py:40:8",
+   "src": "tests/test_gomoku.py:40:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `is_full` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_gomoku.py:45:8",

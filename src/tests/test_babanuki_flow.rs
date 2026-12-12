@@ -2867,36 +2867,96 @@ impl LogicTest {
             (2, vec!["H5".to_string(), "JOKER".to_string()]),
             (3, vec!["D9".to_string()]),
         ]);
-        g.phase = "playing";
+        g.phase = "playing".to_string();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.target_of(1)) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         let (mut card, mut pairs) = g.draw(
             1,
             g.hands[2 as usize].index("H5"),
             __XlateRandom::new_seeded(0),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __xlate_py_from_json(&(card)),
+                __XlatePyVal::List(
+                    (pairs)
+                        .iter()
+                        .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                        .collect(),
+                ),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("H5").to_string()),
+                __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Str(("S5").to_string()),
+                    __XlatePyVal::Str(("H5").to_string()),
+                ])]),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.finished)
+                    .iter()
+                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.target_of(2)) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
         g.draw(2, 0, __XlateRandom::new_seeded(0));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.finished)
+                    .iter()
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((3) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str((g.phase).to_string()),
+                match &(g.loser) {
+                    Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                    None => __XlatePyVal::Null,
+                },
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Str(("done").to_string()),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_registered(&mut self) {
@@ -2910,41 +2970,41 @@ impl LogicTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("babanuki").to_string()),
             {
-                let __pyt_1 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
+                let __pyt_13 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_1.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.12).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.13).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.14).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.15).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.16).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.17).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.18).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.19).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.20).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.21).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.22).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.23).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.24).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.25).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.26).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.27).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.28).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.29).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.30).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.31).to_string()),
-                    __XlatePyVal::Str((&__pyt_1.32).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_13.32).to_string()),
                 ])
             },
             self.__base.long_message,

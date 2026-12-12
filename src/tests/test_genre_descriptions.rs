@@ -2057,13 +2057,41 @@ impl PanelEmbedTest {
             .into_iter()
             .collect(),
         ));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("`/help command:`").to_string()),
+            match &(embed.description) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("隠し機能").to_string()),
+            match &(embed.description) {
+                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("下のメニューからカテゴリを選ぶと").to_string()),
+            match &(embed.description) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("などを利用できます").to_string()),
+            match &(embed.description) {
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2164,12 +2192,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 GENERAL_GENRES
                     .iter()
-                    .map(|__pyv_0| {
-                        (__XlatePyVal::Str((&__pyv_0.0).to_string()), {
-                            let __pyt_1 = (&__pyv_0.1);
+                    .map(|__pyv_8| {
+                        (__XlatePyVal::Str((&__pyv_8.0).to_string()), {
+                            let __pyt_9 = (&__pyv_8.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_1.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_1.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_9.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_9.1).to_string()),
                             ])
                         })
                     })
@@ -2225,12 +2253,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 GENERAL_GENRES
                     .iter()
-                    .map(|__pyv_2| {
-                        (__XlatePyVal::Str((&__pyv_2.0).to_string()), {
-                            let __pyt_3 = (&__pyv_2.1);
+                    .map(|__pyv_10| {
+                        (__XlatePyVal::Str((&__pyv_10.0).to_string()), {
+                            let __pyt_11 = (&__pyv_10.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_3.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_3.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_11.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_11.1).to_string()),
                             ])
                         })
                     })
@@ -2244,12 +2272,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 GENERAL_GENRES
                     .iter()
-                    .map(|__pyv_4| {
-                        (__XlatePyVal::Str((&__pyv_4.0).to_string()), {
-                            let __pyt_5 = (&__pyv_4.1);
+                    .map(|__pyv_12| {
+                        (__XlatePyVal::Str((&__pyv_12.0).to_string()), {
+                            let __pyt_13 = (&__pyv_12.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_5.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_5.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_13.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_13.1).to_string()),
                             ])
                         })
                     })
@@ -2327,12 +2355,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_6| {
-                        (__XlatePyVal::Str((&__pyv_6.0).to_string()), {
-                            let __pyt_7 = (&__pyv_6.1);
+                    .map(|__pyv_14| {
+                        (__XlatePyVal::Str((&__pyv_14.0).to_string()), {
+                            let __pyt_15 = (&__pyv_14.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_15.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_15.1).to_string()),
                             ])
                         })
                     })
@@ -2346,12 +2374,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_8| {
-                        (__XlatePyVal::Str((&__pyv_8.0).to_string()), {
-                            let __pyt_9 = (&__pyv_8.1);
+                    .map(|__pyv_16| {
+                        (__XlatePyVal::Str((&__pyv_16.0).to_string()), {
+                            let __pyt_17 = (&__pyv_16.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_9.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_17.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_17.1).to_string()),
                             ])
                         })
                     })
@@ -2365,12 +2393,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_10| {
-                        (__XlatePyVal::Str((&__pyv_10.0).to_string()), {
-                            let __pyt_11 = (&__pyv_10.1);
+                    .map(|__pyv_18| {
+                        (__XlatePyVal::Str((&__pyv_18.0).to_string()), {
+                            let __pyt_19 = (&__pyv_18.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_11.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_11.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_19.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_19.1).to_string()),
                             ])
                         })
                     })
@@ -2384,12 +2412,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 SUPPORT_GENRES
                     .iter()
-                    .map(|__pyv_12| {
-                        (__XlatePyVal::Str((&__pyv_12.0).to_string()), {
-                            let __pyt_13 = (&__pyv_12.1);
+                    .map(|__pyv_20| {
+                        (__XlatePyVal::Str((&__pyv_20.0).to_string()), {
+                            let __pyt_21 = (&__pyv_20.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_13.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_13.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_21.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_21.1).to_string()),
                             ])
                         })
                     })
@@ -2437,12 +2465,12 @@ impl GenreDescriptionPolicyTest {
             __XlatePyVal::Dict(
                 VOICE_GENRES
                     .iter()
-                    .map(|__pyv_14| {
-                        (__XlatePyVal::Str((&__pyv_14.0).to_string()), {
-                            let __pyt_15 = (&__pyv_14.1);
+                    .map(|__pyv_22| {
+                        (__XlatePyVal::Str((&__pyv_22.0).to_string()), {
+                            let __pyt_23 = (&__pyv_22.1);
                             __XlatePyVal::Tuple(vec![
-                                __XlatePyVal::Str((&__pyt_15.0).to_string()),
-                                __XlatePyVal::Str((&__pyt_15.1).to_string()),
+                                __XlatePyVal::Str((&__pyt_23.0).to_string()),
+                                __XlatePyVal::Str((&__pyt_23.1).to_string()),
                             ])
                         })
                     })

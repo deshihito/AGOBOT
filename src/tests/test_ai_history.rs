@@ -2520,21 +2520,43 @@ impl ParseOptionsHistoryTest {
     pub fn test_history_count_is_clamped_to_50(&mut self) {
         let mut options =
             crate::core::general::ai::ai_context::parse_options(("質問 --history=80").to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((options.history) as i128),
+            __XlatePyVal::Int((50) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((options.prompt).to_string()),
+            __XlatePyVal::Str(("質問").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_history_50_is_accepted(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_context::parse_options(
+                    ("質問 --history=50").to_string(),
+                )
+                .history) as i128,
+            ),
+            __XlatePyVal::Int((50) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_history_without_count_uses_default(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (crate::core::general::ai::ai_context::parse_options(
+                    ("質問 --history").to_string(),
+                )
+                .history) as i128,
+            ),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_caps_match_between_modules(&mut self) {

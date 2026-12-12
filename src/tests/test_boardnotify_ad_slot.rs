@@ -4897,8 +4897,28 @@ impl CreativeRotationTest {
             .iter()
             .map(|_| crate::core::ads::pick_creative())
             .collect::<Vec<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (picks)
+                    .iter()
+                    .map(|__pyv_3| match (__pyv_3) {
+                        Some(__pyv_4) => {
+                            __XlatePyVal::Repr(format!("{:?}", (__pyv_4)), "Creative".to_string())
+                        }
+                        None => __XlatePyVal::Null,
+                    })
+                    .collect(),
+            ),
+            __xlate_py_list_of(__XlatePyVal::List(
+                (ads.CREATIVES)
+                    .iter()
+                    .map(|__pyv_6| {
+                        __XlatePyVal::Repr(format!("{:?}", (__pyv_6)), "Creative".to_string())
+                    })
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIs: argument type cannot be proven for assertion comparison");
     }
@@ -4908,30 +4928,78 @@ impl CreativeRotationTest {
             .iter()
             .map(|c| (*c).url)
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("https://oneprompter.agobot.app").to_string()),
+            __XlatePyVal::Set(
+                (urls)
+                    .iter()
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("https://agobot.app/dashboard/ads").to_string()),
+            __XlatePyVal::Set(
+                (urls)
+                    .iter()
+                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("https://agobot.app").to_string()),
+            __XlatePyVal::Set(
+                (urls)
+                    .iter()
+                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         for creative in ads.CREATIVES {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Str((creative.text).to_string()),
+                self.__base.long_message,
+                None,
+            );
+            __xlate_assert_true(
+                __XlatePyVal::Str((creative.name).to_string()),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_empty_creatives_yield_no_field(&mut self) {
         let mut old = ads.CREATIVES;
         ads.CREATIVES = vec![];
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(crate::core::ads::pick_creative()) {
+                Some(__pyv_14) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_14)), "Creative".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         {
             let __v = match &(crate::core::ads::next_ad_field()) {
-                Some(__pyv_6) => {
-                    let __pyt_7 = (__pyv_6);
+                Some(__pyv_17) => {
+                    let __pyt_18 = (__pyv_17);
                     __XlatePyVal::Tuple(vec![
-                        __XlatePyVal::Str((&__pyt_7.0).to_string()),
-                        __XlatePyVal::Str((&__pyt_7.1).to_string()),
+                        __XlatePyVal::Str((&__pyt_18.0).to_string()),
+                        __XlatePyVal::Str((&__pyt_18.1).to_string()),
                     ])
                 }
                 None => __XlatePyVal::Null,
@@ -5420,8 +5488,8 @@ impl SettingsPanelTest {
             __XlatePyVal::List(
                 (custom_ids)
                     .iter()
-                    .map(|__pyv_9| {
-                        let _ = (__pyv_9);
+                    .map(|__pyv_20| {
+                        let _ = (__pyv_20);
                         __XlatePyVal::Null
                     })
                     .collect(),

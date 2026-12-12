@@ -2,8 +2,8 @@
  "source": "tests/test_bot_control.py",
  "from": "python",
  "to": "rust",
- "total": 677,
- "full": 610,
+ "total": 799,
+ "full": 753,
  "partial": 19,
  "unsupported": [
   {
@@ -25,10 +25,10 @@
    "reason": "function `delete` has unannotated parameter(s): key, wait"
   },
   {
-   "src": "tests/test_bot_control.py:62:8",
+   "src": "tests/test_bot_control.py:62:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `get_settings` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_bot_control.py:66:14",
@@ -41,18 +41,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_bot_control.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bot_control.py:114:26",
@@ -109,46 +97,10 @@
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_bot_control.py:166:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:171:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bot_control.py:175:14",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_control.py:179:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:185:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:193:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:199:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bot_control.py:204:14",
@@ -163,52 +115,16 @@
    "reason": "method `reset` has no rule"
   },
   {
-   "src": "tests/test_bot_control.py:211:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:215:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bot_control.py:222:14",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
   },
   {
-   "src": "tests/test_bot_control.py:227:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_bot_control.py:232:14",
    "node": "Call",
    "rule": null,
    "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_bot_control.py:237:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:242:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:246:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bot_control.py:250:14",
@@ -221,30 +137,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `reset` has no rule"
-  },
-  {
-   "src": "tests/test_bot_control.py:256:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:259:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:264:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_bot_control.py:268:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_bot_control.py:282:8",
@@ -275,24 +167,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel"
-  },
-  {
-   "src": "tests/test_bot_control.py:300:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `BotFixerPanel` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_bot_control.py:302:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_build` has no rule"
-  },
-  {
-   "src": "tests/test_bot_control.py:304:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_build` has no rule"
   }
  ],
  "partial_notes": [

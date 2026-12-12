@@ -2572,27 +2572,159 @@ impl MergeLineTest {
         __errs
     }
     pub fn test_merge_pairs(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_2 = (_merge_line(vec![2, 2, 0, 0]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_2.0)
+                            .iter()
+                            .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_2.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_6 = (_merge_line(vec![2, 2, 2, 2]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_6.0)
+                            .iter()
+                            .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_6.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((8) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_10 = (_merge_line(vec![2, 2, 4, 4]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_10.0)
+                            .iter()
+                            .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_10.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((8) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((12) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_double_merge(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_14 = (_merge_line(vec![2, 2, 4, 0]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_14.0)
+                            .iter()
+                            .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_14.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_18 = (_merge_line(vec![4, 4, 8, 0]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_18.0)
+                            .iter()
+                            .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_18.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((8) as i128),
+                    __XlatePyVal::Int((8) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((8) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_slide_only(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            {
+                let __pyt_22 = (_merge_line(vec![0, 2, 0, 4]));
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::List(
+                        (&__pyt_22.0)
+                            .iter()
+                            .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
+                            .collect(),
+                    ),
+                    __XlatePyVal::Int((*(&__pyt_22.1)) as i128),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::List(vec![
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((4) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ]),
+                __XlatePyVal::Int((0) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2779,8 +2911,11 @@ impl MoveTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((game.max_tile) as i128),
+            __XlatePyVal::Int((2048) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_true(
             __XlatePyVal::Bool((game.won)),

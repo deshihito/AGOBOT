@@ -1,5 +1,9 @@
 //! Unified entry point for server assist features.
 
+use std::collections::HashMap;
+
+use serde_json::Value;
+
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -641,7 +645,270 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.support.server_assist.cog"))
 }
 
-// UNIMPLEMENTED: class ServerAssistCog: inheritance from commands.Cog is not supported in v1 (core/support/server_assist/cog.py:20:0)
+#[derive(Clone)]
+pub struct ServerAssistCog {
+    pub __base: __XlateCog,
+    pub bot: __XlateBot,
+    pub features: Vec<Feature>,
+    pub by_key: HashMap<String, Feature>,
+    pub modules: Value,
+    pub _feature_tasks: Vec<Value>,
+}
+impl ServerAssistCog {
+    pub fn __xlate_placeholder() -> Self {
+        Self {
+            __base: __XlateCog::new({
+                let mut __m = serde_json::Map::new();
+                __m.insert(
+                    "qualified_name".to_string(),
+                    serde_json::Value::String("ServerAssistCog".to_string()),
+                );
+                __m.insert(
+                    "description".to_string(),
+                    serde_json::Value::String(
+                        "Loads feature modules and forwards Discord events to them.".to_string(),
+                    ),
+                );
+                __m.insert("commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert("app_commands".to_string(), serde_json::Value::Array(vec![]));
+                __m.insert(
+                    "listeners".to_string(),
+                    serde_json::Value::Array(vec![
+                        serde_json::Value::String("on_member_join".to_string()),
+                        serde_json::Value::String("on_member_remove".to_string()),
+                        serde_json::Value::String("on_raw_reaction_add".to_string()),
+                        serde_json::Value::String("on_raw_reaction_remove".to_string()),
+                        serde_json::Value::String("on_raw_message_delete".to_string()),
+                        serde_json::Value::String("on_message_delete".to_string()),
+                        serde_json::Value::String("on_guild_role_create".to_string()),
+                        serde_json::Value::String("on_guild_role_delete".to_string()),
+                        serde_json::Value::String("on_guild_channel_create".to_string()),
+                        serde_json::Value::String("on_guild_channel_delete".to_string()),
+                        serde_json::Value::String("on_invite_create".to_string()),
+                        serde_json::Value::String("on_invite_delete".to_string()),
+                        serde_json::Value::String("on_message".to_string()),
+                        serde_json::Value::String("on_voice_state_update".to_string()),
+                        serde_json::Value::String("on_interaction".to_string()),
+                    ]),
+                );
+                serde_json::Value::Object(__m)
+            }),
+            bot: __XlateBot::placeholder(),
+            features: Vec::new(),
+            by_key: std::collections::HashMap::new(),
+            modules: serde_json::Value::Null,
+            _feature_tasks: Vec::new(),
+        }
+    }
+    pub fn new(bot: __XlateBot) -> Self {
+        let mut __this = Self::__xlate_placeholder();
+        __this.bot = bot.clone();
+        __this.features = discover_features(true);
+        __this.by_key = __this
+            .features
+            .iter()
+            .map(|feature| ((*feature).key, *feature))
+            .collect::<std::collections::HashMap<_, _>>();
+        __this.modules = serde_json::Value::Object(vec![].into_iter().collect());
+        __this._feature_tasks = {
+            let __src: Vec<String> = (vec![]);
+            __src
+                .into_iter()
+                .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                .collect::<Vec<Value>>()
+        };
+        for feature in __this.features {
+            {
+                __xlate_install_exc_hook();
+                let mut __try_ret_1: Option<()> = None;
+                let mut __try_pend_2: Option<Box<dyn std::any::Any + Send>> = None;
+                let __try_res_0 =
+                    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
+                        __this.modules[feature.key] =
+                            serde_json::to_value(&(importlib.import_module(feature.module_name)))
+                                .unwrap();
+                        None
+                    }));
+                match __try_res_0 {
+                    Ok(__r) => {
+                        if __r.is_some() {
+                            __try_ret_1 = __r;
+                        } else {
+                        }
+                    }
+                    Err(__payload) => {
+                        if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                            let __exc = __exc.clone();
+                            if __xlate_exc_matches(&__exc, "Exception") {
+                                let __h_res_3 = std::panic::catch_unwind(
+                                    std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                        __data_logger().exception(&format!(
+                                            "サーバーアシスト機能を読み込めませんでした: {}",
+                                            feature.key
+                                        ));
+                                        None
+                                    }),
+                                );
+                                match __h_res_3 {
+                                    Ok(__hr) => {
+                                        __try_ret_1 = __hr;
+                                    }
+                                    Err(__hp) => {
+                                        __try_pend_2 = Some(__hp);
+                                    }
+                                }
+                            } else {
+                                __try_pend_2 = Some(__payload);
+                            }
+                        } else {
+                            __try_pend_2 = Some(__payload);
+                        }
+                    }
+                }
+                if let Some(__p) = __try_pend_2 {
+                    std::panic::resume_unwind(__p);
+                }
+                if let Some(__v) = __try_ret_1 {
+                    return;
+                }
+            }
+        }
+        __this
+    }
+    pub fn __xlate_cog_meta(&self) -> serde_json::Value {
+        self.__base.meta.clone()
+    }
+    pub fn get_qualified_name(&self) -> String {
+        "ServerAssistCog".to_string()
+    }
+    pub fn get_description(&self) -> String {
+        "Loads feature modules and forwards Discord events to them.".to_string()
+    }
+    pub async fn cog_load(&self) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:36:8)
+        for module in self.modules.as_object().unwrap().values() {
+            for name in {
+                let __t = (("register_views".to_string(), "start_tasks".to_string()));
+                vec![__t.0.clone(), __t.1.clone()].into_iter()
+            } {
+                let mut hook = getattr(module, name, ());
+                if callable(hook) {
+                    {
+                        __xlate_install_exc_hook();
+                        let mut __try_ret_5: Option<()> = None;
+                        let mut __try_pend_6: Option<Box<dyn std::any::Any + Send>> = None;
+                        let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+                            || -> Option<()> {
+                                hook(self);
+                                None
+                            },
+                        ));
+                        match __try_res_4 {
+                            Ok(__r) => {
+                                if __r.is_some() {
+                                    __try_ret_5 = __r;
+                                } else {
+                                }
+                            }
+                            Err(__payload) => {
+                                if let Some(__exc) = __payload.downcast_ref::<__XlateExc>() {
+                                    let __exc = __exc.clone();
+                                    if __xlate_exc_matches(&__exc, "Exception") {
+                                        let __h_res_7 = std::panic::catch_unwind(
+                                            std::panic::AssertUnwindSafe(|| -> Option<()> {
+                                                __data_logger().exception(&format!(
+                                                    "サーバーアシストの {} に失敗しました",
+                                                    name
+                                                ));
+                                                None
+                                            }),
+                                        );
+                                        match __h_res_7 {
+                                            Ok(__hr) => {
+                                                __try_ret_5 = __hr;
+                                            }
+                                            Err(__hp) => {
+                                                __try_pend_6 = Some(__hp);
+                                            }
+                                        }
+                                    } else {
+                                        __try_pend_6 = Some(__payload);
+                                    }
+                                } else {
+                                    __try_pend_6 = Some(__payload);
+                                }
+                            }
+                        }
+                        if let Some(__p) = __try_pend_6 {
+                            std::panic::resume_unwind(__p);
+                        }
+                        if let Some(__v) = __try_ret_5 {
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    pub async fn cog_unload(&self) {
+        for task in self._feature_tasks {
+            task.cancel();
+        }
+        for (key, module) in self.modules.as_object().unwrap().iter() {
+            let mut hook = module
+                .get("shutdown")
+                .cloned()
+                .unwrap_or(serde_json::to_value(&(())).unwrap());
+            if !(callable(hook)) {
+                continue;
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:56:12)
+        }
+    }
+    // UNIMPLEMENTED: function `show_panel_edit` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:63:4)
+    // UNIMPLEMENTED: function `show_feature` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:99:4)
+    // UNIMPLEMENTED: function `show_feature_preset` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:118:4)
+    // UNIMPLEMENTED: function `_delegate` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:148:4)
+    // UNIMPLEMENTED: function `handle_level_rewards` has unannotated parameter(s): guild, member (core/support/server_assist/cog.py:156:4)
+    // UNIMPLEMENTED: function `handle_temp_voice_action` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:162:4)
+    // UNIMPLEMENTED: function `handle_suggestion_create` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:165:4)
+    // UNIMPLEMENTED: function `handle_suggestion_vote` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:168:4)
+    // UNIMPLEMENTED: function `handle_application_create` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:171:4)
+    // UNIMPLEMENTED: function `handle_application_review` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:174:4)
+    // UNIMPLEMENTED: function `handle_poll_create` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:176:4)
+    // UNIMPLEMENTED: function `handle_poll_vote` has unannotated parameter(s): interaction, values (core/support/server_assist/cog.py:179:4)
+    // UNIMPLEMENTED: function `handle_poll_close` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:182:4)
+    // UNIMPLEMENTED: function `handle_poll_refresh` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:185:4)
+    // UNIMPLEMENTED: function `handle_event_create` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:188:4)
+    // UNIMPLEMENTED: function `handle_event_rsvp` has unannotated parameter(s): interaction, choice (core/support/server_assist/cog.py:191:4)
+    // UNIMPLEMENTED: function `handle_event_close` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:194:4)
+    // UNIMPLEMENTED: function `handle_event_refresh` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:197:4)
+    pub async fn _dispatch(&self, hook: String, args: Vec<Value>) {
+        // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:206:8)
+        for (key, module) in self.modules.as_object().unwrap().iter() {
+            let mut callback = getattr(module, hook, ());
+            if callback.is_none() {
+                continue;
+            }
+            // UNIMPLEMENTED: `await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async) (core/support/server_assist/cog.py:214:12)
+        }
+    }
+    // UNIMPLEMENTED: function `on_member_join` has unannotated parameter(s): member (core/support/server_assist/cog.py:220:4)
+    // UNIMPLEMENTED: function `on_member_remove` has unannotated parameter(s): member (core/support/server_assist/cog.py:224:4)
+    // UNIMPLEMENTED: function `on_raw_reaction_add` has unannotated parameter(s): payload (core/support/server_assist/cog.py:228:4)
+    // UNIMPLEMENTED: function `on_raw_reaction_remove` has unannotated parameter(s): payload (core/support/server_assist/cog.py:232:4)
+    // UNIMPLEMENTED: function `on_raw_message_delete` has unannotated parameter(s): payload (core/support/server_assist/cog.py:236:4)
+    // UNIMPLEMENTED: function `on_message_delete` has unannotated parameter(s): message (core/support/server_assist/cog.py:240:4)
+    // UNIMPLEMENTED: function `on_guild_role_create` has unannotated parameter(s): role (core/support/server_assist/cog.py:244:4)
+    // UNIMPLEMENTED: function `on_guild_role_delete` has unannotated parameter(s): role (core/support/server_assist/cog.py:248:4)
+    // UNIMPLEMENTED: function `on_guild_channel_create` has unannotated parameter(s): channel (core/support/server_assist/cog.py:252:4)
+    // UNIMPLEMENTED: function `on_guild_channel_delete` has unannotated parameter(s): channel (core/support/server_assist/cog.py:256:4)
+    // UNIMPLEMENTED: function `on_invite_create` has unannotated parameter(s): invite (core/support/server_assist/cog.py:260:4)
+    // UNIMPLEMENTED: function `on_invite_delete` has unannotated parameter(s): invite (core/support/server_assist/cog.py:264:4)
+    // UNIMPLEMENTED: function `on_message` has unannotated parameter(s): message (core/support/server_assist/cog.py:268:4)
+    // UNIMPLEMENTED: function `on_voice_state_update` has unannotated parameter(s): member, before, after (core/support/server_assist/cog.py:272:4)
+    // UNIMPLEMENTED: function `on_interaction` has unannotated parameter(s): interaction (core/support/server_assist/cog.py:276:4)
+}
 
 pub async fn setup(bot: __XlateBot) {
     {

@@ -1406,23 +1406,33 @@ pub fn collect_cmd_hours() -> HashMap<String, i64> {
         let __try_res_20 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
             || -> Option<HashMap<String, i64>> {
                 // project import `core.support.usage_stats` resolved via crate::
-                let mut hourly = crate::core::support::usage_stats::usage_stats::get_store()
-                    .snapshot()
-                    .get("hourly")
-                    || __truthy(&(serde_json::Value::Object(vec![].into_iter().collect())));
+                let mut hourly = {
+                    let __v = (__get(
+                        &crate::core::support::usage_stats::usage_stats::get_store().snapshot(),
+                        "hourly",
+                    ))
+                    .clone();
+                    if __truthy(&__v) {
+                        (__v).clone()
+                    } else {
+                        serde_json::Value::Object(vec![].into_iter().collect())
+                    }
+                };
                 return Some(
                     hourly
-                        .items()
-                        .into_iter()
+                        .as_object()
+                        .unwrap()
+                        .iter()
+                        .map(|(__k, __v)| (__k.clone(), __v.clone()))
+                        .collect::<Vec<(String, serde_json::Value)>>()
+                        .iter()
                         .filter_map(|__comp_item| {
                             let (hour, bucket) = __comp_item.clone();
-                            if todo!(
-                                "UNIMPLEMENTED: isinstance target/class is not statically known"
-                            ) {
+                            if (bucket.is_object()) {
                                 Some((
                                     format!("{}", hour),
-                                    _as_count(bucket.get("commands"))
-                                        + _as_count(bucket.get("actions")),
+                                    _as_count(__get(&bucket, "commands"))
+                                        + _as_count(__get(&bucket, "actions")),
                                 ))
                             } else {
                                 None

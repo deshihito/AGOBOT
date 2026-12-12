@@ -2859,12 +2859,18 @@ impl TestAdaptiveEconomyLoop {
                 FlakyWorker(),
                 (),
             );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((r#loop.is_running())),
+            self.__base.long_message,
+            None,
         );
         r#loop.start();
         r#loop.start();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r#loop.is_running())),
+            self.__base.long_message,
+            None,
+        );
         for _ in 0..100 {
             if (calls)
                 .get("n")
@@ -2888,10 +2894,16 @@ impl TestAdaptiveEconomyLoop {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r#loop.is_running())),
+            self.__base.long_message,
+            None,
+        );
         r#loop.cancel();
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((r#loop.is_running())),
+            self.__base.long_message,
+            None,
         );
         (todo!("UNIMPLEMENTED: `asyncio.sleep()` requires an async runtime (tokio/async-std) and is unsupported")).await;
     }

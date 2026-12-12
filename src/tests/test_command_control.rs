@@ -2104,8 +2104,24 @@ impl SettingsTest {
     }
     pub async fn test_defaults_when_unset(&mut self) {
         let mut store = make_store();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(get_settings(store, 42))),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("mode").to_string()),
+                    __XlatePyVal::Str(("off").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("actions").to_string()),
+                    __XlatePyVal::List(vec![]),
+                ),
+                (
+                    __XlatePyVal::Str(("rates").to_string()),
+                    __XlatePyVal::Dict(vec![]),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_save_and_load_roundtrip(&mut self) {
@@ -2160,14 +2176,50 @@ impl SettingsTest {
         ))
         .await;
         let mut loaded = get_settings(store, 42);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((loaded)
+                    .get("mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("deny").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((loaded)
+                    .get("actions")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "actions")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("general:pay").to_string())]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((loaded)
+                    .get("rates")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "rates")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("vc:join").to_string()),
+                __XlatePyVal::Dict(vec![
+                    (
+                        __XlatePyVal::Str(("count").to_string()),
+                        __XlatePyVal::Int((3) as i128),
+                    ),
+                    (
+                        __XlatePyVal::Str(("window_seconds").to_string()),
+                        __XlatePyVal::Int((600) as i128),
+                    ),
+                ]),
+            )]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_normalize_drops_self_and_broken_values(&mut self) {
@@ -2567,7 +2619,11 @@ impl CheckTest {
             Some(counter),
             { None },
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((verdict.allowed)),
+            self.__base.long_message,
+            None,
+        );
         verdict = check(
             &(s),
             "general:pay".to_string(),
@@ -2577,8 +2633,10 @@ impl CheckTest {
             Some(counter),
             { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((verdict.allowed)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_is_manager(&mut self) {
@@ -2653,17 +2711,54 @@ impl CheckTest {
             .into_iter()
             .collect(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (todo!("UNIMPLEMENTED: keyword arguments are not supported").allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (todo!("UNIMPLEMENTED: keyword arguments are not supported").allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
         let mut verdict = todo!("UNIMPLEMENTED: keyword arguments are not supported");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((verdict.allowed)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(verdict.reason) {
+                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("rate").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            match &(verdict.retry_after) {
+                Some(__pyv_3) => __XlatePyVal::Float(*(__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Float((40.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (todo!("UNIMPLEMENTED: keyword arguments are not supported").allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_rate_is_per_user_and_action(&mut self) {
         let mut s = serde_json::Value::Object(
@@ -2704,9 +2799,54 @@ impl CheckTest {
             .collect(),
         );
         let mut counter = RateCounter::new(|| 0.0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (check(
+                    &(s),
+                    "general:status".to_string(),
+                    1,
+                    2,
+                    false,
+                    Some(counter),
+                    Some(0.0),
+                )
+                .allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (check(
+                    &(s),
+                    "general:status".to_string(),
+                    1,
+                    3,
+                    false,
+                    Some(counter),
+                    Some(1.0),
+                )
+                .allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (check(
+                    &(s),
+                    "general:exp_status".to_string(),
+                    1,
+                    2,
+                    false,
+                    Some(counter),
+                    Some(1.0),
+                )
+                .allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_mode_block_does_not_consume_rate(&mut self) {
         let mut s = serde_json::Value::Object(
@@ -2759,8 +2899,14 @@ impl CheckTest {
             Some(counter),
             Some(0.0),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(verdict.reason) {
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Str(("restricted").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut s2 = serde_json::Value::Object(
             vec![
@@ -2783,7 +2929,22 @@ impl CheckTest {
             .into_iter()
             .collect(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (check(
+                    &(s2),
+                    "general:pay".to_string(),
+                    1,
+                    2,
+                    false,
+                    Some(counter),
+                    Some(1.0),
+                )
+                .allowed),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2966,12 +3127,16 @@ impl GuardTest {
     }
     pub async fn test_default_allows_without_message(&mut self) {
         let mut interaction = FakeInteraction::new(42, serde_json::Value::Null);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard(interaction, "general:pay")).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (interaction.response.sent)
                     .iter()
-                    .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2982,8 +3147,10 @@ impl GuardTest {
     pub async fn test_deny_blocks_with_message(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
         let mut interaction = FakeInteraction::new(42, serde_json::Value::Null);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((guard(interaction, "general:pay")).await)),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.response.sent).len() as i64) as i128),
@@ -3023,12 +3190,16 @@ impl GuardTest {
             42,
             serde_json::to_value(&(fake_user(7, false, true))).unwrap(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard(interaction, "general:pay")).await)),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::List(
                 (interaction.response.sent)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3038,7 +3209,11 @@ impl GuardTest {
     }
     pub async fn test_dm_allows(&mut self) {
         let mut interaction = FakeInteraction::new((), serde_json::Value::Null);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard(interaction, "general:pay")).await)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3194,7 +3369,11 @@ impl GuardMessageTest {
         crate::core::support::guild_settings::set_store({ None });
     }
     pub async fn test_default_allows(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard_message(fake_message(42, ()), IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_deny_blocks_each_message_trigger(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
@@ -3202,17 +3381,24 @@ impl GuardMessageTest {
             let __t = ((IMAKITA_ACTION_ID, COMMENTGACHA_ACTION_ID, OMIKUJI_ACTION_ID));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            let __ut_label_5 = vec![format!(
+            let __ut_label_11 = vec![format!(
                 "action_id={}",
                 __xlate_py_repr(&__XlatePyVal::Str((action_id).to_string()))
             )]
             .join(", ");
-            let __ut_res_4 = __xlate_catch_future(async {
-                todo!("UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison");
-            }).await;
-            if let Err((__kind, __msg)) = __ut_res_4 {
+            let __ut_res_10 = __xlate_catch_future(async {
+                __xlate_assert_false(
+                    __XlatePyVal::Bool(((guard_message(fake_message(42, ()), action_id)).await)),
+                    self.__base.long_message,
+                    None,
+                );
+            })
+            .await;
+            if let Err((__kind, __msg)) = __ut_res_10 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_5, __kind, __msg));
+                    self.__base
+                        .sub_failures
+                        .push((__ut_label_11, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3221,26 +3407,48 @@ impl GuardMessageTest {
     }
     pub async fn test_allow_mode_blocks_unlisted_message_trigger(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard_message(fake_message(42, ()), IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((guard_message(fake_message(42, ()), COMMENTGACHA_ACTION_ID)).await),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_manager_not_blocked(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
         let mut message = fake_message(42, fake_user(7, false, true));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_dm_allows(&mut self) {
         (self.store.update(42, COMMAND_CONTROL_SECTION)).await;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard_message(fake_message((), ()), IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_rate_blocks_second_trigger(&mut self) {
         (self.store.update(4242, COMMAND_CONTROL_SECTION)).await;
         let mut message = fake_message(4242, fake_user(777, false, false));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((guard_message(message, IMAKITA_ACTION_ID)).await)),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3287,7 +3495,7 @@ impl PanelTest {
     }
     pub fn test_panel_builds_and_picker_excludes_self(&mut self) {
         // UNIMPLEMENTED: project import `core.support.bot_fixer` has unresolved symbol(s): BotFixerPanel, _actions_of_root (tests/test_command_control.py:279:8)
-        let mut panel = BotFixerPanel(
+        let mut panel = BotFixerPanel::new(
             (),
             serde_json::Value::Object(
                 vec![
@@ -3307,9 +3515,15 @@ impl PanelTest {
                 .into_iter()
                 .collect(),
             ),
+            (),
+            (),
+            (),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((panel.area).to_string()),
+            __XlatePyVal::Str(("command").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut values = _actions_of_root("support")
             .into_iter()
@@ -3379,13 +3593,24 @@ impl PanelTest {
     pub fn test_message_only_actions_not_in_registry(&mut self) {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((IMAKITA_ACTION_ID).to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (registry)), "ActionRegistry".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str((COMMENTGACHA_ACTION_ID).to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (registry)), "ActionRegistry".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((OMIKUJI_ACTION_ID).to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (registry)), "ActionRegistry".to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -3429,7 +3654,21 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.get("support:bot_fixer".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_13) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_13)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

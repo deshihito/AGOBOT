@@ -2358,7 +2358,8 @@ impl UnifiedCallSitesTest {
     pub fn test_help_summary_comes_from_command_meta(&mut self) {
         // UNIMPLEMENTED: project import `cogs.help` has unresolved symbol(s): CatalogHelpCommand (tests/test_messages.py:115:8)
         // UNIMPLEMENTED: project import `core.help.help.command_meta` has unresolved symbol(s): COMMAND_META (tests/test_messages.py:116:8)
-        let mut cmd = CatalogHelpCommand();
+        let mut cmd =
+            CatalogHelpCommand::new(serde_json::Value::Object(vec![].into_iter().collect()));
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

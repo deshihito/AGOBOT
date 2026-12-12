@@ -1994,9 +1994,9 @@ impl HelpActionIntegrationTest {
             .sum::<i64>();
         let mut expected = ((crate::core::general::action_registry::default_registry()
             .all()
-            .into_iter()
-            .filter(|s| s.root != "help")
-            .map(|s| s)
+            .iter()
+            .filter(|s| (**s).root.as_str() != "help")
+            .map(|s| *s)
             .collect::<Vec<_>>())
         .len() as i64);
         __xlate_assert_eq(

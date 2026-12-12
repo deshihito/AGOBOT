@@ -2,21 +2,15 @@
  "source": "core/general/miq/miq_styles.py",
  "from": "python",
  "to": "rust",
- "total": 3950,
- "full": 3564,
- "partial": 26,
+ "total": 2692,
+ "full": 2443,
+ "partial": 37,
  "unsupported": [
   {
    "src": "core/general/miq/miq_styles.py:6:0",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `miq` has unresolved symbol(s): MIQ_H, MIQ_NEW_H, MIQ_NEW_W, MIQ_W, _MIQ_ASSET_FONTS, _miq_draw_centered, _miq_draw_name_units, _miq_draw_units_line, _miq_fit, _miq_fit_units, _miq_load_font, _miq_mix, _miq_open_avatar, _miq_render_emoji_unit, _miq_save_png, _miq_truncate_units, _miq_unit_font, _miq_units_width, _miq_wrap, render_miq_frames"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:18:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/general/miq/miq_styles.py:20:10",
@@ -32,9 +26,9 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:23:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Iterator` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageSequence.Iterator is unsupported (no proven rule)"
   },
   {
    "src": "core/general/miq/miq_styles.py:26:19",
@@ -97,16 +91,10 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:61:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:64:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:68:10",
@@ -115,40 +103,28 @@
    "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:69:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:69:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:70:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `grayscale` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.grayscale is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:71:9",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:71:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `autocontrast` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:72:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Contrast` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageEnhance.Contrast is unsupported (enhancement rounding is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:72:9",
@@ -158,9 +134,9 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:73:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `posterize` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.posterize is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:73:9",
@@ -170,117 +146,57 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:74:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:78:18",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:79:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:84:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:84:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:85:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:86:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:86:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:86:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:87:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `composite` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:88:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:93:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:93:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:94:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:94:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:95:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:95:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:96:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:96:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:107:12",
@@ -301,52 +217,22 @@
    "reason": "unknown function `_miq_units_width` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:115:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:115:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:119:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:119:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:120:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:120:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:121:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:126:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/general/miq/miq_styles.py:129:10",
@@ -374,15 +260,15 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:133:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:134:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GaussianBlur` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:134:9",
@@ -392,9 +278,9 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:135:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Brightness` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:135:9",
@@ -403,76 +289,34 @@
    "reason": "method `enhance` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:136:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:136:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blend` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:138:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.blend is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:142:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:143:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:144:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:144:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:144:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:146:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:147:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:153:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:153:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:156:16",
@@ -501,26 +345,14 @@
   {
    "src": "core/general/miq/miq_styles.py:183:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:183:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:185:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:185:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:186:16",
@@ -531,26 +363,14 @@
   {
    "src": "core/general/miq/miq_styles.py:187:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:187:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:188:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:188:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:193:11",
@@ -561,98 +381,50 @@
   {
    "src": "core/general/miq/miq_styles.py:195:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:195:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:196:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:196:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:198:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:198:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:199:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:199:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:201:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:201:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:202:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:202:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:203:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:203:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:204:11",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:209:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/general/miq/miq_styles.py:212:10",
@@ -668,15 +440,15 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:215:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:216:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GaussianBlur` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFilter.GaussianBlur is unsupported (filter kernel is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:216:9",
@@ -686,9 +458,9 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:217:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Brightness` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:217:9",
@@ -697,22 +469,10 @@
    "reason": "method `enhance` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:218:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:218:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blend` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:220:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.blend is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:227:17",
@@ -723,26 +483,14 @@
   {
    "src": "core/general/miq/miq_styles.py:228:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:228:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:229:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:229:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:230:15",
@@ -753,50 +501,26 @@
   {
    "src": "core/general/miq/miq_styles.py:231:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:231:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:237:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:237:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:242:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:242:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:254:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:254:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:258:11",
@@ -805,88 +529,34 @@
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:263:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:266:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:267:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:276:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:276:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:280:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:280:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:280:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:281:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:282:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:282:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:282:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:283:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:284:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:287:16",
@@ -903,14 +573,8 @@
   {
    "src": "core/general/miq/miq_styles.py:311:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:311:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:312:15",
@@ -921,146 +585,68 @@
   {
    "src": "core/general/miq/miq_styles.py:318:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:318:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:319:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:319:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:320:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:320:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:323:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:323:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:324:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:324:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:325:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:325:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:326:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:326:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:329:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:329:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:330:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:330:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:331:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:331:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:335:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:335:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:336:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:336:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:337:11",
@@ -1069,34 +655,22 @@
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:342:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:345:10",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:346:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:346:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:347:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Brightness` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageEnhance.Brightness is unsupported (enhancement rounding is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:347:9",
@@ -1105,82 +679,40 @@
    "reason": "method `enhance` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:348:25",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:348:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blend` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:350:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.blend is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:357:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:358:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:361:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:361:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (fill shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:362:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:363:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:365:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:365:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:366:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:366:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:369:16",
@@ -1197,26 +729,14 @@
   {
    "src": "core/general/miq/miq_styles.py:373:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:373:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:389:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:389:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:390:11",
@@ -1315,88 +835,46 @@
    "reason": "function `_miq_truncate` has unannotated parameter(s): draw, font"
   },
   {
-   "src": "core/general/miq/miq_styles.py:564:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:567:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:570:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:571:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:573:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:573:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:575:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:575:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:577:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:577:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:579:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:579:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:580:32",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:580:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `alpha_composite` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:580:10",
@@ -1406,9 +884,9 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:581:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:588:10",
@@ -1417,40 +895,10 @@
    "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:592:43",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:592:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:592:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `grayscale` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:593:17",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:594:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `invert` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:594:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.grayscale is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:594:4",
@@ -1459,28 +907,16 @@
    "reason": "method `paste` has no rule"
   },
   {
-   "src": "core/general/miq/miq_styles.py:595:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `filter` has no rule"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:595:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `autocontrast` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.autocontrast is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:596:16",
    "node": "MethodCall",
    "rule": null,
    "reason": "method `point` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:597:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
   },
   {
    "src": "core/general/miq/miq_styles.py:597:4",
@@ -1490,69 +926,39 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:598:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:599:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:599:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:603:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:603:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:604:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:604:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:605:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:605:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:606:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:606:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:618:17",
@@ -1569,50 +975,26 @@
   {
    "src": "core/general/miq/miq_styles.py:620:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:620:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:624:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:624:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:625:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:625:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:628:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:628:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (points shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:637:11",
@@ -1621,94 +1003,34 @@
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:642:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:647:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:648:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:656:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:656:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:668:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:668:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:669:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:670:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:674:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:674:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:675:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:675:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:676:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:676:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:679:16",
@@ -1725,32 +1047,14 @@
   {
    "src": "core/general/miq/miq_styles.py:683:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:683:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:689:22",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `_miq_open_avatar` (no rule; not defined in this module)"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:689:22",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `convert` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:689:9",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `fit` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageOps.fit is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:690:9",
@@ -1766,39 +1070,21 @@
   },
   {
    "src": "core/general/miq/miq_styles.py:691:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:692:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:693:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:693:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:706:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:706:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:707:11",
@@ -1825,136 +1111,64 @@
    "reason": "function `_miq_draw_vertical` has unannotated parameter(s): img, draw, columns, primary_path, fill"
   },
   {
-   "src": "core/general/miq/miq_styles.py:784:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:795:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:796:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:797:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:797:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:797:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:798:39",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GaussianBlur` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:798:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `filter` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:798:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `blend` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:799:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.blend is unsupported (image type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:802:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:802:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:803:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:803:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:806:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:806:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `polygon` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:811:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:811:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:812:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:812:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `ellipse` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:814:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:815:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:827:16",
@@ -1971,26 +1185,14 @@
   {
    "src": "core/general/miq/miq_styles.py:835:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:835:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:836:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:836:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:840:11",
@@ -1999,46 +1201,16 @@
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:845:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:855:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:856:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:861:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:862:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:863:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:863:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:866:16",
@@ -2055,26 +1227,14 @@
   {
    "src": "core/general/miq/miq_styles.py:876:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:876:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:880:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:880:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `line` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:890:11",
@@ -2083,76 +1243,28 @@
    "reason": "unknown function `_miq_save_png` (no rule; not defined in this module)"
   },
   {
-   "src": "core/general/miq/miq_styles.py:895:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq_styles.py:905:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:906:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:923:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:924:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:924:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:924:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:925:27",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `GaussianBlur` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:925:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `filter` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.filter is unsupported (operation is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq_styles.py:926:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:928:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq_styles.py:929:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (source type not proven)"
   },
   {
    "src": "core/general/miq/miq_styles.py:932:16",
@@ -2173,6 +1285,12 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "star import resolved for emitted/re-exported names; names the target could not emit stay unresolved"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:18:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:23:4",
@@ -2199,10 +1317,22 @@
    "reason": "list comprehension lowered to iterator chain"
   },
   {
+   "src": "core/general/miq/miq_styles.py:61:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/miq/miq_styles.py:105:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:126:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:169:4",
@@ -2211,10 +1341,22 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq_styles.py:209:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/miq/miq_styles.py:248:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:263:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:296:4",
@@ -2241,6 +1383,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq_styles.py:342:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/miq/miq_styles.py:382:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -2251,6 +1399,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:564:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:621:4",
@@ -2265,6 +1419,12 @@
    "reason": "for-loop over iterable lowered to Rust for-in"
   },
   {
+   "src": "core/general/miq/miq_styles.py:642:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/miq/miq_styles.py:659:4",
    "node": "For",
    "rule": "py-for-iter",
@@ -2275,6 +1435,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:784:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:804:4",
@@ -2289,10 +1455,22 @@
    "reason": "dict literal lowered to HashMap"
   },
   {
+   "src": "core/general/miq/miq_styles.py:845:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": ":0:0",
    "node": "DictLit",
    "rule": "py-dict",
    "reason": "dict literal lowered to HashMap"
+  },
+  {
+   "src": "core/general/miq/miq_styles.py:895:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq_styles.py:915:4",

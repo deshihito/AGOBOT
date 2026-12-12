@@ -2,8 +2,8 @@
  "source": "tests/test_embeds_and_shortcut_guard.py",
  "from": "python",
  "to": "rust",
- "total": 197,
- "full": 157,
+ "total": 199,
+ "full": 160,
  "partial": 12,
  "unsupported": [
   {
@@ -104,12 +104,6 @@
   },
   {
    "src": "tests/test_embeds_and_shortcut_guard.py:39:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_embeds_and_shortcut_guard.py:53:12",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

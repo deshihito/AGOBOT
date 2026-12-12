@@ -2,9 +2,9 @@
  "source": "core/general/meme.py",
  "from": "python",
  "to": "rust",
- "total": 315,
- "full": 279,
- "partial": 9,
+ "total": 305,
+ "full": 270,
+ "partial": 10,
  "unsupported": [
   {
    "src": "core/general/meme.py:6:0",
@@ -23,12 +23,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `_meme_fit` has unannotated parameter(s): draw"
-  },
-  {
-   "src": "core/general/meme.py:61:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/general/meme.py:69:4",
@@ -50,21 +44,15 @@
   },
   {
    "src": "core/general/meme.py:86:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.Draw is unsupported (image type not proven)"
   },
   {
    "src": "core/general/meme.py:100:16",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/meme.py:100:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/meme.py:105:8",
@@ -193,6 +181,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/meme.py:61:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/meme.py:98:8",

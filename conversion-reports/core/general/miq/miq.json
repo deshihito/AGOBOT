@@ -2,9 +2,9 @@
  "source": "core/general/miq/miq.py",
  "from": "python",
  "to": "rust",
- "total": 1183,
- "full": 1038,
- "partial": 62,
+ "total": 1165,
+ "full": 1028,
+ "partial": 65,
  "unsupported": [
   {
    "src": "core/general/miq/miq.py:9:0",
@@ -31,12 +31,6 @@
    "reason": "variable(s) assigned inside `try`/`except` (cmap) escape into enclosing scope"
   },
   {
-   "src": "core/general/miq/miq.py:186:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq.py:191:66",
    "node": "MethodCall",
    "rule": null,
@@ -47,12 +41,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/general/miq/miq.py:218:4",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/general/miq/miq.py:225:12",
@@ -74,9 +62,9 @@
   },
   {
    "src": "core/general/miq/miq.py:250:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq.py:261:0",
@@ -151,70 +139,16 @@
    "reason": "function `_miq_unit_font` has unannotated parameter(s): chain"
   },
   {
-   "src": "core/general/miq/miq.py:433:8",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
-  {
    "src": "core/general/miq/miq.py:435:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `truetype` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:436:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:437:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageFont.truetype is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq.py:437:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/general/miq/miq.py:437:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:438:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `getbbox` has no rule"
-  },
-  {
-   "src": "core/general/miq/miq.py:441:29",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/miq/miq.py:441:39",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/miq/miq.py:441:51",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
-  },
-  {
-   "src": "core/general/miq/miq.py:441:61",
-   "node": "Subscript",
-   "rule": "py-try-untyped-subscript",
-   "reason": "untyped subscript inside `try`/`except` cannot guarantee KeyError/IndexError exception type"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/general/miq/miq.py:447:0",
@@ -537,6 +471,12 @@
    "reason": "module-level mutable global modelled as OnceLock<Mutex<T>>; reads clone"
   },
   {
+   "src": "core/general/miq/miq.py:186:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/general/miq/miq.py:191:24",
    "node": "Call",
    "rule": "py-import-stdlib",
@@ -547,6 +487,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:218:4",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq.py:221:4",
@@ -631,6 +577,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/general/miq/miq.py:433:8",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/miq/miq.py:443:8",

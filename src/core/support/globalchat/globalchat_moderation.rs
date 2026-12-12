@@ -8,6 +8,10 @@ use std::collections::HashMap;
 
 use serde_json::Value;
 
+static __XLATE_NULL: serde_json::Value = serde_json::Value::Null;
+fn __get<'a>(v: &'a serde_json::Value, k: &str) -> &'a serde_json::Value {
+    v.get(k).unwrap_or(&__XLATE_NULL)
+}
 fn __truthy(v: &serde_json::Value) -> bool {
     match v {
         serde_json::Value::Null => false,
@@ -644,31 +648,48 @@ pub fn _int_list(value: &Value) -> Vec<i64> {
 
 pub fn settings(guild_id: i64) -> HashMap<String, Vec<Value>> {
     let mut raw = get_store().get(guild_id, SECTION.to_string());
-    let mut words = raw.get("ng_words");
+    let mut words = __get(&raw, "ng_words");
     HashMap::from([
         (
             "ng_words".to_string(),
-            if todo!("UNIMPLEMENTED: isinstance target/class is not statically known") {
-                words
-                    .into_iter()
-                    .filter(|w| {
-                        todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-                    })
-                    .map(|w| w)
-                    .collect::<Vec<_>>()
+            if (words.is_array()) {
+                {
+                    let __v = (words);
+                    let mut __items: Vec<Value> = Vec::new();
+                    if let Some(__o) = __v.as_object() {
+                        __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                    } else if let Some(__a) = __v.as_array() {
+                        __items = __a.clone();
+                    } else if let Some(__s) = __v.as_str() {
+                        __items = __s
+                            .chars()
+                            .map(|__c| Value::String(__c.to_string()))
+                            .collect();
+                    }
+                    __items.into_iter()
+                }
+                .filter(|w| (w.is_string()))
+                .map(|w| w)
+                .collect::<Vec<_>>()
             } else {
-                vec![]
+                {
+                    let __src: Vec<String> = (vec![]);
+                    __src
+                        .into_iter()
+                        .map(|__x| serde_json::to_value(&(__x)).unwrap())
+                        .collect::<Vec<Value>>()
+                }
             },
         ),
         ("blocked_users".to_string(), {
-            let __src: Vec<i64> = (_int_list(raw.get("blocked_users")));
+            let __src: Vec<i64> = (_int_list(__get(&raw, "blocked_users")));
             __src
                 .into_iter()
                 .map(|__x| serde_json::to_value(&(__x)).unwrap())
                 .collect::<Vec<Value>>()
         }),
         ("blocked_guilds".to_string(), {
-            let __src: Vec<i64> = (_int_list(raw.get("blocked_guilds")));
+            let __src: Vec<i64> = (_int_list(__get(&raw, "blocked_guilds")));
             __src
                 .into_iter()
                 .map(|__x| serde_json::to_value(&(__x)).unwrap())

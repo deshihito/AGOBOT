@@ -3512,7 +3512,7 @@ pub fn _cmd_run(args: __XlateArgs) -> i64 {
     let mut profile = if (args.clone().get_opt_string("profile")).is_some() {
         cfg.profile((args.clone().get_opt_string("profile")).unwrap())
     } else {
-        cfg.main
+        Some(cfg.main)
     };
     if profile.is_none() {
         eprintln!(

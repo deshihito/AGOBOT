@@ -2,9 +2,9 @@
  "source": "tests/test_gvc_room_themes.py",
  "from": "python",
  "to": "rust",
- "total": 1022,
- "full": 959,
- "partial": 36,
+ "total": 1040,
+ "full": 984,
+ "partial": 37,
  "unsupported": [
   {
    "src": "tests/test_gvc_room_themes.py:83:8",
@@ -61,12 +61,6 @@
    "reason": "method `send` has unannotated parameter `content`"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:173:8",
    "node": "Import",
    "rule": "py-stdlib-unittest",
@@ -91,36 +85,6 @@
    "reason": "method `delete` has unannotated parameter `user_id`"
   },
   {
-   "src": "tests/test_gvc_room_themes.py:258:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:263:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:269:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:275:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:280:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_gvc_room_themes.py:306:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
@@ -131,12 +95,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `run_command` has unannotated parameter `user_id`"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:338:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_gvc_room_themes.py:342:8",
@@ -158,12 +116,6 @@
   },
   {
    "src": "tests/test_gvc_room_themes.py:346:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_gvc_room_themes.py:347:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -319,6 +271,12 @@
    "node": "Call",
    "rule": "py-stdlib-tempfile",
    "reason": "TemporaryDirectory cleanup on early exit is deferred to drop; normal-flow removal matches CPython"
+  },
+  {
+   "src": "tests/test_gvc_room_themes.py:347:49",
+   "node": "SetComp",
+   "rule": "py-setcomp",
+   "reason": "set comprehension lowered to HashSet (iteration order unspecified)"
   },
   {
    "src": "tests/test_gvc_room_themes.py:18:20",

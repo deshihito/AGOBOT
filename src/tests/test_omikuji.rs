@@ -134,15 +134,6 @@ fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
     }
     xs[i as usize].clone()
 }
-fn __xlate_str_index(__s: impl AsRef<str>, __idx: i64) -> String {
-    let __chars: Vec<char> = __s.as_ref().chars().collect();
-    let __len = __chars.len() as i64;
-    let __i = if __idx < 0 { __len + __idx } else { __idx };
-    if __i < 0 || __i >= __len {
-        __xlate_raise("IndexError", "string index out of range".to_string());
-    }
-    __chars[__i as usize].to_string()
-}
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
     unsafe fn clone(_: *const ()) -> RawWaker {
@@ -744,160 +735,6 @@ impl __XlateTempFile {
     }
 }
 
-#[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
-impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
-    fn write(&mut self, s: impl AsRef<str>) -> i64 {
-        let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
-        for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
-            self.pos += 1;
-        }
-        chars.len() as i64
-    }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
-    fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let out: String = self.buf[self.pos..].iter().collect();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out: String = self.buf[self.pos..end].iter().collect();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
-#[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
-impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
-    fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
-        for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
-            self.pos += 1;
-        }
-        b.len() as i64
-    }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
-    fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let out = self.buf[self.pos..].to_vec();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out = self.buf[self.pos..end].to_vec();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -2779,7 +2616,7 @@ fn __xlate_assert_count_eq(
 
 // UNIMPLEMENTED: from unittest import mock is unsupported (tests/test_omikuji.py:18:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_omikuji.py:24:0)
+// PIL import (subset mapped)
 
 // project import `core.general.omikuji` resolved via crate::
 
@@ -2961,7 +2798,7 @@ impl PoolCoverageTest {
     }
     pub fn test_all_ranks_have_full_pools(&mut self) {
         for rank in F.RANKS {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (name, pools) escape into enclosing scope (tests/test_omikuji.py:65:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (pools, name) escape into enclosing scope (tests/test_omikuji.py:65:12)
         }
     }
     pub fn test_text_lengths_fit_the_slip_layout(&mut self) {
@@ -3223,8 +3060,11 @@ impl DailyFixTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_next_day_redraws(&mut self) {
@@ -3263,15 +3103,28 @@ impl DailyFixTest {
         let mut b = crate::core::general::omikuji::fortunes::draw_fortune(
             crate::core::general::omikuji::fortunes::seeded_rng(1, 2, "2026-11-09".to_string()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (a)), "Fortune".to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (b)), "Fortune".to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((a.rank).to_string()),
+            __XlatePyVal::List(
+                (F.RANKS)
+                    .iter()
+                    .map(|__pyv_3| __XlatePyVal::Str((__pyv_3).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_true(
             __XlatePyVal::Bool(
                 ({
-                    let __cmp_2 = a.number;
-                    (1 <= __cmp_2) && (__cmp_2 <= 100)
+                    let __cmp_4 = a.number;
+                    (1 <= __cmp_4) && (__cmp_4 <= 100)
                 }),
             ),
             self.__base.long_message,
@@ -3301,8 +3154,11 @@ impl DailyFixTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3423,7 +3279,7 @@ impl UnlimitedUserTest {
                 Some("2026-11-09".to_string()),
             );
             {
-                results.insert((fortune.rank, fortune.number));
+                results.insert(serde_json::to_value(&((fortune.rank, fortune.number))).unwrap());
             };
         }
         __xlate_assert_cmp(
@@ -3451,8 +3307,11 @@ impl UnlimitedUserTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (second)), "Fortune".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3509,12 +3368,12 @@ impl RenderTest {
             (100, ("百").to_string()),
         ]);
         for (number, expected) in cases.iter() {
-            let __ut_label_4 = vec![format!(
+            let __ut_label_6 = vec![format!(
                 "number={}",
                 __xlate_py_repr(&__XlatePyVal::Int((number) as i128))
             )]
             .join(", ");
-            let __ut_res_3 = __xlate_catch(|| {
+            let __ut_res_5 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::render::kanji_number(number)).to_string(),
@@ -3524,9 +3383,9 @@ impl RenderTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_3 {
+            if let Err((__kind, __msg)) = __ut_res_5 {
                 if __kind == "AssertionError" {
-                    self.__base.sub_failures.push((__ut_label_4, __kind, __msg));
+                    self.__base.sub_failures.push((__ut_label_6, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -3623,11 +3482,7 @@ impl RenderTest {
                 .collect::<Vec<_>>(),
             "normal".to_string(),
         );
-        let mut img = Image
-            .open(__XlateBytesIO::new(
-                crate::core::general::omikuji::render::render_omikuji_png(fortune),
-            ))
-            .convert("RGB");
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)").convert("RGB");
         // UNIMPLEMENTED: function `is_ink` has unannotated parameter(s): px (tests/test_omikuji.py:229:8)
         let mut invaded =
             todo!("UNIMPLEMENTED: comprehensions with multiple generators are not supported");
@@ -3639,370 +3494,7 @@ impl RenderTest {
 
 // UNIMPLEMENTED: function `_fake_message` has unannotated parameter(s): guild_id, user_id, content, bot, webhook_id, dm (tests/test_omikuji.py:237:0)
 
-pub struct TriggerTest {
-    pub __base: __XlateTestCase,
-    pub _tmp: __XlateTempDir,
-    pub now: Vec<f64>,
-    pub cog: Option<Value>,
-}
-impl TriggerTest {
-    pub fn new() -> Self {
-        let mut __this = Self {
-            __base: __XlateTestCase::new(),
-            _tmp: __XlateTempDir::new(None, None, None, true, true),
-            now: Vec::new(),
-            cog: None,
-        };
-        __this
-    }
-    pub fn __xlate_run_cleanups(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "tearDown" => __xlate_catch(|| {
-                            self.tearDown();
-                        }),
-                        "_dispatch" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self._dispatch(
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                ))
-                                .await;
-                            });
-                        }),
-                        "test_ja_guild_trigger_posts_result" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_ja_guild_trigger_posts_result()).await;
-                            });
-                        }),
-                        "test_bot_fixer_blocked_guild_does_not_trigger" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_bot_fixer_blocked_guild_does_not_trigger()).await;
-                            });
-                        }),
-                        "test_non_ja_guild_does_not_trigger" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_non_ja_guild_does_not_trigger()).await;
-                            });
-                        }),
-                        "test_bot_author_does_not_trigger" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_bot_author_does_not_trigger()).await;
-                            });
-                        }),
-                        "test_webhook_does_not_trigger" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_webhook_does_not_trigger()).await;
-                            });
-                        }),
-                        "test_dm_does_not_trigger" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_dm_does_not_trigger()).await;
-                            });
-                        }),
-                        "test_no_trigger_phrase_no_post" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_no_trigger_phrase_no_post()).await;
-                            });
-                        }),
-                        "test_exempt_user_can_trigger_repeatedly" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_exempt_user_can_trigger_repeatedly()).await;
-                            });
-                        }),
-                        "test_cooldown_blocks_repeat_and_same_image_after" => __xlate_catch(|| {
-                            __xlate_block_on(async {
-                                (self.test_cooldown_blocks_repeat_and_same_image_after()).await;
-                            });
-                        }),
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub async fn __xlate_run_cleanups_async(&mut self) -> Vec<(String, String)> {
-        let mut __errs: Vec<(String, String)> = Vec::new();
-        while let Some(__cleanup) = self.__base.cleanups.pop() {
-            match __cleanup {
-                __XlateCleanup::Named(__name) => {
-                    let __res: Result<(), (String, String)> = match __name.as_str() {
-                        "setUp" => __xlate_catch(|| {
-                            self.setUp();
-                        }),
-                        "tearDown" => __xlate_catch(|| {
-                            self.tearDown();
-                        }),
-                        "_dispatch" => {
-                            __xlate_catch_future(async {
-                                (self._dispatch(
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                    todo!("UNIMPLEMENTED: cleanup method argument"),
-                                ))
-                                .await;
-                            })
-                            .await
-                        }
-                        "test_ja_guild_trigger_posts_result" => {
-                            __xlate_catch_future(async {
-                                (self.test_ja_guild_trigger_posts_result()).await;
-                            })
-                            .await
-                        }
-                        "test_bot_fixer_blocked_guild_does_not_trigger" => {
-                            __xlate_catch_future(async {
-                                (self.test_bot_fixer_blocked_guild_does_not_trigger()).await;
-                            })
-                            .await
-                        }
-                        "test_non_ja_guild_does_not_trigger" => {
-                            __xlate_catch_future(async {
-                                (self.test_non_ja_guild_does_not_trigger()).await;
-                            })
-                            .await
-                        }
-                        "test_bot_author_does_not_trigger" => {
-                            __xlate_catch_future(async {
-                                (self.test_bot_author_does_not_trigger()).await;
-                            })
-                            .await
-                        }
-                        "test_webhook_does_not_trigger" => {
-                            __xlate_catch_future(async {
-                                (self.test_webhook_does_not_trigger()).await;
-                            })
-                            .await
-                        }
-                        "test_dm_does_not_trigger" => {
-                            __xlate_catch_future(async {
-                                (self.test_dm_does_not_trigger()).await;
-                            })
-                            .await
-                        }
-                        "test_no_trigger_phrase_no_post" => {
-                            __xlate_catch_future(async {
-                                (self.test_no_trigger_phrase_no_post()).await;
-                            })
-                            .await
-                        }
-                        "test_exempt_user_can_trigger_repeatedly" => {
-                            __xlate_catch_future(async {
-                                (self.test_exempt_user_can_trigger_repeatedly()).await;
-                            })
-                            .await
-                        }
-                        "test_cooldown_blocks_repeat_and_same_image_after" => {
-                            __xlate_catch_future(async {
-                                (self.test_cooldown_blocks_repeat_and_same_image_after()).await;
-                            })
-                            .await
-                        }
-                        _ => Ok(()),
-                    };
-                    if let Err(__e) = __res {
-                        __errs.push(__e);
-                    }
-                }
-                __XlateCleanup::Closure(mut __f) => {
-                    if let Err(__e) = __xlate_catch(|| __f()) {
-                        __errs.push(__e);
-                    }
-                }
-            }
-        }
-        __errs
-    }
-    pub fn setUp(&mut self) {
-        self._tmp = __XlateTempDir::new(None, None, None, false, true);
-        // UNIMPLEMENTED: project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog (tests/test_omikuji.py:257:8)
-        self.now = vec![1000.0];
-        self.cog = Some(serde_json::to_value(&(OmikujiCog())).unwrap());
-    }
-    pub fn tearDown(&mut self) {
-        self._tmp.cleanup();
-    }
-    pub async fn _dispatch<__T0, __T1>(&mut self, __arg0: __T0, __arg1: __T1) {
-        todo!("UNIMPLEMENTED: method `_dispatch` has unannotated parameter `message`")
-    }
-    pub async fn test_ja_guild_trigger_posts_result(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, (), false);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((replies).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_assert_in(
-            __XlatePyVal::Str(("file").to_string()),
-            __XlatePyVal::Str((__xlate_index(&replies, 0 as i64)).to_string()),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_bot_fixer_blocked_guild_does_not_trigger(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, (), false);
-        // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_omikuji.py:282:8)
-        guard.assert_awaited_once();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_6| __XlatePyVal::Str((__pyv_6).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_non_ja_guild_does_not_trigger(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, (), false);
-        (self._dispatch(message, "en".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_bot_author_does_not_trigger(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", true, (), false);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_10| __XlatePyVal::Str((__pyv_10).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_webhook_does_not_trigger(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, 999, false);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_12| __XlatePyVal::Str((__pyv_12).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_dm_does_not_trigger(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, (), true);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_14| __XlatePyVal::Str((__pyv_14).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_no_trigger_phrase_no_post(&mut self) {
-        let (mut message, mut replies) = _fake_message(111, 222, "こんにちは", false, (), false);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::List(
-                (replies)
-                    .iter()
-                    .map(|__pyv_16| __XlatePyVal::Str((__pyv_16).to_string()))
-                    .collect(),
-            ),
-            __XlatePyVal::List(vec![]),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_exempt_user_can_trigger_repeatedly(&mut self) {
-        let (mut message, mut replies) = _fake_message(
-            111,
-            1320705325686587408,
-            "おみくじ引きたい",
-            false,
-            (),
-            false,
-        );
-        (self._dispatch(message, "ja".to_string())).await;
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((replies).len() as i64) as i128),
-            __XlatePyVal::Int((2) as i128),
-            self.__base.long_message,
-            None,
-        );
-    }
-    pub async fn test_cooldown_blocks_repeat_and_same_image_after(&mut self) {
-        let (mut message, mut replies) =
-            _fake_message(111, 222, "おみくじ引きたい", false, (), false);
-        (self._dispatch(message, "ja".to_string())).await;
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((replies).len() as i64) as i128),
-            __XlatePyVal::Int((1) as i128),
-            self.__base.long_message,
-            None,
-        );
-        __xlate_index(&self.now, 0 as i64) += ((31) as f64);
-        (self._dispatch(message, "ja".to_string())).await;
-        __xlate_assert_eq(
-            __XlatePyVal::Int(((replies).len() as i64) as i128),
-            __XlatePyVal::Int((2) as i128),
-            self.__base.long_message,
-            None,
-        );
-        let mut first_bytes = __xlate_str_index(&__xlate_index(&replies, 0 as i64), "file" as i64)
-            .fp
-            .getvalue();
-        let mut second_bytes = __xlate_str_index(&__xlate_index(&replies, 1 as i64), "file" as i64)
-            .fp
-            .getvalue();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-    }
-}
+// UNIMPLEMENTED: class TriggerTest: inheritance from unittest.IsolatedAsyncioTestCase is not supported in v1 (tests/test_omikuji.py:254:0)
 
 pub struct PanelTest {
     pub __base: __XlateTestCase,
@@ -4085,7 +3577,19 @@ impl PanelTest {
         // UNIMPLEMENTED: project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog (tests/test_omikuji.py:335:8)
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut cog = OmikujiCog();
+        let mut cog = OmikujiCog::new(
+            __XlateNamespace::new(vec![]),
+            OmikujiStore::new(
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&tmp.name())
+                        .join(&"omikuji.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+            ),
+            || 1000.0,
+        );
         let mut sent = vec![];
         #[derive(Clone, Debug)]
         pub struct _Response {}
@@ -4147,7 +3651,19 @@ impl PanelTest {
         // UNIMPLEMENTED: project import `core.general.omikuji.cog` has unresolved symbol(s): OmikujiCog (tests/test_omikuji.py:366:8)
         let mut tmp = __XlateTempDir::new(None, None, None, false, true);
         todo!("UNIMPLEMENTED: addCleanup: addCleanup callable form is unsupported");
-        let mut cog = OmikujiCog();
+        let mut cog = OmikujiCog::new(
+            __XlateNamespace::new(vec![]),
+            OmikujiStore::new(
+                serde_json::to_value(
+                    &(std::path::PathBuf::from(&tmp.name())
+                        .join(&"omikuji.json")
+                        .to_string_lossy()
+                        .into_owned()),
+                )
+                .unwrap(),
+            ),
+            || 1000.0,
+        );
         let mut sent = vec![];
         #[derive(Clone, Debug)]
         pub struct _Response {}
@@ -4264,7 +3780,7 @@ impl FormatWeightsTest {
             __XlatePyVal::List(
                 (F.FORMATS)
                     .iter()
-                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
+                    .map(|__pyv_8| __XlatePyVal::Str((__pyv_8).to_string()))
                     .collect(),
             ),
             __XlatePyVal::Tuple(vec![
@@ -4301,12 +3817,12 @@ impl FormatWeightsTest {
             (100, "gaming".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_20 = vec![format!(
+            let __ut_label_10 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_19 = __xlate_catch(|| {
+            let __ut_res_9 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_format(_FixedRoll::new(
@@ -4319,11 +3835,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_19 {
+            if let Err((__kind, __msg)) = __ut_res_9 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_20, __kind, __msg));
+                        .push((__ut_label_10, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4335,13 +3851,13 @@ impl FormatWeightsTest {
             __xlate_py_set_of(__XlatePyVal::Dict(
                 (F.FORMAT_RANK_WEIGHTS)
                     .iter()
-                    .map(|(__pyk_24, __pyv_25)| {
+                    .map(|(__pyk_14, __pyv_15)| {
                         (
-                            __XlatePyVal::Str((__pyk_24).to_string()),
+                            __XlatePyVal::Str((__pyk_14).to_string()),
                             __XlatePyVal::List(
-                                (__pyv_25)
+                                (__pyv_15)
                                     .iter()
-                                    .map(|__pyv_26| __XlatePyVal::Int((*(__pyv_26)) as i128))
+                                    .map(|__pyv_16| __XlatePyVal::Int((*(__pyv_16)) as i128))
                                     .collect(),
                             ),
                         )
@@ -4351,7 +3867,7 @@ impl FormatWeightsTest {
             __xlate_py_set_of(__XlatePyVal::List(
                 (F.FORMATS)
                     .iter()
-                    .map(|__pyv_28| __XlatePyVal::Str((__pyv_28).to_string()))
+                    .map(|__pyv_18| __XlatePyVal::Str((__pyv_18).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -4383,13 +3899,13 @@ impl FormatWeightsTest {
                     .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
                     .clone())
                 .iter()
-                .map(|__pyv_29| __XlatePyVal::Int((*(__pyv_29)) as i128))
+                .map(|__pyv_19| __XlatePyVal::Int((*(__pyv_19)) as i128))
                 .collect(),
             ),
             __XlatePyVal::List(
                 (F.RANK_WEIGHTS)
                     .iter()
-                    .map(|__pyv_31| __XlatePyVal::Int((*(__pyv_31)) as i128))
+                    .map(|__pyv_21| __XlatePyVal::Int((*(__pyv_21)) as i128))
                     .collect(),
             ),
             self.__base.long_message,
@@ -4417,12 +3933,12 @@ impl FormatWeightsTest {
             (100, "小凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_33 = vec![format!(
+            let __ut_label_23 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_32 = __xlate_catch(|| {
+            let __ut_res_22 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -4436,11 +3952,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_32 {
+            if let Err((__kind, __msg)) = __ut_res_22 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_33, __kind, __msg));
+                        .push((__ut_label_23, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4490,12 +4006,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_35 = vec![format!(
+            let __ut_label_25 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_34 = __xlate_catch(|| {
+            let __ut_res_24 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -4509,11 +4025,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_34 {
+            if let Err((__kind, __msg)) = __ut_res_24 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_35, __kind, __msg));
+                        .push((__ut_label_25, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4564,12 +4080,12 @@ impl FormatWeightsTest {
             (100, "大凶".to_string()),
         ];
         for (roll, expected) in boundaries {
-            let __ut_label_37 = vec![format!(
+            let __ut_label_27 = vec![format!(
                 "roll={}",
                 __xlate_py_repr(&__XlatePyVal::Int((roll) as i128))
             )]
             .join(", ");
-            let __ut_res_36 = __xlate_catch(|| {
+            let __ut_res_26 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str(
                         (crate::core::general::omikuji::fortunes::pick_rank(
@@ -4583,11 +4099,11 @@ impl FormatWeightsTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_36 {
+            if let Err((__kind, __msg)) = __ut_res_26 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_37, __kind, __msg));
+                        .push((__ut_label_27, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -4652,7 +4168,17 @@ impl FormatStorageTest {
         let mut fortune = crate::core::general::omikuji::fortunes::draw_fortune(
             crate::core::general::omikuji::fortunes::seeded_rng(1, 2, "2026-11-09".to_string()),
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str((fortune.format).to_string()),
+            __XlatePyVal::List(
+                (F.FORMATS)
+                    .iter()
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_seeded_draws_cover_all_formats(&mut self) {
         let mut seen = (0..300)
@@ -4669,29 +4195,38 @@ impl FormatStorageTest {
                 .format
             })
             .collect::<std::collections::HashSet<_>>();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Set(
+                (seen)
+                    .iter()
+                    .map(|__pyv_31| __XlatePyVal::Str((__pyv_31).to_string()))
+                    .collect(),
+            ),
+            __xlate_py_set_of(__XlatePyVal::List(
+                (F.FORMATS)
+                    .iter()
+                    .map(|__pyv_33| __XlatePyVal::Str((__pyv_33).to_string()))
+                    .collect(),
+            )),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_round_trip_preserves_format(&mut self) {
         for fmt in F.FORMATS {
             let mut fortune = self._fortune(fmt);
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(__XlatePyVal::Repr(format!("{:?}", (todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature"))), "Fortune".to_string()), __XlatePyVal::Repr(format!("{:?}", (fortune)), "Fortune".to_string()), self.__base.long_message, None);
         }
     }
     pub fn test_legacy_record_without_format_is_normal(&mut self) {
         let mut raw = self._fortune("luxury").to_dict();
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_omikuji.py:501:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").format).to_string()), __XlatePyVal::Str(("normal").to_string()), self.__base.long_message, None);
     }
     pub fn test_unknown_format_falls_back_to_normal(&mut self) {
         let mut raw = self._fortune("luxury").to_dict();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_omikuji.py:506:8)
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
+        raw["format"] = serde_json::to_value(&("rainbow")).unwrap();
+        __xlate_assert_eq(__XlatePyVal::Str((todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature").format).to_string()), __XlatePyVal::Str(("normal").to_string()), self.__base.long_message, None);
     }
 }
 
@@ -4767,8 +4302,11 @@ impl FormatDailyFixTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((first.format).to_string()),
+            __XlatePyVal::Str((second.format).to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut reloaded = OmikujiStore::new(serde_json::to_value(&(self.path)).unwrap());
         let (mut third, mut created3) =
@@ -4778,8 +4316,11 @@ impl FormatDailyFixTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (third)), "Fortune".to_string()),
+            __XlatePyVal::Repr(format!("{:?}", (first)), "Fortune".to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_unlimited_user_redraws_format_too(&mut self) {
@@ -4789,7 +4330,7 @@ impl FormatDailyFixTest {
                 self.store
                     .get_or_draw(111, 1320705325686587408, Some("2026-11-09".to_string()));
             {
-                formats.insert(fortune.format);
+                formats.insert(serde_json::to_value(&(fortune.format)).unwrap());
             };
         }
         __xlate_assert_cmp(
@@ -4912,17 +4453,57 @@ impl RenderFormatTest {
         }
     }
     pub fn test_luxury_header_differs_from_normal(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (R._THEMES
+                    .get("luxury")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "luxury")))
+                    .clone()
+                    .header)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("黄金おみくじ").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (R._THEMES
+                    .get("normal")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "normal")))
+                    .clone()
+                    .header)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("おみくじ").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (R._THEMES
+                    .get("spicy")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "spicy")))
+                    .clone()
+                    .header)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("おみくじ").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (R._THEMES
+                    .get("gaming")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))
+                    .clone()
+                    .header)
+                    .to_string(),
+            ),
+            __XlatePyVal::Str(("ゲーミングおみくじ").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4988,7 +4569,7 @@ impl RenderGamingTest {
             self.__base.long_message,
             None,
         );
-        let mut img = Image.open(__XlateBytesIO::new(data));
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5027,12 +4608,12 @@ impl RenderGamingTest {
                 crate::core::general::omikuji::render::render_omikuji_image(
                     self._fortune(fmt, "大吉".to_string()),
                 );
-            let __ut_label_39 = vec![format!(
+            let __ut_label_35 = vec![format!(
                 "format={}",
                 __xlate_py_repr(&__XlatePyVal::Str((fmt).to_string()))
             )]
             .join(", ");
-            let __ut_res_38 = __xlate_catch(|| {
+            let __ut_res_34 = __xlate_catch(|| {
                 __xlate_assert_eq(
                     __XlatePyVal::Str((filename).to_string()),
                     __XlatePyVal::Str(("omikuji.png").to_string()),
@@ -5045,11 +4626,11 @@ impl RenderGamingTest {
                     None,
                 );
             });
-            if let Err((__kind, __msg)) = __ut_res_38 {
+            if let Err((__kind, __msg)) = __ut_res_34 {
                 if __kind == "AssertionError" {
                     self.__base
                         .sub_failures
-                        .push((__ut_label_39, __kind, __msg));
+                        .push((__ut_label_35, __kind, __msg));
                 } else {
                     __xlate_raise(&__kind, __msg);
                 }
@@ -5114,7 +4695,21 @@ impl RegistryTest {
         );
         let mut spec = crate::core::general::action_registry::default_registry()
             .get("general:omikuji".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_37) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_37)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -5194,20 +4789,6 @@ pub fn main() {
                                 "test_kanji_numbers",
                                 "test_longest_items_do_not_reach_footer",
                                 "test_render_every_rank",
-                            ],
-                        ),
-                        (
-                            "TriggerTest",
-                            &[
-                                "test_bot_author_does_not_trigger",
-                                "test_bot_fixer_blocked_guild_does_not_trigger",
-                                "test_cooldown_blocks_repeat_and_same_image_after",
-                                "test_dm_does_not_trigger",
-                                "test_exempt_user_can_trigger_repeatedly",
-                                "test_ja_guild_trigger_posts_result",
-                                "test_no_trigger_phrase_no_post",
-                                "test_non_ja_guild_does_not_trigger",
-                                "test_webhook_does_not_trigger",
                             ],
                         ),
                         (
@@ -8774,1030 +8355,6 @@ pub fn main() {
                         }
                         let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
                         __ut_result.finish_test("test_render_every_rank (tests.test_omikuji.RenderTest.test_render_every_rank)", "tests.test_omikuji.RenderTest.test_render_every_rank", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-            }
-            if (__xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_bot_author_does_not_trigger",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_bot_fixer_blocked_guild_does_not_trigger",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_cooldown_blocks_repeat_and_same_image_after",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_dm_does_not_trigger",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_exempt_user_can_trigger_repeatedly",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_ja_guild_trigger_posts_result",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_no_trigger_phrase_no_post",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_non_ja_guild_does_not_trigger",
-            ) || __xlate_test_selected(
-                &__ut_opts,
-                "tests.test_omikuji",
-                "TriggerTest",
-                "test_webhook_does_not_trigger",
-            )) && !__ut_result.should_stop()
-            {
-                let __ut_class_skip: Option<String> = None;
-                let mut __ut_class_ok = true;
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_bot_author_does_not_trigger",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_bot_author_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_bot_author_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_bot_author_does_not_trigger(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_bot_author_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_bot_author_does_not_trigger", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_bot_fixer_blocked_guild_does_not_trigger",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_bot_fixer_blocked_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_bot_fixer_blocked_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id = "tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_bot_fixer_blocked_guild_does_not_trigger(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_bot_fixer_blocked_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_bot_fixer_blocked_guild_does_not_trigger", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_cooldown_blocks_repeat_and_same_image_after",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_cooldown_blocks_repeat_and_same_image_after (tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_cooldown_blocks_repeat_and_same_image_after (tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after)", "tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id = "tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_cooldown_blocks_repeat_and_same_image_after(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_cooldown_blocks_repeat_and_same_image_after (tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after)", "tests.test_omikuji.TriggerTest.test_cooldown_blocks_repeat_and_same_image_after", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_dm_does_not_trigger",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_dm_does_not_trigger (tests.test_omikuji.TriggerTest.test_dm_does_not_trigger)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_dm_does_not_trigger (tests.test_omikuji.TriggerTest.test_dm_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_dm_does_not_trigger", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_dm_does_not_trigger".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_dm_does_not_trigger(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_dm_does_not_trigger (tests.test_omikuji.TriggerTest.test_dm_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_dm_does_not_trigger", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_exempt_user_can_trigger_repeatedly",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_exempt_user_can_trigger_repeatedly (tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_exempt_user_can_trigger_repeatedly (tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly)", "tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id = "tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly".to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_exempt_user_can_trigger_repeatedly(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_exempt_user_can_trigger_repeatedly (tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly)", "tests.test_omikuji.TriggerTest.test_exempt_user_can_trigger_repeatedly", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_ja_guild_trigger_posts_result",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_ja_guild_trigger_posts_result (tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_ja_guild_trigger_posts_result (tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result)", "tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_ja_guild_trigger_posts_result(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_ja_guild_trigger_posts_result (tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result)", "tests.test_omikuji.TriggerTest.test_ja_guild_trigger_posts_result", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_no_trigger_phrase_no_post",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_no_trigger_phrase_no_post (tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_no_trigger_phrase_no_post (tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post)", "tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_no_trigger_phrase_no_post(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_no_trigger_phrase_no_post (tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post)", "tests.test_omikuji.TriggerTest.test_no_trigger_phrase_no_post", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_non_ja_guild_does_not_trigger",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_non_ja_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_non_ja_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_non_ja_guild_does_not_trigger(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_non_ja_guild_does_not_trigger (tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_non_ja_guild_does_not_trigger", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
-                    }
-                }
-                if __ut_class_ok
-                    && !__ut_result.should_stop()
-                    && __xlate_test_selected(
-                        &__ut_opts,
-                        "tests.test_omikuji",
-                        "TriggerTest",
-                        "test_webhook_does_not_trigger",
-                    )
-                {
-                    let __ut_skip: Option<String> = __ut_class_skip.clone();
-                    __ut_result.start_test("test_webhook_does_not_trigger (tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger)");
-                    if let Some(__ut_reason) = __ut_skip {
-                        __ut_result.finish_test("test_webhook_does_not_trigger (tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger", "skip", "", &__ut_reason, &[], &[]);
-                    } else {
-                        let mut __ut_case = TriggerTest::new();
-                        __ut_case.__base.test_id =
-                            "tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger"
-                                .to_string();
-                        let mut __ut_outcome: &str = "ok";
-                        let mut __ut_body = String::new();
-                        let mut __ut_skip_reason = String::new();
-                        let mut __ut_setup_ok = true;
-                        let mut __ut_extra: Vec<(String, String, String)> = Vec::new();
-                        let __ut_res = __xlate_catch(|| {
-                            __ut_case.setUp();
-                        });
-                        if let Err((__kind, __msg)) = __ut_res {
-                            if __xlate_is_skip(&__kind) {
-                                __ut_outcome = "skip";
-                                __ut_skip_reason = __msg;
-                            } else {
-                                __ut_outcome = "error";
-                                __ut_body = __xlate_exc_body(&__kind, &__msg);
-                            }
-                        }
-                        if __ut_outcome != "ok" {
-                            __ut_setup_ok = false;
-                        }
-                        if __ut_setup_ok {
-                            if __ut_outcome != "ok" {
-                                __ut_setup_ok = false;
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_res = __xlate_block_on(__xlate_catch_future(
-                                __ut_case.test_webhook_does_not_trigger(),
-                            ));
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else if __kind == "AssertionError" {
-                                    __ut_outcome = "fail";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                        }
-                        if __ut_setup_ok {
-                            let __ut_saved_outcome = __ut_outcome;
-                            let __ut_saved_body = __ut_body.clone();
-                            let __ut_saved_skip = __ut_skip_reason.clone();
-                            __ut_outcome = "ok";
-                            __ut_body = String::new();
-                            let __ut_res = __xlate_catch(|| {
-                                __ut_case.tearDown();
-                            });
-                            if let Err((__kind, __msg)) = __ut_res {
-                                if __xlate_is_skip(&__kind) {
-                                    __ut_outcome = "skip";
-                                    __ut_skip_reason = __msg;
-                                } else {
-                                    __ut_outcome = "error";
-                                    __ut_body = __xlate_exc_body(&__kind, &__msg);
-                                }
-                            }
-                            if __ut_outcome == "ok" {}
-                            if __ut_outcome == "error" {
-                                __ut_extra.push((
-                                    "error".to_string(),
-                                    __ut_body.clone(),
-                                    String::new(),
-                                ));
-                            } else if __ut_outcome == "skip" {
-                                __ut_extra.push((
-                                    "skip".to_string(),
-                                    String::new(),
-                                    __ut_skip_reason.clone(),
-                                ));
-                            }
-                            __ut_outcome = __ut_saved_outcome;
-                            __ut_body = __ut_saved_body;
-                            __ut_skip_reason = __ut_saved_skip;
-                        }
-                        let __ut_cleanup_errs =
-                            __xlate_block_on(__ut_case.__xlate_run_cleanups_async());
-                        for (__kind, __msg) in __ut_cleanup_errs {
-                            __ut_extra.push((
-                                "error".to_string(),
-                                __xlate_exc_body(&__kind, &__msg),
-                                String::new(),
-                            ));
-                        }
-                        let __ut_sub = std::mem::take(&mut __ut_case.__base.sub_failures);
-                        __ut_result.finish_test("test_webhook_does_not_trigger (tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger)", "tests.test_omikuji.TriggerTest.test_webhook_does_not_trigger", __ut_outcome, &__ut_body, &__ut_skip_reason, &__ut_sub, &__ut_extra);
                     }
                 }
             }

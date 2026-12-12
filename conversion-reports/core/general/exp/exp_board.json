@@ -4,14 +4,8 @@
  "to": "rust",
  "total": 141,
  "full": 125,
- "partial": 3,
+ "partial": 4,
  "unsupported": [
-  {
-   "src": "core/general/exp/exp_board.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/general/exp/exp_board.py:15:0",
    "node": "Import",
@@ -22,7 +16,7 @@
    "src": "core/general/exp/exp_board.py:16:0",
    "node": "Import",
    "rule": "project-import",
-   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): circle_avatar, draw_bar, fit_text, render_leaderboard_png"
+   "reason": "project import `core.leaderboard_image` has unresolved symbol(s): draw_bar, fit_text, render_leaderboard_png"
   },
   {
    "src": "core/general/exp/exp_board.py:20:0",
@@ -91,6 +85,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/general/exp/exp_board.py:13:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "core/general/exp/exp_board.py:121:0",

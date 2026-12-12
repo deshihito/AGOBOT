@@ -3779,22 +3779,52 @@ impl EconomyPoolTest {
         let tmp = __td_0.name();
         let mut store = _economy_store(tmp);
         store.add_loss(1000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         store.add_loss(101);
         let mut snap = store.snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("pool")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((770) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("treasury")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "treasury")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((331) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("total_recycled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_recycled")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1101) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3806,18 +3836,30 @@ impl EconomyPoolTest {
         let tmp = __td_1.name();
         let mut store = _economy_store(tmp);
         store.add_loss(1000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pay(500)) as i128),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pay(9999)) as i128),
+            __XlatePyVal::Int((200) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         store.refund(50);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((50) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_1.exit();
     }
@@ -3829,8 +3871,11 @@ impl EconomyPoolTest {
         store.pay(100);
         store.flush();
         let mut loaded = _economy_store(tmp);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(loaded.snapshot())),
+            __xlate_py_from_json(&(store.snapshot())),
+            self.__base.long_message,
+            None,
         );
         __td_2.exit();
     }
@@ -4324,10 +4369,38 @@ impl NewItemDefinitionTest {
             "confiscation_guard".to_string(),
             Some(__data_T0()),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.has_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::CONFISCATION_GUARD_EFFECT,
+                    Some(__data_T0()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (store.consume_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::CONFISCATION_GUARD_EFFECT,
+                    Some(__data_T0()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (store.consume_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::CONFISCATION_GUARD_EFFECT,
+                    Some(__data_T0()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
         _activate(
             store,
@@ -4335,11 +4408,27 @@ impl NewItemDefinitionTest {
             "steal_charm".to_string(),
             Some(__data_T0()),
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (store.has_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::STEAL_GUARD_EFFECT,
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 25, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (store.consume_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::STEAL_GUARD_EFFECT,
+                    Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 25, 0)))),
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
         __td_15.exit();
     }
@@ -4355,7 +4444,17 @@ impl NewItemDefinitionTest {
         );
         store.flush();
         let mut loaded = _item_store(tmp);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (loaded.has_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::MINING_BOOST_EFFECT,
+                    Some(__data_T0()),
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __td_16.exit();
     }
 }
@@ -4451,7 +4550,12 @@ impl MiningDrinkTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("採掘ドリンク").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -4464,8 +4568,11 @@ impl MiningDrinkTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((70000 - 300) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -4503,8 +4610,11 @@ impl MiningDrinkTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, item_store, rng);
         economy.add_loss(100000);
         let mut message = __xlate_block_on(cog.execute_mining(1, Some(__data_T0())));
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("採掘ドリンク").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -4748,8 +4858,16 @@ impl CraftCatalystTest {
         );
         let mut later = ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 3, 0)));
         let mut plain = store.claim_commissions(item_store, "1".to_string(), Some(later), 1.0);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&plain, 0 as i64))
+                    .get("item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("metal_piece").to_string()),
+            self.__base.long_message,
+            None,
         );
         let mut boosted = store.claim_commissions(
             item_store,
@@ -4757,8 +4875,16 @@ impl CraftCatalystTest {
             Some(later),
             crate::core::general::items::items::CRAFT_CATALYST_MULTIPLIER,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&boosted, 0 as i64))
+                    .get("item")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("gold_scrap").to_string()),
+            self.__base.long_message,
+            None,
         );
         __td_21.exit();
     }
@@ -4826,7 +4952,12 @@ impl StealGuardTest {
         });
         let mut cog = self._cog(tmp, wallet, item_store);
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("防犯チャーム").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -4866,7 +4997,12 @@ impl StealGuardTest {
         let mut item_store = _item_store(tmp);
         let mut cog = self._cog(tmp, wallet, item_store);
         let mut message = __xlate_block_on(cog.execute_steal(1, 2, true, false, __data_T0()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("盗みに成功").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(
                 (wallet
@@ -4969,7 +5105,12 @@ impl GamblingGuardAndRecycleTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, item_store);
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("没収ガード発動").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -4982,11 +5123,22 @@ impl GamblingGuardAndRecycleTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (item_store.has_effect(
+                    "1".to_string(),
+                    crate::core::general::items::items::CONFISCATION_GUARD_EFFECT,
+                    { None },
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((9000.0 * 0.7 as i64) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_24.exit();
     }
@@ -4998,7 +5150,12 @@ impl GamblingGuardAndRecycleTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, _item_store(tmp));
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let mut message = __xlate_block_on(cog.execute_slot_spin(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("所持コイン全額没収").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -5011,8 +5168,11 @@ impl GamblingGuardAndRecycleTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((90000.0 * 0.7 as i64) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_25.exit();
     }
@@ -5024,11 +5184,17 @@ impl GamblingGuardAndRecycleTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
         __xlate_block_on(cog.execute_double_start(1, 1000));
         __xlate_block_on(cog.execute_double_go(1));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.treasury_balance()) as i128),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_26.exit();
     }
@@ -5039,9 +5205,17 @@ impl GamblingGuardAndRecycleTest {
         let mut rng = _GamblingRandom::new((), (), (), vec![3]);
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
         let mut message = __xlate_block_on(cog.execute_dice(1, 6, 5, 500));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("はずれ").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((350) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_27.exit();
     }
@@ -5053,10 +5227,22 @@ impl GamblingGuardAndRecycleTest {
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         let (mut message, mut finished) = __xlate_block_on(cog.execute_blackjack_hit(1));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((finished)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("バースト").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((700) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_28.exit();
     }
@@ -5069,12 +5255,19 @@ impl GamblingGuardAndRecycleTest {
         let mut reels = vec![miss, miss, pair, miss, miss, pair, miss, miss, pair, miss];
         let mut rng = _GamblingRandom::new((), reels, (), ());
         let (mut cog, mut economy) = self._cog(tmp, wallet, rng, ());
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_items_expansion.py:524:12)
+        economy._state["pool"] = serde_json::to_value(&(300)).unwrap();
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let (mut _message, mut info) = __xlate_block_on(cog.execute_slot_spin_bulk(1, 10));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(info["finished"])),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((300 - 300 + (7000.0 * 0.7 as i64)) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -5139,23 +5332,57 @@ impl WorkshopHasteTest {
             60.0,
         );
         store.add_machine("1".to_string(), "small".to_string(), Some(__data_T0()));
-        let mut machine = store.machines("1".to_string())[0 as usize];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut machine = __xlate_index(&store.machines("1".to_string()), 0 as i64);
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.pending_cycles(
+                    &(machine),
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
+                    1.0,
+                )) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.pending_cycles(
+                    &(machine),
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0))),
+                    2.0,
+                )) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut result = store.claim_production(
             "1".to_string(),
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)))),
             crate::core::general::items::items::WORKSHOP_HASTE_MULTIPLIER,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("cycles")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&store.machines("1".to_string()), 0 as i64))
+                    .get("cycles_left")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles_left")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((35) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_30.exit();
     }
@@ -5187,14 +5414,32 @@ impl WorkshopHasteTest {
             - (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 2, 0)));
         workshop_store.add_machine("1".to_string(), "small".to_string(), Some(anchor));
         let mut message = cog.execute_claim(1);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("まだ受け取れる生産物がありません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         _activate(item_store, "1".to_string(), "workshop_oil".to_string(), {
             None
         });
         message = cog.execute_claim(1);
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("受け取りました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(&workshop_store.machines("1".to_string()), 0 as i64))
+                    .get("cycles_left")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "cycles_left")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((35) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_31.exit();
     }
@@ -5246,11 +5491,21 @@ impl TradeVipTest {
             20,
             60.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.trade_cap_aga({ None })) as i128),
+            __XlatePyVal::Int((10000) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.trade_cap_aga(Some(
+                    crate::core::general::items::items::TRADE_VIP_CAP_RATIO,
+                ))) as i128,
+            ),
+            __XlatePyVal::Int((20000) as i128),
+            self.__base.long_message,
+            None,
         );
         let __ut_res_33 = __xlate_catch(|| {
             store.validate_buy(15000, { None }, { None }, { None });
@@ -5318,27 +5573,72 @@ impl TradeVipTest {
         ));
         let mut market_cog = MarketCog::new(bot, market_store, economy);
         let mut message = __xlate_block_on(market_cog.execute_buy(1, 15000));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("取引上限").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((economy.snapshot())
+                    .get("total_recycled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_recycled")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         _activate(item_store, "2".to_string(), "trade_vip".to_string(), {
             None
         });
         message = __xlate_block_on(market_cog.execute_buy(2, 15000));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("買いました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Float((market_store.token_balance("2".to_string()))),
+            __XlatePyVal::Float((148.5)),
+            self.__base.long_message,
+            None,
         );
         let mut snap = economy.snapshot();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("total_recycled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "total_recycled")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((75) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("pool")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "pool")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((52) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((snap)
+                    .get("treasury")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "treasury")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((23) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_34.exit();
     }

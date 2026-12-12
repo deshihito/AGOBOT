@@ -333,6 +333,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2047,7 +2110,13 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: return type of `_cog_with_inventory` cannot be determined uniquely from its return statements (tests/test_nav_opt_items.py:7:0)
+pub fn _cog_with_inventory() -> ItemsCog {
+    // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): ItemsCog (tests/test_nav_opt_items.py:8:4)
+    // project import `core.general.items` resolved via crate::
+    let mut cog = ItemsCog::new(__XlateNamespace::new(vec![]), ());
+    cog.store = crate::core::general::items::items::ItemStore::new((), { None }, 20, 60.0);
+    cog
+}
 
 pub struct ItemPickOptionsTest {
     pub __base: __XlateTestCase,
@@ -2166,10 +2235,23 @@ impl ItemPickOptionsTest {
         // UNIMPLEMENTED: project import `cogs.general` has unresolved symbol(s): _item_pick_options (tests/test_nav_opt_items.py:41:8)
         // project import `core.general.items` resolved via crate::
         let mut cog = _cog_with_inventory();
-        let mut item_id = iter(items_core.ITEM_DEFS)
-            .into_iter()
-            .next()
-            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
+        let mut item_id = {
+            let __v = (items_core.ITEM_DEFS);
+            let mut __items: Vec<Value> = Vec::new();
+            if let Some(__o) = __v.as_object() {
+                __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+            } else if let Some(__a) = __v.as_array() {
+                __items = __a.clone();
+            } else if let Some(__s) = __v.as_str() {
+                __items = __s
+                    .chars()
+                    .map(|__c| Value::String(__c.to_string()))
+                    .collect();
+            }
+            __items.into_iter()
+        }
+        .next()
+        .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
         cog.store.add("1", item_id, 1);
         let mut options = _item_pick_options(cog, 1, "use");
         todo!(

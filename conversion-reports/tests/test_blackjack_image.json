@@ -2,16 +2,10 @@
  "source": "tests/test_blackjack_image.py",
  "from": "python",
  "to": "rust",
- "total": 554,
- "full": 495,
- "partial": 27,
+ "total": 579,
+ "full": 534,
+ "partial": 28,
  "unsupported": [
-  {
-   "src": "tests/test_blackjack_image.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "tests/test_blackjack_image.py:79:11",
    "node": "Call",
@@ -20,9 +14,9 @@
   },
   {
    "src": "tests/test_blackjack_image.py:86:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `open` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
   },
   {
    "src": "tests/test_blackjack_image.py:87:8",
@@ -55,12 +49,6 @@
    "reason": "method `_view` has unannotated parameter `cog`"
   },
   {
-   "src": "tests/test_blackjack_image.py:150:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `panel_files` has no rule"
-  },
-  {
    "src": "tests/test_blackjack_image.py:151:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -73,49 +61,7 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_blackjack_image.py:153:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_build_embed` has no rule"
-  },
-  {
    "src": "tests/test_blackjack_image.py:154:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:159:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_board_state` has no rule"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:160:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:161:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:167:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_board_state` has no rule"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:168:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:169:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -127,40 +73,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_blackjack_image.py:176:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_board_state` has no rule"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:177:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:178:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:179:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_blackjack_image.py:183:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:184:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_build_embed` has no rule"
   },
   {
    "src": "tests/test_blackjack_image.py:185:8",
@@ -173,12 +89,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_blackjack_image.py:199:20",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_build_embed` has no rule"
   },
   {
    "src": "tests/test_blackjack_image.py:200:12",
@@ -217,6 +127,12 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "tests/test_blackjack_image.py:18:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_blackjack_image.py:33:17",

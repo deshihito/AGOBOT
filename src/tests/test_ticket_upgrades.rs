@@ -12,6 +12,14 @@ fn __truthy(v: &serde_json::Value) -> bool {
         serde_json::Value::Object(o) => !o.is_empty(),
     }
 }
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -4370,15 +4378,34 @@ impl TicketTypesTests {
             .into_iter()
             .collect(),
         );
-        let mut types_list = _settings(raw)["types"];
+        let mut types_list = (_settings(raw))
+            .get("types")
+            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "types")))
+            .clone();
         __xlate_assert_eq(
-            __XlatePyVal::Int(((types_list).len() as i64) as i128),
+            __XlatePyVal::Int((__len(&types_list)) as i128),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((types_list)
+                    .get((0) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone())
+                .get("operator_role_ids")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "operator_role_ids")))
+                .clone()),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_settings_transcript_and_assignments(&mut self) {
@@ -4406,17 +4433,67 @@ impl TicketTypesTests {
             .into_iter()
             .collect(),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("transcript_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "transcript_channel_id"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("assignments")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "assignments")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("100").to_string()),
+                __XlatePyVal::Int((7) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("transcript_channel_id").to_string(),
+                        serde_json::to_value(&(-3)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("transcript_channel_id")
+                .unwrap_or_else(|| {
+                    __xlate_raise("KeyError", format!("'{}'", "transcript_channel_id"))
+                })
+                .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(vec![].into_iter().collect())))
+                    .get("assignments")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "assignments")))
+                    .clone()),
+            ),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }

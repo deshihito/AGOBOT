@@ -2810,13 +2810,7 @@ pub fn build_board_embed(message: &Value, count: i64, emoji: String) -> __XlateE
         .next()
         .unwrap_or(());
     if image.is_some() {
-        embed.set_image(
-            {
-                let _ = &image;
-                ""
-            }
-            .to_string(),
-        );
+        embed.set_image(getattr(image, "url", "").to_string());
     }
     embed.set_footer(Some(format!("{} {}", emoji, count)), None);
     let mut created_at = message

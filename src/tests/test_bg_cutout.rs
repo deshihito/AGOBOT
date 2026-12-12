@@ -2882,13 +2882,16 @@ impl TokenTest {
         );
         drop(__envpatch_29);
         let (mut version, mut payload_b64, mut sig_b64) = token.split(".");
-        let mut expected = hmac_mod
-            .new(
-                _TEST_KEY.as_bytes().to_vec(),
-                format!("{}.{}", version, payload_b64).as_bytes().to_vec(),
-                hashlib.sha256,
-            )
-            .digest();
+        let mut expected = __XlateHash {
+            algo: "sha256".to_string(),
+            data: Vec::new(),
+            precomputed: Some(__xlate_hmac_digest(
+                "sha256",
+                &_TEST_KEY.as_bytes().to_vec(),
+                &format!("{}.{}", version, payload_b64).as_bytes().to_vec(),
+            )),
+        }
+        .digest();
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3364,8 +3367,16 @@ impl PostPlanTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (discards)
+                    .iter()
+                    .map(|__pyv_34| __XlatePyVal::Str((__pyv_34).to_string()))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_expired_and_malformed_records_are_discarded(&mut self) {
@@ -3411,8 +3422,21 @@ impl PostPlanTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_sorted_of(__XlatePyVal::List(
+                (discards)
+                    .iter()
+                    .map(|__pyv_36| __XlatePyVal::Str((__pyv_36).to_string()))
+                    .collect(),
+            )),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("bad").to_string()),
+                __XlatePyVal::Str(("done").to_string()),
+                __XlatePyVal::Str(("junk").to_string()),
+                __XlatePyVal::Str(("old").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -3618,7 +3642,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_34| __xlate_py_from_json((__pyv_34)))
+                    .map(|__pyv_38| __xlate_py_from_json((__pyv_38)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -3627,7 +3651,7 @@ impl PollerTest {
         );
         __xlate_assert_eq(
             match &(kv.records) {
-                Some(__pyv_36) => __xlate_py_from_json((__pyv_36)),
+                Some(__pyv_40) => __xlate_py_from_json((__pyv_40)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![]),
@@ -3653,22 +3677,22 @@ impl PollerTest {
             __XlatePyVal::List(
                 (self.channel.sent)
                     .iter()
-                    .map(|__pyv_42| {
-                        let __pyt_43 = (__pyv_42);
+                    .map(|__pyv_46| {
+                        let __pyt_47 = (__pyv_46);
                         __XlatePyVal::Tuple(vec![
                             __XlatePyVal::List(
-                                (&__pyt_43.0)
+                                (&__pyt_47.0)
                                     .iter()
-                                    .map(|__pyv_44| __xlate_py_from_json((__pyv_44)))
+                                    .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
                                     .collect(),
                             ),
                             __XlatePyVal::Dict(
-                                (&__pyt_43.1)
+                                (&__pyt_47.1)
                                     .iter()
-                                    .map(|(__pyk_45, __pyv_46)| {
+                                    .map(|(__pyk_49, __pyv_50)| {
                                         (
-                                            __XlatePyVal::Str((__pyk_45).to_string()),
-                                            __xlate_py_from_json((__pyv_46)),
+                                            __XlatePyVal::Str((__pyk_49).to_string()),
+                                            __xlate_py_from_json((__pyv_50)),
                                         )
                                     })
                                     .collect(),
@@ -3685,7 +3709,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_48| __xlate_py_from_json((__pyv_48)))
+                    .map(|__pyv_52| __xlate_py_from_json((__pyv_52)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![__XlatePyVal::Str(("job1").to_string())]),
@@ -3708,7 +3732,7 @@ impl PollerTest {
             __XlatePyVal::List(
                 (kv.deleted)
                     .iter()
-                    .map(|__pyv_50| __xlate_py_from_json((__pyv_50)))
+                    .map(|__pyv_54| __xlate_py_from_json((__pyv_54)))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3718,7 +3742,7 @@ impl PollerTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("job1").to_string()),
             match &(kv.records) {
-                Some(__pyv_52) => __xlate_py_from_json((__pyv_52)),
+                Some(__pyv_56) => __xlate_py_from_json((__pyv_56)),
                 None => __XlatePyVal::Null,
             },
             self.__base.long_message,
@@ -3803,7 +3827,21 @@ impl RegistryTest {
         // project import `core.general` resolved via crate::
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.get("general:bg_cutout".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_58) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_58)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -3815,7 +3853,7 @@ impl RegistryTest {
             __XlatePyVal::Set(
                 (action_registry.AI_BLOCKED_IDS)
                     .iter()
-                    .map(|__pyv_54| __XlatePyVal::Str((__pyv_54).to_string()))
+                    .map(|__pyv_60| __XlatePyVal::Str((__pyv_60).to_string()))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3824,9 +3862,24 @@ impl RegistryTest {
     }
     pub fn test_result_text_includes_purpose_and_sizes(&mut self) {
         let mut text = bgcut_result_text(_record(HashMap::new()));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("絵文字用").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("800×600").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("128×96").to_string()),
+            __XlatePyVal::Str((text).to_string()),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

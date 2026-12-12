@@ -2042,22 +2042,49 @@ impl DaifugoRulesTest {
             (2, vec!["H8".to_string(), "C3".to_string()]),
             (3, vec!["D4".to_string()]),
         ]);
-        game.phase = "playing";
-        game.turn = 2;
-        game.table = ("S5".to_string(),);
-        game.last_player = 1;
+        game.phase = "playing".to_string();
+        game.turn = Some(serde_json::to_value(&(2)).unwrap());
+        game.table = Some(serde_json::to_value(&(("S5".to_string(),))).unwrap());
+        game.last_player = Some(serde_json::to_value(&(1)).unwrap());
         let mut result = game.play(2, ("H8".to_string(),));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((result).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(game.table) {
+                Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(game.turn) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.cleared)),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((game.eight_cut)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2124,29 +2151,83 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S9".to_string(),);
-        g.last_player = -1;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&(("S9".to_string(),))).unwrap());
+        g.last_player = Some(serde_json::to_value(&(-1)).unwrap());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(1))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(-1, ("H2".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(-2))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.auto_ended)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(1))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.auto_ended)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.finished)
+                    .iter()
+                    .map(|__pyv_7| __xlate_py_from_json((__pyv_7)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((-1) as i128),
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((-2) as i128),
+            ]),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            {
+                let __pyt_9 = (__xlate_index(&g.results(), 0 as i64));
+                __XlatePyVal::Tuple(vec![
+                    __xlate_py_from_json((&__pyt_9.0)),
+                    __XlatePyVal::Str((&__pyt_9.1).to_string()),
+                ])
+            },
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((-1) as i128),
+                __XlatePyVal::Str(("大富豪").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_human_play_resets_own_streak(&mut self) {
@@ -2158,24 +2239,60 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S3".to_string(),);
-        g.last_player = -1;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&(("S3".to_string(),))).unwrap());
+        g.last_player = Some(serde_json::to_value(&(-1)).unwrap());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(1))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((g.human_pass_streak)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(-1, ("C5".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(-2))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(1, ("SK".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((g.human_pass_streak)
+                    .get((1) as usize)
+                    .unwrap_or_else(|| {
+                        __xlate_raise("IndexError", "list index out of range".to_string())
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.auto_ended)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_single_pass_does_not_end(&mut self) {
@@ -2187,15 +2304,28 @@ impl DaifugoAutoEndTest {
             ]),
             1,
         );
-        g.table = ("S9".to_string(),);
-        g.last_player = -1;
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&(("S9".to_string(),))).unwrap());
+        g.last_player = Some(serde_json::to_value(&(-1)).unwrap());
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(1))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(2))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.auto_ended)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("playing").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_eight_cut_when_player_goes_out_passes_lead_on(&mut self) {
@@ -2207,16 +2337,33 @@ impl DaifugoAutoEndTest {
             ]),
             2,
         );
-        g.table = ("S5".to_string(),);
-        g.last_player = 1;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&(("S5".to_string(),))).unwrap());
+        g.last_player = Some(serde_json::to_value(&(1)).unwrap());
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(2, ("H8".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.finished)
+                    .iter()
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2277,16 +2424,27 @@ impl DaifugoRuleOptionsTest {
             (3, vec!["D4".to_string()]),
         ]));
         g.rule_eight_cut = false;
-        g.turn = 1;
+        g.turn = Some(serde_json::to_value(&(1)).unwrap());
         let mut result = g.play(1, ("H8".to_string(),));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((result).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.eight_cut)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.table) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("H8").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_spade3_beats_joker_only_when_enabled(&mut self) {
@@ -2295,15 +2453,36 @@ impl DaifugoRuleOptionsTest {
             (2, vec!["S3".to_string(), "H7".to_string()]),
             (3, vec!["S6".to_string()]),
         ]));
-        g.table = (JOKER,);
-        g.turn = 2;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&((JOKER,))).unwrap());
+        g.turn = Some(serde_json::to_value(&(2)).unwrap());
+        __xlate_assert_not_in(
+            __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("S3").to_string())]),
+            __XlatePyVal::List(
+                (g.legal(2))
+                    .iter()
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
         g.rule_spade3 = true;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("S3").to_string())]),
+            __XlatePyVal::List(
+                (g.legal(2))
+                    .iter()
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(2, ("S3".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_spade3_does_not_beat_other_tables(&mut self) {
@@ -2313,10 +2492,18 @@ impl DaifugoRuleOptionsTest {
             (3, vec!["S6".to_string()]),
         ]));
         g.rule_spade3 = true;
-        g.table = ("H2".to_string(),);
-        g.turn = 2;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        g.table = Some(serde_json::to_value(&(("H2".to_string(),))).unwrap());
+        g.turn = Some(serde_json::to_value(&(2)).unwrap());
+        __xlate_assert_not_in(
+            __XlatePyVal::Tuple(vec![__XlatePyVal::Str(("S3").to_string())]),
+            __XlatePyVal::List(
+                (g.legal(2))
+                    .iter()
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_card_label_uses_suit_names(&mut self) {
@@ -2338,8 +2525,11 @@ impl DaifugoRuleOptionsTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((label(("S5".to_string(), "H5".to_string()))).to_string()),
+            __XlatePyVal::Str(("スペード5 ハート5").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

@@ -2,8 +2,8 @@
  "source": "core/game/uno/cog.py",
  "from": "python",
  "to": "rust",
- "total": 295,
- "full": 248,
+ "total": 318,
+ "full": 270,
  "partial": 13,
  "unsupported": [
   {
@@ -79,10 +79,16 @@
    "reason": "inheritance from GamePanelView is not supported in v1"
   },
   {
-   "src": "core/game/uno/cog.py:493:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/uno/cog.py:501:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/uno/cog.py:504:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_declare_uno` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/uno/cog.py:529:4",

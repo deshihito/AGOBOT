@@ -2,16 +2,10 @@
  "source": "tests/test_ranking_doubt.py",
  "from": "python",
  "to": "rust",
- "total": 57,
- "full": 52,
+ "total": 61,
+ "full": 57,
  "partial": 3,
  "unsupported": [
-  {
-   "src": "tests/test_ranking_doubt.py:22:8",
-   "node": "Assign",
-   "rule": "py-assign-target",
-   "reason": "assignment target is unsupported"
-  },
   {
    "src": "tests/test_ranking_doubt.py:25:8",
    "node": "Call",

@@ -2,8 +2,8 @@
  "source": "tests/test_koikoi.py",
  "from": "python",
  "to": "rust",
- "total": 604,
- "full": 547,
+ "total": 681,
+ "full": 628,
  "partial": 12,
  "unsupported": [
   {
@@ -49,10 +49,10 @@
    "reason": "method `values` has no rule"
   },
   {
-   "src": "tests/test_koikoi.py:29:8",
+   "src": "tests/test_koikoi.py:29:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_koikoi.py:32:23",
@@ -61,52 +61,40 @@
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:33:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_koikoi.py:37:20",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:38:8",
+   "src": "tests/test_koikoi.py:42:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:42:8",
+   "src": "tests/test_koikoi.py:44:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:44:8",
+   "src": "tests/test_koikoi.py:46:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:46:8",
+   "src": "tests/test_koikoi.py:50:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:50:8",
+   "src": "tests/test_koikoi.py:54:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_koikoi.py:54:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_koikoi.py:57:29",
@@ -127,12 +115,6 @@
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:60:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_koikoi.py:62:30",
    "node": "MethodCall",
    "rule": null,
@@ -151,40 +133,52 @@
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:65:8",
+   "src": "tests/test_koikoi.py:71:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:71:8",
+   "src": "tests/test_koikoi.py:72:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:72:8",
+   "src": "tests/test_koikoi.py:73:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:73:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "src": "tests/test_koikoi.py:73:34",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
-   "src": "tests/test_koikoi.py:74:8",
+   "src": "tests/test_koikoi.py:74:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:75:8",
+   "src": "tests/test_koikoi.py:74:34",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
+  },
+  {
+   "src": "tests/test_koikoi.py:75:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `evaluate` (no rule; not defined in this module)"
+  },
+  {
+   "src": "tests/test_koikoi.py:75:34",
+   "node": "Slice",
+   "rule": "py-slice",
+   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_koikoi.py:78:23",
@@ -193,22 +187,10 @@
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_koikoi.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_koikoi.py:81:23",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:82:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_koikoi.py:88:32",
@@ -227,12 +209,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `evaluate` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_koikoi.py:90:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_koikoi.py:104:51",

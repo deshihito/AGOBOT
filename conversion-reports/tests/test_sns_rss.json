@@ -2,8 +2,8 @@
  "source": "tests/test_sns_rss.py",
  "from": "python",
  "to": "rust",
- "total": 139,
- "full": 119,
+ "total": 180,
+ "full": 167,
  "partial": 9,
  "unsupported": [
   {
@@ -11,36 +11,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.support.sns` has unresolved symbol(s): get_sns_settings"
-  },
-  {
-   "src": "tests/test_sns_rss.py:70:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_rss.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_rss.py:72:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_rss.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_rss.py:79:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_sns_rss.py:90:4",
@@ -59,18 +29,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `get_sns_settings` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_sns_rss.py:106:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_sns_rss.py:107:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [

@@ -3674,17 +3674,127 @@ impl StoreSnapshotsTest {
         // UNIMPLEMENTED: project import `core.support.server_analytics.store` has unresolved symbol(s): ServerAnalyticsStore (tests/test_server_ranking.py:204:8)
         let __td_6 = __XlateTempDir::new(None, None, None, false, true);
         let tmp = __td_6.name();
-        let mut store = ServerAnalyticsStore(std::path::PathBuf::from(tmp).join("sa.json"));
-        store.record_message(111, 42, vec![], vec![]);
-        store.record_vc_seconds(222, 43, 600);
+        let mut store =
+            ServerAnalyticsStore::new(std::path::PathBuf::from(tmp).join("sa.json"), 100, 300.0);
+        store.record_message(111, 42, vec![], vec![], ());
+        store.record_vc_seconds(222, 43, 600, ());
         let mut snaps = store.all_guild_snapshots();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::Dict(
+                (snaps)
+                    .iter()
+                    .map(|(__pyk_9, __pyv_10)| {
+                        (
+                            __XlatePyVal::Int((*(__pyk_9)) as i128),
+                            __xlate_py_from_json((__pyv_10)),
+                        )
+                    })
+                    .collect(),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Int((111) as i128),
+                __XlatePyVal::Int((222) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut today_key = date.today().isoformat();
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((snaps
+                    .get(&111)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 111)))
+                    .clone())
+                .get("days")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((((snaps
+                    .get(&222)
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 222)))
+                    .clone())
+                .get("days")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                .clone())
+                .get(
+                    ({
+                        let __v = ((snaps
+                            .get(&222)
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", 222)))
+                            .clone())
+                        .get("days")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "days")))
+                        .clone());
+                        let mut __items: Vec<Value> = Vec::new();
+                        if let Some(__o) = __v.as_object() {
+                            __items = __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                        } else if let Some(__a) = __v.as_array() {
+                            __items = __a.clone();
+                        } else if let Some(__s) = __v.as_str() {
+                            __items = __s
+                                .chars()
+                                .map(|__c| Value::String(__c.to_string()))
+                                .collect();
+                        }
+                        __items.into_iter()
+                    }
+                    .next()
+                    .unwrap_or_else(|| __xlate_raise("StopIteration", String::new())))
+                    .as_str()
+                    .unwrap_or(""),
+                )
+                .unwrap_or_else(|| {
+                    __xlate_raise(
+                        "KeyError",
+                        format!(
+                            "'{}'",
+                            {
+                                let __v = ((snaps
+                                    .get(&222)
+                                    .unwrap_or_else(|| {
+                                        __xlate_raise("KeyError", format!("{:?}", 222))
+                                    })
+                                    .clone())
+                                .get("days")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "days"))
+                                })
+                                .clone());
+                                let mut __items: Vec<Value> = Vec::new();
+                                if let Some(__o) = __v.as_object() {
+                                    __items =
+                                        __o.keys().map(|__k| Value::String(__k.clone())).collect();
+                                } else if let Some(__a) = __v.as_array() {
+                                    __items = __a.clone();
+                                } else if let Some(__s) = __v.as_str() {
+                                    __items = __s
+                                        .chars()
+                                        .map(|__c| Value::String(__c.to_string()))
+                                        .collect();
+                                }
+                                __items.into_iter()
+                            }
+                            .next()
+                            .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()))
+                        ),
+                    )
+                })
+                .clone())
+                .get("vc_seconds")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "vc_seconds")))
+                .clone()),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Int((43) as i128),
+                __XlatePyVal::Int((600) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
         // UNIMPLEMENTED: statement Delete is not supported in v1 (tests/test_server_ranking.py:217:12)
         __td_6.exit();
@@ -3855,7 +3965,11 @@ impl BoardRenderTest {
             2,
             1937,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_cmp(
             __XlatePyVal::Int(((png).len() as i64) as i128),
             __XlatePyVal::Int((10000) as i128),
@@ -3866,7 +3980,11 @@ impl BoardRenderTest {
     }
     pub fn test_render_empty(&mut self) {
         let mut png = render_board_png(vec![], "week", 0, 1, (), (), (), 0);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((png.starts_with(&vec![137u8, 80u8, 78u8, 71u8]))),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -4276,7 +4394,21 @@ impl RegistryTest {
         use crate::core::general::action_registry::default_registry;
         let mut registry = default_registry();
         let mut spec = registry.get("general:server_ranking".to_string(), { None });
-        todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
+        {
+            let __v = match &(spec) {
+                Some(__pyv_12) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_12)), "ActionSpec".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    "unexpectedly None".to_string(),
+                    None,
+                );
+            }
+        };
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );

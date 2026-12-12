@@ -2983,7 +2983,7 @@ impl MoneyCategoryDispatchTest {
     }
     pub async fn test_each_category_value_opens_panel_at_category(&mut self) {
         for (value, category) in MONEY_PANEL_CATEGORY_VALUES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (cog, calls, panel_cog) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (panel_cog, cog, calls) escape into enclosing scope (tests/test_general_money_unification.py:170:12)
         }
     }
 }
@@ -3116,7 +3116,7 @@ impl ShowPanelCategoryTest {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, panel, labels) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (labels, panel, interaction) escape into enclosing scope (tests/test_general_money_unification.py:226:16)
         }
         __td_14.exit();
     }

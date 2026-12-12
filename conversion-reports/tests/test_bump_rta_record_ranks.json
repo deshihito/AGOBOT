@@ -2,8 +2,8 @@
  "source": "tests/test_bump_rta_record_ranks.py",
  "from": "python",
  "to": "rust",
- "total": 1253,
- "full": 1194,
+ "total": 1268,
+ "full": 1209,
  "partial": 19,
  "unsupported": [
   {
@@ -229,22 +229,22 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:506:8",
+   "src": "tests/test_bump_rta_record_ranks.py:506:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_rank_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:508:8",
+   "src": "tests/test_bump_rta_record_ranks.py:508:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_rank_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_bump_rta_record_ranks.py:509:8",
+   "src": "tests/test_bump_rta_record_ranks.py:509:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_rank_line` (no rule; not defined in this module)"
   }
  ],
  "partial_notes": [

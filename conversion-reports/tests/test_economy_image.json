@@ -2,16 +2,10 @@
  "source": "tests/test_economy_image.py",
  "from": "python",
  "to": "rust",
- "total": 743,
- "full": 626,
- "partial": 49,
+ "total": 789,
+ "full": 682,
+ "partial": 50,
  "unsupported": [
-  {
-   "src": "tests/test_economy_image.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "tests/test_economy_image.py:23:0",
    "node": "Import",
@@ -19,10 +13,16 @@
    "reason": "project import `core.economy_image` has unresolved symbol(s): render_market_chart_png, render_panel_png"
   },
   {
-   "src": "tests/test_economy_image.py:37:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _open: return type annotation has no Rust equivalent in v1"
+   "src": "tests/test_economy_image.py:38:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)"
+  },
+  {
+   "src": "tests/test_economy_image.py:39:4",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `load` has no rule"
   },
   {
    "src": "tests/test_economy_image.py:45:14",
@@ -37,30 +37,6 @@
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_economy_image.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:51:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:52:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:59:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_image.py:62:14",
    "node": "Call",
    "rule": null,
@@ -71,36 +47,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `render_panel_png` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_economy_image.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:91:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_economy_image.py:92:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_economy_image.py:95:0",
@@ -229,12 +175,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_economy_image.py:151:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_economy_image.py:165:35",
    "node": "Slice",
    "rule": "py-slice",
@@ -299,12 +239,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `replace` has no rule"
-  },
-  {
-   "src": "tests/test_economy_image.py:241:29",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_economy_image.py:242:12",
@@ -457,6 +391,12 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_economy_image.py:18:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
   },
   {
    "src": "tests/test_economy_image.py:55:8",

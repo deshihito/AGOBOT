@@ -2,8 +2,8 @@
  "source": "tests/test_game2048.py",
  "from": "python",
  "to": "rust",
- "total": 360,
- "full": 343,
+ "total": 441,
+ "full": 425,
  "partial": 4,
  "unsupported": [
   {
@@ -13,40 +13,40 @@
    "reason": "project import `core.game.game2048.game2048` has unresolved symbol(s): _merge_line"
   },
   {
-   "src": "tests/test_game2048.py:11:8",
+   "src": "tests/test_game2048.py:11:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game2048.py:12:8",
+   "src": "tests/test_game2048.py:12:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game2048.py:13:8",
+   "src": "tests/test_game2048.py:13:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game2048.py:17:8",
+   "src": "tests/test_game2048.py:17:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game2048.py:18:8",
+   "src": "tests/test_game2048.py:18:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game2048.py:21:8",
+   "src": "tests/test_game2048.py:21:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `_merge_line` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game2048.py:25:4",
@@ -74,12 +74,6 @@
   },
   {
    "src": "tests/test_game2048.py:40:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_game2048.py:54:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"

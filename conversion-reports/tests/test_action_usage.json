@@ -2,9 +2,9 @@
  "source": "tests/test_action_usage.py",
  "from": "python",
  "to": "rust",
- "total": 407,
- "full": 361,
- "partial": 8,
+ "total": 427,
+ "full": 387,
+ "partial": 10,
  "unsupported": [
   {
    "src": "tests/test_action_usage.py:16:4",
@@ -35,12 +35,6 @@
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:55:25",
-   "node": "Slice",
-   "rule": "py-slice",
-   "reason": "slice of a value whose type is not statically known (list/str/bytes/Value) is unsupported"
   },
   {
    "src": "tests/test_action_usage.py:59:8",
@@ -115,22 +109,10 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_action_usage.py:128:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_specs` cannot be determined uniquely from its return statements"
-  },
-  {
    "src": "tests/test_action_usage.py:133:8",
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralPanel"
-  },
-  {
-   "src": "tests/test_action_usage.py:136:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_action_usage.py:139:8",
@@ -149,18 +131,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.general` has unresolved symbol(s): GeneralGenreSelect, GeneralHistorySelect, GeneralPanel"
-  },
-  {
-   "src": "tests/test_action_usage.py:146:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:146:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_action_usage.py:147:8",
@@ -193,28 +163,10 @@
    "reason": "project import `cogs.support` has unresolved symbol(s): SupportGenreSelect, SupportHistorySelect, SupportPanelView"
   },
   {
-   "src": "tests/test_action_usage.py:156:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_action_usage.py:157:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_action_usage.py:160:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_action_usage.py:160:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_action_usage.py:161:8",
@@ -283,6 +235,18 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_action_usage.py:128:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_specs` inferred as `Vec<ActionSpec>`"
+  },
+  {
+   "src": "tests/test_action_usage.py:130:15",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   }
  ],
  "llm_filled": 0,

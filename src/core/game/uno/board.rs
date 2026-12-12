@@ -13,6 +13,15 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __get_or(v: &serde_json::Value, k: &str, default: serde_json::Value) -> serde_json::Value {
+    v.get(k).cloned().unwrap_or(default)
+}
+fn __get_str(v: &serde_json::Value, k: &str, default: &str) -> String {
+    v.get(k)
+        .and_then(|x| x.as_str())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| default.to_string())
+}
 fn __str_of(v: &serde_json::Value) -> String {
     v.as_str()
         .map(|s| s.to_string())
@@ -134,6 +143,657 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
         }
     })
 }
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
+}
+
+#[derive(Clone, Debug)]
+enum __XlatePilColor {
+    Int(i64),
+    Tuple(Vec<i64>),
+    Name(String),
+}
+#[derive(Clone)]
+struct __XlateImageInner {
+    mode: String,
+    w: i64,
+    h: i64,
+    px: Vec<u8>,
+    format: Option<String>,
+}
+#[derive(Clone)]
+struct __XlateImage(std::rc::Rc<std::cell::RefCell<__XlateImageInner>>);
+impl std::fmt::Debug for __XlateImage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let im = self.0.borrow();
+        write!(
+            f,
+            "<PIL.Image.Image mode={} size={}x{} px={:?}>",
+            im.mode, im.w, im.h, im.px
+        )
+    }
+}
+#[derive(Clone, Debug)]
+struct __XlateImageDraw {
+    img: __XlateImage,
+}
+fn __pil_channels(mode: &str) -> usize {
+    match mode {
+        "L" => 1,
+        "LA" => 2,
+        "RGB" => 3,
+        "RGBA" => 4,
+        _ => __xlate_raise("ValueError", format!("unsupported image mode {:?}", mode)),
+    }
+}
+fn __pil_l_of(r: u8, g: u8, b: u8) -> u8 {
+    ((r as u32 * 19595 + g as u32 * 38470 + b as u32 * 7471 + 0x8000) >> 16) as u8
+}
+fn __pil_named_color(name: &str) -> Option<(u8, u8, u8)> {
+    let lower = name.to_ascii_lowercase();
+    if let Some(hex) = lower.strip_prefix('#') {
+        if hex.len() == 6 {
+            if let Ok(v) = u32::from_str_radix(hex, 16) {
+                return Some((
+                    ((v >> 16) & 255) as u8,
+                    ((v >> 8) & 255) as u8,
+                    (v & 255) as u8,
+                ));
+            }
+        }
+        if hex.len() == 3 {
+            let cs: Vec<char> = hex.chars().collect();
+            let p = |c: char| c.to_digit(16).map(|d| (d * 17) as u8);
+            if let (Some(r), Some(g), Some(b)) = (p(cs[0]), p(cs[1]), p(cs[2])) {
+                return Some((r, g, b));
+            }
+        }
+        return None;
+    }
+    Some(match lower.as_str() {
+        "black" => (0, 0, 0),
+        "white" => (255, 255, 255),
+        "red" => (255, 0, 0),
+        "green" => (0, 128, 0),
+        "lime" => (0, 255, 0),
+        "blue" => (0, 0, 255),
+        "yellow" => (255, 255, 0),
+        "cyan" | "aqua" => (0, 255, 255),
+        "magenta" | "fuchsia" => (255, 0, 255),
+        "gray" | "grey" => (128, 128, 128),
+        "silver" => (192, 192, 192),
+        "maroon" => (128, 0, 0),
+        "olive" => (128, 128, 0),
+        "purple" => (128, 0, 128),
+        "teal" => (0, 128, 128),
+        "navy" => (0, 0, 128),
+        "orange" => (255, 165, 0),
+        "pink" => (255, 192, 203),
+        "brown" => (165, 42, 42),
+        "gold" => (255, 215, 0),
+        "transparent" => (0, 0, 0),
+        _ => return None,
+    })
+}
+impl __XlatePilColor {
+    fn to_px(&self, mode: &str) -> Vec<u8> {
+        let ch = __pil_channels(mode);
+        match self {
+            __XlatePilColor::Name(name) => {
+                let (r, g, b) = match __pil_named_color(name) {
+                    Some(c) => c,
+                    None => {
+                        __xlate_raise("ValueError", format!("unknown color specifier: {:?}", name))
+                    }
+                };
+                match mode {
+                    "L" => vec![__pil_l_of(r, g, b)],
+                    "LA" => vec![__pil_l_of(r, g, b), 255],
+                    "RGB" => vec![r, g, b],
+                    _ => vec![r, g, b, 255],
+                }
+            }
+            __XlatePilColor::Int(v) => {
+                // Pillow treats an int color as a packed little-endian
+                // value, clamped per channel by masking.
+                let bytes = (*v as u32).to_le_bytes();
+                match mode {
+                    "L" => vec![if *v > 255 {
+                        255
+                    } else if *v < 0 {
+                        0
+                    } else {
+                        *v as u8
+                    }],
+                    _ => bytes[..ch].to_vec(),
+                }
+            }
+            __XlatePilColor::Tuple(vals) => {
+                let ok = match mode {
+                    "L" => vals.len() == 1,
+                    "LA" => vals.len() == 1 || vals.len() == 2,
+                    _ => vals.len() == 1 || vals.len() == 3 || vals.len() == 4,
+                };
+                if !ok {
+                    __xlate_raise(
+                        "TypeError",
+                        "color must be int or tuple of matching length".to_string(),
+                    );
+                }
+                let mut out: Vec<u8> = vals.iter().map(|v| (*v).clamp(0, 255) as u8).collect();
+                if mode == "RGBA" && out.len() == 3 {
+                    out.push(255);
+                }
+                out.truncate(ch);
+                while out.len() < ch {
+                    out.push(0);
+                }
+                out
+            }
+        }
+    }
+}
+impl __XlateImage {
+    fn new(mode: &str, w: i64, h: i64, color: __XlatePilColor) -> Self {
+        let ch = __pil_channels(mode);
+        if w < 0 || h < 0 {
+            __xlate_raise("ValueError", "Width and height must be >= 0".to_string());
+        }
+        let px0 = color.to_px(mode);
+        let mut px = Vec::with_capacity((w * h) as usize * ch);
+        for _ in 0..(w * h) {
+            px.extend_from_slice(&px0);
+        }
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
+    }
+    fn from_inner(mode: &str, w: i64, h: i64, px: Vec<u8>) -> Self {
+        __XlateImage(std::rc::Rc::new(std::cell::RefCell::new(
+            __XlateImageInner {
+                mode: mode.to_string(),
+                w,
+                h,
+                px,
+                format: None,
+            },
+        )))
+    }
+    fn mode(&self) -> String {
+        self.0.borrow().mode.clone()
+    }
+    fn format(&self) -> Option<String> {
+        self.0.borrow().format.clone()
+    }
+    fn width(&self) -> i64 {
+        self.0.borrow().w
+    }
+    fn height(&self) -> i64 {
+        self.0.borrow().h
+    }
+    fn size(&self) -> (i64, i64) {
+        let im = self.0.borrow();
+        (im.w, im.h)
+    }
+    fn copy(&self) -> Self {
+        let im = self.0.borrow();
+        __XlateImage::from_inner(&im.mode.clone(), im.w, im.h, im.px.clone())
+    }
+    fn tobytes(&self) -> Vec<u8> {
+        self.0.borrow().px.clone()
+    }
+    fn getpixel_l(&self, x: i64, y: i64) -> i64 {
+        self.getpixel_px(x, y)[0] as i64
+    }
+    fn getpixel_rgb(&self, x: i64, y: i64) -> (i64, i64, i64) {
+        let p = self.getpixel_px(x, y);
+        (p[0] as i64, p[1] as i64, p[2] as i64)
+    }
+    fn getpixel_rgba(&self, x: i64, y: i64) -> (i64, i64, i64, i64) {
+        let p = self.getpixel_px(x, y);
+        (p[0] as i64, p[1] as i64, p[2] as i64, p[3] as i64)
+    }
+    fn getpixel_la(&self, x: i64, y: i64) -> (i64, i64) {
+        let p = self.getpixel_px(x, y);
+        (p[0] as i64, p[1] as i64)
+    }
+    fn getpixel_px(&self, x: i64, y: i64) -> Vec<u8> {
+        let im = self.0.borrow();
+        if x < 0 || y < 0 || x >= im.w || y >= im.h {
+            __xlate_raise("IndexError", "image index out of range".to_string());
+        }
+        let ch = __pil_channels(&im.mode);
+        let i = ((y * im.w + x) as usize) * ch;
+        im.px[i..i + ch].to_vec()
+    }
+    fn putpixel(&self, x: i64, y: i64, color: __XlatePilColor) {
+        let mut im = self.0.borrow_mut();
+        if x < 0 || y < 0 || x >= im.w || y >= im.h {
+            __xlate_raise("IndexError", "image index out of range".to_string());
+        }
+        let ch = __pil_channels(&im.mode);
+        let p = color.to_px(&im.mode.clone());
+        let i = ((y * im.w + x) as usize) * ch;
+        im.px[i..i + ch].copy_from_slice(&p);
+    }
+    fn convert(&self, mode: &str) -> Self {
+        let im = self.0.borrow();
+        if im.mode == mode {
+            return __XlateImage::from_inner(mode, im.w, im.h, im.px.clone());
+        }
+        let ch = __pil_channels(&im.mode);
+        let mut out = Vec::with_capacity((im.w * im.h) as usize * __pil_channels(mode));
+        for i in (0..im.px.len()).step_by(ch) {
+            let p = &im.px[i..i + ch];
+            let (r, g, b, a) = match im.mode.as_str() {
+                "L" => (p[0], p[0], p[0], 255),
+                "LA" => (p[0], p[0], p[0], p[1]),
+                "RGB" => (p[0], p[1], p[2], 255),
+                _ => (p[0], p[1], p[2], p[3]),
+            };
+            match mode {
+                "L" => out.push(__pil_l_of(r, g, b)),
+                "LA" => {
+                    out.push(__pil_l_of(r, g, b));
+                    out.push(a);
+                }
+                "RGB" => out.extend_from_slice(&[r, g, b]),
+                "RGBA" => out.extend_from_slice(&[r, g, b, a]),
+                _ => __xlate_raise(
+                    "ValueError",
+                    format!("conversion from {} to {} not supported", im.mode, mode),
+                ),
+            }
+        }
+        __XlateImage::from_inner(mode, im.w, im.h, out)
+    }
+    fn crop(&self, x0: i64, y0: i64, x1: i64, y1: i64) -> Self {
+        let im = self.0.borrow();
+        let ch = __pil_channels(&im.mode);
+        let (w, h) = (x1 - x0, y1 - y0);
+        let mut out = vec![0u8; (w.max(0) * h.max(0)) as usize * ch];
+        for y in 0..h {
+            for x in 0..w {
+                let (sx, sy) = (x0 + x, y0 + y);
+                if sx >= 0 && sy >= 0 && sx < im.w && sy < im.h {
+                    let si = ((sy * im.w + sx) as usize) * ch;
+                    let di = ((y * w + x) as usize) * ch;
+                    out[di..di + ch].copy_from_slice(&im.px[si..si + ch]);
+                }
+            }
+        }
+        __XlateImage::from_inner(&im.mode.clone(), w, h, out)
+    }
+    fn paste(&self, src: &__XlateImage, x: i64, y: i64, mask: Option<&__XlateImage>) {
+        // Convert source to destination mode first (Pillow does this
+        // when modes differ and no mask is given; with a mask the
+        // source must already match, except L/RGB/RGBA promotion
+        // through convert is pixel-identical for the proven modes).
+        let dst_mode = self.mode();
+        let src_c = if src.mode() == dst_mode {
+            src.copy()
+        } else {
+            src.convert(&dst_mode)
+        };
+        let (sw, sh) = src_c.size();
+        if let Some(m) = mask {
+            if m.size() != (sw, sh) {
+                __xlate_raise("ValueError", "images do not match".to_string());
+            }
+        }
+        let mask_px: Option<(i64, i64, Vec<u8>, usize)> = mask.map(|m| {
+            let mi = m.0.borrow();
+            (mi.w, mi.h, mi.px.clone(), __pil_channels(&mi.mode))
+        });
+        let src_px = src_c.0.borrow().px.clone();
+        let mut im = self.0.borrow_mut();
+        let ch = __pil_channels(&im.mode);
+        for sy in 0..sh {
+            for sx in 0..sw {
+                let (dx, dy) = (x + sx, y + sy);
+                if dx < 0 || dy < 0 || dx >= im.w || dy >= im.h {
+                    continue;
+                }
+                let si = ((sy * sw + sx) as usize) * ch;
+                let di = ((dy * im.w + dx) as usize) * ch;
+                match &mask_px {
+                    None => {
+                        im.px[di..di + ch].copy_from_slice(&src_px[si..si + ch]);
+                    }
+                    Some((mw, _mh, mpx, mch)) => {
+                        // Mask value: L band, or alpha band of LA/RGBA.
+                        let mi = ((sy * mw + sx) as usize) * mch;
+                        let mv = if *mch == 1 {
+                            mpx[mi]
+                        } else {
+                            mpx[mi + mch - 1]
+                        } as u32;
+                        for c in 0..ch {
+                            let s = src_px[si + c] as u32;
+                            let d = im.px[di + c] as u32;
+                            im.px[di + c] = ((s * mv + d * (255 - mv) + 127) / 255) as u8;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    fn putalpha_int(&self, alpha: i64) {
+        let mut im = self.0.borrow_mut();
+        let ch = __pil_channels(&im.mode);
+        if ch < 2 {
+            __xlate_raise("ValueError", "image has no alpha channel".to_string());
+        }
+        for i in (0..im.px.len()).step_by(ch) {
+            im.px[i + ch - 1] = alpha.clamp(0, 255) as u8;
+        }
+    }
+    fn putalpha_img(&self, alpha: &__XlateImage) {
+        let (aw, ah) = alpha.size();
+        let apx = alpha.convert("L").0.borrow().px.clone();
+        let mut im = self.0.borrow_mut();
+        if aw != im.w || ah != im.h {
+            __xlate_raise("ValueError", "alpha image size does not match".to_string());
+        }
+        let ch = __pil_channels(&im.mode);
+        if ch < 2 {
+            __xlate_raise("ValueError", "image has no alpha channel".to_string());
+        }
+        for (n, i) in (0..im.px.len()).step_by(ch).enumerate() {
+            im.px[i + ch - 1] = apx[n];
+        }
+    }
+    fn split(&self) -> Vec<__XlateImage> {
+        let im = self.0.borrow();
+        let ch = __pil_channels(&im.mode);
+        (0..ch)
+            .map(|c| {
+                let px: Vec<u8> = (0..im.px.len()).step_by(ch).map(|i| im.px[i + c]).collect();
+                __XlateImage::from_inner("L", im.w, im.h, px)
+            })
+            .collect()
+    }
+    fn getbbox(&self) -> Option<(i64, i64, i64, i64)> {
+        let im = self.0.borrow();
+        let ch = __pil_channels(&im.mode);
+        let (mut x0, mut y0, mut x1, mut y1) = (im.w, im.h, -1i64, -1i64);
+        for y in 0..im.h {
+            for x in 0..im.w {
+                let i = ((y * im.w + x) as usize) * ch;
+                if im.px[i..i + ch].iter().any(|&v| v != 0) {
+                    x0 = x0.min(x);
+                    y0 = y0.min(y);
+                    x1 = x1.max(x);
+                    y1 = y1.max(y);
+                }
+            }
+        }
+        if x1 < 0 {
+            None
+        } else {
+            Some((x0, y0, x1 + 1, y1 + 1))
+        }
+    }
+    fn png_bytes(&self) -> Vec<u8> {
+        let im = self.0.borrow();
+        let ch = __pil_channels(&im.mode);
+        let color_type: u8 = match im.mode.as_str() {
+            "L" => 0,
+            "RGB" => 2,
+            "LA" => 4,
+            _ => 6,
+        };
+        let mut raw: Vec<u8> = Vec::new();
+        let row = (im.w as usize) * ch;
+        for y in 0..im.h as usize {
+            raw.push(0u8);
+            raw.extend_from_slice(&im.px[y * row..(y + 1) * row]);
+        }
+        // zlib stream of stored deflate blocks
+        let mut idat: Vec<u8> = vec![0x78, 0x01];
+        let mut chunks = raw.chunks(65535).peekable();
+        if raw.is_empty() {
+            idat.extend_from_slice(&[1, 0, 0, 0xff, 0xff]);
+        }
+        while let Some(chunk) = chunks.next() {
+            let last = chunks.peek().is_none();
+            idat.push(if last { 1 } else { 0 });
+            let len = chunk.len() as u16;
+            idat.extend_from_slice(&len.to_le_bytes());
+            idat.extend_from_slice(&(!len).to_le_bytes());
+            idat.extend_from_slice(chunk);
+        }
+        let mut adler: u32 = 1;
+        let (mut a, mut b) = (1u32, 0u32);
+        for &byte in &raw {
+            a = (a + byte as u32) % 65521;
+            b = (b + a) % 65521;
+        }
+        adler = (b << 16) | a;
+        idat.extend_from_slice(&adler.to_be_bytes());
+        fn crc32(data: &[u8]) -> u32 {
+            let mut crc: u32 = 0xffffffff;
+            for &byte in data {
+                crc ^= byte as u32;
+                for _ in 0..8 {
+                    crc = if crc & 1 != 0 {
+                        (crc >> 1) ^ 0xedb88320
+                    } else {
+                        crc >> 1
+                    };
+                }
+            }
+            !crc
+        }
+        fn chunk(out: &mut Vec<u8>, name: &[u8; 4], data: &[u8]) {
+            out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+            out.extend_from_slice(name);
+            out.extend_from_slice(data);
+            let mut crc_data = name.to_vec();
+            crc_data.extend_from_slice(data);
+            out.extend_from_slice(&crc32(&crc_data).to_be_bytes());
+        }
+        let mut out: Vec<u8> = vec![137, 80, 78, 71, 13, 10, 26, 10];
+        let mut ihdr: Vec<u8> = Vec::new();
+        ihdr.extend_from_slice(&(im.w as u32).to_be_bytes());
+        ihdr.extend_from_slice(&(im.h as u32).to_be_bytes());
+        ihdr.extend_from_slice(&[8, color_type, 0, 0, 0]);
+        chunk(&mut out, b"IHDR", &ihdr);
+        chunk(&mut out, b"IDAT", &idat);
+        chunk(&mut out, b"IEND", &[]);
+        out
+    }
+}
+fn __pil_blend(a: &__XlateImage, b: &__XlateImage, alpha: f64) -> __XlateImage {
+    let (ai, bi) = (a.0.borrow(), b.0.borrow());
+    if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
+        __xlate_raise("ValueError", "images do not match".to_string());
+    }
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| (x as f64 * (1.0 - alpha) + y as f64 * alpha) as u8)
+        .collect();
+    __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
+}
+fn __pil_composite(a: &__XlateImage, b: &__XlateImage, mask: &__XlateImage) -> __XlateImage {
+    let out = b.copy();
+    out.paste(a, 0, 0, Some(mask));
+    out
+}
+fn __pil_merge(mode: &str, bands: Vec<__XlateImage>) -> __XlateImage {
+    let ch = __pil_channels(mode);
+    if bands.len() != ch {
+        __xlate_raise("ValueError", "band count does not match mode".to_string());
+    }
+    let (w, h) = bands[0].size();
+    let band_px: Vec<Vec<u8>> = bands
+        .iter()
+        .map(|b| b.convert("L").0.borrow().px.clone())
+        .collect();
+    let mut px = vec![0u8; (w * h) as usize * ch];
+    for n in 0..(w * h) as usize {
+        for c in 0..ch {
+            px[n * ch + c] = band_px[c][n];
+        }
+    }
+    __XlateImage::from_inner(mode, w, h, px)
+}
+fn __pil_difference(a: &__XlateImage, b: &__XlateImage) -> __XlateImage {
+    let (ai, bi) = (a.0.borrow(), b.0.borrow());
+    if ai.mode != bi.mode || ai.w != bi.w || ai.h != bi.h {
+        __xlate_raise("ValueError", "images do not match".to_string());
+    }
+    let px: Vec<u8> = ai
+        .px
+        .iter()
+        .zip(bi.px.iter())
+        .map(|(&x, &y)| x.abs_diff(y))
+        .collect();
+    __XlateImage::from_inner(&ai.mode.clone(), ai.w, ai.h, px)
+}
+fn __pil_mirror(a: &__XlateImage) -> __XlateImage {
+    let im = a.0.borrow();
+    let ch = __pil_channels(&im.mode);
+    let mut px = vec![0u8; im.px.len()];
+    for y in 0..im.h {
+        for x in 0..im.w {
+            let si = ((y * im.w + (im.w - 1 - x)) as usize) * ch;
+            let di = ((y * im.w + x) as usize) * ch;
+            px[di..di + ch].copy_from_slice(&im.px[si..si + ch]);
+        }
+    }
+    __XlateImage::from_inner(&im.mode.clone(), im.w, im.h, px)
+}
+fn __pil_flip(a: &__XlateImage) -> __XlateImage {
+    let im = a.0.borrow();
+    let ch = __pil_channels(&im.mode);
+    let mut px = vec![0u8; im.px.len()];
+    for y in 0..im.h {
+        for x in 0..im.w {
+            let si = (((im.h - 1 - y) * im.w + x) as usize) * ch;
+            let di = ((y * im.w + x) as usize) * ch;
+            px[di..di + ch].copy_from_slice(&im.px[si..si + ch]);
+        }
+    }
+    __XlateImage::from_inner(&im.mode.clone(), im.w, im.h, px)
+}
+fn __pil_invert(a: &__XlateImage) -> __XlateImage {
+    let im = a.0.borrow();
+    if im.mode == "RGBA" || im.mode == "LA" {
+        __xlate_raise("ValueError", format!("not supported for mode {}", im.mode));
+    }
+    let px: Vec<u8> = im.px.iter().map(|&v| 255 - v).collect();
+    __XlateImage::from_inner(&im.mode.clone(), im.w, im.h, px)
+}
+impl __XlateImageDraw {
+    fn set_px(&self, x: i64, y: i64, color: &[u8]) {
+        let mut im = self.img.0.borrow_mut();
+        if x < 0 || y < 0 || x >= im.w || y >= im.h {
+            return;
+        }
+        let ch = __pil_channels(&im.mode);
+        let i = ((y * im.w + x) as usize) * ch;
+        im.px[i..i + ch].copy_from_slice(color);
+    }
+    fn rectangle(
+        &self,
+        x0: i64,
+        y0: i64,
+        x1: i64,
+        y1: i64,
+        fill: Option<__XlatePilColor>,
+        outline: Option<__XlatePilColor>,
+        width: i64,
+    ) {
+        if x1 < x0 {
+            __xlate_raise(
+                "ValueError",
+                "x1 must be greater than or equal to x0".to_string(),
+            );
+        }
+        if y1 < y0 {
+            __xlate_raise(
+                "ValueError",
+                "y1 must be greater than or equal to y0".to_string(),
+            );
+        }
+        let mode = self.img.mode();
+        if let Some(f) = &fill {
+            let c = f.to_px(&mode);
+            for y in y0..=y1 {
+                for x in x0..=x1 {
+                    self.set_px(x, y, &c);
+                }
+            }
+        }
+        if let Some(o) = &outline {
+            let c = o.to_px(&mode);
+            let w = width.max(1);
+            for i in 0..w {
+                for x in (x0 + i)..=(x1 - i) {
+                    self.set_px(x, y0 + i, &c);
+                    self.set_px(x, y1 - i, &c);
+                }
+                for y in (y0 + i)..=(y1 - i) {
+                    self.set_px(x0 + i, y, &c);
+                    self.set_px(x1 - i, y, &c);
+                }
+            }
+        }
+    }
+    fn line(&self, pts: &[(i64, i64)], fill: __XlatePilColor) {
+        let mode = self.img.mode();
+        let c = fill.to_px(&mode);
+        for pair in pts.windows(2) {
+            let (mut x, mut y) = pair[0];
+            let (x1, y1) = pair[1];
+            let dx = (x1 - x).abs();
+            let dy = -(y1 - y).abs();
+            let sx = if x < x1 { 1 } else { -1 };
+            let sy = if y < y1 { 1 } else { -1 };
+            let mut err = dx + dy;
+            loop {
+                self.set_px(x, y, &c);
+                if x == x1 && y == y1 {
+                    break;
+                }
+                let e2 = 2 * err;
+                if e2 >= dy {
+                    err += dy;
+                    x += sx;
+                }
+                if e2 <= dx {
+                    err += dx;
+                    y += sy;
+                }
+            }
+        }
+        if pts.len() == 1 {
+            self.set_px(pts[0].0, pts[0].1, &c);
+        }
+    }
+    fn point(&self, pts: &[(i64, i64)], fill: __XlatePilColor) {
+        let mode = self.img.mode();
+        let c = fill.to_px(&mode);
+        for &(x, y) in pts {
+            self.set_px(x, y, &c);
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 struct __XlateStringIO {
     buf: Vec<char>,
@@ -355,7 +1015,7 @@ fn __xlate_chr(__n: i64) -> String {
 pub use crate::core::paths::font_path;
 // UNIMPLEMENTED: project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT (core/game/uno/board.py:16:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/uno/board.py:18:0)
+// PIL import (subset mapped)
 
 pub fn __data__FONT_PATH() -> &'static PathBuf {
     static DATA: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -434,9 +1094,9 @@ pub fn _safe_name(name: String) -> String {
     }
 }
 
-// UNIMPLEMENTED: function `_fit_text` has unannotated parameter(s): draw, font (core/game/uno/board.py:77:0)
+// UNIMPLEMENTED: function `_fit_text` has unannotated parameter(s): font (core/game/uno/board.py:77:0)
 
-// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): draw, font, fill (core/game/uno/board.py:85:0)
+// UNIMPLEMENTED: function `_centered` has unannotated parameter(s): font, fill (core/game/uno/board.py:85:0)
 
 pub fn parse_card(card: String) -> (Option<String>, String) {
     if ("Wild".to_string(), "Wild+4".to_string()).contains(&card) {
@@ -462,11 +1122,288 @@ pub fn parse_card(card: String) -> (Option<String>, String) {
     ({ None }, format!("{}", card))
 }
 
-// UNIMPLEMENTED: function `_draw_glyph` has unannotated parameter(s): draw (core/game/uno/board.py:107:0)
+pub fn _draw_glyph(
+    draw: __XlateImageDraw,
+    cx: f64,
+    cy: f64,
+    unit: f64,
+    value: String,
+    color: (i64, i64, i64),
+) {
+    if ("Wild".to_string(), "Wild+4".to_string()).contains(&value) {
+        return;
+    }
+    if value.as_str() == "Skip" {
+        let mut r = unit * 0.3;
+        let mut w = std::cmp::max(2, (unit * 0.075 as i64));
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        let mut d = r * 0.72;
+        todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+        return;
+    }
+    if value.as_str() == "Reverse" {
+        let mut aw = unit * 0.62;
+        let mut ah = unit * 0.15;
+        for (sign, dy) in {
+            let __t = (((1, -unit * 0.16), (-1, unit * 0.16)));
+            vec![__t.0.clone(), __t.1.clone()].into_iter()
+        } {
+            let mut y = cy + dy;
+            let (mut x0, mut x1) = (
+                cx - __truediv((sign as f64) * aw, 2.0),
+                cx + __truediv((sign as f64) * aw, 2.0),
+            );
+            todo!("UNIMPLEMENTED: PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)");
+            todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+        }
+        return;
+    }
+    let mut font = _font(
+        (unit
+            * (if ((value).chars().count() as i64) <= 1 {
+                0.95
+            } else {
+                0.78
+            }) as i64),
+        true,
+    );
+    _centered(draw, cx, cy, value, font, color);
+}
 
-// UNIMPLEMENTED: function _oval_layer: return type annotation has no Rust equivalent in v1 (core/game/uno/board.py:135:0)
+pub fn _oval_layer(w: i64, h: i64, card: String, color: (i64, i64, i64)) -> __XlateImage {
+    let mut layer = __XlateImage::new(
+        "RGBA",
+        (w),
+        (h),
+        __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+    );
+    let mut d = __XlateImageDraw {
+        img: (layer).clone(),
+    };
+    let (mut ew, mut eh) = ((w as f64) * 0.8, (h as f64) * 0.54);
+    let mut r#box = vec![
+        __truediv((w as f64) - ew, 2.0),
+        __truediv((h as f64) - eh, 2.0),
+        __truediv((w as f64) + ew, 2.0),
+        __truediv((h as f64) + eh, 2.0),
+    ];
+    let (_, mut value) = parse_card(card);
+    if ("Wild".to_string(), "Wild+4".to_string()).contains(&value) {
+        let mut mask = __XlateImage::new("L", (w), (h), __XlatePilColor::Int(0));
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        let mut quads = __XlateImage::new(
+            "RGBA",
+            (w),
+            (h),
+            __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+        );
+        let mut qd = __XlateImageDraw {
+            img: (quads).clone(),
+        };
+        let (mut cx, mut cy) = (__truediv((w as f64), 2.0), __truediv((h as f64), 2.0));
+        let mut colors = vec![
+            CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == "赤")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤"))),
+            CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == "青")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "青"))),
+            CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == "黄")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "黄"))),
+            CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == "緑")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "緑"))),
+        ];
+        let mut boxes = vec![
+            (
+                __xlate_index(&r#box, 0 as i64),
+                __xlate_index(&r#box, 1 as i64),
+                cx,
+                cy,
+            ),
+            (
+                cx,
+                __xlate_index(&r#box, 1 as i64),
+                __xlate_index(&r#box, 2 as i64),
+                cy,
+            ),
+            (
+                __xlate_index(&r#box, 0 as i64),
+                cy,
+                cx,
+                __xlate_index(&r#box, 3 as i64),
+            ),
+            (
+                cx,
+                cy,
+                __xlate_index(&r#box, 2 as i64),
+                __xlate_index(&r#box, 3 as i64),
+            ),
+        ];
+        for (quad_box, quad_color) in boxes
+            .iter()
+            .zip(colors.iter())
+            .map(|(__a, __b)| (__a.clone(), __b.clone()))
+            .collect::<Vec<_>>()
+        {
+            todo!("UNIMPLEMENTED: PIL ImageDraw.rectangle is unsupported (fill shape not proven)");
+        }
+        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+        d = __XlateImageDraw {
+            img: (layer).clone(),
+        };
+    } else {
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+    }
+    todo!(
+        "UNIMPLEMENTED: PIL Image.rotate is unsupported (operation is not proven pixel-identical)"
+    )
+}
 
-// UNIMPLEMENTED: function `draw_card` has unannotated parameter(s): img (core/game/uno/board.py:162:0)
+pub fn draw_card(
+    img: __XlateImage,
+    x: i64,
+    y: i64,
+    w: i64,
+    h: i64,
+    card: String,
+    back: bool,
+    dim: bool,
+) {
+    let (mut X, mut Y, mut W, mut H) = (
+        _s(((x) as f64)),
+        _s(((y) as f64)),
+        _s(((w) as f64)),
+        _s(((h) as f64)),
+    );
+    let (mut color_name, mut value) = parse_card(card);
+    let mut base = if back || color_name.is_none() {
+        serde_json::to_value(&(WILD_BASE)).unwrap()
+    } else {
+        serde_json::Value::String(
+            (CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == color_name)
+                .map(|(_, __v)| *__v)
+                .unwrap_or(WILD_BASE))
+            .to_string(),
+        )
+    };
+    if back {
+        base = serde_json::to_value(
+            &(CARD_COLORS
+                .iter()
+                .find(|(__k, _)| *__k == "赤")
+                .map(|(_, __v)| *__v)
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "赤")))),
+        )
+        .unwrap();
+    }
+    let mut layer = __XlateImage::new(
+        "RGBA",
+        (W),
+        (H),
+        __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+    );
+    let mut d = __XlateImageDraw {
+        img: (layer).clone(),
+    };
+    let mut radius = ((W as f64) * 0.11 as i64);
+    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+    let mut border = std::cmp::max(2, ((W as f64) * 0.045 as i64));
+    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+    let (mut cx, mut cy) = (__truediv((W as f64), 2.0), __truediv((H as f64), 2.0));
+    if back {
+        let mut oval = __XlateImage::new(
+            "RGBA",
+            (W),
+            (H),
+            __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+        );
+        let mut od = __XlateImageDraw {
+            img: (oval).clone(),
+        };
+        let (mut ew, mut eh) = ((W as f64) * 0.8, (H as f64) * 0.54);
+        todo!("UNIMPLEMENTED: PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+        d = __XlateImageDraw {
+            img: (layer).clone(),
+        };
+        _centered(
+            d,
+            cx,
+            cy,
+            "UNO".to_string(),
+            _font(((W as f64) * 0.26 as i64), true),
+            (255, 213, 79),
+        );
+    } else {
+        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+        d = __XlateImageDraw {
+            img: (layer).clone(),
+        };
+        if value.as_str() == "Wild+4" {
+            _centered(
+                d,
+                cx,
+                cy,
+                "+4".to_string(),
+                _font(((W as f64) * 0.34 as i64), true),
+                (255, 255, 255),
+            );
+            let mut bbox = todo!("UNIMPLEMENTED: PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+            todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
+        } else if value.as_str() != "Wild" {
+            _draw_glyph(d, cx, cy, (W as f64) * 0.52, value, base);
+        }
+        if !("Wild".to_string(),).contains(&value) {
+            let mut small = if value.as_str() == "Wild+4" {
+                "+4".to_string()
+            } else {
+                value
+            };
+            if ((small).chars().count() as i64) <= 2 {
+                _centered(
+                    d,
+                    (W as f64) * 0.17,
+                    (H as f64) * 0.115,
+                    small,
+                    _font(((W as f64) * 0.16 as i64), true),
+                    (255, 255, 255),
+                );
+            } else {
+                _draw_glyph(
+                    d,
+                    (W as f64) * 0.17,
+                    (H as f64) * 0.115,
+                    (W as f64) * 0.2,
+                    value,
+                    (255, 255, 255),
+                );
+            }
+        }
+    }
+    todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+    if dim {
+        let mut overlay = __XlateImage::new(
+            "RGBA",
+            (W),
+            (H),
+            __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+        );
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
+    }
+}
 
 pub fn board_height(player_count: i64) -> i64 {
     let mut rows = std::cmp::max(1, __floordiv(std::cmp::max(1, player_count) + 5, 6));
@@ -482,20 +1419,10 @@ pub fn render_board(
     deck_count: i64,
     pending_draw: i64,
 ) -> Vec<u8> {
-    let mut img = Image.new(
-        "RGBA",
-        (
-            _s(BOARD_W),
-            _s(((board_height(((players).len() as i64))) as f64)),
-        ),
-        (
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-            255,
-        ),
-    );
-    let mut d = ImageDraw.Draw(img);
-    d.rounded_rectangle(vec![_s(20.0), _s(64.0), _s(BOARD_W - 20), _s(468.0)]);
-    d.text((_s(36.0), _s(14.0)), "UNO");
+    let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
+    let mut d = __XlateImageDraw { img: (img).clone() };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     _draw_direction(d, _s(196.0), _s(33.0), _s(19.0), direction);
     let (mut top_color, _) = parse_card(top_card);
     let mut shown_color = {
@@ -508,12 +1435,7 @@ pub fn render_board(
     };
     if CARD_COLORS.iter().any(|(__k, _)| *__k == shown_color) {
         let mut chip_w = _s(196.0);
-        d.rounded_rectangle(vec![
-            _s(BOARD_W - 36) - chip_w,
-            _s(12.0),
-            _s(BOARD_W - 36),
-            _s(52.0),
-        ]);
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         _centered(
             d,
             (_s(BOARD_W - 36) as f64) - __truediv((chip_w as f64), 2.0),
@@ -526,9 +1448,9 @@ pub fn render_board(
     if pending_draw > 0 {
         let mut label = format!("ドロー累積 +{}", pending_draw);
         let mut font = _font(_s(22.0), false);
-        let mut tw = d.textlength(label);
+        let mut tw = todo!("UNIMPLEMENTED: PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
         let mut bx = __truediv((_s(BOARD_W) - tw as f64), 2.0) - _s(16.0);
-        d.rounded_rectangle(vec![bx, _s(76.0), bx + tw + _s(32.0), _s(116.0)]);
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
         _centered(
             d,
             __truediv((_s(BOARD_W) as f64), 2.0),
@@ -551,7 +1473,7 @@ pub fn render_board(
         true,
         false,
     );
-    d = ImageDraw.Draw(img);
+    d = __XlateImageDraw { img: (img).clone() };
     _centered(
         d,
         ((_s((deck_x as f64) + __truediv((card_w as f64), 2.0))) as f64),
@@ -561,17 +1483,23 @@ pub fn render_board(
         FG,
     );
     if CARD_COLORS.iter().any(|(__k, _)| *__k == shown_color) {
-        let mut ring = Image.new("RGBA", img.size, (0, 0, 0, 0));
-        ImageDraw.Draw(ring).rounded_rectangle(vec![
-            _s(((pile_x - 9) as f64)),
-            _s(((card_y - 9) as f64)),
-            _s(((pile_x + card_w + 9) as f64)),
-            _s(((card_y + card_h + 9) as f64)),
-        ]);
-        img.alpha_composite(ring);
+        let mut ring = __XlateImage::new(
+            "RGBA",
+            {
+                let __pilpt_2 = (img).size();
+                __pilpt_2.0
+            },
+            {
+                let __pilpt_2 = (img).size();
+                __pilpt_2.1
+            },
+            __XlatePilColor::Tuple(vec![(0), (0), (0), (0)]),
+        );
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+        todo!("UNIMPLEMENTED: PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)");
     }
     draw_card(img, pile_x, card_y, card_w, card_h, top_card, false, false);
-    d = ImageDraw.Draw(img);
+    d = __XlateImageDraw { img: (img).clone() };
     _centered(
         d,
         ((_s((pile_x as f64) + __truediv((card_w as f64), 2.0))) as f64),
@@ -581,20 +1509,125 @@ pub fn render_board(
         FG,
     );
     _draw_players(d, img, players, current_idx);
-    let mut out = img
-        .resize(
-            (BOARD_W, board_height(((players).len() as i64))),
-            Image.LANCZOS,
-        )
-        .convert("RGB");
+    let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGB");
     let mut buf = __XlateBytesIO::new(Vec::new());
     out.save(buf);
     buf.getvalue()
 }
 
-// UNIMPLEMENTED: function `_draw_direction` has unannotated parameter(s): d (core/game/uno/board.py:311:0)
+pub fn _draw_direction(d: __XlateImageDraw, cx: i64, cy: i64, r: i64, direction: i64) {
+    // import math (mapped)
+    let (mut start, mut end) = if direction >= 0 {
+        (-40, 230)
+    } else {
+        (220, -50)
+    };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.arc is unsupported (rasterisation is not proven pixel-identical)");
+    let mut ang = (if direction >= 0 { end } else { start } as f64).to_radians();
+    let (mut ex, mut ey) = (
+        (cx as f64) + (r as f64) * (ang as f64).cos(),
+        (cy as f64) + (r as f64) * (ang as f64).sin(),
+    );
+    let mut tangent = ang
+        + (if direction >= 0 {
+            __truediv(std::f64::consts::PI, 2.0)
+        } else {
+            __truediv(-std::f64::consts::PI, 2.0)
+        });
+    let mut size = (r as f64) * 0.85;
+    let mut tip = (
+        ex + size * (tangent as f64).cos(),
+        ey + size * (tangent as f64).sin(),
+    );
+    let mut left = (
+        ex + size * 0.6 * (tangent + 2.5 as f64).cos(),
+        ey + size * 0.6 * (tangent + 2.5 as f64).sin(),
+    );
+    let mut right = (
+        ex + size * 0.6 * (tangent - 2.5 as f64).cos(),
+        ey + size * 0.6 * (tangent - 2.5 as f64).sin(),
+    );
+    todo!("UNIMPLEMENTED: PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)");
+}
 
-// UNIMPLEMENTED: function `_draw_players` has unannotated parameter(s): d, img (core/game/uno/board.py:327:0)
+pub fn _draw_players(
+    d: __XlateImageDraw,
+    img: __XlateImage,
+    players: Vec<Value>,
+    current_idx: i64,
+) {
+    let mut per_row = 6;
+    let (mut area_x0, mut area_x1) = (28, BOARD_W - 28);
+    let mut gap = 10;
+    let mut chip_h = 100;
+    let mut name_font = _font(_s(19.0), false);
+    let mut count_font = _font(_s(18.0), false);
+    for (i, player) in players
+        .iter()
+        .cloned()
+        .enumerate()
+        .map(|(__i, __x)| (__i as i64 + 0, __x))
+    {
+        let (mut row, mut col) = __xlate_divmod_i64(i, per_row);
+        let mut in_row = std::cmp::min(per_row, ((players).len() as i64) - row * per_row);
+        let mut chip_w = __truediv(
+            (area_x1 - area_x0 - gap * (in_row - 1) as f64),
+            (in_row as f64),
+        );
+        let mut x0 = area_x0 + col * (chip_w + gap);
+        let mut x1 = x0 + chip_w;
+        let mut area_y0 = 484 + row * (chip_h + gap);
+        let mut area_y1 = area_y0 + chip_h;
+        let mut is_current = i == current_idx;
+        let mut fill = if !(is_current) {
+            (44, 48, 58)
+        } else {
+            (58, 62, 44)
+        };
+        let mut outline = if is_current { ACCENT } else { (70, 76, 88) };
+        todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+        let mut cx = _s(x0 + __truediv((chip_w as f64), 2.0));
+        let mut name = _fit_text(
+            d,
+            _safe_name(__get_str(&player, "name", "")),
+            name_font,
+            _s(chip_w - 16),
+        );
+        _centered(
+            d,
+            ((cx) as f64),
+            ((_s(((area_y0 + 24) as f64))) as f64),
+            name,
+            name_font,
+            FG,
+        );
+        let mut count = (__get_or(&player, "count", serde_json::to_value(&(0)).unwrap()) as i64);
+        let mut label = format!("手札 {}枚", count);
+        if is_current {
+            label = format!("{}{}", "手番 ・ ", label);
+        }
+        _centered(
+            d,
+            ((cx) as f64),
+            ((_s(((area_y0 + 54) as f64))) as f64),
+            label,
+            count_font,
+            if is_current { ACCENT } else { MUTE },
+        );
+        if count == 1 {
+            let mut uw = _s(74.0);
+            todo!("UNIMPLEMENTED: PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)");
+            _centered(
+                d,
+                ((cx) as f64),
+                ((_s(((area_y0 + 80) as f64))) as f64),
+                "UNO!".to_string(),
+                _font(_s(17.0), true),
+                (255, 255, 255),
+            );
+        }
+    }
+}
 
 pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec<u8> {
     playable = Some({
@@ -624,22 +1657,9 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
     let mut rows = std::cmp::max(1, __floordiv(((cards).len() as i64) + per_row - 1, per_row));
     let mut width = pad * 2 + per_row * card_w + (per_row - 1) * gap;
     let mut height = pad * 2 + title_h + rows * card_h + (rows - 1) * gap;
-    let mut img = Image.new(
-        "RGBA",
-        (_s(((width) as f64)), _s(((height) as f64))),
-        (
-            todo!("UNIMPLEMENTED: starred unpacking expression is unsupported"),
-            255,
-        ),
-    );
-    let mut d = ImageDraw.Draw(img);
-    d.text(
-        (_s(((pad) as f64)), _s(((pad) as f64))),
-        format!(
-            "あなたの手札 ({}枚) — 明るいカードが出せます",
-            ((cards).len() as i64)
-        ),
-    );
+    let mut img = todo!("UNIMPLEMENTED: PIL Image.new is unsupported (color shape not proven)");
+    let mut d = __XlateImageDraw { img: (img).clone() };
+    todo!("UNIMPLEMENTED: PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)");
     for (i, card) in cards
         .iter()
         .cloned()
@@ -660,7 +1680,7 @@ pub fn render_hand(cards: Vec<String>, playable: Option<HashSet<String>>) -> Vec
             !playable.contains(&card),
         );
     }
-    let mut out = img.resize((width, height), Image.LANCZOS).convert("RGB");
+    let mut out = todo!("UNIMPLEMENTED: PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)").convert("RGB");
     let mut buf = __XlateBytesIO::new(Vec::new());
     out.save(buf);
     buf.getvalue()

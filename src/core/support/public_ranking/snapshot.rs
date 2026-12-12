@@ -1082,7 +1082,7 @@ pub async fn collect_snapshot(bot: &Value) -> Value {
             }
         }
     }
-    let mut names = (resolve_display_names(bot, user_ids)).await;
+    let mut names = (resolve_display_names(bot, user_ids, ())).await;
     build_snapshot(
         exp_rows,
         coin_rows,

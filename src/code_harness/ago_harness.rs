@@ -208,10 +208,7 @@ pub fn main() {
                 .map(|__s| __s.to_string_lossy().into_owned())
                 .unwrap_or_default();
         };
-        {
-            eprintln!("{}", main(()));
-            std::process::exit(1);
-        }
+        std::process::exit((main(())) as i32);
     })) {
         if let Some(__e) = __payload.downcast_ref::<__XlateExc>() {
             if __e.msg.is_empty() {

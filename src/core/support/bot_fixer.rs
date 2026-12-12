@@ -44,8 +44,8 @@ pub fn _action_labels() -> HashMap<String, String> {
         *__global__label_cache().lock().unwrap() = Some(
             crate::core::general::action_registry::default_registry()
                 .all()
-                .into_iter()
-                .map(|spec| (spec.id, spec.label))
+                .iter()
+                .map(|spec| ((*spec).id, (*spec).label))
                 .collect::<std::collections::HashMap<_, _>>(),
         );
         __global__label_cache()

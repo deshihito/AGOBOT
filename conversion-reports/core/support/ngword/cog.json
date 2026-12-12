@@ -2,8 +2,8 @@
  "source": "core/support/ngword/cog.py",
  "from": "python",
  "to": "rust",
- "total": 194,
- "full": 175,
+ "total": 216,
+ "full": 194,
  "partial": 6,
  "unsupported": [
   {
@@ -43,10 +43,28 @@
    "reason": "method `deal` has unannotated parameter `rng`"
   },
   {
-   "src": "core/support/ngword/cog.py:91:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/support/ngword/cog.py:96:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .cog attribute is unsupported"
+  },
+  {
+   "src": "core/support/ngword/cog.py:96:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/support/ngword/cog.py:98:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/support/ngword/cog.py:101:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_peek` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/support/ngword/cog.py:123:4",

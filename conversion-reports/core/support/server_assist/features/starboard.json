@@ -2,8 +2,8 @@
  "source": "core/support/server_assist/features/starboard.py",
  "from": "python",
  "to": "rust",
- "total": 661,
- "full": 591,
+ "total": 663,
+ "full": 592,
  "partial": 39,
  "unsupported": [
   {
@@ -74,6 +74,12 @@
   },
   {
    "src": "core/support/server_assist/features/starboard.py:122:46",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `getattr` (no rule; not defined in this module)"
+  },
+  {
+   "src": "core/support/server_assist/features/starboard.py:152:28",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"

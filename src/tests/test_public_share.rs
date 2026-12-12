@@ -4371,19 +4371,22 @@ impl RatingShareWiringTest {
             )
             .unwrap(),
         )]);
-        let mut view = GameDetailView(cog, "jinrou");
+        let mut view = GameDetailView::new(cog, "jinrou", false, (), ());
         let (mut interaction, mut sent, mut _channel_sent) = fake_interaction(456, true);
         // UNIMPLEMENTED: function `followup_send` has unannotated parameter(s): content (tests/test_public_share.py:79:8)
         interaction.get_attr("followup").send = todo!("UNIMPLEMENTED: unittest.mock.AsyncMock is unsupported (mock patching requires indirection the converter does not model)");
         let mut button = view
-            .children
-            .into_iter()
+            .clone()
+            .get_children()
+            .iter()
+            .cloned()
             .filter(|item| getattr(item, "custom_id", ()) == "panel:game:rating")
             .map(|item| item)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (button.callback(interaction)).await;
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         __xlate_assert_ne(
             __xlate_py_from_json((__get(&sent, "ephemeral"))),
             __XlatePyVal::Bool((true)),
@@ -4481,28 +4484,40 @@ impl ExpStatusShareTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_public_share.py:94:4)
+    pub fn make_view(&mut self) -> ExpStatusView {
+        // UNIMPLEMENTED: project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpStatusView (tests/test_public_share.py:95:8)
+        ExpStatusView::new(456, 123, ())
+    }
     pub async fn test_interaction_check_restricts_to_author(&mut self) {
         let mut view = self.make_view();
         let (mut owner, _, _) = fake_interaction(456, true);
         let (mut other, _, _) = fake_interaction(999, true);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(((view.interaction_check(owner)).await)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(((view.interaction_check(other)).await)),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_share_button_posts_status_embed_publicly(&mut self) {
         let mut view = self.make_view();
         let (mut interaction, mut sent, mut channel_sent) = fake_interaction(456, true);
         let mut button = view
-            .children
-            .into_iter()
+            .clone()
+            .get_children()
+            .iter()
+            .cloned()
             .filter(|item| getattr(item, "label", ()) == "公開で出す")
             .map(|item| item)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (button.callback(interaction)).await;
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((channel_sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),
@@ -4586,17 +4601,20 @@ impl PublicRankingRefreshTest {
     }
     pub async fn test_any_user_can_refresh_public_exp_ranking(&mut self) {
         // UNIMPLEMENTED: project import `core.general.exp.exp_ui` has unresolved symbol(s): ExpRankingView (tests/test_public_share.py:119:8)
-        let mut view = ExpRankingView(123);
+        let mut view = ExpRankingView::new(123, ());
         let (mut interaction, mut _sent, mut _channel_sent) = fake_interaction(999, true);
         let mut button = view
-            .children
-            .into_iter()
+            .clone()
+            .get_children()
+            .iter()
+            .cloned()
             .filter(|item| getattr(item, "label", ()) == "更新")
             .map(|item| item)
-            .into_iter()
+            .iter()
+            .cloned()
             .next()
             .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-        (button.callback(interaction)).await;
+        (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         interaction
             .get_attr("response")
             .edit_message

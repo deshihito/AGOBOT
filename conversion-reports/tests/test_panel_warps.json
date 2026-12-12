@@ -2,9 +2,9 @@
  "source": "tests/test_panel_warps.py",
  "from": "python",
  "to": "rust",
- "total": 189,
- "full": 157,
- "partial": 11,
+ "total": 308,
+ "full": 288,
+ "partial": 12,
  "unsupported": [
   {
    "src": "tests/test_panel_warps.py:17:0",
@@ -19,70 +19,10 @@
    "reason": "function _genre_keys: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "tests/test_panel_warps.py:39:12",
-   "node": "With",
-   "rule": "py-stdlib-unittest",
-   "reason": "subTest parameter type cannot be proven"
-  },
-  {
-   "src": "tests/test_panel_warps.py:57:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:61:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:64:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_panel_warps.py:92:4",
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `_warp_ids` has unannotated parameter `genre`"
-  },
-  {
-   "src": "tests/test_panel_warps.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:116:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:122:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_panel_warps.py:125:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_panel_warps.py:132:8",
@@ -100,7 +40,7 @@
    "src": "tests/test_panel_warps.py:136:12",
    "node": "With",
    "rule": "py-stdlib-unittest",
-   "reason": "variable(s) assigned inside `with self.subTest` (ids, view) escape into enclosing scope"
+   "reason": "variable(s) assigned inside `with self.subTest` (view, ids) escape into enclosing scope"
   },
   {
    "src": "tests/test_panel_warps.py:145:8",
@@ -109,28 +49,10 @@
    "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
   },
   {
-   "src": "tests/test_panel_warps.py:147:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_panel_warps.py:147:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `SupportPanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_panel_warps.py:148:59",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_panel_warps.py:149:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -151,6 +73,12 @@
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "tests/test_panel_warps.py:58:12",
+   "node": "ListComp",
+   "rule": "py-listcomp",
+   "reason": "list comprehension lowered to iterator chain"
   },
   {
    "src": "tests/test_panel_warps.py:71:16",

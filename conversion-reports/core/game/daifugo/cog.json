@@ -2,9 +2,9 @@
  "source": "core/game/daifugo/cog.py",
  "from": "python",
  "to": "rust",
- "total": 447,
- "full": 384,
- "partial": 15,
+ "total": 470,
+ "full": 406,
+ "partial": 16,
  "unsupported": [
   {
    "src": "core/game/daifugo/cog.py:21:0",
@@ -151,10 +151,10 @@
    "reason": "function `cards_specs` has unannotated parameter(s): cards"
   },
   {
-   "src": "core/game/daifugo/cog.py:289:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `table_image` cannot be determined uniquely from its return statements"
+   "src": "core/game/daifugo/cog.py:294:11",
+   "node": "Call",
+   "rule": null,
+   "reason": "unknown function `render_cached` (no rule; not defined in this module)"
   },
   {
    "src": "core/game/daifugo/cog.py:298:0",
@@ -349,6 +349,12 @@
    "node": "ListComp",
    "rule": "py-listcomp",
    "reason": "list comprehension lowered to iterator chain"
+  },
+  {
+   "src": "core/game/daifugo/cog.py:289:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `table_image` inferred as `Option<Vec<u8>>`"
   },
   {
    "src": "core/game/daifugo/cog.py:550:23",

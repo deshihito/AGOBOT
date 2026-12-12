@@ -2,8 +2,8 @@
  "source": "tests/test_mendou.py",
  "from": "python",
  "to": "rust",
- "total": 686,
- "full": 632,
+ "total": 694,
+ "full": 643,
  "partial": 25,
  "unsupported": [
   {
@@ -49,12 +49,6 @@
    "reason": "method `items` has no rule"
   },
   {
-   "src": "tests/test_mendou.py:49:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_mendou.py:51:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -95,18 +89,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `_Counter` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_mendou.py:117:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_mendou.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_mendou.py:134:21",

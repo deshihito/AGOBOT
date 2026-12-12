@@ -2,15 +2,27 @@
  "source": "tests/test_nav_opt_shortcut_register.py",
  "from": "python",
  "to": "rust",
- "total": 48,
- "full": 35,
- "partial": 3,
+ "total": 88,
+ "full": 76,
+ "partial": 4,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:7:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_panels` cannot be determined uniquely from its return statements"
+   "src": "tests/test_nav_opt_shortcut_register.py:8:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:9:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.support.panel` has unresolved symbol(s): SupportPanelView"
+  },
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:10:8",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `core.vc.hub` has unresolved symbol(s): VoicePanelView"
   },
   {
    "src": "tests/test_nav_opt_shortcut_register.py:18:22",
@@ -19,16 +31,16 @@
    "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:19:12",
+   "src": "tests/test_nav_opt_shortcut_register.py:19:60",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:20:12",
+   "src": "tests/test_nav_opt_shortcut_register.py:20:61",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_nav_opt_shortcut_register.py:23:8",
@@ -37,37 +49,19 @@
    "reason": "project import `core.general.panel` has unresolved symbol(s): GeneralPanel"
   },
   {
-   "src": "tests/test_nav_opt_shortcut_register.py:25:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_nav_opt_shortcut_register.py:25:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `GeneralPanel` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_shortcut_register.py:26:18",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_nav_opt_shortcut_register.py:27:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_nav_opt_shortcut_register.py:28:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
+  {
+   "src": "tests/test_nav_opt_shortcut_register.py:7:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_panels` inferred as `(GeneralPanel, SupportPanelView, VoicePanelView)`"
+  },
   {
    "src": "tests/test_nav_opt_shortcut_register.py:17:8",
    "node": "For",

@@ -2919,13 +2919,25 @@ impl LogicTest {
             )]),
             1,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.can_play(1, ("S3".to_string(),)))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.can_play(1, ("S3".to_string(), "H3".to_string())))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.can_play(1, ("S3".to_string(), "D9".to_string())))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.can_play(1, ("C3".to_string(),)))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_titles(&mut self) {
@@ -2948,26 +2960,68 @@ impl LogicTest {
             ]),
             1,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(1, ("S9".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(2, ("S5".to_string(),))).to_string()),
+            __XlatePyVal::Str(("invalid").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(2))),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(3))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(g.table) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.cleared)),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.pass_turn(1))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_finish_and_lead_passes_on(&mut self) {
@@ -2980,25 +3034,75 @@ impl LogicTest {
             1,
         );
         g.play(1, ("S9".to_string(),));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.finished)
+                    .iter()
+                    .map(|__pyv_17| __xlate_py_from_json((__pyv_17)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((1) as i128)]),
+            self.__base.long_message,
+            None,
         );
         g.pass_turn(2);
         g.pass_turn(3);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_19) => __xlate_py_from_json((__pyv_19)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         g.play(2, ("S5".to_string(),));
         g.play(3, ("S6".to_string(),));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         g.play(2, ("H7".to_string(),));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.phase).to_string()),
+            __XlatePyVal::Str(("done").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (g.results())
+                    .iter()
+                    .map(|__pyv_24| {
+                        let __pyt_25 = (__pyv_24);
+                        __XlatePyVal::Tuple(vec![
+                            __xlate_py_from_json((&__pyt_25.0)),
+                            __XlatePyVal::Str((&__pyt_25.1).to_string()),
+                        ])
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Str(("大富豪").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Str(("平民").to_string()),
+                ]),
+                __XlatePyVal::Tuple(vec![
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Str(("大貧民").to_string()),
+                ]),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_revolution(&mut self) {
@@ -3028,29 +3132,96 @@ impl LogicTest {
             ]),
             1,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (g.play(
+                    1,
+                    (
+                        "S8".to_string(),
+                        "H8".to_string(),
+                        "D8".to_string(),
+                        "C8".to_string(),
+                    ),
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("revolution").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.revolution)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(g.table) {
+                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((g.play(1, ("S3".to_string(),))).to_string()),
+            __XlatePyVal::Str(("ok").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(2))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((g.pass_turn(3))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(g.turn) {
+                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Str(
+                (g.play(
+                    2,
+                    (
+                        "S4".to_string(),
+                        "H4".to_string(),
+                        "D4".to_string(),
+                        "C4".to_string(),
+                    ),
+                ))
+                .to_string(),
+            ),
+            __XlatePyVal::Str(("revolution").to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool((g.revolution)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_registered(&mut self) {
@@ -3064,41 +3235,41 @@ impl LogicTest {
         __xlate_assert_in(
             __XlatePyVal::Str(("daifugo").to_string()),
             {
-                let __pyt_11 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
+                let __pyt_33 = (crate::core::game::hub::party_ranking::KNOWN_GAMES);
                 __XlatePyVal::Tuple(vec![
-                    __XlatePyVal::Str((&__pyt_11.0).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.1).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.2).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.3).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.4).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.5).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.6).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.7).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.8).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.9).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.10).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.11).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.12).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.13).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.14).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.15).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.16).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.17).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.18).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.19).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.20).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.21).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.22).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.23).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.24).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.25).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.26).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.27).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.28).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.29).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.30).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.31).to_string()),
-                    __XlatePyVal::Str((&__pyt_11.32).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.0).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.1).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.2).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.3).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.4).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.5).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.6).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.7).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.8).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.9).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.10).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.11).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.12).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.13).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.14).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.15).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.16).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.17).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.18).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.19).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.20).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.21).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.22).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.23).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.24).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.25).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.26).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.27).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.28).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.29).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.30).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.31).to_string()),
+                    __XlatePyVal::Str((&__pyt_33.32).to_string()),
                 ])
             },
             self.__base.long_message,

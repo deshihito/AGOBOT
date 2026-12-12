@@ -2,16 +2,10 @@
  "source": "core/vc/vc_feature_restore.py",
  "from": "python",
  "to": "rust",
- "total": 180,
- "full": 145,
+ "total": 176,
+ "full": 153,
  "partial": 13,
  "unsupported": [
-  {
-   "src": "core/vc/vc_feature_restore.py:42:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
   {
    "src": "core/vc/vc_feature_restore.py:44:8",
    "node": "Assign",
@@ -25,30 +19,6 @@
    "reason": "assignment target is unsupported"
   },
   {
-   "src": "core/vc/vc_feature_restore.py:46:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:47:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:58:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:59:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_entry` has no rule"
-  },
-  {
    "src": "core/vc/vc_feature_restore.py:62:8",
    "node": "Assign",
    "rule": "py-assign-target",
@@ -59,36 +29,6 @@
    "node": "Assign",
    "rule": "py-assign-target",
    "reason": "assignment target is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:64:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:65:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:76:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:77:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `set_entry` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:78:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `maybe_flush` has no rule"
   },
   {
    "src": "core/vc/vc_feature_restore.py:88:4",
@@ -107,18 +47,6 @@
    "node": "Try",
    "rule": "py-try-loop-jump",
    "reason": "`break`/`continue` inside `try`/`except` targeting an enclosing loop is unsupported"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:110:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get_store` has no rule"
-  },
-  {
-   "src": "core/vc/vc_feature_restore.py:110:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `flush` has no rule"
   },
   {
    "src": "core/vc/vc_feature_restore.py:115:0",

@@ -3620,7 +3620,30 @@ impl ExecuteCraftTest {
             .as_str()
             != Some("scrap")
         {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __XlatePyVal::Int(
+                    (store.count(
+                        "1".to_string(),
+                        __str_of(
+                            &((result)
+                                .get("item")
+                                .unwrap_or_else(|| {
+                                    __xlate_raise("KeyError", format!("'{}'", "item"))
+                                })
+                                .clone()),
+                        ),
+                        { None },
+                    )) as i128,
+                ),
+                __xlate_py_from_json(
+                    &((result)
+                        .get("count")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "count")))
+                        .clone()),
+                ),
+                self.__base.long_message,
+                None,
+            );
         }
         __td_18.exit();
     }
@@ -3648,8 +3671,13 @@ impl ExecuteCraftTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.count("1".to_string(), "scrap".to_string(), { None })) as i128,
+            ),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_21.exit();
     }
@@ -3677,18 +3705,34 @@ impl ExecuteCraftTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (store.inventory("1".to_string(), { None }))
+                    .iter()
+                    .map(|(__pyk_27, __pyv_28)| {
+                        (
+                            __XlatePyVal::Str((__pyk_27).to_string()),
+                            __XlatePyVal::Int((*(__pyv_28)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![(
+                __XlatePyVal::Str(("scrap").to_string()),
+                __XlatePyVal::Int((1) as i128),
+            )]),
+            self.__base.long_message,
+            None,
         );
         __td_23.exit();
     }
     pub fn test_unknown_combination_changes_nothing(&mut self) {
-        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_25.name();
+        let __td_29 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_29.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "scrap".to_string(), 1, (), { None });
         store.add("1".to_string(), "fee_pass".to_string(), 1, (), { None });
-        let __ut_res_26 = __xlate_catch(|| {
+        let __ut_res_30 = __xlate_catch(|| {
             crate::core::general::workshop::craft::execute_craft(
                 store,
                 "1".to_string(),
@@ -3700,21 +3744,43 @@ impl ExecuteCraftTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_26,
+            __ut_res_30,
             "ItemError",
             "ItemError",
             None,
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (store.inventory("1".to_string(), { None }))
+                    .iter()
+                    .map(|(__pyk_33, __pyv_34)| {
+                        (
+                            __XlatePyVal::Str((__pyk_33).to_string()),
+                            __XlatePyVal::Int((*(__pyv_34)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("scrap").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("fee_pass").to_string()),
+                    __XlatePyVal::Int((1) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        __td_25.exit();
+        __td_29.exit();
     }
     pub fn test_hidden_recipe_can_be_crafted(&mut self) {
-        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_27.name();
+        let __td_35 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_35.name();
         let mut store = _store(tmp, ());
         store.add("1".to_string(), "gold_scrap".to_string(), 2, (), { None });
         let mut result = crate::core::general::workshop::craft::execute_craft(
@@ -3741,10 +3807,28 @@ impl ExecuteCraftTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store.count("1".to_string(), "gold_scrap".to_string(), { None })) as i128,
+            ),
+            __XlatePyVal::Int(
+                (2 - 2
+                    + (if (result)
+                        .get("item")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "item")))
+                        .clone()
+                        .as_str()
+                        == Some("gold_scrap")
+                    {
+                        1
+                    } else {
+                        0
+                    })) as i128,
+            ),
+            self.__base.long_message,
+            None,
         );
-        __td_27.exit();
+        __td_35.exit();
     }
     pub fn test_rolls_stay_within_table(&mut self) {
         let mut recipe = crate::core::general::workshop::craft::find_recipe(
@@ -3787,7 +3871,7 @@ impl ExecuteCraftTest {
                 __XlatePyVal::Set(
                     (allowed)
                         .iter()
-                        .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
+                        .map(|__pyv_37| __xlate_py_from_json((__pyv_37)))
                         .collect(),
                 ),
                 self.__base.long_message,

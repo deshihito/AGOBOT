@@ -2,8 +2,8 @@
  "source": "tests/test_highlow.py",
  "from": "python",
  "to": "rust",
- "total": 239,
- "full": 233,
+ "total": 244,
+ "full": 238,
  "partial": 2,
  "unsupported": [
   {
@@ -19,10 +19,10 @@
    "reason": "unknown function `new_deck` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_highlow.py:18:8",
+   "src": "tests/test_highlow.py:18:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `card_label` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_highlow.py:22:4",

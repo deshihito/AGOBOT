@@ -2086,8 +2086,14 @@ impl BasicTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.current) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         ev = game.apply(2);
         __xlate_assert_eq(
@@ -2104,8 +2110,14 @@ impl BasicTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.current) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((3) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2188,7 +2200,7 @@ impl EliminationTest {
         );
         __xlate_assert_eq(
             match &(game.alive) {
-                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![
@@ -2198,8 +2210,14 @@ impl EliminationTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(game.current) {
+                Some(__pyv_11) => __xlate_py_from_json((__pyv_11)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((game.finished)),
@@ -2221,7 +2239,7 @@ impl EliminationTest {
         );
         __xlate_assert_eq(
             match &(game.winner) {
-                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Int((2) as i128),
@@ -2259,7 +2277,7 @@ impl EliminationTest {
         );
         __xlate_assert_in(
             match &(game.winner) {
-                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![
@@ -2277,11 +2295,11 @@ impl EliminationTest {
             self.__base.long_message,
             None,
         );
-        let __ut_res_10 = __xlate_catch(|| {
+        let __ut_res_16 = __xlate_catch(|| {
             game.apply(1);
         });
         let _ = __xlate_check_raises(
-            __ut_res_10,
+            __ut_res_16,
             "ValueError",
             "ValueError",
             None,

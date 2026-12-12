@@ -2,8 +2,8 @@
  "source": "tests/test_game_v2.py",
  "from": "python",
  "to": "rust",
- "total": 252,
- "full": 228,
+ "total": 256,
+ "full": 233,
  "partial": 10,
  "unsupported": [
   {
@@ -49,10 +49,10 @@
    "reason": "method `clone` has no rule"
   },
   {
-   "src": "tests/test_game_v2.py:24:8",
+   "src": "tests/test_game_v2.py:24:25",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `count_buttons` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_v2.py:25:8",
@@ -71,12 +71,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `cogs.game` has unresolved symbol(s): GAME_GENRE_BY_GAME, game_select_pages"
-  },
-  {
-   "src": "tests/test_game_v2.py:65:16",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `game_select_pages` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_game_v2.py:68:22",

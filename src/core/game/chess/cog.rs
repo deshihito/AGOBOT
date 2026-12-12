@@ -1218,7 +1218,7 @@ pub use crate::core::support::emojis::RIGHT;
 
 // UNIMPLEMENTED: import `discord.ext` has no Rust mapping (core/game/chess/cog.py:11:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/chess/cog.py:12:0)
+// PIL import (subset mapped)
 
 // project import `core.game.hub` resolved via crate::
 

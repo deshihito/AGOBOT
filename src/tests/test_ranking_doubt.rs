@@ -2148,7 +2148,7 @@ impl DoubtRankingTest {
         );
         let mut cog = crate::core::game::doubt::cog::Doubt::new(__XlateNamespace::new(vec![]));
         let mut game = __XlateObject::new();
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_ranking_doubt.py:22:8)
+        cog.games[channel.id] = serde_json::to_value(&(game)).unwrap();
         (cog.declare_winner(channel, game, 3)).await;
         (cog.declare_winner(channel, game, 3)).await;
         todo!(

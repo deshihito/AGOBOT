@@ -3,8 +3,8 @@
  "from": "python",
  "to": "rust",
  "total": 778,
- "full": 709,
- "partial": 35,
+ "full": 714,
+ "partial": 34,
  "unsupported": [
   {
    "src": "tests/test_support_worldbox_link.py:14:0",
@@ -26,18 +26,6 @@
   },
   {
    "src": "tests/test_support_worldbox_link.py:35:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:42:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:43:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
    "reason": "argument type cannot be proven for assertion comparison"
@@ -139,40 +127,28 @@
    "reason": "method `_view` has unannotated parameter `settings`"
   },
   {
-   "src": "tests/test_support_worldbox_link.py:215:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:216:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_support_worldbox_link.py:224:25",
    "node": "Call",
    "rule": "py-isinstance",
    "reason": "isinstance target/class is not statically known"
   },
   {
+   "src": "tests/test_support_worldbox_link.py:225:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI ._values attribute is unsupported"
+  },
+  {
    "src": "tests/test_support_worldbox_link.py:226:14",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_support_worldbox_link.py:242:25",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_support_worldbox_link.py:243:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_support_worldbox_link.py:247:8",

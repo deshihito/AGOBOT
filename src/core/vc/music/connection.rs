@@ -1777,7 +1777,10 @@ impl ConnectionMixin {
             }
             return { None };
         }
-        let mut voice = getattr(r.user, "voice", ());
+        let mut voice = {
+            let _ = &r.user;
+            ()
+        };
         let mut channel = {
             let _ = &voice;
             ()

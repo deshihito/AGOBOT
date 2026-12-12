@@ -252,160 +252,6 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-#[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
-impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
-    fn write(&mut self, s: impl AsRef<str>) -> i64 {
-        let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
-        for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
-            self.pos += 1;
-        }
-        chars.len() as i64
-    }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
-    fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let out: String = self.buf[self.pos..].iter().collect();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out: String = self.buf[self.pos..end].iter().collect();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
-#[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
-impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
-    fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
-        for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
-            self.pos += 1;
-        }
-        b.len() as i64
-    }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
-    fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let out = self.buf[self.pos..].to_vec();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out = self.buf[self.pos..end].to_vec();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
 fn __xlate_normpath(__p: &str) -> String {
     if __p.is_empty() {
         return ".".to_string();
@@ -2287,7 +2133,7 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_saito_match.py:21:0)
+// PIL import (subset mapped)
 
 // project import `core.vc` resolved via crate::
 
@@ -2352,7 +2198,7 @@ impl CardRenderTest {
             self.__base.long_message,
             None,
         );
-        let mut img = Image.open(__XlateBytesIO::new(png));
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2740,7 +2586,7 @@ impl ChatRelayTest {
     pub async fn test_message_forwarded_to_peer_channel(&mut self) {
         let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:146:8)
+        cog.chat_links.insert(100, 200);
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
@@ -2802,7 +2648,7 @@ impl ChatRelayTest {
     pub async fn test_bot_message_not_forwarded(&mut self) {
         let mut dest = _FakeTextChannel::new(serde_json::to_value(&(200)).unwrap());
         let mut cog = _make_cog(HashMap::from([(200, dest)]));
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:158:8)
+        cog.chat_links.insert(100, 200);
         let mut message = __XlateNamespace::new(vec![
             (
                 "author".to_string(),
@@ -3057,14 +2903,24 @@ impl MembersPngTest {
             )
             .unwrap(),
         );
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:198:8)
-        // UNIMPLEMENTED: assignment target is unsupported (tests/test_saito_match.py:199:8)
+        cog.peers.insert(10, 20);
+        cog.peers.insert(20, 10);
         let mut png = (cog._members_png(10, 20)).await;
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
         cog.peers.clear();
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &((cog._members_png(10, 20)).await) {
+                Some(__pyv_9) => __XlatePyVal::Bytes((__pyv_9).clone()),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 

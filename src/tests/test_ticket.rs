@@ -4358,43 +4358,154 @@ impl GetTicketSettingsTests {
     }
     pub fn test_defaults_when_empty(&mut self) {
         let mut s = _settings(serde_json::Value::Object(vec![].into_iter().collect()));
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((s)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((s)
+                    .get("panel_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "panel_channel_id"))
+                    })
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = __xlate_py_from_json(
+                &((s)
+                    .get("category_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("thread").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("delete_after")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "delete_after")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((s)
+                    .get("user_manage")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "user_manage")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("viewer_role_ids")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "viewer_role_ids"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_non_dict_raw_falls_back_to_defaults(&mut self) {
         let mut s = _settings("garbage");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("mode")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("thread").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((s)
+                    .get("enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_mode_falls_back_to_thread(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("mode").to_string(),
+                        serde_json::to_value(&("bogus")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("mode")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("thread").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("mode").to_string(),
+                        serde_json::to_value(&("channel")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("mode")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "mode")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("channel").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_ids_become_none(&mut self) {
@@ -4412,12 +4523,38 @@ impl GetTicketSettingsTests {
             .into_iter()
             .collect(),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = __xlate_py_from_json(
+                &((s)
+                    .get("panel_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "panel_channel_id"))
+                    })
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = __xlate_py_from_json(
+                &((s)
+                    .get("category_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         s = _settings(serde_json::Value::Object(
             vec![
                 (
@@ -4432,16 +4569,53 @@ impl GetTicketSettingsTests {
             .into_iter()
             .collect(),
         ));
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((s)
+                    .get("panel_channel_id")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "panel_channel_id"))
+                    })
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((s)
+                    .get("category_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "category_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((42) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_delete_after_must_be_a_known_option(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("delete_after").to_string(),
+                        serde_json::to_value(&(12345)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("delete_after")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "delete_after")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         for opt in {
             let __t = (TICKET_DELETE_OPTIONS);
@@ -4454,15 +4628,66 @@ impl GetTicketSettingsTests {
             ]
             .into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                __xlate_py_from_json(
+                    &((_settings(serde_json::Value::Object(
+                        vec![(
+                            ("delete_after").to_string(),
+                            serde_json::to_value(&(opt)).unwrap(),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    )))
+                    .get("delete_after")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "delete_after")))
+                    .clone()),
+                ),
+                __XlatePyVal::Int((opt) as i128),
+                self.__base.long_message,
+                None,
+            );
         }
     }
     pub fn test_panel_message_id_must_be_int(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("panel_message_id").to_string(),
+                        serde_json::to_value(&("999")).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("panel_message_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "panel_message_id")))
+                .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((_settings(serde_json::Value::Object(
+                    vec![(
+                        ("panel_message_id").to_string(),
+                        serde_json::to_value(&(999)).unwrap(),
+                    )]
+                    .into_iter()
+                    .collect(),
+                )))
+                .get("panel_message_id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "panel_message_id")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((999) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4524,7 +4749,7 @@ impl TicketEmbedTests {
             .into_iter()
             .collect(),
         ));
-        let mut desc = _ticket_embed(s, { None }).description;
+        let mut desc = _ticket_embed(&(s), { None }).description;
         __xlate_assert_in(
             __XlatePyVal::Str(("プライベートスレッド").to_string()),
             match &(desc) {
@@ -4567,7 +4792,7 @@ impl TicketEmbedTests {
             .into_iter()
             .collect(),
         ));
-        let mut desc = _ticket_embed(s, { None }).description;
+        let mut desc = _ticket_embed(&(s), { None }).description;
         __xlate_assert_in(
             __XlatePyVal::Str(("専用チャンネル").to_string()),
             match &(desc) {

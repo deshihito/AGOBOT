@@ -2,16 +2,10 @@
  "source": "core/vc/match_image.py",
  "from": "python",
  "to": "rust",
- "total": 320,
- "full": 282,
- "partial": 5,
+ "total": 221,
+ "full": 192,
+ "partial": 8,
  "unsupported": [
-  {
-   "src": "core/vc/match_image.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/vc/match_image.py:15:0",
    "node": "Import",
@@ -34,7 +28,7 @@
    "src": "core/vc/match_image.py:38:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fit_font` has unannotated parameter(s): draw"
+   "reason": "return type of `_fit_font` cannot be determined uniquely from its return statements"
   },
   {
    "src": "core/vc/match_image.py:50:0",
@@ -43,82 +37,52 @@
    "reason": "function `_circle_icon` has unannotated parameter(s): color"
   },
   {
-   "src": "core/vc/match_image.py:76:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_arrows` has unannotated parameter(s): draw"
+   "src": "core/vc/match_image.py:81:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
+  },
+  {
+   "src": "core/vc/match_image.py:84:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:95:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/vc/match_image.py:96:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (size shape not proven)"
   },
   {
    "src": "core/vc/match_image.py:97:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:97:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (box shape not proven)"
   },
   {
    "src": "core/vc/match_image.py:101:11",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:101:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:102:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:102:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:106:11",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:106:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:107:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:107:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:117:46",
@@ -134,69 +98,33 @@
   },
   {
    "src": "core/vc/match_image.py:120:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `paste` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.paste is unsupported (box shape not proven)"
   },
   {
    "src": "core/vc/match_image.py:123:15",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:123:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:124:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:124:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:129:19",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:129:19",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textbbox` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:130:12",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:130:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
-  },
-  {
-   "src": "core/vc/match_image.py:137:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/vc/match_image.py:137:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/vc/match_image.py:141:0",
@@ -225,16 +153,34 @@
    "reason": "Python `logging` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/vc/match_image.py:13:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/vc/match_image.py:18:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
   },
   {
+   "src": "core/vc/match_image.py:78:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
    "src": "core/vc/match_image.py:117:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/vc/match_image.py:137:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

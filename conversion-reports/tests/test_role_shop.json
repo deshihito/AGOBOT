@@ -2,8 +2,8 @@
  "source": "tests/test_role_shop.py",
  "from": "python",
  "to": "rust",
- "total": 314,
- "full": 263,
+ "total": 362,
+ "full": 321,
  "partial": 23,
  "unsupported": [
   {
@@ -67,42 +67,6 @@
    "reason": "annotated assignment `section` has an unsupported type annotation"
   },
   {
-   "src": "tests/test_role_shop.py:167:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:170:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:171:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:172:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:174:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_role_shop.py:175:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_role_shop.py:178:0",
    "node": "Class",
    "rule": "py-class-data",
@@ -119,18 +83,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `grant` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:269:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sweep_expired` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:270:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_role_shop.py:271:12",
@@ -155,18 +107,6 @@
    "node": "MethodCall",
    "rule": null,
    "reason": "method `grant` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:283:30",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `sweep_expired` has no rule"
-  },
-  {
-   "src": "tests/test_role_shop.py:284:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_role_shop.py:285:12",

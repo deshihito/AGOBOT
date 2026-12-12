@@ -2,9 +2,9 @@
  "source": "core/game/sokunuke_rta/cog.py",
  "from": "python",
  "to": "rust",
- "total": 90,
- "full": 55,
- "partial": 5,
+ "total": 93,
+ "full": 57,
+ "partial": 6,
  "unsupported": [
   {
    "src": "core/game/sokunuke_rta/cog.py:9:0",
@@ -115,10 +115,10 @@
    "reason": "function _get_settings: return type annotation has no Rust equivalent in v1"
   },
   {
-   "src": "core/game/sokunuke_rta/cog.py:191:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_save` cannot be determined uniquely from its return statements"
+   "src": "core/game/sokunuke_rta/cog.py:192:21",
+   "node": "Call",
+   "rule": null,
+   "reason": "keyword arguments are not supported"
   },
   {
    "src": "core/game/sokunuke_rta/cog.py:195:4",
@@ -217,6 +217,12 @@
    "node": "AnnAssign",
    "rule": "module-data-static",
    "reason": "module-level data `logger` is referenced from functions; emitted as a lazily initialised static instead of a local of the merged main"
+  },
+  {
+   "src": "core/game/sokunuke_rta/cog.py:191:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_save` inferred as `Value`"
   }
  ],
  "llm_filled": 0,

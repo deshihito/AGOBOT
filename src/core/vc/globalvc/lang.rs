@@ -250,7 +250,10 @@ pub fn locale_label(code: String) -> String {
         .to_string()
 }
 
-// UNIMPLEMENTED: return type of `_store` cannot be determined uniquely from its return statements (core/vc/globalvc/lang.py:32:0)
+pub fn _store() -> GuildSettings {
+    // project import `core.support` resolved via crate::
+    crate::core::support::guild_settings::get_store()
+}
 
 pub fn server_locale(guild_id: i64) -> String {
     {

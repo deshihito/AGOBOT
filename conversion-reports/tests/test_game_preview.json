@@ -2,8 +2,8 @@
  "source": "tests/test_game_preview.py",
  "from": "python",
  "to": "rust",
- "total": 615,
- "full": 550,
+ "total": 618,
+ "full": 559,
  "partial": 19,
  "unsupported": [
   {
@@ -109,18 +109,6 @@
    "reason": "unknown function `WireCut` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:148:27",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `WireCutGame` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:148:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_panel` has no rule"
-  },
-  {
    "src": "tests/test_game_preview.py:152:8",
    "node": "Import",
    "rule": "project-import",
@@ -133,12 +121,6 @@
    "reason": "unknown function `LiarDice` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:155:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_panel` has no rule"
-  },
-  {
    "src": "tests/test_game_preview.py:159:8",
    "node": "Import",
    "rule": "project-import",
@@ -149,12 +131,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Hanabi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:162:16",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_panel` has no rule"
   },
   {
    "src": "tests/test_game_preview.py:168:8",
@@ -187,12 +163,6 @@
    "reason": "unknown function `Ito` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_game_preview.py:188:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_round_panel` has no rule"
-  },
-  {
    "src": "tests/test_game_preview.py:192:8",
    "node": "Import",
    "rule": "project-import",
@@ -203,12 +173,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `Hoshi` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_game_preview.py:198:14",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `_phase_panel` has no rule"
   },
   {
    "src": "tests/test_game_preview.py:206:4",

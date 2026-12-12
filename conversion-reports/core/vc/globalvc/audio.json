@@ -2,8 +2,8 @@
  "source": "core/vc/globalvc/audio.py",
  "from": "python",
  "to": "rust",
- "total": 170,
- "full": 116,
+ "total": 167,
+ "full": 113,
  "partial": 16,
  "unsupported": [
   {
@@ -86,9 +86,9 @@
   },
   {
    "src": "core/vc/globalvc/audio.py:119:14",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `frombuffer` has no rule"
+   "reason": "module function `np.frombuffer` has no rule"
   },
   {
    "src": "core/vc/globalvc/audio.py:119:14",
@@ -104,9 +104,9 @@
   },
   {
    "src": "core/vc/globalvc/audio.py:121:19",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `frombuffer` has no rule"
+   "reason": "module function `np.frombuffer` has no rule"
   },
   {
    "src": "core/vc/globalvc/audio.py:122:8",
@@ -116,9 +116,9 @@
   },
   {
    "src": "core/vc/globalvc/audio.py:122:8",
-   "node": "MethodCall",
+   "node": "Call",
    "rule": null,
-   "reason": "method `clip` has no rule"
+   "reason": "module function `np.clip` has no rule"
   },
   {
    "src": "core/vc/globalvc/audio.py:123:15",

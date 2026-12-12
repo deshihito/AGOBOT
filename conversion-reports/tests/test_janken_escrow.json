@@ -2,9 +2,9 @@
  "source": "tests/test_janken_escrow.py",
  "from": "python",
  "to": "rust",
- "total": 360,
- "full": 329,
- "partial": 12,
+ "total": 427,
+ "full": 408,
+ "partial": 13,
  "unsupported": [
   {
    "src": "tests/test_janken_escrow.py:13:0",
@@ -35,84 +35,6 @@
    "node": "Function",
    "rule": "py-stdlib-unittest",
    "reason": "method `make_game` has unannotated parameter `players`"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:62:4",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `reload_entries` cannot be determined uniquely from its return statements"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:68:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:71:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:78:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:89:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:93:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:94:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:103:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:110:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:118:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:126:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:128:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_janken_escrow.py:129:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_janken_escrow.py:141:8",
@@ -169,6 +91,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `make_cog` inferred as `Janken`"
+  },
+  {
+   "src": "tests/test_janken_escrow.py:62:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `reload_entries` inferred as `HashMap<i64, Value>`"
   },
   {
    "src": "tests/test_janken_escrow.py:140:23",

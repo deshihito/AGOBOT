@@ -5668,9 +5668,9 @@ impl _FakeInteraction {
 // UNIMPLEMENTED: function `_seed` has unannotated parameter(s): env (tests/test_money_panel.py:155:0)
 
 pub fn _button(view: MoneyPanelView, label: String) -> __XlateButton {
-    for child in view.children {
+    for child in view.clone().get_children() {
         if todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
-            && child.label == label
+            && child.clone().get_label() == label
         {
             return child;
         }
@@ -5786,8 +5786,8 @@ impl StatusAggregationTest {
         let mut embed = status_embed(status, false);
         let mut fields = embed
             .fields
-            .into_iter()
-            .map(|field| (field.name, field.value))
+            .iter()
+            .map(|field| ((*field).name, (*field).value))
             .collect::<std::collections::HashMap<_, _>>();
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
@@ -5799,8 +5799,16 @@ impl StatusAggregationTest {
         let mut bot = _FakeBot::new(serde_json::Value::Object(vec![].into_iter().collect()));
         let mut panel_cog = MoneyPanelCog::new(bot, |uid| 777, (), (), ());
         let mut status = __xlate_block_on(panel_cog.collect_status(9));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((status)
+                    .get("balance")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "balance")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((777) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut embed = status_embed(status, false);
         todo!(
@@ -5855,15 +5863,18 @@ impl ViewStructureTest {
             view.category = value;
             view.refresh();
             __xlate_assert_cmp(
-                __XlatePyVal::Int(((view.children).len() as i64) as i128),
+                __XlatePyVal::Int(((view.clone().get_children()).len() as i64) as i128),
                 __XlatePyVal::Int((25) as i128),
                 "less_equal",
                 self.__base.long_message,
                 Some(format!("{}", value)),
             );
             let mut rows: HashMap<i64, i64> = HashMap::new();
-            for child in view.children {
-                rows.insert(child.row, rows.get(&child.row).cloned().unwrap_or(0) + 1);
+            for child in view.clone().get_children() {
+                rows.insert(
+                    (child.clone().get_row()).unwrap(),
+                    rows.get(&child.clone().get_row()).cloned().unwrap_or(0) + 1,
+                );
             }
             for (row, count) in rows.iter() {
                 __xlate_assert_cmp(
@@ -5875,12 +5886,13 @@ impl ViewStructureTest {
                 );
             }
             let mut selects = view
-                .children
-                .into_iter()
+                .clone()
+                .get_children()
+                .iter()
                 .filter(|child| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                 })
-                .map(|child| child)
+                .map(|child| *child)
                 .collect::<Vec<_>>();
             __xlate_assert_eq(
                 __XlatePyVal::Int(((selects).len() as i64) as i128),
@@ -5889,7 +5901,9 @@ impl ViewStructureTest {
                 Some(format!("{}", value)),
             );
             __xlate_assert_eq(
-                __XlatePyVal::Int(((selects[0 as usize].options).len() as i64) as i128),
+                __XlatePyVal::Int(
+                    ((__xlate_index(&selects, 0 as i64).options).len() as i64) as i128,
+                ),
                 __XlatePyVal::Int(((CATEGORIES).len() as i64) as i128),
                 self.__base.long_message,
                 Some(format!("{}", value)),
@@ -5914,20 +5928,26 @@ impl ViewStructureTest {
         );
         async fn _run() {
             let mut select = view
-                .children
-                .into_iter()
+                .clone()
+                .get_children()
+                .iter()
+                .cloned()
                 .filter(|child| {
                     todo!("UNIMPLEMENTED: isinstance target/class is not statically known")
                 })
                 .map(|child| child)
-                .into_iter()
+                .iter()
+                .cloned()
                 .next()
                 .unwrap_or_else(|| __xlate_raise("StopIteration", String::new()));
-            (select.callback(interaction)).await;
+            (todo!("UNIMPLEMENTED: discord UI method callback has no rule")).await;
         }
         __xlate_block_on(_run());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((view.category).to_string()),
+            __XlatePyVal::Str(("market").to_string()),
+            self.__base.long_message,
+            None,
         );
         {
             let __v = match &(interaction.response.edited) {
@@ -6103,8 +6123,11 @@ impl DispatchTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((r#type(modal).__name__).to_string()),
+            __XlatePyVal::Str(("ItemAmountModal").to_string()),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -6259,10 +6282,18 @@ impl RegistryTest {
     pub fn test_money_panel_is_registered_as_read_only(&mut self) {
         let mut registry = crate::core::general::action_registry::default_registry();
         let mut spec = registry.by_id("general:money_panel".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((spec.genre).to_string()),
+            __XlatePyVal::Str(("money").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertNotEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_ne(
+            __XlatePyVal::Str((spec.risk).to_string()),
+            __XlatePyVal::Str(("blocked").to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
         todo!(

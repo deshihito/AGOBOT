@@ -271,7 +271,7 @@ pub fn __py_main(spec_path: String) -> i64 {
                         let __h_res_3 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                             || -> Option<i64> {
                                 let exc: String = __exc.msg.clone();
-                                _log(format!("worker failed: {}: {}", r#type(exc).__name__, exc));
+                                _log(format!("worker failed: {}: {}", "str".to_string(), exc));
                                 std::fs::write(
                                     &result_path,
                                     &serde_json::to_string(&serde_json::Value::Object(
@@ -283,7 +283,7 @@ pub fn __py_main(spec_path: String) -> i64 {
                                             (
                                                 ("error").to_string(),
                                                 serde_json::to_value(
-                                                    &(format!("{}: {}", r#type(exc).__name__, exc)),
+                                                    &(format!("{}: {}", "str".to_string(), exc)),
                                                 )
                                                 .unwrap(),
                                             ),

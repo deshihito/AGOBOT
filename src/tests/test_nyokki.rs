@@ -2705,7 +2705,15 @@ impl ParseDeclarationTest {
             .collect(),
         );
         for (text, expected) in cases.as_object().unwrap().iter() {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                match &(parse_declaration(text)) {
+                    Some(__pyv_1) => __XlatePyVal::Int((*(__pyv_1)) as i128),
+                    None => __XlatePyVal::Null,
+                },
+                __xlate_py_from_json((expected)),
+                self.__base.long_message,
+                Some(format!("{}", text)),
+            );
         }
     }
     pub fn test_rejects_non_declarations(&mut self) {
@@ -2722,11 +2730,33 @@ impl ParseDeclarationTest {
             ("1 ニョッキ だ").to_string(),
         ];
         for text in cases {
-            todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
+            {
+                let __v = match &(parse_declaration(text)) {
+                    Some(__pyv_3) => __XlatePyVal::Int((*(__pyv_3)) as i128),
+                    None => __XlatePyVal::Null,
+                };
+                if !matches!(__v, __XlatePyVal::Null) {
+                    __xlate_assert_fail(
+                        self.__base.long_message,
+                        format!("{} is not None", __xlate_py_repr(&__v)),
+                        Some(format!("{}", text)),
+                    );
+                }
+            };
         }
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(parse_declaration(())) {
+                Some(__pyv_5) => __XlatePyVal::Int((*(__pyv_5)) as i128),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
 }
 
@@ -2800,7 +2830,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.tick(GRACE_SECONDS - 0.1))
                     .iter()
-                    .map(|__pyv_1| __XlatePyVal::Str((__pyv_1).to_string()))
+                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2815,7 +2845,7 @@ impl SessionResolutionTest {
             __XlatePyVal::Set(
                 (s.escaped)
                     .iter()
-                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .map(|__pyv_9| __xlate_py_from_json((__pyv_9)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2877,7 +2907,7 @@ impl SessionResolutionTest {
             __XlatePyVal::Set(
                 (s.round_out)
                     .iter()
-                    .map(|__pyv_5| __xlate_py_from_json((__pyv_5)))
+                    .map(|__pyv_11| __xlate_py_from_json((__pyv_11)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -2951,7 +2981,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.tick(WINDOW_SECONDS * 2.0 - 0.1))
                     .iter()
-                    .map(|__pyv_7| __XlatePyVal::Str((__pyv_7).to_string()))
+                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2985,7 +3015,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 3.0))
                     .iter()
-                    .map(|__pyv_9| __XlatePyVal::Str((__pyv_9).to_string()))
+                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -2996,7 +3026,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(99, 2, 3.0))
                     .iter()
-                    .map(|__pyv_11| __XlatePyVal::Str((__pyv_11).to_string()))
+                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3008,7 +3038,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(2, 2, 3.5))
                     .iter()
-                    .map(|__pyv_13| __XlatePyVal::Str((__pyv_13).to_string()))
+                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3020,7 +3050,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(3, 2, 99.0))
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .map(|__pyv_21| __XlatePyVal::Str((__pyv_21).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3035,7 +3065,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 1, 0.5))
                     .iter()
-                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .map(|__pyv_23| __XlatePyVal::Str((__pyv_23).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3046,7 +3076,7 @@ impl SessionResolutionTest {
             __XlatePyVal::List(
                 (s.declare(1, 2, 0.5))
                     .iter()
-                    .map(|__pyv_19| __XlatePyVal::Str((__pyv_19).to_string()))
+                    .map(|__pyv_25| __XlatePyVal::Str((__pyv_25).to_string()))
                     .collect(),
             ),
             __XlatePyVal::List(vec![]),
@@ -3069,7 +3099,7 @@ impl SessionResolutionTest {
         );
         {
             let __v = match &(s.pending) {
-                Some(__pyv_21) => __xlate_py_from_json((__pyv_21)),
+                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
                 None => __XlatePyVal::Null,
             };
             if matches!(__v, __XlatePyVal::Null) {
@@ -3170,7 +3200,7 @@ impl MatchOutcomeTest {
             __XlatePyVal::Set(
                 (s.eliminated)
                     .iter()
-                    .map(|__pyv_23| __xlate_py_from_json((__pyv_23)))
+                    .map(|__pyv_29| __xlate_py_from_json((__pyv_29)))
                     .collect(),
             ),
             self.__base.long_message,
@@ -3191,7 +3221,7 @@ impl MatchOutcomeTest {
         );
         __xlate_assert_eq(
             match &(s.champions) {
-                Some(__pyv_25) => __xlate_py_from_json((__pyv_25)),
+                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![__XlatePyVal::Int((3) as i128)]),
@@ -3208,7 +3238,7 @@ impl MatchOutcomeTest {
         s.declare(1, 9, 100.0);
         __xlate_assert_eq(
             match &(s.outs) {
-                Some(__pyv_27) => __xlate_py_from_json((__pyv_27)),
+                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Dict(vec![
@@ -3236,7 +3266,7 @@ impl MatchOutcomeTest {
         __xlate_assert_true(__XlatePyVal::Bool((s.draw)), self.__base.long_message, None);
         __xlate_assert_eq(
             match &(s.champions) {
-                Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![]),
@@ -3268,7 +3298,7 @@ impl MatchOutcomeTest {
         );
         __xlate_assert_eq(
             match &(s.champions) {
-                Some(__pyv_31) => __xlate_py_from_json((__pyv_31)),
+                Some(__pyv_37) => __xlate_py_from_json((__pyv_37)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::List(vec![__XlatePyVal::Int((2) as i128)]),
@@ -3289,7 +3319,7 @@ impl MatchOutcomeTest {
         );
         __xlate_assert_eq(
             __xlate_py_sorted_of(match &(s.champions) {
-                Some(__pyv_33) => __xlate_py_from_json((__pyv_33)),
+                Some(__pyv_39) => __xlate_py_from_json((__pyv_39)),
                 None => __XlatePyVal::Null,
             }),
             __XlatePyVal::List(vec![
@@ -3416,7 +3446,7 @@ impl CpuTest {
         if !(s.draw) {
             __xlate_assert_true(
                 match &(s.champions) {
-                    Some(__pyv_35) => __xlate_py_from_json((__pyv_35)),
+                    Some(__pyv_41) => __xlate_py_from_json((__pyv_41)),
                     None => __XlatePyVal::Null,
                 },
                 self.__base.long_message,
@@ -3634,13 +3664,13 @@ impl CogMatchFlowTest {
         }
         __xlate_assert_not_in(
             match &(channel.id) {
-                Some(__pyv_37) => __xlate_py_from_json((__pyv_37)),
+                Some(__pyv_43) => __xlate_py_from_json((__pyv_43)),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Set(
                 (cog.channels)
                     .iter()
-                    .map(|__pyv_39| __xlate_py_from_json((__pyv_39)))
+                    .map(|__pyv_45| __xlate_py_from_json((__pyv_45)))
                     .collect(),
             ),
             __this.__base.long_message,

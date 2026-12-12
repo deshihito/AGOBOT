@@ -3248,8 +3248,17 @@ impl GrantStoreTest {
             60.0,
         );
         let mut until = store.grant(GID, 1, 10, 30, Some(__data_T0()));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (until)), "datetime".to_string()),
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(30, 0, 0, 0, 0, 0, 0)))
+                ),
+                "datetime".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
         until = store.grant(
             GID,
@@ -3258,20 +3267,101 @@ impl GrantStoreTest {
             30,
             Some(((__data_T0()) + (__XlateTimedelta::from_parts(1, 0, 0, 0, 0, 0, 0)))),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Repr(format!("{:?}", (until)), "datetime".to_string()),
+            __XlatePyVal::Repr(
+                format!(
+                    "{:?}",
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(60, 0, 0, 0, 0, 0, 0)))
+                ),
+                "datetime".to_string(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.expired(Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(59, 0, 0, 0, 0, 0, 0))),
+                )))
+                .iter()
+                .map(|__pyv_9| {
+                    let __pyt_10 = (__pyv_9);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_10.0)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_10.1)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_10.2)) as i128),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.expired(Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(60, 0, 0, 0, 0, 0, 0))),
+                )))
+                .iter()
+                .map(|__pyv_13| {
+                    let __pyt_14 = (__pyv_13);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_14.0)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_14.1)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_14.2)) as i128),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((GID) as i128),
+                __XlatePyVal::Int((1) as i128),
+                __XlatePyVal::Int((10) as i128),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(store.active_until(
+                GID,
+                1,
+                10,
+                Some(((__data_T0()) + (__XlateTimedelta::from_parts(61, 0, 0, 0, 0, 0, 0)))),
+            )) {
+                Some(__pyv_16) => {
+                    __XlatePyVal::Repr(format!("{:?}", (__pyv_16)), "datetime".to_string())
+                }
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.expired(Some(
+                    ((__data_T0()) + (__XlateTimedelta::from_parts(61, 0, 0, 0, 0, 0, 0))),
+                )))
+                .iter()
+                .map(|__pyv_19| {
+                    let __pyt_20 = (__pyv_19);
+                    __XlatePyVal::Tuple(vec![
+                        __XlatePyVal::Int((*(&__pyt_20.0)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_20.1)) as i128),
+                        __XlatePyVal::Int((*(&__pyt_20.2)) as i128),
+                    ])
+                })
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
         __td_6.exit();
     }
@@ -3354,8 +3444,8 @@ impl SweepTest {
         __errs
     }
     pub async fn test_sweep_removes_expired_role(&mut self) {
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -3371,11 +3461,15 @@ impl SweepTest {
         );
         cog.store.grant(GID, 1, 10, 30, __data_T0());
         cog.store.grant(GID, 1, 11, 30, __data_T0());
-        let mut processed = (cog
-            .sweep_expired(((__data_T0()) + (__XlateTimedelta::from_parts(31, 0, 0, 0, 0, 0, 0)))))
+        let mut processed = (cog.sweep_expired(Some(
+            ((__data_T0()) + (__XlateTimedelta::from_parts(31, 0, 0, 0, 0, 0, 0))),
+        )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((processed) as i128),
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
@@ -3386,11 +3480,11 @@ impl SweepTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_7.exit();
+        __td_21.exit();
     }
     pub async fn test_sweep_keeps_active_grants(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut guild = _Guild::new(555, true, 100);
         let mut role = guild.add_role(_Role::new(
             serde_json::to_value(&(10)).unwrap(),
@@ -3405,16 +3499,20 @@ impl SweepTest {
             guild,
         );
         cog.store.grant(GID, 1, 10, 30, __data_T0());
-        let mut processed = (cog
-            .sweep_expired(((__data_T0()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0)))))
+        let mut processed = (cog.sweep_expired(Some(
+            ((__data_T0()) + (__XlateTimedelta::from_parts(10, 0, 0, 0, 0, 0, 0))),
+        )))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((processed) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_8.exit();
+        __td_22.exit();
     }
 }
 

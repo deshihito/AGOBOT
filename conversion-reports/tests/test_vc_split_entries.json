@@ -2,8 +2,8 @@
  "source": "tests/test_vc_split_entries.py",
  "from": "python",
  "to": "rust",
- "total": 545,
- "full": 445,
+ "total": 556,
+ "full": 459,
  "partial": 37,
  "unsupported": [
   {
@@ -35,18 +35,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.hub` has unresolved symbol(s): VoicePanelView"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:63:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:63:15",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `VoicePanelView` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_split_entries.py:65:8",
@@ -353,12 +341,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.vc.music.ui` has unresolved symbol(s): AutoplayToggleButton, SpatialPanelButton, build_music_panel_layout"
-  },
-  {
-   "src": "tests/test_vc_split_entries.py:285:17",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `build_music_panel_layout` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_vc_split_entries.py:287:8",

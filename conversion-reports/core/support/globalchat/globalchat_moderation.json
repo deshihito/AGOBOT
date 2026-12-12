@@ -2,40 +2,10 @@
  "source": "core/support/globalchat/globalchat_moderation.py",
  "from": "python",
  "to": "rust",
- "total": 366,
- "full": 339,
+ "total": 368,
+ "full": 346,
  "partial": 17,
  "unsupported": [
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:77:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:79:64",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:79:41",
-   "node": "Call",
-   "rule": "py-isinstance",
-   "reason": "isinstance target/class is not statically known"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:80:35",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
-  {
-   "src": "core/support/globalchat/globalchat_moderation.py:81:36",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `get` has no rule"
-  },
   {
    "src": "core/support/globalchat/globalchat_moderation.py:85:0",
    "node": "Function",

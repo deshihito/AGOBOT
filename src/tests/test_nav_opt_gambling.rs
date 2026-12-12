@@ -229,6 +229,69 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
+#[derive(Clone, Debug, PartialEq)]
+struct __XlateNamespace {
+    attrs: Vec<(String, serde_json::Value)>,
+}
+impl __XlateNamespace {
+    fn new(attrs: Vec<(String, serde_json::Value)>) -> Self {
+        Self { attrs }
+    }
+    fn get_attr(&self, name: &str) -> serde_json::Value {
+        match self.attrs.iter().find(|(k, _)| k == name) {
+            Some((_, v)) => v.clone(),
+            None => __xlate_raise(
+                "AttributeError",
+                format!("'types.SimpleNamespace' object has no attribute '{}'", name),
+            ),
+        }
+    }
+    fn set_attr(&mut self, name: &str, value: serde_json::Value) {
+        if let Some(e) = self.attrs.iter_mut().find(|(k, _)| k == name) {
+            e.1 = value;
+        } else {
+            self.attrs.push((name.to_string(), value));
+        }
+    }
+    fn py_repr(&self) -> String {
+        fn val_repr(v: &serde_json::Value) -> String {
+            match v {
+                serde_json::Value::Null => "None".to_string(),
+                serde_json::Value::Bool(b) => {
+                    if *b {
+                        "True".to_string()
+                    } else {
+                        "False".to_string()
+                    }
+                }
+                serde_json::Value::String(s) => format!("'{}'", s),
+                serde_json::Value::Array(a) => format!(
+                    "[{}]",
+                    a.iter().map(val_repr).collect::<Vec<_>>().join(", ")
+                ),
+                serde_json::Value::Object(o) => format!(
+                    "{{{}}}",
+                    o.iter()
+                        .map(|(k, v)| format!("'{}': {}", k, val_repr(v)))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                other => other.to_string(),
+            }
+        }
+        let parts: Vec<String> = self
+            .attrs
+            .iter()
+            .map(|(k, v)| format!("{}={}", k, val_repr(v)))
+            .collect();
+        format!("namespace({})", parts.join(", "))
+    }
+}
+impl std::fmt::Display for __XlateNamespace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.py_repr())
+    }
+}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -1943,7 +2006,10 @@ fn __xlate_assert_count_eq(
 
 // import unittest (mapped)
 
-// UNIMPLEMENTED: return type of `_cog` cannot be determined uniquely from its return statements (tests/test_nav_opt_gambling.py:7:0)
+pub fn _cog() -> GamblingCog {
+    // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): GamblingCog (tests/test_nav_opt_gambling.py:8:4)
+    GamblingCog::new(__XlateNamespace::new(vec![]), (), (), (), ())
+}
 
 pub struct GamblingPanelTextTest {
     pub __base: __XlateTestCase,
@@ -1992,17 +2058,17 @@ impl GamblingPanelTextTest {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): _blackjack_embed, _dice_embed, _double_embed, _slot_embed (tests/test_nav_opt_gambling.py:15:8)
         let mut cog = _cog();
         for embed in (
-            _slot_embed(cog, 1),
-            _double_embed(cog, 1),
-            _blackjack_embed(cog, 1),
-            _dice_embed(cog, 1),
+            _slot_embed(cog, 1, (), (), ()),
+            _double_embed(cog, 1, (), ()),
+            _blackjack_embed(cog, 1, (), (), false),
+            _dice_embed(cog, 1, (), ()),
         ) {
             todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
         }
     }
     pub fn test_slot_shows_risk_line_as_footer(&mut self) {
         // UNIMPLEMENTED: project import `cogs.game` has unresolved symbol(s): _slot_embed (tests/test_nav_opt_gambling.py:23:8)
-        let mut embed = _slot_embed(_cog(), 1);
+        let mut embed = _slot_embed(_cog(), 1, (), (), ());
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }
     pub fn test_rules_kept_behind_button(&mut self) {
@@ -2030,7 +2096,9 @@ impl GamblingPanelTextTest {
             DoubleView(cog, 1),
             BlackjackView(cog, 1),
             DiceView(cog, 1),
-        ) {
+        )
+            .into_iter()
+        {
             let mut labels = view
                 .children
                 .into_iter()

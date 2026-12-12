@@ -660,7 +660,10 @@ pub fn __data_logger() -> &'static __XlateLogger {
     DATA.get_or_init(|| __XlateLogger::new("core.support.panel_recovery.cog"))
 }
 
-// UNIMPLEMENTED: return type of `_recovery_wait_seconds` cannot be determined uniquely from its return statements (core/support/panel_recovery/cog.py:47:0)
+pub fn _recovery_wait_seconds() -> f64 {
+    use crate::cogs::support::RECOVERY_WAIT_SECONDS;
+    RECOVERY_WAIT_SECONDS
+}
 
 pub const CUSTOM_ID_PREFIX: &str = "panel:";
 

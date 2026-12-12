@@ -4,6 +4,14 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __len(v: &serde_json::Value) -> i64 {
+    match v {
+        serde_json::Value::Array(a) => a.len() as i64,
+        serde_json::Value::Object(o) => o.len() as i64,
+        serde_json::Value::String(s) => s.chars().count() as i64,
+        _ => 0,
+    }
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -98,6 +106,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2253,14 +2269,23 @@ impl ParseGenericFeedTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str(("記事1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).url).to_string()),
+            __XlatePyVal::Str(("https://example.com/entry/1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&items, 1 as i64).id).to_string()),
+            __XlatePyVal::Str(("id-2").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_atom(&mut self) {
@@ -2277,11 +2302,17 @@ impl ParseGenericFeedTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).title).to_string()),
+            __XlatePyVal::Str(("Atom Entry").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((__xlate_index(&items, 0 as i64).url).to_string()),
+            __XlatePyVal::Str(("https://example.com/a/1").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_invalid_xml(&mut self) {
@@ -2392,16 +2423,55 @@ impl RssSettingsTest {
         );
         let mut settings = get_sns_settings(FakeStore::new(raw), 1);
         __xlate_assert_eq(
-            __XlatePyVal::Int(((settings["subs"]).len() as i64) as i128),
+            __XlatePyVal::Int(
+                (__len(
+                    &(settings)
+                        .get("subs")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "subs")))
+                        .clone(),
+                )) as i128,
+            ),
             __XlatePyVal::Int((1) as i128),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((((settings)
+                    .get("subs")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "subs")))
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("platform")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "platform")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("rss").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((((settings)
+                    .get("subs")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "subs")))
+                    .clone())
+                .get((0) as usize)
+                .unwrap_or_else(|| {
+                    __xlate_raise("IndexError", "list index out of range".to_string())
+                })
+                .clone())
+                .get("key")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "key")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("https://example.com/feed").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
 }

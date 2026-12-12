@@ -773,7 +773,7 @@ pub fn render_omikuji_png(fortune: Fortune) -> Vec<u8> {
 }
 
 pub fn render_omikuji_gif(fortune: Fortune) -> Vec<u8> {
-    // UNIMPLEMENTED: import `PIL` has no Rust mapping (core/general/omikuji/render.py:292:4)
+    // PIL import (subset mapped)
     let mut theme = _THEMES
         .get("gaming")
         .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "gaming")))

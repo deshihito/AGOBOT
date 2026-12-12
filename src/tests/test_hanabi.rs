@@ -2807,8 +2807,11 @@ impl HanabiFlowTest {
                 );
             }
         };
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_hint_no_match_rejected_without_cost(&mut self) {
@@ -2830,8 +2833,11 @@ impl HanabiFlowTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.current) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_play_success_and_miss(&mut self) {
@@ -2977,8 +2983,11 @@ impl HanabiFlowTest {
             .into_iter()
             .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((g.score) as i128),
+            __XlatePyVal::Int((11) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

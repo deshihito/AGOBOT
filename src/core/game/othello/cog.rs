@@ -1224,7 +1224,7 @@ pub use crate::core::game::hub::game_v2::GamePanelView;
 pub use crate::core::game::hub::game_v2::GAME_MSG_ONLY_CURRENT_PLAYER;
 // UNIMPLEMENTED: project import `core.game.hub.game_v2` has unresolved symbol(s): LobbyView, board_image_panel (core/game/othello/cog.py:13:0)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (core/game/othello/cog.py:14:0)
+// PIL import (subset mapped)
 
 pub fn __data_logger() -> &'static __XlateLogger {
     static DATA: std::sync::OnceLock<__XlateLogger> = std::sync::OnceLock::new();

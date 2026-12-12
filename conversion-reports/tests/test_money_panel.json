@@ -2,8 +2,8 @@
  "source": "tests/test_money_panel.py",
  "from": "python",
  "to": "rust",
- "total": 647,
- "full": 519,
+ "total": 658,
+ "full": 534,
  "partial": 63,
  "unsupported": [
   {
@@ -229,12 +229,6 @@
    "reason": "argument type cannot be proven for assertion comparison"
   },
   {
-   "src": "tests/test_money_panel.py:213:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_money_panel.py:215:8",
    "node": "Call",
    "rule": "py-stdlib-unittest",
@@ -255,14 +249,8 @@
   {
    "src": "tests/test_money_panel.py:249:22",
    "node": "MethodCall",
-   "rule": null,
-   "reason": "method `callback` has no rule"
-  },
-  {
-   "src": "tests/test_money_panel.py:252:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": "py-discord-ui",
+   "reason": "discord UI method callback has no rule"
   },
   {
    "src": "tests/test_money_panel.py:269:24",
@@ -319,10 +307,10 @@
    "reason": "discord UI method callback has no rule"
   },
   {
-   "src": "tests/test_money_panel.py:300:12",
+   "src": "tests/test_money_panel.py:300:29",
    "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
+   "rule": null,
+   "reason": "unknown function `type` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_money_panel.py:301:12",
@@ -365,18 +353,6 @@
    "node": "MethodCall",
    "rule": "py-discord-ui",
    "reason": "discord UI method callback has no rule"
-  },
-  {
-   "src": "tests/test_money_panel.py:339:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_money_panel.py:340:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_money_panel.py:341:8",

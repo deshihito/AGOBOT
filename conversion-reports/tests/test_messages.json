@@ -2,8 +2,8 @@
  "source": "tests/test_messages.py",
  "from": "python",
  "to": "rust",
- "total": 146,
- "full": 126,
+ "total": 147,
+ "full": 128,
  "partial": 9,
  "unsupported": [
   {
@@ -53,12 +53,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.help.help.command_meta` has unresolved symbol(s): COMMAND_META"
-  },
-  {
-   "src": "tests/test_messages.py:118:14",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `CatalogHelpCommand` (no rule; not defined in this module)"
   },
   {
    "src": "tests/test_messages.py:119:8",

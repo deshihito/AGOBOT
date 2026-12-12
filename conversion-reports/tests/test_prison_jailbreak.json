@@ -2,9 +2,9 @@
  "source": "tests/test_prison_jailbreak.py",
  "from": "python",
  "to": "rust",
- "total": 482,
- "full": 404,
- "partial": 36,
+ "total": 593,
+ "full": 547,
+ "partial": 38,
  "unsupported": [
   {
    "src": "tests/test_prison_jailbreak.py:22:0",
@@ -25,120 +25,6 @@
    "reason": "function `_store` has unannotated parameter(s): tmp, rng"
   },
   {
-   "src": "tests/test_prison_jailbreak.py:64:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:65:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:72:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:73:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:74:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:86:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:89:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:97:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:100:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:101:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:103:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:106:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:112:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:113:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:124:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:125:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:126:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:139:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:140:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
    "src": "tests/test_prison_jailbreak.py:147:4",
    "node": "Function",
    "rule": "py-class-data",
@@ -157,106 +43,16 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): MoneyPanelView"
   },
   {
-   "src": "tests/test_prison_jailbreak.py:166:19",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `MoneyPanelView` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_prison_jailbreak.py:167:22",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
   },
   {
-   "src": "tests/test_prison_jailbreak.py:170:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `refresh` has no rule"
-  },
-  {
    "src": "tests/test_prison_jailbreak.py:171:22",
    "node": "Call",
    "rule": null,
    "reason": "unknown function `getattr` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:178:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `attempt_jailbreak` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:179:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:180:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:180:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:181:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `attempt_jailbreak` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:182:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:183:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `attempt_jailbreak` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:184:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:189:12",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:189:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `imprison` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:190:34",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `attempt_jailbreak` has no rule"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:191:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_prison_jailbreak.py:192:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   }
  ],
  "partial_notes": [
@@ -441,6 +237,12 @@
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
   },
   {
+   "src": "tests/test_prison_jailbreak.py:180:48",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
+  },
+  {
    "src": "tests/test_prison_jailbreak.py:187:8",
    "node": "Call",
    "rule": "py-stdlib-tempfile",
@@ -451,6 +253,12 @@
    "node": "With",
    "rule": "py-with",
    "reason": "context manager exit runs after the body; early-exit cleanup is deferred to drop"
+  },
+  {
+   "src": "tests/test_prison_jailbreak.py:189:48",
+   "node": "MethodCall",
+   "rule": "py-stdlib-datetime",
+   "reason": "naive now() modelled in UTC"
   },
   {
    "src": "tests/test_prison_jailbreak.py:19:0",

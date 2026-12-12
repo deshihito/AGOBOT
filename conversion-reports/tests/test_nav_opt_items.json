@@ -2,15 +2,15 @@
  "source": "tests/test_nav_opt_items.py",
  "from": "python",
  "to": "rust",
- "total": 98,
- "full": 78,
- "partial": 4,
+ "total": 112,
+ "full": 91,
+ "partial": 6,
  "unsupported": [
   {
-   "src": "tests/test_nav_opt_items.py:7:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "return type of `_cog_with_inventory` cannot be determined uniquely from its return statements"
+   "src": "tests/test_nav_opt_items.py:8:4",
+   "node": "Import",
+   "rule": "project-import",
+   "reason": "project import `cogs.general` has unresolved symbol(s): ItemsCog"
   },
   {
    "src": "tests/test_nav_opt_items.py:17:8",
@@ -73,12 +73,6 @@
    "reason": "project import `cogs.general` has unresolved symbol(s): _item_pick_options"
   },
   {
-   "src": "tests/test_nav_opt_items.py:44:23",
-   "node": "Call",
-   "rule": null,
-   "reason": "unknown function `iter` (no rule; not defined in this module)"
-  },
-  {
    "src": "tests/test_nav_opt_items.py:45:8",
    "node": "MethodCall",
    "rule": null,
@@ -109,6 +103,18 @@
    "node": "Import",
    "rule": "py-import-types",
    "reason": "types.SimpleNamespace modelled as __XlateNamespace"
+  },
+  {
+   "src": "tests/test_nav_opt_items.py:7:0",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `_cog_with_inventory` inferred as `ItemsCog`"
+  },
+  {
+   "src": "tests/test_nav_opt_items.py:10:19",
+   "node": "Call",
+   "rule": "py-import-types",
+   "reason": "types.SimpleNamespace modelled as __XlateNamespace of Value attributes"
   },
   {
    "src": "tests/test_nav_opt_items.py:21:19",

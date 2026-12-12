@@ -2061,11 +2061,35 @@ impl EliminateTest {
             (3, ("青い").to_string()),
             (4, ("波").to_string()),
         ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_set_of(__XlatePyVal::List(
+                (kept
+                    .as_object()
+                    .unwrap()
+                    .values()
+                    .cloned()
+                    .collect::<Vec<serde_json::Value>>())
+                .iter()
+                .map(|__pyv_1| __xlate_py_from_json((__pyv_1)))
+                .collect(),
+            )),
+            __XlatePyVal::Set(vec![
+                __XlatePyVal::Str(("青い").to_string()),
+                __XlatePyVal::Str(("波").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (removed)
+                    .iter()
+                    .map(|__pyv_3| __xlate_py_from_json((__pyv_3)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Str(("海").to_string())]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_fullwidth_duplicate_removed(&mut self) {
@@ -2073,8 +2097,11 @@ impl EliminateTest {
             (1, ("abc").to_string()),
             (2, ("ＡＢＣ").to_string()),
         ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(kept)),
+            __XlatePyVal::Dict(vec![]),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2130,15 +2157,18 @@ impl JustOneSessionTest {
     pub fn test_flow(&mut self) {
         __xlate_assert_eq(
             match &(self.session.next_round()) {
-                Some(__pyv_1) => __XlatePyVal::Str((__pyv_1).to_string()),
+                Some(__pyv_5) => __XlatePyVal::Str((__pyv_5).to_string()),
                 None => __XlatePyVal::Null,
             },
             __XlatePyVal::Str(("ねこ").to_string()),
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.session.guesser) as i128),
+            __XlatePyVal::Int((10) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((self.session.submit_hint(10, "動物".to_string()))),
@@ -2177,8 +2207,11 @@ impl JustOneSessionTest {
             None,
         );
         self.session.next_round();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((self.session.guesser) as i128),
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_false(
             __XlatePyVal::Bool((self.session.answer("山".to_string()))),
@@ -2193,7 +2226,7 @@ impl JustOneSessionTest {
         );
         {
             let __v = match &(self.session.next_round()) {
-                Some(__pyv_3) => __XlatePyVal::Str((__pyv_3).to_string()),
+                Some(__pyv_7) => __XlatePyVal::Str((__pyv_7).to_string()),
                 None => __XlatePyVal::Null,
             };
             if !matches!(__v, __XlatePyVal::Null) {
@@ -2204,7 +2237,11 @@ impl JustOneSessionTest {
                 );
             }
         };
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((self.session.finished)),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

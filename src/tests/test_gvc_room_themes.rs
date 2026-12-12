@@ -3763,8 +3763,24 @@ impl AdminGateTest {
             true,
         ))
         .await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_4, __pyv_5)| {
+                        (
+                            __XlatePyVal::Str((__pyk_4).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_5)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_configured_admin_id_can_create_and_change_theme(&mut self) {
@@ -4217,8 +4233,24 @@ impl AdminDeleteTest {
             ),
         );
         (self.delete(ADMIN_ID, "常設")).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_8, __pyv_9)| {
+                        (
+                            __XlatePyVal::Str((__pyk_8).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_9)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_admin_deletes_normal_room_of_other(&mut self) {
@@ -4244,8 +4276,24 @@ impl AdminDeleteTest {
             ),
         );
         (self.delete(ADMIN_ID, "通常")).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_12, __pyv_13)| {
+                        (
+                            __XlatePyVal::Str((__pyk_12).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_13)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub async fn test_non_admin_cannot_delete_permanent_room(&mut self) {
@@ -4271,7 +4319,25 @@ impl AdminDeleteTest {
             ),
         );
         let mut r = (self.delete(111, "常設")).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("常設").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_16, __pyv_17)| {
+                        (
+                            __XlatePyVal::Str((__pyk_16).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_17)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_in(
             __XlatePyVal::Str(("Bot管理者だけです").to_string()),
             __xlate_py_from_json(&(__xlate_index(&r.sent, -1 as i64))),
@@ -4302,7 +4368,25 @@ impl AdminDeleteTest {
             ),
         );
         (self.delete(111, "通常")).await;
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_20, __pyv_21)| {
+                        (
+                            __XlatePyVal::Str((__pyk_20).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_21)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub async fn test_creator_still_deletes_own_normal_room(&mut self) {
         rooms_mod.ROOMS.insert(
@@ -4327,8 +4411,24 @@ impl AdminDeleteTest {
             ),
         );
         (self.delete(111, "通常")).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("通常").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_24, __pyv_25)| {
+                        (
+                            __XlatePyVal::Str((__pyk_24).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_25)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -4409,13 +4509,13 @@ impl ThemePoolExpansionTest {
             __XlatePyVal::Set(
                 (seen)
                     .iter()
-                    .map(|__pyv_15| __XlatePyVal::Str((__pyv_15).to_string()))
+                    .map(|__pyv_27| __XlatePyVal::Str((__pyv_27).to_string()))
                     .collect(),
             ),
             __xlate_py_set_of(__XlatePyVal::List(
                 (themes.THEME_POOL)
                     .iter()
-                    .map(|__pyv_17| __XlatePyVal::Str((__pyv_17).to_string()))
+                    .map(|__pyv_29| __XlatePyVal::Str((__pyv_29).to_string()))
                     .collect(),
             )),
             self.__base.long_message,
@@ -4625,8 +4725,24 @@ impl GvcPermCommandTest {
     }
     pub async fn test_normal_user_rejected_via_command(&mut self) {
         (self.run_command(111, "常設コマンド".to_string(), "".to_string())).await;
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("常設コマンド").to_string()),
+            __XlatePyVal::Dict(
+                (rooms_mod.ROOMS)
+                    .iter()
+                    .map(|(__pyk_32, __pyv_33)| {
+                        (
+                            __XlatePyVal::Str((__pyk_32).to_string()),
+                            __XlatePyVal::Repr(
+                                format!("{:?}", (__pyv_33)),
+                                "RoomConfig".to_string(),
+                            ),
+                        )
+                    })
+                    .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_not_in_genre_or_registry(&mut self) {
@@ -4641,8 +4757,19 @@ impl GvcPermCommandTest {
         todo!(
             "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("gvc_room_create_perm").to_string()),
+            __XlatePyVal::Set(
+                (build_vc_actions()
+                    .iter()
+                    .map(|s| (*s).value)
+                    .collect::<std::collections::HashSet<_>>())
+                .iter()
+                .map(|__pyv_37| __XlatePyVal::Str((__pyv_37).to_string()))
+                .collect(),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
 }

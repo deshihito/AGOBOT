@@ -2,8 +2,8 @@
  "source": "core/game/janken/cog.py",
  "from": "python",
  "to": "rust",
- "total": 325,
- "full": 274,
+ "total": 366,
+ "full": 309,
  "partial": 30,
  "unsupported": [
   {
@@ -79,10 +79,46 @@
    "reason": "return type of `_janken_join_hook` cannot be determined uniquely from its return statements"
   },
   {
-   "src": "core/game/janken/cog.py:201:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/janken/cog.py:208:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:210:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:212:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/janken/cog.py:215:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_choose` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/janken/cog.py:223:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_rock` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/janken/cog.py:226:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_scissors` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/janken/cog.py:229:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_paper` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/janken/cog.py:244:48",

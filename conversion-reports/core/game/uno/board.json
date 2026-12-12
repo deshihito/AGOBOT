@@ -2,9 +2,9 @@
  "source": "core/game/uno/board.py",
  "from": "python",
  "to": "rust",
- "total": 664,
- "full": 613,
- "partial": 6,
+ "total": 1327,
+ "full": 1258,
+ "partial": 22,
  "unsupported": [
   {
    "src": "core/game/uno/board.py:14:0",
@@ -17,12 +17,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.paths` has unresolved symbol(s): DEFAULT_FONT_PATH, REPO_ROOT"
-  },
-  {
-   "src": "core/game/uno/board.py:18:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
   },
   {
    "src": "core/game/uno/board.py:48:0",
@@ -40,157 +34,181 @@
    "src": "core/game/uno/board.py:77:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_fit_text` has unannotated parameter(s): draw, font"
+   "reason": "function `_fit_text` has unannotated parameter(s): font"
   },
   {
    "src": "core/game/uno/board.py:85:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): draw, font, fill"
+   "reason": "function `_centered` has unannotated parameter(s): font, fill"
   },
   {
-   "src": "core/game/uno/board.py:107:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_glyph` has unannotated parameter(s): draw"
+   "src": "core/game/uno/board.py:115:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/game/uno/board.py:135:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function _oval_layer: return type annotation has no Rust equivalent in v1"
+   "src": "core/game/uno/board.py:117:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
-   "src": "core/game/uno/board.py:162:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `draw_card` has unannotated parameter(s): img"
+   "src": "core/game/uno/board.py:125:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.line is unsupported (only width=1 Bresenham rasterisation is proven pixel-identical)"
   },
   {
-   "src": "core/game/uno/board.py:243:76",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
+   "src": "core/game/uno/board.py:126:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:144:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:154:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rectangle is unsupported (fill shape not proven)"
+  },
+  {
+   "src": "core/game/uno/board.py:155:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:158:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:159:11",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.rotate is unsupported (operation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:174:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:176:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:187:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.ellipse is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:191:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:195:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:200:19",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textbbox is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:201:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:216:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:219:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:222:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:243:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:244:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (color shape not proven)"
   },
   {
    "src": "core/game/uno/board.py:247:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:247:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:253:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:253:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:261:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:261:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:274:13",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:274:13",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `textlength` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.textlength is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:276:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:276:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:287:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:292:15",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:293:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:293:8",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:293:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `rounded_rectangle` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:297:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `alpha_composite` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:299:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.alpha_composite is unsupported (rounding is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:305:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resize` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:305:10",
@@ -211,52 +229,46 @@
    "reason": "method `save` has no rule"
   },
   {
-   "src": "core/game/uno/board.py:311:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_direction` has unannotated parameter(s): d"
+   "src": "core/game/uno/board.py:316:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.arc is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/game/uno/board.py:327:0",
-   "node": "Function",
-   "rule": "py-fn-def",
-   "reason": "function `_draw_players` has unannotated parameter(s): d, img"
+   "src": "core/game/uno/board.py:324:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.polygon is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
-   "src": "core/game/uno/board.py:383:54",
-   "node": "Starred",
-   "rule": "py-starred",
-   "reason": "starred unpacking expression is unsupported"
+   "src": "core/game/uno/board.py:346:8",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
+  },
+  {
+   "src": "core/game/uno/board.py:361:12",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.rounded_rectangle is unsupported (rasterisation is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:383:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/game/uno/board.py:384:8",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.new is unsupported (color shape not proven)"
   },
   {
    "src": "core/game/uno/board.py:385:4",
    "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/game/uno/board.py:385:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `text` has no rule"
+   "rule": "py-pil",
+   "reason": "PIL ImageDraw.text is unsupported (font rendering is the appearance itself and is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:396:10",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `resize` has no rule"
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PIL Image.resize is unsupported (resampling filter is not proven pixel-identical)"
   },
   {
    "src": "core/game/uno/board.py:396:10",
@@ -291,6 +303,12 @@
    "reason": "Python `pathlib` mapped to Rust std/crate equivalent"
   },
   {
+   "src": "core/game/uno/board.py:18:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
    "src": "core/game/uno/board.py:21:0",
    "node": "AnnAssign",
    "rule": "module-data-static",
@@ -298,6 +316,30 @@
   },
   {
    "src": "core/game/uno/board.py:69:4",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/board.py:122:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/board.py:153:8",
+   "node": "For",
+   "rule": "py-for-iter",
+   "reason": "for-loop over iterable lowered to Rust for-in"
+  },
+  {
+   "src": "core/game/uno/board.py:313:4",
+   "node": "Import",
+   "rule": "py-import-stdlib",
+   "reason": "Python `math` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/game/uno/board.py:335:4",
    "node": "For",
    "rule": "py-for-iter",
    "reason": "for-loop over iterable lowered to Rust for-in"

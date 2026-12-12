@@ -2197,8 +2197,50 @@ impl KindFilterTest {
     }
     pub fn test_defaults_allow_both(&mut self) {
         let mut settings = serde_json::Value::Object(vec![].into_iter().collect());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "1".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        true,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "2".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        false,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_live_only(&mut self) {
         let mut settings = serde_json::Value::Object(
@@ -2215,9 +2257,49 @@ impl KindFilterTest {
             .into_iter()
             .collect(),
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "1".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        true,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "2".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        false,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_uploads_only(&mut self) {
@@ -2235,10 +2317,50 @@ impl KindFilterTest {
             .into_iter()
             .collect(),
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "1".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        true,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (sns_youtube_kind_allowed(
+                    SnsItem::new(
+                        "2".to_string(),
+                        "t".to_string(),
+                        "u".to_string(),
+                        "".to_string(),
+                        { None },
+                        { None },
+                        false,
+                        { None },
+                        { None },
+                        { None },
+                        (),
+                    ),
+                    settings,
+                )),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
 }
 
@@ -2299,11 +2421,43 @@ impl SettingsTest {
             FakeStore::new(serde_json::Value::Object(vec![].into_iter().collect())),
             1,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("live_enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "live_enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("uploads_enabled")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "uploads_enabled"))
+                    })
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        {
+            let __v = __xlate_py_from_json(
+                &((settings)
+                    .get("live_role_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "live_role_id")))
+                    .clone()),
+            );
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
     }
     pub fn test_live_settings_round_trip(&mut self) {
         let mut raw = serde_json::Value::Object(
@@ -2325,14 +2479,38 @@ impl SettingsTest {
             .collect(),
         );
         let mut settings = get_sns_settings(FakeStore::new(raw), 1);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("live_enabled")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "live_enabled")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("uploads_enabled")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "uploads_enabled"))
+                    })
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((settings)
+                    .get("live_role_id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "live_role_id")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((555) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }

@@ -2727,8 +2727,11 @@ impl DailyAnswerTest {
         __errs
     }
     pub fn test_same_date_same_answer(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str((daily_answer("2026-11-06")).to_string()),
+            __XlatePyVal::Str((daily_answer("2026-11-06")).to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_answer_is_from_answers(&mut self) {
@@ -2761,8 +2764,12 @@ impl DailyAnswerTest {
         );
     }
     pub fn test_daily_key_format(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertRegex: argument type cannot be proven for assertion comparison"
+        __xlate_assert_regex(
+            daily_key(()).clone(),
+            "^\\d{4}-\\d{2}-\\d{2}$".to_string(),
+            false,
+            self.__base.long_message,
+            None,
         );
     }
 }

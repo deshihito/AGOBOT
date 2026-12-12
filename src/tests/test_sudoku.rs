@@ -2677,12 +2677,12 @@ impl GenerateTest {
     }
     pub fn test_difficulties_remove_expected_counts(&mut self) {
         for (key, (_, removed)) in DIFFICULTIES.iter() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (c, solution, puzzle, r) escape into enclosing scope (tests/test_sudoku.py:16:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, r, c, solution) escape into enclosing scope (tests/test_sudoku.py:16:12)
         }
     }
     pub fn test_generated_puzzles_have_unique_solution(&mut self) {
         for key in (DIFFICULTIES).iter().cloned() {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (_, puzzle) escape into enclosing scope (tests/test_sudoku.py:28:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (puzzle, _) escape into enclosing scope (tests/test_sudoku.py:28:12)
         }
     }
     pub fn test_solve_roundtrip(&mut self) {
@@ -2802,8 +2802,11 @@ impl DailyTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((count_solutions(puzzle, 2)) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2849,16 +2852,20 @@ impl ValidityTest {
             .map(|row| __xlate_slice_vec(&*row, None, None, None))
             .collect::<Vec<_>>();
         broken[0 as usize][0 as usize] = __xlate_index(&__xlate_index(&broken, 0 as i64), 1 as i64);
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_complete_and_valid(broken))),
+            self.__base.long_message,
+            None,
         );
         let mut incomplete = solution
             .iter()
             .map(|row| __xlate_slice_vec(&*row, None, None, None))
             .collect::<Vec<_>>();
         incomplete[0 as usize][0 as usize] = 0;
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((is_complete_and_valid(incomplete))),
+            self.__base.long_message,
+            None,
         );
     }
 }

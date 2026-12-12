@@ -325,23 +325,21 @@ impl CustomSituationStore {
             .collect::<Vec<_>>()
     }
     pub fn get(&mut self, user_id: i64, entry_id: String) -> Option<Value> {
-        Some(
-            self.list(user_id)
-                .iter()
-                .cloned()
-                .filter(|e| {
-                    (e).get("id")
-                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
-                        .clone()
-                        .as_str()
-                        == Some(entry_id.as_str())
-                })
-                .map(|e| e)
-                .iter()
-                .cloned()
-                .next()
-                .unwrap_or(()),
-        )
+        self.list(user_id)
+            .iter()
+            .cloned()
+            .filter(|e| {
+                (e).get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()
+                    .as_str()
+                    == Some(entry_id.as_str())
+            })
+            .map(|e| e)
+            .iter()
+            .cloned()
+            .next()
+            .unwrap_or(())
     }
     pub fn to_persona<__T0>(&mut self, __arg0: __T0) -> BotPersona {
         todo!("UNIMPLEMENTED: method `to_persona` has unannotated parameter `entry`")

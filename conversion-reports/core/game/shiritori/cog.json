@@ -2,9 +2,9 @@
  "source": "core/game/shiritori/cog.py",
  "from": "python",
  "to": "rust",
- "total": 401,
- "full": 359,
- "partial": 19,
+ "total": 451,
+ "full": 401,
+ "partial": 20,
  "unsupported": [
   {
    "src": "core/game/shiritori/cog.py:24:0",
@@ -55,10 +55,52 @@
    "reason": "inheritance from LobbyView is not supported in v1"
   },
   {
-   "src": "core/game/shiritori/cog.py:191:0",
-   "node": "Class",
-   "rule": "py-class-data",
-   "reason": "inheritance from GamePanelView is not supported in v1"
+   "src": "core/game/shiritori/cog.py:196:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .game attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:196:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .answerer attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:199:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:201:8",
+   "node": "Assign",
+   "rule": "py-discord-ui",
+   "reason": "assignment to discord UI .callback attribute is unsupported"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:205:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "return type of `voters` cannot be determined uniquely from its return statements"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:212:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_vote` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:218:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_vote_ok` has unannotated parameter(s): interaction"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:221:4",
+   "node": "Function",
+   "rule": "py-fn-def",
+   "reason": "function `_vote_ng` has unannotated parameter(s): interaction"
   },
   {
    "src": "core/game/shiritori/cog.py:230:4",
@@ -223,6 +265,12 @@
    "node": "Function",
    "rule": "return-type-inference",
    "reason": "return type of `next_player` inferred as `Option<Value>`"
+  },
+  {
+   "src": "core/game/shiritori/cog.py:208:4",
+   "node": "Function",
+   "rule": "return-type-inference",
+   "reason": "return type of `tally` inferred as `(i64, i64)`"
   },
   {
    "src": "core/game/shiritori/cog.py:349:23",

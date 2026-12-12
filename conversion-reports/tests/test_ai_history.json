@@ -2,34 +2,10 @@
  "source": "tests/test_ai_history.py",
  "from": "python",
  "to": "rust",
- "total": 288,
- "full": 265,
+ "total": 302,
+ "full": 283,
  "partial": 8,
  "unsupported": [
-  {
-   "src": "tests/test_ai_history.py:15:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_history.py:16:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_history.py:19:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_ai_history.py:22:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
   {
    "src": "tests/test_ai_history.py:83:8",
    "node": "Function",

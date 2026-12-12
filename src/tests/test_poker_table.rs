@@ -3090,35 +3090,95 @@ impl BettingRoundTest {
             let __t = ((1, 2, 3));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone()].into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison");
+            __xlate_assert_eq(
+                match &(r.current_player()) {
+                    Some(__pyv_1) => __xlate_py_from_json((__pyv_1)),
+                    None => __XlatePyVal::Null,
+                },
+                __XlatePyVal::Int((uid) as i128),
+                self.__base.long_message,
+                None,
+            );
             r.act(uid, "call");
         }
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r.is_complete())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(r.contributions) {
+                Some(__pyv_3) => __xlate_py_from_json((__pyv_3)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_bet_and_call_match(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
         r.act(1, "raise");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(r.current_bet) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((20) as i128),
+            self.__base.long_message,
+            None,
         );
         r.act(2, "call");
         r.act(3, "fold");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r.is_complete())),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            match &(r.contributions) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Int((1) as i128),
+                    __XlatePyVal::Int((20) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((2) as i128),
+                    __XlatePyVal::Int((20) as i128),
+                ),
+                (
+                    __XlatePyVal::Int((3) as i128),
+                    __XlatePyVal::Int((0) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (stacks)
                     .iter()
-                    .map(|(__pyk_2, __pyv_3)| {
+                    .map(|(__pyk_10, __pyv_11)| {
                         (
-                            __XlatePyVal::Int((*(__pyk_2)) as i128),
-                            __XlatePyVal::Int((*(__pyv_3)) as i128),
+                            __XlatePyVal::Int((*(__pyk_10)) as i128),
+                            __XlatePyVal::Int((*(__pyv_11)) as i128),
                         )
                     })
                     .collect(),
@@ -3147,21 +3207,39 @@ impl BettingRoundTest {
         r.act(1, "call");
         r.act(2, "raise");
         r.act(3, "call");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((r.is_complete())),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(r.current_player()) {
+                Some(__pyv_13) => __xlate_py_from_json((__pyv_13)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
         r.act(1, "call");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r.is_complete())),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_turn_order_after_raise(&mut self) {
         let mut stacks = HashMap::from([(1, 100), (2, 100), (3, 100)]);
         let mut r = BettingRound(vec![1, 2, 3], stacks);
         r.act(1, "raise");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(r.current_player()) {
+                Some(__pyv_15) => __xlate_py_from_json((__pyv_15)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Int((2) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_allin_call_for_less(&mut self) {
@@ -3169,18 +3247,25 @@ impl BettingRoundTest {
         let mut r = BettingRound(vec![1, 2], stacks);
         r.act(1, "raise");
         r.act(2, "call");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(r.contributions[2 as usize])),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((r.is_complete())),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_out_of_turn_rejected(&mut self) {
         let mut r = BettingRound(vec![1, 2], HashMap::from([(1, 100), (2, 100)]));
-        let __ut_res_4 = __xlate_catch(|| {
+        let __ut_res_16 = __xlate_catch(|| {
             r.act(2, "call");
         });
         let _ = __xlate_check_raises(
-            __ut_res_4,
+            __ut_res_16,
             "ValueError",
             "ValueError",
             None,
@@ -3479,8 +3564,8 @@ impl CustodyStoreTest {
     }
     pub fn test_roundtrip(&mut self) {
         // import tempfile (mapped)
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let d = __td_5.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let d = __td_17.name();
         let mut path = std::path::PathBuf::from(d).join("chips.json");
         let mut store = crate::core::game::poker::cog::ChipCustodyStore::new(path);
         store.set(10, 1, 300);
@@ -3490,7 +3575,7 @@ impl CustodyStoreTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_5.exit();
+        __td_17.exit();
     }
 }
 

@@ -2135,7 +2135,11 @@ impl WaitAndConnectBufferTests {
     }
     pub fn test_starts_waiting_and_read_returns_silence(&mut self) {
         let mut src = WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((src.is_waiting_for_data)),
+            self.__base.long_message,
+            None,
+        );
         let mut out = src.read();
         __xlate_assert_eq(
             __XlatePyVal::Int(((out).len() as i64) as i128),
@@ -2144,20 +2148,29 @@ impl WaitAndConnectBufferTests {
             None,
         );
         todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((src.underrun_count) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_feed_below_target_keeps_waiting(&mut self) {
         let mut src = WaitAndConnectAudioSource::new(40.0, 80.0, 5.0, ());
         src.feed(_pcm(480, 1000));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((src.is_waiting_for_data)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_feed_reaching_target_then_read_returns_audio(&mut self) {
         let mut src = WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ());
         src.feed(_pcm(960, 2000));
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((src.is_waiting_for_data)),
+            self.__base.long_message,
+            None,
         );
         let mut out = src.read();
         __xlate_assert_eq(
@@ -2180,37 +2193,72 @@ impl WaitAndConnectBufferTests {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((src.underrun_count) as i128),
+            __XlatePyVal::Int((1) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((src.is_waiting_for_data)),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_overflow_is_trimmed_to_max_buffer(&mut self) {
         let mut src = WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ());
         src.feed(_pcm(960 * 4, 1000));
-        todo!("UNIMPLEMENTED: assertLessEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Int(((src._buffer).len() as i64) as i128),
+            __XlatePyVal::Int((src.max_buffer_bytes) as i128),
+            "less_equal",
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((src.buffered_ms)),
+            __XlatePyVal::Float((40.0)),
+            Some(1),
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_update_settings_recalculates_bytes(&mut self) {
         let mut src = WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ());
         src.update_settings(Some(60.0), Some(120.0));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((src.target_buffer_ms)),
+            __XlatePyVal::Float((60.0)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((src.target_prebuffer_bytes) as i128),
+            __XlatePyVal::Int(((0.06 * 48000.0 as i64) * FRAME_SIZE) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((src.max_buffer_bytes) as i128),
+            __XlatePyVal::Int(((0.12 * 48000.0 as i64) * FRAME_SIZE) as i128),
+            self.__base.long_message,
+            None,
         );
         src.update_settings({ None }, { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((src.target_buffer_ms)),
+            __XlatePyVal::Float((60.0)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_is_opus_false(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((WaitAndConnectAudioSource::new(20.0, 40.0, 5.0, ()).is_opus())),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2565,8 +2613,11 @@ impl ChangerImplDispatchTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((src.target_buffer_ms)),
+            __XlatePyVal::Float((30.0)),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
     }

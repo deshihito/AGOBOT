@@ -10,6 +10,11 @@ use std::path::PathBuf;
 
 use serde_json::Value;
 
+fn __str_of(v: &serde_json::Value) -> String {
+    v.as_str()
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| v.to_string())
+}
 #[derive(Debug, Clone)]
 struct __XlateExc {
     kind: String,
@@ -104,6 +109,14 @@ fn __xlate_exc_matches(exc: &__XlateExc, expected: &str) -> bool {
             }
         }
     })
+}
+fn __xlate_index<T: Clone>(xs: &[T], idx: i64) -> T {
+    let len = xs.len() as i64;
+    let i = if idx < 0 { len + idx } else { idx };
+    if i < 0 || i >= len {
+        __xlate_raise("IndexError", "list index out of range".to_string());
+    }
+    xs[i as usize].clone()
 }
 fn __xlate_block_on<F: std::future::Future>(f: F) -> F::Output {
     use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -2480,15 +2493,49 @@ impl StoreTest {
         let tmp = __td_0.name();
         let mut store = self._store(tmp);
         let mut clan = store.create("1".to_string(), "アゴ騎士団".to_string(), { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((clan)
+                    .get("leader")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "leader")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        store.join("2".to_string(), clan["id"], { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.join(
+            "2".to_string(),
+            __str_of(
+                &((clan)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+            { None },
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(store.clan_of("2".to_string())["id"])),
+            __xlate_py_from_json(
+                &((clan)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
         let __ut_res_1 = __xlate_catch(|| {
-            store.join("2".to_string(), clan["id"], { None });
+            store.join(
+                "2".to_string(),
+                __str_of(
+                    &((clan)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()),
+                ),
+                { None },
+            );
         });
         let _ = __xlate_check_raises(
             __ut_res_1,
@@ -2521,42 +2568,31 @@ impl StoreTest {
             None,
         );
         store.leave("2".to_string(), { None });
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
+        {
+            let __v = match &(store.clan_of("2".to_string())) {
+                Some(__pyv_5) => __xlate_py_from_json((__pyv_5)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        store.join(
+            "3".to_string(),
+            __str_of(
+                &((clan)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+            { None },
         );
-        store.join("3".to_string(), clan["id"], { None });
-        let __ut_res_4 = __xlate_catch(|| {
-            store.disband("3".to_string());
-        });
-        let _ = __xlate_check_raises(
-            __ut_res_4,
-            "ClanError",
-            "ClanError",
-            None,
-            self.__base.long_message,
-            None,
-        );
-        store.disband("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
-        );
-        __td_0.exit();
-    }
-    pub fn test_duplicate_name_rejected_with_normalization(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
-        let mut store = self._store(tmp);
-        store.create("1".to_string(), ("Ago Clan").to_string(), { None });
         let __ut_res_6 = __xlate_catch(|| {
-            store.create("2".to_string(), "ＡＧＯ　ＣＬＡＮ".to_string(), {
-                None
-            });
+            store.disband("3".to_string());
         });
         let _ = __xlate_check_raises(
             __ut_res_6,
@@ -2566,7 +2602,65 @@ impl StoreTest {
             self.__base.long_message,
             None,
         );
-        let __ut_res_7 = __xlate_catch(|| {
+        store.disband("1".to_string());
+        {
+            let __v = match &(store.clan_of("1".to_string())) {
+                Some(__pyv_8) => __xlate_py_from_json((__pyv_8)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(store.clan_of("3".to_string())) {
+                Some(__pyv_10) => __xlate_py_from_json((__pyv_10)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (store.list_clans())
+                    .iter()
+                    .map(|__pyv_12| __xlate_py_from_json((__pyv_12)))
+                    .collect(),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
+        );
+        __td_0.exit();
+    }
+    pub fn test_duplicate_name_rejected_with_normalization(&mut self) {
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
+        let mut store = self._store(tmp);
+        store.create("1".to_string(), ("Ago Clan").to_string(), { None });
+        let __ut_res_14 = __xlate_catch(|| {
+            store.create("2".to_string(), "ＡＧＯ　ＣＬＡＮ".to_string(), {
+                None
+            });
+        });
+        let _ = __xlate_check_raises(
+            __ut_res_14,
+            "ClanError",
+            "ClanError",
+            None,
+            self.__base.long_message,
+            None,
+        );
+        let __ut_res_15 = __xlate_catch(|| {
             store.create(
                 "2".to_string(),
                 ("x").repeat((crate::core::game::clan::clan::MAX_NAME_LENGTH + 1).max(0) as usize),
@@ -2574,32 +2668,79 @@ impl StoreTest {
             );
         });
         let _ = __xlate_check_raises(
-            __ut_res_7,
+            __ut_res_15,
             "ClanError",
             "ClanError",
             None,
             self.__base.long_message,
             None,
         );
-        __td_5.exit();
+        __td_13.exit();
     }
     pub fn test_points_and_ranking(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut store = self._store(tmp);
         let mut clan = store.create("1".to_string(), "ポイント団".to_string(), { None });
-        store.join("2".to_string(), clan["id"], { None });
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        store.join(
+            "2".to_string(),
+            __str_of(
+                &((clan)
+                    .get("id")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                    .clone()),
+            ),
+            { None },
+        );
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.add_points("9".to_string(), 100, { None })) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         store.add_points("1".to_string(), 30, { None });
         store.add_points("2".to_string(), 50, { None });
-        let mut members = store.members(clan["id"]);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        let mut members = store.members(__str_of(
+            &((clan)
+                .get("id")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                .clone()),
+        ));
+        __xlate_assert_eq(
+            __XlatePyVal::List(
+                (members
+                    .iter()
+                    .map(|m| {
+                        (*m).get("user_id")
+                            .unwrap_or_else(|| {
+                                __xlate_raise("KeyError", format!("'{}'", "user_id"))
+                            })
+                            .clone()
+                    })
+                    .collect::<Vec<_>>())
+                .iter()
+                .map(|__pyv_18| __xlate_py_from_json((__pyv_18)))
+                .collect(),
+            ),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Str(("2").to_string()),
+                __XlatePyVal::Str(("1").to_string()),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(store.get(__str_of(
+                    &((clan)
+                        .get("id")
+                        .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                        .clone()),
+                ))["total_points"]),
+            ),
+            __XlatePyVal::Int((80) as i128),
+            self.__base.long_message,
+            None,
         );
         store.flush();
         let mut reloaded = crate::core::game::clan::clan::ClanStore::new(
@@ -2607,10 +2748,13 @@ impl StoreTest {
             20,
             60.0,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(reloaded.clan_of("2".to_string())["total_points"])),
+            __XlatePyVal::Int((80) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_8.exit();
+        __td_16.exit();
     }
 }
 
@@ -2701,51 +2845,66 @@ impl CogTest {
         todo!("UNIMPLEMENTED: method `_cog` has unannotated parameter `tmp`")
     }
     pub fn test_create_charges_cost(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(20000)).unwrap())]
                 .into_iter()
                 .collect(),
         ));
         let mut cog = self._cog(tmp, wallet);
-        let mut message = __xlate_block_on(cog.create_clan(1, "出発団"));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut message = __xlate_block_on(cog.create_clan(1, "出発団".to_string()));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("作りました").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((20000 - crate::core::game::clan::clan::CREATE_COST) as i128),
             self.__base.long_message,
             None,
         );
-        message = __xlate_block_on(cog.create_clan(1, "二つ目"));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        message = __xlate_block_on(cog.create_clan(1, "二つ目".to_string()));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("すでに").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["1"])),
             __XlatePyVal::Int((20000 - crate::core::game::clan::clan::CREATE_COST) as i128),
             self.__base.long_message,
             None,
         );
-        __td_9.exit();
+        __td_19.exit();
     }
     pub fn test_create_insufficient_funds(&mut self) {
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(100)).unwrap())]
                 .into_iter()
                 .collect(),
         ));
         let mut cog = self._cog(tmp, wallet);
-        let mut message = __xlate_block_on(cog.create_clan(1, "貧乏団"));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        let mut message = __xlate_block_on(cog.create_clan(1, "貧乏団".to_string()));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("足りません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        __td_10.exit();
+        __td_20.exit();
     }
     pub fn test_create_duplicate_name_no_charge(&mut self) {
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let mut wallet = _Wallet::new(serde_json::Value::Object(
             vec![
                 (("1").to_string(), serde_json::to_value(&(20000)).unwrap()),
@@ -2755,16 +2914,21 @@ impl CogTest {
             .collect(),
         ));
         let mut cog = self._cog(tmp, wallet);
-        __xlate_block_on(cog.create_clan(1, "唯一団"));
-        let mut message = __xlate_block_on(cog.create_clan(2, "唯一団"));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_block_on(cog.create_clan(1, "唯一団".to_string()));
+        let mut message = __xlate_block_on(cog.create_clan(2, "唯一団".to_string()));
+        __xlate_assert_in(
+            __XlatePyVal::Str(("すでにあります").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __xlate_py_from_json(&(wallet.balances["2"])),
             __XlatePyVal::Int((20000) as i128),
             self.__base.long_message,
             None,
         );
-        __td_11.exit();
+        __td_21.exit();
     }
 }
 
@@ -2803,8 +2967,8 @@ impl ContributionHookTest {
         __errs
     }
     pub fn test_award_points_via_shared_store(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let mut store = crate::core::game::clan::clan::ClanStore::new(
             std::path::PathBuf::from(tmp).join("clans.json"),
             20,
@@ -2815,9 +2979,9 @@ impl ContributionHookTest {
         clan_core._shared_store = Some(store);
         {
             __xlate_install_exc_hook();
-            let mut __try_ret_14: Option<()> = None;
-            let mut __try_pend_15: Option<Box<dyn std::any::Any + Send>> = None;
-            let __try_res_13 =
+            let mut __try_ret_24: Option<()> = None;
+            let mut __try_pend_25: Option<Box<dyn std::any::Any + Send>> = None;
+            let __try_res_23 =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Option<()> {
                     crate::core::game::clan::clan::award_points(
                         "1".to_string(),
@@ -2831,29 +2995,45 @@ impl ContributionHookTest {
                     );
                     None
                 }));
-            match __try_res_13 {
+            match __try_res_23 {
                 Ok(__r) => {
                     if __r.is_some() {
-                        __try_ret_14 = __r;
+                        __try_ret_24 = __r;
                     } else {
                     }
                 }
                 Err(__payload) => {
-                    __try_pend_15 = Some(__payload);
+                    __try_pend_25 = Some(__payload);
                 }
             }
             clan_core._shared_store = original;
-            if let Some(__p) = __try_pend_15 {
+            if let Some(__p) = __try_pend_25 {
                 std::panic::resume_unwind(__p);
             }
-            if let Some(__v) = __try_ret_14 {
+            if let Some(__v) = __try_ret_24 {
                 return;
             }
         }
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((__xlate_index(
+                    &store.members(__str_of(
+                        &((clan)
+                            .get("id")
+                            .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "id")))
+                            .clone()),
+                    )),
+                    0 as i64,
+                ))
+                .get("points")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "points")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((crate::core::game::clan::clan::POINTS_MINING) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_12.exit();
+        __td_22.exit();
     }
 }
 

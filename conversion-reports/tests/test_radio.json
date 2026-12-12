@@ -2,8 +2,8 @@
  "source": "tests/test_radio.py",
  "from": "python",
  "to": "rust",
- "total": 520,
- "full": 462,
+ "total": 538,
+ "full": 487,
  "partial": 22,
  "unsupported": [
   {
@@ -29,30 +29,6 @@
    "node": "Function",
    "rule": "py-fn-def",
    "reason": "function `use_temp_settings` has unannotated parameter(s): test"
-  },
-  {
-   "src": "tests/test_radio.py:41:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_radio.py:45:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_radio.py:46:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_radio.py:47:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_radio.py:119:4",
@@ -119,12 +95,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `RadioCog` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_radio.py:192:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_radio.py:193:18",
@@ -203,18 +173,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `type` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_radio.py:221:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_radio.py:222:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_radio.py:223:50",

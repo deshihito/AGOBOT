@@ -340,7 +340,7 @@ pub fn _validate_params(action: &Value, params: &Value) -> Value {
     if spec.is_none() {
         return (params).clone();
     }
-    crate::core::general::action_registry::validate_params(spec, Some((params).clone()))
+    crate::core::general::action_registry::validate_params((spec).unwrap(), Some((params).clone()))
 }
 
 pub fn validate_trigger(trigger: String) -> String {

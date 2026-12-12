@@ -3,7 +3,7 @@
  "from": "python",
  "to": "rust",
  "total": 571,
- "full": 519,
+ "full": 518,
  "partial": 22,
  "unsupported": [
   {
@@ -107,6 +107,12 @@
    "node": "Try",
    "rule": "py-try-await",
    "reason": "`await` inside `try`/`except` is unsupported (Rust catch_unwind closure cannot be async)"
+  },
+  {
+   "src": "core/general/ai/ai_deepai_code.py:342:28",
+   "node": "MethodCall",
+   "rule": null,
+   "reason": "method `get` has no rule"
   },
   {
    "src": "core/general/ai/ai_deepai_code.py:354:4",

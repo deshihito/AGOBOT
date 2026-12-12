@@ -2,8 +2,8 @@
  "source": "tests/test_tothread_renders.py",
  "from": "python",
  "to": "rust",
- "total": 202,
- "full": 151,
+ "total": 207,
+ "full": 158,
  "partial": 21,
  "unsupported": [
   {
@@ -77,18 +77,6 @@
    "node": "With",
    "rule": "py-with",
    "reason": "`with` context manager is unsupported"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:67:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_tothread_renders.py:68:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_tothread_renders.py:73:8",

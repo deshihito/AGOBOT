@@ -1124,6 +1124,7 @@ pub fn _guild_value(guild: &Value) -> Value {
     todo!("UNIMPLEMENTED: dict unpacking (`{{**d}}`) is unsupported in Rust")
 }
 
+#[derive(Debug)]
 pub struct GuildRegistry {
     pub kv: KVStore,
     pub history_kv: KVStore,

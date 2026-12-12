@@ -2,8 +2,8 @@
  "source": "tests/test_server_analytics.py",
  "from": "python",
  "to": "rust",
- "total": 375,
- "full": 322,
+ "total": 376,
+ "full": 324,
  "partial": 24,
  "unsupported": [
   {
@@ -155,12 +155,6 @@
    "node": "Import",
    "rule": "project-import",
    "reason": "project import `core.general.action_registry` has unresolved symbol(s): SUPPORT_AI_EXCLUDED_VALUES"
-  },
-  {
-   "src": "tests/test_server_analytics.py:440:8",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_server_analytics.py:441:8",

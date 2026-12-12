@@ -2569,20 +2569,38 @@ impl TransientErrorTests {
         __errs
     }
     pub fn test_api_unavailable_code_is_transient(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((_is_transient_error(_ApiUnavailableError::new("db pool")))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_gateway_html_error(&mut self) {
         let mut exc = _HtmlError::new("<html><title>cloudflare</title> 400 Bad Request</html>", ());
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((_is_gateway_html_error(exc))),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool((_is_transient_error(exc))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_gateway_html_in_details(&mut self) {
         let mut exc = _HtmlError::new("JSON could not be generated", "<html>error</html>");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool((_is_gateway_html_error(exc))),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_plain_error_is_not_gateway_html(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((_is_gateway_html_error(ValueError("nope")))),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_transient_by_class_name(&mut self) {
@@ -2595,19 +2613,39 @@ impl TransientErrorTests {
             ));
             vec![__t.0.clone(), __t.1.clone(), __t.2.clone(), __t.3.clone()].into_iter()
         } {
-            todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+            __xlate_assert_true(
+                __XlatePyVal::Bool((_is_transient_error(_named_exception(name, "boom")))),
+                self.__base.long_message,
+                Some(format!("{}", name)),
+            );
         }
     }
     pub fn test_transient_by_message_fallback(&mut self) {
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (_is_transient_error(Exception("stream error: connection reset by peer"))),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                (_is_transient_error(Exception("RemoteProtocolError: Server disconnected"))),
+            ),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_permanent_error_is_not_transient(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((_is_transient_error(ValueError("invalid input")))),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __XlatePyVal::Bool((_is_transient_error(KeyError("user_id")))),
+            self.__base.long_message,
+            None,
         );
     }
 }
@@ -2651,8 +2689,17 @@ impl ParseTsTests {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((dt.hour) as i128),
+                __XlatePyVal::Int((dt.minute) as i128),
+            ]),
+            __XlatePyVal::Tuple(vec![
+                __XlatePyVal::Int((3) as i128),
+                __XlatePyVal::Int((4) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
         let mut naive = _parse_ts("2026-01-02T03:04:05");
         todo!(
@@ -3460,22 +3507,60 @@ impl AltitudeModelTests {
         self.now = __XlateDatetime::new(2026, 1, 15, 12, 0, 0, 0, Some(__XlateTimezone::utc()));
     }
     pub fn test_single_detection_gives_full_boost(&mut self) {
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "MESSAGE")], self.now))),
+            __XlatePyVal::Float((90.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "VOICE")], self.now))),
+            __XlatePyVal::Float((120.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(vec![_record(self.now, "PRESENCE")], self.now))),
+            __XlatePyVal::Float((30.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_signal_weights_order(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((altitude_boost("VOICE"))),
+            __XlatePyVal::Float((altitude_boost("MESSAGE"))),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((altitude_boost("MESSAGE"))),
+            __XlatePyVal::Float((altitude_boost("PRESENCE"))),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((altitude_boost("COMMAND"))),
+            __XlatePyVal::Float((crate::core::game::seizon::cog::ALTITUDE_DEFAULT_BOOST)),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((altitude_boost(()))),
+            __XlatePyVal::Float((crate::core::game::seizon::cog::ALTITUDE_DEFAULT_BOOST)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_decays_with_half_life(&mut self) {
@@ -3492,7 +3577,15 @@ impl AltitudeModelTests {
                 ))),
             "VOICE",
         )];
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(rec, self.now))),
+            __XlatePyVal::Float((60.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
         let mut rec2 = vec![_record(
             ((self.now)
                 - (__XlateTimedelta::from_parts_f64(
@@ -3506,20 +3599,37 @@ impl AltitudeModelTests {
                 ))),
             "VOICE",
         )];
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(rec2, self.now))),
+            __XlatePyVal::Float((30.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_long_inactivity_approaches_zero(&mut self) {
         let mut rec = vec![_record(
             ((self.now) - (__XlateTimedelta::from_parts(13, 0, 0, 0, 0, 0, 0))),
             "MESSAGE",
         )];
-        todo!("UNIMPLEMENTED: assertLess: argument type cannot be proven for assertion comparison");
+        __xlate_assert_cmp(
+            __XlatePyVal::Float((compute_altitude(rec, self.now))),
+            __XlatePyVal::Float((1.0)),
+            "less",
+            self.__base.long_message,
+            None,
+        );
         let mut old = vec![_record(
             ((self.now) - (__XlateTimedelta::from_parts(30, 0, 0, 0, 0, 0, 0))),
             "MESSAGE",
         )];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((compute_altitude(old, self.now))),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_future_records_ignored(&mut self) {
@@ -3527,44 +3637,108 @@ impl AltitudeModelTests {
             ((self.now) + (__XlateTimedelta::from_parts(0, 0, 0, 0, 0, 1, 0))),
             "MESSAGE",
         )];
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Float((compute_altitude(rec, self.now))),
+            __XlatePyVal::Float((0.0)),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_accumulates_multiple_events(&mut self) {
         let mut recs = vec![_record(self.now, "MESSAGE"), _record(self.now, "VOICE")];
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            __XlatePyVal::Float((compute_altitude(recs, self.now))),
+            __XlatePyVal::Float((210.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_band_labels(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(5000)).0).to_string()),
+            __XlatePyVal::Str(("成層圏").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(1500)).0).to_string()),
+            __XlatePyVal::Str(("巡航高度").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(400)).0).to_string()),
+            __XlatePyVal::Str(("低空飛行").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(100)).0).to_string()),
+            __XlatePyVal::Str(("降下中").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(10)).0).to_string()),
+            __XlatePyVal::Str(("墜落寸前").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(0.5)).0).to_string()),
+            __XlatePyVal::Str(("墜落").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Str(((altitude_band(0)).0).to_string()),
+            __XlatePyVal::Str(("墜落").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_hours_until_crash(&mut self) {
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(hours_until_crash(0.5)) {
+                Some(__pyv_3) => __XlatePyVal::Float(*(__pyv_3)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         let mut hl = crate::core::game::seizon::cog::ALTITUDE_HALF_LIFE_HOURS;
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertAlmostEqual: argument type cannot be proven for assertion comparison");
+        __xlate_assert_almost_eq(
+            match &(hours_until_crash(1024.0)) {
+                Some(__pyv_5) => __XlatePyVal::Float(*(__pyv_5)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Float((hl * 10.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_almost_eq(
+            match &(hours_until_crash(1.0)) {
+                Some(__pyv_7) => __XlatePyVal::Float(*(__pyv_7)),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Float((0.0)),
+            None,
+            None,
+            false,
+            self.__base.long_message,
+            None,
+        );
     }
 }
 

@@ -2,16 +2,10 @@
  "source": "core/support/earthquake/badge.py",
  "from": "python",
  "to": "rust",
- "total": 108,
- "full": 99,
- "partial": 1,
+ "total": 103,
+ "full": 97,
+ "partial": 3,
  "unsupported": [
-  {
-   "src": "core/support/earthquake/badge.py:13:0",
-   "node": "Import",
-   "rule": "py-import-external",
-   "reason": "import `PIL` has no Rust mapping"
-  },
   {
    "src": "core/support/earthquake/badge.py:15:0",
    "node": "Import",
@@ -28,31 +22,7 @@
    "src": "core/support/earthquake/badge.py:34:0",
    "node": "Function",
    "rule": "py-fn-def",
-   "reason": "function `_centered` has unannotated parameter(s): draw, font, fill"
-  },
-  {
-   "src": "core/support/earthquake/badge.py:50:12",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `new` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/badge.py:51:11",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `Draw` has no rule"
-  },
-  {
-   "src": "core/support/earthquake/badge.py:58:4",
-   "node": "Call",
-   "rule": null,
-   "reason": "keyword arguments are not supported"
-  },
-  {
-   "src": "core/support/earthquake/badge.py:58:4",
-   "node": "MethodCall",
-   "rule": null,
-   "reason": "method `save` has no rule"
+   "reason": "function `_centered` has unannotated parameter(s): font, fill"
   }
  ],
  "partial_notes": [
@@ -61,6 +31,18 @@
    "node": "Import",
    "rule": "py-import-stdlib",
    "reason": "Python `io` mapped to Rust std/crate equivalent"
+  },
+  {
+   "src": "core/support/earthquake/badge.py:13:0",
+   "node": "Import",
+   "rule": "py-pil",
+   "reason": "PIL subset mapped to __XlateImage (proven pixel-identical operations only; font/text, ellipse/polygon, resampling, decoding unsupported)"
+  },
+  {
+   "src": "core/support/earthquake/badge.py:58:4",
+   "node": "Call",
+   "rule": "py-pil",
+   "reason": "PNG pixels exact; byte stream differs from Pillow encoder (stored deflate)"
   }
  ],
  "llm_filled": 0,

@@ -4728,9 +4728,27 @@ impl HelperTest {
     }
     pub async fn test_defer_if_not_done(&mut self) {
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __XlatePyVal::Bool(
+                ((defer_if_not_done(
+                    interaction,
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ))
+                .await),
+            ),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_false(
+            __XlatePyVal::Bool(
+                ((defer_if_not_done(
+                    interaction,
+                    serde_json::Value::Object(vec![].into_iter().collect()),
+                ))
+                .await),
+            ),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -4853,21 +4871,29 @@ impl GamePanelViewOnErrorTest {
         }
         __errs
     }
-    // UNIMPLEMENTED: return type of `make_view` cannot be determined uniquely from its return statements (tests/test_auto_defer.py:247:4)
+    pub fn make_view(&mut self) -> GamePanelView {
+        use crate::core::game::hub::game_v2::GamePanelView;
+        GamePanelView::new(
+            "t".to_string(),
+            "body".to_string(),
+            serde_json::to_value(&(600)).unwrap(),
+            { None },
+        )
+    }
     pub async fn test_interaction_responded_is_never_shown(&mut self) {
         let mut view = self.make_view();
         for done in {
             let __t = ((true, false));
             vec![__t.0.clone(), __t.1.clone()].into_iter()
         } {
-            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (error, interaction) escape into enclosing scope (tests/test_auto_defer.py:255:12)
+            // UNIMPLEMENTED: variable(s) assigned inside `with self.subTest` (interaction, error) escape into enclosing scope (tests/test_auto_defer.py:255:12)
         }
     }
     pub async fn test_normal_error_is_shown_via_followup_when_done(&mut self) {
         let mut view = self.make_view();
         let mut interaction = todo!("UNIMPLEMENTED: default argument requires non-literal expression or unsupported parameter signature");
         interaction.get_attr("response").done = true;
-        (view.on_error(interaction, RuntimeError("boom"))).await;
+        (view.on_error(interaction, RuntimeError("boom"), ())).await;
         __xlate_assert_eq(
             __XlatePyVal::Int(((interaction.get_attr("followup").sent).len() as i64) as i128),
             __XlatePyVal::Int((1) as i128),

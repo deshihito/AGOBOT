@@ -331,160 +331,6 @@ impl __XlateLogger {
         self.emit(40, msg);
     }
 }
-#[derive(Clone, Debug, Default)]
-struct __XlateStringIO {
-    buf: Vec<char>,
-    pos: usize,
-}
-impl __XlateStringIO {
-    fn new(init: impl AsRef<str>) -> Self {
-        Self {
-            buf: init.as_ref().chars().collect(),
-            pos: 0,
-        }
-    }
-    fn write(&mut self, s: impl AsRef<str>) -> i64 {
-        let chars: Vec<char> = s.as_ref().chars().collect();
-        if chars.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, '\0');
-        }
-        for ch in &chars {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = *ch;
-            } else {
-                self.buf.push(*ch);
-            }
-            self.pos += 1;
-        }
-        chars.len() as i64
-    }
-    fn getvalue(&self) -> String {
-        self.buf.iter().collect()
-    }
-    fn read(&mut self) -> String {
-        if self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let out: String = self.buf[self.pos..].iter().collect();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> String {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return String::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out: String = self.buf[self.pos..end].iter().collect();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
-#[derive(Clone, Debug, Default)]
-struct __XlateBytesIO {
-    buf: Vec<u8>,
-    pos: usize,
-}
-impl __XlateBytesIO {
-    fn new(init: Vec<u8>) -> Self {
-        Self { buf: init, pos: 0 }
-    }
-    fn write(&mut self, b: &[u8]) -> i64 {
-        if b.is_empty() {
-            return 0;
-        }
-        if self.pos > self.buf.len() {
-            self.buf.resize(self.pos, 0u8);
-        }
-        for &byte in b {
-            if self.pos < self.buf.len() {
-                self.buf[self.pos] = byte;
-            } else {
-                self.buf.push(byte);
-            }
-            self.pos += 1;
-        }
-        b.len() as i64
-    }
-    fn getvalue(&self) -> Vec<u8> {
-        self.buf.clone()
-    }
-    fn read(&mut self) -> Vec<u8> {
-        if self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let out = self.buf[self.pos..].to_vec();
-        self.pos = self.buf.len();
-        out
-    }
-    fn read_n(&mut self, n: i64) -> Vec<u8> {
-        if n < 0 {
-            return self.read();
-        }
-        if n == 0 || self.pos >= self.buf.len() {
-            return Vec::new();
-        }
-        let end = self.pos.saturating_add(n as usize).min(self.buf.len());
-        let out = self.buf[self.pos..end].to_vec();
-        self.pos = end;
-        out
-    }
-    fn seek(&mut self, pos: i64) -> i64 {
-        if pos < 0 {
-            __xlate_raise("ValueError", "negative seek position".to_string());
-        }
-        self.pos = pos as usize;
-        self.pos as i64
-    }
-    fn tell(&self) -> i64 {
-        self.pos as i64
-    }
-    fn truncate(&mut self, size: Option<i64>) -> i64 {
-        let target = match size {
-            Some(sz) => {
-                if sz < 0 {
-                    __xlate_raise("ValueError", "negative size value".to_string());
-                }
-                sz as usize
-            }
-            None => self.pos,
-        };
-        if target < self.buf.len() {
-            self.buf.truncate(target);
-        }
-        target as i64
-    }
-}
 
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
@@ -2205,7 +2051,7 @@ fn __xlate_assert_count_eq(
 
 // import pathlib (mapped)
 
-// UNIMPLEMENTED: import `PIL` has no Rust mapping (tests/test_blackjack_image.py:18:0)
+// PIL import (subset mapped)
 
 // project import `core.game.gambling` resolved via crate::
 
@@ -2642,7 +2488,7 @@ impl RenderTest {
             self.__base.long_message,
             None,
         );
-        let mut img = Image.open(__XlateBytesIO::new(png));
+        let mut img = todo!("UNIMPLEMENTED: PIL Image.open is unsupported (image decoding (PNG/JPEG/GIF) is not proven pixel-identical)");
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2912,7 +2758,7 @@ impl BlackjackViewBoardTest {
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
-        let mut embed = view._build_embed(());
+        let mut embed = view._build_embed({ None });
         todo!(
             "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
         );
@@ -2923,10 +2769,17 @@ impl BlackjackViewBoardTest {
             serde_json::Value::Null,
         ));
         let mut state = view._board_state();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(state["dealer"])),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((5) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(&(state["dealer_hidden"])),
+            self.__base.long_message,
+            None,
+        );
     }
     pub fn test_final_board_after_stand(&mut self) {
         let mut r#final = serde_json::Value::Object(
@@ -2967,11 +2820,20 @@ impl BlackjackViewBoardTest {
         );
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(state["dealer"])),
+            __XlatePyVal::List(vec![
+                __XlatePyVal::Int((5) as i128),
+                __XlatePyVal::Int((9) as i128),
+                __XlatePyVal::Int((6) as i128),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertFalse: argument type cannot be proven for assertion comparison"
+        __xlate_assert_false(
+            __xlate_py_from_json(&(state["dealer_hidden"])),
+            self.__base.long_message,
+            None,
         );
         todo!("UNIMPLEMENTED: assertIsNotNone: argument type cannot be proven for assertion comparison");
     }
@@ -3009,12 +2871,22 @@ impl BlackjackViewBoardTest {
         );
         let mut view = self._view(_FakeCog::new(serde_json::Value::Null, r#final));
         let mut state = view._board_state();
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(state["dealer"])),
+            __XlatePyVal::List(vec![__XlatePyVal::Int((8) as i128)]),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(&(state["dealer_hidden"])),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_eq(
+            __xlate_py_from_json(&(state["outcome"])),
+            __XlatePyVal::Str(("bust").to_string()),
+            self.__base.long_message,
+            None,
         );
     }
     pub fn test_no_board_without_session_or_final(&mut self) {
@@ -3025,7 +2897,7 @@ impl BlackjackViewBoardTest {
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
-        let mut embed = view._build_embed(());
+        let mut embed = view._build_embed({ None });
         todo!(
             "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
         );
@@ -3048,10 +2920,10 @@ impl BlackjackViewBoardTest {
             let __try_res_4 = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
                 || -> Option<()> {
                     todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
-                    let mut embed = view._build_embed(());
+                    let mut embed = view._build_embed({ None });
                     todo!("UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison");
                     let mut field_names =
-                        embed.fields.into_iter().map(|f| f.name).collect::<Vec<_>>();
+                        embed.fields.iter().map(|f| (*f).name).collect::<Vec<_>>();
                     todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                     todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
                     None

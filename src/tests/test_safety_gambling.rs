@@ -3254,20 +3254,55 @@ impl CancelDuelStoreTest {
         );
         store.create_duel("1".to_string(), 500);
         let mut result = store.cancel_duel("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("state")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("waiting").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("refunds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refunds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![__XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("user_id").to_string()),
+                    __XlatePyVal::Str(("1").to_string()),
+                ),
+                (
+                    __XlatePyVal::Str(("amount").to_string()),
+                    __XlatePyVal::Int((500) as i128),
+                ),
+            ])]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
+        {
+            let __v = match &(store.duel_of("1".to_string())) {
+                Some(__pyv_4) => __xlate_py_from_json((__pyv_4)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
         __td_2.exit();
     }
     pub fn test_playing_cancel_by_creator_forfeits_creator(&mut self) {
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
             std::path::PathBuf::from(tmp).join("gambling.json"),
             _CardRng::new(
@@ -3287,32 +3322,98 @@ impl CancelDuelStoreTest {
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut result = store.cancel_duel("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("state")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "state")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("playing").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("refunds")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "refunds")))
+                    .clone()),
+            ),
+            __XlatePyVal::List(vec![]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("forfeited_by")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "forfeited_by")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("result")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
+                    .clone())
+                .get("winner")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("2").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("result")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
+                    .clone())
+                .get("bet")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "bet")))
+                .clone()),
+            ),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        __td_3.exit();
+        {
+            let __v = match &(store.duel_of("1".to_string())) {
+                Some(__pyv_7) => __xlate_py_from_json((__pyv_7)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        {
+            let __v = match &(store.duel_of("2".to_string())) {
+                Some(__pyv_9) => __xlate_py_from_json((__pyv_9)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __td_5.exit();
     }
     pub fn test_playing_cancel_by_challenger_forfeits_challenger(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
             std::path::PathBuf::from(tmp).join("gambling.json"),
             _CardRng::new(
@@ -3332,13 +3433,32 @@ impl CancelDuelStoreTest {
         store.create_duel("1".to_string(), 500);
         store.join_duel("1".to_string(), "2".to_string());
         let mut result = store.cancel_duel("2".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("forfeited_by")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "forfeited_by")))
+                    .clone()),
+            ),
+            __XlatePyVal::Str(("2").to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &(((result)
+                    .get("result")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "result")))
+                    .clone())
+                .get("winner")
+                .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "winner")))
+                .clone()),
+            ),
+            __XlatePyVal::Str(("1").to_string()),
+            self.__base.long_message,
+            None,
         );
-        __td_4.exit();
+        __td_10.exit();
     }
 }
 
@@ -3396,13 +3516,18 @@ impl CancelDuelCogTest {
         __errs
     }
     pub fn test_waiting_cancel_refunds_creator(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_11.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, false));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("返金").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3415,18 +3540,23 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_5.exit();
+        __td_11.exit();
     }
     pub fn test_playing_cancel_pays_pot_to_opponent(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_12.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut _store) = _playing_duel(tmp, wallet);
         let mut message = __xlate_block_on(cog.cancel_duel_for(2, false));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("敗北").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3451,19 +3581,29 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_6.exit();
+        __td_12.exit();
     }
     pub fn test_playing_timeout_forfeits_timeout_user(&mut self) {
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
         ]));
         let (mut cog, mut _store) = _playing_duel(tmp, wallet);
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, true));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("タイムアウト").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("敗北").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3488,11 +3628,11 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_7.exit();
+        __td_13.exit();
     }
     pub fn test_waiting_timeout_refunds_creator(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut _store) = _cog(tmp, wallet, (), vec![]);
         __xlate_block_on(cog.execute_duel_create(1, 500));
@@ -3509,11 +3649,11 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_8.exit();
+        __td_14.exit();
     }
     pub fn test_second_panel_cancel_after_settlement_is_noop(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
@@ -3522,15 +3662,20 @@ impl CancelDuelCogTest {
         __xlate_block_on(cog.cancel_duel_for(2, false));
         let mut balances = wallet.balances.clone();
         let mut message = __xlate_block_on(cog.cancel_duel_for(1, true));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("参加中の対決がありません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Dict(
                 (wallet.balances)
                     .iter()
-                    .map(|(__pyk_12, __pyv_13)| {
+                    .map(|(__pyk_18, __pyv_19)| {
                         (
-                            __XlatePyVal::Str((__pyk_12).to_string()),
-                            __XlatePyVal::Int((*(__pyv_13)) as i128),
+                            __XlatePyVal::Str((__pyk_18).to_string()),
+                            __XlatePyVal::Int((*(__pyv_19)) as i128),
                         )
                     })
                     .collect(),
@@ -3538,10 +3683,10 @@ impl CancelDuelCogTest {
             __XlatePyVal::Dict(
                 (balances)
                     .iter()
-                    .map(|(__pyk_16, __pyv_17)| {
+                    .map(|(__pyk_22, __pyv_23)| {
                         (
-                            __XlatePyVal::Str((__pyk_16).to_string()),
-                            __XlatePyVal::Int((*(__pyv_17)) as i128),
+                            __XlatePyVal::Str((__pyk_22).to_string()),
+                            __XlatePyVal::Int((*(__pyv_23)) as i128),
                         )
                     })
                     .collect(),
@@ -3549,11 +3694,11 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_9.exit();
+        __td_15.exit();
     }
     pub fn test_manual_cancel_blocked_in_prison_but_timeout_settles(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let mut wallet = _FakeWallet::new(HashMap::from([
             ("1".to_string(), 10000),
             ("2".to_string(), 10000),
@@ -3561,7 +3706,12 @@ impl CancelDuelCogTest {
         let (mut cog, mut store) = _playing_duel(tmp, wallet);
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_safety_gambling.py:239:12)
         let mut message = __xlate_block_on(cog.cancel_duel_for(2, true));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("敗北").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3586,7 +3736,7 @@ impl CancelDuelCogTest {
             self.__base.long_message,
             None,
         );
-        __td_18.exit();
+        __td_24.exit();
     }
 }
 
@@ -3628,8 +3778,8 @@ impl SlotPenaltyClampTest {
         __errs
     }
     pub fn test_penalty_clamped_to_balance(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_25 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_25.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 14000)]));
         let mut rng = _ScriptedRandom::new(vec![vec![6, 6, 1, 2, 3, 4, 5]]);
         let (mut cog, mut _store) = _cog(tmp, wallet, rng, ());
@@ -3659,12 +3809,17 @@ impl SlotPenaltyClampTest {
             self.__base.long_message,
             None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        __td_19.exit();
+        __xlate_assert_in(
+            __XlatePyVal::Str(("-4,000").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __td_25.exit();
     }
     pub fn test_penalty_with_zero_balance_takes_nothing(&mut self) {
-        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_20.name();
+        let __td_26 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_26.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut rng = _ScriptedRandom::new(vec![vec![6, 6, 1, 2, 3, 4, 5]]);
         let (mut cog, mut _store) = _cog(tmp, wallet, rng, ());
@@ -3694,7 +3849,7 @@ impl SlotPenaltyClampTest {
             self.__base.long_message,
             None,
         );
-        __td_20.exit();
+        __td_26.exit();
     }
 }
 
@@ -3790,15 +3945,23 @@ impl StartRefundCheckTest {
         }
     }
     pub fn test_refund_success_restores_balance_and_shows_original_error(&mut self) {
-        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_21.name();
+        let __td_27 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_27.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let (mut cog, mut store) = _cog(tmp, wallet, (), ());
         store.start_double = _raise_item_error;
         let mut message = __xlate_block_on(cog.execute_double_start(1, 1000));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertNotIn: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("開始できません").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_not_in(
+            __XlatePyVal::Str(("運営に連絡").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3812,10 +3975,20 @@ impl StartRefundCheckTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertIsNone: argument type cannot be proven for assertion comparison"
-        );
-        __td_21.exit();
+        {
+            let __v = match &(store.session("1".to_string())) {
+                Some(__pyv_29) => __xlate_py_from_json((__pyv_29)),
+                None => __XlatePyVal::Null,
+            };
+            if !matches!(__v, __XlatePyVal::Null) {
+                __xlate_assert_fail(
+                    self.__base.long_message,
+                    format!("{} is not None", __xlate_py_repr(&__v)),
+                    None,
+                );
+            }
+        };
+        __td_27.exit();
     }
 }
 
@@ -3854,8 +4027,8 @@ impl RefundOrphanedFlushOrderTest {
         __errs
     }
     pub fn test_store_flushed_before_refund_credit(&mut self) {
-        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_22.name();
+        let __td_30 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_30.name();
         let mut path = std::path::PathBuf::from(tmp).join("gambling.json");
         let mut state = serde_json::Value::Object(
             vec![
@@ -3933,7 +4106,7 @@ impl RefundOrphanedFlushOrderTest {
             self.__base.long_message,
             None,
         );
-        __td_22.exit();
+        __td_30.exit();
     }
 }
 

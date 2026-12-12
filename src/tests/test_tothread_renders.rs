@@ -3323,10 +3323,26 @@ impl GardenLoadAsyncTest {
         );
         // UNIMPLEMENTED: `with` context manager is unsupported (tests/test_tothread_renders.py:64:12)
         recorder.assert_called_once_off_main(self);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            match &(view._png) {
+                Some(__pyv_2) => __XlatePyVal::Bytes((__pyv_2).clone()),
+                None => __XlatePyVal::Null,
+            },
+            __XlatePyVal::Bytes(
+                (vec![
+                    103u8, 97u8, 114u8, 100u8, 101u8, 110u8, 45u8, 112u8, 110u8, 103u8,
+                ])
+                .clone(),
+            ),
+            self.__base.long_message,
+            None,
         );
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("pots").to_string()),
+            __xlate_py_from_json(&(view.snapshot)),
+            self.__base.long_message,
+            None,
+        );
         __td_0.exit();
     }
 }

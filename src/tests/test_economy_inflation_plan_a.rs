@@ -3181,88 +3181,220 @@ impl PayHouseTest {
         let tmp = __td_0.name();
         let mut store = _economy(tmp, 300, 500);
         let mut result = store.pay_house(400);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Dict(
+                (result)
+                    .iter()
+                    .map(|(__pyk_3, __pyv_4)| {
+                        (
+                            __XlatePyVal::Str((__pyk_3).to_string()),
+                            __XlatePyVal::Int((*(__pyv_4)) as i128),
+                        )
+                    })
+                    .collect(),
+            ),
+            __XlatePyVal::Dict(vec![
+                (
+                    __XlatePyVal::Str(("paid").to_string()),
+                    __XlatePyVal::Int((400) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("pool").to_string()),
+                    __XlatePyVal::Int((300) as i128),
+                ),
+                (
+                    __XlatePyVal::Str(("treasury").to_string()),
+                    __XlatePyVal::Int((100) as i128),
+                ),
+            ]),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((400) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((400) as i128),
+            self.__base.long_message,
+            None,
         );
         __td_0.exit();
     }
     pub fn test_caps_at_bankroll_and_never_negative(&mut self) {
-        let __td_1 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_1.name();
+        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_5.name();
         let mut store = _economy(tmp, 100, 50);
         let mut result = store.pay_house(10000);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (result
+                    .get("paid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store
+                    .pay_house(1)
+                    .get("paid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((150) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_1.exit();
+        __td_5.exit();
     }
     pub fn test_zero_and_negative_amounts_are_noops(&mut self) {
-        let __td_2 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_2.name();
+        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_6.name();
         let mut store = _economy(tmp, 100, 100);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store
+                    .pay_house(0)
+                    .get("paid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int(
+                (store
+                    .pay_house(-5)
+                    .get("paid")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("{:?}", "paid")))
+                    .clone()) as i128,
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_2.exit();
+        __td_6.exit();
     }
     pub fn test_refund_house_restores_breakdown(&mut self) {
-        let __td_3 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_3.name();
+        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_7.name();
         let mut store = _economy(tmp, 300, 500);
         let mut breakdown = store.pay_house(400);
         store.refund_house(breakdown);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((300) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.treasury_balance()) as i128),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         store.refund_house(HashMap::from([
             ("pool".to_string(), 10),
             ("treasury".to_string(), 0),
             ("paid".to_string(), 10),
         ]));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((store.pool_balance()) as i128),
+            __XlatePyVal::Int((310) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_3.exit();
+        __td_7.exit();
     }
     pub fn test_old_json_without_counter_loads_zero(&mut self) {
-        let __td_4 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_4.name();
+        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_8.name();
         let mut path = std::path::PathBuf::from(tmp).join("economy.json");
         std::fs::write(
             &path,
@@ -3286,8 +3418,18 @@ impl PayHouseTest {
             60.0,
             { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((store.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
         store.pay_house(5);
         store.flush();
@@ -3297,10 +3439,20 @@ impl PayHouseTest {
             60.0,
             { None },
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((reloaded.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((5) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_4.exit();
+        __td_8.exit();
     }
 }
 
@@ -3388,30 +3540,63 @@ impl JackpotCapTest {
         todo!("UNIMPLEMENTED: method `_store` has unannotated parameter `rng`")
     }
     pub fn test_jackpot_capped_at_absolute_limit(&mut self) {
-        let __td_5 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_5.name();
+        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_9.name();
         let mut store = self._store(tmp, _JackpotRng::new(0.1));
         let mut result = store._roll(__pypow_i64(10 as i64, 9 as u32), false, false);
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_true(
+            __xlate_py_from_json(
+                &((result)
+                    .get("jackpot")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "jackpot")))
+                    .clone()),
+            ),
+            self.__base.long_message,
+            None,
         );
-        __td_5.exit();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("extra")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "extra")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((crate::core::game::mining::JACKPOT_CAP_COINS) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_9.exit();
     }
     pub fn test_direct_multiplier_applies_before_cap(&mut self) {
-        let __td_6 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_6.name();
+        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_10.name();
         let mut store = self._store(tmp, _JackpotRng::new(0.1));
         let mut result = store._roll(100000, false, true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("extra")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "extra")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((crate::core::game::mining::JACKPOT_CAP_COINS) as i128),
+            self.__base.long_message,
+            None,
         );
         let mut store2 = self._store(tmp, _JackpotRng::new(0.1));
         let mut result2 = store2._roll(10000, false, true);
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result2)
+                    .get("extra")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "extra")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1500) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_6.exit();
+        __td_10.exit();
     }
 }
 
@@ -3456,8 +3641,8 @@ impl DoubleMultiplierTest {
             self.__base.long_message,
             None,
         );
-        let __td_7 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_7.name();
+        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_11.name();
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
         let mut store = crate::core::game::gambling::gambling::GamblingStore::new(
             std::path::PathBuf::from(tmp).join("gambling.json"),
@@ -3468,10 +3653,18 @@ impl DoubleMultiplierTest {
         store.start_double("1".to_string(), 1000);
         store.double_go("1".to_string());
         let mut result = store.double_cashout("1".to_string());
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((result)
+                    .get("payout")
+                    .unwrap_or_else(|| __xlate_raise("KeyError", format!("'{}'", "payout")))
+                    .clone()),
+            ),
+            __XlatePyVal::Int((1600) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_7.exit();
+        __td_11.exit();
     }
 }
 
@@ -3538,15 +3731,25 @@ impl BankrollPayoutTest {
         __errs
     }
     pub fn test_dice_hit_with_empty_bankroll_returns_stake_only(&mut self) {
-        let __td_8 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_8.name();
+        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_12.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut economy = _economy(tmp, 0, 0);
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());
         let mut message = __xlate_block_on(cog.execute_dice(1, 100, 7, 100));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("当たり").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("100 AGO 獲得").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3559,14 +3762,24 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((economy.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_8.exit();
+        __td_12.exit();
     }
     pub fn test_dice_hit_funded_draws_profit_from_bankroll(&mut self) {
-        let __td_9 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_9.name();
+        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_13.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut economy = _economy(tmp, 20000, 0);
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
@@ -3584,24 +3797,42 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((20000 - 9900) as i128),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((economy.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((9900) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_9.exit();
+        __td_13.exit();
     }
     pub fn test_blackjack_win_with_empty_bankroll_returns_stake_only(&mut self) {
-        let __td_10 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_10.name();
+        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_14.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut economy = _economy(tmp, 0, 0);
         let mut rng = _ScriptedRandom::new((), (), vec![10, 9, 10, 6, 10], ());
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());
         __xlate_block_on(cog.execute_blackjack_start(1, 1000));
         let mut message = __xlate_block_on(cog.execute_blackjack_stand(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("勝ち").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3614,11 +3845,11 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        __td_10.exit();
+        __td_14.exit();
     }
     pub fn test_double_cashout_with_empty_bankroll_returns_stake_only(&mut self) {
-        let __td_11 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_11.name();
+        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_15.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 10000)]));
         let mut economy = _economy(tmp, 0, 0);
         let mut rng = _ScriptedRandom::new(vec![0.5], (), (), ());
@@ -3645,9 +3876,24 @@ impl BankrollPayoutTest {
             None,
         );
         let mut message = __xlate_block_on(cog.execute_double_cashout(1));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1,000 AGO 獲得").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("1,600 AGO").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
+        __xlate_assert_in(
+            __XlatePyVal::Str(("減額").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int(
                 (wallet
@@ -3660,11 +3906,11 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        __td_11.exit();
+        __td_15.exit();
     }
     pub fn test_slot_win_with_empty_bankroll_credits_stake_portion_only(&mut self) {
-        let __td_12 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_12.name();
+        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_16.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 100000)]));
         let mut economy = _economy(tmp, 0, 0);
         let mut rng = _ScriptedRandom::new((), vec![vec![1, 1, 2, 3, 4, 5, 9]], (), ());
@@ -3683,11 +3929,11 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        __td_12.exit();
+        __td_16.exit();
     }
     pub fn test_credit_failure_refunds_bankroll(&mut self) {
-        let __td_13 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_13.name();
+        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_17.name();
         let mut wallet = _CreditFailWallet::new(serde_json::Value::Object(
             vec![(("1").to_string(), serde_json::to_value(&(10000)).unwrap())]
                 .into_iter()
@@ -3697,14 +3943,32 @@ impl BankrollPayoutTest {
         let mut rng = _ScriptedRandom::new((), (), (), vec![7]);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, rng, ());
         let mut message = __xlate_block_on(cog.execute_dice(1, 100, 7, 100));
-        todo!("UNIMPLEMENTED: assertIn: argument type cannot be proven for assertion comparison");
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_in(
+            __XlatePyVal::Str(("失敗").to_string()),
+            __XlatePyVal::Str((message).to_string()),
+            self.__base.long_message,
+            None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((20000) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_13.exit();
+        __xlate_assert_eq(
+            __xlate_py_from_json(
+                &((economy.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
+        );
+        __td_17.exit();
     }
     pub fn test_devil_reward_is_funded_and_capped_by_bankroll(&mut self) {
         #[derive(Clone, Debug)]
@@ -3726,15 +3990,18 @@ impl BankrollPayoutTest {
                 0.1
             }
         }
-        let __td_14 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_14.name();
+        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_18.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 0)]));
         let mut economy = _economy(tmp, 500, 0);
         let (mut cog, mut _store) = _cog(tmp, wallet, economy, (), _ItemStore());
         cog._rng = _StubRng();
         let mut paid = __xlate_block_on(cog._try_devil_reward("1".to_string(), 1000));
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((paid) as i128),
+            __XlatePyVal::Int((500) as i128),
+            self.__base.long_message,
+            None,
         );
         __xlate_assert_eq(
             __XlatePyVal::Int(
@@ -3748,10 +4015,13 @@ impl BankrollPayoutTest {
             self.__base.long_message,
             None,
         );
-        todo!(
-            "UNIMPLEMENTED: assertEqual: argument type cannot be proven for assertion comparison"
+        __xlate_assert_eq(
+            __XlatePyVal::Int((economy.pool_balance()) as i128),
+            __XlatePyVal::Int((0) as i128),
+            self.__base.long_message,
+            None,
         );
-        __td_14.exit();
+        __td_18.exit();
     }
 }
 
@@ -3793,8 +4063,8 @@ impl ConservationTest {
         __errs
     }
     pub fn test_total_supply_is_conserved_across_games(&mut self) {
-        let __td_15 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_15.name();
+        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_19.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 5000000)]));
         let mut economy = _economy(tmp, 2000000, 500000);
         let (mut cog, mut store) = _cog(
@@ -3835,14 +4105,25 @@ impl ConservationTest {
                 Some(format!("{}", format!("round {} kind {}", i, kind))),
             );
         }
-        todo!(
-            "UNIMPLEMENTED: assertGreater: argument type cannot be proven for assertion comparison"
+        __xlate_assert_cmp(
+            __xlate_py_from_json(
+                &((economy.snapshot())
+                    .get("total_house_paid")
+                    .unwrap_or_else(|| {
+                        __xlate_raise("KeyError", format!("'{}'", "total_house_paid"))
+                    })
+                    .clone()),
+            ),
+            __XlatePyVal::Int((0) as i128),
+            "greater",
+            self.__base.long_message,
+            None,
         );
-        __td_15.exit();
+        __td_19.exit();
     }
     pub fn test_slot_session_conserves_total(&mut self) {
-        let __td_16 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_16.name();
+        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_20.name();
         let mut wallet = _FakeWallet::new(HashMap::from([("1".to_string(), 1000000)]));
         let mut economy = _economy(tmp, 300000, 100000);
         let mut miss = vec![1, 2, 3, 4, 5, 8, 9];
@@ -3866,14 +4147,18 @@ impl ConservationTest {
         let mut total0 = _total(wallet, economy);
         __xlate_block_on(cog.execute_slot_start(1, 10));
         let (mut _message, mut info) = __xlate_block_on(cog.execute_slot_spin_bulk(1, 10));
-        todo!("UNIMPLEMENTED: assertTrue: argument type cannot be proven for assertion comparison");
+        __xlate_assert_true(
+            __xlate_py_from_json(&(info["finished"])),
+            self.__base.long_message,
+            None,
+        );
         __xlate_assert_eq(
             __XlatePyVal::Int((_total(wallet, economy)) as i128),
             __XlatePyVal::Int((total0) as i128),
             self.__base.long_message,
             None,
         );
-        __td_16.exit();
+        __td_20.exit();
     }
 }
 
@@ -4162,8 +4447,8 @@ impl EconomyResetTest {
         __errs
     }
     pub fn test_dry_run_writes_nothing(&mut self) {
-        let __td_17 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_17.name();
+        let __td_21 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_21.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         let mut before_pool = std::fs::read(&data_dir.join("economy_pool.json")).unwrap();
@@ -4202,11 +4487,11 @@ impl EconomyResetTest {
             self.__base.long_message,
             None,
         );
-        __td_17.exit();
+        __td_21.exit();
     }
     pub fn test_apply_resets_everything_and_backs_up(&mut self) {
-        let __td_18 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_18.name();
+        let __td_22 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_22.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         let mut result = crate::tools::economy_reset::apply_reset(
@@ -4373,11 +4658,11 @@ impl EconomyResetTest {
             self.__base.long_message,
             None,
         );
-        __td_18.exit();
+        __td_22.exit();
     }
     pub fn test_apply_is_idempotent(&mut self) {
-        let __td_19 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_19.name();
+        let __td_23 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_23.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         crate::tools::economy_reset::apply_reset(
             io,
@@ -4415,11 +4700,11 @@ impl EconomyResetTest {
             self.__base.long_message,
             None,
         );
-        __td_19.exit();
+        __td_23.exit();
     }
     pub fn test_restore_roundtrip(&mut self) {
-        let __td_20 = __XlateTempDir::new(None, None, None, false, true);
-        let tmp = __td_20.name();
+        let __td_24 = __XlateTempDir::new(None, None, None, false, true);
+        let tmp = __td_24.name();
         let (mut io, mut data_dir) = _reset_fixture(tmp);
         let mut backup_dir = std::path::PathBuf::from(tmp).join("backup");
         crate::tools::economy_reset::apply_reset(
@@ -4484,7 +4769,7 @@ impl EconomyResetTest {
             self.__base.long_message,
             None,
         );
-        __td_20.exit();
+        __td_24.exit();
     }
 }
 

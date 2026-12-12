@@ -2,8 +2,8 @@
  "source": "tests/test_onenight.py",
  "from": "python",
  "to": "rust",
- "total": 201,
- "full": 155,
+ "total": 213,
+ "full": 170,
  "partial": 2,
  "unsupported": [
   {
@@ -23,24 +23,6 @@
    "node": "Call",
    "rule": null,
    "reason": "unknown function `build_deck` (no rule; not defined in this module)"
-  },
-  {
-   "src": "tests/test_onenight.py:29:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onenight.py:30:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
-  },
-  {
-   "src": "tests/test_onenight.py:31:12",
-   "node": "Call",
-   "rule": "py-stdlib-unittest",
-   "reason": "argument type cannot be proven for assertion comparison"
   },
   {
    "src": "tests/test_onenight.py:41:12",
